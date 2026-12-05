@@ -2625,6 +2625,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 530
  },
+ "eqx-worn-audience-scar-burn": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-worn-audience-scar-burn-pose-0",
+    "eqx-worn-audience-scar-burn-pose-1",
+    "eqx-worn-audience-scar-burn-pose-2",
+    "eqx-worn-audience-scar-burn-pose-3",
+    "eqx-worn-audience-scar-burn-pose-4",
+    "eqx-worn-audience-scar-burn-pose-5"
+   ],
+   "scale": 1.2143,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 532
+ },
  "eqx-worn-glove": {
   "h": 512,
   "poses": {
@@ -2659,6 +2694,111 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 526
+ },
+ "eqx-worn-glove-grown": {
+  "h": 524,
+  "poses": {
+   "frames": [
+    "eqx-worn-glove-grown-pose-0",
+    "eqx-worn-glove-grown-pose-1",
+    "eqx-worn-glove-grown-pose-2",
+    "eqx-worn-glove-grown-pose-3",
+    "eqx-worn-glove-grown-pose-4",
+    "eqx-worn-glove-grown-pose-5"
+   ],
+   "scale": 1.0607,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 566
+ },
+ "eqx-worn-glove-scar-bolt": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-worn-glove-scar-bolt-pose-0",
+    "eqx-worn-glove-scar-bolt-pose-1",
+    "eqx-worn-glove-scar-bolt-pose-2",
+    "eqx-worn-glove-scar-bolt-pose-3",
+    "eqx-worn-glove-scar-bolt-pose-4",
+    "eqx-worn-glove-scar-bolt-pose-5"
+   ],
+   "scale": 1.0667,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 534
+ },
+ "eqx-worn-glove-scar-burn": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-worn-glove-scar-burn-pose-0",
+    "eqx-worn-glove-scar-burn-pose-1",
+    "eqx-worn-glove-scar-burn-pose-2",
+    "eqx-worn-glove-scar-burn-pose-3",
+    "eqx-worn-glove-scar-burn-pose-4",
+    "eqx-worn-glove-scar-burn-pose-5"
+   ],
+   "scale": 1.0667,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 528
  },
  "eqx-worn-harvester": {
   "h": 530,
@@ -2730,6 +2870,111 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 490
  },
+ "eqx-worn-mask-grown": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-worn-mask-grown-pose-0",
+    "eqx-worn-mask-grown-pose-1",
+    "eqx-worn-mask-grown-pose-2",
+    "eqx-worn-mask-grown-pose-3",
+    "eqx-worn-mask-grown-pose-4",
+    "eqx-worn-mask-grown-pose-5"
+   ],
+   "scale": 1.0737,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 568
+ },
+ "eqx-worn-mask-scar-crack": {
+  "h": 470,
+  "poses": {
+   "frames": [
+    "eqx-worn-mask-scar-crack-pose-0",
+    "eqx-worn-mask-scar-crack-pose-1",
+    "eqx-worn-mask-scar-crack-pose-2",
+    "eqx-worn-mask-scar-crack-pose-3",
+    "eqx-worn-mask-scar-crack-pose-4",
+    "eqx-worn-mask-scar-crack-pose-5"
+   ],
+   "scale": 1.0855,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 488
+ },
+ "eqx-worn-mask-scar-frost": {
+  "h": 474,
+  "poses": {
+   "frames": [
+    "eqx-worn-mask-scar-frost-pose-0",
+    "eqx-worn-mask-scar-frost-pose-1",
+    "eqx-worn-mask-scar-frost-pose-2",
+    "eqx-worn-mask-scar-frost-pose-3",
+    "eqx-worn-mask-scar-frost-pose-4",
+    "eqx-worn-mask-scar-frost-pose-5"
+   ],
+   "scale": 1.0822,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 488
+ },
  "eqx-worn-net": {
   "h": 516,
   "poses": {
@@ -2764,6 +3009,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 526
+ },
+ "eqx-worn-net-scar-cut": {
+  "h": 524,
+  "poses": {
+   "frames": [
+    "eqx-worn-net-scar-cut-pose-0",
+    "eqx-worn-net-scar-cut-pose-1",
+    "eqx-worn-net-scar-cut-pose-2",
+    "eqx-worn-net-scar-cut-pose-3",
+    "eqx-worn-net-scar-cut-pose-4",
+    "eqx-worn-net-scar-cut-pose-5"
+   ],
+   "scale": 1.0543,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 524
  },
  "eqx-worn-pilgrim": {
   "h": 502,
@@ -2834,6 +3114,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 496
+ },
+ "eqx-worn-uniform-scar-holes": {
+  "h": 532,
+  "poses": {
+   "frames": [
+    "eqx-worn-uniform-scar-holes-pose-0",
+    "eqx-worn-uniform-scar-holes-pose-1",
+    "eqx-worn-uniform-scar-holes-pose-2",
+    "eqx-worn-uniform-scar-holes-pose-3",
+    "eqx-worn-uniform-scar-holes-pose-4",
+    "eqx-worn-uniform-scar-holes-pose-5"
+   ],
+   "scale": 1.0791,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 498
  },
  "eqx-worn-windfall": {
   "h": 444,

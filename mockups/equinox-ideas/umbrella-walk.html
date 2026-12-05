@@ -8,8 +8,9 @@
      like the Well walk. Haechan's pair (walk A, walk close, B, C, stand, gust, the car, the door), Solar alone (run, open, walk,
      wait), the street (three far layers, floor, near layer, the props sheet), the props and the effects (fx 1 and 2 for puddles,
      car and drips: Kat, Nov 29, both used interchangeably; "Mixed (game)", the default, picks one at random each play). The rain is drawn in code (grey on an ordinary evening, red only in the Dark Hour). Cut by
-     tools/equinox-umbrella.py into assets/femc/equinox/art/umbrella/ (index.js = window.EQX_UMBRELLA). Not wired into the game:
-     only Haechan's pair exists yet. The lines are mood samples written for this page, not story. No audio. -->
+     tools/equinox-umbrella.py into assets/femc/equinox/art/umbrella/ (index.js = window.EQX_UMBRELLA). Not wired into the game
+     (Kat's rule: not built without asking). Art batch 225b (Dec 4): every pair whole (Yunjin added), the jackets, the phone photos
+     (end card + gallery); only the 13 CGs are still to make. The lines are mood samples written for this page, not story. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -59,6 +60,11 @@
 .cells.tall img { height: 150px; }
 .cells figcaption { font: 600 11px/1.25 var(--body); letter-spacing: .06em; color: var(--ash); }
 .cells figure.empty img { visibility: hidden; }
+.cells.sq img { height: 170px; object-fit: cover; }
+.end .tx { justify-self: center; display: grid; gap: .8cqh; margin: 0 0 1.4cqh; }
+.end .tx img { width: 26cqh; height: 26cqh; object-fit: cover; border: .3cqh solid var(--bone); box-shadow: 0 1cqh 3cqh rgba(0, 0, 0, .6); transform: rotate(-2deg); }
+.end .tx small { font: 600 1.8cqh/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.end .tx[hidden] { display: none; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 720px) { .duo { grid-template-columns: 1fr; } }
 .duo .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -75,7 +81,8 @@
   <span class="kick">Equinox · art batch 208 · one umbrella</span>
   <h1>Walk home <span>in the rain</span></h1>
   <p>The walk with Kat's new art: the street, Haechan's pair, Solar on her own, the props and both versions of the puddles, the car and the drips. Walk right, stop, step in closer, take the gust and the car, and get to the dorm door.</p>
-  <p class="nowart"><strong>New (Dec 4):</strong> Jihoon's walk is nearly whole: B (you hold it), C (his jacket), standing under it, the gust and the car. Minji now has the car and the door, and Jungwon has the door, so both of their walks are done. Pick them under the picture.</p>
+  <p class="nowart"><strong>New (Dec 4, later):</strong> every pair is whole now. Jihoon has the door; Hanni and Hyein have standing under it, the gust, the car and the door; Yunjin walks with you for the first time (all six). The jackets of Jungwon, Minji and Jihoon are in the gallery, and the seven phone photos show on the end card (the text that night) and in their own gallery tab.</p>
+  <p class="nowart"><strong>Earlier (Dec 4):</strong> Jihoon's walk is nearly whole: B (you hold it), C (his jacket), standing under it, the gust and the car. Minji now has the car and the door, and Jungwon has the door, so both of their walks are done. Pick them under the picture.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="The walk home in the rain. Arrow keys walk; Space does the next thing.">
@@ -84,7 +91,7 @@
     <div class="road" id="road"><b></b><i></i></div>
     <div class="line" id="line" aria-live="polite"><b></b><span></span></div>
     <div class="ch" id="ch"></div>
-    <div class="end" id="end"><span class="k">Iwatodai Dorm</span><h3 id="eh">Home</h3><p id="ep"></p><button type="button" id="again">Walk it again</button></div>
+    <div class="end" id="end"><span class="k">Iwatodai Dorm</span><h3 id="eh">Home</h3><p id="ep"></p><div class="tx" id="tx" hidden><img id="txi" alt=""><small id="txc"></small></div><button type="button" id="again">Walk it again</button></div>
     <div class="hint" id="hint">It's still raining<small>→ or ▶ Walk to start</small></div>
     <span class="keys">← → walk · Space next · C step closer · G gust</span>
     <i class="vig"></i><i class="grain"></i>
@@ -95,7 +102,7 @@
     <button type="button" id="bOpen">Open the umbrella</button><button type="button" id="bPhone">Check phone</button>
     <button type="button" id="bGust">Gust</button><button type="button" id="bNext">Next</button><button type="button" id="bReset">Start over</button></div>
   <div class="ctrl" id="cWho"><span class="lbl">Who</span>
-    <button type="button" data-who="pair" data-p="haechan" aria-pressed="true">With Haechan</button><button type="button" data-who="pair" data-p="jungwon" aria-pressed="false">Jungwon</button><button type="button" data-who="pair" data-p="minji" aria-pressed="false">Minji</button><button type="button" data-who="pair" data-p="jihoon" aria-pressed="false">Jihoon</button><button type="button" data-who="pair" data-p="hanni" aria-pressed="false">Hanni</button><button type="button" data-who="pair" data-p="hyein" aria-pressed="false">Hyein</button><button type="button" data-who="alone" aria-pressed="false">Solar alone</button></div>
+    <button type="button" data-who="pair" data-p="haechan" aria-pressed="true">With Haechan</button><button type="button" data-who="pair" data-p="jungwon" aria-pressed="false">Jungwon</button><button type="button" data-who="pair" data-p="minji" aria-pressed="false">Minji</button><button type="button" data-who="pair" data-p="jihoon" aria-pressed="false">Jihoon</button><button type="button" data-who="pair" data-p="hanni" aria-pressed="false">Hanni</button><button type="button" data-who="pair" data-p="hyein" aria-pressed="false">Hyein</button><button type="button" data-who="pair" data-p="yunjin" aria-pressed="false">Yunjin</button><button type="button" data-who="alone" aria-pressed="false">Solar alone</button></div>
   <div class="ctrl" id="cHold"><span class="lbl">Who holds it</span>
     <button type="button" data-hold="A" aria-pressed="true">A · He does</button><button type="button" data-hold="B" aria-pressed="false">B · You do</button><button type="button" data-hold="C" aria-pressed="false">C · His jacket</button></div>
   <div class="ctrl" id="cFar"><span class="lbl">Street</span>
@@ -123,11 +130,11 @@
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art still needed for the game:</strong> the rest of the partners' pair sheets (Jihoon: the door; Hanni and Hyein 4 each; Yunjin all 6), their jacket props (Jungwon, Minji, Jihoon), the 13 CGs and the 7 phone photos. (Both fx versions are kept: Kat, Nov 29, "used interchangeably", one picked at random each play.)</p>
+    <p><strong>Art still needed for the game:</strong> only the 13 CGs (one per romance for A, B and C, and one for the friends), shown on the end card the first time. Every pair sheet, jacket and phone photo is in. (Both fx versions are kept: Kat, Nov 29, "used interchangeably", one picked at random each play.)</p>
     <p class="art">Files: assets/femc/equinox/art/umbrella/ (cut by tools/equinox-umbrella.py; index.js = window.EQX_UMBRELLA). People are cut at the Well walk's scale and drawn like walk.js: ground line 82% down, Solar 38% of the stage height.</p>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/umbrella/index.js?v=4"></script>
+<script src="../../assets/femc/equinox/art/umbrella/index.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -206,7 +213,7 @@
   }
 
   /* ── Who walks with her (Dec 2: the new pairs; anything a partner has no sheet for falls back to their walk A) ── */
-  var P = 'haechan', PN = { haechan: 'Haechan', jungwon: 'Jungwon', minji: 'Minji', jihoon: 'Jihoon', hanni: 'Hanni', hyein: 'Hyein' };
+  var P = 'haechan', PN = { haechan: 'Haechan', jungwon: 'Jungwon', minji: 'Minji', jihoon: 'Jihoon', hanni: 'Hanni', hyein: 'Hyein', yunjin: 'Yunjin' };
   function sayH(t, ms) { if (P === 'haechan') say('Haechan', t, ms); }
   /* ── Which sheet and cell is showing ── */
   function walkKind() {
@@ -486,6 +493,14 @@
     else t = h && s ? 'Both of you got soaked.' : h ? PN[P] + ' took the rain. Solar stayed dry.' : s ? 'Solar took the wave. ' + PN[P] + ' stayed dry.' : 'Nobody got wet.';
     document.getElementById('eh').textContent = 'Home';
     document.getElementById('ep').textContent = t + ' (In the game, who got wet echoes later: a text that night or a line in a later scene.)';
+    // the text that night (49T): a romance's jacket drying (after C, or when they got soaked); a friend's drenched selfie (when Solar got wet)
+    var tx = S.mode === 'pair' && U.texts && U.texts[P], friend = ['hanni', 'hyein', 'yunjin'].indexOf(P) >= 0;
+    var show = tx && (friend ? s || h : S.hold === 'C' || h);
+    document.getElementById('tx').hidden = !show;
+    if (show) {
+      document.getElementById('txi').src = src('text-' + P, tx.v);
+      document.getElementById('txc').textContent = 'That night, from ' + PN[P] + (friend ? '' : ': “still drying”');
+    }
     setTimeout(function () { document.getElementById('end').classList.add('on'); document.getElementById('again').focus(); }, RM() ? 0 : 900);
   }
 
@@ -573,13 +588,17 @@
       ['props', 'closing', 'Closing', ['open', 'half closed', 'nearly shut', 'furled', 'dripping', 'propped']],
       ['props', 'clear', 'Clear convenience-store umbrella', ['level', '15° right', '30° right', '15° left', '30° left', 'gust']],
       ['props', 'broken', 'Broken', ['rib snapped', 'half inside out', 'inside out', 'torn seam', 'folded crooked', 'dropped']],
-      ['props', 'jacket-haechan', 'Haechan’s hoodie', ['roof', 'gust', 'soaked', 'over an arm', 'on a hook', 'on a chair']]]],
+      ['props', 'jacket-haechan', 'Haechan’s hoodie', ['roof', 'gust', 'soaked', 'over an arm', 'on a hook', 'on a chair']],
+      ['props', 'jacket-jungwon', 'Jungwon’s charcoal coat', ['roof', 'gust', 'soaked', 'over an arm', 'on a hook', 'on a chair']],
+      ['props', 'jacket-minji', 'Minji’s trench coat', ['roof', 'gust', 'soaked', 'over an arm', 'on a hook', 'on a chair']],
+      ['props', 'jacket-jihoon', 'Jihoon’s zip jacket', ['roof', 'gust', 'soaked', 'over an arm', 'on a hook', 'on a chair']]]],
     ['Street', [['street', 'props', 'Street props', ['dorm door', 'station awning', 'vending machine', 'bus shelter', 'streetlight', 'crossing']]]],
     ['Effects', [['fx', 'splash', 'The wave', ['low fan', 'rising', 'peak', 'falling', 'drops', 'last drops']],
       ['fx', 'canopy', 'Rain on the canopy', ['1', '2', '3', '4', '5', '6']],
       ['fx2', 'puddles', 'Puddles', ['step 1', 'step 2', 'step 3', 'rings 1', 'rings 2', 'rings 3']],
       ['fx2', 'car', 'The car', ['car 1', 'car 2', 'car 3', 'glare faint', 'glare bright', 'glare gone']],
-      ['fx2', 'drips', 'Drips', ['hair', 'sleeve', 'hem', 'elbow', 'puddle', 'shaken off']]]]
+      ['fx2', 'drips', 'Drips', ['hair', 'sleeve', 'hem', 'elbow', 'puddle', 'shaken off']]]],
+    ['The text that night', [['texts', '', 'Phone photos', ['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin']]]]
   ];
   var gTab = 0;
   function cells(base, e, caps, tall) {
@@ -598,6 +617,8 @@
     document.getElementById('gBody').innerHTML = GAL[gTab][1].map(function (s) {
       var kind = s[0], name = s[1], title = s[2], caps = s[3];
       if (kind === 'props') return '<div class="sheet"><h3>' + title + '</h3>' + cells('prop-' + name, U.props[name], caps) + '</div>';
+      if (kind === 'texts') return '<div class="sheet"><h3>' + title + ' <small>sent with the text that night: the jackets drying, the friends\u2019 selfies</small></h3><div class="cells sq">' +
+        caps.filter(function (w) { return U.texts && U.texts[w]; }).map(function (w) { return '<figure><img loading="lazy" alt="' + PN[w] + '" src="' + src('text-' + w, U.texts[w].v) + '"><figcaption>' + PN[w] + '</figcaption></figure>'; }).join('') + '</div></div>';
       if (kind === 'street') return '<div class="sheet"><h3>' + title + '</h3>' + cells('street-prop', U.street.props, caps, true) + '</div>';
       if (kind === 'fx') return '<div class="sheet"><h3>' + title + '</h3>' + cells('fx-' + name, U.fx[name], caps) + '</div>';
       var e = U.fx[name] || {};

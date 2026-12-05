@@ -29,10 +29,13 @@ OUT -> assets/femc/equinox/art/umbrella/ (+ umbrella/index.js, window.EQX_UMBREL
   PROPS  eq-umb-prop-<name>.png 3 x 2 -> prop-<name>-0..5.webp; FX eq-umb-fx-<name>[-versionN].png -> fx-<name>[-vN]-0..5.webp
     Every cell kept where it was drawn in its grid cell (they are "centred on the same point" sheets): one canvas per sheet,
     the grid cell's centre at (cx, cy). Kept at native size; `sc` = draw scale in walk px per source px:
-      umbrella / closing / clear / broken: canopy width of cell 0 = the A walk's canopy width; the jacket: = the C walk's
-      roof width; fx canopy: its own width = the umbrella's; fx splash: the umbrella's sc (it was drawn against it);
+      umbrella / closing / clear / broken: canopy width of cell 0 = the A walk's canopy width; a jacket (jacket-<who>): = that
+      person's C walk roof width; fx canopy: its own width = the umbrella's; fx splash: the umbrella's sc (it was drawn against it);
       car, puddles, drips: by size (FX_SIZE: car length, splash crown width, drip cluster height in walk px).
     An empty cell (the car's headlight glare "gone" frame) is still written (transparent) and listed in `empty`.
+  TEXTS  eqx-umb-text-<who>.png (49T1-7, art batch 225b, Dec 4 2026): the square phone photo sent with the text that night
+                                                      -> text-<who>.webp (RGB, longest side 1080, q82: tools/femc-text-photos.py's
+                                                         size and quality, so the build can hand them to a tp- slot as they are)
 """
 import importlib.util, json, re, sys
 from pathlib import Path
@@ -51,11 +54,16 @@ PEOPLE_AIR = {'run': [2, 5]}                     # Solar's run: both feet off th
 # (who, kind): scale vs the Well walk by hand, where the hairpin measure is off. The gusts (batch 218, Dec 2): every cell is a
 # deep lunge, so hairpin-to-feet comes out short and the pair was blown up ~8-20% past their walk A; set from walk A's scale x
 # (walk A's hairpin disc / the gust's: Jungwon 14.5 / 16.5 px, Minji 14 / 14.5 px), checked on the size previews.
-PIN_FIX = {('jungwon', 'gust'): 1.132, ('minji', 'gust'): 1.122}
+PIN_FIX = {('jungwon', 'gust'): 1.132, ('minji', 'gust'): 1.122,
+           # art batch 225b (Dec 4), the same way (walk A's x times walk A's / this sheet's median hairpin disc): the friends' gusts
+           # (Hanni 15.8 / 16.5 px, Hyein 15.5 / 16.5, Yunjin 20 / 20.2) and Yunjin's walk B, where both of them scurry hunched
+           # (hairpin-to-feet 296 vs 341 on walk A, the disc 19 vs 20 px), so the measure would have blown the pair up ~15%.
+           ('hanni', 'gust'): 1.083, ('hyein', 'gust'): 1.128, ('yunjin', 'gust'): 1.309, ('yunjin', 'walk-b'): 1.392}
 # Sheets whose second row Kat's art drew bigger than the first (art batch 224, Dec 4): the hairpin-to-feet of row 2 is
 # 8-14% longer though both rows stand straight, so the pair grew between frames 2 and 3. Row 2's cells are resized so their
 # median hairpin-to-feet matches row 1's before the sheet is scaled (row 1 matches the pair's walk A).
-ROW_EVEN = {('jungwon', 'door'), ('minji', 'door'), ('jihoon', 'splash')}
+ROW_EVEN = {('jungwon', 'door'), ('minji', 'door'), ('jihoon', 'splash'),
+            ('jihoon', 'door'), ('hanni', 'door'), ('hyein', 'door'), ('yunjin', 'door')}   # + art batch 225b: row 2 8-14% bigger again
 FX_SIZE = {'car': ('w', 900), 'puddles': ('w', 90), 'drips': ('h', 60)}   # walk px: car length ~1.9 x Solar; crown ~1.5 shoes
 PROP_REF = {'umbrella': 'walk-a', 'closing': 'walk-a', 'clear': 'walk-a', 'broken': 'walk-a', 'jacket-haechan': 'walk-c'}
 PAD = ew.PAD
@@ -285,7 +293,9 @@ def cut_props_fx(idx, pv):
         name = p.stem[len('eq-umb-prop-'):]
         ims, cx, cy, empty = as_drawn(p)
         for i, im in enumerate(ims): save(im, OUT / f'prop-{name}-{i}.webp')
-        ref = PROP_REF.get(name, 'walk-a'); who = 'haechan'
+        # a partner's jacket (49P5-8) is sized against that partner's own C walk (art batch 225b; Haechan's as before)
+        jw = name[len('jacket-'):] if name.startswith('jacket-') else None
+        ref = 'walk-c' if jw else PROP_REF.get(name, 'walk-a'); who = jw if jw and jw in IDX['people'] else 'haechan'
         cw = extent(ims[0], (0, ims[0].height // 2 if ref == 'walk-a' else ims[0].height))[0]
         sc = round(roof_width(who, ref) / cw, 3) if who in IDX['people'] and ref in IDX['people'][who] else 1.0
         props[name] = {'n': len(ims), 'w': ims[0].width, 'h': ims[0].height, 'cx': cx, 'cy': cy, 'sc': sc, 'box': [list(ew.trim_box(im) or (0, 0, 1, 1)) for im in ims], 'v': ew.sha([p])}
@@ -323,6 +333,18 @@ def cut_props_fx(idx, pv):
         cv.convert('RGB').save(Path(pv) / 'canopy-over-umbrella.png')
 
 
+def cut_texts(idx, pv):
+    tx = idx.setdefault('texts', {}); ims = []
+    for p in ew.src_files('eqx-umb-text-*.png'):
+        who = p.stem[len('eqx-umb-text-'):]
+        im = Image.open(p).convert('RGB'); k = min(1, 1080 / max(im.size))
+        if k < 1: im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        im.save(OUT / f'text-{who}.webp', 'WEBP', quality=82, method=6)
+        tx[who] = {'w': im.width, 'h': im.height, 'v': ew.sha([p])}; ims.append(im)
+        print(f'text {who}: {im.width}x{im.height}')
+    if pv and ims: strip(Path(pv) / 'texts.png', [i.convert('RGBA').resize((270, 270)) for i in ims], None, None, 'texts')
+
+
 def strip(path, ims, cx, cy, label):
     W = sum(i.width for i in ims) + 4 * len(ims); H = max(i.height for i in ims) + 30
     sh = Image.new('RGB', (W, H), (96, 96, 106)); d = ImageDraw.Draw(sh); x = 0
@@ -348,6 +370,7 @@ def main():
     cut_street(IDX, pv)
     cut_people(IDX, pv, ref)
     cut_props_fx(IDX, pv)
+    cut_texts(IDX, pv)
     js = ('/* Persona 3: Equinox · "One umbrella" (EQUINOX-ART-TODO 49, art batch 208, Nov 29 2026): what is cut. Written by\n'
           '   tools/equinox-umbrella.py, never by hand. Files: assets/femc/equinox/art/umbrella/*.webp.\n'
           '   window.EQX_UMBRELLA = {\n'
@@ -365,6 +388,7 @@ def main():
           '     props: { <name>: { n, w, h, cx, cy, sc, box, v, empty? } }   prop-<name>-0..5 as drawn: the grid cell\'s centre at\n'
           '                         cx, cy; box[i] = [x0, y0, x1, y1] of what is drawn in frame i\n'
           '     fx: { splash | canopy: {...}, car | puddles | drips: { v1: {...}, v2: {...} } }   fx-<name>[-vN]-0..5, as props\n'
+          '     texts: { <who>: { w, h, v } }   text-<who>.webp, the phone photo sent with the text that night (49T)\n'
           '   }   v = the source\'s hash (cache version). */\n')
     (OUT / 'index.js').write_text(js + 'window.EQX_UMBRELLA = ' + json.dumps(IDX, indent=1, sort_keys=True, default=int) + ';\n')
     print('wrote', OUT / 'index.js')

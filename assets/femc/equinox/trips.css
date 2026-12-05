@@ -461,6 +461,19 @@ html.eqx-still .eqt .grain, html.eqx-still .eqt .vig { animation: none; }
 .eqt.t-snow .lift .chair b { position: absolute; left: 0; right: 0; bottom: 0; height: 3cqh; border-bottom: .6cqh solid #050102; border-left: .4cqw solid #050102; }
 .eqt.t-snow .lift .chair em { position: absolute; left: 40%; bottom: 3cqh; width: 2cqw; height: 5cqh; border-radius: 40% 40% 10% 10%; background: #050102; }
 .eqt.t-snow .lift .chair em::before { content: ""; position: absolute; left: 50%; top: -2.4cqh; width: 2.4cqh; height: 2.4cqh; margin-left: -1.2cqh; border-radius: 50%; background: #050102; }
+/* art batch 225a (Dec 4): Kat's ski weekend sheets, gates, forts, the figure and the snow effects (ski.js; the drawn pieces
+   above stay for anything not cut). Downhill: the skier under the whiteout fog (its hole is round her), the gates, trees and
+   the figure under her; the gusts between. Siege: the people behind the forts, the balls over everything. */
+.eqt.t-snow .dh .act.skier { z-index: 3; }
+.eqt.t-snow .dh .prp.agate, .eqt.t-snow .dh .prp.atree, .eqt.t-snow .dh .prp.afig { z-index: 1; }
+.eqt.t-snow .dh .prp.agate.done img { filter: saturate(.25) brightness(.9); }
+.eqt.t-snow .dh .prp.spray { z-index: 2; }
+.eqt.t-snow .dh .prp.gust { z-index: 2; opacity: .8; }
+.eqt.t-snow .sb .act { z-index: 2; }
+.eqt.t-snow .sb .prp.fort { z-index: 3; }
+.eqt.t-snow .sb .prp.pile, .eqt.t-snow .sb .prp.stand { z-index: 1; }
+.eqt.t-snow .sb .prp.aball { z-index: 5; }
+.eqt.t-snow .sb .prp.burst { z-index: 6; }
 @media (max-width: 720px) {
 .eqt.t-onsen .tcard.art, .eqt.t-snow .tcard.art { background-position: 72% 50%; padding-left: 5cqw; }
 .eqt.t-onsen .tcard.art p, .eqt.t-snow .tcard.art p { max-width: 74cqw; }

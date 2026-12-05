@@ -19,8 +19,8 @@
    their face, the ball squashed on a smash), everyone's slippers in the rack (slippers cells in OWN's order; MORE people keep
    the drawn pair) and Solar's soaked pair on the rare night (innkit cell 6), the wet prints (fx-wetprints cells 1-2 per step),
    snow lanterns lit along the lantern path (fx-snowlantern, flickering cells 3-4), the guest-book page behind the names (ui-
-   guestbook). Jihoon is a snow-hut pick now (Dec 4, NEW lines). Placeholders until cut (trips.js "Art"):
-     hut-friends                 -> no CG (the demo's standing portrait)
+   guestbook). Jihoon is a snow-hut pick now (Dec 4, NEW lines). Art batch 225a (Dec 4): hut-friends, for Hanni (Kat's picture
+   is Hanni, Solar and Hyein, so Akihiko's hut keeps his standing portrait). Placeholders until cut (trips.js "Art"):
      pingpong                    -> no CG (the drawn table)
    The pong / inn sheets aren't used yet (the demo has no slot for them). New lines (not in the demo) are marked NEW. */
 (function () {
@@ -273,7 +273,7 @@
     jihoon: [{ who: 'jihoon', m: 'neutral', t: 'I brought a flask. Barley tea. I didn’t know if you’d come, so I brought two cups anyway.' }, 'cg',
       { stand: null, t: 'He pours. The steam goes up past the candle. He puts his coat round her shoulders as well as his own, as if that were simply how coats work.' }]
   };
-  const HUT_CG = { haechan: 'hut-haechan', jungwon: 'hut-jungwon', minji: 'hut-minji', jihoon: 'hut-jihoon', hanni: 'hut-friends', akihiko: 'hut-friends' };
+  const HUT_CG = { haechan: 'hut-haechan', jungwon: 'hut-jungwon', minji: 'hut-minji', jihoon: 'hut-jihoon', hanni: 'hut-friends' };   // art batch 225a: not Akihiko (the friends' picture is the girls)
   // Kat's snow lantern (56C-FX1, art batch 223b): a few along the path's foot, lit one by one, then flickering (cells 2 / 3)
   function lightLanterns(T) {
     const SL = T.prop('fx-snowlantern'); if (!SL) return;
@@ -289,7 +289,7 @@
     T.card(F, { k: 'Day 2 · night', t: 'Snow <span>lanterns</span>', p: 'The river path is lit with candles in little houses of snow.' }, () => {
       const list = T.only(['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'akihiko'], ['yukari', 'hyein', 'yunjin']).filter(w => HUT[w]);
       const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.hut = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
-        go: [() => F.querySelectorAll('.slan').forEach(n => n.remove()), { bg: 'eqx-trip-onsen-hut', stand: { id: w, m: 'happy' } }].concat(HUT[w].map(l => l === 'cg' ? T.cgLine(`eqx-trip-onsen-${HUT_CG[w]}`) : l), [T.cgLine(null)]) }));
+        go: [() => F.querySelectorAll('.slan').forEach(n => n.remove()), { bg: 'eqx-trip-onsen-hut', stand: { id: w, m: 'happy' } }].concat(HUT[w].map(l => l === 'cg' ? (HUT_CG[w] ? T.cgLine(`eqx-trip-onsen-${HUT_CG[w]}`) : () => {}) : l), [T.cgLine(null)]) }));
       const L = pick.length ? [{ k: 'Day 2 · 8 p.m.', t: 'Hundreds of little snow huts along the river, a candle in each. There’s room for two inside. Who does she sit with?', pick }, { stand: null }]
         : [{ k: 'Day 2 · 8 p.m.', t: 'Hundreds of little snow huts along the river, a candle in each. Solar sits in one by herself and watches the candle until it’s half gone.' /* NEW */ }];
       T.scene(F, L, () => done());

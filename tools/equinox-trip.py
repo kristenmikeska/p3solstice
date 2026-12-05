@@ -85,8 +85,12 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          # the beach (art batch 211): idle breathing in / out; melon the still sparkler (cell 5); volley the set (see HEADTOP)
          'idle': [0, 1], 'melon': [4], 'volley': [2],
          # the ski weekend (art batch 223b): siege the wind-up and the throw (scoop, pack, duck and hit are low)
-         'siege': [2, 3]}
-HEADTOP = {'volley'}                   # measured to the head's top above the torso (hands and ball above the head)
+         'siege': [2, 3],
+         # art batch 225a (Dec 4): ski the last cell (stopped hard, standing up straight; the others crouch, jump or fall)
+         'ski': [5]}
+# measured to the head's top above the torso (hands and ball above the head). art batch 225a: the siege's wind-up holds the
+# snowball above the head, and on the ski weekend's walk the skis on the shoulder reach above the head (so (trip, slug) too)
+HEADTOP = {'volley', 'siege', ('snow', 'walk')}
 ew.AIR['trip-volley'] = [3, 4]         # the spike: in the air
 SCALE_FIX = {('onsen', 'solar', 'walk'): 1.004}   # Dec 2: her hairpin is hidden on this sheet; matched to her school-trip walk's head-to-heel (x0.996)
 # sheets that aren't what their name says (left uncut; listed so a re-run doesn't cut them): art batch 223b, Kat's
@@ -235,7 +239,7 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
             if any(m is None for *_, m in frames): print('EMPTY cell in', p.name); continue
             base = re.sub(r'-v[0-9]$', '', slug)
             stand = list(range(6)) if base == 'walk' else STAND.get(base, [0])
-            if base in HEADTOP:
+            if base in HEADTOP or (trip, base) in HEADTOP:
                 for i in stand: frames[i][3]['ht'] = frames[i][3]['feet'] - head_top(frames[i][0], frames[i][3])
             if (trip, who, slug) in SCALE_FIX: f, how = SCALE_FIX[(trip, who, slug)], 'fix'
             elif who == 'solar':

@@ -16,21 +16,38 @@
    the guesthouse came, the demo's Junpei, Akihiko and Ken hold the other fort. The figure in red is never explained. Pick lists
    filtered by who came; ♪: planner picks +1, a siege win +1 to Solar's partner, the fire pick +2 and +1 more when dating them.
    Minji is a fire pick now (Kat's CG fire-minji; NEW lines). Akihiko's shout after the rare run falls to whoever came.
-   Art in use (EQX_TRIPS.snow, art batch 223b): backgrounds lodge-day, lodge-night, slope, bunny, lift, lift-night (rare), cafe,
-   snowmen, fireplace; the snowball field's far layer and ground strip (fort-far / fort-floor) behind the siege; the downhill's
-   scrolling run (scroll.run); CGs fire-haechan, fire-jungwon, fire-minji. Placeholders until cut (the real file replaces each
-   by itself, trips.js "Art"):
-     sled (the sledding hill)            -> lodge-day           whiteout (rare)           -> slope, washed out
-     fire-jihoon / fire-friends / fire-mitsuru  -> no CG (the standing portrait, as the demo)
-     siege, lesson, liftride             -> no CG               figure, liftnight (rare)  -> no CG (the drawn chair, as the demo)
-     every ski sheet (walk / ski / siege) -> the demo's drawn skier and the face circles (Yunjin's siege sheet is cut, unused
-                                             until the others come)
-     skikit, gates, forts, the figure in red, fx-snowball, fx-spray -> the demo's drawn flags, trees, walls, figure, balls, fog
-     the title card, the planner badges  -> none
+   Art in use (EQX_TRIPS.snow, art batches 223b and 225a): backgrounds lodge-day, lodge-night, slope, bunny, lift, lift-night
+   (rare), cafe, snowmen, fireplace, sled, whiteout (rare; Kat's is already red, so no wash and `redart`); the snowball field's
+   far layer and ground strip (fort-far / fort-floor) behind the siege; the downhill's scrolling run (scroll.run); CGs
+   fire-haechan, fire-jungwon, fire-minji, fire-jihoon, fire-mitsuru, lesson and liftride (the planner, when she picked someone
+   in the picture), siege (when Hanni, Junpei, Akihiko and Koromaru all came: the people in it), figure and liftnight (rare).
+   225a, the sheets: everyone's walk (the planner's walk-in, Solar's arrival off the bus beside the skikit's crossed skis);
+   Solar's ski sheet on the downhill (glide, tuck past speed 40, the turn with fx-spray when steering hard, the wipeout on a
+   tree, standing at the end; she faces the way she steers); the siege sheets for Solar (packing at rest, wind-up while
+   aiming, the throw, the duck, the hit), her partner (throws with the "just missed" toasts) and the guesthouse (scoop or pack
+   when down, wind-up, throw, hit). Props: gates (each flag one half of Kat's pair, greyed once passed; the pines and the
+   rock as the trees; the bent and the flat flag unused), the figure in red (clear, snowier, then fading as she passes), forts (the dorm's low wall
+   chipped at 2 hits taken and half fallen at 4, the guesthouse's tall wall, the snowball pile, the snowman by the referee),
+   fx-snowball (the balls spin, then burst), fx-spray (a turn's spray; the whiteout's gusts round her under the fog).
+   Still stand-ins (the real file replaces each by itself, trips.js "Art"):
+     fire-friends (Hyein's pick)          -> no CG (the standing portrait, as the demo)
+     Yunjin's siege sheet (her redo)      -> her face circle (the old file is a wrong drawing: SKIP in the tool)
+     anyone with no ski sheet (S.E.E.S., Koromaru the referee) -> the face circles
+     the title card, the planner badges   -> none
+   Not used: the ski sheet's jump (no bumps on the run), the other sheets' ski sheets, skikit cells 1-5 (skis, poles, sled,
+   tray, goggles).
    New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
+  // is this background / CG cut (EQX_TRIPS.snow.bg | cg lists the slugs)?
+  const has = (k, slug) => ((((window.EQX_TRIPS || {}).snow || {})[k]) || []).includes(slug);
+  // the gates sheet's cell 0 is a pair of flags; each gate flag shows one half of it, its pole's foot on the flag's spot (so
+  // the gap stays the game's): where the poles stand and their feet, as shares of the grid cell (measured on Kat's
+  // eq-trip-snow-gates.png, art batch 225a)
+  const POLE = { l: 0.2016, r: 0.8023, foot: 0.933 };
+  // the snowball effect against walk scale: Kat's flying ball is ~150 px, drawn big; x0.4 makes it ~3.6cqh beside Solar (30cqh)
+  const BALL_S = 0.4;
 
   function snow(T) {
     const s = T.dyn(T.F, 'snow'); if (T.RM.matches) return;
@@ -39,12 +56,12 @@
   }
   const PLAN = { title: 'The lodge · <span>day plan</span>', sub: '1/9 – 1/10 · Coming of Age Day', slots: [
     { k: 'Day 1 · Morning', q: 'Fresh powder. What first?', places: [
-      { n: 'Ski lesson', s: 'the bunny slope, humiliating', bg: 'eqx-trip-snow-bunny', ic: 0, who: ['haechan', 'jungwon', 'hyein', 'junpei'], lines: {
+      { n: 'Ski lesson', s: 'the bunny slope, humiliating', bg: 'eqx-trip-snow-bunny', ic: 0, cg: { n: 'eqx-trip-snow-lesson', who: ['haechan', 'jungwon', 'hyein', 'junpei'] }, who: ['haechan', 'jungwon', 'hyein', 'junpei'], lines: {
         haechan: 'He claims he can ski. He cannot ski. He falls on her, twice, and says the second time was on purpose.',
         jungwon: 'Jungwon reads the instructor’s sign out loud, follows it exactly, and is somehow the best in the group.',
         hyein: 'Hyein snowploughs the whole morning at the speed of a slow walk, completely serene.',
         junpei: 'Junpei goes straight down the bunny slope into the instructor. The instructor is fine.', _: '' } },
-      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift', ic: 1, who: ['akihiko', 'minji', 'mitsuru'], lines: {
+      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift', ic: 1, cg: { n: 'eqx-trip-snow-liftride', who: ['akihiko', 'minji'] }, who: ['akihiko', 'minji', 'mitsuru'], lines: {
         akihiko: 'Akihiko races her down the blue run and waits at the bottom pretending he wasn’t out of breath.',
         minji: 'On the lift Minji says, “Look,” and the clouds are below them, flat as a floor.',
         mitsuru: 'Mitsuru skis like she was born doing it, and slows down without being asked so Solar can keep up.', _: '' } },
@@ -74,14 +91,23 @@
           pick: [{ t: '(Find her gloves and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }
       ], () => {
         if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
-        T.scene(F, [{ bg: 'eqx-trip-snow-lodge-day', k: 'Day 1 · Morning<small>The lodge</small>', t: '(Solar climbs down off the bus into air so cold it squeaks.) Snow on the roof, snow on the skis, snow on Junpei already. Okay. Okay. I can do this.' /* NEW */ }], () => done());
+        T.scene(F, [() => arrive(T), { bg: 'eqx-trip-snow-lodge-day', k: 'Day 1 · Morning<small>The lodge</small>', t: '(Solar climbs down off the bus into air so cold it squeaks.) Snow on the roof, snow on the skis, snow on Junpei already. Okay. Okay. I can do this.' /* NEW */ }], () => done());
       });
     }, 2400);
+  }
+  // art batch 225a: Solar walks in off the bus on her ski-weekend walk sheet, and Kat's pair of skis stands crossed in the snow
+  function arrive(T) {
+    T.walkIn(null);
+    const w = T.F.querySelector('.walkers'), K = T.prop('skikit');
+    if (w && K) T.cellEl(w, K, 5, T.PHONE.matches ? 74 : 64, `calc(100% - ${T.PHONE.matches ? 22 : 24}cqh)`, { h: T.PHONE.matches ? 24 : 34, own: true });
   }
   function plan(T, done) {
     const F = T.F;
     T.setBg(F, 'eqx-trip-snow-lodge-day', 'brightness(.7)'); snow(T);
-    const cfg = { title: PLAN.title, sub: PLAN.sub, each: d => T.walkIn(d),
+    // art batch 225a: Kat's CGs for the ski lesson (Haechan, Jungwon, Hyein, Junpei are in it) and the top lift (Akihiko,
+    // Minji) when she picked one of them there (as the school trip's kimono rental); else the walk-in on Kat's walk sheets
+    const cfg = { title: PLAN.title, sub: PLAN.sub,
+      each: d => { const c = d.place.cg; if (c && d.who && c.who.indexOf(d.who) >= 0 && T.cg(c.n) === 'cg') { const w = T.F.querySelector('.walkers'); if (w) w.remove(); } else { T.cg(null); T.walkIn(d); } },
       slots: PLAN.slots.map(sl => Object.assign({}, sl, { places: sl.places.map(p => Object.assign({}, p, { who: p.who.filter(T.came), icon: T.icon(p.ic) })) })) };
     T.planner(F, cfg, () => { const w = F.querySelector('.walkers'); if (w) w.remove(); done(); });
   }
@@ -99,27 +125,65 @@
     const RUN = T.scrollSrc('run');
     if (RUN) { D0.classList.add('art'); D0.style.backgroundImage = `url(${RUN.src})`; }
     D0.innerHTML = '<i class="fog"></i>';
-    const me = T.el('div', 'me', '<i></i><b></b>', D0);
+    // art batch 225a: Kat's skier (Solar's ski sheet: glide, tuck, turn, jump, wipeout, stop), gates and trees (gates: the
+    // pair, the pair with one bent, one flat; pines and a rock), the figure in red (figure: clear, snowier, fading) and the
+    // snow (fx-spray: a turn's spray, then the whiteout's gusts). The demo's drawn pieces stand in for whatever isn't cut.
+    const DH_H = T.PHONE.matches ? 14 : 17, GT = T.prop('gates'), FG = T.prop('figure'), SP = T.prop('fx-spray');
+    const SK = T.actor(D0, 'solar', 'ski', 50, '77%', { h: DH_H, cls: 'skier' });
+    const me = SK ? SK.el : T.el('div', 'me', '<i></i><b></b>', D0);
+    let fallT = 0, sprayT = 0, gust = null, gustT = 0;
+    // one flag of the pair picture (cell 0, clipped to its half), its pole's foot on the spot
+    function flagArt(side, fx) {
+      const c0 = GT.e.c[0], split = ((POLE.l + POLE.r) / 2 * c0[4] - c0[2]) / c0[0] * 100;
+      const c = T.cellEl(D0, GT, 0, fx, 108, { h: DH_H, ax: (side ? POLE.r : POLE.l) * c0[4], ay: POLE.foot * c0[5], cls: 'agate' });
+      c.el.querySelector('img').style.clipPath = side ? `inset(0 0 0 ${split.toFixed(1)}%)` : `inset(0 ${(100 - split).toFixed(1)}% 0 0)`;
+      return c;
+    }
     const hud = T.dyn(F, 'hud', '<span class="t">Downhill<small>Steer · between the flags</small></span><span class="s"><b data-gt>0</b><small>gates</small></span>');
     D0.addEventListener('pointermove', e => { const r = D0.getBoundingClientRect(); tx = Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100)); });
     T.onKey(e => { if (e.key === 'ArrowLeft') { keys = -1; e.preventDefault(); } if (e.key === 'ArrowRight') { keys = 1; e.preventDefault(); } });
     T.onKey(e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keys = 0; }, true);
     T.skippable(() => { if (over) return; over = true; end(true); });
-    function add(kind, ox, y) { const n = T.el('div', kind, null, D0); const o = { el: n, k: kind, x: ox, y }; objs.push(o); n.style.left = `${ox}%`; n.style.top = `${y}%`; return o; }
+    function add(kind, ox, y, art) {
+      const n = art ? art.el : T.el('div', kind, null, D0); const o = { el: n, k: kind, x: ox, y, art }; objs.push(o);
+      n.style.left = `${ox}%`; n.style.top = `${y}%`; return o;
+    }
     function spawnGate() {
       course += (Math.random() - 0.5) * 24; if (white) course -= 7; course = Math.max(16, Math.min(84, course));
-      const gap = 13 - Math.min(5, t / 8), a = add('flag', course - gap / 2, 108), b = add('flag', course + gap / 2, 108); a.pair = b; a.gate = true; a.c = course; a.gap = gap;
-      if (eer && white) { figs++; const w = add('who', course + gap / 2 + Math.max(2, 9 - figs * 1.6), 108); w.fig = 1; }
-      for (let i = 0; i < 2; i++) { const tx2 = Math.random() * 100; if (Math.abs(tx2 - course) > gap) add('tree', tx2, 108 + Math.random() * 12); }
+      const gap = 13 - Math.min(5, t / 8);
+      const xa = course - gap / 2, xb = course + gap / 2;
+      const a = add('flag', xa, 108, GT ? flagArt(0, xa) : null), b = add('flag', xb, 108, GT ? flagArt(1, xb) : null); a.pair = b; a.gate = true; a.c = course; a.gap = gap;
+      if (eer && white) {
+        figs++; const fx = course + gap / 2 + Math.max(2, 9 - figs * 1.6);
+        const w = add('who', fx, 108, FG ? T.cellEl(D0, FG, Math.min(2, figs - 1), fx, 108, { h: DH_H * 1.1, own: true, cls: 'afig' }) : null); w.fig = 1;
+      }
+      for (let i = 0; i < 2; i++) {
+        const tx2 = Math.random() * 100, y2 = 108 + Math.random() * 12;
+        if (Math.abs(tx2 - course) > gap) add('tree', tx2, y2, GT ? T.cellEl(D0, GT, 3 + Math.floor(Math.random() * 3), tx2, y2, { h: DH_H, own: true, cls: 'atree' }) : null);
+      }
     }
     T.loop(dt => {
       if (over || !D0.isConnected) return false;
       t += dt; if (t >= DUR) { over = true; end(false); return false; }
       if (keys) tx = Math.max(6, Math.min(94, tx + keys * dt * 60));
-      x += (tx - x) * Math.min(1, dt * 7); me.style.left = `${x}%`; me.style.transform = `rotate(${Math.max(-30, Math.min(30, (tx - x) * 1.6))}deg)`;
+      x += (tx - x) * Math.min(1, dt * 7); me.style.left = `${x}%`;
       speed = 26 + t * 1.1;
+      if (SK) {
+        // the side-on skier faces the way she steers: wipeout while falling, the turn (and its spray) when steering hard,
+        // the tuck once she's going fast, else the glide
+        const d = tx - x, turning = Math.abs(d) > 5;
+        if (Math.abs(d) > 1.5) SK.el.classList.toggle('l', d < 0);
+        fallT -= dt; sprayT -= dt;
+        SK.show(fallT > 0 ? 4 : turning ? 2 : speed > 40 ? 1 : 0);
+        if (turning && fallT <= 0 && SP && sprayT <= 0 && !T.RM.matches) { sprayT = 0.55; T.burst(D0, 'fx-spray', 0, 2, x - (d < 0 ? -2 : 2), 77, { h: DH_H, left: d < 0, cls: 'spray' }); }
+      } else me.style.transform = `rotate(${Math.max(-30, Math.min(30, (tx - x) * 1.6))}deg)`;
+      if (gust) { gustT += dt; gust.set(gustT < 0.3 ? 3 : 4 + (Math.floor(gustT / 0.45) % 2)); gust.el.style.left = `${x}%`; }
       if (RUN) { scroll -= speed * dt; D0.style.backgroundPositionY = `${scroll}cqh`; }
-      if (eer && !white && t > 12) { white = true; D0.classList.add('white'); F.classList.add('eer'); T.toast(F, 'Whiteout'); }
+      if (eer && !white && t > 12) {
+        white = true; D0.classList.add('white'); F.classList.add('eer'); T.toast(F, 'Whiteout');
+        // Kat's driven snow (fx-spray cells 4-6) round her, under the fog (which only leaves a hole round her)
+        if (SP && !T.RM.matches) gust = T.cellEl(D0, SP, 3, x, 72, { h: 80, mid: true, cls: 'gust' });
+      }
       next -= dt; if (next <= 0) { spawnGate(); next = Math.max(0.9, 1.6 - t / 40); }
       if (!T.RM.matches && Math.random() < dt * 8) { const tr = T.el('i', 'trail', null, D0); tr.style.left = `${x}%`; tr.style.top = '76%'; objs.push({ el: tr, k: 'trail', x, y: 76 }); }
       for (let i = objs.length - 1; i >= 0; i--) {
@@ -128,25 +192,34 @@
           o.done = true; o.el.classList.add('done'); o.pair.el.classList.add('done');
           if (Math.abs(x - o.c) < o.gap / 2) { gates++; hud.querySelector('[data-gt]').textContent = gates; } else { missed++; T.toast(F, 'Missed a gate', true); }
         }
-        if (o.k === 'tree' && !o.done && Math.abs(o.y - 74) < 3 && Math.abs(o.x - x) < 3.4) { o.done = true; falls++; me.classList.remove('fall'); void me.offsetWidth; me.classList.add('fall'); T.fx(F, 'shake'); speed *= 0.5; T.toast(F, 'Tumble!'); }
-        if (o.fig && !o.seen && o.y < 80) { o.seen = true; if (figs > 2) T.fx(F, 'redflash'); }
+        if (o.k === 'tree' && !o.done && Math.abs(o.y - 74) < 3 && Math.abs(o.x - x) < 3.4) {
+          o.done = true; falls++; T.fx(F, 'shake'); speed *= 0.5; T.toast(F, 'Tumble!');
+          if (SK) fallT = 0.7; else { me.classList.remove('fall'); void me.offsetWidth; me.classList.add('fall'); }
+        }
+        if (o.fig && !o.seen && o.y < 80) {
+          o.seen = true; if (figs > 2) T.fx(F, 'redflash');
+          // as she passes, it goes: half hidden, a smudge, almost nothing (figure cells 4-6)
+          if (o.art) [3, 4, 5].forEach((c, j) => T.later(260 + j * 260, () => o.art.set(c)));
+        }
         if (o.y < -14) { o.el.remove(); objs.splice(i, 1); }
       }
     });
     function end(skipped) {
       T.skippable(null);
+      if (SK) { SK.el.classList.remove('l'); SK.show(5); }   // stopped hard, standing up straight
       const good = !skipped && gates >= missed * 2;
       let L = [{ t: skipped ? 'Solar takes the long way down, sideways, one careful edge at a time. The lodge lights come on at the bottom of the run.' /* NEW */ : `${gates} gates, ${missed} missed, ${falls} ${falls === 1 ? 'tumble' : 'tumbles'}. The lodge lights come on at the bottom of the run.` }];
       if (eer) {
         const h = T.only(['akihiko'], ['haechan', 'mitsuru', 'junpei', 'jungwon'])[0] || 'akihiko';
         L = [() => { F.classList.add('eer'); D0.classList.add('white'); },
           { t: 'Solar stops. The whiteout lifts as fast as it came. There are no flags on this slope. There never were: it’s off the course, past the rope, at the edge of the trees.', red: true },
-          () => { D0.remove(); T.setBg(F, 'eqx-trip-snow-whiteout', 'brightness(1.15) contrast(.55) saturate(.4)'); T.cg('eqx-trip-snow-figure'); },
+          // Kat's whiteout (art batch 225a) is already red and white: no wash over it (the wash was for the slope standing in)
+          () => { D0.remove(); const real = has('bg', 'whiteout'); if (real) F.classList.add('redart'); T.setBg(F, 'eqx-trip-snow-whiteout', real ? null : 'brightness(1.15) contrast(.55) saturate(.4)'); T.cg('eqx-trip-snow-figure'); },
           { t: 'Her tracks come down out of the white in a long line. Beside every place she turned, there are two small dents in the snow, side by side, like someone stood there to watch.' },
           T.cgLine(null),
           { who: h, m: 'serious', stand: { id: h, m: 'serious' }, t: 'SOLAR! There you are— we lost you in the cloud. What were you following?' },
           { who: 'solar', m: 'serious', t: 'The flags.' }, { who: h, m: 'serious', t: '…Ski patrol only uses orange.' }, { stand: null },
-          () => F.classList.remove('eer')];
+          () => F.classList.remove('eer', 'redart')];
       }
       T.scene(F, L, () => { hud.remove(); if (D0.isConnected) D0.remove(); done({ won: good, grade: skipped ? 'C' : missed === 0 && falls === 0 ? 'A' : 'B', gates, missed, falls, rare: !!eer }); });
     }
@@ -227,48 +300,85 @@
     if (FAR) { S.classList.add('art'); S.querySelector('.far').style.backgroundImage = `url(${FAR.src})`; }
     if (FLOOR) { S.classList.add('art'); const fl = S.querySelector('.field'); fl.style.backgroundImage = `url(${FLOOR.src})`; fl.style.setProperty('--top', (FLOOR.top / FLOOR.h).toFixed(3)); }
     if (sd.ref) S.querySelector('.ref').style.backgroundImage = `url(${T.face('koromaru', 'happy')})`; else S.querySelector('.ref').remove();
-    const me = T.el('i', 'hd me', null, S), aim = S.querySelector('.aim');
-    me.style.backgroundImage = `url(${T.face('solar', 'happy')})`;
-    if (sd.mate) { const m = T.el('i', 'hd mate', null, S); m.style.backgroundImage = `url(${T.face(sd.mate, sd.mate === 'haechan' ? 'smirk' : 'happy')})`; }
+    const aim = S.querySelector('.aim');
+    // art batch 225a: Kat's siege sheets (scoop, pack, wind-up, throw, duck, hit) for whoever has one; anyone without (Yunjin
+    // until her redo, S.E.E.S.) keeps the demo's face circle. The forts (a neat low wall, a taller one with a lookout gap, the
+    // low one chipped, then half fallen; a pile of snowballs; the snowman with the red scarf) stand in front of them, the
+    // snowballs (fx-snowball: flying, then bursting) over everything. Feet on the forts' line (78%).
+    const SB_H = T.H(), GY = '78%', FT = T.prop('forts'), FB = T.prop('fx-snowball');
+    const BALL = { h: SB_H, s: BALL_S, mid: true };
+    function person(id, x, left, cls, m) {
+      const a = T.actor(S, id, 'siege', x, GY, { h: SB_H, left, i: 1 });
+      if (a) return { a, el: a.el };
+      const n = T.el('i', `hd ${cls}`, null, S); n.style.backgroundImage = `url(${T.face(id, m || 'happy')})`;
+      if (cls === 'down') { n.style.left = `${x}%`; n.style.top = '61%'; }
+      return { el: n };
+    }
+    const ME = person('solar', 13, false, 'me'), me = ME.el;
+    const MATE = sd.mate ? person(sd.mate, 21, false, 'mate', sd.mate === 'haechan' ? 'smirk' : 'happy') : null;
     const XS = sd.foes.length === 1 ? [84] : sd.foes.length === 2 ? [78, 88] : [76, 84, 91];
-    const foes = sd.foes.map((id, j) => { const n = T.el('i', 'hd down', null, S); n.style.left = `${XS[j]}%`; n.style.top = '61%'; n.style.backgroundImage = `url(${T.face(id, 'happy')})`; return { el: n, id, x: XS[j], up: 0 }; });
+    const foes = sd.foes.map((id, j) => { const P = person(id, XS[j], true, 'down'); if (P.a) { P.el.classList.add('down'); P.a.show(Math.random() < 0.5 ? 0 : 1); } return { el: P.el, a: P.a, id, x: XS[j], up: 0 }; });
+    // Solar's pose: packing a snowball (cell 2) at rest; a pose for ms, then back to rest unless she's mid-throw or ducking
+    const rest = () => { if (ME.a && !drag && !down) ME.a.show(1); };
+    const pose = (i, ms) => { if (!ME.a) return; ME.a.show(i); if (ms) T.later(ms, rest); };
+    let wallL = null;
+    if (FT) {
+      S.querySelectorAll('.wall').forEach(n => n.remove());
+      wallL = T.cellEl(S, FT, 0, 15, GY, { h: SB_H, own: true, cls: 'fort' });
+      T.cellEl(S, FT, 1, 84, GY, { h: SB_H, own: true, cls: 'fort' });
+      T.cellEl(S, FT, 4, 27, '80%', { h: SB_H, own: true, cls: 'pile' });
+      T.cellEl(S, FT, 5, 56, '79%', { h: SB_H, own: true, cls: 'stand' });
+    }
     const hud = T.dyn(F, 'hud', '<span class="t">Snowball siege<small>Drag back · let go · Space to duck</small></span><span class="s"><b data-sh>0</b><small>hits · <b data-st>0</b> taken</small></span>');
     const bar = T.dyn(F, 'mbar', '<button type="button" class="fb" data-duck>Duck ▾</button>');
     const wl = () => { S.querySelector('.wind').textContent = `Wind ${wind < 0 ? '◀ ' : '▶ '}${Math.abs(Math.round(wind / 3))}`; }; wl();
     function at(e) { const r = S.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; }
     const vel = (a, b) => [Math.max(-160, Math.min(160, (a[0] - b[0]) * 3.2)), Math.max(-160, Math.min(160, (a[1] - b[1]) * 3.2))];
-    S.addEventListener('pointerdown', e => { if (!T.alive(g) || down || over || e.target.closest('button')) return; e.stopPropagation(); drag = at(e); try { S.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } });
+    S.addEventListener('pointerdown', e => { if (!T.alive(g) || down || over || e.target.closest('button')) return; e.stopPropagation(); drag = at(e); pose(2); try { S.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } });
     S.addEventListener('pointermove', e => {
       if (!drag) return; const v = vel(drag, at(e)); let h = '';
       for (let i = 1; i < 9; i++) { const tt = i * 0.07; h += `<i style="left:${13 + v[0] * tt + wind * tt * tt / 2}%;top:${58 + v[1] * tt + 90 * tt * tt / 2}%"></i>`; }
       aim.innerHTML = h;
     });
-    S.addEventListener('pointerup', e => { if (!drag) return; const v = vel(drag, at(e)); drag = null; aim.innerHTML = ''; if (!over && Math.hypot(v[0], v[1]) > 20) throwBall(13, 58, v[0], v[1], false); });
+    S.addEventListener('pointerup', e => { if (!drag) return; const v = vel(drag, at(e)); drag = null; aim.innerHTML = ''; if (!over && Math.hypot(v[0], v[1]) > 20) { throwBall(13, 58, v[0], v[1], false); pose(3, 380); } else rest(); });
     S.addEventListener('click', e => e.stopPropagation());
-    function throwBall(x, y, vx, vy, inc) { const n = T.el('i', `ball${inc ? ' in' : ''}`, null, S); balls.push({ el: n, x, y, vx, vy, inc }); }
-    function duck() { if (down || over) return; down = true; me.classList.add('down'); setTimeout(() => { down = false; me.classList.remove('down'); }, 650); }
+    function throwBall(x, y, vx, vy, inc) {
+      if (FB) { const c = T.cellEl(S, FB, 0, x, y, Object.assign({ left: inc, cls: 'aball' }, BALL)); balls.push({ el: c.el, c, t: 0, x, y, vx, vy, inc }); return; }
+      const n = T.el('i', `ball${inc ? ' in' : ''}`, null, S); balls.push({ el: n, x, y, vx, vy, inc });
+    }
+    function duck() { if (down || over) return; down = true; me.classList.add('down'); pose(4); setTimeout(() => { down = false; me.classList.remove('down'); rest(); }, 650); }
     bar.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-duck]')) duck(); });
     T.onKey(e => { if (e.key === ' ' || e.key === 'ArrowDown' || e.key === 'Enter') { e.preventDefault(); duck(); } });
     T.skippable(() => { if (over) return; over = true; end(null); });
-    function puff(x, y) { const p = T.el('i', 'puff', null, S); p.style.left = `${x}%`; p.style.top = `${y}%`; setTimeout(() => p.remove(), 520); }
+    function puff(x, y) {
+      if (FB) { T.burst(S, 'fx-snowball', 3, 5, x, y, Object.assign({ cls: 'burst' }, BALL)); return; }
+      const p = T.el('i', 'puff', null, S); p.style.left = `${x}%`; p.style.top = `${y}%`; setTimeout(() => p.remove(), 520);
+    }
     const sc = () => { hud.querySelector('[data-sh]').textContent = hits; hud.querySelector('[data-st]').textContent = taken; };
     T.loop(dt => {
       if (over || !S.isConnected) return false;
       nextFoe -= dt;
       if (nextFoe <= 0) {
         const f = foes[Math.floor(Math.random() * foes.length)];
-        if (!f.up) { f.up = 1.6; f.el.classList.remove('down', 'hit'); T.later(650, () => { if (f.up > 0 && !over) throwBall(f.x, 58, -(70 + Math.random() * 30), -(55 + Math.random() * 15), true); }); }
+        if (!f.up) {
+          f.up = 1.6; f.el.classList.remove('down', 'hit'); if (f.a) f.a.show(2);
+          T.later(650, () => { if (f.up > 0 && !over) { throwBall(f.x, 58, -(70 + Math.random() * 30), -(55 + Math.random() * 15), true); if (f.a) f.a.show(3); } });
+        }
         nextFoe = 1 + Math.random() * 1.2;
         if (Math.random() < 0.25) { wind = (Math.random() - 0.5) * 18; wl(); }
-        if (sd.mate && Math.random() < 0.2) T.toast(F, `${T.name(sd.mate)} just missed ${T.name(foes[Math.floor(Math.random() * foes.length)].id)}`, true);
+        if (sd.mate && Math.random() < 0.2) {
+          T.toast(F, `${T.name(sd.mate)} just missed ${T.name(foes[Math.floor(Math.random() * foes.length)].id)}`, true);
+          if (MATE.a) { MATE.a.show(2); T.later(300, () => MATE.a.show(3)); T.later(700, () => MATE.a.show(1)); }
+        }
       }
-      foes.forEach(f => { if (f.up > 0) { f.up -= dt; if (f.up <= 0) f.el.classList.add('down'); } });
+      foes.forEach(f => { if (f.up > 0) { f.up -= dt; if (f.up <= 0) { f.el.classList.add('down'); if (f.a) f.a.show(Math.random() < 0.5 ? 0 : 1); } } });
       for (let i = balls.length - 1; i >= 0; i--) {
         const b = balls[i]; b.vy += 90 * dt; b.vx += (b.inc ? 0 : wind) * dt; b.x += b.vx * dt; b.y += b.vy * dt;
         b.el.style.left = `${b.x}%`; b.el.style.top = `${b.y}%`;
+        if (b.c) { b.t += dt; b.c.set(Math.floor(b.t * 12) % 3); }
         let gone = false;
-        if (!b.inc) foes.forEach(f => { if (!gone && f.up > 0 && Math.hypot(b.x - f.x, (b.y - 61) * 0.6) < 4.5) { gone = true; hits++; sc(); f.el.classList.add('hit'); f.up = 0.25; puff(b.x, b.y); T.toast(F, `${T.name(f.id)} is out!`, true); } });
-        if (b.inc && !gone && b.x < 16 && b.x > 9 && Math.abs(b.y - 60) < 7) { gone = true; puff(b.x, b.y); if (!down) { taken++; sc(); T.fx(F, 'flash'); T.fx(F, 'shake'); } else T.toast(F, 'Ducked!', true); }
+        if (!b.inc) foes.forEach(f => { if (!gone && f.up > 0 && Math.hypot(b.x - f.x, (b.y - 61) * 0.6) < 4.5) { gone = true; hits++; sc(); f.el.classList.add('hit'); if (f.a) f.a.show(5); f.up = 0.25; puff(b.x, b.y); T.toast(F, `${T.name(f.id)} is out!`, true); } });
+        if (b.inc && !gone && b.x < 16 && b.x > 9 && Math.abs(b.y - 60) < 7) { gone = true; puff(b.x, b.y); if (!down) { taken++; sc(); T.fx(F, 'flash'); T.fx(F, 'shake'); pose(5, 600); if (wallL) wallL.set(taken >= 4 ? 3 : taken >= 2 ? 2 : 0); } else T.toast(F, 'Ducked!', true); }
         if (!gone && (b.y > 78 || b.x > 104 || b.x < -4)) { gone = true; puff(b.x, Math.min(b.y, 78)); }
         if (gone) { b.el.remove(); balls.splice(i, 1); }
       }
@@ -285,7 +395,9 @@
       else L.push({ t: won == null ? 'Nobody keeps score in the end. Everybody is soaked.' /* NEW */ : won ? 'Five clean hits. The other fort surrenders by throwing a glove over the wall.' /* NEW */ : 'Five hits taken. Solar surrenders by lying down in the snow and refusing to get up.' /* NEW */ });
       if (m === 'haechan') L.push({ stand: { id: 'haechan', m: won ? 'smirk' : 'neutral' }, who: 'haechan', m: won ? 'smirk' : 'neutral', t: won ? 'Undefeated. I’m putting it on my resume.' : 'They had three people. We had me and you. So, morally, we won.' });
       else if (m) L.push({ stand: { id: m, m: 'happy' }, who: m, m: 'happy', t: won ? 'Dorm wins. Somebody tell the guesthouse. Loudly.' /* NEW */ : 'Their fort had a roof. That’s cheating. I’m filing a complaint.' /* NEW */ });
-      L.push({ stand: null }, T.cgLine('eqx-trip-snow-siege'), { t: 'Everyone goes in red-faced and soaked to the knees, and the lodge makes cocoa for twenty.' /* NEW */ }, T.cgLine(null));
+      // Kat's siege CG has Solar and Hanni against Junpei and Akihiko, Koromaru refereeing: shown when they all came
+      const cgOk = ['hanni', 'junpei', 'akihiko', 'koromaru'].every(T.came);
+      L.push({ stand: null }, cgOk ? T.cgLine('eqx-trip-snow-siege') : () => {}, { t: 'Everyone goes in red-faced and soaked to the knees, and the lodge makes cocoa for twenty.' /* NEW */ }, T.cgLine(null));
       T.scene(F, L, () => { hud.remove(); S.remove(); done({ won: !!won, grade: won ? (taken <= 1 ? 'A' : 'B') : 'C', hits, taken }); });
     }
   }
@@ -302,7 +414,7 @@
     id: 'snow', title: 'The ski weekend', place: 'The ski lodge', music: 'trip', bg: 'eqx-trip-snow-lodge-day',
     cal: { from: '1/9', to: '1/10', place: 'The ski lodge', slots: ['early', 'after', 'evening', 'late'], note: 'A long weekend at the Kirijo lodge in the mountains.' },
     cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
-    // missing pictures stand in for each other until cut (trips.js realBg)
+    // missing pictures stand in for each other until cut (trips.js realBg; both cut since art batch 225a)
     ph: { 'eqx-trip-snow-sled': 'eqx-trip-snow-lodge-day', 'eqx-trip-snow-whiteout': 'eqx-trip-snow-slope' },
     days: {
       '1/9': { early: 'depart', after: 'plan', evening: 'downhill', late: 'lodge' },

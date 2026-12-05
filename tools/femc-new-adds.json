@@ -74064,6 +74064,1280 @@
     "assets/femc/equinox/art/umbrella/index.js"
    ],
    "placement": "Equinox art 49C8: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-solar-walk.png",
+   "size": 1711299,
+   "sha256": "6825a02dd09d6af20d4c92c4b4d10676b00b2c17a10889ff4541ef6482e9ce34",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/solar-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/solar-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/solar-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/solar-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/solar-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/solar-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-solar-ski.png",
+   "size": 1945987,
+   "sha256": "919c71784cd4ad5dce05a0814e09153cb428178323d21085aca476a45dc7164c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/solar-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/solar-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/solar-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/solar-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/solar-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/solar-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-solar-siege.png",
+   "size": 1846705,
+   "sha256": "b8a9e1221cd160cb4097edbb155a2ea22dfaf15a9ef347e573500e73964b0632",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/solar-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/solar-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/solar-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/solar-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/solar-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/solar-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-haechan-walk.png",
+   "size": 1780622,
+   "sha256": "8c88eb5233c263480323f466f9d75e43f8e3bcecd6509231395714f757b86bc5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/haechan-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-haechan-ski.png",
+   "size": 1883338,
+   "sha256": "3569a22b030249596b3fc1db971f6fa85cdb965a9615a9c8d926707f0986dc65",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/haechan-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-haechan-siege.png",
+   "size": 1674239,
+   "sha256": "2be736dcb3cf26b9e521ab6dd9b8b2a0b0c68dbc618299636264715e763e504e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/haechan-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/haechan-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-jungwon-walk.png",
+   "size": 1805542,
+   "sha256": "d48ce2431a06ba225559ee76d14ae492dfbeff6089f335a217268696c8684141",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/jungwon-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-jungwon-ski.png",
+   "size": 1847076,
+   "sha256": "6c2d057ea651fef9479b66470f4643905a710a0bd50a16b1fe779bd195567c42",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/jungwon-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-jungwon-siege.png",
+   "size": 1645054,
+   "sha256": "95a7ebef49fa1a864e9219efad5eb33a315d9b39f3b5bf14dbc19e057eacd4f2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/jungwon-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/jungwon-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-minji-walk.png",
+   "size": 1910785,
+   "sha256": "091ebe2fa351781b537740db897eb687f74c6069ac0acc628fc9ba31330f92f1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/minji-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/minji-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/minji-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/minji-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/minji-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/minji-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-minji-ski.png",
+   "size": 1935679,
+   "sha256": "65348e3f9711438a059b71db95b045b730e7acabdc327a4a2ebf4f09500fb6c3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/minji-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/minji-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/minji-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/minji-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/minji-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/minji-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-minji-siege.png",
+   "size": 1761121,
+   "sha256": "d2a8e2755507f0584809035bc227a3cd94fd22b6557bb2555be0ce9d1386b687",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/minji-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/minji-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/minji-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/minji-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/minji-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/minji-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-jihoon-walk.png",
+   "size": 1784549,
+   "sha256": "8034f3d413008012e2854b34b677dcecab7484f09ce9d08d4b7946b4fe904914",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/jihoon-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-jihoon-ski.png",
+   "size": 1850749,
+   "sha256": "9358678330bef6ba4642fd4727a7cffc590ed7823356c97992fd992c0e5c3dea",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/jihoon-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-jihoon-siege.png",
+   "size": 1709037,
+   "sha256": "e03b321f59d3d51f98a1dad0a5d352b48e4d89bfa5739ae05d35c4811c73080a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/jihoon-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/jihoon-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-hanni-walk.png",
+   "size": 2200031,
+   "sha256": "9d35ee69845fbeafc3e78a80123f1b6e41c791e4f7c5338e6034ec3461d3913c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/hanni-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-hanni-ski.png",
+   "size": 1967782,
+   "sha256": "bc01ae9fa1eae3bf9d62f70ce219dddb1c8e92725c2b9398779f4ab6c9141692",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/hanni-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-hanni-siege.png",
+   "size": 1816805,
+   "sha256": "ab1aed2cf113135ec109be436189b1e64296418805f99f4b504c77caa6d93392",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/hanni-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/hanni-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-hyein-walk.png",
+   "size": 1951356,
+   "sha256": "ec12c6b9fb1aaac220b96f751aea4a135114565e43c5632d3c5a85474d087d8c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/hyein-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-hyein-ski.png",
+   "size": 2057764,
+   "sha256": "7e727fc51f696517fa267d7e305dd167a5c62533c98bfb7de7a5a9e3c853ff14",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/hyein-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-hyein-siege.png",
+   "size": 1894930,
+   "sha256": "a75541706c161c4fa76bf45d8fd82b09e50c736aecebe10eceb4586b41c47da5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/hyein-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/hyein-siege-5.webp"
+   ],
+   "placement": "ski.js snowball siege: the person behind the fort (scoop/pack at rest, wind-up, throw, duck, hit)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-yunjin-walk.png",
+   "size": 1819959,
+   "sha256": "bbfa0710b88a2260f837e2c97c680b1f9f76c93bf4238de3428a8c79a2686159",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/yunjin-walk-0.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-walk-1.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-walk-2.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-walk-3.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-walk-4.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-walk-5.webp"
+   ],
+   "placement": "ski.js: the planner walk-in (trips.js walkIn) and Solar's arrival off the bus"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-yunjin-ski.png",
+   "size": 1785523,
+   "sha256": "5a1fb14ef3c1d5928e4ed24087360b66796c9c8fe788ffeced004b5e9c1d0749",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/yunjin-ski-0.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-ski-1.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-ski-2.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-ski-3.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-ski-4.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-ski-5.webp"
+   ],
+   "placement": "ski.js downhill: Solar's skier (glide / tuck / turn / wipeout / stop)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-skikit.png",
+   "size": 1459944,
+   "sha256": "4b968979bd5c9911131f8bae432d95de653a5cf77c3d12634ce7f16a192c6dcd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/skikit-0.webp",
+    "assets/femc/equinox/art/trips/snow/skikit-1.webp",
+    "assets/femc/equinox/art/trips/snow/skikit-2.webp",
+    "assets/femc/equinox/art/trips/snow/skikit-3.webp",
+    "assets/femc/equinox/art/trips/snow/skikit-4.webp",
+    "assets/femc/equinox/art/trips/snow/skikit-5.webp"
+   ],
+   "placement": "ski.js arrival: cell 6 (crossed skis in the snow); cells 1-5 unused"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-gates.png",
+   "size": 1536203,
+   "sha256": "22814cf664546456e6448da75bc2f265565efeb339a1003999fc4c4e3cfbb946",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/gates-0.webp",
+    "assets/femc/equinox/art/trips/snow/gates-1.webp",
+    "assets/femc/equinox/art/trips/snow/gates-2.webp",
+    "assets/femc/equinox/art/trips/snow/gates-3.webp",
+    "assets/femc/equinox/art/trips/snow/gates-4.webp",
+    "assets/femc/equinox/art/trips/snow/gates-5.webp"
+   ],
+   "placement": "ski.js downhill: cell 1 halves as each gate flag; cells 4-6 pines and rock as trees; cells 2-3 unused"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-forts.png",
+   "size": 1523626,
+   "sha256": "9f3f7e5d5db6420809e20502eafbaa4d03585e989e3c9e8e8d33397222b20208",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/forts-0.webp",
+    "assets/femc/equinox/art/trips/snow/forts-1.webp",
+    "assets/femc/equinox/art/trips/snow/forts-2.webp",
+    "assets/femc/equinox/art/trips/snow/forts-3.webp",
+    "assets/femc/equinox/art/trips/snow/forts-4.webp",
+    "assets/femc/equinox/art/trips/snow/forts-5.webp"
+   ],
+   "placement": "ski.js siege: low wall (chipped, half fallen as hits are taken), tall wall, snowball pile, snowman by the referee"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-figure.png",
+   "size": 1623515,
+   "sha256": "2cec1118d41251306fc8467daab180f1af75fd1c77888cb3d9d35252ddc705be",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/figure-0.webp",
+    "assets/femc/equinox/art/trips/snow/figure-1.webp",
+    "assets/femc/equinox/art/trips/snow/figure-2.webp",
+    "assets/femc/equinox/art/trips/snow/figure-3.webp",
+    "assets/femc/equinox/art/trips/snow/figure-4.webp",
+    "assets/femc/equinox/art/trips/snow/figure-5.webp"
+   ],
+   "placement": "ski.js downhill (rare): the figure in red at each gate, fading as she passes"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-fx-snowball.png",
+   "size": 1422302,
+   "sha256": "ad2e0ba74a8f91502dd23b178793f40a2efd539c7853b3cc3f325163604ddbcc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/fx-snowball-0.webp",
+    "assets/femc/equinox/art/trips/snow/fx-snowball-1.webp",
+    "assets/femc/equinox/art/trips/snow/fx-snowball-2.webp",
+    "assets/femc/equinox/art/trips/snow/fx-snowball-3.webp",
+    "assets/femc/equinox/art/trips/snow/fx-snowball-4.webp",
+    "assets/femc/equinox/art/trips/snow/fx-snowball-5.webp"
+   ],
+   "placement": "ski.js siege: flying snowballs (cells 1-3) and bursts (cells 4-6)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-fx-spray.png",
+   "size": 1868908,
+   "sha256": "1a8bbd3aec367450cdfb4a390b9fc6f5fd9765f4fdb1fcae1bf29605ee9bfae3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/fx-spray-0.webp",
+    "assets/femc/equinox/art/trips/snow/fx-spray-1.webp",
+    "assets/femc/equinox/art/trips/snow/fx-spray-2.webp",
+    "assets/femc/equinox/art/trips/snow/fx-spray-3.webp",
+    "assets/femc/equinox/art/trips/snow/fx-spray-4.webp",
+    "assets/femc/equinox/art/trips/snow/fx-spray-5.webp"
+   ],
+   "placement": "ski.js downhill: a turn's spray (cells 1-3), the whiteout gusts (cells 4-6)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-whiteout.png",
+   "size": 2287822,
+   "sha256": "ebf17d7c17d060f001b485d04233702d07110c93105023b520dc3befd023f81b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-whiteout.webp"
+   ],
+   "placement": "ski.js downhill rare ending background (no wash, redart)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-sled.png",
+   "size": 3004205,
+   "sha256": "041d3abfbff8afb7706e17cf8b3c4f60d1b860b42e0e62037521f7eaff595aea",
+   "status": "integrated",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-sled.webp"
+   ],
+   "placement": "ski.js planner: Sledding hill (was lodge-day stand-in)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-fire-jihoon.png",
+   "size": 2840711,
+   "sha256": "a92381d06593170adafe52b607eb4c5c3e904f93dcdde5e9e1585e08f4ae1db9",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-fire-jihoon.webp"
+   ],
+   "placement": "ski.js lodge: Jihoon fire pick"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-fire-mitsuru.png",
+   "size": 2352508,
+   "sha256": "a9669f13e36a8fe942f0f1ceaf8f27db8b98e57fb3bd985aab955d8aff243a84",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-fire-mitsuru.webp"
+   ],
+   "placement": "ski.js lodge: Mitsuru fire pick"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-siege.png",
+   "size": 2997929,
+   "sha256": "015af521701712e474df710d8f94c8cf0ddacc834f9034f532d62fed157f21e8",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-siege.webp"
+   ],
+   "placement": "ski.js siege end (when Hanni, Junpei, Akihiko, Koromaru came)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-lesson.png",
+   "size": 2944467,
+   "sha256": "e56a5c0b15d280d02f8e21fa351808471eaa9ba0a886d91e231d328d9b749938",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-lesson.webp"
+   ],
+   "placement": "ski.js planner: Ski lesson with Haechan / Jungwon / Hyein / Junpei"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-liftride.png",
+   "size": 2653746,
+   "sha256": "2c1416a0fdc0676d9761196457fd2844d083f775fe0cab26ede1103bb77f7617",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-liftride.webp"
+   ],
+   "placement": "ski.js planner: The top lift with Akihiko / Minji"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-figure.png",
+   "size": 2379609,
+   "sha256": "84a9c53d0a264f4325ad06d57fc5e99e1e0ac8ee6c54ebd72d44f5787f689721",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-figure.webp"
+   ],
+   "placement": "ski.js downhill rare ending"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-snow-liftnight.png",
+   "size": 2374114,
+   "sha256": "fba8b3296436c92b83a74ef177603e4cec0f5c9c9c282b966545c07f3ec5b094",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-liftnight.webp"
+   ],
+   "placement": "ski.js lodge rare 2 a.m. chairlift"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-school-vending-friends.png",
+   "size": 2480268,
+   "sha256": "f68fdc40a6a28bc817d9cf0cf178152e968e9775431d14a143c317cf0738c43a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-school-vending-friends.webp"
+   ],
+   "placement": "school.js 1 a.m. pick Hanni / Yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-school-count.png",
+   "size": 2105376,
+   "sha256": "cf2816c7ad84fa5374e65b210d92a29c5a79c32dfe61962ca0ac9b78b31cc188",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-school-count.webp"
+   ],
+   "placement": "school.js rare teacher-count line (was room-seventh bg)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-beach-dusk-friends.png",
+   "size": 2839740,
+   "sha256": "96c0d53ec86d2309a72774d75c2da28cd172be71d4dee92ff51b92e051af35e1",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-beach-dusk-friends.webp"
+   ],
+   "placement": "beach.js sparkler pick Hanni / Yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-beach-ankledeep-cg.png",
+   "size": 2148313,
+   "sha256": "25d30935f1fd7079b5e7f21dd3d3aa8c6dfeb1984f027937f605a45fd6988228",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-beach-ankledeep-cg.webp"
+   ],
+   "placement": "beach.js rare watermelon split (was ankledeep bg)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-trip-onsen-hut-friends.png",
+   "size": 2536649,
+   "sha256": "bd3b2854a87a8de49b4363e12ed8ac1180fa7e8f43b67e82c14b34cfbb352195",
+   "status": "integrated",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-hut-friends.webp"
+   ],
+   "placement": "onsen.js snow-hut pick Hanni (Akihiko no longer mapped to it)"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-trip-snow-yunjin-siege.png",
+   "size": 1606406,
+   "sha256": "b16bae1258607a0b3d5d99f2d23c40f2ed191b43200d4911f389a35a59785af2",
+   "status": "skipped (wrong drawing: a second copy of her inn sheet; SKIP in tools/equinox-trip.py)",
+   "destination": null,
+   "outputs": [],
+   "placement": "none: Yunjin keeps her face circle in the siege"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-jihoon-door.png",
+   "size": 2048817,
+   "sha256": "6ea4e9952c75e74bafd5b48d161c1055b40692f892f36c5b30cedbcfaf7aec45",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jihoon-door-0.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-door-1.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-door-2.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-door-3.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-door-4.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-door-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with jihoon"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hanni-stand.png",
+   "size": 2136237,
+   "sha256": "3670ffd5f213474b4f4dd6686fe28db7021de5cead5f814268edfab49124ea30",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hanni-stand-0.webp",
+    "assets/femc/equinox/art/umbrella/hanni-stand-1.webp",
+    "assets/femc/equinox/art/umbrella/hanni-stand-2.webp",
+    "assets/femc/equinox/art/umbrella/hanni-stand-3.webp",
+    "assets/femc/equinox/art/umbrella/hanni-stand-4.webp",
+    "assets/femc/equinox/art/umbrella/hanni-stand-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hanni"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hanni-gust.png",
+   "size": 2250604,
+   "sha256": "81cbf8f8097f9f7b9b1be554b130f66cda96b1dc00022be9e4c7744aac32d6a7",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hanni-gust-0.webp",
+    "assets/femc/equinox/art/umbrella/hanni-gust-1.webp",
+    "assets/femc/equinox/art/umbrella/hanni-gust-2.webp",
+    "assets/femc/equinox/art/umbrella/hanni-gust-3.webp",
+    "assets/femc/equinox/art/umbrella/hanni-gust-4.webp",
+    "assets/femc/equinox/art/umbrella/hanni-gust-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hanni"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hanni-splash.png",
+   "size": 2153404,
+   "sha256": "9cea49199c34c87c203779c65f79e19d202e84a6b222386b800cb73aa2ed300a",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hanni-splash-0.webp",
+    "assets/femc/equinox/art/umbrella/hanni-splash-1.webp",
+    "assets/femc/equinox/art/umbrella/hanni-splash-2.webp",
+    "assets/femc/equinox/art/umbrella/hanni-splash-3.webp",
+    "assets/femc/equinox/art/umbrella/hanni-splash-4.webp",
+    "assets/femc/equinox/art/umbrella/hanni-splash-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hanni"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hanni-door.png",
+   "size": 2208316,
+   "sha256": "af223b96ebca13f71c359481390594b58d8c3bd60752460e74a23380ff6f0484",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hanni-door-0.webp",
+    "assets/femc/equinox/art/umbrella/hanni-door-1.webp",
+    "assets/femc/equinox/art/umbrella/hanni-door-2.webp",
+    "assets/femc/equinox/art/umbrella/hanni-door-3.webp",
+    "assets/femc/equinox/art/umbrella/hanni-door-4.webp",
+    "assets/femc/equinox/art/umbrella/hanni-door-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hanni"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hyein-stand.png",
+   "size": 2077854,
+   "sha256": "a1350590ebe3d27b732614902ba815e6ecddf703cab6b5e2a4a9e148f9443b28",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hyein-stand-0.webp",
+    "assets/femc/equinox/art/umbrella/hyein-stand-1.webp",
+    "assets/femc/equinox/art/umbrella/hyein-stand-2.webp",
+    "assets/femc/equinox/art/umbrella/hyein-stand-3.webp",
+    "assets/femc/equinox/art/umbrella/hyein-stand-4.webp",
+    "assets/femc/equinox/art/umbrella/hyein-stand-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hyein"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hyein-gust.png",
+   "size": 2244277,
+   "sha256": "5c7cdd8d3854d2b4d2f4415f5e131d46d01c9e022b71b8cdaba23f15c04a2056",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hyein-gust-0.webp",
+    "assets/femc/equinox/art/umbrella/hyein-gust-1.webp",
+    "assets/femc/equinox/art/umbrella/hyein-gust-2.webp",
+    "assets/femc/equinox/art/umbrella/hyein-gust-3.webp",
+    "assets/femc/equinox/art/umbrella/hyein-gust-4.webp",
+    "assets/femc/equinox/art/umbrella/hyein-gust-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hyein"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hyein-splash.png",
+   "size": 2132250,
+   "sha256": "c207830da2b252654e93544f145b8aec4ebd1941145f7c486031d8ab49584908",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hyein-splash-0.webp",
+    "assets/femc/equinox/art/umbrella/hyein-splash-1.webp",
+    "assets/femc/equinox/art/umbrella/hyein-splash-2.webp",
+    "assets/femc/equinox/art/umbrella/hyein-splash-3.webp",
+    "assets/femc/equinox/art/umbrella/hyein-splash-4.webp",
+    "assets/femc/equinox/art/umbrella/hyein-splash-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hyein"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-hyein-door.png",
+   "size": 2181957,
+   "sha256": "21c0391e0c46eccbc1e97a14e61914148d12d64a7dc65f7905e5337e9571bef9",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/hyein-door-0.webp",
+    "assets/femc/equinox/art/umbrella/hyein-door-1.webp",
+    "assets/femc/equinox/art/umbrella/hyein-door-2.webp",
+    "assets/femc/equinox/art/umbrella/hyein-door-3.webp",
+    "assets/femc/equinox/art/umbrella/hyein-door-4.webp",
+    "assets/femc/equinox/art/umbrella/hyein-door-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with hyein"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-yunjin-walk-a.png",
+   "size": 1476608,
+   "sha256": "4178eccbede078a431622ef7e16fcdca92a8d0f810c5ef3459595888e8d88c99",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/yunjin-walk-a-0.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-a-1.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-a-2.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-a-3.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-a-4.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-a-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-yunjin-walk-b.png",
+   "size": 1241595,
+   "sha256": "c72bf639174393ec8fa229648f8e7bebaf540b277b6682d5294341df0e0252c5",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/yunjin-walk-b-0.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-b-1.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-b-2.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-b-3.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-b-4.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-walk-b-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-yunjin-stand.png",
+   "size": 1248042,
+   "sha256": "6d23d7e3c86cfef684ec0ce466153da162244cf6b1912a6b5a6e704d1befbf3d",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/yunjin-stand-0.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-stand-1.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-stand-2.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-stand-3.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-stand-4.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-stand-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-yunjin-gust.png",
+   "size": 1800767,
+   "sha256": "ece6a44016857d36bb97651034771f7354350777699fbafddc6308869102ef35",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/yunjin-gust-0.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-gust-1.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-gust-2.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-gust-3.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-gust-4.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-gust-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-yunjin-splash.png",
+   "size": 1523508,
+   "sha256": "2d09e9ef26b91b9dfeb1105ea60c9a98c9445b5d9699d6284da8c5347de8898f",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/yunjin-splash-0.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-splash-1.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-splash-2.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-splash-3.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-splash-4.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-splash-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-yunjin-door.png",
+   "size": 1239940,
+   "sha256": "dc4da3bfd4a576e6057d3ce4364762416bed25f225c1f779acdf4215ab9de66a",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/yunjin-door-0.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-door-1.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-door-2.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-door-3.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-door-4.webp",
+    "assets/femc/equinox/art/umbrella/yunjin-door-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): the walk with yunjin"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-prop-jacket-jungwon.png",
+   "size": 1646151,
+   "sha256": "b93056ea0cbb9e8b8992f64f08b424400a1c3ac641fcfc194e2883a9bdce7855",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/prop-jacket-jungwon-0.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jungwon-1.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jungwon-2.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jungwon-3.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jungwon-4.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jungwon-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): props gallery"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-prop-jacket-minji.png",
+   "size": 1732130,
+   "sha256": "17d79b31fc4ae45002d624c4e2b9639a6a65c7315edd98813bdc413720d1be13",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/prop-jacket-minji-0.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-minji-1.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-minji-2.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-minji-3.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-minji-4.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-minji-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): props gallery"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eq-umb-prop-jacket-jihoon.png",
+   "size": 1645940,
+   "sha256": "d05544fc6fa426d828eaf093d60921cb1ec52a7a7386d8b643e7f59c897b8158",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/prop-jacket-jihoon-0.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jihoon-1.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jihoon-2.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jihoon-3.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jihoon-4.webp",
+    "assets/femc/equinox/art/umbrella/prop-jacket-jihoon-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): props gallery"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-haechan.png",
+   "size": 1952802,
+   "sha256": "368b6add23b38511492a0999999ef928b2762796dd08e2d1775c2489b02eabaf",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-haechan.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-jungwon.png",
+   "size": 1635260,
+   "sha256": "7245459a8d750859b0627b3854294d1f99c373423daa07ad82e38b4c42f2fbcc",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-jungwon.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-minji.png",
+   "size": 1827251,
+   "sha256": "03dc8709afd6979dafe7ec6b9c5398c894fd909420f834edcb235734e0424949",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-minji.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-jihoon.png",
+   "size": 1878829,
+   "sha256": "e940bbc31cd9333d75eb67a42fe6bc6c813e00444acba8affdd101124c7d9a16",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-jihoon.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-hanni.png",
+   "size": 2538022,
+   "sha256": "3b6ae18d7582ef64592a1c290a7f7c140f66c7d4f0b4ccda7eccd984801b6d2d",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-hanni.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-hyein.png",
+   "size": 2348212,
+   "sha256": "75df1e8e26960562fbe4accfae74b903b26ddb8419eca6a6a541e65842a8e4ac",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-hyein.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-yunjin.png",
+   "size": 2245818,
+   "sha256": "b62e64947e0c17aec5029427559a8a504ce9ef28f2114de1af1e1037f2868ab3",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/umbrella/",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/text-yunjin.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "mockups/equinox-ideas/umbrella-walk.html (demo only; the walk is not built): end card (the text that night) and the gallery tab"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-glove-scar-burn.png",
+   "size": 2637276,
+   "sha256": "3d4672d233efd196e6d39035c634b70237e29f54f6d9df93f11e80e8ec748016",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-burn-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-glove-scar-bolt.png",
+   "size": 2636948,
+   "sha256": "91ae674d7ebc2b92468b1bf786d32b1734db21565fa25dae0ffd9d3c35c83c4f",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-scar-bolt-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-mask-scar-crack.png",
+   "size": 1821183,
+   "sha256": "1f3b79ac18e6dd0787700ce924684117873cf09a97deaedba584376cf2e04070",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-crack-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-mask-scar-frost.png",
+   "size": 1966689,
+   "sha256": "ecddf97bff0fa65c526b9fd7445d9d43caa5962b4bbe95f0f81206ec4a6b07f2",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-scar-frost-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-net-scar-cut.png",
+   "size": 2324911,
+   "sha256": "52bcc43bbe6b37887f27e2816d9c2d13cb32d8fd17c3e59a9cc8e82dea4faa11",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-net-scar-cut-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-uniform-scar-holes.png",
+   "size": 2023094,
+   "sha256": "4bfa7b400f63ef47b4ceeacf335ab3355366c9584309cbf717d120ed24a446e8",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-uniform-scar-holes-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-audience-scar-burn.png",
+   "size": 2406467,
+   "sha256": "0912c6f2f738047b0593e4c4eb524807b9890b6bb6f0540d895eed4517cbb2c7",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-audience-scar-burn-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meetings 2-3, that scar); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-glove-grown.png",
+   "size": 2973081,
+   "sha256": "6241ee9ba7873c99853df23b974d128e4ee87c19c3c374bcf486da7a37baf263",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-glove-grown-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meeting 4); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-worn-mask-grown.png",
+   "size": 2118594,
+   "sha256": "8dcdd95bdcf55d7a841339e831186e24f1f511854cbdd98dfcab023775c13612",
+   "status": "converted",
+   "destination": "assets/femc/battle/art/shadows/",
+   "outputs": [
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown-pose-0.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown-pose-1.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown-pose-2.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown-pose-3.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown-pose-4.webp",
+    "assets/femc/battle/art/shadows/eqx-worn-mask-grown-pose-5.webp",
+    "assets/femc/battle/art/shadows/index.js"
+   ],
+   "placement": "in game: equinox/battle/grudge.js define() uses it for a grudge Worn of that kind (meeting 4); no CSS overlay over it"
+  },
+  {
+   "batch": 225,
+   "source": "/Users/katarinagrande/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-grudge-scars.png",
+   "size": 2026066,
+   "sha256": "86189e4af2054ba1de4e603049c15c9ce228e3528def4f4d277ecadb7126e98c",
+   "status": "converted",
+   "destination": "assets/femc/equinox/art/grudge/",
+   "outputs": [
+    "assets/femc/equinox/art/grudge/scar-burn.webp",
+    "assets/femc/equinox/art/grudge/scar-frost.webp",
+    "assets/femc/equinox/art/grudge/scar-bolt.webp",
+    "assets/femc/equinox/art/grudge/scar-cut.webp",
+    "assets/femc/equinox/art/grudge/scar-crack.webp",
+    "assets/femc/equinox/art/grudge/scar-holes.webp"
+   ],
+   "placement": "in game: grudge.js dress() lays the decal over a scarred Worn with no scarred sheet (and the Marked copies), masked to its picture, in place of the CSS scar"
   }
  ],
  "batch1Validation": {
@@ -75763,5 +77037,15 @@
    "jsc on every JS touched; tools/femc-check-scenes.py OK"
   ],
   "notes": "Album (eqx-*-wrong) built the same day: assets/femc/equinox/album.js; breakfast wrong-2 held behind ALLOW_KOROMARU_SMILE=false."
+ },
+ "batch225Validation": {
+  "date": "2026-12-04",
+  "sources": 79,
+  "checks": [
+   "contact sheets: ski sheets beside school/inn walks (head-to-heel within 1-2%), umbrella pairs beside walk A, Worn sheets",
+   "umbrella ROW_EVEN for four door sheets, PIN_FIX for Hanni/Hyein/Yunjin gusts and Yunjin walk B",
+   "jsc on every JS touched; tools/femc-check-scenes.py OK"
+  ],
+  "notes": "Yunjin's snow siege still the wrong drawing (SKIP). Umbrella art demo-only (walk not built; only the 13 CGs left). eq-fm-red-moon.webp briefly emptied by an accidental equinox-ideas.py run and restored from git."
  }
 }

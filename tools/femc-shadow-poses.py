@@ -430,6 +430,12 @@ for _n in ('worn-mask worn-glove worn-audience worn-net worn-uniform worn-pilgri
 for _n in ('eqx-boss-knock eqx-boss-first-hill eqx-boss-second-hill eqx-boss-third-hill eqx-boss-long-table eqx-boss-equinox '
   'eqx-boss-hill eqx-boss-tree eqx-boss-red-moon eqx-boss-sower eqx-boss-rotten-rope climb-horangi').split():
  ALPHA_GRIDS[f'{_n}-p2.png']={'slug':_n+'-p2','static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# The one that got away (EQUINOX-ART-TODO 54A-I, art batch 225b, Dec 4 2026): the scarred and grown Worn, same 3x2 BOSS_STATES
+# sheets, saved loose at the top of Equinox/ (sources not moved). eqx-worn-<kind>-scar-<scar>.png / -grown.png -> the same slug;
+# equinox/battle/grudge.js picks <img>-scar-<scar> (meetings 2-3) or <img>-grown (meeting 4) by name. New ids only.
+for _n in ('worn-glove-scar-burn worn-glove-scar-bolt worn-mask-scar-crack worn-mask-scar-frost worn-net-scar-cut '
+  'worn-uniform-scar-holes worn-audience-scar-burn worn-glove-grown worn-mask-grown').split():
+ ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Equinox's reflection Shadows (EQUINOX-ART-TODO 34 / 35, manifest batch 184, Nov 23 2026): eq-reflection-<fighter id>.png ->
 # eqx-reflection-<id>, eq-returned-<id>.png -> eqx-returned-<id>, same 3x2 BOSS_STATES sheets, kept in Equinox/equinox portraits:sheets/ (Kat, Nov 24).
 # Drawn mirror-reversed on purpose: never flip them in code. Wired in equinox/battle/well.js "Reflection rooms".

@@ -14,9 +14,8 @@
    Art in use (EQX_TRIPS.beach): every background (prints and ankledeep for the rare), every sheet (walk, idle, volley, melon),
    the beach kit, volleyball, watermelon, sparkler, splash and prints effects, the blindfold, title card and badges; CGs
    beachhouse-cg, pier-cg, volleyball, watermelon, dusk-haechan, dusk-jungwon, dusk-minji, dusk-jihoon (art batch 223b, Dec 4:
-   Jihoon is a sparkler pick now, with NEW lines). Placeholders until cut:
-     dusk-friends (Hanni, Yunjin)  -> the two of them crouched with their sparklers (the demo's sheets)
-     ankledeep-cg (rare)           -> the ankle-deep background, as the demo
+   Jihoon is a sparkler pick now, with NEW lines); (art batch 225a, Dec 4) dusk-friends (Hanni or Yunjin) and the rare
+   ankledeep-cg. No placeholders left.
    Junpei and Akihiko (the other side of the net) stay the demo's drawn stand-ins: S.E.E.S. have no beach sheets.
    New lines (not in the demo) are marked NEW. */
 (function () {

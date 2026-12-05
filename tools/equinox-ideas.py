@@ -24,6 +24,10 @@ OUT
   idea 20, the full-moon cards -> assets/femc/equinox/art/fullmoon/
     45T eq-fm-moon.png, 45U eq-fm-<slug>.png -> same names .webp (q92 alpha, native); index.js EQX_FULLMOON (which exist, by op id)
   45S eqx-guesthouse-laundry-night.png  -> assets/femc/bg/eqx-guesthouse-laundry-night.webp (RGB q86 method 6, native)
+  python3 tools/equinox-ideas.py grudge   (art batch 225b, Dec 4 2026) only EQUINOX-ART-TODO 54J eqx-grudge-scars.png (3 x 2 decals:
+                                         burn, frost, bolt, cut, crack, holes) -> assets/femc/equinox/art/grudge/scar-<name>.webp: each
+                                         cell cut at the emptiest lines, cleaned (clean_fx), trimmed, q90 alpha, native size. The names
+                                         are grudge.js's scar classes; it lays them over a scarred Worn that has no scarred sheet.
 
 Transparent sheets: alpha <= 8 (an invisible haze) is cleared and small faint specks (under 400 px, never above alpha 96) dropped
 (equinox-trip.py's clean_fx: the splashes' dry-brush edges fade out on purpose, so nothing faint that belongs to the painting
@@ -140,6 +144,22 @@ def fullmoon(one, srcs, pv):
     return made
 
 
+GRUDGE = ART / 'grudge'
+SCARS = ['burn', 'frost', 'bolt', 'cut', 'crack', 'holes']   # 54J's cell order = grudge.js SCAR[..].cls
+
+
+def grudge(one, srcs, pv):
+    """54J: the six scar decals, one file each (grudge.js dress() uses them in place of its CSS scars)"""
+    if not one('eqx-grudge-scars.png'): return []
+    GRUDGE.mkdir(parents=True, exist_ok=True); made, ims = [], []
+    for (c, o, r), name in zip(ew.grid(Image.open(srcs['eqx-grudge-scars.png']).convert('RGBA')), SCARS):
+        c = clean_fx(c, f'eqx-grudge-scars.png {name}'); b = ew.trim_box(c); c = c.crop(b) if b else c
+        p = GRUDGE / f'scar-{name}.webp'; c.save(p, 'WEBP', quality=90, method=6); made.append(p); ims.append(c)
+        print(f'scar {name}: {c.width}x{c.height}')
+    if pv: sheet(pv / 'grudge-scars.png', ims, (240, 240), (96, 96, 106))
+    return made
+
+
 def main():
     pv = None
     if '--preview' in sys.argv: pv = Path(sys.argv[sys.argv.index('--preview') + 1]); pv.mkdir(parents=True, exist_ok=True)
@@ -148,6 +168,12 @@ def main():
         p = ew.src_one(name)
         if p: srcs[name] = p
         return p
+    if 'grudge' in sys.argv[1:]:
+        made += grudge(one, srcs, pv)
+        print(f'{len(made)} files written')
+        for n, s in srcs.items(): print('  src', s.relative_to(ew.SRC))
+        print('cleaned (alpha <= 8 haze / faint specks, % of the picture):', CLEANED or 'none')
+        return
     if 'fullmoon' in sys.argv[1:]:
         made += fullmoon(one, srcs, pv)
         print(f'{len(made)} files written')
@@ -182,6 +208,7 @@ def main():
             f'window.EQX_LATENIGHT = {json.dumps(late, indent=1)};\n')
         made.append(LATE / 'index.js')
     made += fullmoon(one, srcs, pv)
+    made += grudge(one, srcs, pv)
     if one('eqx-guesthouse-laundry-night.png'): made.append(rgb(srcs['eqx-guesthouse-laundry-night.png'], BG / 'eqx-guesthouse-laundry-night.webp'))
     print(f'{len(made)} files written')
     for n, s in srcs.items(): print('  src', s.relative_to(ew.SRC))

@@ -13,8 +13,8 @@
      chance to be it. Its group is replaced by the grudge (meeting 3 A: the grudge and two Marked copies of its kind). Each time:
      a new name (from the scar: element, or the weapon for a plain Attack), bigger on the field (`h` × GROW), harder (level +3 / +5
      / +8 over the fight it replaced, HP × 1.8 / 2.4 / 5; meeting 4 acts twice a turn), its scar drawn over the existing Shadow art (CSS; a scarred picture
-     `<img>-scar-<scar>` in FEMC_SHADOW_ART is used instead once it exists, and `<img>-grown` for meeting 4;
-     EQUINOX-ART-TODO 54), a notice ("It remembers Haechan.") with a party line.
+     `<img>-scar-<scar>` in FEMC_SHADOW_ART is used instead once it exists, and `<img>-grown` for meeting 4, with no overlay;
+     EQUINOX-ART-TODO 54; without one, Kat's scar decal (54J) replaces the drawn scar: see "scar decals" below), a notice ("It remembers Haechan.") with a party line.
      Insta-kill immune (unit.boss), never skipped as an easy fight. Meetings 2 and 3 it runs at 35% HP (nothing can kill it first:
      endure, quietly); meeting 4 it doesn't run: beat it and it gets its own page in Fuuka's notes (H: "Got away: <name>"), with
      where it was first met, who scarred it, every name and every meeting. Escaping from it: meetings 2-3 it moves on all the same;
@@ -194,6 +194,8 @@
 .eqg-scar.s-holes { background: radial-gradient(circle at 34% 44%, rgba(0, 0, 0, .95) 0 3%, rgba(60, 0, 8, .6) 3.6%, transparent 4.4%), radial-gradient(circle at 58% 56%, rgba(0, 0, 0, .95) 0 2.6%, rgba(60, 0, 8, .6) 3.2%, transparent 4%), radial-gradient(circle at 47% 30%, rgba(0, 0, 0, .95) 0 2.2%, rgba(60, 0, 8, .6) 2.8%, transparent 3.4%), radial-gradient(circle at 62% 72%, rgba(0, 0, 0, .9) 0 2.8%, rgba(60, 0, 8, .6) 3.4%, transparent 4.2%); }
 .eqg-scar.s-bleach { background: linear-gradient(90deg, rgba(255, 252, 240, .9), rgba(255, 250, 235, .45) 40%, transparent 58%); }
 .eqg-scar.s-stain { background: radial-gradient(28% 22% at 44% 52%, rgba(6, 0, 4, .95), rgba(30, 0, 8, .6) 50%, transparent 72%), radial-gradient(12% 30% at 52% 72%, rgba(10, 0, 4, .85), transparent 72%), radial-gradient(10% 8% at 36% 34%, rgba(6, 0, 4, .8), transparent 72%); }
+.eqg-scar.art { background: var(--d) 50% 46% / 58% auto no-repeat; }
+.eqg-scar.art svg, .eqg-scar.art::after { display: none; }
 .bt-enemy.eqx-grudge-copy .eqg-scar { opacity: .7; filter: saturate(.6); }
 @keyframes eqg-ember { 50% { opacity: .35; } }
 .eqg-note { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); z-index: 60; width: min(560px, calc(100% - 32px)); pointer-events: none;
@@ -219,6 +221,18 @@
     crack: '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 14 L46 30 L54 40 L47 52 L55 64 L49 80 M54 40 L64 44 L70 54 M47 52 L36 56 L32 66"/></svg>'
   };
 
+  /* ── Kat's scar decals (EQUINOX-ART-TODO 54J, art batch 225b, Dec 4 2026; tools/equinox-ideas.py grudge): one picture per scar
+     class, laid over the Shadow's own picture (masked to it like the CSS scars) in place of the drawn scar once it has loaded.
+     bleach and stain have no decal and stay drawn; a decal that fails to load leaves the drawn scar. A grudge drawn with its own
+     scarred or grown sheet (54A-I, `<img>-scar-<scar>` / `<img>-grown`) gets no overlay at all: the scar is in the picture. ── */
+  const DECAL_DIR = 'assets/femc/equinox/art/grudge/scar-', DECAL_V = '?v=1', DECALS = ['burn', 'frost', 'bolt', 'cut', 'crack', 'holes'], decal = {};
+  function decalFor(cls) {
+    if (!DECALS.includes(cls)) return null;
+    if (!decal[cls]) { const im = new Image(); im.decoding = 'async'; im.src = DECAL_DIR + cls + '.webp' + DECAL_V; decal[cls] = im; }
+    return decal[cls];
+  }
+  const ownArt = d => !!(d && d.img && /-(scar-[a-z]+|grown)$/.test(d.img) && (W.FEMC_SHADOW_ART || {})[d.img]);
+
   /* ── Marking the grudge on the field (battle.js draws the enemy; this adds the scar the moment it's there) ── */
   let live = null; // this fight: { B, plan, g, mt, u, copies, ... }
   const speed = () => { try { return (FB() && FB().speed()) || 1; } catch (e) { return 1; } };
@@ -229,8 +243,15 @@
     el.dataset.eqg = '1';
     if (!copy) el.classList.add('gm' + live.mt);
     const sh = el.querySelector('.sh'), img = sh && sh.querySelector('img'); if (!sh) return;
+    if (!copy && ownArt(E[u.kind])) return;   // its scarred / grown sheet already shows it
     const s = scarOf(live.g.el), i = document.createElement('i');
     i.className = 'eqg-scar s-' + s.cls; i.setAttribute('aria-hidden', 'true'); i.innerHTML = SVG[s.cls] || '';
+    const dc = img && decalFor(s.cls);
+    if (dc) {
+      i.style.setProperty('--d', `url("${dc.src}")`);
+      const on = () => i.classList.add('art');
+      if (dc.complete && dc.naturalWidth) on(); else dc.addEventListener('load', on, { once: true });
+    }
     const mask = () => { if (img) i.style.setProperty('--m', `url("${img.currentSrc || img.src}")`); };
     mask(); sh.appendChild(i);
     if (img) new MutationObserver(mask).observe(img, { attributes: true, attributeFilter: ['src'] }); // pose frames
