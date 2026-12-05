@@ -369,7 +369,9 @@
       setTimeout(api.sync, 0);
       return result;
     };
-    const busy = () => [...others].some(a => !a.paused) || !!document.querySelector('dialog.world-entrance[open], .femc-intro');
+    // Equinox has its own music everywhere (life sim, the Well, menus): FEMC mode's songs never play inside it (Dec 5 2026).
+    const inEquinox = () => { try { if (/equinox/i.test(location.pathname) || (window.parent !== window && /equinox/i.test(window.parent.location.pathname))) return true; const c = window.FEMC_GAME_CONFIG || (window.parent !== window && window.parent.FEMC_GAME_CONFIG); return !!c && c.id === 'equinox'; } catch (e) { return false; } };
+    const busy = () => inEquinox() || [...others].some(a => !a.paused) || !!document.querySelector('dialog.world-entrance[open], .femc-intro');
     function fade(to, done) {
       clearInterval(fadeTimer);
       fadeTimer = setInterval(() => {
