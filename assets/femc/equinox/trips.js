@@ -1,9 +1,10 @@
 /* Persona 3: Equinox · trips and special events (Dec 2 2026; Kat's approved demos 102-109, mockups/equinox-ideas/trip-*.html;
    EQUINOX-ART-WIRING 56, EQUINOX-TECH "Trips: school, beach, inn"). Built now: the school trip (102), the beach (103) and the
    hot-spring inn (104), from their demos; Dec 4: the ski weekend (105, data/trips/ski.js; the only change here was scrollSrc /
-   layerSrc for its downhill run and snowball field); Dec 4: lake camp (106, data/trips/camp.js, art batches 226-227). The other three
-   (lanterns, sports, bells) wait for their art: each is one more data file
-   (assets/femc/equinox/data/trips/<trip>.js).
+   layerSrc for its downhill run and snowball field); Dec 4: lake camp (106, data/trips/camp.js, art batches 226-227); Dec 6: lantern night (107, data/trips/lanterns.js,
+   art batch 228), split in two: the 8/16 afternoon (`lanterns`) and the river fireworks night on 8/22 (`fireworks`, which
+   draws on lantern night's art through the data's `art: 'lanterns'`). The other two (sports, bells) wait for their art: each
+   is one more data file (assets/femc/equinox/data/trips/<trip>.js).
 
    Loads only on femc-equinox-game.html, after the data files and core.js, before game/ui.js (its first run() must see the
    trip days). No engine file changed:
@@ -160,9 +161,11 @@
   function makeCtx(F, T, s) {
     const g = G(), base = g.base || '';
     let gen = 0, TM = [];
-    const IX = W.EQX_TRIPS || {}, TX = IX[T.id] || {}, PPL = TX.people || {}, PR = TX.props || {}, UI = TX.ui || {}, FIG = IX.fig || 493;
-    const ART = `${base}assets/femc/equinox/art/trips/${T.id}/`, BGP = `${base}assets/femc/bg/`, CGP = `${base}assets/femc/cg/`;
-    const listed = (k, n) => !/^eqx-trip-/.test(n) || !Array.isArray(TX[k]) || TX[k].includes(n.replace(`eqx-trip-${T.id}-`, ''));
+    /* NEW (Dec 6): a data file's `art` names whose art it uses (the fireworks night uses lantern night's, eqx-trip-lanterns-*) */
+    const AID = T.art || T.id;
+    const IX = W.EQX_TRIPS || {}, TX = IX[AID] || {}, PPL = TX.people || {}, PR = TX.props || {}, UI = TX.ui || {}, FIG = IX.fig || 493;
+    const ART = `${base}assets/femc/equinox/art/trips/${AID}/`, BGP = `${base}assets/femc/bg/`, CGP = `${base}assets/femc/cg/`;
+    const listed = (k, n) => !/^eqx-trip-/.test(n) || !Array.isArray(TX[k]) || TX[k].includes(n.replace(`eqx-trip-${AID}-`, ''));
     function realBg(n) { if (!n || listed('bg', n)) return n; const ph = (T.ph || {})[n]; return ph ? realBg(ph) : n; }
     function face(id, m) { const p = g.portrait(id, m || 'neutral') || g.portrait(id, 'neutral') || g.portrait(id, 'happy'); return p || ''; }
     function bg(n) { return `${BGP}${realBg(n)}.webp`; }
@@ -394,7 +397,7 @@
       const old = F.querySelector('.cgl'); if (old) { old.classList.remove('on'); setTimeout(() => old.remove(), 800); }
       if (!nm) return null;
       let use = listed('cg', nm) ? nm : null;
-      if (!use && ph) { if (listed('cg', ph) && !(Array.isArray(TX.bg) && TX.bg.includes(ph.replace(`eqx-trip-${T.id}-`, '')))) use = ph; else { setBg(F, ph); return 'bg'; } }
+      if (!use && ph) { if (listed('cg', ph) && !(Array.isArray(TX.bg) && TX.bg.includes(ph.replace(`eqx-trip-${AID}-`, '')))) use = ph; else { setBg(F, ph); return 'bg'; } }
       if (!use) return null;
       const c = dyn(F, 'cgl'); c.style.backgroundImage = `url(${CGP}${use}.webp)`; void c.offsetWidth; c.classList.add('on');
       const S = g.S, a = S.album || (S.album = { v: 1 }), list = a.cg || (a.cg = []); if (!list.includes(use)) { list.push(use); g.saveQuiet ? g.saveQuiet() : g.save(); }

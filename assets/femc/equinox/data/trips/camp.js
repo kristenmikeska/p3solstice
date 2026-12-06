@@ -31,11 +31,17 @@
    helper at the fire: fanning while she holds, stirring, tasting when an ingredient goes in, recoiling from the smoke, the
    ladle up on an A or B) and dark sheets (Solar and her partner creep while she holds, jump at a scare, laugh it off when
    the light finds it); props pot (empty → vegetables → simmering → bubbling when too hot → perfect → catching) and
-   ingredients (in each called button).
-   Still stand-ins (the real file replaces each by itself, trips.js "Art"; or the demo's drawn piece):
+   ingredients (in each called button); the title card (ui-card) and the planner badges (ui-places), through trips.js.
+   Dec 5 (each falls back to the demo's drawn piece while T.prop() has nothing): campkit (the backpack set down on the walk
+   in and out; tent, chair and radio behind the planner; tent and lantern at the curry fire, desktop only; tent, chair,
+   lantern and backpack in the morning), fx-fire (under the pot, the heat picks the frame, the smoke puff while it's too hot),
+   scares (Junpei's empty bedsheet, Yukari's konnyaku on its line, Akihiko's fox mask; the token box on the drawn shrine's
+   step; the token she takes at the top), fx-farlight (the rare far light: on, tipped as it copies her, the red stare, the
+   blink, going out), fx-flashlight (Solar's beam from her hand to where she aims; the dark's light hole stays as the
+   game's darkness). The fx sheets anchor per frame (FIRE_A / FAR_A / FLASH_A, measured from the cut pictures).
+   Still stand-ins:
      the other CGs (dock-friends, path-*, curry, sheet, campfire-cg, farlight, koromaru): none (camp.js only shows one once cut)
-     the title card, the planner badges, campkit, scares (Junpei's sheet), fx-fire, fx-farlight, fx-flashlight -> the
-     demo's drawn pieces (the drawn sheet, flames, the far light and the light hole)
+     the shrine itself on the path (a drawn red gate), the lake strip that opens on the rare night
      anyone with no camp sheet (S.E.E.S., Koromaru) -> the drawn figure on the path, nobody at the fire
    New lines (not in the demo) are marked NEW. */
 (function () {
@@ -47,6 +53,36 @@
   const cgIf = (T, slug) => () => { if (has('cg', slug)) T.cg(`eqx-trip-camp-${slug}`); };
   // art batch 227 (Dec 5): every camp background is cut, so the dimmed stand-ins (DIM, `ph`) are gone; f = a scene's own filter
   const setBg = (T, n, f) => { T.setBg(T.F, n, f || null); };
+
+  // art (Dec 5): Kat's fx sheets don't sit on the same spot in every cell (the fire's top-row logs sit higher than the bottom
+  // row's; the far light and the flashlight wander), so each frame names its own anchor as [fx, fy] of its own picture
+  // (measured from the cut pictures): the fire on the logs' bottom centre, the far light on its bright core, the flashlight
+  // on the beam's source (left edge). FLASH_DEG: each flashlight frame's own beam angle (2 tilts up, 3 down).
+  const FIRE_A = [[0.492, 1], [0.496, 1], [0.496, 1], [0.498, 1], [0.527, 1], [0.49, 1]];
+  const FAR_A = [[0.5, 0.02], [0.5, 0.058], [0.752, 0.105], [0.267, 0.117], [0.523, 0.077], [0.523, 0.039]];
+  const FLASH_A = [[0, 0.536], [0, 0.525], [0, 0.726], [0, 0.303], [0, 0.533], [0, 0.52]], FLASH_DEG = [0, -1, -8.5, 6.9, 0, -1];
+  function anchored(T, parent, p, A, i, x, y, o) {
+    o = Object.assign({}, o);
+    const aim = j => { const c = p.e.c[j]; o.ax = c[2] + A[j][0] * c[0]; o.ay = c[3] + A[j][1] * c[1]; };
+    aim(i); const ce = T.cellEl(parent, p, i, x, y, o);
+    return { el: ce.el, set: j => { aim(j); ce.set(j); } };
+  }
+  // Kat's camp kit (0 dome tent, 1 hammock, 2 folding chair, 3 lantern, 4 radio, 5 backpack) as set dressing: items
+  // [cell, x, y, scale]; at walk scale unless o.h; o.first puts the layer under everything else in P
+  function kit(T, P, items, o) {
+    o = o || {}; const K = T.prop('campkit'); if (!K || !items.length) return null;
+    const L = T.dyn(P, 'ckit'); if (o.first) P.insertBefore(L, P.firstChild);
+    items.forEach(k => { const c = T.cellEl(L, K, k[0], k[1], k[2], { h: o.h || (T.PHONE.matches ? 24 : 34), own: true, s: k[3] }); if (o.z != null) c.el.style.zIndex = o.z; });
+    return L;
+  }
+  // the walkers' ground line, and a little further back
+  const GND = T => `calc(100% - ${T.PHONE.matches ? 22 : 24}cqh)`, BACK = T => `calc(100% - ${T.PHONE.matches ? 25 : 28}cqh)`;
+  // the walk in and out: Solar's backpack set down by the walkers (as the ski weekend's skis)
+  function walkKit(T) {
+    T.walkIn(null);
+    const w = T.F.querySelector('.walkers'), K = T.prop('campkit');
+    if (w && K) T.cellEl(w, K, 5, T.PHONE.matches ? 74 : 64, GND(T), { h: T.PHONE.matches ? 24 : 34, own: true, s: 0.5 });
+  }
 
   const PLAN = { title: 'Lake camp · <span>the afternoon</span>', sub: '8/18 · summer break', slots: [
     { k: 'Day 1 · Afternoon', q: 'Tents up. A few hours until dinner.', places: [
@@ -76,7 +112,7 @@
           pick: [{ t: '(Pack the tent and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }
       ], () => {
         if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
-        T.scene(F, [() => T.walkIn(null), { bg: 'eqx-trip-camp-lake', k: 'Day 1 · Midday<small>The lake</small>', t: '(The trail comes out of the trees and there it is: flat, still, very clear.) The far side is just rock, straight down into the water. Okay. Tents first.' /* NEW */ },
+        T.scene(F, [() => walkKit(T), { bg: 'eqx-trip-camp-lake', k: 'Day 1 · Midday<small>The lake</small>', t: '(The trail comes out of the trees and there it is: flat, still, very clear.) The far side is just rock, straight down into the water. Okay. Tents first.' /* NEW */ },
           () => { const w = F.querySelector('.walkers'); if (w) w.remove(); }], () => done());
       });
     }, 2400);
@@ -86,7 +122,9 @@
     setBg(T, 'eqx-trip-camp-campsite', 'brightness(.75)');
     const cfg = { title: PLAN.title, sub: PLAN.sub, each: d => T.walkIn(d),
       slots: PLAN.slots.map(sl => Object.assign({}, sl, { places: sl.places.map(p => Object.assign({}, p, { who: p.who.filter(T.came), icon: T.icon(p.ic) })) })) };
-    T.planner(F, cfg, () => { const w = F.querySelector('.walkers'); if (w) w.remove(); done(); });
+    // art (Dec 5): the campsite dressed with Kat's kit behind the walk-in (tent, folding chair, radio; the tent alone on phones)
+    const K = kit(T, F, T.PHONE.matches ? [[0, 80, BACK(T), 0.8]] : [[0, 84, BACK(T), 1.05], [2, 66, GND(T), 0.75], [4, 72, GND(T), 0.3]]);
+    T.planner(F, cfg, () => { const w = F.querySelector('.walkers'); if (w) w.remove(); if (K) K.remove(); done(); });
   }
 
   /* ── 2 · camp curry (dusk) ── */
@@ -119,6 +157,13 @@
     const CK = T.PHONE.matches ? 30 : 42, GY = '90%', PT = T.prop('pot'), IG = T.prop('ingredients');
     let pot = null;
     if (PT) { C.classList.add('art'); pot = T.cellEl(C, PT, 0, 50, '72%', { h: CK, own: true, cls: 'apot' }); }
+    // art (Dec 5): Kat's fire (fx-fire) replaces the drawn flames and logs, the logs under the pot, behind it (the heat
+    // picks the frame: embers, low, medium, tall, roaring; the dark smoke puff while it's too hot and catching); her
+    // tent far back on the left and a lantern by the fire (desktop: the phone's cooks stand where they'd go)
+    const FI = T.prop('fx-fire');
+    let fire = null, smokeT = 0;
+    if (FI) { C.querySelector('.fire').style.display = 'none'; C.querySelector('.logs').style.display = 'none'; fire = anchored(T, C, FI, FIRE_A, 1, 50, '87%', { h: CK, cls: 'afire' }); fire.el.style.zIndex = 1; }
+    if (!T.PHONE.matches) kit(T, C, [[0, 16, '70%', 0.6], [3, 83, '92%', 0.3]], { h: CK, z: 0, first: true });
     const ME = T.actor(C, 'solar', 'curry', T.PHONE.matches ? 22 : 30, GY, { h: CK, i: 2 });
     const helper = COOKS.find(w => T.came(w) && T.sheet(w, 'curry')) || null;
     const HP = helper ? T.actor(C, helper, 'curry', T.PHONE.matches ? 78 : 70, GY, { h: CK, left: true, i: 2 }) : null;
@@ -145,10 +190,11 @@
       heat += (fan ? 0.55 : -0.28) * dt + (Math.random() - 0.5) * 0.04; heat = Math.max(0, Math.min(1, heat));
       const inBand = heat >= BAND[0] && heat <= BAND[1];
       if (inBand) cook += dt / 18;
-      if (heat > 0.9) { burnt += dt; if (Math.random() < dt * 3) { const sm = T.el('i', 'smoke', null, C); setTimeout(() => sm.remove(), 1200); if (busy <= 0 && Math.random() < 0.4) pose(ME, 5, 700); } }
+      if (heat > 0.9) { burnt += dt; if (Math.random() < dt * 3) { if (fire) smokeT = 0.35; else { const sm = T.el('i', 'smoke', null, C); setTimeout(() => sm.remove(), 1200); } if (busy <= 0 && Math.random() < 0.4) pose(ME, 5, 700); } }
       cook = Math.min(1, cook);
       lv.style.height = `${heat * 100}%`; dn.style.height = `${cook * 100}%`; hud.querySelector('[data-cs]').textContent = `${Math.round(cook * 100)}%`;
       fl.forEach((f, k) => f.style.setProperty('--h', (0.25 + heat * 0.9 + (k % 2) * 0.08).toFixed(2)));
+      if (fire) { smokeT -= dt; fire.set(smokeT > 0 ? 5 : heat < 0.12 ? 0 : heat < 0.35 ? 1 : heat < 0.55 ? 2 : heat < 0.82 ? 3 : 4); }
       // the pot: empty until the first ingredient, vegetables in, then simmering, bubbling hard when too hot, perfect near the end, catching when it burns
       if (pot) pot.set(burnt > 1 ? 5 : heat > BAND[1] + 0.05 ? 3 : cook >= 0.85 ? 4 : cook > 0.25 ? 2 : ontime + late ? 1 : 0);
       // Solar fans while she holds (cells 1-2), else stirs (3); the helper stirs, tastes now and then
@@ -224,26 +270,45 @@
     }
     // Solar and her partner on their dark sheets (creep 1-4, the startle, the shaky laugh); the drawn pair for anyone without
     const PH = T.PHONE.matches ? 20 : 26;
+    if (T.prop('scares')) T.propEl(shrine, T.prop('scares'), 3, 50, '100%', PH * 0.38, 'atok');
     const ME = T.actor(P, 'solar', 'dark', 28, '74%', { h: PH });
     const MA = mate ? T.actor(P, mate, 'dark', T.PHONE.matches ? 20 : 24, '74%', { h: PH }) : null;
     if (ME) ppl.classList.add('art');
     if (ME && mate && !MA) { ppl.classList.remove('art'); ppl.querySelector('i:not(.b):not(.hand)').style.visibility = 'hidden'; }
     let mb = 0, pb = 0;
-    const jolt = () => { if (ME) { ME.show(4); mb = 0.55; } if (MA) { MA.show(4); pb = 0.6; } };
+    const jolt = () => { if (ME) { ME.show(4); mb = 0.55; } if (MA) { MA.show(4); pb = 0.6; } bmT = 0.5; bmJ = 4; };
     const relief = () => { if (ME) { ME.show(5); mb = 0.7; } if (MA) { MA.show(5); pb = 0.8; } };
     // the scarers: the demo's three, each only if they came and isn't her partner; a face under the sheet once lit
-    const SC = [[22, 'junpei', 'sheet'], [48, 'yukari', 'dangle'], [74, 'akihiko', 'sheet']];
+    // art (Dec 5): Kat's scares (x[3]: 0 the empty bedsheet ghost, 1 the konnyaku on its line, 2 the rubber fox mask) in
+    // place of the drawn sheets, behind the face that shows once lit; the token box (3) on the shrine's step
+    const SC = [[22, 'junpei', 'sheet', 0], [48, 'yukari', 'dangle', 1], [74, 'akihiko', 'sheet', 2]], SCP = T.prop('scares');
     const spare = T.who.filter(w => w !== mate && w !== 'koromaru' && !SC.some(x => x[1] === w));
     SC.forEach(x => {
       const id = T.came(x[1]) && x[1] !== mate ? x[1] : spare.shift();
       if (!id) return;
       const n = T.el('div', `sc ${x[2] === 'dangle' ? 'dangle' : ''}`, '<i class="sheet"></i><i class="fc"></i>', P);
       n.querySelector('.fc').style.backgroundImage = `url(${T.face(id, 'happy')})`;
+      if (SCP) {
+        const k = x[3], w = T.propEl(n, SCP, k, 50, ['100%', '42%', '45%'][k], PH * [0.9, 1.15, 0.42][k], 'ascare');
+        n.querySelector('.sheet').style.display = 'none'; w.style.zIndex = 0; n.insertBefore(w, n.firstChild);
+      }
       scares.push({ el: n, at: x[0], id, st: 0, t: 0 });
     });
     const hud = T.dyn(F, 'hud', `<span class="t">Test of courage<small>Hold to walk · aim the light${mate ? ' · H to hold hands' : ''}</small></span><span class="s"><b data-pd>0%</b><small>of the way</small></span>`);
     const bar = mate ? T.dyn(F, 'mbar', '<button type="button" class="fb" data-h>Hold hands</button>') : null;
-    function aim(e) { const r = P.getBoundingClientRect(); lx = (e.clientX - r.left) / r.width * 100; ly = (e.clientY - r.top) / r.height * 100; P.style.setProperty('--lx', `${lx}%`); P.style.setProperty('--ly', `${ly}%`); }
+    // art (Dec 5): the rare far light (fx-farlight: 0 off, 1 on, 2 tipped left, 3 tipped right, 4 staring red, 5 going out)
+    // in place of the drawn dot, beam and glint, anchored on its bright core (z 7, over the dark)
+    const FLP = eer ? T.prop('fx-farlight') : null, FL = FLP ? anchored(T, P, FLP, FAR_A, 1, 50, '33%', { h: 20, cls: 'afar' }) : null;
+    if (FL) { far.style.visibility = 'hidden'; glint.style.display = 'none'; Object.assign(FL.el.style, { zIndex: 7, opacity: 0, transition: 'opacity .25s' }); }
+    const farShow = j => { if (!FL) return; if (j < 0) { FL.el.style.opacity = 0; return; } FL.set(j); FL.el.style.opacity = 1; };
+    // Solar's flashlight (fx-flashlight: 0 on, 1 full, 2 tilted up, 3 tilted down, 4 flickering, 5 dying): the beam from her
+    // hand to where she aims (turned, stretched; the dark's light hole stays where it lands); clicks on small, flickers on a
+    // scare and when her nerve is low, dies when it's nearly gone
+    const FLS = T.prop('fx-flashlight'), BH = T.PHONE.matches ? 34 : 46, BM = FLS ? anchored(T, P, FLS, FLASH_A, 0, 29.5, '50%', { h: BH, cls: 'abeam' }) : null;
+    let ar = 16 / 9, bmT = 0.5, bmJ = 0, bt = 0;
+    if (BM) Object.assign(BM.el.style, { zIndex: 7, mixBlendMode: 'screen', opacity: 0.6, transformOrigin: '0 0' });
+    { const r = P.getBoundingClientRect(); if (r.height) ar = r.width / r.height; }
+    function aim(e) { const r = P.getBoundingClientRect(); if (r.height) ar = r.width / r.height; lx = (e.clientX - r.left) / r.width * 100; ly = (e.clientY - r.top) / r.height * 100; P.style.setProperty('--lx', `${lx}%`); P.style.setProperty('--ly', `${ly}%`); }
     const offUp = () => { walking = false; };
     P.addEventListener('pointermove', aim);
     P.addEventListener('pointerdown', e => { aim(e); walking = true; });
@@ -272,6 +337,15 @@
       if (ME && mb <= 0) ME.show(walking ? Math.floor(wt * 6) % 4 : 0);
       if (MA && pb <= 0) MA.show(walking ? (Math.floor(wt * 6) + 2) % 4 : 0);
       calm = Math.min(100, calm + (held ? 6 : 1.5) * dt);
+      if (BM) {
+        const sx0 = 29.5, sy0 = 74 - PH * 0.45, dx = (lx - sx0) * ar, dy = ly - sy0, back = dx < 0;
+        const ang = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI, dist = Math.hypot(dx, dy);
+        bmT -= dt; bt += dt;
+        const j = calm < 10 ? 5 : bmT > 0 ? bmJ : calm < 28 && Math.floor(bt * 8) % 3 === 0 ? 4 : ang < -12 ? 2 : ang > 12 ? 3 : 1;
+        const sc = Math.max(0.55, Math.min(1.5, dist / (FLS.e.c[j][0] * BH / T.FIG))), rot = Math.max(-50, Math.min(50, ang - FLASH_DEG[j]));
+        BM.set(j); BM.el.style.top = `${sy0}%`;
+        BM.el.style.transform = `${back ? 'scaleX(-1) ' : ''}rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      }
       scares.forEach(sc => {
         const x = sx(sc.at); sc.el.style.left = `${x}%`;
         if (!sc.st && x < 54) { sc.st = 1; sc.t = 1.1; sc.el.classList.add('pop'); T.fx(F, 'shake'); jolt(); }
@@ -287,12 +361,13 @@
         ft += dt; hist.push([ft, lx]); while (hist.length && hist[0][0] < ft - 0.6) hist.shift();
         const px = parseFloat(ppl.style.left) || 28;
         if (fs === 0 && d > 30) { fs = 1; P.querySelector('.lake').classList.add('on'); T.toast(F, 'The trees open on the lake', true); }
-        if (fs === 1 && d > 38) { fs = 2; far.classList.add('on'); fx0 = 100 - lx; T.toast(F, 'A light, across the water'); }
-        if (fs === 2) { fx0 += ((100 - hist[0][1]) - fx0) * Math.min(1, dt * 4); far.style.setProperty('--fa', `${(50 - fx0) * 0.5}deg`); if (d > 62) { fs = 3; far.classList.add('stare'); F.classList.add('eer'); T.fx(F, 'redflash'); T.toast(F, 'It stopped copying'); } }
+        if (fs === 1 && d > 38) { fs = 2; far.classList.add('on'); fx0 = 100 - lx; farShow(1); T.toast(F, 'A light, across the water'); }
+        if (fs === 2) { fx0 += ((100 - hist[0][1]) - fx0) * Math.min(1, dt * 4); far.style.setProperty('--fa', `${(50 - fx0) * 0.5}deg`); farShow((50 - fx0) * 0.5 > 4 ? 2 : (50 - fx0) * 0.5 < -4 ? 3 : 1); if (d > 62) { fs = 3; far.classList.add('stare'); farShow(4); F.classList.add('eer'); T.fx(F, 'redflash'); T.toast(F, 'It stopped copying'); } }
         if (fs === 3) { fx0 += (px + 6 - fx0) * Math.min(1, dt * 0.8); far.style.setProperty('--fa', `${-(px - fx0) * 0.3}deg`); if (Math.abs(lx - fx0) < 8 && ly < 42) fs = 4; else if (d > 90) fs = 5; }
-        if (fs === 4) { fs = 6; s.picks.blinked = true; far.classList.remove('on'); T.later(260, () => far.classList.add('on')); T.later(520, () => far.classList.remove('on')); T.later(780, () => far.classList.add('on')); T.later(1100, () => { far.classList.remove('on'); T.toast(F, 'It blinked back. Twice.'); }); }
-        if (fs === 5) { fs = 6; far.classList.remove('on'); T.toast(F, '…gone'); }
-        far.style.left = `${fx0}%`; glint.style.left = `${fx0}%`;
+        // the blink: off is frame 0 (still there, unlit), on the red stare; then it goes out (5) and is gone
+        if (fs === 4) { fs = 6; s.picks.blinked = true; far.classList.remove('on'); farShow(0); T.later(260, () => { far.classList.add('on'); farShow(4); }); T.later(520, () => { far.classList.remove('on'); farShow(0); }); T.later(780, () => { far.classList.add('on'); farShow(4); }); T.later(1100, () => { far.classList.remove('on'); farShow(5); T.toast(F, 'It blinked back. Twice.'); }); T.later(1500, () => farShow(-1)); }
+        if (fs === 5) { fs = 6; far.classList.remove('on'); farShow(5); T.later(450, () => farShow(-1)); T.toast(F, '…gone'); }
+        far.style.left = `${fx0}%`; glint.style.left = `${fx0}%`; if (FL) FL.el.style.left = `${fx0}%`;
       }
       calm = Math.max(0, calm); calmEl.style.width = `${calm}%`;
       if (calm <= 0) { over = true; end(false); return false; }
@@ -301,17 +376,21 @@
     function end(made, skipped) {
       T.skippable(null); window.removeEventListener('pointerup', offUp); walking = false; if (bar) bar.remove();
       if (ME) ME.show(made ? 5 : 4);
+      if (BM && !made) BM.set(5);
       const saw = eer && fs >= 2;
       s.picks.far = saw;
       const scared = !made ? (host || 'junpei') : null, m = mate;
       let L;
       if (made) {
         L = [() => { if (P.isConnected) P.remove(); setBg(T, 'eqx-trip-camp-shrine', 'brightness(.85)'); }, cgIf(T, m ? `path-${['haechan', 'jungwon', 'minji', 'jihoon'].includes(m) ? m : 'friends'}` : 'path-friends'),
-          { k: 'Day 1 · 9:40 p.m.<small>The shrine</small>', t: skipped ? 'Solar takes the path at a run, eyes mostly shut, and arrives at the top out of breath and very proud.' /* NEW */ : `The little shrine at the top. ${m ? `${MATES[m]} ` : ''}The token box sits on the step.` }];
+          { k: 'Day 1 · 9:40 p.m.<small>The shrine</small>', t: skipped ? 'Solar takes the path at a run, eyes mostly shut, and arrives at the top out of breath and very proud.' /* NEW */ : `The little shrine at the top. ${m ? `${MATES[m]} ` : ''}The token box sits on the step.` },
+          // art (Dec 5): the token she takes (Kat's scares 4, one on its red cord; 5, a handful, when she takes a second alone
+          // or Haechan wants one too), held up in the middle of the screen until the shrine's lines end (under a CG if one shows)
+          () => { const SP = T.prop('scares'); if (!SP) return; const w = T.propEl(T.dyn(F, 'ctok'), SP, !m || m === 'haechan' ? 5 : 4, 50, '62%', 26); w.style.zIndex = 11; w.firstChild.style.animation = 'eqt-tfade .6s'; }];
         if (m) L.push({ stand: { id: m, m: 'happy' }, who: m, m: m === 'haechan' ? 'smirk' : 'happy', t: MADE[m] });
         else L.push({ t: 'She takes one token, and then, because nobody is watching, a second one for the walk back.' /* NEW */ });
         if (m && T.dating(m) && CLOSE[m]) L.push({ stand: null, t: CLOSE[m] });
-        L.push({ stand: null }, () => T.cg(null));
+        L.push({ stand: null }, () => { const tk = F.querySelector('.ctok'); if (tk) tk.remove(); T.cg(null); });
       } else {
         L = [{ t: `Solar’s nerve goes. ${m ? `They run the whole way back down, screaming, ${T.name(m)} laughing so hard they nearly fall.` : 'She runs the whole way back down, screaming, and laughing at herself before she reaches the bottom.' /* NEW */}` },
           { stand: { id: scared, m: 'happy' }, who: scared, m: 'happy', t: 'NO TOKEN! You didn’t go! It doesn’t count!' }, { stand: null }];
@@ -362,16 +441,18 @@
   function morning(T, done) {
     const F = T.F, s = T.st;
     setBg(T, 'eqx-trip-camp-morning');
+    // art (Dec 5): the campsite in the morning, dressed with Kat's kit (tent, folding chair, the lantern, a backpack); gone for the cliff
+    const K = kit(T, F, T.PHONE.matches ? [[0, 76, BACK(T), 0.8], [5, 16, GND(T), 0.45]] : [[0, 80, BACK(T), 1.05], [2, 62, GND(T), 0.75], [3, 68.5, GND(T), 0.3], [5, 14, GND(T), 0.5]]);
     const L = [{ k: 'Day 2 · morning<small>The campsite</small>', t: 'In the morning everyone smells of smoke and lake. Junpei’s bedsheet is never seen again.' }];
-    if (s.picks.far) L.push(() => { F.classList.add('eer'); setBg(T, 'eqx-trip-camp-cliff'); },
+    if (s.picks.far) L.push(() => { F.classList.add('eer'); if (K) K.remove(); setBg(T, 'eqx-trip-camp-cliff'); },
       { t: 'In the morning Solar looks across. Sheer grey rock, all the way down. Nowhere to stand. Nowhere to hold a light.', red: true },
       () => F.classList.remove('eer'));
-    T.scene(F, L, () => done());
+    T.scene(F, L, () => { if (K) K.remove(); done(); });
   }
   function home(T, done) {
     const F = T.F;
     setBg(T, 'eqx-trip-camp-lake', 'brightness(.7)');
-    T.scene(F, [() => T.walkIn(null), { k: 'Day 2 · midday<small>The trail down</small>', t: 'The walk out is quieter than the walk in. Everyone’s pack is lighter and somehow heavier.' /* NEW */ },
+    T.scene(F, [() => walkKit(T), { k: 'Day 2 · midday<small>The trail down</small>', t: 'The walk out is quieter than the walk in. Everyone’s pack is lighter and somehow heavier.' /* NEW */ },
       () => { const w = F.querySelector('.walkers'); if (w) w.remove(); }],
       () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Sunburnt, bitten, still smelling of smoke.' /* NEW */ }, () => done(), 3200));
   }

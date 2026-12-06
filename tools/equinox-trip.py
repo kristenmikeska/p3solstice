@@ -47,6 +47,14 @@ OUT
     out of SKIP.
   art batch 227 (Dec 5): lake camp's six remaining backgrounds and the dock CGs (CGS['camp']), the ski weekend's fire-friends,
     the inn's pingpong. Converted with the flat() settings (RGB q86 method 6, native) and --index-only.
+  art batch 228 (Dec 5): lantern night (56F): eight backgrounds, the tall scrolling river (SCROLL['lanterns']: river-course,
+    724 x 2172, like the ski run), walk and lantern sheets for Solar, Haechan, Jungwon and Minji (STAND 'lantern': the
+    standing hold and the prayer, cells 3 and 6; the camera cells raise the arms, the push and lower crouch), CGS['lanterns']
+    lists the CG names from the art list (none cut yet) so they are never read as backgrounds.
+  art batch 229 (Dec 6): lantern night's second drop: walk / lantern sheets for Jihoon, Hanni, Hyein, Yunjin; the bridge CGs
+    (bridge-haechan, -jungwon, -minji, -jihoon, -friends); props boat, rocks, stalls; effects fx-fireworks, fx-fireworks2;
+    ui-card, ui-places, and ui-strip (one transparent film strip: SINGLE + CUT_ALPHA, like ui-guestbook). Hyein's lantern sheet
+    came with a soft haze hugging the figure: HALO clears it.
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -79,14 +87,18 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
                 'liftride', 'figure', 'liftnight'],
        # art batch 227 (Dec 5): lake camp (56E-CG1..15; the campfire CG is campfire-cg, the background is campfire)
        'camp': ['dock-haechan', 'dock-jungwon', 'dock-minji', 'dock-jihoon', 'dock-friends', 'path-haechan', 'path-jungwon',
-                'path-minji', 'path-jihoon', 'path-friends', 'curry', 'sheet', 'farlight', 'koromaru']}
+                'path-minji', 'path-jihoon', 'path-friends', 'curry', 'sheet', 'farlight', 'koromaru'],
+       # art batch 228 (Dec 5): lantern night (56F-CG1..11; none cut yet: listed so they never land in bg/)
+       'lanterns': ['bridge-haechan', 'bridge-jungwon', 'bridge-minji', 'bridge-jihoon', 'bridge-friends', 'bridge-mitsuru',
+                    'roof-cg', 'writing-cg', 'stalls-cg', 'upstream', 'rail']}
 # tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
 # -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
-SCROLL = {'snow': ['run']}
+SCROLL = {'snow': ['run'], 'lanterns': ['river-course']}   # art batch 228: lantern night's river (56F)
 PEOPLE = {'solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'}
-SINGLE = {'ui-card', 'ui-blindfold', 'ui-guestbook'}   # one picture, not a 3 x 2 sheet
+SINGLE = {'ui-card', 'ui-blindfold', 'ui-guestbook', 'ui-strip'}   # one picture, not a 3 x 2 sheet
 KEEP_ALPHA = {'ui-blindfold'}           # see-through on purpose: never cleaned
-CUT_ALPHA = {'ui-guestbook'}            # art batch 223b: one transparent picture (the inn's guest-book page): clean_fx, trimmed
+CUT_ALPHA = {'ui-guestbook', 'ui-strip'}  # art batch 223b: one transparent picture (the inn's guest-book page): clean_fx, trimmed;
+                                         # art batch 229: lantern night's film strip (2172 x 724, six see-through frames)
 # standing cells per sheet slug (for the scale; walk = every cell): night idle in / out and the can; pillow the wind-up and the
 # throw (the ready crouch, the duck and the hit are low); sneak pressed flat to the doorway and caught in the light
 STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
@@ -99,7 +111,10 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          # art batch 226 (Dec 4): lake camp. curry: stirring and tasting (cells 3-4, standing straight; the fanning crouches,
          # the cheer lifts the ladle over the head, the smoke recoil bends); dark: the shaky laugh (cell 6, knees together but
          # upright; the creep hunches, the startle leans back)
-         'curry': [2, 3], 'dark': [5]}
+         'curry': [2, 3], 'dark': [5],
+         # art batch 228 (Dec 5): lantern night. lantern: standing holding the lantern and the standing prayer (cells 3, 6;
+         # the camera cells lift the arms, 4-5 crouch)
+         'lantern': [2, 5]}
 # measured to the head's top above the torso (hands and ball above the head). art batch 225a: the siege's wind-up holds the
 # snowball above the head, and on the ski weekend's walk the skis on the shoulder reach above the head (so (trip, slug) too)
 HEADTOP = {'volley', 'siege', ('snow', 'walk')}
@@ -118,7 +133,13 @@ CLEANED = []                           # sheets whose background wasn't truly tr
 SOLAR_PIN = None                       # set in main: Solar's Well walk hairpin-to-feet (walk px)
 
 
-def clean(im):
+# art batch 229 (Dec 6): sheets whose haze is a soft glow hugging the figure (alpha up to ~60 for 16 px and more around Hyein's
+# lantern sheet: pale grey, alpha 75-90 right up to the hair), which clean()'s 6 px keep-zone leaves as a halo: (alpha limit,
+# px, lightness) = also clear pale pixels with alpha <= limit farther than px from the drawing. Our copy only.
+HALO = {('lanterns', 'hyein', 'lantern'): (120, 1, 150)}   # (alpha limit, px, and only pale pixels: mean RGB >= this)
+
+
+def clean(im, halo=None):
     """a sheet that isn't truly transparent (art batch 210: Hyein's pillow sheet came with a faint near-white haze, alpha ~5-15,
     over its whole background): keep only what is within a few px of the drawing (alpha > 128), so antialiased edges, hair
     wisps and a thrown pillow stay and the haze / a stray fill goes. Works on OUR copy; Kat's file is only read.
@@ -127,6 +148,10 @@ def clean(im):
     a = np.asarray(im).copy(); al = a[..., 3]
     keep = nd.binary_dilation(al > 128, iterations=6)
     gone = (~keep) & (al > 0)
+    if halo:
+        near = nd.binary_dilation(al > 128, iterations=halo[1])
+        pale = a[..., :3].mean(2) >= halo[2]
+        gone |= (~near) & (al > 0) & (al <= halo[0]) & pale
     frac = gone.mean()
     if frac > 0.001: a[gone, 3] = 0; return Image.fromarray(a), frac
     return im, frac
@@ -251,7 +276,7 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
         ref_ht = None
         for slug in order:
             p = kinds[slug]
-            src_im = Image.open(p).convert('RGBA'); sheet_im, haze = clean(src_im)
+            src_im = Image.open(p).convert('RGBA'); sheet_im, haze = clean(src_im, HALO.get((trip, who, slug)))
             if haze > 0.001: CLEANED.append(f'{p.name}: {haze:.1%} of its pixels had stray alpha ({vis(src_im, sheet_im):.0%} of that visible; cleared in our copy)')
             frames = [(c, o, r, ew.body(c, 40)) for c, o, r in ew.grid(sheet_im)]
             if any(m is None for *_, m in frames): print('EMPTY cell in', p.name); continue

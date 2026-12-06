@@ -1,0 +1,87 @@
+/* Persona 3: Equinox · lantern night (8/16, .eqt.t-lanterns) and the river fireworks (8/22, .eqt.t-fireworks): data/trips/lanterns.js
+   (Dec 6 2026). Its own file so trips.css stays untouched; loaded after trips.css on femc-equinox-game.html. The shared pieces
+   (CGs, walkers, sheets, the art title card, planner badges) copy camp's block in trips.css; the minigames are the demo's
+   (mockups/equinox-ideas/trip-lanterns.html), with the lantern on the river turned into a paper boat. */
+.eqt.t-lanterns .cgl, .eqt.t-fireworks .cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.eqt.t-lanterns .cgl.on, .eqt.t-fireworks .cgl.on { opacity: 1; }
+.eqt.t-lanterns .walkers, .eqt.t-fireworks .walkers { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.eqt.t-lanterns .act, .eqt.t-lanterns .prp, .eqt.t-fireworks .act, .eqt.t-fireworks .prp { position: absolute; z-index: 11; width: 0; height: 0; pointer-events: none; }
+.eqt.t-lanterns .act img, .eqt.t-lanterns .prp img, .eqt.t-fireworks .act img, .eqt.t-fireworks .prp img { position: absolute; max-width: none; }
+.eqt.t-lanterns .act img, .eqt.t-fireworks .act img { filter: brightness(.88) sepia(.12); }
+.eqt.t-lanterns .act.l, .eqt.t-lanterns .prp.l, .eqt.t-fireworks .act.l, .eqt.t-fireworks .prp.l { transform: scaleX(-1); }
+.eqt.t-lanterns .walkers .act::after, .eqt.t-fireworks .walkers .act::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; top: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .45); filter: blur(.6cqh); }
+.eqt.t-lanterns .tcard.art, .eqt.t-fireworks .tcard.art { background-size: cover; background-position: center; place-content: center start; text-align: left; padding: 0 0 0 7cqw; }
+.eqt.t-lanterns .tcard.art::before, .eqt.t-fireworks .tcard.art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 3, 4, .72), rgba(10, 3, 4, .2) 62%, transparent); }
+.eqt.t-lanterns .plan .pl .ic, .eqt.t-fireworks .plan .pl .ic { position: absolute; left: .8cqw; top: .8cqh; width: 7cqh; height: 7cqh; background: center / contain no-repeat; filter: drop-shadow(0 .3cqh .6cqh #000); }
+
+/* the fireworks (the demo's) */
+.eqt.t-fireworks .fw { position: absolute; inset: 0; z-index: 10; cursor: pointer; touch-action: none; }
+.eqt.t-fireworks .fw .sky { position: absolute; inset: 0; background: linear-gradient(rgba(5, 1, 2, .85), rgba(10, 3, 4, .3) 70%, transparent); }
+.eqt.t-fireworks .burst { position: absolute; width: 0; height: 0; }
+.eqt.t-fireworks .burst i { position: absolute; left: 0; top: 0; width: .4cqh; height: var(--r, 18cqh); margin-left: -.2cqh; transform-origin: 50% 0; transform: rotate(var(--a)) scaleY(var(--k, 0));
+  background: linear-gradient(var(--c), transparent); border-radius: 1cqh; opacity: var(--o, 1); }
+.eqt.t-fireworks .burst i::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1cqh; height: 1cqh; margin-left: -.5cqh; border-radius: 50%; background: var(--c); box-shadow: 0 0 1cqh var(--c); }
+.eqt.t-fireworks .rise { position: absolute; width: .5cqh; height: 4cqh; margin-left: -.25cqh; background: linear-gradient(var(--bone), transparent); border-radius: 1cqh; }
+.eqt.t-fireworks .fw .act.cam { z-index: 3; }
+.eqt.t-fireworks .shot { position: absolute; z-index: 14; inset: 0; border: 1.2cqh solid var(--bone); pointer-events: none; animation: eqtl-shot .4s ease-out forwards; }
+@keyframes eqtl-shot { from { opacity: 1; } to { opacity: 0; transform: scale(.96); } }
+.eqt.t-fireworks .strip { position: absolute; z-index: 15; left: 50%; bottom: 2.4cqh; display: flex; gap: 1cqw; transform: translateX(-50%); pointer-events: none; }
+.eqt.t-fireworks .strip .ph { position: relative; width: 11cqh; height: 11cqh; background: #050102; border: .6cqh solid var(--bone); border-bottom-width: 2.4cqh; overflow: hidden; animation: eqtl-popin .35s var(--spring); }
+.eqt.t-fireworks .strip .ph .burst { left: 50%; top: 50%; transform: scale(.45); }
+.eqt.t-fireworks .strip .ph b { position: absolute; left: 0; right: 0; bottom: -2.2cqh; text-align: center; font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .12em; color: var(--ink); }
+@keyframes eqtl-popin { from { transform: scale(.4) rotate(-8deg); opacity: 0; } }
+
+/* the paper-boat race (the demo's river; Kat's river-course in a centred column when it's cut) */
+.eqt.t-fireworks .rv { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: #050102; touch-action: none; }
+.eqt.t-fireworks .rv .bank { position: absolute; top: 0; bottom: 0; width: 22%; background: #0d0304; }
+.eqt.t-fireworks .rv .bank.l { left: 0; border-right: .4cqw solid #1a0607; }
+.eqt.t-fireworks .rv .bank.r { right: 0; border-left: .4cqw solid #1a0607; }
+.eqt.t-fireworks .rv .wt { position: absolute; top: -20%; bottom: -20%; left: 22%; right: 22%; background: repeating-linear-gradient(180deg, rgba(143, 11, 31, .08) 0 2cqh, transparent 2cqh 7cqh), linear-gradient(90deg, #0a0204, #160406 50%, #0a0204);
+  animation: eqtl-flow 2.6s linear infinite; }
+@keyframes eqtl-flow { to { transform: translateY(-7cqh); } }
+.eqt.t-fireworks .rv .col { position: absolute; top: 0; bottom: 0; left: 22%; right: 22%; background: 0 0 / 100% auto repeat-y; filter: brightness(.75); }
+.eqt.t-fireworks .rv.art .wt { display: none; }
+.eqt.t-fireworks .rv .rock { position: absolute; z-index: 2; width: 7cqh; height: 5cqh; margin: -2.5cqh -3.5cqh; border-radius: 45% 55% 40% 60%; background: #2a2224; box-shadow: 0 0 0 .5cqh rgba(246, 239, 233, .2); }
+/* a folded paper boat: a bone hull and a sail, no flame */
+.eqt.t-fireworks .rv .boat { position: absolute; z-index: 2; width: 5cqh; height: 4.4cqh; margin: -2.2cqh -2.5cqh;
+  background: linear-gradient(transparent 55%, #efe4dc 55%) bottom / 100% 100% no-repeat; clip-path: polygon(50% 0, 64% 55%, 100% 55%, 82% 100%, 18% 100%, 0 55%, 36% 55%); }
+.eqt.t-fireworks .rv .boat::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#f6efe9, #d9c9c3); clip-path: polygon(50% 0, 64% 55%, 36% 55%); }
+.eqt.t-fireworks .rv .boat.other { opacity: .5; transform: scale(.8); }
+.eqt.t-fireworks .rv .boat.me { z-index: 3; filter: drop-shadow(0 0 1.2cqh rgba(215, 16, 44, .55)); transition: transform .2s; }
+.eqt.t-fireworks .rv .boat.me::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 12%; background: var(--red); }
+.eqt.t-fireworks .rv .boat.me.tip { animation: eqtl-tip .5s var(--spring); }
+@keyframes eqtl-tip { 40% { transform: rotate(30deg) scale(.9); } }
+.eqt.t-fireworks .rv .boat.dim { filter: brightness(.7) drop-shadow(0 0 .8cqh rgba(215, 16, 44, .35)); }
+.eqt.t-fireworks .rv .boat.dimmer { filter: brightness(.45); }
+
+/* the bridge: paper boats drifting out under it */
+.eqt.t-fireworks .flo { position: absolute; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }
+.eqt.t-fireworks .flo i { position: absolute; width: 2.2cqh; height: 1.6cqh; margin: -.8cqh -1.1cqh; background: #d9c9c3; opacity: .7;
+  clip-path: polygon(50% 0, 64% 55%, 100% 55%, 82% 100%, 18% 100%, 0 55%, 36% 55%); animation: eqtl-bob 2.4s ease-in-out infinite; }
+@keyframes eqtl-bob { 50% { transform: translateY(-.5cqh) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .eqt.t-fireworks .rv .wt, .eqt.t-fireworks .flo i, .eqt.t-fireworks .rv .boat.me.tip { animation: none; } }
+html.eqx-still .eqt.t-fireworks .rv .wt, html.eqx-still .eqt.t-fireworks .flo i { animation: none; }
+@media (max-width: 720px) {
+  .eqt.t-fireworks .strip .ph { width: 7.6cqh; height: 7.6cqh; }
+  .eqt.t-fireworks .rv .bank { width: 12%; }
+  .eqt.t-fireworks .rv .wt, .eqt.t-fireworks .rv .col { left: 12%; right: 12%; }
+}
+
+/* art batch 229 (Dec 6): Kat's pieces in place of the drawn ones */
+.eqt.t-lanterns .dress { position: absolute; inset: 0; z-index: 18; pointer-events: none; }
+.eqt.t-lanterns .dress .prp img { filter: drop-shadow(0 .6cqh .8cqh rgba(5, 1, 2, .6)); }
+.eqt.t-fireworks .fw .prp.afw { z-index: 1; }
+.eqt.t-fireworks .fw .prp.afw img { mix-blend-mode: screen; }
+.eqt.t-fireworks .fw .act.cam.mate { z-index: 2; }
+.eqt.t-fireworks .fw .act.cam.mate img { filter: brightness(.7) sepia(.15); }
+.eqt.t-fireworks .rv .prp.aboat, .eqt.t-fireworks .rv .prp.arock { z-index: 2; }
+.eqt.t-fireworks .rv .prp.aboat.me { z-index: 3; }
+.eqt.t-fireworks .rv .prp.aboat.me img { filter: drop-shadow(0 0 1.2cqh rgba(215, 16, 44, .5)); }
+.eqt.t-fireworks .rv .prp.aboat.other { opacity: .5; }
+.eqt.t-fireworks .strip .ph img.fx { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: contain; transform: translate(-50%, -50%); max-width: none; }
+/* the film strip: Kat's picture on top, each shot behind its see-through frame */
+.eqt.t-fireworks .strip.film { display: block; width: min(72cqw, 128cqh); aspect-ratio: 2090 / 310; gap: 0; }   /* the trimmed ui-strip */
+.eqt.t-fireworks .strip.film .fs { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; max-width: none; }
+.eqt.t-fireworks .strip.film .ph { position: absolute; z-index: 1; width: auto; height: auto; border: 0; background: #050102; }
+.eqt.t-fireworks .strip.film .ph b { display: none; }   /* the frame hides it; the toast said it */
+@media (max-width: 720px) { .eqt.t-fireworks .strip.film { width: 92cqw; } }
