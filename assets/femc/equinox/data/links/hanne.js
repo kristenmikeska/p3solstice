@@ -152,7 +152,7 @@
         ] },
         { t: "Why can't I turn round?", notes: 2, then: [
           { n: "The pencil, for a long time. The paper." },
-          { n: "*If you look at me I'll want you to stay. And then I'll ask you. And I don't want to ask you for anything. You're the only one who's never wanted anything from me, and I've never wanted anything from you, and I'd like to keep it that way. I'd like one thing that's that way.*" }
+          { n: "*If you look at me I'll want you to stay. And then I'll ask you. And I don't want to ask you for anything. You've never wanted anything from me, not once, and I've never wanted anything from you, and I'd like to keep it that way. I'd like one thing that's that way.*" }
         ] }
       ] },
       { n: "She sat. The street went from blue to dark. A man in a suit came up the steps two at a time with his phone to his ear and stopped dead three steps below her, looking up past her at the top step, and his mouth opened, and then he went round them both, very wide, on the far side of the rail, and up into the station, and didn't look back." },
@@ -168,7 +168,7 @@
         { t: "I remember. I'm sorry.", notes: 3, then: [
           { n: "Pencil. Fast. Then slower." },
           { n: "*Don't be. Everyone did. You had somewhere to be. Everyone always has somewhere to be.*" },
-          { n: "*You're the only one who's ever come back.*" }
+          { n: "*Nobody else ever came back.*" }
         ] },
         { t: "March and April. You had your case on that step.", notes: 3, then: [
           { n: "A sound behind her. Not the viola. A laugh, she thought, almost. A breath with a crack down the middle." },
@@ -440,7 +440,7 @@
       { bg: 'eqx-station-steps-overhang' },
       { n: "It rained most of that week, and on the evening it stopped she went to the steps without deciding to, and Hanne was under the overhang at the side, where she'd been on Monday. Against the wall, out of the wet. The case standing beside her. Her knees up. Both hands in her lap, held together, the way you'd hold something you'd been asked to carry and weren't sure you were allowed to put down." },
       { n: "Solar came up the steps and stopped on the second from the top, and her body began, out of habit, to turn round." },
-      { n: "*Don't,* Hanne said. Out loud. Hoarse, and low, and very tired. *Don't. There's no point now. You've seen my face. In the café. Sit where I can see you.*" },
+      { n: "*Don't,* Hanne said. Out loud. Hoarse, and low, and very tired. *Don't. There's no point now. You've seen my face. In the café. Sit in front of me.*" },
       { n: "So she sat on the top step, facing her. Under the lamp. For the first time." },
       // BG: eqx-station-steps-overhang — the side of Iwatodai station's steps at dusk after rain, a dry corner under a concrete overhang by the wall, a black instrument case standing upright in it, wet steps shining beside it under one lamp.
       { n: "She'd been right in the café. Younger than she remembered, or older; a face that had stopped saying which. Long, with a sharp chin and gray eyes gone pink at the rims, and dark hair coming out of its pins in long wet strands. The blue coat was buttoned to the throat. It had been buttoned to the throat every time; Solar wondered, now, whether it had ever been unbuttoned at all." },
@@ -514,7 +514,7 @@
       { n: "And then she told her own half of it. The orchestra on the far side of Port Island, rehearsals at nine. The eight-fourteen. The step at the side, because the wall at your back meant nobody could come up behind you. Every morning and every evening for a year. *I used to count,* she said. *How many people went past. To see if one would stop. I got to forty thousand, about. I stopped counting in the summer. Then the train came.*" },
       { choose: [
         { t: "I'm sorry I was two of them.", notes: 3, then: [
-          { n: "*You were two of forty thousand,* Hanne said. *And then you were the only one. That's not the same as being two.*" },
+          { n: "*You were two of forty thousand,* Hanne said. *And then you were the one who came back. That's not the same as being two.*" },
           { n: "*Besides.* She looked at her. *You came back. Most people don't get to come back to a step. You came back to this one every week since July. I counted those too.*" },
           { s: 'solar', f: 'neutral', t: "How many?" },
           { n: "*Enough,* Hanne said. *Enough to stop counting.*" }
@@ -638,7 +638,7 @@
           { s: 'solar', f: 'serious', t: "Then the fault's with everybody who walked past you. Not with you." },
           { n: "Hanne looked at her for a long time. *Forty thousand and two,* she said, very quietly. *That's a lot of fault to go round.*" }
         ] },
-        { t: "I've decided. I'm still here. I'm going to keep coming.", notes: 3, then: [
+        { t: "I've decided. Same step, same time. I'm going to keep coming.", notes: 3, then: [
           { n: "Hanne didn't say anything. Her face did a slow, difficult thing, like ice on a pond in the morning, a crack running across it." },
           { n: "*You didn't take any time,* she said. *You didn't even think about it.*" },
           { s: 'solar', f: 'neutral', t: "I thought about it in October. On the step. When you said I'd have turned round." }

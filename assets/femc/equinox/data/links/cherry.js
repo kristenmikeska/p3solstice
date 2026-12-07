@@ -390,7 +390,7 @@
       { s: 'cherry', f: 'sad', t: "...And this week I've been the bread girl. And for, like, four hours a day, I don't count anything. I count buns. I count change. I don't think about his arm once. Not once. It's the first time in four years my head's been quiet." },
       { n: "She turned the half of the melon bread over in her floury hands, the sugar crust cracking, and didn't eat it." },
       { s: 'cherry', f: 'serious', t: "If I stayed. If I just— didn't go back. Nobody'd need a bouncer. I could stop counting. Forever. I could hand in the job. I could just be some girl in a paper hat who sings enka badly." },
-      { s: 'cherry', f: 'neutral', t: "So tell me I can stop. That's all. You're the only person who knows both of me. Tell me I'm allowed to stop counting, and I'll stop. I'll just stop. I'll put it down right here on this wall." },
+      { s: 'cherry', f: 'neutral', t: "So clock me out. That's all. You've met both of me, the one on the door and the one with the buns. Nobody else has. Say I'm off shift from the counting, and I'm off. Forever. I'll leave it right here on this wall with the crusts. You can be my manager. One time. Clock me out." },
       // CG: eqx-bread-girl — a low wall by a fast canal at dusk after rain; a girl with flour on her forearms and a rolled bakery apron in her lap holding half a melon bread, a friend beside her, lamps doubled in the water.
       { cg: 'eqx-bread-girl' },
       { n: "She didn't look at Solar while she said it. She looked at her hand on the wall between them, flat, floury, the nails with the white crescents under them, and Solar realized she'd put it there palm down on purpose, the way you'd put down something you'd been carrying a long way, not quite letting go of it yet, just resting it." },
@@ -401,18 +401,18 @@
           { n: "She looked at the water for a long time. A leaf went by. Another one. She pulled her hand back off the wall and put it in her lap with the other one and held them both there, together, as if they might go somewhere if she didn't." },
           { s: 'cherry', f: 'neutral', t: "...Fine. Mine. Then I'll decide on my own clock. Some days I'll count and some days I'll count buns. That's allowed, I guess. Nobody ever told me that was allowed." },
           { s: 'cherry', f: 'sad', t: "I wanted you to just say it. You know I did." },
-          { s: 'solar', f: 'sad', t: "I know." }
+          { s: 'solar', f: 'sad', t: "I know. You'd have hated me for it by August." }
         ] },
-        { t: "Stop counting. Stay. Be the bread girl.", notes: 3, tally: { cakes: 1, 'asks.cherry': 'yes' }, then: [
+        { t: "You're off shift. For good. Go be the bread girl.", notes: 3, tally: { cakes: 1, 'asks.cherry': 'yes' }, then: [
           { n: "Cherry closed her eyes. Then she laughed, short and surprised, the laugh of somebody who's been holding a door shut against wind for a very long time and has just been told she can take her shoulder off it." },
           { s: 'cherry', f: 'happy', t: "...Okay. Okay! You said it. That's it. I'm retired. I'm retiring. Tell everybody. Put it in the paper." },
           { s: 'cherry', f: 'happy-2', t: "...I'll probably still count in the shower. Like, out of habit. My mouth does it on its own. But that's not duty. That's just a song stuck in my head." },
           { n: "She took the rolled apron out of her lap and shook it out and put it on, there on the canal wall, over her jacket, and tied it in a big floppy bow at the back, and sat there in it, grinning at the water, with flour on her face, and finished the melon bread in three bites, and didn't look at her hand once." }
         ] },
-        { t: "Not yet. Somebody's still got to count, Cherry.", notes: 2, tally: { 'asks.cherry': 'no' }, then: [
+        { t: "Not yet. Your shift's not over, Cherry.", notes: 2, tally: { 'asks.cherry': 'no' }, then: [
           { n: "She didn't argue. That was how Solar knew it had landed. Cherry argued with everything; Cherry had argued with a pigeon. She just nodded at the water, once, short, the way you'd nod to someone who'd done their job." },
           { s: 'cherry', f: 'neutral', t: "...Yeah. Yeah. On duty. Got it." },
-          { s: 'cherry', f: 'sad', t: "You're right. Someone's got to. It's just always me. Do you know that? It's always, always me." },
+          { s: 'cherry', f: 'sad', t: "You're right. Door doesn't watch itself. It's just always me on it. Do you know that? It's always, always me." },
           { n: "She picked her hand up off the wall and put it back in her pocket, and Solar could see her fingers moving in there, finger and thumb, rubbing together over nothing, counting something, all the way back to the guesthouse." }
         ] }
       ] },
@@ -545,7 +545,7 @@
       { n: "She said it flatly. The way she'd say *I'm on the night shift*. And she looked up at Solar for the first time and her eyes were bright and tired at once, the way they'd been in April, and the bitten nails were painted over in a summer color, coral, very neat." },
       { ifChoice: { 'asks.cherry': 'yes' }, then: [
         { s: 'cherry', f: 'neutral', t: "I know. I know. I'm retired. You retired me. On a wall. With a melon bread." },
-        { s: 'cherry', f: 'sad', t: "It's one night. It's not duty. It's a party. Somebody has to stand at the door of a party. It's like a law of physics." }
+        { s: 'cherry', f: 'sad', t: "It's one night. It's not duty. It's a party. Every party grows a door and the door grows a person. It's like a law of physics." }
       ] },
       { ifChoice: { 'asks.cherry': 'choose' }, then: [
         { s: 'cherry', f: 'neutral', t: "Tonight's a counting night. I decided. I'm allowed. You said. Some days buns, some days doors. Today's a door." }

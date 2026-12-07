@@ -118,7 +118,7 @@
         ] },
         { t: "Did you tell anyone?", notes: 2, then: [
           { s: 'yunjin', f: 'serious', t: "Who would I tell? Hanni would put it on the rota. Mitsuru would write it down. Haechan would make it a song." },
-          { s: 'yunjin', f: 'neutral', t: "I'm telling you. That's who I tell. That's always been who I tell. You're the only one who doesn't try to fix it, you just sit there with your stupid coffee." }
+          { s: 'yunjin', f: 'neutral', t: "I'm telling you. That's who I tell. That's always been who I tell. You don't try to fix it. You just sit there with your stupid coffee." }
         ] }
       ] },
       { place: 'Port Island · Harbor', time: 'Evening', bg: 'eqx-harbor-low-tide-evening', soft: true },
@@ -344,26 +344,26 @@
         { s: 'yunjin', f: 'sad', t: "And then I thought, that's the nicest thing I've thought since winter. And I thought it standing on the edge of a hole in the ground." }
       ] },
       { n: "A gull walked along the rail toward them, stiff-legged, and stopped, and looked at the cans. Yunjin didn't shoo it. She looked at it, and it looked at her, and the sea breathed against the wall below their feet, in, and out, in, and didn't go anywhere." },
-      { s: 'yunjin', f: 'neutral', t: "So I'm asking you. Not it. You. Because you're the only one who's been to both. You know what it's like here, and you know what it's like there, and you're not going to lie to me, because you never have, not even when I wanted you to." },
-      { s: 'yunjin', f: 'serious', t: "Tell me I can stay. Tell me here's still better. Even with one. Even with whatever it is. Tell me it's still better than there, and I'll believe you, and I'll turn my light off, and I'll stop doing maths on my hand." },
+      { s: 'yunjin', f: 'neutral', t: "So I'm asking you. Not it. You. You've been to both. You know what here costs and you know what there costs, and you're not going to lie to me, because you never have, not even when I begged." },
+      { s: 'yunjin', f: 'serious', t: "Do the sum for me. One, here, against whatever it is there. Check my working. If it still comes out here, say so, and I'll rub out the second clock, and turn my light off, and stop doing maths on my hand." },
       // CG: eqx-two-tables — a seawall at high water; two tide tables side by side on the concrete, one printed, one hand-copied in pencil, each weighed down by a coffee can; a girl's hand palm-down on the handwritten one, two times inked on the back of it.
       { cg: 'eqx-two-tables' },
       { n: "She'd held her left hand out, palm up, as she said it, between them, on the concrete, the two times on the back of it turned down and hidden. She didn't seem to know she'd done it. It was the shape her hand made in the night, Solar thought. Open. Waiting for something to be put in it, or taken out." },
       { choose: [
-        { t: "Stay, Jin. Here's better. Turn your light off.", notes: 3, tally: { cakes: 1, 'asks.yunjin': 'yes' }, then: [
-          { n: "Yunjin closed her eyes. She sat like that for a long moment, very still, with the wind pulling her hair across her face, and then she let out a breath, and her whole body let go with it, the shoulders, the braced back, all of it, the way a rope goes slack when somebody finally lets go of the other end." },
+        { t: "I checked. It comes out here, Jin. Rub out the second clock.", notes: 3, tally: { cakes: 1, 'asks.yunjin': 'yes' }, then: [
+          { n: "Yunjin closed her eyes. She sat like that for a long moment, very still, with the wind pulling her hair across her face, and then she let out a breath, and her whole body let go with it, the shoulders, the braced back, all of it, the way a clock you'd stopped hearing goes quiet and you notice it all at once." },
           { s: 'yunjin', f: 'happy', t: "...Okay. Okay. You said it. That's binding. You can't take it back, that's a contract, that's a man selling you a car." },
           { n: "She took her pen and, carefully, crossed out the lower of the two times on the back of her hand. *There.* One neat line. Then she licked her thumb and rubbed at it until it was a blue smear, and then until it was nothing, and held up her hand to show Solar, clean, with only the one time on it." },
           { s: 'yunjin', f: 'neutral', t: "One clock. See? Easy. I don't know why I didn't do that weeks ago." }
         ] },
-        { t: "I'm not going to be the one who says, Jin. That's yours.", notes: 2, tally: { choose: 1, 'asks.yunjin': 'choose' }, then: [
+        { t: "I'm not doing this sum for you, Jin. It's yours.", notes: 2, tally: { choose: 1, 'asks.yunjin': 'choose' }, then: [
           { s: 'yunjin', f: 'sad', t: "...You're doing the light switch thing. You did this in April. Mine to choose." },
           { s: 'solar', f: 'serious', t: "It still is." },
           { s: 'yunjin', f: 'serious', t: "It's not a light switch, Sol. It's— it's everything. You can't hand me everything and say it's mine. That's not fair. That's the least fair thing you've ever done." },
           { n: "She took her hand back off the concrete. She didn't cry. She looked at the water with her jaw set, for a long time, the way she'd looked at the gate in the Well, and Solar sat beside her and didn't take anything back, and it was one of the hardest things she'd ever not done." },
           { s: 'yunjin', f: 'neutral', t: "...Fine. Mine. Then I'm keeping both clocks. I'll decide when I decide. You don't get a vote. You gave it away." }
         ] },
-        { t: "I can't tell you that. Here isn't safe either. You've seen it isn't.", notes: 2, tally: { 'asks.yunjin': 'no' }, then: [
+        { t: "I can't make it come out. Here isn't safe either. You've seen it isn't.", notes: 2, tally: { 'asks.yunjin': 'no' }, then: [
           { n: "Yunjin flinched as if the gull had gone for her. Then she nodded, short, once, and kept nodding, and pulled her hand in off the concrete and folded both arms across her chest, tight, structural." },
           { s: 'yunjin', f: 'sad', t: "...Yeah. Yeah. I knew you'd say that. That's why I asked you. I knew you wouldn't lie." },
           { s: 'yunjin', f: 'neutral', t: "I hate it. I hate that you're right. I'm going to go and be angry at a gull about it for a while." },
@@ -571,7 +571,7 @@
       { ifEvent: 'eqx-rehearsal', then: [
         { s: 'yunjin', f: 'neutral', t: "She asked us. Did you hear? In the tatami room. *You'll stay together, won't you, girls.* And all four of them said *we will*. All at once. Like a choir. Like a door shutting." },
         { s: 'yunjin', f: 'serious', t: "I didn't say it. I stood there with my mouth shut. She looked at me after, at the gate, with this little sad face, like I'd forgotten to say thank you for a present." },
-        { s: 'yunjin', f: 'neutral', t: "I want to stay together. I want it so badly I can taste it. I just didn't want to say it to her." }
+        { s: 'yunjin', f: 'neutral', t: "I want it. All of us in one row, the space on my left filled. I want it so badly I can taste it. I just didn't want to say it to her." }
       ] },
       { ifEvent: 'eqx-table-op', then: [
         { s: 'yunjin', f: 'neutral', t: "And now your mom's here. Your eomma. The one from the house. She looked at me at breakfast at the boarding house like she knew exactly who I was and exactly what I'd been doing at three in the morning for a year." },
@@ -724,7 +724,7 @@
         { t: "(Fold it back up. Put it in her pocket. Zip it.)", notes: 2, flag: 'eqx-yunjin-table-kept', then: [
           { n: "She took it out of Yunjin's hands and folded it back along its soft creases, carefully, the way you'd fold a letter you meant to keep, and put it in Yunjin's chest pocket, and zipped it, and put her hand flat over it for a second." },
           { s: 'yunjin', f: 'neutral', t: "...Okay. Okay. You've done it now. You've made it a thing." },
-          { s: 'yunjin', f: 'neutral', t: "I'll keep counting. It's what I do. Somebody has to know what time it is at home." }
+          { s: 'yunjin', f: 'neutral', t: "I'll keep counting. It's what I do. One of us should know what time it is at home." }
         ] },
         { t: "Throw it if you want. It's yours.", notes: 3, flag: 'eqx-yunjin-table-mine', then: [
           { s: 'yunjin', f: 'sad', t: "...The light switch again. You're always doing the light switch." },
@@ -1135,7 +1135,7 @@
         { ifChoice: { red: ['R', 'H', 'stay'] }, then: [
           { n: "She looked at the water for a long time. Then she held up her left hand, the pale one, and opened it, slowly, palm up, in the soft gray light; and there was nothing in it now. The grit had gone after the field. The lines in it were clean. Only the small white scar in the middle." },
           { s: 'yunjin', f: 'neutral', t: "I'm staying." },
-          { s: 'yunjin', f: 'neutral', t: "Here. With the dorm. With Mitsuru-sunbae and Akihiko-sunbae and Ken and the dog. Somebody has to keep the room at the end of the hall made up. Somebody has to keep the light on in it." },
+          { s: 'yunjin', f: 'neutral', t: "Here. With the dorm. With Mitsuru-sunbae and Akihiko-sunbae and Ken and the dog. I'll keep the room at the end of the hall made up. I'll keep the light on in it." },
           { s: 'yunjin', f: 'neutral', t: "You're not going where I'd go. You picked. In December. I heard. Everybody heard. And I thought about it for two months, and I thought, I said yes in the summer. To *stay where nobody dies*. I meant it. I still mean it." },
           { s: 'yunjin', f: 'sad', t: "People died. Here. I know. I found them. I know it's not true, the nobody dies. I know it was a lie somebody told me in a nice voice." },
           { s: 'yunjin', f: 'neutral', t: "I'm staying anyway. It's mine. It's my yes. I'm keeping it. I'm going to tell Mitsuru-sunbae next week like it's a scheduling thing and she's going to look at me for a really long time." },

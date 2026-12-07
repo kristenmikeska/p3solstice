@@ -14,7 +14,7 @@
    Hagakure (ifEvent eqx-equinox: the fathers in a row since the bridge; else all three separately), Sunghoon stands for
    Taejoon without deciding to (habit only); Niki's phone rings for the first time (call log: 집, home, a contact he never
    saved) and he runs straight to Mrs. Oka's gate, where it stops; the kettle. The group's ask ("stay where it never rings" =
-   be one boy + stay where nobody dies) recorded: tally asks.trio yes / no / choose (+ cakes / choose), hidden "Stay. Please."
+   be one boy + stay where nobody dies) recorded: tally asks.trio yes / no / choose (+ cakes / choose), hidden "Don't drop it. Give it to me."
    (asked +1, cakes +1, flag eqx-asked-trio). Yes: the phone goes in the river (its screen lights under the water); asked:
    Solar keeps it; choose: three hands on it, undecided; no: zipped and charged. Reads eqx-trio-phone, eqx-equinox.
    Sunghoon "keeps" the night (the time-matters hint). Fences: no Miseon, war, guns, injuries, or anything after Feb 7;
@@ -77,7 +77,7 @@
    Rank 9 "9: six o'clock" (after 1/31, Mon): dead.cherry → Sunghoon on the bakery step every night (HOAX: he loved her, never
    said); he says "I" for the first time; else eqx-reached-cherry (she reopened, bandaged, "oh, it's the prince", 40 buns) / not
    kept. eqx-kept-jihoon: the trio's ward reading shifts. The cook: wednesdays → sat up all night 1/20 keeping the stock on /
-   else → did the eggs himself at six, first time since December. Niki: "I could stay." The ask tested: "Stay. Please." (tally
+   else → did the eggs himself at six, first time since December. Niki: "I could stay." The ask tested: "It sounds good… I'd like you here." (tally
    asked +1, cakes +1, flag eqx-asked-trio: ASKED list already has it) / "choose it yourselves… three doors" (tally choose +1,
    eqx-trio-own-doors) / "go home" (eqx-trio-told-go). Dawn: eggs at six, all four. Rank 10 '10: the wheel' (MAX; after 2/23,
    Wed; Hagakure, the river street in snow): after the rope (the trio climbed); dead.junpei: "IORI. Karaoke machine. Owes one
@@ -278,7 +278,7 @@
       { s: 'jay', f: 'serious', t: "I put my finger in one. In July. At the guesthouse. I didn't eat it. I just put my finger in the broken end and rubbed it, like you'd check anything. I know flour, Solar. Rice flour, the sticky one, wheat, cake flour, the cheap stuff they cut with chalk at the market. I could tell you what it's milled from with my eyes shut. I couldn't tell you what that was." },
       { s: 'jay', f: 'neutral', t: "So since the funeral I've been going round. Every place in this town that sells flour. The rice shop by the shrine. The supermarket. The wholesale place behind the station that does the restaurants. I asked them all. A little lady in gloves, by the river, buys a lot of flour. Nobody. Not once. The rice shop man's been there thirty years. Never." },
       { s: 'jay', f: 'neutral', t: "The wholesale guy laughed at me. He said, maybe she grows her own." },
-      { s: 'jay', f: 'serious', t: "Nobody grows flour, bro. Somebody has to grind it." },
+      { s: 'jay', f: 'serious', t: "Nobody grows flour, bro. Flour gets ground. By somebody. Somewhere." },
       { n: "The fan turned over. The stock ticked under its lid. Niki had stopped folding his peel. Solar felt the back of her neck go cold in the heat, all at once, the way a window goes cold when the sun drops behind a building, and she didn't know why that was the word that did it. *Grind.*" },
       { choose: [
         { t: "Tell Mitsuru. Tomorrow. All of it, the way you told me.", notes: 3, flag: 'eqx-trio-flour', then: [
@@ -404,9 +404,9 @@
       { s: 'niki', f: 'neutral', t: "And Niki. With no phone." },
       { s: 'niki', f: 'serious', t: "Here nobody needs me to run anywhere. Here nobody's going to ring me at two in the morning because somebody's— because something's—" },
       { n: "He stopped where he always stopped now. He'd stood on the river street on the morning of the twenty-seventh of July. He knew what happened in this town to people who sat down at long tables. He didn't finish." },
-      { s: 'jay', f: 'neutral', t: "We're not asking you to decide for us. I want that on the record. We're grown men. In one of us." },
+      { s: 'jay', f: 'neutral', t: "We're not asking you to decide for us. I want that noted. We're grown men. In one of us." },
       { s: 'niki', f: 'neutral', t: "I am. I'm asking. I'm the youngest. I'm allowed." },
-      { s: 'niki', f: 'serious', t: "Tell me I can put it down, noona. Tell me we can stay here, the three of us, where it never rings. Where I never have to answer it again. If you say it, I'll do it. I'll do it right now. Look. I'm holding it over the water." },
+      { s: 'niki', f: 'serious', t: "Say *drop it*, noona. Two words. Like Jay-hyung says *taste it* and you just taste it, you don't think. Say *drop it* and my hand opens and we're three guys in a town where nothing rings. Look. I'm holding it over the water. My arm's getting tired. Say it." },
       // CG: eqx-if-it-rings — three young men sitting on wet concrete steps going down to a dark swollen river at night, the youngest in the middle holding an old silver folding phone open over the water, its tiny screen lit, the other two either side of him, the far bridge's lamps red-blurred in the rain behind them.
       { cg: 'eqx-if-it-rings' },
       { n: "He was. His arm was out straight over the step below, over the brown water, the phone open in his fingers, its little screen gone dark, and he was looking at her and not at it, and his hand was perfectly steady now, which was worse." },
@@ -420,15 +420,15 @@
           { n: "Niki pulled his arm back in off the water, slowly. He looked at the phone. Then he held it out, flat on his palm, between Jay and Sunghoon, and after a second Jay put his hand over it, and after a longer second Sunghoon put his hand over Jay's, and the three of them sat there on the wet step with their hands stacked on an old silver phone like boys making a pact in a film, too embarrassed to look at each other." },
           { s: 'niki', f: 'neutral', t: "...Three votes. Not tonight. I'll decide when I decide. In my pocket till then. Not zipped." }
         ] },
-        { t: "Put it down, Niki. Stay. Nobody here needs you to run.", notes: 3, tally: { cakes: 1, 'asks.trio': 'yes' }, then: [
-          { n: "He let out a breath that went all the way down. She watched it go out of his shoulders, his back, his arm, and his fingers opened." },
+        { t: "Drop it, Niki. Nothing here rings for you.", notes: 3, tally: { cakes: 1, 'asks.trio': 'yes' }, then: [
+          { n: "He let out a breath he'd been holding since July. She watched it go out of his shoulders, his back, his arm, and his fingers opened." },
           { n: "The phone fell. It turned over once in the air, silver, and hit the brown water and went in without a splash, the way a stone goes in, and was gone." },
           { n: "And for a second, under the water, a little way down, the outer screen lit up. A small square of bluish light, going down and away into the dark, turning slowly, like something looking back. Then the river closed over it, and there was nothing." },
           { s: 'jay', f: 'neutral', t: "...Okay. Okay. That's done. Good. Good." },
           { n: "He was laughing, shakily, with his arm round Niki's neck. Niki was laughing too, and crying a bit, and wiping his face with his sleeve. Sunghoon wasn't looking at the water. He'd turned his face very deliberately away from it, up the bank, to the street, and he kept it there." },
           { n: "Solar felt it go as she said it. The way it always went, when she gave somebody exactly the thing they needed. Something small and warm under her ribs, given, that didn't come back. The boys didn't see it go. They were too busy being lighter." }
         ] },
-        { t: "Stay. Please. I need the three of you here.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.trio': 'yes' }, flag: 'eqx-asked-trio', then: [
+        { t: "Don't drop it. Give it to me. I want the three of you here, and I'll be the one it rings for.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.trio': 'yes' }, flag: 'eqx-asked-trio', then: [
           { n: "It came out of her warm and certain, exactly right, the voice she had for doorways, and she saw it land on all three of them at once." },
           { n: "Niki pulled his arm in off the water. He shut the phone, and held it out to her, and put it in her hand, and folded her fingers over it with both of his." },
           { s: 'niki', f: 'neutral', t: "Then you hold it. You keep it. And if it rings, you don't run. Because you asked us to stay. So we stay." },
@@ -1090,7 +1090,7 @@
       { n: "Nobody said anything. Jay was looking at the board. Sunghoon at the door. Both of them, Solar saw, were waiting for her. Not for Niki. For her." },
       { s: 'jay', f: 'neutral', t: "...Go on. You've got a face. Say it." },
       { choose: [
-        { t: "Stay. Please. I'd like the three of you here.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-trio', then: [
+        { t: "It sounds good. Say it again, all three of you. I'd like you here.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-trio', then: [
           { n: "It came out warm. It came out exactly right. She heard it come out and wished, the second it was out, that it hadn't, because she watched it land on all three of them like a quilt." },
           { s: 'niki', f: 'happy', t: "...Yeah? Yeah. Okay. Okay, noona. If you want us." },
           { n: "He smiled. Easy. Sleepy, already, in the warm. Jay's shoulders went down. Sunghoon turned his back on the door, slowly, the way you'd turn over in bed, and didn't seem to notice he had." },

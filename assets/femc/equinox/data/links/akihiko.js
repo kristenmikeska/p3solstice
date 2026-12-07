@@ -89,7 +89,7 @@
           { s: 'akihiko', f: 'happy', t: "Ha! That's true. That's actually true." }
         ] },
         { t: "You're still timing everything.", notes: 2, then: [
-          { s: 'akihiko', f: 'neutral', t: "Somebody has to. Things don't stay the same length unless you watch them." },
+          { s: 'akihiko', f: 'neutral', t: "Things don't stay the same length unless you watch them. I've checked. The pier's been two ninety-eight since March." },
           { n: "He said it like a joke. It didn't land like one, and he seemed to hear that, a beat late, and looked out at the water." }
         ] },
         { t: "(Sit on the bollard by the gate. Like the bench, in April.)", notes: 2, then: [
@@ -253,7 +253,7 @@
       { s: 'fisherman', t: "I told her no. I said I've been on this pier thirty years, the fish know my face. She said that was a shame. She said she'd keep asking." },
       { n: "He said it as if it were a joke between him and the woman, a pleasant one, and turned his radio back up, and the crowd on it roared about something that had happened in the third inning, far away, in another city." },
       { n: "On the walk back Akihiko didn't say anything for a long time. Then he said, to the gate, not to her," },
-      { s: 'akihiko', f: 'serious', t: "Every old man on this pier said yes but one, and the one who said no is the only one who's still here when I run." },
+      { s: 'akihiko', f: 'serious', t: "Every old man on this pier said yes but one, and the one who said no is the only one left on the boards when I run." },
       { s: 'akihiko', f: 'neutral', t: "That's not a thing. That's a coincidence. I'm just saying it out loud so I can hear how stupid it sounds." },
       { s: 'akihiko', f: 'neutral', t: "...It sounds less stupid out loud. I hate that." },
 
@@ -397,10 +397,11 @@
       { n: "He said it at once and very simply, as if he'd been saying it to himself every morning on this pier and had got it down to its fewest words. Then he turned on the bench to face her under the towel, with the rain on his eyelashes and his taped hand round her wrist, or open on her palm, either way still touching her." },
       { s: 'akihiko', f: 'serious', t: "I let go once. At the mouth. You went down and I was at the top and I let go, because it was your call, and it was the right thing, and I've dreamed about it every night since." },
       { s: 'akihiko', f: 'neutral', t: "I'm not doing it again. Whatever happens. Wherever you go when this is over. If there's a door, if there's a rope, I'm holding on this time. I'll write them no and I'll hold on." },
-      { s: 'akihiko', f: 'sad', t: "...I'm not asking you to do anything. I just want you to tell me that's all right. That's all. Tell me I'm allowed to hold on." },
-      { n: "The rain ticked on the overhang. Down at the far end of the pier, the old man's radio was playing the crowd from some ballgame, very small, a roar the size of a thumbnail. His hand on her was warm and heavy and would not have opened now if she'd asked it to; she could feel that. It wanted her to say one thing. It was asking her very nicely." },
+      { n: "He fished the yellow stopwatch out of his collar with his free hand and held it up between them, blank, zeroed, not running." },
+      { s: 'akihiko', f: 'sad', t: "...I time everything. You know I do. The pier, the shuttle runs, the tape on my wall. I'm asking for one thing I don't have to time. No split. No finish. Me holding on, and nobody calling time on it. I'm not asking you to do anything. I just want to know if that's all right." },
+      { n: "The rain ticked on the overhang. Down at the far end of the pier, the old man's radio was playing the crowd from some ballgame, very small, a roar the size of a thumbnail. His hand on her was warm and heavy and would not have opened now if she'd asked it to; she could feel that. It wanted her to say one thing. It was asking her very nicely. In his other hand the stopwatch sat at zero, his thumb resting on the button and not pressing it." },
       { choose: [
-        { t: "It's all right. Hold on.", notes: 3, tally: { cakes: 1, 'asks.akihiko': 'yes' }, then: [
+        { t: "It's all right. Nobody's calling time.", notes: 3, tally: { cakes: 1, 'asks.akihiko': 'yes' }, then: [
           { n: "His face went, all of it, the whole year, and he didn't make it stop. He laughed, once, helplessly, and put his forehead down on her shoulder under the towel, and she felt him shaking, and it took her a second to understand that it was relief." },
           { s: 'akihiko', f: 'blushing', t: "...Okay. Okay. Thank you. I'm writing that down. I'm not writing it down. I'm going to remember it so hard I won't need to." },
           { n: "He kissed the inside of her wrist, where his fingers were, quickly, as if it were an accident, and sat back. His hand didn't open. He didn't seem to notice. Neither, for a long time, did she." }
@@ -412,13 +413,14 @@
           { n: "He kissed her. Under the towel, in the rain, with the gulls watching, hard and grateful and not careful at all, his free hand at the back of her neck, and when he stopped he was grinning so wide it looked like it hurt." },
           { s: 'akihiko', f: 'happy', t: "No. That's what I'll write. One word. They'll think I've gone mad. I have." }
         ] },
-        { t: "Don't hold on for me. Go next spring.", notes: 2, tally: { 'asks.akihiko': 'no' }, then: [
+        { t: "Call time, Aki. Don't hold on for me. Go next spring.", notes: 2, tally: { 'asks.akihiko': 'no' }, then: [
           { s: 'akihiko', f: 'sad-2', t: "...Right." },
+          { n: "He pressed the stopwatch, twice, start and stop, a tenth of a second, and looked at it like it had been rude to him." },
           { n: "He let go. He did it the way he'd done it in April, one finger at a time, prying them off her himself with his left hand, and it was slower this time, and each one came off her like a strip of tape off skin, and when the last one came away he put the hand in his pocket and kept it there." },
           { s: 'akihiko', f: 'neutral', t: "You're probably right. You usually are. I'll think about it." },
           { s: 'akihiko', f: 'sad', t: "...That's a lie. I'm not going to think about anything else. But I'll be polite about it." }
         ] },
-        { t: "That's yours to decide. Your letter, your hand. Where I go is mine.", notes: 2, tally: { choose: 1, 'asks.akihiko': 'choose' }, then: [
+        { t: "That's your clock. Your letter, your hand. Where I go is mine.", notes: 2, tally: { choose: 1, 'asks.akihiko': 'choose' }, then: [
           { n: "He didn't say anything. He looked at her for a long time under the towel, and she watched it land, and she watched him not like it, and not like that he didn't like it." },
           { s: 'akihiko', f: 'serious', t: "...That's what I said to you. In April. On this pier. *Your call.* I hate hearing it back. It's much worse from this side." },
           { n: "He looked down at his hand on her. Then, slowly, with his jaw set as if he were lifting something with it, he opened it himself. Not one finger at a time. All at once, the way you'd open a door you were afraid of, and it cost him, she could see it cost him, there was sweat at his temple under the rain." },
@@ -430,9 +432,9 @@
         { s: 'akihiko', f: 'neutral', t: "Ken called me. That morning. Not Mitsuru. Me. In a perfectly clear voice, he said, *Akihiko-senpai, please come to the river street, please don't bring Junpei-senpai.* And I went." },
         { s: 'akihiko', f: 'sad-3', t: "I ran there. I've never run anywhere that fast. I don't remember any of it. I don't remember the bridge or the hill. I just remember I'd have done it in the opposite direction if he'd asked." },
         { n: "He looked at the end of the pier, where the old man sat under his green umbrella, the last one, who had said no." },
-        { s: 'akihiko', f: 'serious', t: "He's still here. Every day. He told me she's stopped asking him. He seemed a bit hurt about it." }
+        { s: 'akihiko', f: 'serious', t: "He's out there. Every day. Last man on the boards. He told me she's stopped asking him. He seemed a bit hurt about it." }
       ], else: [
-        { s: 'akihiko', f: 'neutral', t: "He's still here. The fisherman. Every day. The others haven't come back to fish since May. I saw Hayashi on the strip on Sunday, he looked very well. Rosy. I said *good afternoon* and he looked at me like he couldn't place where he knew me from." },
+        { s: 'akihiko', f: 'neutral', t: "He's out there. The fisherman. Every day. The others haven't come back to fish since May. I saw Hayashi on the strip on Sunday, he looked very well. Rosy. I said *good afternoon* and he looked at me like he couldn't place where he knew me from." },
         { s: 'akihiko', f: 'serious', t: "...That's a coincidence too. I've got a lot of those now. I keep them in the same pocket as the tape." }
       ] },
       { n: "He walked her to the station. The rain had stopped by the gates, properly stopped, the way it did here in daylight, from the edges in, and the platform was full of salarymen shaking out umbrellas like a flock of something landing." },
@@ -639,7 +641,7 @@
         ] },
         { t: "It's a good time, for two ninety-eight.", notes: 2, then: [
           { s: 'akihiko', f: 'happy', t: "Ha! It's a terrible time. It's my best time ever at a distance nobody runs. I'm the world record holder at two hundred and ninety-eight meters." },
-          { s: 'akihiko', f: 'neutral', t: "...Somebody has to hold it." }
+          { s: 'akihiko', f: 'neutral', t: "...Nobody's ever going to take it off me. That's the beauty of it." }
         ] }
       ] },
       { ifEvent: 'eqx-table-op', then: [
@@ -676,7 +678,7 @@
       ], else: [
         { ifChoice: { 'asks.akihiko': 'yes' }, then: [
           { n: "It was the envelope she'd seen in July. *Withdraw*, in his capitals. Sealed, stamped, a little soft at the corners." },
-          { s: 'akihiko', f: 'neutral', t: "You said it was all right. To hold on. I've been holding on. It's been the best summer I've had in— it's been a good summer." },
+          { s: 'akihiko', f: 'neutral', t: "You said nobody was calling time. On holding on. I've been holding on. It's been the best summer I've had in— it's been a good summer." },
           { s: 'akihiko', f: 'serious', t: "It's still the hardest letter I've ever posted. I don't know why. I wanted it. I want it. I just keep thinking, the last time I let go of something, it was a rope, and I didn't get it back." },
           { s: 'akihiko', f: 'neutral', t: "That's not the same. I know it's not the same. I'm posting it today." }
         ], else: [

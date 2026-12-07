@@ -14,7 +14,7 @@
    else ("three-nil"); a little gloved grandma at the bakery asks Junkyu "you'll all stay together, won't you" and he says yes
    (Mrs. Oka, never named; a townsperson-style yes, nothing reads it); a crane-paper rice cake in his pocket goes down the
    crane's chute and vanishes (white dust); the group's ask ("stay together, here, where nobody's posting about him") recorded:
-   tally asks.hateclub yes / no / choose (+ cakes / choose), hidden "Stay. Please." (asked +1, cakes +1, flag
+   tally asks.hateclub yes / no / choose (+ cakes / choose), hidden "I'm asking. Please." (asked +1, cakes +1, flag
    eqx-asked-hateclub). Junkyu's thank-you count (11 at rank 2 if she says it, 12 at rank 3: "before we're old", the
    time-matters hint); Asahi: "I care", the white won't wash off. Jihoon's day count: ~150 (9/3), 180-something (10/12).
    Rank 4 '4: costumes' (after 10/31, Halloween, a Sunday; Game Panic, the atrium, the river street, station road): reads
@@ -62,7 +62,7 @@
    the lobby): Setsubun at the guesthouse (Jaehyuk the demon), Junkyu ate a third of a carrot on 2/3. Jaehyuk's roof motion
    "that the club goes home"; Jihoon's answer: decide it yourselves, a reason that isn't me. Votes: Hyunsuk stay (tired),
    Junkyu home (Nana), Asahi home (by dead.kazuha / dead.cherry / else). Solar: eqx-hc-abstain (choose +1) | eqx-hc-vote-go |
-   eqx-hc-vote-stay (cakes +1) | hidden "Stay. Please." (asked +1, cakes +1, eqx-asked-hateclub). Tabled to the last meeting.
+   eqx-hc-vote-stay (cakes +1) | hidden "Don't go. Any of you." (asked +1, cakes +1, eqx-asked-hateclub). Tabled to the last meeting.
    Asahi: Junkyu's count is asking shaped like a list: eqx-hc-told-count | nothing. Count 19.
    Rank 10 '10: a hundred' (MAX; after 2/22, Tue; Game Panic, the photo booth, the dorm corner): the four waited at the
    Well's mouth on 2/18 and Junkyu counted them up (dead.junpei: eighteen, no number since / else nineteen). dead.cherry: the
@@ -175,7 +175,7 @@
         { t: "That's for you four to decide.", notes: 3, then: [
           { n: "Jaehyuk looked at her over his glasses, the way he'd look at a well-drafted motion." },
           { s: 'jaehyuk', f: 'neutral', t: "...That's a very council answer. That's a Jungwon answer. I mean that as the highest compliment I have." },
-          { s: 'hyunsuk', f: 'neutral', t: "I mean it as an insult. Somebody has to." }
+          { s: 'hyunsuk', f: 'neutral', t: "I mean it as an insult. For balance." }
         ] },
         { t: "(Put your hand on Hyunsuk's shoulder.)", notes: 3, then: [
           { n: "She put her hand on his shoulder. He went stiff under it, startled, a boy who touched everybody all the time, punches and headlocks and arms round necks, and was clearly not used to being touched without a joke attached. Then he let his shoulder drop, a centimeter, under her hand." },
@@ -446,7 +446,7 @@
       { s: 'asahi', f: 'neutral', t: "No one here cares. That's the good thing. For once that's the good thing." },
       { s: 'asahi', f: 'neutral', t: "We'd stay. If he stayed. We'd stay with him. That's all we came for. We fell out of a car for it." },
       { n: "They were all looking at her now. Four faces in a row in the wet orange light. She knew the look. She'd seen it on forty faces in a lounge in July, on a pier in August: people waiting for her to say the one thing that would make it all right, the thing they needed. She knew exactly what they needed. She always had." },
-      { s: 'hyunsuk', f: 'neutral', t: "So tell us. You know him. You know him better than any of us now, maybe. Should we? Stay together. Here. All five of us, where nobody's posting about him." },
+      { s: 'hyunsuk', f: 'neutral', t: "So. Motion on the floor. You know him. You know him better than any of us now, maybe. Motion: we stay together. Here. Him and us, where nobody's posting about him. We need a second. We'd like it to be you." },
       { s: 'junkyu', f: 'neutral', t: "Just say it. Whatever it is. We'll do it. You're the one who knows." },
       // CG: eqx-four-good-boys — four young men sitting in a row on the wet concrete base of a rooftop water tank at night after rain, puddles full of orange cloud at their feet, the lit town and a dark river below, all four looking at a girl seated on a crate opposite them, one with white dust on his fingers.
       { cg: 'eqx-four-good-boys' },
@@ -461,20 +461,20 @@
           { s: 'junkyu', f: 'neutral', t: "...Then we ask him. Jihoon. Like you said before. And whatever he says, that's what we do. Not because a grandma said. Not because you said. Because he did." },
           { s: 'jaehyuk', f: 'neutral', t: "Seconded. Carried. I'm writing it down." }
         ] },
-        { t: "Stay. All of you, together. Nobody posts about him here.", notes: 3, tally: { cakes: 1, 'asks.hateclub': 'yes' }, then: [
-          { n: "She said it. It came out warm and steady and exactly right, and she watched it land, four times, down the row." },
+        { t: "Seconded. Stay together. Nobody posts about him here.", notes: 3, tally: { cakes: 1, 'asks.hateclub': 'yes' }, then: [
+          { n: "It came out warm and steady and exactly right, like a gavel, and she watched it land, four times, down the row." },
           { n: "Junkyu put his face in his hands. Hyunsuk laughed, a real laugh, the one with nothing under it, and threw his arm round Jaehyuk's neck, and Jaehyuk let him. They were all lighter. You could see it, the way you can see a tent go up when the wind gets under it." },
           { s: 'junkyu', f: 'sad', t: "...Okay. Okay. We stay. Together. She said. Solar said." },
           { n: "Asahi didn't laugh. He didn't put his face in his hands. He was looking past her, over the edge of the roof, at the town, down the hill to where the river was, and he was rubbing his fingers together, slowly, the white still in the creases of them." },
           { n: "And Solar felt it go out of her as she said it. The thing she always felt and nobody ever saw. Small and warm, from under her ribs, given, gone, and the roof very slightly colder after." }
         ] },
-        { t: "Stay. Please. He needs you here. I need you here.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.hateclub': 'yes' }, flag: 'eqx-asked-hateclub', then: [
+        { t: "Not a second. I'm asking. Please. For him, and for me. Don't go.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.hateclub': 'yes' }, flag: 'eqx-asked-hateclub', then: [
           { n: "Jaehyuk went very still. He took his glasses off. He didn't clean them; he just held them." },
-          { s: 'jaehyuk', f: 'neutral', t: "...You asked. You don't ask people things. I've watched you since first year. You never ask anybody for anything." },
-          { s: 'jaehyuk', f: 'neutral', t: "Okay. Okay. Then we're staying. Obviously. If you asked." },
+          { s: 'jaehyuk', f: 'neutral', t: "...That's out of order. Procedurally. The guest doesn't move things. I've sat across from you in council since first year and you have never once put anything on the floor for yourself." },
+          { s: 'jaehyuk', f: 'neutral', t: "Okay. Okay. Then we're staying. Obviously. Carried. If you asked." },
           { s: 'junkyu', f: 'happy', t: "She said please. Did everybody hear? She said please. That goes on the list. That's a different list. That's a new list." },
           { n: "They were lighter, all of them. Hyunsuk was grinning at the puddles. Only Asahi was looking at her, quietly, the way he'd looked at the claw, as if she'd confirmed something." },
-          { n: "And she felt it go. Warm and small, from under her ribs, given, gone. Nobody saw. They never did." }
+          { n: "And she felt it go out of her, a warm coin of it, spent. Nobody saw. They never did." }
         ] },
         { t: "You'll go home. With him. And you'll be the club there too. Without the joke.", notes: 2, tally: { 'asks.hateclub': 'no' }, then: [
           { s: 'hyunsuk', f: 'neutral', t: "...Yeah. Yeah, okay. Ow." },
@@ -1066,7 +1066,7 @@
 
     // ───────────────────────── Rank 9 ─────────────────────────
     // After Setsubun (2/3), before Valentine's (2/14) and the Rotten Rope. The club's vote; Solar's own part in it.
-    // Hidden "Stay. Please." (asked +1, cakes +1, eqx-asked-hateclub again).
+    // Hidden "Don't go. Any of you." (asked +1, cakes +1, eqx-asked-hateclub again).
     { after: '2/11', title: '9: the motion', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
       { n: "It was National Foundation Day and the mall was full of families with nowhere better to be, and Game Panic was loud again, properly loud, the drum game going and two little boys fighting over the racing seat and the paper rabbit over the change machine spinning in the draft from the door. Somebody had swept up the last of the Setsubun beans from under the bench. Not all of them. One sat by Junkyu's shoe, and he was guarding it." },
@@ -1127,9 +1127,9 @@
           { s: 'jaehyuk', f: 'neutral', t: "The guest votes stay. Two all. The motion... fails to carry. The chair has no idea what happens now." },
           { n: "She felt it go as she said it, the small warm thing from under her ribs, and the roof very slightly colder after; and Asahi, on the end of the tank, rubbed his white fingers together, slowly, and looked at her like someone who'd heard a door." }
         ] },
-        { t: "Stay. Please. All four of you. I can't count one more stone.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-hateclub', then: [
-          { n: "It came out of her before she'd decided it. It came out in a voice she didn't use. And the four of them went very still on the base of the tank, the way people go still when they've been handed something heavy and warm and are afraid to drop it." },
-          { s: 'jaehyuk', f: 'neutral', t: "...You asked. You don't ask. I've watched you since first year. You never ask anybody for anything." },
+        { t: "Don't go. Any of you. I'm asking. I can't count one more stone.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-hateclub', then: [
+          { n: "She hadn't meant to put her hand up. It was up. It came out in a voice she didn't use. And the four of them went very still on the base of the tank, the way people go still when they've been handed something heavy and warm and are afraid to drop it." },
+          { s: 'jaehyuk', f: 'neutral', t: "...That's not a vote. That's a request from the floor. The chair has never once heard you make one. Noted. Underlined twice." },
           { s: 'junkyu', f: 'sad', t: "Sol. Nana." },
           { s: 'solar', f: 'sad', t: "I know." },
           { n: "Junkyu looked at her for a long time. Then he looked at the town. Then he said *okay*, very small, the way you'd say it to a nurse, and Asahi, beside him, closed his white hand slowly into a fist, and kept it closed." }

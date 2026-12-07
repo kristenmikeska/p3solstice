@@ -3,7 +3,7 @@
    Written: ranks 1-8. Rank 1 opens 4/13 (her home days put it on 4/14 at the earliest); rank 2 opens 4/30, after The Knock,
    and moves to the shrine's amulet stall and the dorm's second floor. Rank 3 (from 6/6, Chagall Café then the dorm roof;
    branches on eqx-first-hill, eqx-snow-again, eqx-hunted and her rank-2 flags) records her ask: tally asks.hanni
-   (+ cakes / choose / asked), flags eqx-asked-hanni (hidden "Stay. Please."), eqx-hanni-slept (cosmetic).
+   (+ cakes / choose / asked), flags eqx-asked-hanni (hidden "I'm the one asking"), eqx-hanni-slept (cosmetic).
    Rank 4 (from 6/30, Chagall Café in the rainy season, then the dorm's second floor at night): the tenth stamp, her name
    on a cup; lives with asks.hanni (ifChoice yes / no / else choose; eqx-asked-hanni); the four boarding-house girls
    (ifEvent eqx-rehearsal); the back of the rota grid, bell nights vs nights Solar is in the building (the "time with
@@ -78,7 +78,7 @@
         ] },
         { t: "(Turn the grid round and read it.)", notes: 2, then: [
           { n: "She turned the paper round and read it all, the way she'd read Junpei's arrows at breakfast, and Hanni let her, and didn't put her hand over it, and went a slow even pink from the collar up." },
-          { s: 'hanni', f: 'flustered', t: "It's not a big deal. Somebody has to float. Somebody always has to be the extra one, in case someone's sick, or late, or— in case. That's me. I'm the in case." }
+          { s: 'hanni', f: 'flustered', t: "It's not a big deal. Every rota needs a floater. There's always got to be an extra one, in case someone's sick, or late, or— in case. That's me. I'm the in case." }
         ] },
         { t: "You're on every night.", notes: 2, then: [
           { s: 'hanni', f: 'serious', t: "I'm on every night because I *wrote* it. That's how rules work. You don't make a rule and then go to bed." }
@@ -381,22 +381,22 @@
       { s: 'hanni', f: 'sad', t: "And I've been doing it for you, too. For years. Watching the account so I'd know what they were saying about you before you did. Getting there first." },
       { s: 'hanni', f: 'sad', t: "...Here nobody's looking. Here I fell asleep in a café with my mouth open and a man turned the TV down for me. Nobody took a picture. Nobody's ever going to know." },
       { n: "She turned her head on her knees and looked at Solar. In the light from the stairwell her face was very young and very tired and completely bare, nothing arranged on it at all, and she looked at Solar the way you look at the one person who can sign a form for you." },
-      { s: 'hanni', f: 'neutral', t: "Tell me I don't have to go back to it. Just say it. *You don't have to go back.* You're the only one I'd believe. If you say it, I'll believe it, and I'll put it down, and I'll sleep." },
+      { s: 'hanni', f: 'neutral', t: "I want to log off. Not my phone. Me. For good. Just say it, like a setting. *You can log off, Hanni.* You're the only one I'd take it from. Then I'd put it down. And I'd sleep." },
       { choose: [
-        { t: "You don't have to go back. Stay. Here, with all of us.", notes: 3, tally: { cakes: 1, 'asks.hanni': 'yes' }, then: [
-          { n: "She said it. It was easy. It was what Hanni needed, exactly, and she watched it land: Hanni's shoulders came down under the blanket, all the way down, the way they hadn't come down since the first night of April, and her eyes shut, and she let out a breath that seemed to go on for a whole minute." },
-          { s: 'hanni', f: 'happy', t: "...Okay. Okay. I don't have to go back." },
-          { n: "She put her head on Solar's shoulder and was asleep before the red. Solar sat very still with her shoulder going numb and watched the town go red at twelve, the lights going out in a single breath from the river up the hill, and she felt something she couldn't name sit down heavy in her chest, warm, like a meal she hadn't been hungry for, and she didn't know why it was there, and Hanni slept through the whole hour against her, smiling a little, as if somebody had told her a secret." }
+        { t: "Log off, Hanni. Nobody's looking. You're here, with all of us.", notes: 3, tally: { cakes: 1, 'asks.hanni': 'yes' }, then: [
+          { n: "It cost nothing to say. It was what Hanni needed, exactly, and she watched it land: Hanni's shoulders came down under the blanket, all the way down, the way they hadn't come down since the first night of April, and her eyes shut, and she let out a breath that seemed to go on for a whole minute." },
+          { s: 'hanni', f: 'happy', t: "...Okay. Okay. Logged off." },
+          { n: "She put her head on Solar's shoulder and was asleep before the red. Solar sat very still with her shoulder going numb and watched the town go red at twelve, the lights going out in a single breath from the river up the hill, and she felt something she couldn't name settle in her chest, warm and drowsy, like the blanket had been tucked round her from the inside, and she didn't know why it was there, and Hanni slept through the whole hour against her, smiling a little, as if somebody had told her a secret." }
         ] },
-        { t: "Stay. Please. I need you here.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.hanni': 'yes' }, flag: 'eqx-asked-hanni', then: [
-          { n: "It came out of her before she'd decided to say it, and it wasn't the thing Hanni had asked for. It was bigger. It was hers. Hanni lifted her head off her knees and looked at her, startled, and then her whole face did everything at once." },
+        { t: "I'm the one asking, Hanni. I need you here. Off the account, on this roof.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.hanni': 'yes' }, flag: 'eqx-asked-hanni', then: [
+          { n: "It wasn't the setting Hanni had asked for. It was bigger. It was hers. Hanni lifted her head off her knees and looked at her, startled, and then her whole face did everything at once." },
           { s: 'hanni', f: 'sad', t: "...You need me?" },
           { s: 'hanni', f: 'happy', t: "Oh my God. Okay. Okay, then that's that. That's decided. I'm staying. Try and get rid of me." },
-          { n: "She said it laughing, and crying a little, and wrapped both arms round Solar's arm under the blanket and held on, and Solar felt the grip close, warm and certain, the way it had closed at New Year's a minute after midnight, and she felt something else too, something small that went out of her as Hanni's arms came round, and didn't come back, and she told herself it was only the cold." }
+          { n: "She said it laughing, and crying a little, and wrapped both arms round Solar's arm under the blanket and held on, and Solar felt the grip close, warm and certain, the way it had closed at New Year's a minute after midnight, and she felt something else too, a small warm draw from under her ribs as Hanni's arms came round, like a sip taken from her through a straw, and she told herself it was only the cold." }
         ] },
         { t: "We go back, Hanni. We always go back. That's what we do.", notes: 2, tally: { 'asks.hanni': 'no' }, then: [
           { n: "Hanni looked at her. Then she nodded, slowly, and turned her face back to the town, and put her chin back on her knees." },
-          { s: 'hanni', f: 'neutral', t: "...Yeah. I know. I know we do. I just wanted to hear what it sounded like if you said the other thing." },
+          { s: 'hanni', f: 'neutral', t: "...Yeah. I know. I know we do. I just wanted to see how the other caption looked under the picture." },
           { s: 'hanni', f: 'sad', t: "It's fine. I'm fine. I'll pick it up. I always pick it up." },
           { n: "She didn't sleep. She sat up all hour, through the red, very straight, with the blanket round her shoulders and her eyes on the stairwell door, and when the lights came back she said *okay* to nobody and went down to check Hyein's bell." }
         ] },
@@ -404,7 +404,7 @@
           { n: "Hanni didn't say anything for a long time. Solar watched the words go in, and not be what she'd wanted, and watched her turn them over anyway, the way she'd turned over *mine* in the corridor in April." },
           { s: 'hanni', f: 'neutral', t: "...You keep doing that. You keep handing me things and saying they're mine. I don't know where to put them all. I've never had this many things that were mine." },
           { s: 'hanni', f: 'sad', t: "It's so much harder than if you'd just said it. You know that, right? It would've been so easy if you'd just said it." },
-          { s: 'solar', f: 'sad', t: "I know." },
+          { s: 'solar', f: 'sad', t: "Easy for one night." },
           { n: "Hanni laughed, wet, and wiped her nose on the blanket, and leaned over until her shoulder was against Solar's, not her head, her shoulder, and stayed there, awake, through the red, and at some point in the hour, very quietly, so quietly Solar wasn't sure it was meant to be heard, she said *mine*, once, to the town, the way you'd try a word in a new language." }
         ] }
       ] },
@@ -478,7 +478,7 @@
       ] },
       { ifEvent: 'eqx-rehearsal', then: [
         { n: "She'd been at the boarding house since nine that morning. She was on it every day now: Mitsuru had given her the rota after the twenty-seventh and Hanni had given herself the house, and she sat in the doorway of the tatami room while the girls rehearsed and watched the stairs and the room and the hall all at once, and came away with her shoulders up round her ears." },
-        { s: 'hanni', f: 'serious', t: "She brought them noodles again. Cold ones. She stood in the door and watched them eat every bite. I watched her watching. Somebody has to." }
+        { s: 'hanni', f: 'serious', t: "She brought them noodles again. Cold ones. She stood in the door and watched them eat every bite. I watched her watching. Takes one to know one." }
       ], else: [
         { s: 'hanni', f: 'neutral', t: "Can I tell you a thing that's been bugging me? The four new girls. At the boarding house." },
         { s: 'hanni', f: 'serious', t: "Nobody's got them on a rota. Mitsuru says the house isn't ours, the Group leased it, Mrs. Oka's the landlady, it's not our business. Four girls who woke up on a stage in the red with three lives each, Sol, and nobody's business." },
@@ -629,7 +629,7 @@
       { s: 'hanni', f: 'neutral', t: "I write to my mom. Did you know that? Every night. In my notebook. Not texts, they don't go anywhere. Letters. *Dear Mom, today Junpei set fire to a tea towel.*" },
       { ifChoice: { 'asks.hanni': 'yes' }, then: [
         { s: 'hanni', f: 'neutral', t: "...I didn't, last week. I forgot. Four nights in a row. I picked the notebook up on Saturday and the last one was Tuesday and I sat there going, what did I do Wednesday? And I couldn't remember. It was like a whole Wednesday fell in the canal." },
-        { s: 'hanni', f: 'happy', t: "Which is good, right? That's what you said. I don't have to go back to it. I'm putting things down. I'm just putting down more things than I meant to." },
+        { s: 'hanni', f: 'happy', t: "Which is good, right? That's what you said. Logged off. I'm putting things down. I'm just putting down more things than I meant to." },
         { n: "She swung Solar's hand as they walked, the way little kids do, and laughed, and Solar laughed, and the cicadas went on, and Solar thought about a whole Wednesday sinking slowly to the bottom of the canal with the light going out of it, and held on a little harder." }
       ], else: [
         { ifChoice: { 'asks.hanni': 'no' }, then: [
@@ -882,7 +882,7 @@
         { n: "Eleven o'clock, and the lounge belonged to the fathers now. They'd had rooms on the third floor since the twenty-sixth, and they didn't sleep in them much; they were down here, near the door, Jaesang on the couch with his shoes on the floor beside it lined up neat, and Taejoon on the stairs, and Mr. Kim in the armchair by the window with the timetable book open on his knee." },
         { n: "Hanni had put them on the rota. Of course she had. Three new rows at the bottom of the grid in the soft pencil. Nobody had asked her to. She went round them at eleven with tea, the way she went round everybody, and Solar went with her, because she'd asked to and Hanni had let her." },
         { n: "Mr. Kim was awake. He was always awake. He looked up from the timetable and smiled at Hanni the way you smile at a nurse you've come to like." },
-        { s: 'kim-dad', f: 'neutral', t: "Hanni-ssi. Thank you. Ask me. Go on. You're the only one who asks." },
+        { s: 'kim-dad', f: 'neutral', t: "Hanni-ssi. Thank you. Ask me. Go on. Nobody else asks." },
         { s: 'hanni', f: 'neutral', t: "How many today, Mr. Kim?" },
         { s: 'kim-dad', f: 'neutral', t: "Four more. Shin-Kobe, the south exit. Sannomiya, both clocks. A little one on the Hankyu line whose name I can't say. Twenty-six. Twenty-six of a hundred and twelve." },
         { s: 'kim-dad', f: 'neutral', t: "She'll be under one of them. She'll be cross. She'll say what took you so long. You'll see." },
@@ -981,7 +981,7 @@
       { s: 'hanni', f: 'neutral', t: "Yeah. I know. I've had that one memorized since I was fourteen." },
       { n: "She lifted her hand. Made a fist. And knocked. Three times. Spaced. Polite. The procedure." },
       { n: "The voices behind the door stopped. All of them. All at once, the way a room stops when someone walks in who everyone was just talking about." },
-      { n: "Then the door opened by itself, inward, an inch, onto a dark room. And from inside, very kindly, in Solar's own voice, warm and low and certain, the voice Hanni had asked on a roof in June to say the thing she needed: *You don't have to go back. Come in. Stay. Nobody will ever look at you again.*" },
+      { n: "Then the door opened by itself, inward, an inch, onto a dark room. And from inside, very kindly, in Solar's own voice, warm and low and certain, the voice Hanni had asked on a roof in June to say the thing she needed: *Log off. Come in. Stay. Nobody will ever look at you again.*" },
       { n: "Hanni's face did nothing. For one second, nothing at all. Then she pushed the door open the rest of the way with the flat of her hand and walked in." },
       { place: 'The Well · Hanni’s Door', time: 'The Red Hour', bg: 'eqx-well-hanni-room', music: 'mystery', soft: true },
       // BG: eqx-well-hanni-room — a small college dorm room for two at night drained to deep red, two narrow beds, one made perfectly and one unmade, a phone face up on a pillow glowing, a little whiteboard on the inside of the door covered top to bottom in the same three words.

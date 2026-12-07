@@ -13,7 +13,7 @@
    Rank 1 (after 8/29, Sunday evening, the fountain at Paulownia Mall: Solji's after-dinner walk, round and round; Jaesang's
      plan in a graph-paper notebook he hates; item three is MARCH; Ishida ten steps behind; Mrs. Oka at the boarding house gate).
      Records the couple's ask ("take her home"): tally asks.parents-runners yes / no / choose (+ cakes / choose; the
-     "Stay. Please." option adds asked + cakes and sets eqx-asked-parents-runners; the choose option sets
+     "stay" options ("Add an item" / "Cross out March") add asked + cakes and sets eqx-asked-parents-runners; the choose option sets
      eqx-choose-parents-runners). Reads ifEvent eqx-three-dads (the declined card). Late version: Jaesang alone walks her loop.
    Rank 2 (after 9/12, Sunday: her ten o'clock call from eight hundred meters away; the evening at a Paulownia Mall boutique, a
      three-way mirror, a dress for the moon-viewing on the 23rd; Solji is hungry all the time and says yes to everything).
@@ -44,7 +44,7 @@
      stitches counted through the door; she asked if anyone got him a cake (his birthday 10/9); "always is an opening
      position"; does anything cross through a door? (Hanni's palm, smooth at home); "2. Take her home. Before it sets."
      (MARCH); "Tell me what to do, Solar." Choice: take her home (eqx-jaesang-take-her) | yours and hers
-     (eqx-jaesang-his-call: "3. Decide.") | hidden "Stay. Please." (tally asked +1, cakes +1, sets eqx-asked-parents-runners
+     (eqx-jaesang-his-call: "3. Decide.") | hidden "Then don't pick" ask (tally asked +1, cakes +1, sets eqx-asked-parents-runners
      again). Reads dating() haechan / minji / akihiko at the ward, eqx-solji-vm-kept / -told. He throws the coin overhand.
    Rank 6 (after 12/16, Thursday; the mall at Christmas, Solji's first evening out since the field, in a loud yellow coat
      Jaesang bought her): she walks the fountain the other way round and doesn't stop at the shoe shop (she can't remember
@@ -140,7 +140,7 @@
             { n: "He stopped walking. He looked at her for a long moment, at her face, as if checking it for a clause he'd missed, and then wrote something beside the first line in small square letters, and she didn't have to read it to know it was *Agreed*." },
             { n: "Something small and warm went out of her as he wrote it. She didn't know where. Into the water, maybe. The fountain kept falling." }
           ] },
-          { t: "Then stay here when you find her. Both of you. With me. Please.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-runners': 'yes' }, flag: 'eqx-asked-parents-runners', then: [
+          { t: "Add an item, Dad. When you find her, you both stay. Here. With me.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-runners': 'yes' }, flag: 'eqx-asked-parents-runners', then: [
             { s: 'jaesang-runners', f: 'surprised', t: "...You've never asked me for anything. Not a ride. Not a dollar. Not once since you were twelve." },
             { s: 'jaesang-runners', f: 'neutral', t: "Yes. All right. Yes." },
             { n: "He said it before he'd thought about it, which she had never seen him do. Something small and warm went out of her as he said it, out under her ribs and into the evening, and was gone." }
@@ -211,7 +211,7 @@
         { s: 'solji-runners', f: 'serious', t: "I'm *asking* her, Jaesang." },
         { n: "He stopped. Her mother didn't raise her voice, ever; she hadn't now. She'd just put a little weight on the word, the way she put a little weight on the brake." },
         { s: 'solji-runners', f: 'sad', t: "I've never once asked her. In eighteen years. I just set the table and hoped she'd sit down. I set her place every night after she went, sweetheart. Every night. The card and the good glass. Your father let me." },
-        { s: 'solji-runners', f: 'neutral', t: "So I'm asking. Come home with us. When there's a door. Please." },
+        { s: 'solji-runners', f: 'neutral', t: "So I'm asking. When there's a door, come home with us and sit down at your place. I'll put the good glass out. Please, sweetheart." },
         { n: "The fountain fell. The middle school girls had gone. The security guard was looking at his watch. Ten steps off, by the chrysanthemums, Ishida had turned his back very slightly, to give them the room, the way a man turns his back at a wedding when the father of the bride's voice goes." },
         { n: "Solar stood between her parents with the coin her mother had thrown somewhere at the bottom of the basin under all the others, and felt the question sit on her chest like a hand, and her body went very quiet, the way it went quiet in the red, listening for something on the other side of a door." },
         { choose: [
@@ -221,7 +221,7 @@
             { n: "Her father uncapped his pen. He wrote beside *MARCH*, small, square, and she didn't have to read it to know what it said. *Agreed.* He dated it. He always dated things." },
             { n: "And something small and warm went out of her as he wrote. From under her ribs, out into the lit concourse, into the water, she couldn't have said where. Gone. She stood there with her parents on either side of her and felt lighter, and didn't know why lighter felt like that." }
           ] },
-          { t: "Don't go back. Stay here when it's March. Both of you. With me. Please.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-runners': 'yes' }, flag: 'eqx-asked-parents-runners', then: [
+          { t: "Cross out March. Don't go back, either of you. Stay here with me.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-runners': 'yes' }, flag: 'eqx-asked-parents-runners', then: [
             { n: "It came out of her before she knew it was in there. Her mother's mouth opened. Her father, with the pen uncapped over the page, went completely still." },
             { s: 'jaesang-runners', f: 'surprised', t: "...You've never asked me for anything. Not a ride. Not a dollar. Not once since you were twelve." },
             { s: 'solar', f: 'serious', t: "I'm asking." },
@@ -820,7 +820,7 @@
           { s: 'jaesang-runners', f: 'neutral', t: "It's the one she'd give. She'd say it more nicely." },
           { n: "He looked at the page. Then, under the *2*, in the same small capitals, he wrote *3. Decide.*, and underlined it, and sat looking at it: a man who had decided things for a living for thirty years, looking at the one word he'd never once had to write down." }
         ] },
-        { t: "Stay. Both of you. Here, with me. Please.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-parents-runners', then: [
+        { t: "Then don't pick. Write that you both stay. Here, with me.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-parents-runners', then: [
           { n: "It came out of her before she'd looked at it. He went completely still with the pen over the page." },
           { s: 'jaesang-runners', f: 'sad', t: "...You keep asking me for the one thing I can't put a number on. Ask me for a car. A school. An apartment on the park; I'd have it for you by Friday." },
           { n: "He didn't say yes. He didn't say no. He laid the pen down across the page, over the *2*, so that it lay on the words, and left it there; and something small and warm went out of her, from under her ribs, into the falling water, and was gone, and she sat beside him lighter, and didn't know why lighter felt like that." }
@@ -980,7 +980,7 @@
       { s: 'jaesang-runners', f: 'sad', t: "This year she said *nothing, thank you*. Very nicely. She's practicing. She told me she was practicing. And then she went upstairs and turned the light up." },
       { n: "He set the box down on the stone beside him, between them, the way he'd set down the phone in October. He didn't take his hand off it." },
       { s: 'jaesang-runners', f: 'neutral', t: "Batteries. Forty hours, it says. I bought eight sets. I counted the hours in the shop, on my fingers, and the man watched me do it and didn't say anything, which was kind of him." },
-      { s: 'jaesang-runners', f: 'serious', t: "I want to know something, Solar, and you're the only one I can ask. The silver-haired boy won't tell me. He looks at the floor. Miss Kirijo tells me things in a way that's very complete and leaves something out." },
+      { s: 'jaesang-runners', f: 'serious', t: "I want to know something, Solar, and you're the one I can ask. The silver-haired boy won't tell me. He looks at the floor. Miss Kirijo tells me things in a way that's very complete and leaves something out." },
       { s: 'jaesang-runners', f: 'serious', t: "At midnight. In your hour. Is the light on in her room?" },
       { n: "Solar didn't answer straight away. She looked at the box on the stone. The happy people round their green lantern. A child among them in a red hat, laughing at something off the edge of the picture." },
       { n: "She knew the answer. She'd stood in that hall at midnight in December with the whole building gone the color of a cut, and every lamp in it dead. Every one. The light under her mother's door had gone out like a pinched wick, and behind the door, she knew without looking, two coffins standing side by side, facing it." },
@@ -989,7 +989,7 @@
           { n: "He took it the way he took a number he'd modeled: with a small nod, at once, as if he'd already priced it in. Then he sat with it. That was the part that wasn't like him. He sat with his hand on the box and let it be true for a long time." },
           { s: 'jaesang-runners', f: 'neutral', t: "...Every night. For an hour. In the dark. And she doesn't know." },
           { s: 'solar', f: 'sad', t: "She doesn't know, Dad. She isn't there for it. Nobody is. It's just... a shape, standing. It doesn't feel the dark." },
-          { s: 'jaesang-runners', f: 'neutral', t: "That's what Miss Kirijo said. In more words. I was hoping you'd say it with fewer and I'd believe it." }
+          { s: 'jaesang-runners', f: 'neutral', t: "That's what Miss Kirijo said. In more words. I was hoping you'd say it in fewer, and I could stop reading between them." }
         ] },
         { t: "I don't know. I've never looked.", notes: 1, then: [
           { n: "He looked at her over his glasses. It was the look from the stairs at home, at two in the morning, every time she said she'd been at Hanni's." },
@@ -1077,7 +1077,7 @@
       { n: "Solar saw it from the top of the escalator and stopped, so that the couple behind her had to go round. Shoe shop, flowers, stationer. Her mother in the yellow coat, slow, a notebook held against her chest in both arms the way a girl carries books across a campus; and at the shoe shop she stopped. Not for long. She turned her head and looked in the window at the shoes, and then walked on, and Solar let out a breath she'd been holding since December." },
       { n: "Her father was on the rim with his coat open, watching her go round the way he'd once watched the ticker in the corner of a television." },
       { s: 'jaesang-runners', f: 'neutral', t: "She found it on Tuesday. The way round. She didn't tell me she'd found it. She just went. I've been counting. That's the fourth evening." },
-      { s: 'jaesang-runners', f: 'neutral', t: "I'm going for a coffee. Over there. Where I can see. She's asked for you, not me, and I've been told very clearly which of those I am." },
+      { s: 'jaesang-runners', f: 'neutral', t: "I'm going for a coffee. Over there. In sight of the fountain. She's asked for you, not me, and I've been told very clearly which of those I am." },
       { n: "He went. He went as far as the café by the canal doors and stood at the counter with his back to the glass, and Solar watched him put the cup down untouched and turn round and lean on the counter and watch, and the other four of Mitsuru's six, at their bench, watch him watching." },
       { n: "Her mother came round the last side and saw her, and her whole face did the thing it had always done, the lift, as if a curtain had gone up. She came at Solar from the front. Then she sat down on the rim at the very edge of the stone, nothing behind her, and held the notebook out." },
       { s: 'solji-runners', f: 'neutral', t: "It's homework. Don't laugh. We're very serious about it. Soyeon's made a timetable." },

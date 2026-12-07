@@ -252,7 +252,7 @@
         ] },
         { t: "Throw the new one away. You don't need to know what day it is here.", notes: 2, then: [
           { s: 'haechan', f: 'serious', t: "...No. I do, though." },
-          { s: 'haechan', f: 'neutral', t: "Somebody has to. Akihiko's counting seconds. Jungwon's writing dates in a diary. I'll do receipts. That way if this place starts lying about what day it is, at least three of us will catch it." }
+          { s: 'haechan', f: 'neutral', t: "Division of labor. Akihiko's counting seconds. Jungwon's writing dates in a diary. I'll do receipts. That way if this place starts lying about what day it is, at least three of us will catch it." }
         ] }
       ] },
       { n: "They walked back slower than they'd come. Nineteen minutes became twenty-six. Neither of them mentioned it. At the corner by the shrine he tipped his head back and looked at the moon, which was a little past half and very white, and she looked at him looking at it, and he caught her, and looked down, and the corner of his mouth went." },
@@ -620,11 +620,11 @@
       { n: "He'd turned his head. He was looking at her now, at last, a hand's width away on the next futon, with the red on his face and his eyes very wide and very dark, and his mouth was open a little, the way a mouth opens just before a word. She watched it. She watched him not close it. She watched the line come up his throat like something swallowed wrong, polite, patient, *please*, in his voice and with her name for him in it, and stop behind his teeth." },
       { s: 'haechan', f: 'serious', t: "...Sol." },
       { n: "That was all. That was all that came out. His hand had closed on the staff paper so hard she heard it crumple. He was shaking. In the red, in the heat, a boy who'd climbed down a well in the dark with no light to find her, lying on a futon on a roof, shaking with how badly he wanted to say four words and how badly he didn't." },
-      { s: 'haechan', f: 'sad', t: "Tell me what to do with it. Please. That's not— I'm not asking you to *stay*. I'm asking you what to do. With this. I can't carry it any more on my own. Tell me what to do and I'll do it." },
+      { s: 'haechan', f: 'sad', t: "So where do I put it. Please. That's not— God, I'm not asking you to *stay*. I'm asking where a thing like this goes. I've run out of drawer. You pick the drawer and I'll put it in." },
       // CG: eqx-the-favor — a dorm roof in the blood-red hour, fans frozen mid-turn and a thread of smoke standing still over a saucer; a boy on a futon turned toward a girl on the next one, a crumpled strip of staff paper in his fist, his mouth just open on a word he isn't saying.
       { cg: 'eqx-the-favor' },
       { choose: [
-        { t: "Then ask me. Go on. I'd say yes.", notes: 3, tally: { cakes: 1, 'asks.haechan': 'yes' }, then: [
+        { t: "Then say it out loud, Hyuck. Not off the paper. I'd say yes.", notes: 3, tally: { cakes: 1, 'asks.haechan': 'yes' }, then: [
           { n: "She said it softly, across the hand's width, the way you'd say it to somebody standing on a ledge. It came out warm. It came out exactly right. She watched it reach him." },
           { n: "He made a sound she'd never heard him make, in any life. Then he said it." },
           { s: 'haechan', f: 'sad', t: "...Stay with me." },
@@ -754,7 +754,7 @@
         { t: "They both get to answer. That's allowed.", notes: 3, then: [
           { s: 'haechan', f: 'slight-surprise', t: "...Yeah? Nobody's asking me to pick?" },
           { s: 'solar', f: 'neutral', t: "Not me." },
-          { s: 'haechan', f: 'neutral', t: "No. You never did. You're the only one who never did. Huh." }
+          { s: 'haechan', f: 'neutral', t: "No. You never did. Out of everybody, you never once did. Huh." }
         ] },
         { t: "(Put your arm through his. Walk him in.)", notes: 2, then: [
           { n: "She put her arm through his and turned him round toward the door, and he let himself be turned, and walked in beside her with his free hand in his pocket and his head down, the way he'd walked in out of the snow in another life when he didn't want anybody to look at his face." }
@@ -1043,8 +1043,8 @@
         { n: "She didn't answer. She put her hand flat on his chest over his heart, and he put his over it, and outside the window the sky went gray and then white, and down in the yard somebody, Akihiko probably, on his way out for his run, stopped by the back door for a long time, looking at the step." }
       ], else: [
         { n: "When the hour ended they didn't go upstairs. He switched the dryer back on, and it thumped into its turn, and the warm came back into the room a degree at a time, and they climbed up onto it, both of them, on the one that barely fit one, her hip against his and her shoulder half behind his, the way she'd climbed up beside him in April, and sat there in the hum and the warm with their hands where they'd put them, and didn't sleep, and didn't talk, until the little black window in the back door went gray." },
-        { s: 'haechan', f: 'neutral', t: "...You're still here." },
-        { s: 'solar', f: 'neutral', t: "I'm still here." },
+        { s: 'haechan', f: 'neutral', t: "...You didn't go up." },
+        { s: 'solar', f: 'neutral', t: "I didn't go up." },
         { s: 'haechan', f: 'neutral', t: "I didn't ask." },
         { s: 'solar', f: 'neutral', t: "I know." }
       ] },
@@ -1368,7 +1368,7 @@
       ] },
       { ifChoice: { 'asks.haechan': 'no' }, then: [
         { n: "*Sol. You said you'd say no. To him. You never said you'd say no to me. Stay with me.*" },
-        { n: "*He'll never ask. You made sure. So I'm asking. Somebody has to. Please.*" }
+        { n: "*He'll never ask. You made sure. So I will. I'm not proud. Please.*" }
       ] },
       { n: "Beside her Haechan had stopped breathing. She felt it. His hand on hers on the concrete had gone to iron. He was looking at the floor between his knees and his jaw was doing the small sideways thing, over and over, as if he were chewing on something he couldn't swallow; and the thing in the hood waited, with its head on one side, for her." },
       // CG: eqx-one-hour — a replica dorm laundry room in the blood-red hour at the bottom of a well, a figure in a black hoodie with the hood up sitting on a running dryer, the inside of the hood pure dark; on the floor against the other machine a boy and a girl sitting shoulder to shoulder, his hand locked on hers, his eyes on the floor and hers on the hood.
@@ -1943,7 +1943,7 @@
       { s: 'haechan', f: 'neutral', t: "And I'm not telling you what I'm doing on Saturday. You know that. I'll tell you in the field. After you've picked. When I can say it without it weighing anything. I'm not putting my weight on the rope before then. Not one gram." },
       { s: 'haechan', f: 'neutral', t: "Here's what I'll say. Every world. Whatever you pick. You're my favorite thing that ever happened to me in either of my lives, and I've had two, so that's a big sample size. That's not asking. That's the last forecast. It's sunny." },
       { ifTaken: 'haechan', then: [
-        { s: 'haechan', f: 'neutral', t: "And I know I'm not the only weather you've got. I'm fine. I've been fine since December. I'm the guy on the roof. Somebody has to be the guy on the roof." }
+        { s: 'haechan', f: 'neutral', t: "And I know I'm not the only weather you've got. I'm fine. I've been fine since December. I'm the guy on the roof. Every house needs one. Good view. Terrible mosquitoes." }
       ] },
       { ifRomance: 'haechan', then: [
         { n: "She kissed him on the bench, in the cold, with the laptop sliding off his knees and him catching it without looking and putting it down on the gravel, and his hands coming up into her hair, both of them, the line on the left one against her temple, and the town lit below them and the dark house behind its tree not watching anything anymore." },

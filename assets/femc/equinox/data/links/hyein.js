@@ -405,11 +405,11 @@
       { s: 'hyein', f: 'sad', t: "Here she's *trying*. Here something's trying so hard. It came all this way. It knows the end of the message. It sat outside my door." },
       { n: "She turned the phone over in her hands. Over. Over." },
       { s: 'hyein', f: 'serious', t: "So if it ever rings. It won't. It can't. But if it does, and it's daytime, and it's her voice, really her, the real one, not the door one, if I can tell, and I'm going to be able to tell—" },
-      { s: 'hyein', f: 'sad', t: "Tell me I'm allowed to pick up. That's all. Tell me it's okay to answer my mom." },
+      { s: 'hyein', f: 'sad', t: "So say *pick up*. Two words. That's all I want. I'll keep them. You know I keep everything." },
       { choose: [
         { t: "If it's really her, pick up. She's your mom.", notes: 3, tally: { cakes: 1, 'asks.hyein': 'yes' }, then: [
           { n: "Hyein's whole face opened. She didn't cry. She put both arms round her knees and her forehead on them and made a sound like laughing, muffled, and when she lifted her head again she looked lighter than Solar had seen her since New Year's, as if someone had untied something heavy from her ankle." },
-          { s: 'hyein', f: 'happy', t: "...Okay. Okay. Thank you. I'm allowed. I'm going to be so careful, I promise. I'll know. I'll know if it's her." },
+          { s: 'hyein', f: 'happy', t: "...Okay. Okay. Thank you. *Pick up.* Got it. Keeping it. I'm going to be so careful, I promise. I'll know. I'll know if it's her." },
           { n: "She went up to bed with the phone held against her chest in both hands. Solar sat on the fourth step from the top for a long time after, looking at the front door, the brass latch checked three times, the dog across the mat, and she couldn't work out why she'd said the kindest thing she could think of and felt, the moment it was out, like she'd left a window open in a house she couldn't get back to." }
         ] },
         { t: "Don't. Not that phone. Not any voice, not any door. Promise me.", notes: 2, tally: { 'asks.hyein': 'no' }, then: [
@@ -786,7 +786,7 @@
       ] },
       { choose: [
         { t: "Leave her knocking. She's the best thing in the mall.", notes: 3, then: [
-          { s: 'hyein', f: 'happy', t: "*Thank* you. She is. She's the only one in the whole place who's honest." },
+          { s: 'hyein', f: 'happy', t: "*Thank* you. She is. She's the one honest thing in the whole place." },
           { s: 'hyein', f: 'neutral', t: "...Everybody else is a mannequin pretending to be at a party. She's a mannequin pretending to be at a door. That's the only difference. That's so dark. I'm so tired." }
         ] },
         { t: "You've got a pin in your mouth. You've had it in for a whole conversation.", notes: 2, then: [
@@ -827,7 +827,7 @@
           ] },
           { t: "Teach me too.", notes: 2, then: [
             { s: 'hyein', f: 'neutral', t: "No. You'll bleed on it. You bled on the yukata. I found it. Little spot on the inside of the sleeve. I left it. It's your one wrong thing." },
-            { s: 'hyein', f: 'happy', t: "...Sit there and talk to us. That's your job. Somebody has to talk while we do the shy stitch." }
+            { s: 'hyein', f: 'happy', t: "...Sit there and talk to us. That's your job. We can't do the shy stitch in silence. It gets shy." }
           ] },
           { t: "(Sit on the floor by Hyein's feet. Watch.)", notes: 2, then: [
             { n: "She sat on the floor with her back against the couch by Hyein's shins and watched the two needles go, in and out, in the lamplight, one fast and a little uneven, one slow and perfect, and leaned her head back against Hyein's knee, and Hyein put a hand down on her hair between stitches without looking, absently, the way you'd touch a dog that had come to lie by you." }
@@ -884,7 +884,7 @@
       ] },
       { choose: [
         { t: "It's not the worst thing. It's the only good thing.", notes: 3, then: [
-          { s: 'hyein', f: 'neutral', t: "...Yeah. Okay. Say it again in the morning. I'll believe it in the morning." }
+          { s: 'hyein', f: 'neutral', t: "...Yeah. Okay. Say it again in the morning. Things stick better in the morning." }
         ] },
         { t: "(Put your hand on the back of the phone. Over hers.)", notes: 3, then: [
           { n: "She put her hand on it, on the back of the phone, over Hyein's, the way she had at the rail in June. Hyein's hand under hers was warm from the pocket. The phone wasn't anything. Just glass." }

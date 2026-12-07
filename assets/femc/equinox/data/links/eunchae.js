@@ -19,8 +19,8 @@
    she wakes at 5:40 since the 5:41 photo (Solar can say call me: eqx-eunchae-541). Rank 3 '3: the seat' (after 10/3, Sun,
    the wet concourse): no pictures since 9/23; the last photo of the three mothers laughing at Seaside Park (with
    eqx-seams: "they don't look like this now"); Mr. Kim asked her to photograph the bridge shoes in the genkan; she can
-   send the mothers' photo to Solar's red phone (eqx-eunchae-sent-mothers). Her ask ("stay together"; "a table where
-   nobody saves my seat"): tally asks.eunchae yes (+cakes) / choose (+choose) / no ("be the first one at the table").
+   send the mothers' photo to Solar's red phone (eqx-eunchae-sent-mothers). Her ask ("can I keep taking the same picture"; the five at
+   supper, the seat saved): tally asks.eunchae yes (+cakes) / choose (+choose) / no ("be the first one at the table").
    Reads eqx-eunchae-tiger-renamed, eqx-persimmon (the guesthouse). Nothing reads the new flags yet.
    Written: ranks 1–6 (Nov 17, round 4); ranks 7–10 (MAX) and afterMax (Nov 20, round 5).
    Rank 4 '4: thirty seconds' (after 10/20, Wed; the concourse at dusk): a hand-sized tripod, 30-second exposures (everything
@@ -341,17 +341,17 @@
       { s: 'eunchae', f: 'neutral', t: "Here there are five of us. Every meal. And the seat's saved before I get there." },
       { s: 'eunchae', f: 'sad', t: "And now there are empty places at the table that nobody saved. Three. And Nozomi-kun's with the folded cloth. And every time somebody new comes and sits at the end I think, which one are you, which night will you stop." },
       { n: "She turned on the step, toward Solar, and her knees knocked Solar's, and she didn't move them." },
-      { s: 'eunchae', f: 'neutral', t: "Tell me we'll stay together. The five of us. Tell me I don't have to go back to a table where nobody saves my seat. I'll believe you. I believe everything you say, I've noticed. It's a problem." },
+      { s: 'eunchae', f: 'neutral', t: "Can I keep taking the same picture? That's what I want. The same one, every night, forever. Supper, and the five of us, and my seat saved before I get there, and nobody new at the end, and nobody stopping. Nothing changes in it. Say yes. I'd do anything you said yes to, I've noticed. It's a problem." },
       { choose: [
-        { t: "Stay. All five of you. Together. I'll save your seat myself, every night.", notes: 3, tally: { cakes: 1, 'asks.eunchae': 'yes' }, then: [
+        { t: "Keep taking it. I'll save your seat myself, every night, and sit in the next one.", notes: 3, tally: { cakes: 1, 'asks.eunchae': 'yes' }, then: [
           { n: "Eunchae's face crumpled and came back, the way a face does when it's been given something it asked for and didn't think it'd get, and she put her forehead against Solar's shoulder, hard, and left it there." },
           { s: 'eunchae', f: 'sad', t: "...Okay. Okay. Every night. You said every night. I'm going to take a picture of it. Every night. The seat, with you next to it." },
           { s: 'eunchae', f: 'happy', t: "I'll start again. Taking pictures. Tonight. It's allowed now. It's for something good." },
           { n: "She unzipped the pocket and took the phone out and didn't put her hand over it, and turned it over in her fingers, and the tiger in the tote looked at the departure board with its glass eyes, and above them, on the board, a row of white flaps clattered over and over and over and came to rest, the way they always did, on something that hadn't changed." }
         ] },
         { t: "Whether you stay is yours to choose, Eunchae. But wherever you sit, I'll sit down next to you.", notes: 2, tally: { choose: 1, 'asks.eunchae': 'choose' }, then: [
-          { s: 'eunchae', f: 'neutral', t: "...That's not what I asked." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'eunchae', f: 'neutral', t: "...That's a different picture. You've moved the camera." },
+          { s: 'solar', f: 'neutral', t: "A bit. Not far." },
           { n: "Eunchae looked at her from the angle nobody else used, for a long time, and Solar let her, and didn't do anything with her face, which was harder than doing something." },
           { s: 'eunchae', f: 'neutral', t: "Wherever I sit. Even if I go home. Even if it's a granola bar walking." },
           { s: 'eunchae', f: 'neutral', t: "...That's a terrible answer. It's a little terrible. I think I like it better than the one I asked for. I'm going to be annoyed about that for a while." }
@@ -809,7 +809,7 @@
         { t: "(Stand perfectly still in the middle of the ice. Let them all go round you.)", notes: 3, flag: 'eqx-eunchae-stood-still', then: [
           { n: "Solar stood still. It was harder than it sounded. The ice wanted her to slide. People went past close enough to touch, a boy, two girls arm in arm, the old man going backward, a whole family in a chain, and the wind came across the bay and pushed, and she stood with her feet planted and her arms a little out and looked straight down the oval at the small black eye of the phone on the barrier and didn't move, for thirty seconds, which was a long time, and longer on ice." },
           { n: "When she wobbled back Eunchae turned the screen round without a word. The white empty rink. The ghost of everyone going round. And in the middle, alone, sharp, a girl standing with her arms a little out, looking straight into the lens." },
-          { s: 'eunchae', f: 'sad', t: "...You stayed the whole time. You're the only one who's in it." },
+          { s: 'eunchae', f: 'sad', t: "...You stayed the whole time. Everybody else is a smear. You're the picture." },
           { s: 'eunchae', f: 'happy', t: "That's the best one I've ever taken. Don't tell the old man." }
         ] },
         { t: "(Skate. Badly. Go round with everybody.)", notes: 2, flag: 'eqx-eunchae-went-round', then: [

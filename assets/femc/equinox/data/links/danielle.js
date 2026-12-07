@@ -27,8 +27,8 @@
    up two down, right at her shoulder; she never heard it) | delete it (eqx-danielle-deleted) | send it to Mitsuru
    (eqx-danielle-sent). East end: ifEvent eqx-1221 (the lamp out, "Lamp, off.") else ifEvent eqx-empty-chair (nobody
    goes in; "Lamp, on.") else the three fathers go in at six, Mrs. Oka holds their hands at the gate. Her ask (§9 Runners,
-   her version: "tell me I can stay broke"; the kept card shown as "the one I kept", never named): tally asks.danielle
-   yes (+cakes) | hidden "Stay. Please." eqx-asked-danielle (+asked, +cakes, asks.danielle yes) | no | choose (+choose).
+   her version: "sell me broke"; the kept card shown as "the one I kept", never named): tally asks.danielle
+   yes (+cakes) | hidden "I'm asking. Be my lookout." eqx-asked-danielle (+asked, +cakes, asks.danielle yes) | no | choose (+choose).
    The tab (¥700, "keep coming up here till you pay it off") is the keep-her hint. Nothing reads the new flags yet.
    Rank 4 (after 10/21, a Thursday; the overpass, Paulownia Mall's one-hour photo shop, the east end at dusk): a ¥600
    disposable camera ("you can't wash chemistry"; reads eqx-danielle-video / -deleted / -sent). Lives with asks.danielle
@@ -129,7 +129,7 @@
       { s: 'danielle', f: 'neutral', t: "Sit. It's still the best seat. It was the best seat last year and it's the best seat now. Some things are reliable." },
       { choose: [
         { t: "You remember last year.", notes: 2, then: [
-          { s: 'danielle', f: 'neutral', t: "I remember every year. It's sort of my job. Somebody has to." },
+          { s: 'danielle', f: 'neutral', t: "I remember every year. It's sort of my job. Nobody else applied." },
           { s: 'danielle', f: 'happy', t: "You stood exactly there and told me you didn't want to be on my board. And then you were on my board. Three times. One of them was a really good angle." }
         ] },
         { t: "Still not my habitat.", notes: 2, then: [
@@ -257,7 +257,7 @@
       { s: 'danielle', f: 'neutral', t: "I didn't put an arrow by him. Not once. Every single night, no arrow." },
       { s: 'danielle', f: 'serious', t: "You saw the pier. When we got off the boat. On the twelfth." },
       { n: "Solar had. Two in the afternoon, the heat coming off the concrete like something alive, and the pier empty all the way to the end. No rods, no stools. A saucer on the last bollard, upside down." },
-      { s: 'danielle', f: 'serious', t: "I keep doing the maths. I'm good at maths. It's not even hard maths. Everyone with an arrow's still here. They're all fine. They're getting *fat*, Solar. They're getting fat and happy and slow." },
+      { s: 'danielle', f: 'serious', t: "I keep doing the maths. I'm good at maths. It's not even hard maths. Everyone with an arrow's accounted for. They're all fine. They're getting *fat*, Solar. They're getting fat and happy and slow." },
       { s: 'danielle', f: 'serious', t: "And the one without an arrow is the one who's gone." },
       { n: "She put the phone face down on the rail. Her hand stayed on it." },
       { s: 'danielle', f: 'neutral', t: "So either my list is backwards. Or I don't understand what it's a list of." },
@@ -315,7 +315,7 @@
           { s: 'danielle', f: 'neutral', t: "This is going on your tab too. This is extremely expensive. You have no idea." },
           { n: "She didn't move her shoulder." }
         ] },
-        { t: "You're not little. You're the only one who's been counting.", notes: 3, then: [
+        { t: "You're not little. You've been counting while everybody else looked away.", notes: 3, then: [
           { s: 'danielle', f: 'neutral', t: "Counting's what little kids do. *One, two, three, I can see you.* Hide and seek." },
           { s: 'danielle', f: 'neutral', t: "...The counting part's never the scary part, though. The scary part's when you open your eyes." }
         ] },
@@ -440,19 +440,19 @@
       { s: 'danielle', f: 'neutral', t: "If I go home I go back to being her. I walk off the plane and I've got my pocket and everybody's sums and the one I kept. Waiting. Exactly where I left it. I'll have to decide what to do with it. Someday. I'll have to *be* the girl who decides." },
       { s: 'danielle', f: 'neutral', t: "Here I'm broke. Here I'm a girl on an overpass with no coffee. Here nobody pays me anything and I don't have to decide anything and it's horrible and it's the most I've ever liked myself." },
       { n: "She turned. Her face in the gray light had nothing on it. No angle. No bright pleasant loaded look. Just a girl, tired, with her lip gloss worn off and a cardigan buttoned wrong, asking." },
-      { s: 'danielle', f: 'neutral', t: "Tell me I can stay broke. Tell me I never have to go back and be her. You're the one person whose saying it I'd pay for. That's the most expensive thing I've ever said." },
+      { s: 'danielle', f: 'neutral', t: "So here's what I want to buy. Broke. I want to stay broke. I want to let the pocket go, and the plane leave without me, and never pick her back up. Sell it to me. You're the one person whose say-so I'd actually pay for. That's the most expensive sentence I've ever said out loud." },
       { choose: [
         { t: "Stay broke, then. Stay here. Be the girl on the overpass.", notes: 3, tally: { cakes: 1, 'asks.danielle': 'yes' }, then: [
           { n: "She said it. It came out easily, warm, exactly the right size for the hole Danielle had made for it, and she watched it fit." },
-          { n: "Danielle breathed out. Her shoulders came down, all the way, for longer than a second, longer than Solar had ever seen them stay down, and she closed her eyes, and her mouth did a thing at one corner that was very nearly a smile and stayed there." },
+          { n: "Danielle breathed out. The angle went off her face, the way a price tag comes off, and stayed off for longer than a second, longer than Solar had ever seen it stay off, and she closed her eyes, and her mouth did a thing at one corner that was very nearly a smile and stayed there." },
           { s: 'danielle', f: 'happy', t: "...Okay. Broke. I can do broke. I'm so good at it already." },
-          { n: "She took Solar's arm, and leaned on it, actually leaned, with her weight, and looked down at the river street, and Solar felt something settle in her own chest, heavy and sweet, like the last of a meal at someone else's table, and couldn't have said why the street below, all of a sudden, seemed a little warmer, as if somebody down there had opened a door." }
+          { n: "She took Solar's arm, and leaned on it, actually leaned, with her weight, and looked down at the river street, and Solar felt a warmth go down in her own chest like a sip of something sweet she hadn't paid for, and couldn't have said why the street below, all of a sudden, seemed a little warmer, as if somebody down there had opened a door." }
         ] },
-        { t: "Stay. Please. Somebody has to be up here who sees.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.danielle': 'yes' }, flag: 'eqx-asked-danielle', then: [
-          { n: "It came out before she'd decided, and it was more than Danielle had asked for. Danielle heard the difference. Of course she did. She looked at Solar with her eyebrows up, very slightly, the look of someone being handed a bill she hadn't ordered." },
+        { t: "I'm asking, for me. Don't fly home. I need someone on this overpass who sees it coming.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.danielle': 'yes' }, flag: 'eqx-asked-danielle', then: [
+          { n: "It wasn't a sale. It was more than Danielle had asked for. Danielle heard the difference. Of course she did. She looked at Solar with her eyebrows up, very slightly, the look of someone being handed a bill she hadn't ordered." },
           { s: 'danielle', f: 'surprised', t: "...You're *asking* me. Solar Lee. Asking me for something." },
           { s: 'danielle', f: 'neutral', t: "Okay. Fine. Yes. I'll stay. I'll be your lookout. Put it on my tab. God, I have a tab with *you* now. This is a disaster." },
-          { n: "She said it lightly. She took Solar's hand, not her arm, her hand, and held it tight, and Solar felt the grip close and felt something small and warm go out of her as it did, out through her palm, and not come back, and she told herself it was the cold off the glass." }
+          { n: "She said it lightly. She took Solar's hand, not her arm, her hand, and held it tight, and Solar felt the grip close, and felt herself pay for it, a small warm coin pressed out through her palm, and told herself it was the cold off the glass." }
         ] },
         { t: "You'll go back. You'll pick it all up. That's who you are.", notes: 2, tally: { 'asks.danielle': 'no' }, then: [
           { n: "Danielle looked at her. Then the look came back. The old one. Bright, pleasant, fully loaded, the hand of cards held close. It came back so fast and so smoothly that Solar understood it had never been far, only put down for a minute, and that she'd just handed it back." },
@@ -462,8 +462,8 @@
         ] },
         { t: "Whether you stay, or go, or spend it, or don't. That's yours. All of it.", notes: 2, tally: { choose: 1, 'asks.danielle': 'choose' }, then: [
           { n: "Danielle stared at her. For a long moment nothing moved in her face at all, and Solar watched it go in and land wrong, not the thing she'd paid for, and watched her pick it up anyway and turn it over like a coin she didn't recognize." },
-          { s: 'danielle', f: 'neutral', t: "...You absolute menace. That's so much worse. You know that's so much worse." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'danielle', f: 'neutral', t: "...You absolute menace. I come in with cash and you hand me back my own wallet." },
+          { s: 'solar', f: 'neutral', t: "It was always your wallet." },
           { s: 'danielle', f: 'neutral', t: "*Yours.* Nobody's ever given me anything that was mine. People give me things that are theirs, so I'll keep quiet about them. That's the only kind of thing I've ever been handed." },
           { n: "She looked down at the river street for a while. Then she took the phone out, and opened the new note from August, the one with no title, the one with one line in it, and under *red cap. said no.* she typed, slowly, with her thumb, a second line, and didn't show it to Solar, and put it away." }
         ] }

@@ -16,8 +16,8 @@
    Reads: ifEvent eqx-hunted (7/27 night: the girls moved into one room with the light on) for one line.
    Flags this file sets: eqx-chaewon-count (rank 1: Solar counts the room with her; read by rank 2).
    Rank 2: eqx-chaewon-rule-wait | eqx-chaewon-rule-twos | eqx-chaewon-rule-counted (the rule Solar writes in RULES; cosmetic).
-   Rank 3 records her ask ("stay together", her version: rule one at the top of RULES): tally asks.chaewon yes / no / choose
-   (+ cakes / choose / asked), flag eqx-asked-chaewon (hidden "Stay. Please.", asked +1). Nothing reads the new ones yet.
+   Rank 3 records her ask (her version: a number, "five at breakfast", rule one at the top of RULES): tally asks.chaewon yes / no / choose
+   (+ cakes / choose / asked), flag eqx-asked-chaewon (hidden "I need to know where you are", asked +1). Nothing reads the new ones yet.
    For later ranks: the one always still inside (rank 2: one fewer in the red than went in, every night); the rest-stop day
    at nine, the same in all three lives; RULES and rule one (yes: written; choose: the top left empty, pencil behind her ear);
    the bag she packs and unpacks; the four footsteps; "you're one I always get right" (the keep-her-alive hint).
@@ -406,30 +406,30 @@
       { s: 'chaewon', f: 'sad', t: "Here's the only place I can count to five. I said that to you. In June. On the fountain. I said it like it was a joke." },
       { s: 'chaewon', f: 'neutral', t: "It's not a joke. It's the only thing I've got that's true every morning. Five at the end of the table. Five of us at breakfast, and I count it, and it's five." },
       { n: "She turned to look at Solar. Her face in the work light was very young and very tired and set, the face of a girl on a bench at a rest stop with her back straight and her hands folded, waiting to look like someone who was meant to be there." },
-      { s: 'chaewon', f: 'serious', t: "So say it. Please. Tell me we stay together. The five of us. Here, where I can count us. You're the one who knows how this place works. If you say it, I'll write it at the top. Above everything. Rule one. And I'll stop unpacking the bag and I'll stop lying awake. I'll just. Stop counting. For once." },
+      { s: 'chaewon', f: 'serious', t: "So give me a number. Please. Just one. *Five.* Five at breakfast, every morning, here, where I can count us. You know how this place works better than anybody. Give me five and I'll write it at the top. Above everything. Rule one. And I'll stop unpacking the bag and I'll stop lying awake. I'll just. Stop counting. For once. It'll already be counted." },
       { choose: [
-        { t: "You stay together. Here. All five of you. Write it at the top.", notes: 3, tally: { cakes: 1, 'asks.chaewon': 'yes' }, then: [
-          { n: "She said it. It was easy. It was what Chaewon had asked for, word for word, and she watched it go in: Chaewon's shoulders came down, both of them, all the way, for the first time all evening, and she bent over the notebook and wrote it at the top of the first page, above everything, in the round careful hand, and boxed it, twice." },
-          { s: 'chaewon', f: 'happy', t: "...Rule one. Okay. Okay. Five. We stay." },
-          { n: "She shut the notebook. She put the counter down on the stage beside her, and took her thumb off it, and left it there, and leaned back on her hands and looked up at the dark ceiling like somebody lying on a beach. And Solar, beside her, felt something settle in her own chest, warm and heavy and sweet, like the last bite of something you hadn't been hungry for, and didn't know what it was, and didn't like how much she liked it." }
+        { t: "Five. Five at breakfast, every morning, here. Write it at the top.", notes: 3, tally: { cakes: 1, 'asks.chaewon': 'yes' }, then: [
+          { n: "It was the easiest number she'd ever given anyone. Word for word what Chaewon had asked for, and she watched it go in: the counter-hand loosened first, then the jaw, then Chaewon bent over the notebook and wrote it at the top of the first page, above everything, in the round careful hand, and boxed it, twice." },
+          { s: 'chaewon', f: 'happy', t: "...Rule one. Okay. Okay. Five. That's a number. I can live in a number." },
+          { n: "She shut the notebook. She put the counter down on the stage beside her, and took her thumb off it, and left it there, and leaned back on her hands and looked up at the dark ceiling like somebody lying on a beach. And Solar, beside her, felt something land in her own chest with a soft full weight, like a second helping somebody had put on her plate while she wasn't looking, and didn't know what it was, and didn't like how much she liked it." }
         ] },
-        { t: "Stay. Please. All of you. I need to know where you are.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.chaewon': 'yes' }, flag: 'eqx-asked-chaewon', then: [
-          { n: "It came out of her before she'd decided anything. It wasn't what Chaewon had asked for. It was bigger than that. It was Solar's own, and Chaewon heard that it was, and stared at her." },
+        { t: "Not for you. For me. I need to know where you are. All five of you, every morning.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.chaewon': 'yes' }, flag: 'eqx-asked-chaewon', then: [
+          { n: "It wasn't a number. It wasn't what Chaewon had asked for. It was bigger than that. It was Solar's own, and Chaewon heard that it was, and stared at her." },
           { s: 'chaewon', f: 'surprised', t: "...You need to know? You?" },
           { s: 'chaewon', f: 'happy', t: "Okay. Then that's— okay. Then we're staying because you need it. That's a better rule than mine. That's rule one." },
-          { n: "She wrote it at the top and boxed it twice and laughed while she did it, a little wet, and then took Solar's hand without looking and held it on the stage between them, hard, the way you'd hold the rail on a bus; and Solar felt the grip close, and something small and warm go out of her into it, out of her chest and down her arm and into Chaewon's cold fingers, and not come back." }
+          { n: "She wrote it at the top and boxed it twice and laughed while she did it, a little wet, and then took Solar's hand without looking and held it on the stage between them, hard, the way you'd hold the rail on a bus; and Solar felt the grip close, and felt herself counted, one, pressed, and something small and warm go down her arm and into Chaewon's cold fingers like change into a till." }
         ] },
         { t: "We all go home, Chaewon. That's the only way anyone's ever counted right.", notes: 2, tally: { 'asks.chaewon': 'no' }, then: [
           { n: "Chaewon looked at her for a long moment. Then she nodded, once, the way she'd nodded at the procedure for a fire." },
           { s: 'chaewon', f: 'sad', t: "...Home. Two out of three where I don't know anyone. Okay. I know. I know that's the answer. I knew it before I asked." },
-          { s: 'chaewon', f: 'neutral', t: "I just wanted to hear what it sounded like if somebody said the other one." },
+          { s: 'chaewon', f: 'neutral', t: "I just wanted one person to give me the wrong number on purpose. So I'd know what it looked like written down." },
           { n: "She didn't write anything. She closed the notebook and put her thumb back on the counter and kept it there, and didn't take it off again all night." }
         ] },
         { t: "That rule's yours to write. Not mine. You get to say where you stay.", notes: 2, tally: { choose: 1, 'asks.chaewon': 'choose' }, then: [
           { n: "Chaewon didn't say anything. She looked at the notebook, at the empty space at the top of the page above all the other rules, and held the pencil over it, and Solar watched her not write in it, the way you watch someone not step off a ledge." },
-          { s: 'chaewon', f: 'neutral', t: "...That's so much worse. You know that? That's so much harder than if you'd just told me." },
+          { s: 'chaewon', f: 'neutral', t: "...That's not a number. You know that? You've given me a blank. I can't count a blank." },
           { s: 'chaewon', f: 'sad', t: "I've never written one of those. Where I stay. I write what everybody else does. Who's in, who's out. I've never once written down where I go." },
-          { s: 'solar', f: 'sad', t: "I know." },
+          { s: 'solar', f: 'sad', t: "Then that's the first one. Take your time with it." },
           { n: "She left the top of the page empty. But she didn't put the pencil away either. She put it behind her ear, the way you'd keep a thing for later, and sat with it there, and once, near eight, Solar saw her reach up and touch it, the way you'd touch a key in your pocket to check it's still there." }
         ] }
       ] },
@@ -464,7 +464,7 @@
         { ifFlag: 'eqx-asked-chaewon', then: [
           { s: 'chaewon', f: 'happy', t: "Rule one. *Because Solar needs to know where we are.* I read it every night before I go to sleep. Then I just go to sleep. Like a light switch. Kazu says I don't even turn over." }
         ], else: [
-          { s: 'chaewon', f: 'happy', t: "Rule one. *We stay together.* I read it every night before I go to sleep, and then I just go to sleep. Like a light switch. Kazu says I don't even turn over." }
+          { s: 'chaewon', f: 'happy', t: "Rule one. *Five at breakfast. Every morning. Here.* I read it every night before I go to sleep, and then I just go to sleep. Like a light switch. Kazu says I don't even turn over." }
         ] },
         { s: 'chaewon', f: 'neutral', t: "...Saturday was funny, though. Funny weird. I stood here all night and let them in and talked to him and talked to the line, and at two I went to count them out, and I looked down at the counter and it said zero." },
         { s: 'chaewon', f: 'neutral', t: "I hadn't pressed it. Not once. All night. Three hundred people and I didn't press it once, and I didn't notice. I didn't *notice*, Solar. I've never not noticed in my whole life." },
@@ -666,7 +666,7 @@
         ] }
       ], else: [
         { s: 'chaewon', f: 'neutral', t: "Your mothers. I keep thinking about them. Not like that. I keep thinking, who's counting them. Wherever they are. Somebody should be. Somebody should be standing at a door with a counter going, *one, two, three*, so it's written down that they were all three there." },
-        { s: 'chaewon', f: 'sad', t: "...That's stupid. Nobody's counting them. That's why I send. Every night. Somebody has to keep their box." }
+        { s: 'chaewon', f: 'sad', t: "...That's stupid. Nobody's counting them. That's why I send. Every night. Three, in their box, on my page, whether anybody reads it or not." }
       ] },
       { ifEvent: 'eqx-culture-stage', then: [
         { n: "She took the notebook out of her back pocket and opened the front cover. Stuck inside it, curled at the corners, a strip of white stage tape. The sixth place. She'd peeled it off the gym stage after the festival, she said, when everyone had gone, so the caretaker wouldn't scrape it off and throw it away." },
@@ -1130,7 +1130,7 @@
           { n: "Solar said nothing. There was nothing she could say that would be true and also bearable, and Chaewon knew that, and let her not say it, which was its own kind of mercy." }
         ] },
         { s: 'chaewon', f: 'neutral', t: "I crossed out rule one. In the ward. With my left hand. It looks like a child did it." },
-        { n: "She showed her. The boxed line at the top of the first page, *We stay together*, with a line through it, wobbly, gone over again and again until the pencil had torn the paper." }
+        { n: "She showed her. The boxed line at the top of the first page, *Five at breakfast*, with a line through it, wobbly, gone over again and again until the pencil had torn the paper." }
       ], else: [
         { n: "Chaewon was at the door with the counter in her fist, and she was counting the way she'd counted in January, hard, every one, white-knuckled. But she looked up when Solar came off the escalator and her face did a thing it hadn't done all month: it let go, for one second, and then pulled itself back." },
         { s: 'chaewon', f: 'neutral', t: "Hi. Stand there. I want you in the corner." },
@@ -1274,7 +1274,7 @@
       ] },
       { n: "She took the notebook out. RULES. Four pages now. She went past all of them to the clean page she'd smoothed flat on the guesthouse roof in January and hadn't touched since." },
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
-        { n: "On the first page, at the top, rule one was still there under its crossing-out, the pencil gone through the paper in places. *We stay together.* She looked at it for a while. She didn't rub it out. She said you didn't rub out a rule you'd been wrong about; you left it where you could see it." }
+        { n: "On the first page, at the top, rule one was still there under its crossing-out, the pencil gone through the paper in places. *Five at breakfast. Every morning. Here.* She looked at it for a while. She didn't rub it out. She said you didn't rub out a rule you'd been wrong about; you left it where you could see it." }
       ], else: [
         { ifChoice: { 'asks.chaewon': 'choose' }, then: [
           { n: "On the first page, at the top, above everything, the space was still empty. The space she'd left in October with the pencil behind her ear. She'd never written anything in it. She looked at it now the way you look at a door you've decided to go through." }

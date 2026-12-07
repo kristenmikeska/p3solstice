@@ -10,7 +10,7 @@
    sunooshine). Runners and HOAX: at home they've never met and never will. Both are one-life people in a house of two-life
    people; on 7/18 Sunoo saw something go past him that he wasn't in ("What house?"), and Jaemin took the spatula.
    Two-lives rule: Sunoo is never told about the strangers life; Solar can decline to lie without explaining.
-   The hook: the only two Suns, who could only ever be friends here. The duo's shared ask, unspent: stay together.
+   The hook: the only two Suns, who could only ever be friends here. The duo's shared ask, unspent: keep the booth.
    Reads: ifEvent eqx-hunted (7/27 night: the rule of twos) for the walk home.
    Flags this file sets: eqx-js-house (Solar tells Sunoo it isn't hers to tell). Read by rank 2.
    Written: ranks 1–10 and afterMax (ranks 1–3 Nov 16 round 2; 4–6 Nov 17 round 4; 7–10 Nov 20 round 5). MAX = rank 10.
@@ -28,7 +28,7 @@
    (ifFlag eqx-js-five: at his sign). Their napkin chart: Solar Lee (Jaemin's) and Solar Kim (Sunoo's) side by side, a third
    column with a question mark (strangers never told to Sunoo; Solar declines or folds it under, or denies it). Under the
    table, J + S / here (marker, from August) and *stay* pressed into the wood in the heavy hand (the Tanabata / enrolment
-   form hand), "turned up on Monday". The duo's ask, "stay together": records tally asks.jaemin-sunoo (yes +cakes: the front
+   form hand), "turned up on Monday". The duo's ask, "keep the booth" (sign the table): records tally asks.jaemin-sunoo (yes +cakes: the front
    desk extends the room free, "a lady... said we'd want to stay" / choose +choose: two charts, J — mine, S — unfinished /
    no). Each sings the first song he's chosen for himself. Reads ifEvent eqx-1023. Sets nothing else.
    Rank 4 (after 10/17, Sun, '4: one for the room': the booth in October rain, the drink-bar corridor, the walk home).
@@ -82,7 +82,7 @@
    eqx-js-floor-cleared (hook: the ask floor cleared by them): the sticky note on the window, "We're closed. We've got our own
    song.", the note breaks, the corridor goes dark) | "Come away" (eqx-js-floor-pulled: the note never stops).
    Rank 9 (after 2/12, Sat, '9: the title': friend chocolate for 52; ifFlag dead.shinjiro one unnamed packet for the stone).
-   Sunoo asks Solar to ask them, once, "what the real one sounds like". Choice: "Stay. Please." (tally asked +1, cakes +1,
+   Sunoo asks Solar to ask them, once, "what the real one sounds like". Choice: "Stay here, both of you. It's easier." (tally asked +1, cakes +1,
    flag eqx-asked-jaemin-sunoo: "It sounds exactly like her." — should join story-act4/act5 ASKED) | "No. Not even this."
    (tally choose +1, eqx-js-not-asked) | (put the song in his hands; nothing). The title: eqx-js-title-hours ("Office Hours
    (Yeobo's Mix)") | eqx-js-title-five ("Open at Five") | eqx-js-title-suns ("Two Suns"). They sing it a cappella; nothing
@@ -405,25 +405,25 @@
       { n: "They lay there. The phone torch shone up at the word. Through the floor came the bass from the next booth, a slow thump, like something very large walking a long way off." },
       { s: 'sunoo', f: 'neutral', t: "Here's the thing. Here's what we decided. On the bridge, people went. From right beside us. From the back of the line. One second there and then just their shoes." },
       { s: 'sunoo', f: 'neutral', t: "Mitsuru-senpai says one day there might be doors. Home. And everybody's talking about who'll go and who won't. And at home, Jaemin's in America, and I'm in Seoul, and we'd never even have been in the same country. There's no door that goes to a place where we're both." },
-      { s: 'jaemin', f: 'neutral', t: "So we stay. Both of us. That's the plan. If a door comes, we don't go through it. Either of us. We stay together. Here. Where we're friends. Where I can keep him at arm's length forever like a very small, very nice bodyguard situation." },
-      { s: 'sunoo', f: 'neutral', t: "Tell us it's okay. Tell us we're allowed. You're the only one who's in both our columns." },
+      { s: 'jaemin', f: 'neutral', t: "So that's the plan. If a door comes, neither of us goes through it. We keep the booth. Here. The one place we're friends. Where I can keep him at arm's length forever like a very small, very nice bodyguard situation." },
+      { s: 'sunoo', f: 'neutral', t: "Sign it. Under ours. You're in both our columns, Solar. Nobody else is. If you sign it, it's not just us two making it up under a table." },
       { cg: null },
       { n: "Jaemin turned his head on the carpet and looked at her. Not the pitch. Not the bit. The plain face from the gate, with the hood down." },
       { s: 'jaemin', f: 'neutral', t: "Just say it. Or don't. I'll take either. I just want to hear it from you." },
       { choose: [
         { t: "Whether you go is yours, Sunoo. And yours, Jaemin. Each of yours. Not each other's. Nobody gets to stay for somebody else.", notes: 2, tally: { choose: 1, 'asks.jaemin-sunoo': 'choose' }, then: [
           { n: "Neither of them said anything. Sunoo's face, lit from underneath by the phone, went through several things in a row and didn't settle on any of them." },
-          { s: 'sunoo', f: 'sad', t: "...That's not what we asked." },
-          { s: 'solar', f: 'sad', t: "I know." },
+          { s: 'sunoo', f: 'sad', t: "...That's not a signature. That's two separate forms." },
+          { s: 'solar', f: 'sad', t: "Yes." },
           { n: "Jaemin was looking at the word in the wood. For a long time. Then he reached up, with the marker he'd clearly brought, uncapped it with his teeth, and under the heavy pencil, between it and the edge of the table, he wrote, smaller, in his loops: *J — mine.* And held the marker out sideways, without looking, to Sunoo." },
           { s: 'jaemin', f: 'neutral', t: "...Two charts. It's two charts. I've been doing one chart. That's the problem with the chart." },
           { n: "Sunoo took the marker. He held it over the wood for a long time, and the phone torch shook a little in Jaemin's other hand, and then he wrote, very small, *S —*, and stopped, with the marker on the wood, and the ink spreading into the grain in a little black star, and didn't finish it, and didn't take it away." },
           { s: 'sunoo', f: 'neutral', t: "...I'll finish it later. I don't know what it says yet. That's okay, right? That I don't know yet?" }
         ] },
-        { t: "Stay together. Here's where you're friends.", notes: 3, tally: { cakes: 1, 'asks.jaemin-sunoo': 'yes' }, then: [
+        { t: "Keep the booth. This is where you're friends.", notes: 3, tally: { cakes: 1, 'asks.jaemin-sunoo': 'yes' }, then: [
           { n: "Sunoo let out a breath like he'd been holding it since July. He laughed, wet, and put his arm over his eyes, and his other hand found Jaemin's sleeve in the dark under the table and held it." },
           { s: 'sunoo', f: 'happy', t: "Okay. Okay. Okay. That's settled. That's the agenda settled." },
-          { s: 'jaemin', f: 'happy', t: "Minuted. Seconded. Carried. I'm getting it framed." },
+          { s: 'jaemin', f: 'happy', t: "Charted. Laminated. I'm getting it framed." },
           { n: "They lay there. Above them, the phone light on the three words, theirs and theirs and the other one, all in a column, like a list that had been agreed." },
           { n: "The phone on the wall rang. The booth phone, the front desk. Jaemin crawled out and answered it, and listened, and said *oh*, and *okay*, and *thanks*, and hung up, and stood with his hand still on it." },
           { s: 'jaemin', f: 'neutral', t: "...The room's extended. Till close. No charge. Somebody paid for the whole night." },
@@ -768,7 +768,7 @@
         { s: 'sunoo', f: 'sad', t: "...We look happy. Don't we. We look so happy." },
         { s: 'jaemin', f: 'neutral', t: "We look paid for." },
         { n: "He said it plainly. Then he reached out without looking and took Sunoo's sleeve, the cardigan, the way he had at the gate in August, and held it." },
-        { s: 'jaemin', f: 'sad', t: "We said stay together. She said yes. Solar said yes. And something heard. And it's down there. It built us a room." }
+        { s: 'jaemin', f: 'sad', t: "We said keep the booth. She said yes. Solar said yes. And something heard. And it's down there. It built us a room." }
       ], else: [
         { ifChoice: { 'asks.jaemin-sunoo': 'no' }, then: [
           { n: "The picture moved again, back down the corridor, and stopped at the two little windows side by side, the frat kitchen and the café counter, the two boys in them alone. Between the two booths a wall. A plain wall, the thickness of a hand." },
@@ -975,7 +975,7 @@
         { n: "And the two boys on the couch stopped singing." },
         { n: "It was the first time in six weeks. Chenle made a sound on the line. The note just ended, cut, no breath taken, and the two of them on the couch turned their heads at exactly the same time and looked at the little window, at the real ones on the other side of it, and smiled, every tooth, and patted the couch beside them." },
         { n: "And spoke. Not in their own voices. In hers. In Solar's voice, exactly, the pleasant one, the reasonable one, the one she'd used under a table in September with the phone torch shaking." },
-        { n: "*Stay together. Here's where you're friends.*" },
+        { n: "*Keep the booth. This is where you're friends.*" },
         { n: "She hadn't said it. Her mouth was shut. She heard it come out of the booth in her own voice and felt the cold go down her back from the nape, the old line, and her hands close; and Jaemin, beside her, went white to the lips, and didn't look at her, which was worse than if he had." }
       ], else: [ { ifChoice: { 'asks.jaemin-sunoo': 'no' }, then: [
         { n: "There was no card on the door. There was a wall. The last booth had been built shut: where the door should have been, a plain wall the thickness of a hand, the window in it painted over from inside, and the singing coming through it muffled, faint, the way it had come through the wall of every booth they'd ever sat in." },
@@ -993,7 +993,7 @@
       // CG: eqx-paid-in-full — a strip of karaoke-bar carpet laid across flat grey steaming mud under a red sky, a row of lit booth doors beside it, the last door open on a warm room where two boys on a couch in summer clothes hold a note with their mouths open; in front of it Sunoo in a winter coat with his hand half raised and Jaemin holding his sleeve, Solar a step behind them, Haechan watching from the middle of the carpet and Akihiko at the far end with his back turned.
       { cg: 'eqx-paid-in-full' },
       { choose: [
-        { t: "Go in, then. It's warm. It's yours. Stay together.", notes: 2, tally: { cakes: 1 }, flag: 'eqx-js-floor-in', then: [
+        { t: "Go in, then. It's warm. It's yours. Keep the booth.", notes: 2, tally: { cakes: 1 }, flag: 'eqx-js-floor-in', then: [
           { n: "It came out of her in the voice from the booth. The same one. She heard it come out and couldn't tell, for a second, which of them had said it, her or the room." },
           { n: "They went in." },
           { n: "She watched them do it. Jaemin first, because Sunoo had stopped on the threshold, and Jaemin wouldn't let him go first into anything. They sat down on the couch. Their copies made room for them, sliding up, smiling, and handed them each a tambourine, and the four of them sat there, two and two, and the note went on." },
@@ -1066,12 +1066,12 @@
       { n: "He put the string down. He finished the bow on the packet in his hand, Junpei's, and set it on the Junpei pile, and folded his hands on the table, which Sunoo never did; Sunoo's hands were always going." },
       { s: 'sunoo', f: 'neutral', t: "Solar. Can I say something? It's going to sound bad. I've been thinking about it since the corridor." },
       { s: 'sunoo', f: 'neutral', t: "Everybody's asked us. All year. Mrs. Oka asked at the door. The room asked, every night, with the plate. The corridor asked. It asked in your voice, even, it did your voice. Everybody's asked us to stay." },
-      { s: 'sunoo', f: 'neutral', t: "Except you. You never have. Not once. In September I asked you to say it was okay, and you didn't. And at the door you didn't. And on the mud." },
+      { s: 'sunoo', f: 'neutral', t: "Except you. You never have. Not once. In September I asked you to sign our table. That's not asking us anything. And at the door you didn't. And on the mud." },
       { s: 'sunoo', f: 'sad', t: "...I want to know what it sounds like. When it's you. When it's really you and not something doing you. Just once. Ask us. Ask us to stay. And then I'll know what the real one sounds like." },
       { n: "Jaemin didn't say anything. He was looking at the empty line at the top of the page. His jaw was tight. He didn't stop Sunoo, and he didn't help him, and Solar understood that he wanted to hear it too, and hated that he did." },
       { choose: [
-        { t: "Stay. Please. Both of you. Stay.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-jaemin-sunoo', then: [
-          { n: "She said it. It was easy. It was so easy; it came out of her the way water comes out of a tap, warm, and she felt it go, and felt the place under her ribs go full and satisfied, and taste, faintly, of sugar." },
+        { t: "Stay here, both of you. It's so much easier to stay.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-jaemin-sunoo', then: [
+          { n: "It was so easy; it came out of her the way water comes out of a tap, warm, and she felt it go, and felt the place under her ribs go full and satisfied, and taste, faintly, of sugar." },
           { n: "Sunoo's face lit. All at once, the lamp, the sunshine, every tooth. He'd wanted it so much. She watched him get it." },
           { n: "And then she watched it go out. Slowly. The way a room goes dark when the sun goes in, not all at once, from the edges." },
           { s: 'sunoo', f: 'sad', t: "...Oh." },
@@ -1171,7 +1171,7 @@
         { ifFlag: 'eqx-asked-jaemin-sunoo', then: [
           { s: 'sunoo', f: 'neutral', t: "And then you asked. Two weeks ago. I asked you to, and you did. I keep thinking it sounded like her. I keep thinking that doesn't matter. It was still you." }
         ] },
-        { s: 'sunoo', f: 'happy', t: "So we're staying. Here. Where we're friends. Somebody has to keep the booth. Somebody has to open at five." },
+        { s: 'sunoo', f: 'happy', t: "So we're staying. Here. Where we're friends. The booth needs keeping. The café opens at five." },
         { n: "He smiled. Every tooth. The sunshine smile, the one she'd known in two lives, in a café in Seoul and a booth in Iwatodai." },
         { n: "And for one second, a heartbeat, less, it was the other smile. July's. The one through the little window on the mud. The one that didn't blink." },
         { n: "Then he blinked, and it was only Sunoo, and he was reaching for the soda. Solar didn't know if she'd seen it. She would never know. She sat in the middle of the couch with her hands in her lap and felt the cold go down her back from the nape, slowly, the old line, all the way down." },
@@ -1204,7 +1204,7 @@
           { s: 'sunoo', f: 'neutral', t: "We said we'd stay. In September. You said it was okay. And then in the corridor you didn't say anything, and we shut the door ourselves. So it's ours now. The going. Nobody can say it was anyone else's." }
         ] },
         { n: "Jaemin looked at the arrows for a while. Then he folded the napkin along its old creases and held it out to her." },
-        { s: 'jaemin', f: 'neutral', t: "That one's yours too. You're in both columns. You're the only one who is. Somebody should keep it who'll know what it was." }
+        { s: 'jaemin', f: 'neutral', t: "That one's yours too. You're in both columns. Nobody else is. It should go to someone who'll know what it was." }
       ] },
       { n: "He gave her the first chart too. The old one. Lee down one side, Kim down the other, the middle column with its gentle crossed-out name and its question mark, soft as cloth. She put both of them in her blazer pocket, over her heart, without meaning anything by where." },
       { ifFlag: 'eqx-js-five', then: [

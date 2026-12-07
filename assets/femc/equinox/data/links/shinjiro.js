@@ -306,7 +306,7 @@
       { choose: [
         { t: "You got here. That's the coming to get me.", notes: 3, then: [
           { s: 'shinjiro', f: 'neutral', t: "That's a stretch." },
-          { s: 'solar', f: 'happy', t: "You held on. You came through on it. You're the only one who came all the way up the outside of a building." },
+          { s: 'solar', f: 'happy', t: "You held on. You came through on it. Nobody else came all the way up the outside of a building." },
           { n: "He looked at her for a long moment with the wind in his face. Then he snorted, quietly, and looked away at the bay, and his ears had gone red, which could have been the wind." }
         ] },
         { t: "(Take his bad hand out of his pocket and hold it.)", notes: 3, then: [
@@ -1103,7 +1103,7 @@
       ] },
       { cg: null },
       { n: "Koromaru came back out of the tomatoes with the ball in his mouth and leaves in his ears and a split tomato squashed red down one side of his white coat, delighted with himself, and dropped the ball at Shinjiro's feet this time, not hers, and sat, and waited." },
-      { s: 'shinjiro', f: 'neutral', t: "...Yeah, yeah. You're a good dog. You're the only one up here who can catch." },
+      { s: 'shinjiro', f: 'neutral', t: "...Yeah, yeah. You're a good dog. Nobody else up here can catch worth a damn." },
       { n: "He threw it for him, left-handed, out over the garden. Then he got up and went to the tomatoes and began picking the last of them, the small split dark ones, with his right hand, slowly, dropping one in four, and put them in the front of his coat, held up like an apron." },
       { s: 'shinjiro', f: 'neutral', t: "Going over. The plants. Last week of 'em. Gonna save seed off the best one." },
       { s: 'solar', f: 'neutral', t: "For next year." },
@@ -1926,7 +1926,7 @@
         ] },
         { ifRoute: 'romance', then: [
           { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', music: 'tender', soft: true },
-          { n: "She slept in his room that night and they didn't do anything but sleep. He lay on his back with his bandaged hand on his chest and his right arm round her and his rope-burned palm open on her shoulder, because it hurt to close, and every time she woke, which was often, he was awake, looking at the ceiling, and every time he felt her wake his hand moved on her shoulder, a little, to say *still here*." }
+          { n: "She slept in his room that night and they didn't do anything but sleep. He lay on his back with his bandaged hand on his chest and his right arm round her and his rope-burned palm open on her shoulder, because it hurt to close, and every time she woke, which was often, he was awake, looking at the ceiling, and every time he felt her wake his hand moved on her shoulder, a little, to say *go back to sleep, I've got it*." }
         ], else: [
           { n: "Later Akihiko came down and sat at the table with his hands open on his knees, and Shinjiro put the tray in front of him without a word and went back to the sink, and Akihiko looked at the rows of tiny rice balls for a long time, and then put his open right hand flat on the table beside the tray, palm up, and Shinjiro, without turning round from the sink, reached back and put one in it." }
         ] }

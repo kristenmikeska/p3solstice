@@ -354,18 +354,18 @@
       { place: 'Iwatodai Dorm · Lounge', time: 'Night', bg: 'iwatodaidorm-livingroom-night-summer', music: 'dorm', soft: true },
       { n: "The lounge was empty when they got back, which was so rare it felt staged. Somebody had left a light on in the kitchen. Somebody had left a pot soaking in the sink, and the fan was still turning, moving the warm air around for nobody." },
       { n: "Junpei sat down on the couch with both notebooks on his knees, one on top of the other, and didn't open either of them. He sat there with his hands flat on the frog, and Solar sat down next to him, and the springs complained, and he didn't make a joke about the springs." },
-      { s: 'junpei', f: 'neutral', t: "Can I tell you a thing? Not off the record. On the record. I want it on the record." },
+      { s: 'junpei', f: 'neutral', t: "Can I tell you a thing? Not a bit. For real. Put it in the book." },
       { s: 'junpei', f: 'serious', t: "Remember what I said? About the grid staying full? I said it was dumb. I said strike it." },
       { s: 'junpei', f: 'serious', t: "I don't think it's dumb anymore. I think it's a plan." },
       { n: "He said it carefully, the way he'd say something he'd practised in the shower. He wasn't looking at her. He was looking at the TV, which was off, at his own reflection in the black glass of it, a boy on a couch with notebooks on his knees and a girl beside him, small and dark and very still." },
       { s: 'junpei', f: 'serious', t: "Nobody leaves. That's it. That's the whole plan. You don't go back. Haechan doesn't go back. Your guys don't go back. The girls, the new ones, they don't go back. Everybody just stays, and I've got the books, and every morning I go tick, tick, tick, tick, and every square's got a tick in it, forever. No more empty boxes. No more crossing out." },
       { s: 'junpei', f: 'sad', t: "I'm good at holding on, Sol. I'm really good at it. Ask anybody. I held on to a window for a year." },
-      { s: 'junpei', f: 'neutral', t: "So just— tell me that's okay. That's all I want. Tell me I can hold on to all of it. If you say it's okay, I'll stop feeling weird about it and just do it." },
+      { s: 'junpei', f: 'neutral', t: "So just— call it for me. You've got the good eye. Everybody, every box, forever. Good bet or bad bet? If you say it's a lock, I'll stop feeling weird about it and ride it all the way." },
       { n: "The fan turned. In the black glass of the TV, the girl beside him hadn't moved. The house was so quiet she could hear the pot in the kitchen sink tick as it cooled, and the dog, somewhere down the hall, turn over in his sleep against the front door with a long sigh, and her own heart, which had started going faster at the word *forever* and hadn't asked her permission." },
       { choose: [
-        { t: "Hold on to all of it. Keep us all on the grid.", notes: 3, tally: { cakes: 1, 'asks.junpei': 'yes' }, then: [
+        { t: "It's a lock. Hold on to all of it, every box.", notes: 3, tally: { cakes: 1, 'asks.junpei': 'yes' }, then: [
           { n: "He breathed out. It went on a long time, like the one on the couch in May, a tire going flat that he'd been driving on for months, and he grinned, the real one, the one that took up his whole face and made him look about twelve." },
-          { s: 'junpei', f: 'happy', t: "...Yeah? Yeah. Okay. Okay! Then that's the plan. That's official. That's on the record." },
+          { s: 'junpei', f: 'happy', t: "...Yeah? Yeah. Okay. Okay! Then that's the plan. That's official. That's in the book." },
           { n: "He opened the betting book to the grid and took his pen and drew, very carefully, along the top row past the last date, past the edge of the page, an arrow, and off the edge of the paper onto the coffee table in a faint blue line he'd get yelled at for in the morning. Then he looked at it, pleased, and put his feet in her lap, and turned the TV on, loud." }
         ] },
         { t: "You can't hold on to everybody, Junpei.", notes: 2, tally: { 'asks.junpei': 'no' }, then: [
@@ -418,7 +418,7 @@
       { ifChoice: { 'asks.junpei': 'yes' }, then: [
         { n: "He looked tired. It came and went, under the jokes, the way the TV picture came and went in the storm. There were blue shadows under his eyes she hadn't seen in April." },
         { s: 'junpei', f: 'neutral', t: "I do the grid twice now. That's all. Seven in the morning and then again after the red. Just to be sure. Mitsuru-senpai does two a.m., I do one-oh-five. Like a— like an encore." },
-        { s: 'junpei', f: 'happy', t: "Sleep's overrated. You said hold on to all of it. I'm holding on to all of it. It's the plan, baby. It's on the record." },
+        { s: 'junpei', f: 'happy', t: "Sleep's overrated. You said hold on to all of it. I'm holding on to all of it. It's the plan, baby. It's in the book." },
         { n: "He grinned. The arrow he'd drawn off the edge of the betting book in June was still on the coffee table under the cards, faint blue, a line going nowhere, past the end of the paper. Somebody had tried to scrub it off with a wet cloth. It had only spread." }
       ], else: [
         { ifChoice: { 'asks.junpei': 'no' }, then: [
@@ -1042,7 +1042,7 @@
       { n: "He turned to the front of the betting book. Past the old odds, past Season Two's stupid bets in five people's handwriting, to a fresh page near the back that he'd ruled off with a ruler that hadn't slipped this time." },
       { n: "*FINAL BET OF THE SEASON.* And under it: *EVERYBODY MAKES IT TO MARCH.*" },
       { s: 'junpei', f: 'neutral', t: "I've had everybody bet. Hanni bet *obviously*. Haechan bet a song. Mitsuru-senpai bet a thousand yen in actual yen, she put the note in the book, look, it's paper-clipped. Your dad bet his watch. Ken bet his whole allowance and then asked if he could bet it twice." },
-      { s: 'junpei', f: 'neutral', t: "You're the only one who hasn't. You wanna get in?" },
+      { s: 'junpei', f: 'neutral', t: "Everybody's in but you. You wanna get in?" },
       { choose: [
         { t: "(Bet on everybody.)", notes: 3, flag: 'eqx-junpei-bet-all', then: [
           { n: "She took the pen and wrote under the others. *Sol: everybody.* He read it upside down." },
@@ -1057,7 +1057,7 @@
           { s: 'junpei', f: 'sad', t: "...Okay. It's in the book. I can't take it out now. That's the rule. Once it's in the book it's in." }
         ] },
         { t: "Don't run that book, Junpei.", notes: 2, then: [
-          { s: 'junpei', f: 'serious', t: "Gotta. Somebody's gotta set the odds, or it's just hoping. Odds are hoping with math. It's way more respectable." }
+          { s: 'junpei', f: 'serious', t: "Gotta. Without odds it's just hoping. Odds are hoping with math. It's way more respectable." }
         ] }
       ] },
       { n: "At the bottom of the page, under all the bets, he'd left a line. One line, ruled, with his name at the start of it in small capitals and nothing after. *IORI:* and a long blank." },
@@ -1068,9 +1068,9 @@
       { s: 'junpei', f: 'sad', t: "Promise me you'll be on the couch. In March. Bench guy. You on the bench, me on the couch, the Giants losing. That's it. That's the whole ask. Just promise me that." },
       { n: "He said it lightly. He said it in the joke voice. And he looked at her while he said it with the snow on his eyelashes and no joke anywhere in his face, the way he'd looked at her in June across the black glass of a dead TV and asked her if it was all right to hold on to everything." },
       { choose: [
-        { t: "I promise.", notes: 3, tally: { cakes: 1 }, flag: 'eqx-junpei-promise', then: [
+        { t: "Bench. March. Giants losing. I promise.", notes: 3, tally: { cakes: 1 }, flag: 'eqx-junpei-promise', then: [
           { n: "His whole face went. The grin, the real one, the one that made him look twelve." },
-          { s: 'junpei', f: 'happy', t: "...Yeah? Okay. Okay! That's in the book. That's on the record. That's a lock." },
+          { s: 'junpei', f: 'happy', t: "...Yeah? Okay. Okay! That's in the book. That's a lock." },
           { n: "He wrote it in, on the grid, beside her name, past the last date, in March, in a box he ruled right then on his knee in the snow: a tick. In advance. The first tick he'd ever made for a day that hadn't come yet. He looked at it, pleased, and put the book away." }
         ] },
         { t: "I'll be wherever I choose to be in March. Tonight that's here.", notes: 3, tally: { choose: 1 }, flag: 'eqx-junpei-promise-mine', then: [

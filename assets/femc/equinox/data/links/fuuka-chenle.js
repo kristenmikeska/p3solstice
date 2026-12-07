@@ -30,7 +30,7 @@
    bleed (a door on the Second Hill's mud a week after the equinox, story-act4 11/3's narration) he could see and she
    couldn't; Akihiko touched it. Chenle's home: "the guy in the back row", the house talked about (Runners kept vague, his ask
    "don't go back to being talked about"). Fuuka's madeleines. The duo's ask: Fuuka asks Solar "Tell him to stay. He'd listen
-   to you" (an echo of Mrs. Oka's own words), Chenle: "Tell me I'm allowed to stay in the chair." Records
+   to you" (an echo of Mrs. Oka's own words), Chenle: "Call it. Chenle, hold the chair." Records
    tally asks.fuuka-chenle (yes +cakes / choose +choose / no). The Red Hour: Solar listens on the old taped headset; both
    turn for "Here" at once. Reads ifEvent eqx-1023, eqx-fathers-go (he hears the mothers telling the tale), eqx-empty-chair
    (fathers in the dorm vs the boarding house). Sets eqx-fc-headset (optional: Solar keeps the old headset). Nothing reads
@@ -86,7 +86,7 @@
    Rank 9 (after 2/9, Wed, '9: the list'): friend chocolate (53; C for Chenle; one for the station grandmother's cart);
    ten speech drafts, the lists reordered (by arrival, then by who kept time with whom); underlined names if anyone died.
    Fuuka asks Solar to ask him to stay (the ask again, knowing what it sounds like); the roof in February snow: Chenle
-   asks to be told he's allowed to go. Choice: "Stay. Please." (tally asked +1, cakes +1, flag eqx-asked-fuuka-chenle:
+   asks for the opposite call ("Chenle, fall back"). Choice: "Hold the chair. I'm asking." (tally asked +1, cakes +1, flag eqx-asked-fuuka-chenle:
    should join story-act4/act5 ASKED) | "It's yours" (tally choose +1, flag eqx-choose-fuuka-chenle: should join MINE) |
    "Go home" (eqx-fc-told-go). Red Hour: something at the bottom testing the golden rope with its weight (sets up 2/18).
    Rank 10 MAX (after 2/21, Mon, '10: confirmed'): dead.junpei (Fuuka hasn't worn a headset since 2/18; three years in the
@@ -443,13 +443,13 @@
       { n: "It went into Solar like cold water, the shape of it. *She'd listen to you.* She'd heard that sentence before, in a kitchen, in a kinder voice, about someone else, and it had sounded like the most reasonable thing in the world then too." },
       { s: 'chenle', f: 'flustered', t: "Don't— you can't make her— that's not fair on her, that's—" },
       { n: "He stopped. He looked at the map, at the tiny door he'd drawn on the mud, at the bridge torn through in the middle where Fuuka had gone over it too hard. He pushed his glasses up. They were on his face. His hand stayed there." },
-      { s: 'chenle', f: 'neutral', t: "...I want to, though. I want to stay in the chair. I want somebody to say I'm allowed. I don't even care who. I'd like it to be you." },
-      { s: 'chenle', f: 'neutral', t: "Tell me I'm allowed to stay in the chair." },
+      { s: 'chenle', f: 'neutral', t: "...I want to, though. I want to stay in the chair. I just need somebody to make the call. I don't even care who. I'd like it to be you." },
+      { s: 'chenle', f: 'neutral', t: "So call it. *Chenle, hold the chair.* Four words. I'll hold it till they shut the servers down." },
       // CG: eqx-two-chairs — two desk chairs side by side in a dim room of glowing monitors at night, rain on the black window, a girl in headphones and a boy in a grey hoodie sitting in them with their hands in their laps, both looking up at someone standing in front of them, a hand-drawn map with a torn grey bridge on the screens behind.
       { cg: 'eqx-two-chairs' },
       { n: "They both looked at her. The rain ran down the window. On the shelf the kettle ticked as it cooled. The two chairs stood side by side the way he'd left them every night since July, rolled in tidily to the desk, their backs to the room, and she understood that whatever she said next, one of them would write it down." },
       { choose: [
-        { t: "Stay, Chenle. Both of you. Keep the two chairs.", notes: 3, tally: { cakes: 1, 'asks.fuuka-chenle': 'yes' }, then: [
+        { t: "Hold the chair, Chenle. Both chairs. Both of you.", notes: 3, tally: { cakes: 1, 'asks.fuuka-chenle': 'yes' }, then: [
           { n: "Fuuka's breath went out of her all at once. Not a sob. The sound a person makes setting down something heavy they've carried up a lot of stairs. She put both hands over her face and kept them there." },
           { n: "Chenle didn't move. Then he nodded, once, short, the way he'd nod at a captain's call. *True.* And reached for the pencil, and, in the top margin, under the rubbed-out words, wrote in his square capitals *2 CHAIRS*, and underlined it twice." },
           { s: 'chenle', f: 'neutral', t: "...Okay. Okay. That's the split. That's a good split." },
@@ -458,7 +458,7 @@
         { t: "The chair's his, Fuuka. Whether he sits in it in March is his. And whether you're alone up here is yours. I'm not going to say it for either of you.", notes: 2, tally: { choose: 1, 'asks.fuuka-chenle': 'choose' }, then: [
           { n: "Fuuka took her hands out of her lap. She looked at Solar with her face open and stricken, the way you look at someone who has handed you back a present, and for one long second Solar watched it hurt her, and didn't take it back." },
           { s: 'fuuka', f: 'sad', t: "...That's. That's not what I asked." },
-          { s: 'solar', f: 'sad', t: "I know." },
+          { s: 'solar', f: 'sad', t: "No. It's what I can give you." },
           { n: "Chenle was very still. Then he pulled the pencil toward him, slowly, and in the top margin, beside the rubbed-out words, he wrote, in capitals, *MINE*, and next to it, after a second, he drew a small arrow, pointing at the good chair, and wrote under it *(HERS)*." },
           { s: 'chenle', f: 'neutral', t: "...That's fair. That's an annoying amount of fair. I'd have to pick. Every night. Like a ready check." },
           { s: 'fuuka', f: 'neutral', t: "And I'd have to... not be the one who asks." },
@@ -1162,7 +1162,7 @@
       { n: "On the stairs going down she passed the dining room. The light was on. The three mothers were at the table, the way they were most nights now, a blue school notebook open in front of them, a pen in Solji's hand, Solji with her back to the wall, Mrs. Kim in the lounge armchair somebody had dragged in for her. They looked up at her all at once. Miseon nodded at her, once, and went back to the page." },
       { n: "Behind her, up the stairs, through the half-open door, she heard Fuuka begin the count again, quietly, for nobody, by name." }
     ] },
-    // Rank 9 (after 2/9): the speech drafts, Valentine chocolate, the map after March; the ask tested a last time (hidden "Stay. Please.").
+    // Rank 9 (after 2/9): the speech drafts, Valentine chocolate, the map after March; the ask tested a last time (hidden "Hold the chair. I'm asking").
     { after: '2/9', title: '9: the list', place: 'Iwatodai Dorm · Command Room', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-commandroom' },
       { n: "The command room smelled of chocolate. Burnt chocolate, specifically, and under it the good kind, and under that the radiator's hot dust; and every flat surface that wasn't keyboard had a sheet of baking paper on it with something cooling, dark little rounds set out in rows like counters on a board, some of them with a crooked white initial piped on top." },
@@ -1228,11 +1228,11 @@
       { s: 'chenle', f: 'neutral', t: "She asked you. Didn't she. While I was at the machine. I heard the third clunk and she'd gone quiet and I knew." },
       { s: 'chenle', f: 'neutral', t: "...It's fine. I'd have asked you too. In her chair." },
       { n: "He pushed his glasses up with the back of the hand holding the can. Snow on the lenses. He didn't wipe it." },
-      { s: 'chenle', f: 'neutral', t: "So I'll ask you the other one. The opposite one. Okay? Tell me I'm allowed to go." },
-      { s: 'chenle', f: 'sad', t: "Tell me it's allowed to go home to the back row and lose to Buffalo and have people talk about the house and not be the guy on comms for anybody who's in a field. Tell me I'm allowed to leave her the map and go. Because I want to. I think I want to. And I can't tell if I want to or if I'm scared of the chair." },
+      { s: 'chenle', f: 'neutral', t: "So I want the other call. The opposite one. Okay? *Chenle, fall back.*" },
+      { s: 'chenle', f: 'sad', t: "Call me off the point. Back row, lose to Buffalo, people talking about the house, nobody in a field on my comms. Call it and I'll leave her the map and go. Because I want to. I think I want to. And I can't tell if I want to or if I'm scared of the chair." },
       { n: "The snow came down between them. Below, in the street, the paper-plate tiger's shadow lay across the step from the shoe shelf, through the glass of the front door, long and lopsided in the lamp." },
       { choose: [
-        { t: "Stay. Please. With her. Here.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-fuuka-chenle', then: [
+        { t: "No. Hold the chair. With her. That's my call, and I'm asking you to take it.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-fuuka-chenle', then: [
           { n: "He went very still. Then he nodded, slowly, the short captain's-call nod, as if she'd given him an order and he'd decided, on the spot, to trust it." },
           { s: 'chenle', f: 'neutral', t: "...Okay. Okay. That's a call. That's clean. You made the call. I don't have to." },
           { n: "He looked relieved. That was what she'd remember. Relieved, the way someone looks when they've been carrying a thing a long way and someone else has finally said *give it here*." },
@@ -1246,7 +1246,7 @@
           { s: 'chenle', f: 'neutral', t: "...Okay. Then I'm going to do a ready check. Not now. On the last night. On my own. And whatever I say then, that's it. That's the call." },
           { s: 'chenle', f: 'neutral', t: "And you don't get to look at me while I do it. Or I'll do your face instead of mine." }
         ] },
-        { t: "Go home, Chenle. You're allowed. Go and lose to Buffalo.", notes: 2, flag: 'eqx-fc-told-go', then: [
+        { t: "Fall back, Chenle. Go home. Go and lose to Buffalo.", notes: 2, flag: 'eqx-fc-told-go', then: [
           { s: 'chenle', f: 'neutral', t: "...Okay. Okay. You said it. Out loud. That's on record." },
           { n: "He laughed, a little, into the can. And then he didn't, and stood there with his shoulders up round his ears in the snow." },
           { s: 'chenle', f: 'sad', t: "I asked you to say that and you said it and I still feel like somebody told me to get out of a room. How does that work. How does it work that it's what I asked for and it still feels like that." },
@@ -1340,7 +1340,7 @@
       { s: 'chenle', f: 'neutral', t: "Okay. Ready check." },
       { s: 'chenle', f: 'neutral', t: "Not the nightly one. The real one. The one I said I'd do. After. Whether I go through the door or stay in the chair. I'm doing it now, so it's done before Saturday, so nobody's doing it for me on the day with a tiger in the room." },
       { n: "Fuuka's hands, in her lap, closed on each other." },
-      // His own stay or go. 'stay' only where Solar's ask was given (the hidden "Stay. Please." at rank 9, or a yes in October
+      // His own stay or go. 'stay' only where Solar's ask was given (the hidden "Hold the chair. I'm asking" at rank 9, or a yes in October
       // that rank 9 didn't hand back to him); otherwise 'go'. Recorded as his choice, never hers.
       { ifFlag: 'eqx-asked-fuuka-chenle', then: [{ flag: 'eqx-fc-staying' }], else: [
         { ifChoice: { 'asks.fuuka-chenle': 'yes' }, then: [{ ifFlag: 'eqx-choose-fuuka-chenle', then: [], else: [{ flag: 'eqx-fc-staying' }] }] }
@@ -1379,7 +1379,7 @@
         { s: 'chenle', f: 'neutral', t: "That's my line." },
         { s: 'fuuka', f: 'neutral', t: "I know. I'm confirming it. That's what I do. I confirm. Ready, Chenle-kun. Confirmed." },
         { n: "He rolled the cheap chair back from the desk. It squeaked, loud and stupid, the whole way. Then he got up out of it, and stood, and pushed it in, square to the desk beside hers, tidily, with its back to the room; and peeled the strip of tape off its headrest, the one Fuuka had written on in November, and stuck it to the inside of his wrist, and pulled his sleeve down over it." },
-        { s: 'chenle', f: 'neutral', t: "Map's yours. All of it. The town and the doors and the field and the C. You keep it. You're the only one who'll know what the callouts mean." },
+        { s: 'chenle', f: 'neutral', t: "Map's yours. All of it. The town and the doors and the field and the C. You keep it. Nobody else will ever know what the callouts mean." },
         { s: 'fuuka', f: 'sad', t: "...*Big Shop* isn't big." },
         { s: 'chenle', f: 'neutral', t: "It's one syllable faster. It's always going to be one syllable faster. You'll think of me every time you go in." }
       ] },

@@ -364,16 +364,16 @@
           { s: 'ken', f: 'neutral', t: "I'll keep it, then. For my records. In case I need it later." },
           { n: "Koromaru got up, and put his front paws on the bench, and his chin on Ken's shoulder, heavily, the whole weight of his head, and Ken put his arm round the dog's neck and his face in the white fur and stayed there for a while, and Solar looked at the swings, and let him." }
         ] },
-        { t: "(Fold the card and put it in your pocket.) Okay, Ken. I'll stay.", notes: 3, tally: { cakes: 1, 'asks.ken-koromaru': 'yes' }, then: [
+        { t: "(Fold it along his fold. Pocket it.) Request received, Ken. You can rub the numbers out.", notes: 3, tally: { cakes: 1, 'asks.ken-koromaru': 'yes' }, then: [
           { n: "She folded it along his fold and put it in her pocket, and he watched it go in, and then his face did the thing it had done at the hospital in April when the nurse said Shinjiro was awake: it opened all at once, completely, and then he got hold of it and closed it again, fast, because he was twelve and in public." },
           { s: 'ken', f: 'happy', t: "...Thank you. Thank you very much. I'll— I'll inform Mitsuru-san. Not inform. Mention. I'll mention it." },
           { n: "He took the maths book out of his backpack again and opened it to the back cover, and took out his eraser, and started rubbing out the numbers, three hundred and thirty-one and all the ones after it, very thoroughly, in small hard circles, the eraser crumbs gathering in his lap in a gray drift, and he didn't stop till the whole cover was smudged and blank." },
           { n: "Koromaru watched him do it. When Ken had finished, the dog picked the ball up off the wet ground and dropped it in his lap, on the eraser crumbs, and Ken threw it, toward the swings, a good throw, and it was an ordinary afternoon again for exactly as long as it took to bring it back." }
         ] },
-        { t: "I can't promise you that, Ken. I don't know where I'll be.", notes: 2, tally: { 'asks.ken-koromaru': 'no' }, then: [
+        { t: "I can't sign that one, Ken. I don't know where I'll be.", notes: 2, tally: { 'asks.ken-koromaru': 'no' }, then: [
           { s: 'ken', f: 'sad', t: "...Yes. That's very honest. I appreciate honesty." },
           { n: "He took the card back. He didn't fold it. He held it open on his knee and looked at the wet circle on it, and then he took out his pencil and wrote something small under *please*, and she didn't see what, and he put it back in his pencil case, under the pencils, where it had been." },
-          { s: 'ken', f: 'neutral', t: "Then I'll keep counting. Somebody should know how many there are." },
+          { s: 'ken', f: 'neutral', t: "Then I'll keep counting. My maths book's used to it." },
           { n: "Koromaru put his head on Ken's knee. Ken put his hand on the dog's head and left it there, and opened the maths book to the back, and crossed out today, very neatly, with one diagonal line." }
         ] }
       ] },
@@ -728,7 +728,7 @@
         ] }
       ] },
       { s: 'ken', f: 'neutral', t: "On the bridge. Shinjiro-san held my head. Into his coat. The whole time. I didn't see anything. I heard all of it. I heard Mitsuru-san say their names." },
-      { s: 'ken', f: 'neutral', t: "And I thought, I'm not going to make one more list. Not one. I don't want any more people on any list. I want everybody to stay where they are. In the dorm. On the stairs where I can count them. Nobody going out of any door, ever again, unless I've seen them come back in." },
+      { s: 'ken', f: 'neutral', t: "And I thought, I'm not going to make one more list. Not one. I don't want any more people on any list. I want everybody to stay where they are. In the dorm. On the stairs, in a row, with their shoes by the door. Nobody going out of any door, ever again, unless I've seen them come back in." },
       { s: 'ken', f: 'serious', t: "I know that's what the card said. In June. I know I said I'd changed my mind about asking. It's not the same as the card. The card was about you. This is about everybody. I want everybody. I want all of them, all the time, behind the door, with Koromaru on it." },
       { s: 'ken', f: 'sad', t: "That's a very big thing to want. I know. I'm twelve. I'm allowed to want very big things. I've checked." },
       { n: "And Solar understood it, the way you understand a word you've been reading for a year without looking up. The card with *please* on it, and the maths book counting down, and the boy on the stairs at eleven at night with a pencil. Not one more year. Not even her. Everyone, kept, behind one door, with a dog across it, so that the lists would stop. A boy who'd lost his mother at a corner on her way home from the shops, asking the whole world to stop walking home." },

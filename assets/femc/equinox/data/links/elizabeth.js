@@ -395,9 +395,9 @@
       { s: 'elizabeth', f: 'serious', t: "I'd like your opinion on something. A door. You know the one. Or you know there's one." },
       { s: 'elizabeth', f: 'serious', t: "I've been practising. Every evening, on the small ones. Look both ways, let go, listen for the latch. I'm quite good now. I can do a cupboard in under a minute." },
       { s: 'elizabeth', f: 'sad', t: "But that one. Every time I go to it, I think, somebody might be just about to come through. A step behind. And if I let go now, they'll walk into the wood. And I don't know who it would be, and I don't know if they're coming, and I hold it." },
-      { s: 'elizabeth', f: 'neutral', t: "So. Should I keep holding it? You're the person I'd ask, if I were the sort of person who asked. I'm trying it. Asking. Tell me." },
+      { s: 'elizabeth', f: 'neutral', t: "So. Should I keep holding it? You're the person I'd ask, if I were the sort of person who asked. I'm trying it. Asking. I've read it's done with the eyebrows. Is this right?" },
       { choose: [
-        { t: "Keep holding it. As long as it takes. Somebody might need it.", notes: 3, tally: { cakes: 1, 'asks.elizabeth': 'yes' }, then: [
+        { t: "Hold it. As long as it takes. Someone may still be a step behind.", notes: 3, tally: { cakes: 1, 'asks.elizabeth': 'yes' }, then: [
           { n: "Elizabeth let out a breath. She hadn't known she was holding it, Solar thought, and then thought, no, she always knows." },
           { s: 'elizabeth', f: 'happy', t: "Yes. Yes, that's what I said I'd do. Last year. *As long as it takes.* I said it to you in March and I meant it, and I'm glad to be told I was right to mean it." },
           { s: 'elizabeth', f: 'neutral', t: "It's heavy. It's terribly heavy. But it's mine to be heavy. Thank you." },
@@ -409,7 +409,7 @@
           { s: 'elizabeth', f: 'neutral', t: "But I asked. And you answered. I'll think about it. I'll think about it very hard. I may not like you for a day or two." },
           { n: "She walked on. She didn't take Solar's arm again until the bridge, and then she did, very lightly, without looking." }
         ] },
-        { t: "It's your door. You held it; you decide when it closes. I'll stand next to you whatever you do.", notes: 2, tally: { choose: 1, 'asks.elizabeth': 'choose' }, then: [
+        { t: "It's your door. Your hand's on it, not mine. Whichever way it swings, I'll be on the river road after.", notes: 2, tally: { choose: 1, 'asks.elizabeth': 'choose' }, then: [
           { n: "Elizabeth was quiet for a long time. They walked a whole lamp to the next, and the next, through the halos, and the river went past, and she didn't say anything at all, and when she did her voice was smaller than Solar had ever heard it." },
           { s: 'elizabeth', f: 'sad', t: "...That isn't an answer. I wanted an answer. I've never wanted one before. It's very uncomfortable." },
           { s: 'elizabeth', f: 'neutral', t: "*Mine.* You're the second person tonight to hand me something and call it mine. She did it with a room. You did it with a door. I liked yours better, and I don't know why, and it made me want to cry." },
@@ -677,11 +677,11 @@
           { n: "Elizabeth picked it up, in the napkin, and stood, and went to the little brass bin at the foot of the elevator doors, and held it over the bin. And didn't let go. Solar watched her arm stiffen, all the way up, the way it had on the café door." },
           { s: 'elizabeth', f: 'sad', t: "...I can't. It feels rude. Isn't that ridiculous? It feels as though someone is about to come and ask what I've done with it." },
           { n: "She came back and folded it into the napkin again and put it back in the book, between the same two pages, and closed the book on it, firmly, with both hands." },
-          { s: 'elizabeth', f: 'neutral', t: "Another time. When I'm better at letting go of things. I'll keep it where I can see it. That's almost the same." }
+          { s: 'elizabeth', f: 'neutral', t: "Another time. When I'm better at letting go of things. I'll keep it in the book. Shut. That's almost the same." }
         ] },
-        { t: "Keep it where you can see it. Don't eat it.", notes: 3, then: [
+        { t: "Keep it at the front of the book. Don't eat it.", notes: 3, then: [
           { s: 'elizabeth', f: 'neutral', t: "Eat it? Oh, no. No, I wouldn't. It tastes sad, I told you. Like a coat that's been in a cupboard all winter." },
-          { s: 'elizabeth', f: 'serious', t: "...But I'll keep it where I can see it. You're quite right. Things one can see don't get up to as much." },
+          { s: 'elizabeth', f: 'serious', t: "...But I'll keep it at the front. You're quite right. Things one looks at every day don't get up to as much." },
           { n: "She folded it back into the napkin and put it back in the book, and Solar noticed she put it in a different place this time, at the very front, inside the cover, where it would be the first thing she saw every time she opened it." }
         ] },
         { t: "(Lean over and smell it.)", notes: 2, then: [

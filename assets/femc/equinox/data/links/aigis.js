@@ -15,7 +15,7 @@
    eqx-empty-chair, eqx-lease): reading #1 (or #5 after 10/9) at Mrs. Oka's gate, seventy-two, "exactly right"; Mrs. Oka:
    "mind you're standing in the right doorway"; Aigis says "can't" for the first time; her ask lands (she wants to already be
    in the doorway, before). Sets eqx-floor-aigis (her ask floor), and one of eqx-aigis-hyein (stand where Hyein is on full
-   moons) / eqx-aigis-own-door ("yours to choose") / eqx-asked-aigis ("Stay with me. Please.": tally asked +1, cakes +1).
+   moons) / eqx-aigis-own-door ("yours to choose") / eqx-asked-aigis ("Not an order. I'm asking.": tally asked +1, cakes +1).
    Fair 11/22 groundwork throughout (water, density, doorways, Hyein's door, the left hand, the ribbon); nothing marked.
    Rank 7 (from 10/19, the roof, then her room under the desk lamp, the landing at 23:58; reads eqx-1023 / dead.shinjiro /
    eqx-shinji-lived, eqx-aigis-float / -useless / -space, eqx-aigis-wrist, Hyein's ranks 3 and 5, Hanni's 5, eqx-fathers-moved,
@@ -367,6 +367,7 @@
       { s: 'aigis', f: 'neutral', t: "Last year I had a purpose. It was given to me. I was made for a thing and then I was given a thing to do and the two were the same, and that was very restful, Solar. I did not know until it was gone how restful it was." },
       { s: 'aigis', f: 'sad', t: "This year nobody has given me anything. I keep a census. I check a latch. I stand in doorways. I have given myself small purposes, like Junpei-san gives himself small jobs in the kitchen so that no one will ask him how he is." },
       { s: 'aigis', f: 'neutral', t: "I would like an order. From you. I would like you to tell me to stay beside you. This year. Wherever you go in it. Then I will know what I am for, and I will not have to keep deciding it every night at twenty-three fifty-nine." },
+      { s: 'aigis', f: 'neutral', t: "If you say it, I will believe it. I believe orders. It is one of the few things I was built for that I still have." },
       { cg: null },
       { n: "She said it the way she said a sunset time. Perfectly level. And she stood very straight at the rail with her hands folded in front of her and her hair lifting at the back in the wind off the bay, and waited to be told." },
       { choose: [
@@ -777,9 +778,9 @@
           { s: 'aigis', f: 'neutral', t: "...Nobody has ever said that to me without knowing it. Everything anyone has ever told me about myself, they knew first. They had the files." },
           { s: 'aigis', f: 'happy', t: "I will try to deserve it. I believe that is what people do with a thing like that. I will look into it." }
         ] },
-        { t: "Stay with me. Please.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-aigis', then: [
+        { t: "Not an order. I'm asking. Stand here with me, Aigis.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-aigis', then: [
           { n: "Aigis looked up at her from the wall. For a long moment she didn't say anything at all, and her face did nothing, and then it did something Solar had never seen it do, a small loosening around the eyes, like somebody who's been holding a heavy door open for a long time being told they can let it go." },
-          { s: 'aigis', f: 'happy', t: "...Yes. Of course. That is the easiest thing anyone has ever asked me." },
+          { s: 'aigis', f: 'happy', t: "...Yes. Of course. I did not know a request was allowed to be that small. It weighs almost nothing. I will carry it anyway." },
           { n: "She stood and came to Solar's shoulder and stayed there, at exactly the distance; and after a moment her head turned, the small adjustment, the plant toward the window, down toward the stairwell and the second floor and Hyein's door, and stayed turned, and Solar felt the weight of what she'd said settle across the two of them like a coat, warm, a little too heavy, and wished she knew which of them it was meant to keep warm." }
         ] }
       ] },

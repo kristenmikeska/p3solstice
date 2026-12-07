@@ -14,7 +14,7 @@
    eqx-persimmon (Edogawa's brown book kept on hold at the desk), eqx-rs-names, ifChoice asks.rio-saori (the list: book stall
    41 sold, Rio bought 11). The culture festival (10/30): Saori counted six tape marks for five girls. Saori hasn't dreamed of the gate since the
    beach. Rio's sealed, stamped reply to Sapporo (Saori won't read it); Rio asks Solar to decide. Choice: "It's yours…"
-   (flag eqx-rs-theirs, tally choose +1) / "Stay. Please. Stay here with her." (flag eqx-asked-rio-saori, tally asked +1,
+   (flag eqx-rs-theirs, tally choose +1) / "Tear it up. Stay, Rio. Do the whole list with her." (flag eqx-asked-rio-saori, tally asked +1,
    cakes +1; should join story-act4.js ASKED) / "Go. Sapporo." (flag eqx-rs-told-go). Saori's present: she asks nothing.
    Rio holds it in the slot at 17:12 and takes it out ("Tomorrow"); the list gains "(posted?)", unticked. summerHome (Nov 16): Seaside Park, same days, for Summer Break (7/21–8/31).
    Rank 4 (after 7/8, '4: the back of the strip': the courts): reads ifChoice asks.rio-saori (the list's Tanabata line).
@@ -27,7 +27,7 @@
    Sets nothing.
    Rank 6 (after 9/28, '6: the gate': the courts): reads eqx-seams. The bridge cutting; Saori's gate dream is back since
    9/23 in Solar's voice ("we're all here, all three of us"); Rio's scholarship letter from Sapporo. The duo's ask lands:
-   *stay together*. Sets eqx-floor-rio-saori (always; their ask floor), eqx-rs-snow (optional). Shape: the stub fields from assets/femc/equinox/data/links.js (members / cast kept;
+   *nobody leaves the bench*. Sets eqx-floor-rio-saori (always; their ask floor), eqx-rs-snow (optional). Shape: the stub fields from assets/femc/equinox/data/links.js (members / cast kept;
    this file wins over the stub). Both girls speak in every rank.
    Solstice's Rio and Saori links are shared memory (Rio: the ball cart, Ryoko, Mori, the first racket; Saori: the library,
    the cloth-bound book of the sun and the moon nobody had borrowed in eleven years, the polite space on the card). Whatever
@@ -162,7 +162,7 @@
         { t: "You two should be annoying together more often.", notes: 2, then: [
           { n: "They looked at each other over Solar's head. Rio went red. Saori went pink. Neither of them said anything, and both of them, Solar noticed, slowed down half a step so they'd stay level with each other." }
         ] },
-        { t: "I'm not going anywhere today.", notes: 2, then: [
+        { t: "Put me down for today. All of it.", notes: 2, then: [
           { s: 'rio', f: 'neutral', t: "Today counts. Today's good. I'll take today." },
           { s: 'saori', f: 'neutral', t: "That's going in the notebook too." }
         ] }
@@ -344,9 +344,9 @@
       { n: "There was more now. Lines added in June. *Tanabata (her strip next to ours). Hagakure, the three of us, the big bowl. Teach her to serve properly (R). Teach her the drawer (S) — no. Not the drawer.* Crossed out, the drawer. And at the very bottom, in both their handwritings, one word each, as if they'd taken turns: *Every. Thing.*" },
       { s: 'saori', f: 'neutral', t: "We said we wouldn't ask you anything. In April. We meant it. We still mean it." },
       { s: 'rio', f: 'serious', t: "We're not asking. This isn't asking. Saori wants to know if she's allowed to do something to her own notebook. That's different. That's like asking if you can borrow a pencil." },
-      { s: 'saori', f: 'sad', t: "...Rio graduates. In March. With you. I don't. I've got another year. So next year, the real one, I'm the only one left on this bench." },
+      { s: 'saori', f: 'sad', t: "...Rio graduates. In March. With you. I don't. I've got another year. So next year, the real one, it's just me on this bench. Me and the pigeons." },
       { s: 'saori', f: 'neutral', t: "So this year's the only year there's three of us. This year's the whole list. And every time I write a line on it I write it under that word. That little word in brackets at the top. *If.*" },
-      { s: 'saori', f: 'sad', t: "I want to rub it out. I've had the eraser on it four times. I just want to know if I'm allowed. If you say I can, I'll rub it out, and then it's just *next year*, like a normal person's list, like everybody else's, and I'll stop being frightened of my own handwriting." },
+      { s: 'saori', f: 'sad', t: "I want to rub it out. I've had the eraser on it four times. My hand won't do the last bit. Rio says it's like borrowing a pencil. It isn't. It's like borrowing next year. Can I? Just the one. I'm very good with returns. And then it's just *next year*, like a normal person's list, like everybody else's, and I'll stop being frightened of my own handwriting." },
       { n: "She held the eraser over the page. A small pink one, the kind you'd buy in a pack of ten, already worn to a slant at one end. Rio was looking at the courts, at the drowned lines, very hard, with her jaw set, and her hand had found the edge of the bench between them and was gripping it." },
       // CG: eqx-next-year-if — an open gray notebook on a bench under dripping gym eaves, a pencilled list headed 'Next year (if)', a small pink eraser held over the word in brackets; three girls' knees in school skirts, a tennis racket across one lap.
       { cg: 'eqx-next-year-if' },
@@ -367,7 +367,7 @@
           { n: "Rio let go of the bench. She let out a breath that went on a long time, and grinned at the drowned courts, the real grin, the one from last summer when she'd won something, and bumped her shoulder into Solar's, hard, and left it there." },
           { s: 'rio', f: 'happy', t: "Snow. You're seeing the courts in snow. That's binding. I wrote it in pen in my head." }
         ] },
-        { t: "Leave it on, Saori. I can't promise you next year.", notes: 2, tally: { 'asks.rio-saori': 'no' }, then: [
+        { t: "Keep the brackets, Saori. I can't sign out next year. Not even to you.", notes: 2, tally: { 'asks.rio-saori': 'no' }, then: [
           { s: 'saori', f: 'sad', t: "...No. No, of course. I'm sorry. That was silly. I knew it was silly." },
           { n: "She put the eraser away in her pencil case and zipped it. She didn't close the notebook. She sat with it open on her knees, looking at the brackets, and Rio, beside her, didn't say anything, and took her hand off the bench and put it on Saori's back instead, between her shoulder blades, flat, and kept it there." },
           { s: 'rio', f: 'serious', t: "It's fine. It's fine. We've got this year. The list's still good. We'll do the whole list. With the if on. Brackets are just punctuation. I passed punctuation." }
@@ -702,7 +702,7 @@
       { s: 'rio', f: 'serious', t: "I'm not going to *Sapporo* for a *wish on a strip*—" },
       { s: 'saori', f: 'neutral', t: "Somebody wrote *stay* on the back of that wish. Somebody turned it over and wrote *stay* on it. I keep it word side up so I always know which way it's been turned." },
       { n: "Rio opened her mouth. Shut it. Stood there with her fingers in the wire." },
-      { n: "And Solar, between them, on the cold bench, understood it the way you understand a song you've been humming for months when somebody finally sings you the words. *Stay together.* That was all. That was the whole of it. Not a monster. Not a door. Two girls and the space between them on a bench, and a list with every thing on it, and a town that would give them every item on that list, every one, the book stall and the snow and the photograph by the gate, forever, so long as nobody ever went anywhere. It was the kindest thing anybody would ever offer them. It would sound exactly like her." },
+      { n: "And Solar, between them, on the cold bench, understood it the way you understand a song you've been humming for months when somebody finally sings you the words. *Nobody leaves the bench.* That was all. That was the whole of it. Not a monster. Not a door. Two girls and the space between them on a bench, and a list with every thing on it, and a town that would give them every item on that list, every one, the book stall and the snow and the photograph by the gate, forever, so long as nobody ever went anywhere. It was the kindest thing anybody would ever offer them. It would sound exactly like her." },
       { flag: 'eqx-floor-rio-saori' },
       { choose: [
         { t: "(Say nothing. It's theirs.)", notes: 3, then: [
@@ -896,8 +896,8 @@
       { s: 'saori', f: 'neutral', t: "I haven't read it. I'm not going to read it. She offered. I said no. I've read everything Rio's ever written since April, every strip, every score sheet, every text. I'm not reading this one." },
       { s: 'rio', f: 'serious', t: "And now I can't post it. It's been in my pocket all day. I walked past the box by the gate four times. It's like the guy with the pharmacy. I keep walking past the box." },
       { n: "She turned the envelope over in her hands. It had gone soft at the corners already, the way things went in Rio's pockets. Then she held it out, not to Saori. To Solar. Across the issue desk, under the yellow lamp, in the smell of wet coats." },
-      { s: 'rio', f: 'serious', t: "You tell me. Not her. Not the coach. You. You're not on the list, senpai. You're the reason there's a list. I'll do whatever you say. Stay or go. I'll post it or I'll tear it up right here in the library and the first-years can watch." },
-      { s: 'rio', f: 'sad', t: "...Just say it. Please. I'm so tired of holding it." },
+      { s: 'rio', f: 'serious', t: "You tell me. Not her. Not the coach. You. You're not on the list, senpai. You're the reason there's a list. I'll do whatever you call. In or out. I'll post it or I'll tear it up right here in the library and the first-years can watch." },
+      { s: 'rio', f: 'sad', t: "...Just call it. Like a line judge. I'm so tired of holding it." },
       { n: "Saori didn't move. She was looking at the envelope, and then at Solar, and her face was very still and very open, and her hand was flat on the face-down date stamp, pressing, as if something underneath it might turn." },
       { n: "And Solar, holding nothing yet, standing at a library desk in the rain, heard how easy it would be. One word, either word. Rio would do it. Rio had never once, in the two years Solar had known her, not done what she said she'd do. It would be over, the whole weight of it, lifted off an eighteen-year-old girl in a borrowed jacket and put down where Solar could carry it for her, which was the kindest thing she could do, which was exactly how kind it would sound." },
       // CG: eqx-the-letter — a school library on a rainy afternoon under yellow lamps, a tall girl in an oversized tennis jacket holding a sealed, stamped envelope out across the issue desk, a smaller girl in a scarf behind the desk with her hand pressed flat on a face-down rubber date stamp, rain running down the windows.
@@ -910,7 +910,7 @@
           { s: 'rio', f: 'serious', t: "I hate it. I'm going to think about it on my own floor for a week. Again." },
           { n: "She drew the envelope back across the desk, slowly, and held it against her chest in both hands, and didn't put it away." }
         ] },
-        { t: "Stay. Please. Stay here with her.", notes: 3, flag: 'eqx-asked-rio-saori', tally: { asked: 1, cakes: 1 }, then: [
+        { t: "Tear it up. Stay, Rio. Do the whole list with her.", notes: 3, flag: 'eqx-asked-rio-saori', tally: { asked: 1, cakes: 1 }, then: [
           { n: "Rio's shoulders came down. All of her came down, the way a held breath comes down, and she laughed, short and wet, and put the envelope flat on the desk, and laid her forearm across it." },
           { s: 'rio', f: 'happy', t: "...Okay. Okay. You said it. That's it, then. That's done. Somebody said it." },
           { n: "She looked so relieved. She looked about twelve. And Saori, behind the desk, looked at the envelope under Rio's arm, and at Solar, and something went across her face that Solar would think about for a long time afterward, on her own floor, with her arm up holding nothing." }

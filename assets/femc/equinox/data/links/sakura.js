@@ -15,8 +15,8 @@
    Reads: ifEvent eqx-last-grain (7/27 morning) for one beat at the boarding house table.
    Flags this file sets: eqx-sakura-sentence (rank 1: Solar asks to be there when she finishes it; read by rank 2).
    Rank 2: eqx-sakura-tells-kept | eqx-sakura-tells-mitsuru | eqx-sakura-tells-stop (what she does with her sheet; cosmetic).
-   Rank 3 records her ask ("stay together", her version: say it into the mic, on the record): tally asks.sakura yes / no /
-   choose (+ cakes / choose / asked), flag eqx-asked-sakura (hidden "Stay. Please.", asked +1). Nothing reads the new ones yet.
+   Rank 3 records her ask (Oka's "stay together", her version: call the final roster: say it into the mic, on the record): tally asks.sakura yes / no /
+   choose (+ cakes / choose / asked), flag eqx-asked-sakura (hidden "I want you here", asked +1). Nothing reads the new ones yet.
    For later ranks: the sentence so far, *and that's the one who—* (never finish it before her last ranks); the prep sheet
    (Mrs. Oka is the one person she can't get a tell off); the toy microphone (in her jacket on yes / asked / choose, back in
    the case on no); "keep giving me some tape" (the keep-her-alive hint). Speakers without a portrait: Asahi speaks only in
@@ -281,7 +281,7 @@
       { s: 'mrsoka', f: 'neutral', t: "...Then tomorrow. Tomorrow, Solar-chan. I'll save you a place." },
       { n: "She went back into the light. She didn't knock on anything, going. She didn't need to; she was going away from a door, not toward one." },
       { n: "At the corner, by the post office, where the street ran on up the hill toward the dorm and the light had nearly gone, Sakura let go of Solar's arm and stood with her hands in her pockets and looked back down at the lit house." },
-      { s: 'sakura', f: 'neutral', t: "Thanks for walking with me. I mean it. I talk all day and you're the only one who reads the sheet." },
+      { s: 'sakura', f: 'neutral', t: "Thanks for walking with me. I mean it. I talk all day and you actually read the sheet." },
       { s: 'sakura', f: 'neutral', t: "And that's the one—" },
       { n: "She stopped. Dead air. But not the way it had been in June, at the cabinet, her face gone very far away. This time her eyes came back almost at once, wide, and her hand went up to her mouth as if she'd dropped something out of it." },
       { s: 'sakura', f: 'surprised', t: "...*The one.* That's new. That's a new word. *And that's the one.* I've never got past *that's*." },
@@ -371,18 +371,18 @@
       { s: 'sakura', f: 'sad', t: "...*The one who.* The one who what. The one who *what*." },
       { n: "She put the microphone down on top of the prize case. She didn't let go of it." },
       { s: 'sakura', f: 'serious', t: "Here's my question. I'm asking it once. I don't ask things. You know I don't." },
-      { s: 'sakura', f: 'serious', t: "Say we stay together. The five of us. Six, with you, on the end, on Yunjin's left, I don't care what it is. Say it into this, so it's on the record. Say it like a call. If it's on the record it's real, and if it's real I never have to go back to the booth, and if I never go back I never have to find out who I was talking about. I'll just keep the two words. I'll keep them forever. They're enough." },
+      { s: 'sakura', f: 'serious', t: "Call it for me. One line. Final roster: Chaewon, Kazu, Eunchae, Yunjin, me, and you on the end on Yunjin's left, I don't care what slot. Same team. This town. No transfer window. Say it into this, like a call, so it's on the record. If it's on the record it's real, and if it's real I never have to go back to the booth, and if I never go back I never have to find out who I was talking about. I'll just keep the two words. I'll keep them forever. They're enough." },
       { n: "She picked the microphone up again and held it out to Solar, handle first, the way a caster hands the mic to a player after the final, and the little silver ball caught all forty screens at once." },
       // CG: eqx-on-the-record — a young woman in a dark closed-up arcade lit only by the shifting colors of forty attract screens, holding a cheap pink toy microphone out handle-first toward the viewer, her face very steady and very tired.
       { cg: 'eqx-on-the-record' },
       { choose: [
-        { t: "(Take it. Press the button.) We stay together. Here. It's on the record.", notes: 3, tally: { cakes: 1, 'asks.sakura': 'yes' }, then: [
+        { t: "(Take it. Press the button.) Final roster. Same team, this town, no transfers. On the record.", notes: 3, tally: { cakes: 1, 'asks.sakura': 'yes' }, then: [
           { n: "She took it and held the button down and said it, and her own voice came back to her out of the little speaker, tinny, echoing, a fraction behind itself, *on the record, record, record*, and Sakura closed her eyes when she heard it, as if somebody had read out a score she'd been waiting all night for." },
           { s: 'sakura', f: 'happy', t: "...And that's the match." },
           { n: "She said it with a little smile. Then she heard what she'd said, and opened her eyes, and laughed, surprised and very tired, because she'd finished a sentence for the first time since June, just not that one, and it had been easy." },
           { n: "She took the microphone back and put it in her jacket instead of the case, four hundred tickets she'd never have, and locked the case, and Solar felt something settle in her own chest like a warm stone, heavy and pleasant and not hers, and didn't know where it had come from." }
         ] },
-        { t: "(Take it.) Stay. Please. All of you. I want you here. That's the call.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.sakura': 'yes' }, flag: 'eqx-asked-sakura', then: [
+        { t: "(Take it.) Forget the call. I want you here. All of you. Put that on the record.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.sakura': 'yes' }, flag: 'eqx-asked-sakura', then: [
           { n: "It wasn't the call Sakura had asked for. It was more. It was Solar's own, and it came out of the little speaker in her own voice with an echo on it, *I want you here, here, here*, and Sakura stared at her over the top of the microphone the way she'd stared at a player who'd thrown the Suzu on exactly the right person." },
           { s: 'sakura', f: 'surprised', t: "...You want. You. That's not a call. That's a confession. You're not supposed to do confessions on the record. It's terrible broadcasting." },
           { s: 'sakura', f: 'happy', t: "...I'm keeping it. Obviously. I'm keeping it forever." },
@@ -672,7 +672,7 @@
       { n: "Sakura had bought a dictaphone." },
       { n: "A real one, an old one, from a junk shop under the tracks by the station that sold radios that didn't work and clocks that did: silver, palm-sized, scratched, with a little window in the front where you could watch the tiny cassette turn, and a red light that came on when it was listening. It had cost her more than the four hundred tickets would have. She'd bought a box of blank tapes to go with it, the small kind, twenty in a box, and a pen for the labels." },
       { n: "She was sitting on the step of the prize case when Solar came in, in her coat, with the box on her knees and the dictaphone in her hand, and on the step beside her, a shoebox, and in the shoebox, in rows, standing on their edges like cards in a file, the tapes she'd done." },
-      { s: 'sakura', f: 'neutral', t: "Don't laugh. Sit down. I need you on tape. Everybody's on tape. You're the only one I haven't done, because you're the only one I wanted to do properly." },
+      { s: 'sakura', f: 'neutral', t: "Don't laugh. Sit down. I need you on tape. Everybody's on tape. You're the last one left. I saved you. I wanted to do you properly." },
       { n: "Solar sat. She read the labels in the shoebox upside down, in the tiny slanted hand. KAZUHA. EUNCHAE. CHAEWON. YUNJIN. HANNI. HYEIN. JUNPEI, with *(took four tries, kept all four)* in brackets. MITSURU. HAECHAN. JUNGWON. CHERRY. ASAHI, with nothing under it, and Sakura said he'd held the dictaphone for two minutes without saying anything and then said *okay* and given it back, and that it was the best tape she had." },
       { ifFlag: 'dead.aigis', then: [
         { n: "There was a gap in the row. One tape-width of nothing, between HYEIN and JUNPEI. A label on the shoebox's side, beside the gap, where a tape would have stood. AIGIS." },
@@ -887,7 +887,7 @@
       { n: "Nobody had much heart for anything that month. Solar felt it in the dorm every morning: the way people talked more quietly at breakfast, the way the household had got thinner in its voice since the house by the river had stood empty with its gate off the catch. Mrs. Oka was gone. Nobody said where. Nobody said *gone* either. They said *since the twenty-second*, the way you'd say *since the fire*." },
       { n: "Sakura was on the prize-case step with the dictaphone and the shoebox and a sheet of paper, and a pen in her teeth." },
       { s: 'sakura', f: 'neutral', t: "End-of-season highlights. Top ten plays of the year. Every circuit does one. I'm doing ours." },
-      { s: 'sakura', f: 'neutral', t: "Sit down. You're co-casting. I can't do top ten on my own, it's against the rules. Somebody has to disagree with me about number four." },
+      { s: 'sakura', f: 'neutral', t: "Sit down. You're co-casting. I can't do top ten on my own, it's against the rules. I need someone to disagree with me about number four." },
       { n: "The sheet had a list on it in the tiny slanted hand. Solar read it upside down. *10. Junpei, the betting book, Season Two, all of it. 9. Koromaru and the scarf. 8. Mitsuru-san finding the vending machine that takes ten-thousand-yen notes.* Further up, harder to read, because she'd crossed things out and written over them: *4. Kazu at the culture festival, the lift.* *3. Hanni's rota.* *2. Chaewon pressing one for herself.* Number one was blank." },
       { s: 'sakura', f: 'neutral', t: "Number one's blank because I haven't seen it yet. You don't fill number one in January. Something always happens in the last month." },
       { ifFlag: 'eqx-sakura-knock-kept', then: [

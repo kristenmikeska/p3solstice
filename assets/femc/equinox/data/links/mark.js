@@ -27,7 +27,7 @@
    kept in tune; Mr. Kim's drama theme, Taejoon on the stairs, Jaesang's door left open; she hums his nameless piece);
    ifEvent eqx-empty-chair (until the fathers moved out); she offered him the little room with the round window ("a house
    should have music in it"); he said he'd think about it, the first time he's ever not said yes. His ask (§9 Runners:
-   "don't go back to being talked about"): tally asks.mark yes (+cakes) | hidden "Stay. Please." eqx-asked-mark (+asked,
+   "don't go back to being talked about"): tally asks.mark yes (+cakes) | hidden "Don't go… the fifth" eqx-asked-mark (+asked,
    +cakes, asks.mark yes) | no | choose (+choose). Jungwon walks her home (Mitsuru's laminated diagram). Reads
    eqx-mark-pick. "Keep coming on Wednesdays" is the small keep-him hint (§14: Mark is a possible 1/20 kept death only
    if asks.mark = yes and unreached; nothing here decides it, nothing marks the yes).
@@ -464,15 +464,15 @@
       { s: 'mark', f: 'neutral', t: "But I want the rest. I want here. I want to be the guy at the piano with the coat. Kōto-san. I want to be the guy a kid fist-bumps and a grandma tells to eat more and nobody, *nobody*, has an opinion about." },
       { s: 'mark', f: 'sad', t: "Because at home there's a room. You know there is. You know exactly which room. And everybody in it already decided about me, and they're right, and they're also not right, and I don't get to explain the difference, I never get to explain the difference. I walk in and the room has already finished talking." },
       { n: "He turned on the bench to face her. All the way. The easy smile was gone and he hadn't put anything on over where it had been; it was just his face, younger than the coat, older than the boy at the piano in July, tired in a way that went down past sleep." },
-      { s: 'mark', f: 'serious', t: "Tell me I don't have to go back to it. Just say it. *You can stay, Mark.* You're the only one who knows what I'd be staying away from. You're the only one whose saying it would count." },
+      { s: 'mark', f: 'serious', t: "Give me the line. Like a cue. I'll play under it, I won't even look at you. *You don't have to walk back into that room, Mark.* You've stood in that doorway, Sol. You know how loud it gets. I need to hear it from somebody who's heard the room." },
       { choose: [
-        { t: "You can stay, Mark. Be Kōto-san. Nobody here's ever going to know.", notes: 3, tally: { cakes: 1, 'asks.mark': 'yes' }, then: [
+        { t: "You don't have to walk back into that room. Be Kōto-san. Nobody here's got an opinion.", notes: 3, tally: { cakes: 1, 'asks.mark': 'yes' }, then: [
           { n: "She said it. It was easy. It came out warm and certain and exactly the shape of what he'd asked for, and she watched it go into him." },
           { n: "He breathed out. All of it. His shoulders came down, and his head went down with them, and he sat for a moment with his forehead nearly on the closed fallboard, and then he reached up and undid the top button of the coat. Just the top one. The first time she'd ever seen any button on it undone. Under it was the collar of a gray T-shirt, soft with washing, and the line of his throat, and nothing else." },
           { s: 'mark', f: 'neutral', t: "...Okay. Kōto-san. Okay. I can do that. I'm good at that." },
           { n: "He lifted the fallboard and played the four notes, light, up and up and over and down, and stopped on the chord, and didn't seem to mind stopping there, for the first time. And Solar, beside him, felt something sit down in her chest, heavy and warm and sweet, like a meal she hadn't been hungry for, and for no reason she could have named she wanted, very badly, to look behind her at the lobby door. She didn't. There was nobody there." }
         ] },
-        { t: "Stay. Please. Somebody has to play the four notes.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.mark': 'yes' }, flag: 'eqx-asked-mark', then: [
+        { t: "Don't go. I want to be there when you find the fifth.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.mark': 'yes' }, flag: 'eqx-asked-mark', then: [
           { n: "It came out of her before she'd decided anything, and it wasn't what he'd asked. He'd asked for permission. She'd given him a reason." },
           { s: 'mark', f: 'surprised', t: "...You want me to?" },
           { s: 'mark', f: 'neutral', t: "Okay. Wow. Okay. Nobody's ever. Okay." },

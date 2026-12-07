@@ -18,7 +18,7 @@
    it (sets eqx-kazuha-salt, a morijio cone: welcome and no at once), keep going, or stop (she doesn't). Cast `arai`.
    Rank 3 '3: something that looks like it' (after 9/14, Tue, the stones in the first cool, cutting susuki): before
    eqx-equinox the grass is for Mrs. Oka's moon-viewing; after it, for the genkan where the bridge shoes stand. Mrs. Arai's
-   "granddaughter" (story-act3 9/11). Her ask (§9 LE SSERAFIM, "stay together", her own: "I've never been in the middle of
+   "granddaughter" (story-act3 9/11). Her ask (§9 LE SSERAFIM, Oka's "stay together" as five grass stalks she asks whether to tie, her own: "I've never been in the middle of
    anything. Here I'm in the middle"): tally asks.kazuha yes (+cakes) / choose (+choose) / no ("on purpose", seed for the
    group's rank-10 scene). The saucer: pre-equinox the ring is warm at six a.m.; after eqx-equinox it was full three
    mornings from 9/24, then upside down with a two-hand ring; after eqx-persimmon she left it behind. Reads eqx-kazuha-barre
@@ -353,7 +353,7 @@
       { s: 'kazuha', f: 'neutral', t: "In one of me I'm at the barre in a row of girls I never talk to. We stand in a line every day for years and I don't know where any of them live. In one of me I'm the Japanese girl at Hanlim, and my friends are a stream board and a ghost in a photo booth. In one of me I'm Yunjin's friend from the studio, and she has a whole life in a house I've never been to, that she won't talk about, and I don't ask." },
       { s: 'kazuha', f: 'neutral', t: "Here there are five of us. In one room. With the light on. Chaewon counting. Sakura early on the turn. Eunchae watching her feet. Yunjin at the end with a space next to her. Me." },
       { s: 'kazuha', f: 'neutral', t: "I've never been in the middle of anything. Here I'm in the middle." },
-      { s: 'kazuha', f: 'neutral', t: "So. Tell me it's all right. Tell me we can stay together. Here. The five of us. You're the one I'd believe. You have three of everything, like me. You'd know." },
+      { s: 'kazuha', f: 'neutral', t: "So. Look. I've put out five. One each. Chaewon, Sakura, Eunchae, Yunjin. Me in the middle. If I tie them, here, with the river going by, that's a decision my feet can stand on. Should I? You have three of everything, like me. You'd know where the knot goes." },
       { choose: [
         { t: "Together is something you already are. Where you are is yours to decide. Not hers. Not mine.", notes: 2, tally: { choose: 1, 'asks.kazuha': 'choose' }, then: [
           { n: "Kazuha was quiet. She looked at the five stalks of grass she'd laid out on the stone in a row, by height, tallest first, and moved the last one, the shortest, a little closer to the others." },
@@ -361,7 +361,7 @@
           { s: 'kazuha', f: 'neutral', t: "But I think it's the only word nobody else can say for me. Oka-san can say *stay*. Arai-san can say *granddaughter*. Only I can say *mine*." },
           { s: 'kazuha', f: 'neutral', t: "That's unkind of you, Solar-ssi. Thank you. I'll be angry later. Now I'll sort the grass." }
         ] },
-        { t: "Stay together. All five of you. Here, where you're in the middle.", notes: 3, tally: { cakes: 1, 'asks.kazuha': 'yes' }, then: [
+        { t: "Tie them. Tight. The middle's yours here.", notes: 3, tally: { cakes: 1, 'asks.kazuha': 'yes' }, then: [
           { n: "Kazuha's face did the wide thing, the whole-face smile that made her look twelve, and her shoulders came all the way down, the way they had in June, as if a heavy coat had been lifted off them by someone kind." },
           { s: 'kazuha', f: 'happy', t: "Yes. Good. Then I've decided. Not my mouth. All of me. Feet too." },
           { s: 'kazuha', f: 'happy', t: "I'll tell the others tonight. Not that you said. That I decided. Chaewon will count us. Five. She'll be so pleased it comes out the same every time." },
@@ -616,7 +616,7 @@
         { n: "Before they went she put her hand on the edge of the stage, where it came up to her ribs, and turned her feet out on the gym floor, and went down once, alone, slowly, with her eyes shut, and came up, and stood for a long time with her hand on the cold plywood, frowning, like someone trying to remember a phone number they used to dial every day." }
       ] },
       { ifChoice: { 'asks.kazuha': 'yes' }, then: [
-        { s: 'kazuha', f: 'neutral', t: "We're all right, you know. The five of us. We danced and the whole gym stood up. We'll stay together. That part's easy. That part happens by itself." },
+        { s: 'kazuha', f: 'neutral', t: "We're all right, you know. All of us. We danced and the whole gym stood up. The knot's holding. That part's easy. That part happens by itself." },
         { s: 'kazuha', f: 'sad', t: "...It's the rest of me that's getting quiet." }
       ], else: [
         { ifChoice: { 'asks.kazuha': 'choose' }, then: [
@@ -844,7 +844,7 @@
       { s: 'kazuha', f: 'neutral', t: "When I was dancing on it, on the mark. The floor said *hm*. It said, *oh, it's you*. I think I took a little bit of it with me when I walked off. In my knee. I think that's allowed. I think you're allowed to take back something that was yours." },
       { ifChoice: { 'asks.kazuha': 'yes' }, then: [
         { s: 'kazuha', f: 'neutral', t: "...She was nice, you know. The other me. In the middle. She looked so happy to be in the middle. We'd all be together, and I'd be in the middle, and nobody would ever have to start on their own count again." },
-        { s: 'kazuha', f: 'neutral', t: "I said I'd stay together with the girls. In October. I meant it. I still mean it. I don't know why that felt like the same thing as the row." },
+        { s: 'kazuha', f: 'neutral', t: "I tied the grass. In October. Five, me in the middle. I meant it. I still mean it. I don't know why that felt like the same thing as the row." },
         { n: "Solar didn't say anything. The cold came up through the stone. Kazuha's hand on her knee was very still." }
       ], else: [
         { ifChoice: { 'asks.kazuha': 'choose' }, then: [
@@ -1067,7 +1067,7 @@
       { s: 'kazuha', f: 'neutral', t: "I'm going home, Solar-ssi. On the day. When the door's open. Home. All of them, whichever one I wake up in." },
       { s: 'kazuha', f: 'neutral', t: "I'm not going because I'm frightened of here. I am frightened of here. That's not why. I'm going because I want to be on a floor I chose. Even if it's a small one. Even if I'm at the back. Even if nobody ever puts me in the middle again." },
       { ifChoice: { 'asks.kazuha': 'yes' }, then: [
-        { s: 'kazuha', f: 'sad', t: "I said yes, in October. To staying together. You remember. I meant the girls. I meant us. And something heard me say it and thought I meant something else, and it kept me, and it was so happy to." },
+        { s: 'kazuha', f: 'sad', t: "I tied the grass, in October. You remember. Five, and a knot. I meant the girls. I meant us. And something heard me say it and thought I meant something else, and it kept me, and it was so happy to." },
         { s: 'kazuha', f: 'neutral', t: "So I'm going to say it again, properly, now, on purpose, so there's no mistake. Out loud. Here." }
       ], else: [
         { ifChoice: { 'asks.kazuha': 'choose' }, then: [

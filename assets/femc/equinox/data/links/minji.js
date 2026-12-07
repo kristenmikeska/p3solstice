@@ -139,7 +139,7 @@
           { s: 'minji', f: 'neutral', t: "You say that now. Wait till I film you brushing your teeth." },
           { s: 'minji', f: 'sad', t: "...Thank you. I mean it. I'm going to try not to need it. I don't think I'm going to manage." }
         ] },
-        { t: "Put it down for ten minutes. I'm not going anywhere.", notes: 3, then: [
+        { t: "Put it down for ten minutes. I'll still be in focus when you pick it up.", notes: 3, then: [
           { s: 'minji', f: 'neutral', t: "You can't promise that. You know you can't. You didn't know last time." },
           { s: 'solar', f: 'serious', t: "Ten minutes. I can promise ten minutes." },
           { n: "Minji looked at her a long time. Then she put the lens cap on, slowly, with a small click that sounded much louder than it was, and set the camera on the wall beside her, and folded her hands in her lap, and didn't look at it once for ten minutes, though Solar saw her fingers want to, twice." }
@@ -331,7 +331,7 @@
       { s: 'minji', f: 'happy', t: "Hi. Don't step in front of it. It's doing something important." },
       { s: 'solar', f: 'neutral', t: "It's filming a wall." },
       { s: 'minji', f: 'neutral', t: "It's filming the wall *drying*. There's a line. Where it's wet and where it's not. It moves about a centimeter every ten minutes. I'm going to speed it up and it's going to look like the tide going out on a stone." },
-      { s: 'minji', f: 'flustered', t: "...That's not why. That's what I tell people. Sit down. Not there. There. Out of frame." },
+      { s: 'minji', f: 'flustered', t: "...That's not why. That's what I tell people. Sit. No, left. Further. Out of frame." },
       { choose: [
         { t: "(Lie down beside her on your stomach. Chin on your fists.)", notes: 3, then: [
           { n: "She lay down on the damp grass beside her, chin on her fists, the way Minji was, and Minji looked at her sideways with her cheek squashed up against her knuckles and didn't say anything, and her eyes went soft at the corners, and they lay there side by side like two kids watching a TV and watched a wall dry." }
@@ -366,12 +366,12 @@
       { s: 'minji', f: 'neutral', t: "I want to ask you something. It's going to sound like a project. It's not a project. Well. It's a project." },
       { s: 'minji', f: 'neutral', t: "One second a day. Of you. Every day. That's all. Not following you around. Not *coverage*. Just one second, any time, wherever you are. You'd hardly notice. I'd put them all together at the end and it'd be however many days, in however many seconds." },
       { s: 'minji', f: 'sad', t: "...And if one day you go. The way you went. Frame two-oh-five and then two-oh-six. I'd have the day before. I'd have the second before. I'd have every day up to it, and I'd know which one was the last one, because it'd be the last one in the file." },
-      { s: 'minji', f: 'serious', t: "That's the real reason. I'm telling you the real reason because you'd know anyway. I can't stop rolling, Solar. I've tried. I don't think I'm supposed to. I think if I'm rolling, I'll at least know. Let me keep the camera on you. Just say it's all right." },
+      { s: 'minji', f: 'serious', t: "That's the real reason. I'm telling you the real reason because you'd know anyway. I can't stop rolling, Solar. I've tried. I don't think I'm supposed to. I think if I'm rolling, I'll at least know. So. One second a day, all year. Can I have them? You can say no. I'll still be pointing it at you, I'll just feel bad about it." },
       { n: "The red light on the front of the silver camera was on. It was already running. It had been running since she turned it, and she knew Solar knew, and she didn't apologize for it. She sat with her knees drawn up and her arms round them and the gold coming in under the clouds onto both of them, and waited, and the camera waited with her, patient, its little red eye on." },
       // CG: eqx-one-second — a seaside park in the first sun after rain, a girl sitting on damp grass with her arms round her knees beside a tiny tripod, the silver camera on it turned toward a second girl lying in the grass in low gold light, its red record light on.
       { cg: 'eqx-one-second' },
       { choose: [
-        { t: "Keep rolling. I won't go anywhere you can't see.", notes: 3, tally: { cakes: 1, 'asks.minji': 'yes' }, then: [
+        { t: "Keep rolling. Day one. I'll try to be in every frame.", notes: 3, tally: { cakes: 1, 'asks.minji': 'yes' }, then: [
           { n: "Minji's whole face opened. She put her forehead down on her knees and laughed into them, short, wet, and lifted her head again with her eyes shining, and reached out and touched the top of the camera with two fingers, like you'd pat a dog that had done well." },
           { s: 'minji', f: 'happy', t: "...Okay. Okay. Day one. That's day one. That one's longer than a second. That one's like forty seconds. I'm keeping all forty. It's the pilot." },
           { n: "She didn't turn it off. It ran the whole rest of the afternoon, in the grass, on the tripod, pointed at Solar, and Minji glanced at it now and then the way you'd glance at a clock, and each time she did, something in her face settled a little further, like a house on its foundations." }
@@ -453,8 +453,8 @@
           { n: "She leaned over on the wet wall and kissed her, short, at the corner of her mouth, and Minji went still the way she went still for a shot, and then leaned in after it when it ended, two centimeters, as if following focus." },
           { s: 'minji', f: 'neutral', t: "...That's not an answer. I'll take it as b-roll." }
         ] },
-        { t: "You can say all of them. I'm not going anywhere.", notes: 2, then: [
-          { s: 'minji', f: 'sad', t: "You can't promise that. You've never once been able to promise that." },
+        { t: "You can say all of them. Read me the whole list. I've got all afternoon.", notes: 2, then: [
+          { s: 'minji', f: 'sad', t: "You haven't got all afternoon. Nobody's got all afternoon. That's what the list is for." },
           { s: 'minji', f: 'neutral', t: "...But okay. Okay. I'll say one more. Item four. You asked." }
         ] }
       ] },

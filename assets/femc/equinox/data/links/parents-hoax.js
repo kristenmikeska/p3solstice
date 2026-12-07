@@ -13,7 +13,7 @@
      ifEvent 'eqx-1023'        (rank 3) he has been down the Well and seen the worn faces.
    Rank 1 (after 9/4, Saturday evening, Naganaki Shrine: Mom reading every sign with her planner, Dad reading none with a can of
      vending-machine coffee; two fortunes; Kubo at the torii; the car keys she came through holding). Records the couple's ask
-     ("take her home"): tally asks.parents-hoax yes / no / choose (+ cakes / choose; "Stay. Please." adds asked + cakes and
+     ("take her home"): tally asks.parents-hoax yes / no / choose (+ cakes / choose; "Put the keys down" / "Leave the engine off" adds asked + cakes and
      sets eqx-asked-parents-hoax; the choose option sets eqx-choose-parents-hoax). Reads dating() jihoon / jungwon.
      Late version: Mr. Kim alone reads the signs for her.
    Rank 2 (after 9/15, the shrine: a cat planner from the stationer, "so you can write down where you are", the second one
@@ -126,7 +126,7 @@
         { n: "All of them. At Naganaki Shrine in the evening, in his gray fleece, with his reading glasses on the end of his nose and a notebook open in one hand: the board at the bottom of the steps with the shrine's history on it, the little placard by the water basin that told you which hand to wash first, the rules for the fortunes, the rules for the wooden prayer plaques, the sign by the bell rope that said not to ring it too hard. He stood in front of each one for a long time, moving his lips, and then wrote in the notebook, slowly, in Korean." },
         { n: "Her father had never read a sign in his life. That was her mother's job. On every holiday in every life, her mother read every sign in every museum and temple and rest stop out loud, and her father stood behind her eating something, reading none." },
         { ifEvent: 'eqx-1122', then: [
-          { s: 'kim-dad', f: 'neutral', t: "She can't come out after dark. Not yet. She sits up all night with the lamp on and I sit on the floor. She asked me to come and read them for her. She said, *somebody has to read the signs, Jaeseok, or we'll do it all wrong*." },
+          { s: 'kim-dad', f: 'neutral', t: "She can't come out after dark. Not yet. She sits up all night with the lamp on and I sit on the floor. She asked me to come and read them for her. She said, *if nobody reads the signs, Jaeseok, we'll do it all wrong*." },
           { s: 'kim-dad', f: 'sad', t: "So I'm reading them. I'm very slow. I keep stopping to look at the trees." }
         ], else: [
           { s: 'kim-dad', f: 'neutral', t: "Solar-ya. Look. I'm reading the signs. Every one. She'd be amazed. She'd say, *who are you and what have you done with my husband*." },
@@ -134,14 +134,14 @@
         ] },
         { n: "He had her car keys in his other hand. The ones she'd come through holding. He turned them over without looking at them." },
         { s: 'kim-dad', f: 'neutral', t: "When she's back, I'm driving. All of us. Out of this town, the second there's a road out. I don't care where the road goes. I'll find a road." },
-        { s: 'kim-dad', f: 'sad', t: "She'll get in and move the seat back. Every time. Like I've done something to it. And you'll sit behind her where she can see you in the mirror, and we'll go home. That's what she'd say. I'm only saying what she'd say. I'm not good at saying things. She does that." },
+        { s: 'kim-dad', f: 'sad', t: "She'll get in and move the seat back. Every time. Like I've done something to it. And you'll sit behind her, left side, in her mirror, and we'll go home. That's what she'd say. I'm only saying what she'd say. I'm not good at saying things. She does that." },
         { s: 'kim-dad', f: 'neutral', t: "...You'll get in the car. Won't you." },
         { choose: [
           { t: "I'll get in the car, Appa. I promise.", notes: 3, tally: { cakes: 1, 'asks.parents-hoax': 'yes' }, then: [
             { n: "He beamed. His whole face went at once, the way it did when Nana brought him the wrong slipper. He wrote it in the notebook under the rules for the fortunes, in Korean: *She'll get in the car.*" },
             { n: "Something small and warm went out of her as he wrote it, from under her ribs, into the evening. She didn't know where. The cicadas had stopped. She hadn't noticed when." }
           ] },
-          { t: "Don't drive anywhere. Stay. When she's back, both of you stay. Please.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-hoax': 'yes' }, flag: 'eqx-asked-parents-hoax', then: [
+          { t: "Leave the engine off, Appa. When she's back, don't go anywhere. Either of you.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-hoax': 'yes' }, flag: 'eqx-asked-parents-hoax', then: [
             { n: "He looked at her over his glasses for a long time. Then he put the keys in his pocket." },
             { s: 'kim-dad', f: 'sad', t: "...Okay, Solar-ya. Okay. If you want. I'll tell her you asked. She'll say yes. She can't ever say no to you. She just pretends." },
             { n: "Something small and warm went out of her as he said it, and was gone." }
@@ -169,7 +169,7 @@
         { s: 'solar', f: 'neutral', t: "You didn't say a time." },
         { s: 'kim-mom', f: 'neutral', t: "I didn't need to say a time. You know what time I mean. I've meant the same time for eighteen years." },
         { n: "She closed the planner on her pen. She looked at her daughter the way she'd looked at her across the kitchen table on the first morning back after the retreat, in another December, in a steel-doored apartment on a hill, with her coat still on and the school's phone call still in her face. The crossword look. A woman who already had most of the letters and was waiting for you to give her the rest." },
-        { s: 'kim-mom', f: 'serious', t: "Sit down. Not there. There, where I can see you." },
+        { s: 'kim-mom', f: 'serious', t: "Sit down. Not there. There, in the lantern. I want to read you." },
         { n: "Solar sat on the step. Her mother didn't. She stood over her on the gravel with the planner against her chest." },
         { s: 'kim-mom', f: 'serious', t: "Nine days. In exam week. A *council retreat*. Nobody signed a form. Your phone went to voicemail for nine days and then you walked in the front door on a Thursday morning thinner than when you left and told me it was a retreat." },
         { s: 'kim-mom', f: 'serious', t: "And then one night you went up to your room. And in the morning you weren't in it. The window shut. Your phone on the desk. Nana on your bed with his head on your pillow, waiting. He wouldn't get off. I tried with the broom." },
@@ -215,7 +215,7 @@
         { s: 'kim-mom', f: 'neutral', t: "I had these in my hand. When I came through. I was going out. It was the middle of the night and I'd got my coat on and my bag and these, and I was going out to drive. I didn't know where. Your father was looking for his other shoe." },
         { s: 'kim-dad', f: 'sad', t: "It was under the bed." },
         { s: 'kim-mom', f: 'neutral', t: "I was going to drive until I found you. That was the whole plan. I didn't have a better one. I've never needed a better one." },
-        { s: 'kim-mom', f: 'serious', t: "So here's what's going to happen. When there's a road out of this town, I'm driving you home. I don't care if it's a door, or a bridge, or a hole in the ground under that school. You get in the car. You sit in the back where I can see you in the mirror. You don't touch the radio." },
+        { s: 'kim-mom', f: 'serious', t: "So here's what's going to happen. When there's a road out of this town, I'm driving you home. I don't care if it's a door, or a bridge, or a hole in the ground under that school. You get in the car. You sit in the back, left side, in my mirror. You don't touch the radio." },
         { s: 'kim-dad', f: 'neutral', t: "She'll move the seat back first." },
         { s: 'kim-mom', f: 'neutral', t: "I'll move the seat back first. Because somebody always moves it forward." },
         { n: "She closed her hand on the keys. Solar watched the teeth of them come out between her knuckles, the way they had at the long table in the red, held like something she might have to use." },
@@ -225,11 +225,11 @@
         { choose: [
           { t: "I heard it. I'll get in the car, Mom.", notes: 3, tally: { cakes: 1, 'asks.parents-hoax': 'yes' }, then: [
             { n: "Her mother didn't smile. She didn't need to. She put the keys back in her jacket pocket and zipped the pocket and patted it, once, flat, the way you'd pat a thing to make sure it was still there." },
-            { s: 'kim-mom', f: 'neutral', t: "Good. In the back. Where I can see you." },
+            { s: 'kim-mom', f: 'neutral', t: "Good. In the back. In my mirror." },
             { n: "Her father put his arm round Solar's shoulders and squeezed, hard, and said nothing at all, because her mother had said it." },
             { n: "And something small and warm went out of her. From under her ribs, out into the lantern light, up the steps, she couldn't have said where. Gone. She sat between her parents and felt lighter, and didn't know why lighter felt like that." }
           ] },
-          { t: "Don't drive anywhere. Stay here. Both of you. With me. Please.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-hoax': 'yes' }, flag: 'eqx-asked-parents-hoax', then: [
+          { t: "Put the keys down, Mom. Don't drive anywhere. Stay here with me, both of you.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-hoax': 'yes' }, flag: 'eqx-asked-parents-hoax', then: [
             { n: "Her mother turned her head and looked at her. Properly. The whole crossword at once." },
             { s: 'kim-mom', f: 'surprised', t: "...You've never asked me to stay anywhere. You've asked me to leave a hundred times. You've shut a hundred doors on me." },
             { s: 'solar', f: 'serious', t: "I'm asking." },
@@ -373,7 +373,7 @@
             { n: "Her mother watched her do it. She didn't say anything. She reached over and took the pen and wrote, under it, in her blunt square hand, her own home number. The one in the other life. The landline in the steel-doored apartment on the hill, which rang in a hallway on the other side of every world, which nobody here could ring." },
             { s: 'kim-mom', f: 'neutral', t: "...In case." }
           ] },
-          { t: "I'm afraid too, Mom. All the time. You're not the only one who doesn't know.", notes: 3, then: [
+          { t: "I'm afraid too, Mom. All the time. I don't know how it ends either.", notes: 3, then: [
             { n: "Her mother turned her head and looked at her. Properly. For a long time, in the last of the light, the way she'd looked at her across a kitchen table over a thermometer when she was eleven and had the flu and was pretending not to." },
             { s: 'kim-mom', f: 'neutral', t: "...Good." },
             { s: 'solar', f: 'surprised', t: "Good?" },
@@ -1013,7 +1013,7 @@
       ], else: [
         { s: 'kim-dad', f: 'neutral', t: "She stopped at New Year. Not once since. Did you notice? She told me on the stairs on the twenty-second, at three, sitting on the landing with her hair stuck to her face. She said, *I'm going to stop saying it, Jaeseok. At New Year I stop. I'm not starting a year asking.*" }
       ] },
-      { s: 'kim-dad', f: 'neutral', t: "Every day since August she's said it. *When we go home.* *In the back, where I can see you.* At breakfast. On the stairs. To your door at night when she thought you were asleep. And on the twenty-second she looked into that tin and she said: *everything I asked for this year, something was listening.*" },
+      { s: 'kim-dad', f: 'neutral', t: "Every day since August she's said it. *When we go home.* *In the back, in my mirror.* At breakfast. On the stairs. To your door at night when she thought you were asleep. And on the twenty-second she looked into that tin and she said: *everything I asked for this year, something was listening.*" },
       { s: 'kim-dad', f: 'neutral', t: "So she's stopping. With her mouth." },
       { n: "He looked down the steps, to where the path came up out of the dark from the river street, lantern to lantern." },
       { s: 'kim-dad', f: 'neutral', t: "Watch her hands, Solar-ya. That's where she keeps what she doesn't say. Twenty years I've been watching them. They've never once told me a lie." },
@@ -1027,7 +1027,7 @@
         { s: 'kim-mom', f: 'neutral', t: "Mm. Drink the tea anyway." }
       ] },
       { n: "He drank it. All of it, in front of her, while she watched his throat. Then she sat down on the step on Solar's other side, with her back to the stone balustrade, and the three of them sat in a row looking out at the town." },
-      { n: "She didn't say anything about home. Solar waited for it. In the car, in the back, where I can see you: she'd said one or the other every day for four months, and Solar had stopped hearing it the way you stop hearing a clock, and now that it wasn't there she could hear the place where it went." },
+      { n: "She didn't say anything about home. Solar waited for it. In the car, in the back, in my mirror: she'd said one or the other every day for four months, and Solar had stopped hearing it the way you stop hearing a clock, and now that it wasn't there she could hear the place where it went." },
       { n: "Instead her mother talked about windows. The end of December, at home, was windows. Every year. The whole house, inside and out, with newspaper and vinegar, her husband holding the ladder and complaining, Nana barking at the squeegee as if it had insulted him personally. She said who'd be holding the ladder this year, she didn't know. She said Nana would be at the door. She said it all in her flat bank voice, looking straight ahead, and none of it was a question." },
       { n: "And her hand came across in the dark between them and took hold of Solar's coat sleeve. At the wrist. A pinch of the cloth between finger and thumb, the way you'd hold a child's sleeve crossing a road. She didn't look at it. She went on talking about vinegar." },
       { choose: [
@@ -1222,7 +1222,7 @@
         { s: 'kim-mom', f: 'neutral', t: "You put your hand over it. On the step, that night in the cold. It's gone there every day since. I never once told it to." }
       ] },
       { s: 'kim-mom', f: 'neutral', t: "I stopped asking out loud. In January. You heard me stop." },
-      { s: 'kim-mom', f: 'neutral', t: "This hasn't stopped. This is still asking. Every day it's asking. In the car, in the back, where I can see you." },
+      { s: 'kim-mom', f: 'neutral', t: "This hasn't stopped. This is still asking. Every day it's asking. In the car, in the back, in my mirror." },
       { n: "She opened her fingers. One at a time, the way you'd take your fingers off a rail you'd been holding in a high wind. The cloth of Solar's sleeve came free. Her mother's hand stayed in the air between them for a moment, open, empty, and the knuckles were white and stayed white, as if it was still holding something." },
       { n: "Then she put it in her coat pocket. Solar heard keys." },
       { n: "She took them out. The plain ring. Three keys, the car-wash tag, the little enamel Samoyed with its chipped ear. She looked at them on her palm in the lantern light for a long time." },

@@ -13,14 +13,14 @@
    the kiss flags (ifCount). He gives notice: next time he'll ask "what am I, here", in the right lighting.
    Rank 8 (after 12/3, '8: the right lighting': Game Panic (the crane taken away) → the dorm lounge → (ifEvent eqx-persimmon:
    the hill road) → Game Panic after closing → the photo booth): he visits Mrs. Kim (kim-mom) with Cherry's melon bread and
-   barley tea; "Sit there. Where I can see you." / "Does your mother know where you are." / "I'll know, then." She sleeps
+   barley tea; "Sit there. Facing me." / "Does your mother know where you are." / "I'll know, then." She sleeps
    sitting up; he doesn't touch her back; Mr. Kim, a mandarin, two pats. Reads dead.shinjiro (plate on the chair), dead.aigis
    (Hyein's white ribbon), eqx-jihoon-vest, ifChoice asks.jihoon. He helps the attendant close on Fridays (tokens, since June).
    A plain strip, his fist holding the curtain shut in frame four, nothing behind it. ROUTE CHOICE ({ route }): "You're the
    one I'm watching for." (romance: the booth in the dark, his room, waking at dawn; windowsill reads eqx-jihoon-shelf;
    Jungwon on the kitchen step with two cups of barley tea, one made twice, and an egg sandwich for Jihoon) / "You're Park
    Jihoon. My oldest friend…" (friend: a bunny strip of worst faces, mopping, "a lifetime contract"). In the romance dawn, a
-   choice: kiss / "That's yours" (flag eqx-choose-jihoon, tally choose +1) / hidden-style "Stay. Please. Here, with me." (flag
+   choice: kiss / "That's yours" (flag eqx-choose-jihoon, tally choose +1) / hidden-style "Don't go through it… I'll do the watching for you." (flag
    eqx-asked-jihoon, tally asked +1, cakes +1; should join story-act4.js ASKED, and eqx-choose-jihoon MINE, like round 2's).
    Rank 4 (after 6/30, '4: worse lighting': Game Panic → the dark photo booth in a mall blackout → the fountain): reads
    ifChoice asks.jihoon (yes: wrist bare, Cherry writes the number on her own arm, he went into the pharmacy alone "just to
@@ -454,21 +454,21 @@
         { s: 'jihoon', f: 'neutral', t: "Don't. I know. I'll know when to stop carrying it. I'll know because I'll stop." }
       ] },
       { n: "He was quiet for a while. A boat went by, a little one, a tourist thing with its lights on and nobody in it but the man steering, and its wake slapped the wall below their feet and broke up all the lamps in the water, and they came back together, slowly." },
-      { s: 'jihoon', f: 'neutral', t: "I've been thinking about something. I've been thinking about it every day and I want to say it to you before I say it to anybody else, because you're the only one whose answer I'll actually listen to." },
+      { s: 'jihoon', f: 'neutral', t: "I've been thinking about something. Every day, like a jingle stuck in a cabinet. And I want to say it to you before anybody else, because yours is the one answer I won't argue with in my head afterwards." },
       { s: 'jihoon', f: 'neutral', t: "I could stay here. When this is over. Whatever over is. I could just not go back." },
       { s: 'jihoon', f: 'serious', t: "Here, nobody's watching. That's what I keep coming back to. At home, if I fall, somebody's filming it. Somebody's posting it. My mom finds out from somebody else's mom in the line at the bakery. The whole school reads it with the spelling wrong. Every time I go down there's a crowd." },
       { s: 'jihoon', f: 'sad', t: "Here I could fall all I like and nobody would ever know. I could go into that pharmacy any day I wanted and the old lady would give me two extra and go back to her show. Nobody would watch. I keep thinking that like it's good news. Like it's the best news I've ever had." },
-      { s: 'jihoon', f: 'neutral', t: "...So tell me. Tell me I can stay. If you say it, I'll stop thinking about it and just do it. That's how it works with me. You know that. You've known that since we were six." },
+      { s: 'jihoon', f: 'neutral', t: "...So. You're the claw. I've been sitting in the pile with my face out since April, very cute, very easy to grab. Pick me up or leave me. Say *don't go back, Jihoon*, and I won't, and I'll stop thinking about it. That's how it works with me. You've known that since we were six." },
       { n: "He wasn't looking at her. He was looking at the lamps in the water, broken up and put back, broken up and put back. The dog on his knee looked at them too, with its stitched face that had never done anything wrong in its life. The cough drop clicked against his teeth. He was waiting the way he waited at the crane game, with his whole body, as if the answer might come down over the pile and pick something up." },
       // CG: eqx-cough-drops — a canal at dusk after rain, a line of lamps doubled and broken in fast water, a boy in a jacket on the low wall with a white dog plush on his knee and a little paper pharmacy bag in his hand, a girl beside him, both looking at the water.
       { cg: 'eqx-cough-drops' },
       { choose: [
-        { t: "Then stay. Nobody here will watch you fall.", notes: 3, tally: { cakes: 1, 'asks.jihoon': 'yes' }, then: [
+        { t: "Then don't go back. Nobody here's got a camera on you.", notes: 3, tally: { cakes: 1, 'asks.jihoon': 'yes' }, then: [
           { n: "He let out a breath that went all the way down, and his shoulders came down with it, and for a second he looked younger than she'd ever seen him, younger than the old mall, younger than six." },
           { s: 'jihoon', f: 'happy', t: "...Okay. Okay. Yeah. Nobody's watching. Okay." },
           { n: "He put his arm round her and pulled her into his side and kissed her temple, hard, quickly, the way you'd kiss someone for good news, and then sat there with his cheek on her hair and the dog on his knee and the lamps in the water, easy, all of him easy, and he didn't take another cough drop, and he didn't look at his wrist." }
         ] },
-        { t: "You can't stay somewhere just because nobody can see you there.", notes: 2, tally: { 'asks.jihoon': 'no' }, then: [
+        { t: "You can't live somewhere just because nobody's filming there.", notes: 2, tally: { 'asks.jihoon': 'no' }, then: [
           { s: 'jihoon', f: 'sad', t: "...Yeah. I know. I asked anyway." },
           { n: "He took another cough drop. His hand was steady this time; it was the rest of him that wasn't. He held the dog a little tighter on his knee and looked at the water and didn't say anything for a long time, and when he did his voice was perfectly normal, cheerful even, the big easy fridge-light voice, and she hated it." },
           { s: 'jihoon', f: 'neutral', t: "You're right. You're always right. Fifty-fifty I'd have done something stupid with it anyway." }
@@ -822,7 +822,7 @@
       { s: 'jihoon', f: 'serious', t: "All year I've been going, nobody's watching. Nobody's watching me fall. Like it's the best thing I ever got. Like somebody gave it to me in a box with a bow on it. And I took it. I said thank you. I carried it around like a prize." },
       { s: 'jihoon', f: 'serious', t: "It's not that nobody's watching me fall. It's that nobody's watching *for* me. There's a difference. I didn't know there was a difference till she went on the bridge and there was nobody at the kitchen window." },
       { ifChoice: { 'asks.jihoon': 'yes' }, then: [
-        { s: 'jihoon', f: 'sad', t: "You said stay. On the canal. You said nobody here will watch you fall. You were right. That's the thing. You were completely right. Nobody does. Nobody's watched me do anything since August except Cherry's arm." },
+        { s: 'jihoon', f: 'sad', t: "You said don't go back. On the canal. You said nobody here's got a camera on me. You were right. That's the thing. You were completely right. Nobody does. Nobody's watched me do anything since August except Cherry's arm." },
         { s: 'jihoon', f: 'neutral', t: "I don't blame you. I asked you to say it. I asked you exactly how to say it. I'm just telling you what I got." }
       ] },
       { ifChoice: { 'asks.jihoon': 'choose' }, then: [
@@ -830,7 +830,7 @@
         { s: 'jihoon', f: 'sad', t: "It's so heavy, Sol. I carry it here every day and set it down on this bench and pick it back up. Nobody else can. That's what mine means." }
       ] },
       { ifChoice: { 'asks.jihoon': 'no' }, then: [
-        { s: 'jihoon', f: 'neutral', t: "You said no. On the canal. You said you can't stay somewhere just because nobody can see you there. I made a tally of how many days since. I was being a dick about it." },
+        { s: 'jihoon', f: 'neutral', t: "You said no. On the canal. You said you can't live somewhere just because nobody's filming there. I made a tally of how many days since. I was being a dick about it." },
         { s: 'jihoon', f: 'sad', t: "I stopped the tally on the twenty-fourth. You were the only one watching. You were watching the whole time. You just weren't watching the way I wanted." }
       ] },
       { n: "Solar sat with it under the clock, the second hand ticking over them, and understood it the way you understand a word you've been saying wrong for years: suddenly, completely, a little embarrassed. It had never been the falling. That wasn't what this town held out to him in its gloved hand. It held out the other thing. A place where he could go down as far as he liked, and nobody would come, and nobody would stand at a window with her arms folded, and nobody would ever have to be annoyed with him again." },
@@ -854,7 +854,7 @@
             { s: 'jihoon', f: 'neutral', t: "...Okay. Okay. I've got you. Whatever it is. I've got it." },
             { n: "When she made herself look again the south doors were just doors. The small clock said the same time as the big one. Nobody was standing under it." }
           ] },
-          { t: "(Keep watching it. Somebody has to.)", notes: 2, flag: 'eqx-jihoon-vest', then: [
+          { t: "(Keep watching it. Don't blink.)", notes: 2, flag: 'eqx-jihoon-vest', then: [
             { n: "She kept watching. She made herself. She watched the back of the navy vest under the small clock with Jihoon talking beside her about noodle stands and didn't look away, didn't blink, the way Cherry watched a mirror, the way you'd watch a door you knew something was behind, and the woman stood there, and stood there, waiting." },
             { n: "Then the down train came in and the crowd came through the barrier in a wave and when it had passed the woman was gone, and nobody had come through the south doors to meet her, and Solar realized her own hands were folded in her lap, tight, one over the other, like somebody at a funeral, and made them come apart." }
           ] }
@@ -1081,7 +1081,7 @@
       { s: 'kim-mom', f: 'neutral', t: "...Park Jihoon." },
       { n: "She said it the way she'd said it at the long table in August, like a name read off a list of boys sent to the office. Solar felt him stop breathing beside her. Then breathe, deliberately, like a man reminding himself how." },
       { s: 'jihoon', f: 'neutral', t: "Ma'am." },
-      { s: 'kim-mom', f: 'neutral', t: "Sit there. Where I can see you." },
+      { s: 'kim-mom', f: 'neutral', t: "Sit there. Facing me." },
       { n: "She meant the end of the couch, across from her, in the window light. He sat. Straight-backed, knees together, the bakery bag on his lap with both hands on it, the way he must have sat in the vice principal's office at Hanlim a dozen times, except that in the vice principal's office, Solar thought, he'd have been grinning." },
       { ifFlag: 'eqx-jihoon-vest', then: [
         { n: "Solar thought of a navy quilted vest under a station clock in October, and the back of it, and the way it had sat on the shoulders, and put the thought somewhere she couldn't reach it, and sat down on the arm of the couch beside him." }
@@ -1182,7 +1182,7 @@
             { t: "That's yours, Jihoon. It isn't mine to answer.", notes: 2, flag: 'eqx-choose-jihoon', tally: { choose: 1 }, then: [
               { s: 'jihoon', f: 'sad', t: "...Yeah. I knew you'd say that. You always give me the heavy thing back. It's very annoying. It's the reason I'm still alive, probably. Don't tell anyone." }
             ] },
-            { t: "Stay. Please. Here, with me.", notes: 3, flag: 'eqx-asked-jihoon', tally: { asked: 1, cakes: 1 }, then: [
+            { t: "Don't go through it. I'm asking you not to. I'll do the watching for you.", notes: 3, flag: 'eqx-asked-jihoon', tally: { asked: 1, cakes: 1 }, then: [
               { n: "He went completely still. Then he pulled her in so hard against his chest she couldn't breathe for a second, his face in her hair, and laughed into it, shaky, the laugh from the canal wall in June, easy all the way down." },
               { s: 'jihoon', f: 'flustered', t: "...Okay. Okay. Yeah. You asked. You asked me. Nobody ever asks me to stay anywhere. They ask me to leave. Okay." },
               { n: "The radiator knocked twice under the window, politely, and went quiet." }
@@ -1700,7 +1700,7 @@
       { n: "Her mother said his mother's name." },
       { n: "Just the name. Out loud, in a kitchen, in the ordinary voice she used for the names of women from church and the woman at the dry cleaner's and Solar's aunts. Solar hadn't heard it said out loud in five years. Nobody at home said it. Nobody at Hanlim. It was the rule, the one everybody knew without anybody ever having said it, the one Jungwon had broken once, in a fight, and nobody had forgotten." },
       { n: "Jihoon's hands were flat on the table. They stayed flat. Everything else about him went somewhere far off and very still, the way the arcade had gone still in the blackout in June, and then, slowly, came back." },
-      { s: 'kim-mom', f: 'neutral', t: "Every night I ask you does your mother know where you are. You think I've gone senile. I haven't. I ask because somebody has to. A boy should have to say no to somebody's face. Five years nobody's asked you. So I ask, and you say no, and I say I do. That's all it is. It isn't a cruelty." },
+      { s: 'kim-mom', f: 'neutral', t: "Every night I ask you does your mother know where you are. You think I've gone senile. I haven't. I ask because it wants asking. A boy should have to say no to somebody's face. Five years nobody's asked you. So I ask, and you say no, and I say I do. That's all it is. It isn't a cruelty." },
       { s: 'jihoon', f: 'neutral', t: "...I know, ma'am. I never thought it was." },
       { s: 'kim-mom', f: 'neutral', t: "Good. She'd have asked. That's all I'm going to say about her. She'd have asked you every night, and she'd have hated that it was me." },
       { n: "Something went across Jihoon's face that was almost a laugh and wasn't, and he put his hand over his mouth for a second, and took it away." },
@@ -1741,7 +1741,7 @@
       { s: 'kim-mom', f: 'neutral', t: "Wrong number." },
       { n: "He looked at her. She looked at the window. After a long time he sat back down at the table across from Solar, slowly, like a much older man, and put his hands flat on it again, and Solar put hers flat on top of them, and none of them said anything until the hour went off and the fridge took up its hum again in the middle of the note, as if it had never stopped." },
       { dark: false },
-      { s: 'kim-mom', f: 'neutral', t: "You'll sleep on the couch tonight. Where I can see you." },
+      { s: 'kim-mom', f: 'neutral', t: "You'll sleep on the couch tonight. Across from me." },
       { s: 'jihoon', f: 'neutral', t: "Yes, ma'am." },
       { ifRoute: 'romance', then: [
         { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'romance', soft: true },

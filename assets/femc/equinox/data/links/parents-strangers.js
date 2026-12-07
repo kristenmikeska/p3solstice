@@ -48,7 +48,7 @@
    Rank 6 (after 12/7, Tue/Fri evening; Miseon leads; the bench, the dorm kitchen, the dorm's front door): red bean
      porridge (patjuk) for dongji, made early (ifBefore '12/22', else "late is still something"). Miseon tells Solar the
      field said "please, come home" in her voice, so now she doesn't know whose her asks are: eqx-ps-knew-voice |
-     eqx-ps-daylight ("ask me in the day, where I can see your face"; she'll still ask) | nothing. She paints the
+     eqx-ps-daylight ("ask me in the day, with the lights on, to my face"; she'll still ask) | nothing. She paints the
      doorposts: eqx-ps-painted-door | nothing. Branches: dead.shinjiro, dead.aigis (one bowl fewer), eqx-1221 (the gouge
      low on the frame). No Mrs. Oka in it.
    Ranks 7–10 all play after the mothers are back and in the dorm (no three-way split). Shared canon with parents-runners /
@@ -291,7 +291,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "I found her on Saturday. Mr. Ishida found the street. I found the shop." },
           { n: "She said it the way she'd have said she found a lost earring. Solar looked past her shoulder and there he was, Ishida, ten paces down the Strip at the vending machine, in his dark suit in the heat, with his hands folded in front of him, studying the drinks as if the choice were very difficult and might take him all evening. He saw her see him. He bowed his head a centimeter and went back to the drinks." },
           { s: 'solar', f: 'happy', t: "You're making kimchi. Here." },
-          { s: 'miyeon-strangers', f: 'serious', t: "Somebody has to." },
+          { s: 'miyeon-strangers', f: 'serious', t: "Who else is going to." },
           { n: "She folded her hands on top of the shirt. She was quiet for a moment, in the particular way she was quiet before she said something unkind about someone she liked, which was the only way she ever said anything unkind." },
           { s: 'miyeon-strangers', f: 'serious', t: "It's sweet. The kimchi at that table. Somebody has put sugar in it. A great deal of sugar." },
           { s: 'miyeon-strangers', f: 'neutral', t: "She's a kind woman. She has been very kind to us. Somebody should tell her. It won't be me." },
@@ -487,7 +487,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "Come home. Please." },
           { n: "*Please.* From her mother. Solar had never heard her mother say it in her life. Not to her. Not to anybody. It sat in the cold air between them like a thing dropped and broken." },
           { choose: [
-            { t: "I'll come home. I promise. All of us, together.", notes: 3, tally: { cakes: 1, [ASK]: 'yes' }, then: [
+            { t: "I'll come home, Eomma. Make the kimchi properly. I'll eat it at our table.", notes: 3, tally: { cakes: 1, [ASK]: 'yes' }, then: [
               { n: "Her mother's shoulders came down. Her father nodded, once." },
               { s: 'taesang-strangers', f: 'neutral', t: "Good." },
               { n: "It sounded full, like a man after supper. Under Solar's ribs something small and warm came loose and went, and the cold air at the gate smelled, for one breath, of rice steaming; and her mother, who flinched at gloves and couldn't be touched on the back, reached out and put her bare red hand on Solar's hair, and left it there." }
@@ -1312,14 +1312,14 @@
             { s: 'miyeon-strangers', f: 'neutral', t: "No. You wouldn't. Nobody would. That's what it's for." },
             { n: "Then she picked up another piece of dough and began to roll it, and her hands were steady, and she said, without looking up, *but thank you*, which Solar had heard her say to Mrs. Bang perhaps twice." }
           ] },
-          { t: "Then don't say it in the dark. Say it in the day, with the lights on, where I can see your face. I'll be looking.", notes: 3, flag: 'eqx-ps-daylight', then: [
+          { t: "Then don't say it in the dark. Say it in the day, with the lights on, to my face. I'll be looking.", notes: 3, flag: 'eqx-ps-daylight', then: [
             { n: "Her mother's hands, on the table, closed. Slowly. Flour came up between her fingers." },
             { n: "She looked at Solar for a long time. Then she looked up, at the lamp over the table, the ordinary white kitchen lamp with a dead moth in the shade, as if she were checking it was on." },
             { s: 'miyeon-strangers', f: 'neutral', t: "...In the day. With the lights on." },
-            { s: 'solar', f: 'serious', t: "Where I can see your face. It can't do your face. Not while I'm looking at it. I've seen it try." },
+            { s: 'solar', f: 'serious', t: "To my face. It can't do your face. Not while I'm looking at it. I've seen it try." },
             { n: "She hadn't meant to say the last part. It was out. Her mother heard it. Her mother heard all of it, Solar watched her hear it: a kitchen, a stove, a cardigan with a line down the back. She didn't ask. She'd never once in her life asked Solar what she'd seen." },
             { s: 'miyeon-strangers', f: 'neutral', t: "Then I'll ask you in the day. I'll still ask. I'm not finished asking." },
-            { s: 'miyeon-strangers', f: 'neutral', t: "...But I'll ask you where you can see me." }
+            { s: 'miyeon-strangers', f: 'neutral', t: "...But I'll ask you to your face." }
           ] },
           { t: "(Don't answer. Reach across the table and put your hands round hers, flour and all.)", notes: 2, then: [
             { n: "She put the half-made ball down. She reached across the table, slowly, from the front, the way they'd all learned, and put both her hands round her mother's, flour and all, white on white." },

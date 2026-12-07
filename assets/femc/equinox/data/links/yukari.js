@@ -352,7 +352,7 @@
       { ifEvent: 'eqx-hunted', then: [
         { s: 'yukari', f: 'neutral', t: "I said we should go. That night. In the lounge. All of us, home, if any of those doors are real." },
         { ifFlag: 'eqx-asked-house', then: [
-          { s: 'yukari', f: 'sad', t: "And you said stay. Please. And everybody breathed out, and so did I. I was so relieved, Solar. I was relieved for like a day. And then I was scared of how relieved I was." }
+          { s: 'yukari', f: 'sad', t: "And you asked us to stay. You. Out loud. And everybody breathed out, and so did I. I was so relieved, Solar. I was relieved for like a day. And then I was scared of how relieved I was." }
         ] },
         { ifFlag: 'eqx-choose-house', then: [
           { s: 'yukari', f: 'neutral', t: "And you said it was ours to walk through. Nobody else's. Not even yours. I thought about that for a week. I'm still thinking about it. It's the most annoying thing anyone's ever said to me and I can't stop thinking about it." }
@@ -377,7 +377,7 @@
       { s: 'yukari', f: 'neutral', t: "So I want you to promise me something. Not *I'll try*. A real one. Promise me you'll stay where I can see you. This year. The whole year. Stay where I can turn my head and you're there." },
       { n: "She didn't look at Solar while she said it. She looked at the paper boat going round and round, too wet to go anywhere, and too stubborn to sink." },
       { choose: [
-        { t: "I promise. I'll stay where you can see me.", notes: 3, tally: { cakes: 1, 'asks.yukari': 'yes' }, then: [
+        { t: "I promise. Turn your head any time you like. I'll be there.", notes: 3, tally: { cakes: 1, 'asks.yukari': 'yes' }, then: [
           { n: "Yukari breathed out. All of it, the whole can's worth of held breath, and her arms loosened on the bow case, and she bumped Solar with her shoulder, hard, the way she bumped people when she couldn't say thank you." },
           { s: 'yukari', f: 'blushing', t: "...Okay. Okay. Good. Second row, left side. For the whole year. I'm holding you to it. I'll know if you sit in the middle." },
           { n: "She laughed, and Solar laughed, and it was easy, and Yukari's whole body was lighter beside her on the wall, and Solar sat in the lighter air and felt a small cold place open up somewhere under her ribs, the shape of a promise she wasn't sure she'd been the one to make, and drank her melon soda, and didn't look at it." }
@@ -1130,7 +1130,7 @@
       { s: 'yukari', f: 'neutral', t: "Here. That's where it comes from. Not your hands. Your hands just hold. This pulls. Feel that? When you draw, I want to feel these come together. Like you're closing a door behind you with your back." },
       { n: "Solar drew. Badly. Her arms did it, her shoulders up round her ears, the string biting her fingers through the glove; and Yukari's hands on her back pressed, once, a correction, *down*, and her shoulders went down, and something under Yukari's palms moved together like two doors meeting, and the bow came back the last of the way by itself." },
       { s: 'yukari', f: 'neutral', t: "...There. That. Hold it. Don't look at me. Look at the gold." },
-      { s: 'yukari', f: 'neutral', t: "You're going to want to look back and check I'm still here. Don't. I'm here. My hands are on your back. You can feel me. You don't have to see me." },
+      { s: 'yukari', f: 'neutral', t: "You're going to want to look back and check on me. Don't. I'm here. My hands are on your back. You can feel me. You don't have to see me." },
       { n: "Her voice changed on the last part. Only a little. Solar heard it go, the way you hear a string go a fraction slack." },
       { choose: [
         { t: "(Don't look back. Loose.)", notes: 3, flag: 'eqx-yukari-shot-gold', then: [

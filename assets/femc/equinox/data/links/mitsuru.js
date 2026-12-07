@@ -360,18 +360,18 @@
       // CG: eqx-the-term — a dim command room with dark monitors, one green-shaded lamp on a long polished table lighting a printed form with one box crossed out, a pen laid exactly parallel to its edge, a woman's hand flat beside it.
       { cg: 'eqx-the-term' },
       { s: 'mitsuru', f: 'neutral', t: "So. The question. The one I rehearsed." },
-      { s: 'mitsuru', f: 'serious', t: "Tell me what to write. I'd like someone else's hand on it. I can't seem to make mine do it. I'd like you to say a term out loud, any term, and I'll write it down, and the legal office will stop phoning, and I'll be able to sleep." },
+      { s: 'mitsuru', f: 'serious', t: "I'd like to put the term to you. As a resident. Formally. I can't seem to make my own hand do it, so I'm delegating, which I'm told is a skill. Say a term out loud, any term, and I'll write it down, and the legal office will stop phoning, and I'll be able to sleep." },
       { n: "She held the pen out. Not to give it. Just to have it in the air between them, the way you'd hold out a hand to see if somebody would take it." },
       { s: 'mitsuru', f: 'sad', t: "If you said *indefinitely*, I'd write *indefinitely*. I want to be very honest that that's the word I'd like to hear. I've written it on scrap paper. Several times. It looks wonderful." },
       { cg: null },
       { choose: [
-        { t: "Write indefinitely. Keep it. Keep all of us.", notes: 3, tally: { cakes: 1, 'asks.mitsuru': 'yes' }, then: [
+        { t: "Write *indefinitely*. In ink. I'll initial it if Legal wants a second hand.", notes: 3, tally: { cakes: 1, 'asks.mitsuru': 'yes' }, then: [
           { n: "Mitsuru let out a breath. It went on for a long time. She didn't write it on the form. She opened the black notebook to a clean page and wrote it there first, small and upright and perfect, *indefinitely*, the way you'd copy out a word you meant to learn, and looked at it, and laid the pen down parallel to the edge again." },
           { s: 'mitsuru', f: 'happy', t: "There. There. Thank you. That's what I needed. That's exactly what I needed." },
           { s: 'mitsuru', f: 'neutral', t: "I'll copy it onto the form before the end of the month. I want to look at it for a few days first. I want to be sure it still looks like that in daylight." },
           { n: "She looked at it under the green lamp for a long time, the word on the clean page, and she looked, for the first time since April, like a woman who'd put something heavy down. Solar looked at it too. It was a good word. It was the right word, for her, for tonight. She didn't know why her hands had gone cold on the polished table." }
         ] },
-        { t: "Write one year. Like last time. Then we see.", notes: 2, tally: { 'asks.mitsuru': 'no' }, then: [
+        { t: "One year. Same as last April. We'll sit here again next spring and see.", notes: 2, tally: { 'asks.mitsuru': 'no' }, then: [
           { n: "Mitsuru didn't move. Then she nodded, once, the Group nod, and opened the notebook and wrote it on a clean page, *one year*, exactly the same as the struck-out one on the form, and underlined it, and the underline was very slightly less steady than every line Solar had ever seen her draw." },
           { s: 'mitsuru', f: 'neutral', t: "Thank you. You're right. It's the sensible term. It's the term the building's always had. I'll copy it onto the form before the end of the month." },
           { s: 'mitsuru', f: 'sad', t: "...I'll have to sign it again next April, then. With you in the room, if you'd be so kind. I'm not doing it on my own a second time." }
@@ -1397,7 +1397,7 @@
       { n: "She took the bridge, and then not the turn for Iwatodai. She went on. Out across the island in the dark, past the station and the Group's tower lit up to the top, past the hospital, past the last streetlights, onto a road along the water with nothing on one side but the bay and nothing on the other but reeds, and the bike's light going ahead of them along it, and Solar's arms round her waist and the wind coming soft off the water, almost warm." },
       { n: "At the end of the old breakwater she stopped the engine. The silence came down all at once. There was nothing. Water in front, black, going out to a line where it turned into sky. No lights. No bridge. No town. The sound of the sea against the concrete under them, slow, and their two breaths." },
       { n: "Mitsuru took her helmet off and sat on the bike with it in her lap and looked at nothing." },
-      { s: 'mitsuru', f: 'neutral', t: "...It's still here. I'd wondered. It's exactly the same. It doesn't care about any of it. I used to find that very comforting." },
+      { s: 'mitsuru', f: 'neutral', t: "...It hasn't moved. I'd wondered. It's exactly the same. It doesn't care about any of it. I used to find that very comforting." },
       { s: 'mitsuru', f: 'neutral', t: "I'd come here and sit for an hour and nobody knew where I was. Not Ishida. Not my father. It was the only hour of the week that wasn't on anybody's form." },
       { s: 'mitsuru', f: 'sad', t: "I haven't had one of those since. Not one hour in four years that wasn't on a form somewhere. I'd forgotten I used to want them." },
       { ifFlag: 'dead.junpei', then: [

@@ -372,7 +372,7 @@
         { s: 'jaehyun', f: 'neutral', t: "And now he's here. At the long table. Eating egg whites with his sleeves rolled up, being polite to a landlady. And he hasn't asked me once how fast I am. Not once. I keep waiting for it like the alarm." },
         { s: 'jaehyun', f: 'sad', t: "I don't know if that's because he doesn't need to know here, or because he never actually wanted to. I can't ask him. It would be the first thing I've ever asked him." }
       ] },
-      { s: 'jaehyun', f: 'sad', t: "So tell me I don't have to put it back on. That's it. That's all I want. Tell me I can just stay somewhere nobody's waiting to hear how I did. If you say it, I'll throw it in the sea off the pier. I'll do it tonight. I'll take Akihiko as a witness." },
+      { s: 'jaehyun', f: 'sad', t: "So give me one I can't check. One number I just have to take somebody's word for. *Leave it off. Nobody's waiting at the line.* From you I'd take it without the watch. And then it goes in the sea off the pier. Tonight. I'll take Akihiko as a witness. He'll want to time the splash." },
       // CG: eqx-pace — the bottom of long wet stone shrine stairs in a summer drizzle; a young man in a soaked running jacket holding an umbrella over a girl beside him, a dead black running watch lying face up on his open palm between them.
       { cg: 'eqx-pace' },
       { n: "The rain hung. The bell rope knocked. She sat beside him on the wet stone with his arm holding the umbrella over both of them and the watch on his palm, its blank gray face full of the sky, and her heart had gone very quiet, the way it went quiet in the red, as if it were listening for something on the other side of a door." },
@@ -385,7 +385,7 @@
           { n: "He closed his fingers on the watch. He didn't put it on. He didn't throw it anywhere. He put it back in his jacket pocket and zipped the pocket shut, slowly, all the way to the top, and kept his hand flat over it." },
           { s: 'jaehyun', f: 'neutral', t: "In the pocket, then. Till I decide. Nobody gets to decide but me. That's new. I'm going to be terrible at it." }
         ] },
-        { t: "Leave it off. Stay. Nobody's waiting to hear how you did.", notes: 3, tally: { cakes: 1, 'asks.jaehyun': 'yes' }, then: [
+        { t: "Leave it off. Nobody's at the line, Jae. Just me, and I'm not timing.", notes: 3, tally: { cakes: 1, 'asks.jaehyun': 'yes' }, then: [
           { n: "He didn't look at her. For a moment he didn't do anything at all. Then he closed his hand on the watch and put his other hand over his eyes, umbrella and all, so that the rain came in on both of them, and pressed, hard, the way you'd press on a cut, and his shoulders went down, and stayed down." },
           { s: 'jaehyun', f: 'sad', t: "...Okay. Okay. Noted." },
           { n: "He held the watch out to her. She took it. It was cold and heavier than it looked and wet from his hand." },
