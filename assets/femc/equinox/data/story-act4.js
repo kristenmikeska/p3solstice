@@ -1195,10 +1195,10 @@
     scene: [
     { bg: 'velvetroom-1', music: 'velvet' },
     { n: "Theodore had made tea." },
-    { n: "He'd made it before she came in, which was a thing he did now; he knew, somehow, the way the Room knew things, the minute she'd put her hand on the blue door in the Paulownia passage, and by the time she was through it there was a cup on the little table by the chair, steaming, in a saucer, with a biscuit on the saucer, the kind she liked, the ones with the jam in the middle." },
+    { n: "He'd made it before she came in, which was a thing he did now; he knew, somehow, the way the Room knew things, the minute she'd put her hand on the red door in the Paulownia passage, and by the time she was through it there was a cup on the little table by the chair, steaming, in a saucer, with a biscuit on the saucer, the kind she liked, the ones with the jam in the middle." },
     { s: 'theodore', f: 'happy', t: "Good evening. Do sit. My sister will be with you directly. She is— she has been standing in front of the door for some time." },
     { n: "Elizabeth was standing in front of the door." },
-    { n: "The one at the back of the Room. The one with the line of gold light under it that had been there since April. She had her back to them and both her gloved hands flat on it, on the blue wood, the way you'd hold a door shut against a wind, or open against one; and her head was bowed, and she didn't turn round." },
+    { n: "The one at the back of the Room. The one with the line of gold light under it that had been there since April. She had her back to them and both her gloved hands flat on it, on the red wood, the way you'd hold a door shut against a wind, or open against one; and her head was bowed, and she didn't turn round." },
     { s: 'elizabeth', f: 'neutral', t: "...You brought them up. The mothers. Three strands, back on the rope. I felt it. I felt the whole book shift on its spine." },
     { ifFlag: 'dead.aigis', then: [
       { s: 'elizabeth', f: 'sad', t: "And I felt a page close. On the night. Her page. The girl who didn't need to breathe. It closed very quietly. Somewhere, she's turning the next one without you." }
@@ -1231,7 +1231,7 @@
     { s: 'solar', f: 'serious', t: "...Close it." },
     { s: 'elizabeth', f: 'sad', t: "I can't. Not yet. If I let it go now, all at once, I don't know what comes through or what's on the other side of it when it slams. Hanne is on the other side of it. Everyone she pulled is on the other side of it, in a way. You're on the other side of it." },
     { s: 'elizabeth', f: 'neutral', t: "I'm going to let it go slowly. The way you taught me. In April, at the café. Look both ways. Let go. It's not forever, it's just closed. I wrote it on my wrist." },
-    { n: "She turned her gloved hand over and pushed the cuff of her sleeve back an inch. On the inside of her wrist, in blue ballpoint, faded, rewritten over and over until the skin was stained: *it's just closed.*" },
+    { n: "She turned her gloved hand over and pushed the cuff of her sleeve back an inch. On the inside of her wrist, in red ballpoint, faded, rewritten over and over until the skin was stained: *it's just closed.*" },
     { n: "Then she pulled the cuff down, and was Elizabeth again, almost; and smiled, almost." },
     { s: 'elizabeth', f: 'happy', t: "Oh, and I went to supper. At her house, down by the river. Did I tell you about it properly? I've been meaning to, it was the most extraordinary evening. The lady who keeps the boarding house. She'd heard about me, she said. She'd heard I'd never been asked out to supper in my life." },
     { n: "Solar's cup rattled in its saucer." },
@@ -1496,7 +1496,7 @@
       { n: "On the windowsill by the door, where she used to stand at midnight and count, Junpei had put the frog notebook, open, at the grid. Every box ticked for the day. Except one row. He'd left it. He hadn't crossed it out. He'd left the boxes empty." }
     ] },
     { n: "And Elizabeth." },
-    { n: "She came at four, through the front door, like a person. She'd never come through a front door in her life, Solar thought. She stood in the genkan in a blue coat over her blue dress with snow in her hair and her gloved hands clasped in front of her and looked at the lounge, at all of it, the noise and the food and the banner and the people, and her whole face lit up from the inside like a lamp coming on." },
+    { n: "She came at four, through the front door, like a person. She'd never come through a front door in her life, Solar thought. She stood in the genkan in a black coat over her black dress with snow in her hair and her gloved hands clasped in front of her and looked at the lounge, at all of it, the noise and the food and the banner and the people, and her whole face lit up from the inside like a lamp coming on." },
     { s: 'elizabeth', f: 'happy', t: "Oh. Oh, this is a party. This is what a party is. Look at it. Look at all of it." },
     { s: 'junpei', f: 'happy', t: "You made it! Velvet-san! Come in, come in, get a plate, you gotta eat a lot, that's the rule, you eat a lot and you forget the year—" },
     { s: 'elizabeth', f: 'happy', t: "I shall forget everything. I've been practicing. Theo is holding the door. I told him I'd bring him a description of the cake." },
@@ -1546,7 +1546,7 @@
     // CG: eqx-red-moon-door — seen from inside a dark front hall past a girl's shoulder, an open front door onto snowy steps and a street at dusk under a huge copper-red eclipsed moon, a small figure in a gray kimono standing on the top step with its hands folded at its waist.
     { cg: 'eqx-red-moon-door' },
     { n: "Somebody screamed on the stairs behind her. Fuuka, with both hands over her mouth, looking at the doorframe." },
-    { n: "And somebody else said one word. Very quietly. Elizabeth, on the landing, halfway down, in her blue coat, with snow still in her hair, with her gloved hand pressed flat against her chest as if something had gone through it." },
+    { n: "And somebody else said one word. Very quietly. Elizabeth, on the landing, halfway down, in her black coat, with snow still in her hair, with her gloved hand pressed flat against her chest as if something had gone through it." },
     { s: 'elizabeth', f: 'surprised', t: "...Theo." },
     { n: "And then she wasn't on the landing anymore." },
     { cg: null },
@@ -1649,10 +1649,10 @@
     cast: { solar: 'Solar', elizabeth: 'Elizabeth' },
     scene: [
     { bg: 'velvetroom-1', music: 'velvet' },
-    { n: "The blue door in the Paulownia passage was open when she got there. It had never been open. It was always shut, and always opened when she put her hand on it; tonight it stood wide on the dark of the closed mall, and the music that always came through it, the low long note under everything, wasn't playing." },
+    { n: "The red door in the Paulownia passage was open when she got there. It had never been open. It was always shut, and always opened when she put her hand on it; tonight it stood wide on the dark of the closed mall, and the music that always came through it, the low long note under everything, wasn't playing." },
     { n: "The Room was quiet. That was the first thing. The Room had never once been quiet." },
     { n: "Elizabeth was on her knees on the floor." },
-    { n: "On the blue velvet, in the middle of the Room, by the little table where the tea things were, overturned now, the cups in pieces, the pot on its side in a dark stain. On her knees with her back to the door, in her blue coat, with the snow from the party still melting in her hair. And in front of her, laid out on the velvet on his back, very straight, his hands folded on his chest, Theodore." },
+    { n: "On the red velvet, in the middle of the Room, by the little table where the tea things were, overturned now, the cups in pieces, the pot on its side in a dark stain. On her knees with her back to the door, in her black coat, with the snow from the party still melting in her hair. And in front of her, laid out on the velvet on his back, very straight, his hands folded on his chest, Theodore." },
     { n: "Someone had laid him out. Neatly. With care. The way you'd lay out someone you were fond of." },
     { n: "His face was gone." },
     { n: "Not torn. Taken. Lifted off, clean, from the hairline to the chin and from ear to ear, the way you'd lift the skin off warm milk with the back of a spoon, in one piece; and under it, nothing that had ever been meant to be seen, wet, red, the shape of a face without the face, the teeth bared in it to the roots. His eyes were gone with it. His hair was still neat. His collar was still buttoned. His gloves were still on his folded hands." },
@@ -1672,13 +1672,13 @@
     { n: "She looked at it for a long time." },
     { s: 'elizabeth', f: 'neutral', t: "...I was going to bring him a description of the cake." },
     { n: "And Elizabeth, who had never in two years made a sound Solar didn't understand, made one. Low. Not a word. It came out of her and kept coming, and she bent forward over her brother on the velvet with her forehead almost touching the open book on his chest, and her shoulders shook, and Solar held on to her back with both hands and didn't say anything, because there wasn't anything; and the Room, around them, for the first time in its existence, was silent, and stayed silent, and didn't hum." },
-    // CG: eqx-velvet-quiet — a blue velvet room in dim light, overturned tea things on the floor, an open book lying on the velvet, and a woman in a blue coat kneeling with her head bowed and her gloved hand resting on the edge of its page.
+    // CG: eqx-velvet-quiet — a red velvet room in dim light, overturned tea things on the floor, an open book lying on the velvet, and a woman in a black coat kneeling with her head bowed and her gloved hand resting on the edge of its page.
     { cg: 'eqx-velvet-quiet' },
     { flag: ['eqx-theodore-dead', 'eqx-koromaru-stood', 'eqx-oka-revealed'] },
     { n: "At some point Elizabeth stopped. At some point she sat up, and wiped her face with the back of her glove, and looked at Solar, and her face had nothing in it. Not delight. Not curiosity. Not anything Solar had ever seen there. It was a face like a closed door." },
     { s: 'elizabeth', f: 'neutral', t: "Go home, Solar. Go and sit with your dog. He went for her for you tonight. He'll want to know you're home." },
     { s: 'elizabeth', f: 'neutral', t: "I'll see to my brother. That's mine." },
-    { n: "Solar went. At the blue door she looked back. Elizabeth was on her knees on the velvet with the book closed now in her lap and her brother's gloved hand in hers, holding it, very lightly, the way you'd hold a hand on a train to wake someone gently; and behind her, at the back of the Room, the line under the shut door burned red." },
+    { n: "Solar went. At the red door she looked back. Elizabeth was on her knees on the velvet with the book closed now in her lap and her brother's gloved hand in hers, holding it, very lightly, the way you'd hold a hand on a train to wake someone gently; and behind her, at the back of the Room, the line under the shut door burned red." },
     { cg: null },
     { n: "Up the hill, in the dorm, in the front hall, Koromaru was lying across the inside of the door with Ken asleep against him, under the four pale grooves in the frame. When Solar came in he lifted his head and looked at her, and thumped his tail on the floor, twice, and put his head back down across the threshold." }
   ] }

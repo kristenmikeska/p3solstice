@@ -41,7 +41,7 @@
    Red-hour number: 62:14 on 6/24 (between story-between-4.js's 61:58 on 6/19 and 62:31 on 6/29).
    Weather the scenes describe (for calendar.js, lead to add): 6/24 rain (eleventh day; haechan-school.js 6/22 says nine).
    Invented here [INVENTED — confirm]: the house's seaweed soup (Haechan up at five, Shinjiro supervising, Taejoon's garlic);
-   Elizabeth's blue card; Junpei keeping Koromaru's paw-print hat in a drawer for a year; Hanni's birthday rota on the back of
+   Elizabeth's red card; Junpei keeping Koromaru's paw-print hat in a drawer for a year; Hanni's birthday rota on the back of
    the midnight rota; 3-F singing in three languages; Kondo (haechan-school.js) starting it; the cake as Fuuka's attempt two
    with Shinjiro; the smoke from nineteen candles leaning toward the front door; Mrs. Oka's white steamed rice cake on the
    step in her cloth, still warm (Jungwon names it as the kind made for a first birthday), Aigis's 37-degree reading, her at
@@ -395,7 +395,7 @@
     { place: 'Iwatodai Dorm · Her Room', time: 'Early Morning', bg: 'solar-dormroom-day', music: 'dorm' },
     { n: "She knew what day it was before she opened her eyes. That was new." },
     { n: "Last year she'd woken up on the twenty-fourth of June the way she'd woken up on every other day of that year, with nothing behind her but April, and gone down to breakfast and found the whole dorm being normal at her so hard the air hummed. This year she woke up with three lives' worth of the twenty-fourth stacked behind her eyes like plates, a dress laid out on a bed in Manhattan, a pot on a stove in Incheon at four in the morning, a cake from a gas station on a dashboard on the road out of Seoul, and lay there under the sound of the rain, eleventh day of it, and let herself have them for a minute before she got up." },
-    { n: "There was a card under her door. Blue paper, heavy, folded once, the blue of a room that didn't exist, and on it in a round, delighted hand:" },
+    { n: "There was a card under her door. Red paper, heavy, folded once, the red of a room that didn't exist, and on it in a round, delighted hand:" },
     { n: "*The Room notes that you are nineteen today. It noted eighteen last year from rather a distance, which it regrets; this year it is paying attention. My brother asks me to add that he would like to know, at some point, what a cake is for. I've told him it's for being glad someone was born. He's thinking about it. Many happy returns. Do mind the doors. E.*" },
     { n: "She read it twice and put it in the back of her handbook with last year's sticky note, and went down." },
     { place: 'Iwatodai Dorm · Dining Room', time: 'Early Morning', bg: 'iwatodaidorm-diningroom', soft: true },

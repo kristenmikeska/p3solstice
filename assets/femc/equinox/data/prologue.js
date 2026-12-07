@@ -696,9 +696,9 @@ window.FEMC_GAME_PROLOGUE = {
     { place: 'The Velvet Room', time: 'Dawn', bg: 'velvetroom-1', music: 'velvet' },
     { n: "She went up at five, when the sky over the bay was going gray, to the room at the end of the second-floor hall." },
     { n: "The lamp was still on. The bed was made, square. The uniform in the closet with the ribbon folded over the hanger. She stood in the doorway for a long time, the way, she found out later, Akihiko had stood there five hours before, and then she went in and lay down on top of the covers in Jungwon's coat with her hair still damp, and didn't turn the lamp off, and was asleep before she'd decided to be." },
-    { n: "And then she was sitting on blue velvet, and the floor was rising, and somewhere a woman was singing a song with no words in it." },
-    { n: "The elevator. The blue light, the brass, the numbers over the doors climbing slowly toward nothing. She'd thought she'd seen the last of it. She'd been wrong about that before, too." },
-    { n: "Elizabeth was standing where she always stood, with the great blue book held against her chest in both gloved hands, and when Solar looked up at her she didn't smile at first. She looked, for a moment, like someone who'd heard a knock at a door she'd been told to keep shut, and gone to it anyway." },
+    { n: "And then she was sitting on red velvet, and the floor was rising, and somewhere a woman was singing a song with no words in it." },
+    { n: "The elevator. The red light, the brass, the numbers over the doors climbing slowly toward nothing. She'd thought she'd seen the last of it. She'd been wrong about that before, too." },
+    { n: "Elizabeth was standing where she always stood, with the great red book held against her chest in both gloved hands, and when Solar looked up at her she didn't smile at first. She looked, for a moment, like someone who'd heard a knock at a door she'd been told to keep shut, and gone to it anyway." },
     { n: "Then the smile came, all of it, bright and delighted, and Solar almost believed it was the whole of what she felt." },
     { s: 'elizabeth', f: 'happy', t: "Welcome back. Isn't that a strange thing to be able to say? I've never said it to you before. You've always been arriving." },
     { s: 'elizabeth', f: 'neutral', t: "You remember me this time. I can see it. You're looking at me as if I owe you a cup of tea." },
@@ -717,7 +717,7 @@ window.FEMC_GAME_PROLOGUE = {
     ] },
     { s: 'elizabeth', f: 'neutral', t: "I've brought your page. I thought you'd want to see it. I've been looking at it all night. I couldn't put it down." },
     { n: "She opened the book. The pages went past under her gloved fingers with that sound like cards shuffled by someone very good at it, faces and names and small careful paragraphs, and she found the one she wanted and turned it round." },
-    // CG: eqx-page-stay — an old blue-bound book held open in gloved hands, one page crowded edge to edge with three different handwritings, and across the bottom in a heavy pressed hand a single word repeated over and over.
+    // CG: eqx-page-stay — an old red-bound book held open in gloved hands, one page crowded edge to edge with three different handwritings, and across the bottom in a heavy pressed hand a single word repeated over and over.
     { cg: 'eqx-page-stay' },
     { n: "A year ago it had been blank. Blank on purpose, like a face with nothing in it." },
     { n: "It wasn't blank now. It was full. Edge to edge, margin to margin, in three hands she knew from a year ago: one quick and slanting, one careful and upright with every stroke finished, one round and fast and full of crossings-out. Three people who'd looked for her. Three lives, writing her down. The ink went right into the border and over it in places, as if the page hadn't been big enough for what they'd had to say." },

@@ -40,7 +40,7 @@
    Rank 8: Sunday 12/5, `slot: 'after'` ('8: something from outside'): after the 11/27 confession, before 12/9 and 12/21.
      A posted card (upside-down stamp). Paulownia Mall at Christmas; no book (Theodore minds it). The mothers' pages are back
      with the same line cut from all three, near the top (the tale, plan §11; unnamed) [INVENTED]. The revolving door ("never
-     open and never shut… nobody holds it"). She buys Theodore one gift; Solar helps choose. At the blue door in the back
+     open and never shut… nobody holds it"). She buys Theodore one gift; Solar helps choose. At the red door in the back
      passage Theodore answers; a chair now stands facing the gold-lined door: he's practising for the 21st ("Both hands
      flat"). Her wrist: *21st. Party. Cake. Theo holds the door.* Branches on dead.aigis (the clock shop), dead.shinjiro
      (the griddle card), eqx-eliz-pages-open. Flags: eqx-eliz-after-arm / -angry / -carry (how Solar met her after the
@@ -61,8 +61,8 @@
   romance: null, starts: '4/7', hidden: true,
   forced: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
   home: { area: 'Iwatodai Dorm', spot: 'Front', slot: 'after', days: [0, 1, 2, 3, 4, 5, 6],
-          hint: 'Some Sundays, a card of blue paper under the door, and a woman in blue waiting at the gate.' },
-  approach: "A woman in a blue dress and a little blue cap is standing very straight outside the dorm gate with an enormous book held against her chest, regarding the street with polite, intense interest.",
+          hint: 'Some Sundays, a card of red paper under the door, and a woman in black and red waiting at the gate.' },
+  approach: "A woman in a black dress and a little black cap with a red band is standing very straight outside the dorm gate with an enormous book held against her chest, regarding the street with polite, intense interest.",
   cast: { fisherman: 'Old Fisherman', theodore: 'Theodore' },
   invite: null,
   hangouts: [],
@@ -72,10 +72,10 @@
       { n: "She fell asleep after the red had gone. It went the way it always went now, all at once, the lights coming back street by street from the river outward and the wind starting again mid-gust, and she lay on top of her covers in the dark with her shoes still on and listened to the dorm unclench around her, doors, a tap, Junpei saying something through a wall and Yukari telling him to shut up, until the building was only a building again." },
       { n: "She didn't remember closing her eyes. She remembered the ceiling, and then a hum, low and even, coming up through the soles of her feet." },
       { place: 'The Velvet Room', time: 'Late Night', bg: 'velvetroom-1', soft: true },
-      { n: "Blue velvet. Brass. The numbers over the doors climbing slowly toward nothing, and a woman's voice somewhere singing without words, and the particular cold of the Room, which wasn't a temperature so much as a kind of clean, like the air on a mountain or in a library at closing time." },
-      { n: "Elizabeth was standing where she always stood, with the great blue book held against her chest. She'd been waiting. Solar could tell by the way she didn't look up straight away, the way someone who's been watching a door for an hour pretends, when it opens, that they were reading." },
+      { n: "Red velvet. Brass. The numbers over the doors climbing slowly toward nothing, and a woman's voice somewhere singing without words, and the particular cold of the Room, which wasn't a temperature so much as a kind of clean, like the air on a mountain or in a library at closing time." },
+      { n: "Elizabeth was standing where she always stood, with the great red book held against her chest. She'd been waiting. Solar could tell by the way she didn't look up straight away, the way someone who's been watching a door for an hour pretends, when it opens, that they were reading." },
       { s: 'elizabeth', f: 'happy', t: "There you are. I said soon, and you took six days. I've been told that six days is soon. I've decided to believe it, because the alternative is that I've been impatient, and I don't care for that at all." },
-      { n: "There was a line of gold light under the doors. Solar had seen it last time, or half-seen it, a thin bright edge on the carpet where one of them hadn't quite met the frame. It was still there. It hadn't moved, and it hadn't grown, and Elizabeth was standing a little to one side of where she usually stood, so that the hem of her blue dress fell across it and the light came through the cloth." },
+      { n: "There was a line of gold light under the doors. Solar had seen it last time, or half-seen it, a thin bright edge on the carpet where one of them hadn't quite met the frame. It was still there. It hadn't moved, and it hadn't grown, and Elizabeth was standing a little to one side of where she usually stood, so that the hem of her black dress fell across it and the light came through the cloth." },
       { choose: [
         { t: "You're standing in front of the door.", notes: 2, then: [
           { s: 'elizabeth', f: 'neutral', t: "I'm standing in the Room. The door happens to be behind me. Most things in here are behind me, if you think about it. I'm very much at the front." },
@@ -96,11 +96,11 @@
       { s: 'elizabeth', f: 'serious', t: "They came." },
       { n: "She opened the book." },
       { n: "The pages went by under her gloved fingers with that sound like cards being shuffled by someone very good at it, faster than last time, and Solar saw faces go past, names, small careful paragraphs, and then, all at once, pages she knew. Not hers. Theirs. Hanni's round face. Yunjin's scowl. Jungwon, upright, in a coat. Akihiko with his hands wrapped. Haechan. Mitsuru. Page after page of people she had last seen holding on to her." },
-      // CG: eqx-threads — an old blue-bound book lying open across a woman's gloved hands, its pages fanned so a dozen of them show at once, a fine thread of gold sewn through the bottom edge of every page and running off the paper, all the threads pulled the same way.
+      // CG: eqx-threads — an old red-bound book lying open across a woman's gloved hands, its pages fanned so a dozen of them show at once, a fine thread of gold sewn through the bottom edge of every page and running off the paper, all the threads pulled the same way.
       { cg: 'eqx-threads' },
       { n: "Every one of them had a thread through it." },
       { n: "A single strand of gold, finer than a hair, stitched through the paper along the bottom edge of the page, the way you'd stitch a hem, and then out, off the edge, into the air, where it went on, glinting, toward something. Elizabeth fanned the pages so that a dozen showed at once, and all the threads came off the bottom of the book at once like the strings of a dozen kites in the same wind, and every one of them pulled the same way." },
-      { n: "Toward Solar. She could see it, now she was looking. The faint gold lines going across the Room, catching the blue light, and meeting, somewhere about the middle of her chest, and going in." },
+      { n: "Toward Solar. She could see it, now she was looking. The faint gold lines going across the Room, catching the red light, and meeting, somewhere about the middle of her chest, and going in." },
       { s: 'elizabeth', f: 'neutral', t: "They appeared on the night of the sixth. All at once. I was here, and I heard the book move, and when I opened it, there they were. I've never had a thread in this book before. I've never had to sew anything into it at all." },
       { s: 'elizabeth', f: 'neutral', t: "At the end of your year, when you were pulled, they held on to you. You remember. And holding didn't keep you. Nothing was ever going to keep you, not with what had hold of you." },
       { s: 'elizabeth', f: 'happy', t: "But it went with you. The holding. That's the part nobody expected. Every hand that closed on you was tied to you by its own grip, and when the way opened wide enough, they simply followed their own hands through. Like climbing a rope you'd tied yourself." },
@@ -178,8 +178,8 @@
     ] },
     { after: '4/20', slot: 'after', title: '2: a door that closes properly', place: 'Iwatodai Dorm · Front', time: 'After School', music: 'velvet', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "There was a card under her door when she got back from school. Blue paper, heavy, folded once, with a single line on it in a hand like copperplate that had been taught by someone very strict and then allowed to enjoy itself: *I am at your gate. I have been at your gate since a quarter to three. It's a very good gate. — E.*" },
-      { n: "She was. Standing on the pavement outside the dorm in the blue dress and the little blue cap, with the enormous book held flat against her chest in both arms, perfectly straight, regarding the street with polite, intense interest, as if the street were an exhibit and she'd paid for a ticket. A woman walking a dog had crossed to the other side to go round her. The dog had stopped and sat down and stared at her with its mouth open, and the woman was tugging the lead." },
+      { n: "There was a card under her door when she got back from school. Red paper, heavy, folded once, with a single line on it in a hand like copperplate that had been taught by someone very strict and then allowed to enjoy itself: *I am at your gate. I have been at your gate since a quarter to three. It's a very good gate. — E.*" },
+      { n: "She was. Standing on the pavement outside the dorm in the black dress and the little black cap, with the enormous book held flat against her chest in both arms, perfectly straight, regarding the street with polite, intense interest, as if the street were an exhibit and she'd paid for a ticket. A woman walking a dog had crossed to the other side to go round her. The dog had stopped and sat down and stared at her with its mouth open, and the woman was tugging the lead." },
       { s: 'elizabeth', f: 'happy', t: "There you are. I've been watching your street. Do you know, a man went past on a bicycle with a ladder? Upright. Through the air. I've never been so frightened for anyone in my life. He didn't seem to mind." },
       { s: 'elizabeth', f: 'neutral', t: "I've come about my request. The personal one. A door that closes properly. I thought, if I wait for you to bring one to the Room, it'll arrive blank, the way things do. So I've come to the doors instead." },
       { choose: [
@@ -289,7 +289,7 @@
       { s: 'elizabeth', f: 'happy', t: "Thank you. That was a very good door. The best one I've ever seen. It was nothing special, which was the special thing about it." },
       { s: 'elizabeth', f: 'neutral', t: "I'll practise. I have a great many doors where I am, and some of them could stand to be closed properly." },
       { s: 'elizabeth', f: 'serious', t: "...One of them in particular." },
-      { n: "She didn't say which. She didn't need to. Solar thought of the line of gold under the door in the Room, and of Elizabeth standing in it with her back to her, perfectly straight, the hem of the blue dress across the light." },
+      { n: "She didn't say which. She didn't need to. Solar thought of the line of gold under the door in the Room, and of Elizabeth standing in it with her back to her, perfectly straight, the hem of the black dress across the light." },
       { choose: [
         { t: "When you close it, do you want someone there?", notes: 3, then: [
           { s: 'elizabeth', f: 'neutral', t: "...I hadn't thought of that." },
@@ -311,10 +311,10 @@
     ] },
     { after: '6/13', slot: 'evening', title: '3: a house where everyone is fed', place: 'Iwatodai · The Oka Boarding House', time: 'Evening', music: 'velvet', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "The blue card was under her door on Sunday morning, folded once, the copperplate hand gone a little wild at the ends of its letters, the way handwriting goes when somebody's written something they're excited about and tried to be calm: *I have been invited to supper. I have never been invited to anything. I don't know what one does with one's hands. Please come and show me. Six o'clock. Your gate. — E.*" },
+      { n: "The red card was under her door on Sunday morning, folded once, the copperplate hand gone a little wild at the ends of its letters, the way handwriting goes when somebody's written something they're excited about and tried to be calm: *I have been invited to supper. I have never been invited to anything. I don't know what one does with one's hands. Please come and show me. Six o'clock. Your gate. — E.*" },
       { n: "And under that, smaller, added after, in a different pressure of the pen: *It is the lady with the gloves. By the river. She asked me at her gate on Thursday whether I'd eaten. Nobody has ever asked me that.*" },
       { n: "Solar read it twice standing in the doorway in her socks. Then she sat down on the edge of her bed with the card in her lap and read it a third time, and the rain went on outside, and something in her stomach went slowly and carefully cold, the way a glass goes cold when you fill it from the tap." },
-      { n: "At six Elizabeth was at the gate. She'd brought the book, of course. She'd also brought a gift, wrapped in blue paper so neatly the corners looked machined, held out in front of her in both hands like a tray, and she'd put on gloves, white ones, different from her usual, and Solar looked at the gloves and didn't say anything." },
+      { n: "At six Elizabeth was at the gate. She'd brought the book, of course. She'd also brought a gift, wrapped in red paper so neatly the corners looked machined, held out in front of her in both hands like a tray, and she'd put on gloves, white ones, different from her usual, and Solar looked at the gloves and didn't say anything." },
       { s: 'elizabeth', f: 'happy', t: "I've read that one brings something. To a house. So I've brought something. It's a box of matches, wrapped. I hope she lights things." },
       { s: 'elizabeth', f: 'neutral', t: "And I've read that one wears gloves to supper, in some books. Older books. She wears gloves. I thought it would be polite to match." },
       { choose: [
@@ -345,9 +345,9 @@
       // BG: oka-dining-room — the long low dining table set for many with mismatched bowls, a lamp hanging low, rain on the garden window at the end.
       { n: "The long table was full. Sunday, so the guesthouse had come early: Jaehyun at his usual place, Cherry by the door, Minji with her camera in her lap, and at the end nearest the kitchen Nozomi, already on his second bowl, who looked up at Elizabeth coming in and stopped chewing for the first time Solar had ever seen him stop chewing." },
       { n: "Mrs. Oka was at the door of the front room, just inside it, her apron on, her gloves floured, and her whole face lit when she saw them, slowly and completely, the lamp in the window." },
-      { s: 'mrsoka', f: 'happy', t: "There she is. And she's brought her friend. Oh, look at you, in all that blue. Come in, come in, both of you. Mind the step, it's higher than you think." },
+      { s: 'mrsoka', f: 'happy', t: "There she is. And she's brought her friend. Oh, look at you, all in black and red, like a lacquer box. Come in, come in, both of you. Mind the step, it's higher than you think." },
       { s: 'elizabeth', f: 'happy', t: "Good evening. Thank you for having me. I've brought matches." },
-      { n: "She held out the box in its perfect blue paper. Mrs. Oka took it in both gloved hands and looked down at it, and then up at Elizabeth, and laughed, the short warm embarrassed laugh, and said she'd never been given a nicer thing, and put it on the shelf over the stove where everybody could see it, beside the tin with the cranes." },
+      { n: "She held out the box in its perfect red paper. Mrs. Oka took it in both gloved hands and looked down at it, and then up at Elizabeth, and laughed, the short warm embarrassed laugh, and said she'd never been given a nicer thing, and put it on the shelf over the stove where everybody could see it, beside the tin with the cranes." },
       { n: "She'd laid Elizabeth a place. Of course she had. In the middle of the table, across from Solar, with a cushion a little thicker than the others and a cup already there, and the tea in the cup was a color Solar had never seen tea be, a clear pale blue, like light through a bottle." },
       { s: 'mrsoka', f: 'neutral', t: "Butterfly pea. With a little lemon in. I had a feeling." },
       { n: "Elizabeth picked it up. She looked at it. She drank, and put it down, and looked at it again, and then at Mrs. Oka, who had already gone round behind Nozomi with the rice pot." },
@@ -356,14 +356,14 @@
 
       { n: "Halfway through the soup Jaehyun got up to carry the empty rice pot to the kitchen for her, the way he did now, and a minute later Mrs. Oka followed him with the kettle, and stopped at the kitchen door, her own kitchen door, with somebody in it, and knocked on the frame. Twice. Two small polite knocks with one knuckle. And waited, until Jaehyun said *yes?* from inside, before she went in." },
       { n: "Elizabeth ate supper the way she'd eaten the melon bread: with absolute seriousness and enormous joy, tiny precise bites, her eyes closing at every new thing. Grilled fish. Pickled radish. Rice. A clear soup with a single slice of something floating in it like a moon. She asked the name of each dish, and repeated it, and wrote it in pencil on the inside of her wrist where she'd written *not forever*, until her wrist ran out and she started on the other." },
-      { n: "The table loved her. It couldn't help it. Cherry asked her where she was from and she said *a room*, and Cherry said *same*, and they shook hands across the soy sauce. Minji lifted her camera, once, toward the blue dress, and then put it down again without filming, and frowned at it, as if it had refused. Jaehyun explained the pickles. Nozomi offered her his last piece of fish, which nobody at that table had ever seen him do, and she took it with a small formal bow, and he went pink to his ears." },
+      { n: "The table loved her. It couldn't help it. Cherry asked her where she was from and she said *a room*, and Cherry said *same*, and they shook hands across the soy sauce. Minji lifted her camera, once, toward the black dress, and then put it down again without filming, and frowned at it, as if it had refused. Jaehyun explained the pickles. Nozomi offered her his last piece of fish, which nobody at that table had ever seen him do, and she took it with a small formal bow, and he went pink to his ears." },
       { choose: [
         { t: "(Show her how to hold the chopsticks properly.)", notes: 3, then: [
           { n: "She leaned across the table and fixed Elizabeth's fingers on the chopsticks, the bottom one still, the top one moving, and Elizabeth watched her own hand as if it belonged to someone she was very fond of, and picked up a single grain of rice, and held it up to the lamp, and the whole table clapped." },
           { s: 'elizabeth', f: 'happy', t: "One grain. I'm going to remember this grain for the rest of my life." }
         ] },
         { t: "(Watch Mrs. Oka watching her.)", notes: 2, then: [
-          { n: "Mrs. Oka didn't sit. She never sat. She went round behind them with the pot and the kettle, filling, setting down, and every time she passed behind Elizabeth she slowed, very slightly, and looked down at the top of the little blue cap, and once she put out a gloved hand as if to touch it, the way she'd pat Nozomi's head, and stopped a centimeter short, and went on." },
+          { n: "Mrs. Oka didn't sit. She never sat. She went round behind them with the pot and the kettle, filling, setting down, and every time she passed behind Elizabeth she slowed, very slightly, and looked down at the top of the little black cap, and once she put out a gloved hand as if to touch it, the way she'd pat Nozomi's head, and stopped a centimeter short, and went on." },
           { n: "Elizabeth didn't notice. Or she did, and went on eating. With Elizabeth you could never tell which was the polite one." }
         ] },
         { t: "(Eat. Let her have the table.)", notes: 2, then: [
@@ -380,7 +380,7 @@
       { s: 'mrsoka', f: 'happy', t: "You'll come again. You'll come every Sunday. And you'll stay, won't you, one of these nights? There's a room. There's always a room. You'd like it here, I think. You'd never have to go back to wherever it is you keep yourself." },
       { s: 'mrsoka', f: 'neutral', t: "Stay, child. You've been on your own a very long time. I can always tell." },
       { n: "Elizabeth looked at her. At the lit, kind, lamp-in-the-window face, close, and the gloved hands round hers. And she smiled, the whole smile, brighter than Solar had ever seen it, and said it as if it were the most delightful thing in the world." },
-      // CG: eqx-not-allowed — the lamplit doorway of an old Japanese house at night, a woman in an apron and white cotton gloves holding both hands of a smiling woman in a blue dress and cap who holds a large book under one arm, rain beyond the door.
+      // CG: eqx-not-allowed — the lamplit doorway of an old Japanese house at night, a woman in an apron and white cotton gloves holding both hands of a smiling woman in a black dress and red-banded black cap who holds a large book under one arm, rain beyond the door.
       { cg: 'eqx-not-allowed' },
       { s: 'elizabeth', f: 'happy', t: "I'm not allowed. Isn't that a shame?" },
       { n: "Mrs. Oka's face didn't change. It stayed lit, warm, the lamp. But her hands, round Elizabeth's, went still. Completely still, the way a cat goes still, and stayed that way for exactly as long as it took the rain to sound loud in the hall, and then patted, twice, and let go." },
@@ -424,7 +424,7 @@
     ] },
     { after: '7/4', slot: 'after', title: '4: a line in the water', place: 'Port Island · Pier', time: 'Daytime', music: 'velvet', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "The rain had stopped for a day, the way it did sometimes in July, as if it had gone to see about something else and would be back. The street outside the dorm steamed. The card was under her door when she came down for breakfast, blue, folded once, the copperplate neat again, every stroke finished, the way handwriting goes when someone has had a great deal of time to practise being calm." },
+      { n: "The rain had stopped for a day, the way it did sometimes in July, as if it had gone to see about something else and would be back. The street outside the dorm steamed. The card was under her door when she came down for breakfast, red, folded once, the copperplate neat again, every stroke finished, the way handwriting goes when someone has had a great deal of time to practise being calm." },
       { n: "*I am told that there is a place at the very end of the land where people stand with a string and ask the sea for things, and the sea sometimes says yes. I should like to ask it something. The long one, on the island. After lunch. — E.*" },
       { n: "And under it, smaller: *I have been practising the doors. I did eleven cupboards on Thursday. Theodore thinks there is something wrong with the cupboards.*" },
       { place: 'Port Island · Pier', time: 'Daytime', bg: 'port-island-pier', soft: true },
@@ -441,7 +441,7 @@
           { n: "Solar didn't answer. She didn't know how to say *to supper*, out here, in the sun, without it sounding like the beginning of something she didn't want to hear the end of. Elizabeth looked at her not answering, and then down the long empty pier at the one man, and her head went a little on one side." }
         ] }
       ] },
-      { n: "He was old, brown as a walnut, in a cap and a vest and rubber boots, with a radio at his feet turned down so low it was only a murmur of a game somewhere. He looked up at them coming, at the blue dress and the cap and the book, and didn't seem surprised, which Solar would think about later. He seemed like a man who'd stopped being surprised by what came down the pier some weeks ago." },
+      { n: "He was old, brown as a walnut, in a cap and a vest and rubber boots, with a radio at his feet turned down so low it was only a murmur of a game somewhere. He looked up at them coming, at the black dress and the cap and the book, and didn't seem surprised, which Solar would think about later. He seemed like a man who'd stopped being surprised by what came down the pier some weeks ago." },
       { s: 'fisherman', t: "Afternoon. You're the boxer's girl. He runs this every morning like it owes him money." },
       { s: 'fisherman', t: "...And who's this. You look like you came off the front of a biscuit tin." },
       { s: 'elizabeth', f: 'happy', t: "Good afternoon. I've come to ask the sea for something. I've been told you know how." },
@@ -504,7 +504,7 @@
       { s: 'elizabeth', f: 'sad', t: "...It might not want to go. It might have wanted to come up. It might have been trying to come up for a very long time." },
       { s: 'fisherman', t: "It's a fish, miss." },
       { s: 'elizabeth', f: 'sad', t: "I know. I know it is. I just. I've got hold of it now." },
-      // CG: eqx-small-fish — the end of a long concrete pier on a bright hazy summer afternoon, a woman in a blue dress and little blue cap holding a tiny silver fish cupped in her gloved hands over the rail above green water, an open book lying at her feet, an old fisherman on a stool looking up at her.
+      // CG: eqx-small-fish — the end of a long concrete pier on a bright hazy summer afternoon, a woman in a black dress and little black cap with a red band holding a tiny silver fish cupped in her gloved hands over the rail above green water, an open book lying at her feet, an old fisherman on a stool looking up at her.
       { cg: 'eqx-small-fish' },
       { choose: [
         { t: "(Put your hands under hers. Open them together.)", notes: 3, then: [
@@ -595,7 +595,7 @@
       { n: "Junpei's too-small suit was on a hanger on the back of his door, she knew, because she'd heard him hang it, very carefully, at eleven, and then sit down on his bed and not get into it. Ken's light had gone off at ten and come back on at ten past. Down in the kitchen someone was running the tap for a long time, not filling anything." },
       { n: "She didn't remember closing her eyes. She remembered the heat, and then the cold." },
       { place: 'The Velvet Room', time: 'Late Night', bg: 'velvetroom-1', soft: true },
-      { n: "Blue velvet. Brass. The clean cold of the Room, like the inside of a library at closing. And no singing, which was wrong; there had always been a voice somewhere singing without words, and tonight there wasn't, and the silence where it should have been was like a chair pushed in at a table." },
+      { n: "Red velvet. Brass. The clean cold of the Room, like the inside of a library at closing. And no singing, which was wrong; there had always been a voice somewhere singing without words, and tonight there wasn't, and the silence where it should have been was like a chair pushed in at a table." },
       { n: "Elizabeth wasn't standing. That was wrong too. She was sitting at the small table at the side of the Room, the one Solar had never seen anybody sit at, with the book open in front of her and a cup of tea beside it that had gone cold with a skin on it, and she didn't look up when Solar came in, and didn't pretend to have been reading." },
       { s: 'elizabeth', f: 'sad', t: "...He gave me his last piece of fish." },
       { s: 'elizabeth', f: 'sad', t: "At her table. In June. Nobody at that table had ever seen him do it. You were there. He went pink to his ears." },
@@ -618,7 +618,7 @@
       { n: "Solar looked down at the gutter of the book, where the pages met the spine. There was something in it. A fine pale dust, very fine, gathered in the fold all the way along, the way sand gathers in the fold of a beach towel. She put out a finger before she'd thought, and touched it, and it was soft, and clung, and she knew the smell before she'd lifted her hand." },
       { n: "Flour." },
       { s: 'elizabeth', f: 'neutral', t: "It was there in the morning. On the twenty-seventh. I don't know where it came from. I've tried to brush it out. It won't brush out. It comes back into the fold." },
-      // CG: eqx-page-stopped — an old blue-bound book lying open on a small velvet-covered table in a blue room, one page of careful handwriting that stops halfway across a line, a fine pale dust of flour gathered in the fold of the spine, a gloved hand resting beside it and a cold cup of tea.
+      // CG: eqx-page-stopped — an old red-bound book lying open on a small velvet-covered table in a red room, one page of careful handwriting that stops halfway across a line, a fine pale dust of flour gathered in the fold of the spine, a gloved hand resting beside it and a cold cup of tea.
       { cg: 'eqx-page-stopped' },
       { choose: [
         { t: "It's flour.", notes: 2, then: [
@@ -647,7 +647,7 @@
           { s: 'elizabeth', f: 'neutral', t: "A place. Yes. At a table. I know how to do that. I was shown." }
         ] }
       ] },
-      { n: "She got up and went to the cabinet at the side of the Room and came back with a second cup, one of the Room's thin blue ones, and a saucer, and set them at the empty side of the little table, where nobody was, very precisely, the handle turned the way you'd turn it for someone right-handed." },
+      { n: "She got up and went to the cabinet at the side of the Room and came back with a second cup, one of the Room's thin red ones, and a saucer, and set them at the empty side of the little table, where nobody was, very precisely, the handle turned the way you'd turn it for someone right-handed." },
       { n: "And then her hand stayed on the cup. It stayed there a moment too long. Her fingers shifted on the rim, the way your fingers shift on a thing before you pick it up to turn it over; and Solar watched her hand begin, very slightly, to tip the cup toward its side, upside down, onto the saucer, the way you'd leave a cup by a plate for a guest you were sure was coming, so the dust wouldn't get in." },
       { choose: [
         { t: "Elizabeth. Leave it the right way up.", notes: 3, flag: 'eqx-eliz-cup-up', then: [
@@ -739,7 +739,7 @@
           { n: "It was nearly one of her jokes. It came out the right shape and the wrong weight, and they both heard it, and neither of them said so." }
         ] },
         { t: "(Fix her cap.)", notes: 3, then: [
-          { n: "She reached up and straightened the little blue cap, gently, with two fingers, and Elizabeth stood very still and let her, and closed her eyes while it was done, as if it were a much bigger thing than a cap." },
+          { n: "She reached up and straightened the little black cap, gently, with two fingers, and Elizabeth stood very still and let her, and closed her eyes while it was done, as if it were a much bigger thing than a cap." },
           { s: 'elizabeth', f: 'sad', t: "...Was it crooked? I didn't know. There's nobody to tell me, in there. Theodore would sooner die than mention a lady's hat." }
         ] }
       ] },
@@ -761,12 +761,12 @@
       ] },
 
       { n: "Then Elizabeth let go of the rail and stepped back from it, onto the walkway, to the place in the middle where the paving was a little paler than the rest, newer, as if a stretch of it had been scrubbed. Solar knew the place. She'd tried not to know it all week. Three pairs of shoes had stood on it, in a neat row, side by side, facing home." },
-      { n: "Elizabeth crouched. She did it badly, the way she did anything for the first time, folding down onto her heels in the blue dress with the book pressed to her knees, and put her bare palm flat on the paving, where the shoes had been. And closed her eyes. And waited." },
+      { n: "Elizabeth crouched. She did it badly, the way she did anything for the first time, folding down onto her heels in the black dress with the book pressed to her knees, and put her bare palm flat on the paving, where the shoes had been. And closed her eyes. And waited." },
       { n: "And opened them. And looked at the paving under her hand with a small, polite puzzlement, like someone who'd opened a book at the page they wanted and found it blank." },
       { s: 'elizabeth', f: 'neutral', t: "...Nothing." },
       { s: 'elizabeth', f: 'neutral', t: "As if nobody had ever stood here at all." },
       { n: "Solar had heard her say that before. Those words, in that voice, that small puzzled lift at the end. Once. About something else. A door. She stood on the bridge in the wind and tried to remember which door, and for a moment she couldn't, and then for a moment she could, and she didn't say anything, and the bus went past behind them, and she found that her own hand had gone to the rail and was holding on." },
-      // CG: eqx-where-they-stood — the middle of a long white bridge over a glittering bay on a bright cold autumn day, a woman in a blue dress and a little crooked blue cap crouched on the walkway with her bare palm flat on a pale scrubbed patch of paving, an old book against her knees, a girl standing behind her holding the rail.
+      // CG: eqx-where-they-stood — the middle of a long white bridge over a glittering bay on a bright cold autumn day, a woman in a black dress and a little crooked black cap with a red band crouched on the walkway with her bare palm flat on a pale scrubbed patch of paving, an old book against her knees, a girl standing behind her holding the rail.
       { cg: 'eqx-where-they-stood' },
       { choose: [
         { t: "Elizabeth. The mothers. Their pages.", notes: 3, flag: 'eqx-eliz-pages-open', then: [
@@ -794,7 +794,7 @@
       { s: 'elizabeth', f: 'serious', t: "May I ask you something. In general. About doors. You're the person I'd ask, if I were the sort who asked. I've been practising." },
       { s: 'elizabeth', f: 'serious', t: "If someone held a door. For a very good reason. For someone who needed it. And they held it a little too long, because they couldn't bear to let go, because someone might be just about to come through. And something else came through instead." },
       { s: 'elizabeth', f: 'serious', t: "...Whose would it be. The fault. In general." },
-      { n: "She didn't say which door. She didn't say whose. Solar stood beside her on the bridge in the wind and looked at the side of her face, pale, perfectly composed, the cap straight now, and thought of a line of gold under a door in a blue room, and a chair turned to face it, and a café in April, a gloved hand flat on the wood, *it feels like somebody might be just about to come through*." },
+      { n: "She didn't say which door. She didn't say whose. Solar stood beside her on the bridge in the wind and looked at the side of her face, pale, perfectly composed, the cap straight now, and thought of a line of gold under a door in a red room, and a chair turned to face it, and a café in April, a gloved hand flat on the wood, *it feels like somebody might be just about to come through*." },
       { choose: [
         { t: "The thing that came through. Nobody else.", notes: 3, flag: 'eqx-eliz-fault-thing', then: [
           { s: 'elizabeth', f: 'neutral', t: "...You say that very quickly." },
@@ -853,7 +853,7 @@
       { bg: 'gekkoukan-culture-festival' },
       { n: "The card was under her door on Friday morning, the first day of the festival, and the copperplate had come back. Not all the way. The flourishes were there but careful, as if each one had been tried on a scrap of paper first." },
       { n: "*I am told there is a house at your school where people pay to be frightened. I should like to be frightened by something that is only pretending. I think I need the practice. This afternoon, if you're free. I'll wait by the gate. — E.*" },
-      { n: "She was waiting by the gate. Very straight, in the blue dress, with the book against her chest and a paper pinwheel stuck through the band of her cap that somebody's little sister must have given her on the way in, turning in the wind off the bay, and the second-years taking tickets at the gate had stopped taking tickets to look at her and she was looking back at them with polite, intense interest, as if they were the exhibit." },
+      { n: "She was waiting by the gate. Very straight, in the black dress, with the book against her chest and a paper pinwheel stuck through the band of her cap that somebody's little sister must have given her on the way in, turning in the wind off the bay, and the second-years taking tickets at the gate had stopped taking tickets to look at her and she was looking back at them with polite, intense interest, as if they were the exhibit." },
       { s: 'elizabeth', f: 'happy', t: "There you are. They gave me a windmill. A child gave it to me. She said I looked like I needed one. I didn't know a person could look like they needed a windmill. I've been thinking about it for ten minutes." },
       { choose: [
         { t: "You do look like you need one.", notes: 2, then: [
@@ -981,11 +981,11 @@
       { bg: 'iwotodaidorm-outside' },
       { n: "There was no card under her door that Sunday. There was a card in the dorm's mailbox, which had never happened, with a stamp on it, which had never happened either: a real stamp, a cherry blossom, stuck on upside down and cancelled at Iwatodai Station. Somebody had shown Elizabeth a post office." },
       { n: "*Christmas, I'm told. People give each other things. I have never given anyone anything in my life. I'd like to start with my brother, and I'd like you to help me, if after Saturday you'd still like to be seen with me. Paulownia Mall. One o'clock. The fountain. If you don't come I shall understand, and buy him a hat. — E.*" },
-      { n: "Saturday. The Velvet Room, a week ago. A door with a gold line under it, and a girl in blue with her hands flat on the wood, and *I held the door for it.* Solar had walked home from the mall that night through the closed passage and up the hill in the cold without remembering any of the walk." },
+      { n: "Saturday. The Velvet Room, a week ago. A door with a gold line under it, and a girl in black with her hands flat on the wood, and *I held the door for it.* Solar had walked home from the mall that night through the closed passage and up the hill in the cold without remembering any of the walk." },
       { n: "She went anyway. She'd known she would before she finished reading it. She stood in the hall with the card in her hand and her coat already on." },
       { place: 'Paulownia Mall · Fountain', time: 'Daytime', bg: 'paulownia-atrium-christmas', soft: true },
       { n: "The mall had gone Christmas overnight, the way malls did, as if December were a switch somebody had thrown: a tree in the atrium two floors high, white lights on every railing, the same three carols playing from every shop in slightly different keys, so that walking past the doors was like walking past three radios at once. It was cold outside, a thin dry cold that made your teeth ache, and inside it was too warm, and everyone was carrying their coats over their arms and looking flushed and harassed and happy." },
-      { n: "Elizabeth was at the fountain. She was wearing a coat, a blue one, buttoned to the throat, over the dress. Solar had never seen her in a coat. She looked like somebody's idea of a girl going shopping, carefully assembled from a catalogue, and she was standing very straight with her gloved hands folded in front of her instead of round the book, and the book wasn't there." },
+      { n: "Elizabeth was at the fountain. She was wearing a coat, a black one, buttoned to the throat, over the dress. Solar had never seen her in a coat. She looked like somebody's idea of a girl going shopping, carefully assembled from a catalogue, and she was standing very straight with her gloved hands folded in front of her instead of round the book, and the book wasn't there." },
       { s: 'elizabeth', f: 'neutral', t: "...You came." },
       { s: 'elizabeth', f: 'neutral', t: "I didn't bring the book. I thought it might be— I didn't want you to have to look at it. Theodore's minding it. He was so surprised I left it that he dropped a teacup." },
       { n: "She stood there and didn't take her arm. She didn't hold out her hand. She waited, with her gloved hands folded, the way you'd wait to be told whether you were still allowed in a house." },
@@ -1002,7 +1002,7 @@
           { s: 'elizabeth', f: 'sad', t: "...I'm running out of room on my wrists. I may have to start on my arms. Say that again some time when I've got a pen." }
         ] }
       ] },
-      { n: "They walked. Elizabeth had a list, in her coat pocket, written on the back of one of her own blue cards, and she consulted it at every shop the way a general consults a map. It said, in full: *1. Something warm. 2. Something from outside. 3. Something that will still be there.*" },
+      { n: "They walked. Elizabeth had a list, in her coat pocket, written on the back of one of her own red cards, and she consulted it at every shop the way a general consults a map. It said, in full: *1. Something warm. 2. Something from outside. 3. Something that will still be there.*" },
       { s: 'elizabeth', f: 'neutral', t: "Those are the things I'd want, I think, if anyone ever gave me anything. Which no one has. So I'm guessing." },
       { ifFlag: 'eqx-eliz-pages-open', then: [
         { n: "On the escalator, between floors, with nobody near them, she said quietly, without being asked," },
@@ -1086,9 +1086,9 @@
       ] },
 
       { place: 'Paulownia Mall · Back Passage', time: 'Evening', bg: 'paulownia-velvet-door', soft: true },
-      { n: "The blue door was at the end of the passage behind the mall, where the shops' back entrances were and the bins and the stacked crates and the smell of the bakery's fryer, and nobody ever came. It looked the same as always. A blue door in a gray wall with no handle on the outside, which only opened when Solar put her hand on it. The light was going; the strip lights in the passage had come on and were buzzing." },
+      { n: "The red door was at the end of the passage behind the mall, where the shops' back entrances were and the bins and the stacked crates and the smell of the bakery's fryer, and nobody ever came. It looked the same as always. A red door in a gray wall with no handle on the outside, which only opened when Solar put her hand on it. The light was going; the strip lights in the passage had come on and were buzzing." },
       { n: "Elizabeth knocked. She had never knocked on her own door before; Solar could see it in how she did it, three small raps with one knuckle, uncertain, like someone knocking on a friend's door for the first time and half hoping nobody would answer." },
-      { n: "It opened at once. Theodore was there. He'd been standing just inside, Solar thought; he must have been. He was in his blue uniform, very straight, a teacup and saucer still in one gloved hand, and he looked at his sister on the doorstep in her catalogue coat with an expression of such open relief that Solar had to look away from it." },
+      { n: "It opened at once. Theodore was there. He'd been standing just inside, Solar thought; he must have been. He was in his black-and-red uniform, very straight, a teacup and saucer still in one gloved hand, and he looked at his sister on the doorstep in her catalogue coat with an expression of such open relief that Solar had to look away from it." },
       { s: 'theodore', f: 'happy', t: "Sister. You're back. You've been gone four hours and eleven minutes, I've been— I made three pots. Nobody drank them. Good evening, Solar." },
       { s: 'theodore', f: 'surprised', t: "...You knocked. You've never knocked. Is something the matter?" },
       { ifFlag: 'eqx-eliz-gift-given', then: [
@@ -1116,7 +1116,7 @@
         { s: 'elizabeth', f: 'happy', t: "Then you're letting the neither out. *In.*" },
         { n: "He looked at her, and at her elbows, which were sticking out behind her at an odd angle, and at Solar, who was very carefully looking at a crate of empty bottles; and something went across his long face, quick and fond, and was folded away, and he didn't ask. He was terribly good at not asking. He stepped back to let his sister in." }
       ] },
-      { n: "Over Theodore's shoulder, through the open door, Solar could see the Room. The blue light. The velvet. The little table with the tea things, three pots on it. And at the back, the door with the line under it, gold, a finger's width, burning." },
+      { n: "Over Theodore's shoulder, through the open door, Solar could see the Room. The red light. The velvet. The little table with the tea things, three pots on it. And at the back, the door with the line under it, gold, a finger's width, burning." },
       { n: "There was a chair in front of that door now. A plain one, drawn up close, facing it. Solar had never seen a chair there." },
       { s: 'theodore', f: 'neutral', t: "...Oh. That. I've been practising. For the twenty-first. My sister's showing me how to stand at it. Both hands flat. Don't lean. Don't push. Just be there, so it knows someone is." },
       { s: 'theodore', f: 'happy', t: "I'm hopeless. She says I hold it as if it owes me money. I sit down when she isn't looking. Don't tell her." },
@@ -1130,21 +1130,21 @@
           { n: "She looked at the chair. Then at Elizabeth. Elizabeth was looking at it too. Neither of them said anything. Theodore looked from one to the other of them in the doorway, politely, waiting to be let in on it, and nobody let him in on it, and the strip lights buzzed." }
         ] }
       ] },
-      { n: "Elizabeth stepped over the threshold. On the other side she turned round, in the blue light, with her brother beside her, and looked at Solar in the gray passage, between the bins, in the cold." },
+      { n: "Elizabeth stepped over the threshold. On the other side she turned round, in the red light, with her brother beside her, and looked at Solar in the gray passage, between the bins, in the cold." },
       { s: 'elizabeth', f: 'neutral', t: "...Thank you. For coming. After Saturday. For the door that goes round." },
       { s: 'elizabeth', f: 'neutral', t: "I'll see you on the twenty-first. At the party. I've written it down." },
-      { n: "She pushed back her cuff. On the inside of her wrist, under *it's just closed*, in fresh blue ink, small: *21st. Party. Cake. Theo holds the door.*" },
-      { n: "Then the door shut, gently, all by itself, and it was only a blue door in a gray wall again, with no handle on the outside. Solar stood in front of it for a while with her hands in her pockets. Somewhere behind it, very faintly, she thought she heard a music box, or a man laughing, or the Room's long note, or two polite knocks, far off, very far off, toward the river; and then the bakery's fryer came on behind her with a roar, and the strip lights buzzed, and it was December, and she went home." }
+      { n: "She pushed back her cuff. On the inside of her wrist, under *it's just closed*, in fresh red ink, small: *21st. Party. Cake. Theo holds the door.*" },
+      { n: "Then the door shut, gently, all by itself, and it was only a red door in a gray wall again, with no handle on the outside. Solar stood in front of it for a while with her hands in her pockets. Somewhere behind it, very faintly, she thought she heard a music box, or a man laughing, or the Room's long note, or two polite knocks, far off, very far off, toward the river; and then the bakery's fryer came on behind her with a roar, and the strip lights buzzed, and it was December, and she went home." }
     ] },
     { after: '2/13', slot: 'after', title: '9: tell theo', place: 'Port Island · Pier', time: 'Daytime', music: 'velvet', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "The card was under her door on Sunday morning. Blue. Folded once. The first since December." },
+      { n: "The card was under her door on Sunday morning. Red. Folded once. The first since December." },
       { n: "The copperplate was wrong. It was neat, every stroke where it should be, but it had been written slowly, Solar could see that, the way you write when your hand has forgotten it knows how and you have to remind it letter by letter." },
       { n: "*If you are free. The long one, on the island. After lunch. I find I have a great many things to say and nobody to say them to, and I am told that is what the sea is for. — E.*" },
       { n: "Nothing under it. No postscript about cupboards. No small joke. Just the white below the initial, and a little blot where the pen had rested a long time on the paper before she'd lifted it away." },
       { place: 'Port Island · Pier', time: 'Daytime', bg: 'port-island-pier', soft: true },
       { n: "The pier in February was a long gray finger laid out into a long gray sea. Nobody was on it. The stools were gone, and the radios, and the buckets; even the old man's place at the far end, where the rail was rubbed bright by thirty years of a forearm, had gone dull again. The wind came straight in off the water with nothing in its way and went through Solar's coat as if it were paper." },
-      { n: "Elizabeth was at the gate. In her blue coat, buttoned to the throat, and the cap, and gloves; and no book. Her arms hung at her sides with nothing in them, and she didn't seem to know what to do with them, and kept folding them and unfolding them, like someone who has put down a heavy bag after a long time and can still feel its shape." },
+      { n: "Elizabeth was at the gate. In her black coat, buttoned to the throat, and the cap, and gloves; and no book. Her arms hung at her sides with nothing in them, and she didn't seem to know what to do with them, and kept folding them and unfolding them, like someone who has put down a heavy bag after a long time and can still feel its shape." },
       { s: 'elizabeth', f: 'neutral', t: "Good afternoon. Thank you for coming. I wasn't sure the card would arrive. I've never had to wonder before whether something I sent would get there." },
       { s: 'elizabeth', f: 'neutral', t: "...It's very cold. I'd forgotten. One forgets, in the Room. It's never anything in the Room. Shall we walk?" },
       { choose: [
@@ -1160,9 +1160,9 @@
         ] }
       ] },
       { n: "At the end, at the old man's place, she stopped, and put her gloved hands on the rail, and looked at the sea for a long time. Then she took her right glove off. Finger by finger, and folded it, and put it in her pocket. And pushed her sleeve back." },
-      { n: "Her wrist was covered. Not the small notes Solar had seen there all year, a line at a time, *it's just closed*, *21st. Party. Cake.* The whole inside of her forearm, from the heel of her hand to past the elbow, as far as the sleeve would go back, was written over in blue ink. Small. Close. Line under line, in her neat slanted hand, some of it faded nearly to nothing and some of it fresh, written over itself in places where she'd run out of arm." },
+      { n: "Her wrist was covered. Not the small notes Solar had seen there all year, a line at a time, *it's just closed*, *21st. Party. Cake.* The whole inside of her forearm, from the heel of her hand to past the elbow, as far as the sleeve would go back, was written over in red ink. Small. Close. Line under line, in her neat slanted hand, some of it faded nearly to nothing and some of it fresh, written over itself in places where she'd run out of arm." },
       { n: "And at the end of every line, the same two words. *Tell Theo.*" },
-      // CG: eqx-tell-theo — a woman's bare forearm held out over a gray winter sea, from wrist to elbow written over in small blue ink lines, every line ending in the same two words; a blue coat sleeve pushed back, the other gloved hand on a pier rail.
+      // CG: eqx-tell-theo — a woman's bare forearm held out over a gray winter sea, from wrist to elbow written over in small red ink lines, every line ending in the same two words; a black coat sleeve pushed back, the other gloved hand on a pier rail.
       { cg: 'eqx-tell-theo' },
       { s: 'elizabeth', f: 'neutral', t: "I started in May. He asked me to. He said, sister, if you are going to go outside without me, at least bring me back the descriptions. So I did. Every time I came out. I wrote them down so I wouldn't lose them on the way home, and I told him, every evening, at the table, and he'd ask twenty questions about each one, and I'd wash them off in the morning and start again." },
       { s: 'elizabeth', f: 'neutral', t: "I haven't washed since the twenty-first. I've kept writing. I can't seem to stop. Everything I see, I write down for him, and then there's nobody at the table, and I can't wash it off, because then it'll be as if I never saw it." },
@@ -1229,7 +1229,7 @@
           { s: 'elizabeth', f: 'neutral', t: "He wore it once. For the party he didn't go to. He said he'd be cold on purpose. It's still a little cold. I think it's keeping the cold for him." }
         ] },
         { ifFlag: 'eqx-eliz-gift-globe', then: [
-          { n: "She had the snow globe in her coat pocket. Solar could see the shape of it, round, against the blue cloth; and every so often, when she thought nobody was looking, Elizabeth put her hand in her pocket and turned it over, once, and left it to snow." }
+          { n: "She had the snow globe in her coat pocket. Solar could see the shape of it, round, against the black cloth; and every so often, when she thought nobody was looking, Elizabeth put her hand in her pocket and turned it over, once, and left it to snow." }
         ] },
         { ifFlag: 'eqx-eliz-gift-box', then: [
           { n: "She had the music box with her. She didn't open it. She only took it out of her pocket once, and held it, closed, and said, *he opened it in the doorway. Do you remember? He didn't wait. You told me not to make him wait.* And put it away again." }
@@ -1244,7 +1244,7 @@
     ] },
     { after: '2/27', slot: 'after', title: '10: not white', place: 'Naganaki Shrine', time: 'Daytime', music: 'tender', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "The card was blue, and folded once, and the copperplate was neat again. Quick. Every stroke where it should be, and a little flourish on the *E* that she hadn't done since the autumn." },
+      { n: "The card was red, and folded once, and the copperplate was neat again. Quick. Every stroke where it should be, and a little flourish on the *E* that she hadn't done since the autumn." },
       { n: "*The shrine. Two o'clock. I have a request, and it isn't mine. — E.*" },
       { n: "And under it, smaller: *I have been outside four times this week. Theodore would have said that is a great deal of outside. I've decided he would have been proud and a little jealous.*" },
       { place: 'Naganaki Shrine', time: 'Daytime', bg: 'eqx-shrine-plum', soft: true },
@@ -1272,7 +1272,7 @@
           { n: "Solar shut her mouth. She stood beside her in front of the old tree, and looked too, and kept it to herself, whatever she saw." }
         ] },
         { t: "Can I hold the book while you look?", notes: 3, flag: 'eqx-eliz-held-book', then: [
-          { n: "Elizabeth went very still. Then she held it out. Both arms straight, the way she'd held out the green parcel at the blue door. Solar took it. It was heavy, much heavier than it looked, and warm, and she held it against her own chest the way Elizabeth had, and Elizabeth's arms, empty, hung at her sides for a second, and then came up, slowly, and she put her bare hands, gloves off, into the pockets of her blue coat like any girl on any Sunday, and turned back to the tree." }
+          { n: "Elizabeth went very still. Then she held it out. Both arms straight, the way she'd held out the green parcel at the red door. Solar took it. It was heavy, much heavier than it looked, and warm, and she held it against her own chest the way Elizabeth had, and Elizabeth's arms, empty, hung at her sides for a second, and then came up, slowly, and she put her bare hands, gloves off, into the pockets of her black coat like any girl on any Sunday, and turned back to the tree." }
         ] }
       ] },
       { n: "It took a long time." },
@@ -1281,7 +1281,7 @@
       { n: "And then her breath caught." },
       { s: 'elizabeth', f: 'surprised', t: "...Oh." },
       { s: 'elizabeth', f: 'surprised', t: "Oh, it isn't. It isn't white at all." },
-      // CG: eqx-not-white — a woman in a blue coat and small blue cap standing close beneath an old gnarled plum tree in early bloom, her face turned up into the flowers, lips parted; beside her a girl in a school coat holding a large old book against her chest, both lit by pale late-winter sun.
+      // CG: eqx-not-white — a woman in a black coat and small black cap with a red band standing close beneath an old gnarled plum tree in early bloom, her face turned up into the flowers, lips parted; beside her a girl in a school coat holding a large old book against her chest, both lit by pale late-winter sun.
       { cg: 'eqx-not-white' },
       { s: 'elizabeth', f: 'surprised', t: "It's green. At the middle. Look, look there, where the little threads come out, it's green, it's the green of a pear. And the edges aren't white, they're— they've got pink in them, only at the very edge, as if somebody's breathed on them. And the backs are a different colour from the fronts. The backs are nearly blue. Nobody tells you the backs are blue." },
       { s: 'elizabeth', f: 'happy', t: "And there's a smell. He didn't say anything about a smell. He didn't know. It smells like— it smells like the inside of a sugar bowl. In the cold. It smells like somebody put the lid back on a sugar bowl a moment ago." },
@@ -1329,8 +1329,8 @@
       ] },
       { n: "When the sun went off the hall, she stood up. She tucked the book under one arm, and with the other hand, the bare one, she reached up into the old plum, carefully, to a low branch, and didn't break anything; only touched one flower, with the tip of one finger, the way you'd touch a sleeping animal to see if it was warm." },
       { s: 'elizabeth', f: 'happy', t: "Thank you, Solar. For the request. It was his, but you carried it. That's a different thing from fulfilling it, and I think it's the better one." },
-      { n: "Something settled in Solar's chest as she said it. Low and steady, a long note under everything; the blue card that had sat there since a room at the end of a passage two winters ago, all the way round now, full. It didn't feel like an ending. It felt like a door that had been held exactly long enough, and let go, and closed properly, all by itself, with a sound like a breath." },
-      { n: "At the top of the hundred and twelve steps Elizabeth stopped and looked back at the trees. Then she pushed back her cuff, and on the inside of her wrist, in fresh blue ink, small, she wrote one more line. Solar didn't try to read it. Elizabeth saw her not trying, and smiled, and turned her wrist so she could." },
+      { n: "Something settled in Solar's chest as she said it. Low and steady, a long note under everything; the red card that had sat there since a room at the end of a passage two winters ago, all the way round now, full. It didn't feel like an ending. It felt like a door that had been held exactly long enough, and let go, and closed properly, all by itself, with a sound like a breath." },
+      { n: "At the top of the hundred and twelve steps Elizabeth stopped and looked back at the trees. Then she pushed back her cuff, and on the inside of her wrist, in fresh red ink, small, she wrote one more line. Solar didn't try to read it. Elizabeth saw her not trying, and smiled, and turned her wrist so she could." },
       { n: "*Pleasant surprise. Two today. Keep.*" }
     ] }
   ]

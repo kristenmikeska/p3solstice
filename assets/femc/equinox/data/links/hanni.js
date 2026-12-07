@@ -953,7 +953,7 @@
       { s: 'hanni', f: 'neutral', t: "I can feel her now. All the time. Not like a person. Like when you've got your hand on a rope and someone's on the other end. I can feel everybody on the other end of her. I can feel you, right now, across the table. It's like a tug." },
       { s: 'hanni', f: 'sad', t: "...It's the rota, Sol. That's what she is. She's the rota with a body. I spent a year keeping track of everybody on a piece of paper and something down there looked at it and went, *oh, that's what you are*." },
       { ifEvent: 'eqx-held-too-long', then: [
-        { n: "Solar didn't say anything. She thought about the Velvet Room, the other night, and Elizabeth on the blue velvet with her hands in her lap, and the sentence she'd said about Hanni without being asked. *That's what's happening to your Hanni in her sleep. It's making rope out of people.* Three strands to a person." },
+        { n: "Solar didn't say anything. She thought about the Velvet Room, the other night, and Elizabeth on the red velvet with her hands in her lap, and the sentence she'd said about Hanni without being asked. *That's what's happening to your Hanni in her sleep. It's making rope out of people.* Three strands to a person." },
         { n: "She looked at Hanni across the table, holding everybody, on the other end of every cord, and didn't say it, and felt the not-saying sit in her chest like something swallowed wrong." }
       ] },
       { s: 'hanni', f: 'serious', t: "Tonight. My door. I'm ready. I want to knock on it." },

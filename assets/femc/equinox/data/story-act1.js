@@ -115,10 +115,10 @@
     { n: "Solar did. She didn't say. She stood in the command room with the four spikes glowing on the screen, and felt, under her ribs, very faintly, like the pull of a kite string in a wind you can't feel on the ground, all of them." },
     { place: 'The Velvet Room', time: 'Late Night', bg: 'velvetroom-1', music: 'velvet' },
     { n: "She fell asleep in her clothes again, after the red, and woke on the velvet." },
-    { n: "The Room was the same. Blue, brass, the numbers climbing over the doors toward nothing, and the line of gold light under the one door where Elizabeth stood with the hem of her dress across it. But the floor in front of her was covered in paper." },
-    { n: "Sheets of it, laid out in two long rows across the blue carpet the way you'd lay out a hand of solitaire, edge to edge, neat. Elizabeth was on her knees between the rows with her book open on the floor beside her, and she looked up when Solar sat up, and her face was alight with the particular delight of somebody who's been doing a jigsaw alone for hours and has just found the corner." },
+    { n: "The Room was the same. Red, brass, the numbers climbing over the doors toward nothing, and the line of gold light under the one door where Elizabeth stood with the hem of her dress across it. But the floor in front of her was covered in paper." },
+    { n: "Sheets of it, laid out in two long rows across the red carpet the way you'd lay out a hand of solitaire, edge to edge, neat. Elizabeth was on her knees between the rows with her book open on the floor beside her, and she looked up when Solar sat up, and her face was alight with the particular delight of somebody who's been doing a jigsaw alone for hours and has just found the corner." },
     { s: 'elizabeth', f: 'happy', t: "Don't step on anything. It's taken me all night. Well, it's taken me what you'd call all night. Come and look. Come round that side. No, the *other* side, you'll scuff the left-hand row." },
-    // CG: eqx-records — a woman in a blue dress kneeling on blue carpet between two long rows of paper sheets laid out like a game of solitaire, a heavy blue book open beside her, a thin line of gold light under a door behind her.
+    // CG: eqx-records — a woman in a black dress kneeling on red carpet between two long rows of paper sheets laid out like a game of solitaire, a heavy red book open beside her, a thin line of gold light under a door behind her.
     { cg: 'eqx-records' },
     { n: "The left-hand row was hers. She knew it before she bent to read it, the way you know your own coat on a crowded rack. Four sheets, each one written in a hand she half recognised, small and careful, describing a fight. A kitchen in the dark. A street with snow on it. Something in a corner that wasn't a shadow. A girl alone with nothing in her hands, and the sense, written in at the bottom of each sheet in fainter ink, *not alone*." },
     { n: "The right-hand row was theirs. Four sheets in four different hands, Fuuka's tidy one and Mitsuru's sloping one and Akihiko's, which looked like it had been written while running, and one in a perfectly even type that could only have been Aigis. A street in the green. Something reaching. Hit it. Hit the part that comes through. And at the bottom of each one, fainter, *she's here*." },
@@ -143,7 +143,7 @@
       ] }
     ] },
     { n: "She looked at her own sheets again. Her own hand on them, smaller than she wrote now. And at the bottom of the last one, under *not alone*, in the margin, where nobody had any business writing anything, there was a fifth word she hadn't noticed." },
-    { n: "Heavy. Upright. Pressed so hard into the paper that it had come through to the carpet underneath, and when Elizabeth lifted the sheet to look, the word was there too, in the pile of the blue velvet, a shallow dent in the shape of four letters." },
+    { n: "Heavy. Upright. Pressed so hard into the paper that it had come through to the carpet underneath, and when Elizabeth lifted the sheet to look, the word was there too, in the pile of the red velvet, a shallow dent in the shape of four letters." },
     { n: "*stay*" },
     { s: 'elizabeth', f: 'neutral', t: "...That wasn't there when I laid them out." },
     { n: "Somewhere behind her, very far off, so faint it might have been the Room settling, something knocked twice on a door." }

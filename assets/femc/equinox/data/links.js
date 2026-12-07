@@ -69,7 +69,7 @@
   { id: 'elizabeth', name: 'Elizabeth', short: 'Elizabeth', arcana: 'Velvet Room', numeral: '', from: 'Persona 3', kind: 'frame',
     romance: null, starts: '4/7', hidden: true,
     home: { area: 'Iwatodai Dorm', spot: 'Front', slot: 'after', days: [0, 1, 2, 3, 4, 5, 6],
-            hint: 'Some Sundays, a card of blue paper under the door, and a woman in blue waiting at the gate.' },
+            hint: 'Some Sundays, a card of red paper under the door, and a woman in black and red waiting at the gate.' },
     status: 'stub', todo: 'Requests, Velvet Room visits and outings.' },
   { id: 'rio-saori', name: 'Rio & Saori', short: 'Rio & Saori', arcana: 'Hermit', numeral: 'IX', from: 'Persona 3', kind: 'group',
     romance: null, starts: '4/8', members: ['rio', 'saori'], cast: { rio: 'Rio', saori: 'Saori' },

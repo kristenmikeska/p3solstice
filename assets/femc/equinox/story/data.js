@@ -397,10 +397,10 @@ window.EQX_STORY = {
         },
         {
           "id": "blank-page",
-          "text": "Two mysteries from the first week: in the Velvet Room, a strange blue elevator, the attendant Elizabeth keeps a book with a page for everyone who arrives, and Solar's page is blank. And on a station bench sits a shy girl named Wren, who keeps missing the last train.",
+          "text": "Two mysteries from the first week: in the Velvet Room, a strange red elevator, the attendant Elizabeth keeps a book with a page for everyone who arrives, and Solar's page is blank. And on a station bench sits a shy girl named Wren, who keeps missing the last train.",
           "more": "No ink will stay on Solar's page. Elizabeth has never seen anything like it.\n\nWren is the first kind face Solar meets. She wears a porter's coat far too big for her, hides her hair under her cap, and refuses every camera with a joke. She hums Solar's own wordless song back to her. Solar visits her all year.\n\nFar off, every night, there's a train horn where no train should be running.",
           "art": {
-            "want": "Split image: Elizabeth in blue holding open a huge book on a blank page; and a small frightened girl in a too-big navy porter's coat and cap on the last bench at Iwatodai Station at dusk.",
+            "want": "Split image: Elizabeth in black and red holding open a huge book on a blank page; and a small frightened girl in a too-big navy porter's coat and cap on the last bench at Iwatodai Station at dusk.",
             "hints": [
               "Elizabeth",
               "Velvet Room",
@@ -812,7 +812,7 @@ window.EQX_STORY = {
               "name": "Elizabeth",
               "line": "The Velvet Room attendant. Delighted, formal, a little strange.",
               "art": {
-                "want": "Elizabeth in blue with her big book.",
+                "want": "Elizabeth in black and red with her big book.",
                 "hints": [
                   "Elizabeth",
                   "Velvet Room"

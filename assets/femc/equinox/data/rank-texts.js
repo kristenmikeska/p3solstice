@@ -442,7 +442,7 @@
       R('parents-hoax', "i'll know when, mom", 3, [M('kim-mom', 'Good. So will I.')])] });
 
   /* ── fork D: Chaewon, Sakura, Kazuha, Eunchae (all gated noFlag dead.<self>: a rank can be reached late), Mrs. Oka,
-     Rio & Saori. Elizabeth skipped (no phone, invite: null; she writes on blue cards). Every text is branch-neutral: it reacts
+     Rio & Saori. Elizabeth skipped (no phone, invite: null; she writes on red cards). Every text is branch-neutral: it reacts
      to beats that play whichever choice Solar made. [INVENTED — confirm]: the texts' contents. ── */
 
   // chaewon 3: the empty club at six (zero), the first ten counted in together, "you're one I always get right"

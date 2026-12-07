@@ -1250,7 +1250,7 @@
         ] },
         { n: "They were on the rim, side by side. Her mother at the edge. Her father beside her, an inch away. Her father looked older than he had in August by about ten years and younger than he had in November by about five." }
       ] },
-      { s: 'jaesang-runners', f: 'neutral', t: "Elizabeth came to the third floor. Last night. She knocked. Front, which I appreciated. She stood in the door in that blue coat and told us how the doors work. Very clearly. She'd clearly told several people already." },
+      { s: 'jaesang-runners', f: 'neutral', t: "Elizabeth came to the third floor. Last night. She knocked. Front, which I appreciated. She stood in the door in that black coat and told us how the doors work. Very clearly. She'd clearly told several people already." },
       { s: 'jaesang-runners', f: 'neutral', t: "Nothing crosses that you aren't holding. That's the term. Whatever you've got in your hands when you go through comes with you. Whatever you don't, doesn't. She said she'd advise holding very little. She said it to me, specifically, looking at my pockets." },
       { s: 'solji-runners', f: 'neutral', t: "He's been emptying them all morning. He's got it down to a pen." },
       { s: 'jaesang-runners', f: 'neutral', t: "I've got it down to a pen and a phone that doesn't work. I'm keeping the phone. There are eleven things on it I'm not leaving in a drawer in Japan." },

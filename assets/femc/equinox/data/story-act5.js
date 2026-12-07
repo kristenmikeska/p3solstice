@@ -124,8 +124,8 @@
     scene: [
     { place: 'Iwatodai · Funeral Hall', time: 'Evening', bg: 'eqx-funeral-hall', music: 'tender' },
     { n: "The Kirijo Group arranged it, which meant Mitsuru arranged it, the night of the Emperor's Birthday, in a small hall near the station that smelled of incense and floor polish and was very warm. There was no body. Elizabeth had taken her brother somewhere none of them could follow and come back without him and said only that it was done." },
-    { n: "There was a photograph instead. Nobody had known there was one. Junpei had taken it at the culture festival, of somebody else, and Theodore had been in the edge of it by accident, in his blue suit, holding a paper cup of something with both gloved hands as though it might get away; and Mitsuru had had it enlarged and framed, and it stood on the altar among the white chrysanthemums with the corner of a stranger's sleeve still in it." },
-    { n: "Elizabeth sat in the front row, on the end, in her blue coat. She didn't speak. She hadn't spoken since the Velvet Room. When people bowed to her she bowed back, exactly, the correct depth, and her face did nothing at all." },
+    { n: "There was a photograph instead. Nobody had known there was one. Junpei had taken it at the culture festival, of somebody else, and Theodore had been in the edge of it by accident, in his black-and-red suit, holding a paper cup of something with both gloved hands as though it might get away; and Mitsuru had had it enlarged and framed, and it stood on the altar among the white chrysanthemums with the corner of a stranger's sleeve still in it." },
+    { n: "Elizabeth sat in the front row, on the end, in her black coat. She didn't speak. She hadn't spoken since the Velvet Room. When people bowed to her she bowed back, exactly, the correct depth, and her face did nothing at all." },
     { n: "On her lap, both hands on it, was the book." },
     { n: "Mitsuru stood up at the front, when the incense had been lit, and the room went still. She had a card in her hand. She didn't look at it." },
     { s: 'mitsuru', f: 'serious', t: "The Group asked me to say a few words for Theodore. I didn't know him well. I don't think any of us did. He held a door for us, once, all night, and I never thanked him for it." },
@@ -666,7 +666,7 @@
     cast: { solar: 'Solar', elizabeth: 'Elizabeth' },
     scene: [
     { place: 'The Velvet Room', time: 'Late Night', bg: 'velvetroom-1', music: 'velvet' },
-    { n: "The music was back. That was the first thing. Low, long, the note under everything; it had come back sometime in January, and Solar had stood in the Paulownia passage outside the blue door the first night she heard it and cried, a little, for no reason she could have told anyone." },
+    { n: "The music was back. That was the first thing. Low, long, the note under everything; it had come back sometime in January, and Solar had stood in the Paulownia passage outside the red door the first night she heard it and cried, a little, for no reason she could have told anyone." },
     { n: "Elizabeth was at her table. The tea things were new. Plain white. She'd thrown the old set away, all of it, every cup, even the ones that hadn't broken." },
     { n: "She hadn't spoken to Solar in six weeks. She'd fused Personas and handed back cards and nodded at requests and never said one word, and her face had been a shut door the whole time." },
     { n: "Tonight she looked up." },
@@ -1136,7 +1136,7 @@
     { dark: true },
     { n: "The last red hour came at midnight on Saturday, the way all of them had, and they were already standing round the well when it did." },
     { n: "Everyone. Not only the ones who fought. Mitsuru had said nobody who couldn't fight would go down, and nobody had listened, and in the end she'd stopped saying it. The parents. The girls. The guesthouse. Ken with Koromaru on a lead for the first time in his life. A crowd round a hole in a school courtyard in the red, coats buttoned, quiet, the way people stand at the edge of a platform." },
-    { n: "Elizabeth was there. Nobody had seen her come. She stood a little apart, by the persimmon tree, in her blue coat, with the book under her arm." },
+    { n: "Elizabeth was there. Nobody had seen her come. She stood a little apart, by the persimmon tree, in her black coat, with the book under her arm." },
     { s: 'elizabeth', f: 'neutral', t: "When it's over, if it's over, I'll open the doors. Wherever I can. Go through any one that's yours. Don't hold anything you can't carry." },
     { s: 'elizabeth', f: 'neutral', t: "And don't wait for me. I'm afraid I've got a door of my own to see to." },
     { n: "They went down the rope. The Well had no floors anymore. It was only the rope, gold, and the dark, and the long drop past the places the floors had been; and at the bottom, where the sky was underfoot, the field." },

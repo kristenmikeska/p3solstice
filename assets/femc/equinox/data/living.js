@@ -15,7 +15,7 @@
    after the day, so the invites are after-class, the walk home, homework, rehearsal, a shift ending.
    Who's here:
      - Every Equinox link but two: `unknown` (the hidden link, skipped as asked) and Elizabeth (her link file sets invite: null:
-       no phone; she writes on blue cards, so she gets nothing here, and an invite field would override that null).
+       no phone; she writes on red cards, so she gets nothing here, and an invite field would override that null).
      - Group links text as the group, in one voice: Ken & Koromaru (Ken), Fuuka & Chenle (both, "we"), Rio & Saori (Rio types,
        Saori corrects), Jaemin & Sunoo (Jaemin), the trio and the Hate Club ("we"), the parents (Solji for the Lees, Miseon for
        the Incheon parents, Mrs. Kim for the Kims).

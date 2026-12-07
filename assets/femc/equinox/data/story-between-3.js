@@ -812,7 +812,7 @@
     { n: "Once. Not twice. She counted the silence after it, the way everyone in the dorm counted now without knowing they did it: one second, two, three, five. Nothing. No second knock. No voice." },
     { n: "Then, through the door, mild, a little apologetic, the voice of someone who had been doing this for several nights and was tired of it:" },
     { s: 'elizabeth', f: 'neutral', t: "Once. I know. I'm doing it on purpose. I find it saves everyone a great deal of time." },
-    { n: "Solar opened the door. Elizabeth was standing in the hallway in her blue coat with her book under her arm, alone, with her free hand still raised and folded into a small polite fist, as if she'd been considering whether to knock again and had decided, firmly, against it." },
+    { n: "Solar opened the door. Elizabeth was standing in the hallway in her black coat with her book under her arm, alone, with her free hand still raised and folded into a small polite fist, as if she'd been considering whether to knock again and had decided, firmly, against it." },
     { s: 'elizabeth', f: 'neutral', t: "Good evening. May I come in? I'm told it's polite to ask. I've asked forty people this week and I'm beginning to think it's a sort of game." },
     { s: 'solar', f: 'neutral', t: "...Forty?" },
     { s: 'elizabeth', f: 'neutral', t: "Forty-one doors. You're the last. I saved you. I can't decide yet whether that was kind." },
@@ -828,7 +828,7 @@
     { s: 'elizabeth', f: 'neutral', t: "Your father emptied every pocket he had. He's got it down to a pen and a telephone. Mr. Kim asked if he might carry a dog. I said I wasn't sure, and he said Nana would be very disappointed, and then he remembered Nana was at home, and laughed, and then had to sit down on the stairs." },
     { s: 'elizabeth', f: 'neutral', t: "Ken asked if Koromaru could come with him. I said Koromaru was already home. Ken said he knew that. He just wanted to have asked." },
     { s: 'solar', f: 'sad', t: "...Which door is mine?" },
-    { n: "Elizabeth looked at her. For a long time, the way she'd looked at her the very first night, over the table in the blue room, with the book open between them at a page with four handwritings on it." },
+    { n: "Elizabeth looked at her. For a long time, the way she'd looked at her the very first night, over the table in the red room, with the book open between them at a page with four handwritings on it." },
     { s: 'elizabeth', f: 'neutral', t: "I don't know. That's rather the whole point of you, isn't it." },
     { s: 'elizabeth', f: 'neutral', t: "Everyone else I've spoken to this week has one door, or two, at a pinch. You have more doors than I have fingers. I'd tell you which, if I knew. I'd tell you which I'd choose, if I were you, if you asked me to. You won't ask me. You've stopped asking people things, this year. I've noticed." },
     { choose: [
@@ -837,8 +837,8 @@
         { s: 'elizabeth', f: 'surprised', t: "...Oh. Thank you. Nobody's made me tea this week. Forty-one doors, and everyone so sad, and nobody thought of it. I didn't either. I make tea for a living." },
         { n: "She drank it slowly with both hands round the cup. Plain white cup, the dorm's own. She didn't say anything about the new set in the Velvet Room, and Solar didn't ask." }
       ] },
-      { t: "(Walk her back down to the blue door.)", flag: 'eqx-bt-a5-door-walk', then: [
-        { n: "She walked her down. Through the dorm in the dark, past the third-floor stairs where the two fathers were sitting up, who nodded; past the dining room, where the mothers were; out into the cold, down the hill, to the strip, to the blue door in the Paulownia passage that nobody else could see. Elizabeth didn't say anything on the way. At the door she stopped and turned." },
+      { t: "(Walk her back down to the red door.)", flag: 'eqx-bt-a5-door-walk', then: [
+        { n: "She walked her down. Through the dorm in the dark, past the third-floor stairs where the two fathers were sitting up, who nodded; past the dining room, where the mothers were; out into the cold, down the hill, to the strip, to the red door in the Paulownia passage that nobody else could see. Elizabeth didn't say anything on the way. At the door she stopped and turned." },
         { s: 'elizabeth', f: 'neutral', t: "Thank you. I've walked everyone else home. It was nice to be walked." }
       ] },
       { t: "What will you hold?", flag: 'eqx-bt-a5-door-hold', then: [
