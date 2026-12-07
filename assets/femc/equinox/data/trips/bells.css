@@ -1,0 +1,112 @@
+/* Persona 3: Equinox · the 108 bells (12/31 late - 1/1 early, .eqt.t-bells): data/trips/bells.js (Dec 7 2026, art batch 232).
+   Its own file so trips.css stays untouched; loaded after trips.css on femc-equinox-game.html. The shared pieces (CGs, sheets,
+   the art title card, planner badges) copy the sports festival's block; the bell and the fortune box are the demo's
+   (mockups/equinox-ideas/trip-bells.html) with Kat's bell, log, rope, rings, beads and omikuji on top, and the demo's drawn
+   bell, log and box kept as the stand-ins. Palette: blood red, oxblood, near-black, bone only. */
+.eqt.t-bells .cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.eqt.t-bells .cgl.on { opacity: 1; }
+.eqt.t-bells .sfp, .eqt.t-bells .bdress { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.eqt.t-bells .act, .eqt.t-bells .prp { position: absolute; z-index: 11; width: 0; height: 0; pointer-events: none; }
+.eqt.t-bells .act img, .eqt.t-bells .prp img { position: absolute; max-width: none; }
+.eqt.t-bells .act img { filter: brightness(.9) sepia(.1); }
+.eqt.t-bells .act.l, .eqt.t-bells .prp.l { transform: scaleX(-1); }
+.eqt.t-bells .sfp .act::after, .eqt.t-bells .bl .act::after, .eqt.t-bells .om .act::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; top: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .45); filter: blur(.6cqh); }
+.eqt.t-bells .bdress .prp img { filter: drop-shadow(0 .6cqh .8cqh rgba(5, 1, 2, .6)); }
+.eqt.t-bells .tcard.art { background-size: cover; background-position: center; place-content: center start; text-align: left; padding: 0 0 0 7cqw; }
+.eqt.t-bells .tcard.art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 3, 4, .72), rgba(10, 3, 4, .2) 62%, transparent); }
+.eqt.t-bells .tcard.art p { margin: 0; max-width: 46cqw; }
+.eqt.t-bells .tcard.art .bar { margin: 1.6cqh 0 0; }
+.eqt.t-bells .plan .pl .ic { position: absolute; left: .8cqw; top: .8cqh; width: 7cqh; height: 7cqh; background: center / contain no-repeat; filter: drop-shadow(0 .3cqh .6cqh #000); }
+.eqt.t-bells .hud .t .hb { float: left; width: 4.4cqh; height: 4.4cqh; margin: -.2cqh .8cqw 0 0; }
+
+/* the bell (joya no kane) */
+.eqt.t-bells .bl { position: absolute; inset: 0; z-index: 10; cursor: pointer; touch-action: none; overflow: hidden; }
+.eqt.t-bells .bl.calm { cursor: default; }
+.eqt.t-bells .bl .bbell img { filter: drop-shadow(0 1.4cqh 2cqh rgba(5, 1, 2, .7)); }
+.eqt.t-bells .bl.hum .bbell { animation: eqtb-hum .9s cubic-bezier(.2, .9, .3, 1); }
+@keyframes eqtb-hum { 15% { transform: translateX(.35cqh); } 35% { transform: translateX(-.25cqh); } 55% { transform: translateX(.15cqh); } 75% { transform: translateX(-.06cqh); } }
+.eqt.t-bells .lrig { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; z-index: 10; pointer-events: none; }
+.eqt.t-bells .lrig img { position: absolute; max-width: none; filter: drop-shadow(0 .8cqh 1cqh rgba(5, 1, 2, .6)); }
+.eqt.t-bells .lrig .beam { position: absolute; top: 0; height: 1.8cqh; background: linear-gradient(#2a0709, #120305); box-shadow: 0 .4cqh .8cqh rgba(0, 0, 0, .6); z-index: 1; }
+.eqt.t-bells .bl .act { z-index: 12; }
+.eqt.t-bells .bl .prp.pine { z-index: 9; }
+.eqt.t-bells .bl .prp.rope { z-index: 11; }
+.eqt.t-bells .bl .prp.rg { z-index: 13; }
+.eqt.t-bells .bl .prp.rg.deep img { filter: drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .55)); }
+/* the demo's drawn stand-ins (only when the bell props aren't cut) */
+.eqt.t-bells .bl .roof { position: absolute; left: 30%; right: 20%; top: 4%; height: 8cqh; background: #120305; clip-path: polygon(6% 100%, 0 40%, 50% 0, 100% 40%, 94% 100%); }
+.eqt.t-bells .bl .dbell { position: absolute; left: 70%; top: 12%; width: 26cqh; height: 34cqh; margin-left: -13cqh; transform-origin: 50% 0; }
+.eqt.t-bells .bl .dbell i { position: absolute; inset: 0; border-radius: 40% 40% 8% 8% / 30% 30% 6% 6%; background: linear-gradient(90deg, #2a2224, #4a3a3c 35%, #2a2224 70%, #1a1416); box-shadow: inset 0 -2cqh 0 #1a1416; }
+.eqt.t-bells .bl .dbell.ring { animation: eqtb-ring .9s cubic-bezier(.2, .9, .3, 1); }
+@keyframes eqtb-ring { 10% { transform: rotate(4deg); } 30% { transform: rotate(-2.6deg); } 50% { transform: rotate(1.5deg); } 70% { transform: rotate(-.8deg); } }
+.eqt.t-bells .bl .dlog { position: absolute; left: 34%; top: 42%; width: 24cqw; height: 7cqh; border-radius: 3cqh; background: linear-gradient(#7a1a14, #3a0a0c); box-shadow: inset 0 -1.2cqh 0 rgba(0, 0, 0, .3); transition: transform .12s ease-out; }
+.eqt.t-bells .bl .wave { position: absolute; left: 70%; top: 30%; width: 30cqh; height: 30cqh; margin: -15cqh; border-radius: 50%; border: .5cqh solid rgba(246, 239, 233, .6); pointer-events: none; animation: eqtb-wave 1.6s ease-out forwards; }
+.eqt.t-bells .bl .wave.deep, .eqt.t-bells .bl .wave.red { border-color: var(--red); border-width: .8cqh; box-shadow: 0 0 4cqh var(--red); }
+@keyframes eqtb-wave { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+.eqt.t-bells .bl .who { position: absolute; z-index: 3; left: 6%; bottom: 14%; width: 12cqh; height: 12cqh; border-radius: 50%; border: .35cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); }
+/* the swing meter */
+.eqt.t-bells .bl .pw { position: absolute; z-index: 14; right: 5cqw; bottom: 12cqh; width: 3.4cqh; height: 40cqh; background: #120305; border: .3cqh solid var(--clot); }
+.eqt.t-bells .bl .pw .band { position: absolute; left: -.8cqh; right: -.8cqh; bottom: 80%; height: 18%; border: .3cqh dashed var(--bone); }
+.eqt.t-bells .bl .pw .lv { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(0deg, var(--crim), var(--red2)); }
+.eqt.t-bells .bl .pw::after { content: "Swing"; position: absolute; left: 50%; top: 102%; transform: translateX(-50%); padding-top: .6cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+/* the counter: Kat's ring of 108 beads (906 x 1203 with its tassel; the ring is the top 906 x 906), the unrung part shaded */
+.eqt.t-bells .beads { position: absolute; z-index: 14; left: 3cqw; bottom: 4cqh; width: 22cqh; height: calc(22cqh * 1203 / 906); pointer-events: none; }
+.eqt.t-bells .beads:not(.art) { height: 22cqh; }
+.eqt.t-bells .beads img { position: absolute; left: 0; top: 0; width: 100%; filter: drop-shadow(0 .6cqh 1cqh rgba(5, 1, 2, .7)); transition: filter .4s; }
+.eqt.t-bells .beads .ring { position: absolute; left: 0; top: 0; width: 22cqh; height: 22cqh; border-radius: 50%; border: 1.2cqh dotted var(--clot); box-sizing: border-box; }
+.eqt.t-bells .beads .shade { position: absolute; left: 0; top: 0; width: 22cqh; height: 22cqh; border-radius: 50%;
+  background: conic-gradient(from 180deg, transparent 0 var(--p, 0%), rgba(10, 3, 4, .78) var(--p, 0%) 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent 84%, #000 85% 100%, transparent 100%); mask: radial-gradient(closest-side, transparent 84%, #000 85% 100%, transparent 100%); }
+.eqt.t-bells .beads b { position: absolute; left: 11cqh; top: 10cqh; transform: translate(-50%, -50%); font: italic 900 8cqh/.85 var(--loud); color: var(--bone); text-shadow: .08em .08em 0 var(--clot); }
+.eqt.t-bells .beads small { position: absolute; left: 11cqh; top: 15cqh; transform: translateX(-50%); white-space: nowrap; font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.eqt.t-bells .beads.red b { color: var(--red); animation: eqtb-shake .3s steps(2) 3; }
+.eqt.t-bells .beads.red img { filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .8)); }
+@keyframes eqtb-shake { 50% { transform: translate(-46%, -52%); } }
+
+/* the fortune box */
+.eqt.t-bells .om { position: absolute; inset: 0; z-index: 10; cursor: pointer; }
+.eqt.t-bells .om .act { z-index: 12; }
+.eqt.t-bells .om .act.wob img { animation: eqtb-wob .22s ease-in-out; }
+@keyframes eqtb-wob { 30% { transform: rotate(-2deg) translateY(-.4cqh); } 70% { transform: rotate(1.6deg); } }
+.eqt.t-bells .om .box { position: absolute; z-index: 13; left: 62%; bottom: 24cqh; width: 16cqh; height: 34cqh; margin-left: -8cqh; padding: 0; cursor: pointer; transition: transform .1s; transform-origin: 50% 100%;
+  background: linear-gradient(90deg, #5a0d16, #8f0b1f 50%, #5a0d16); border: .5cqh solid #2a0709; border-radius: 1cqh; }
+.eqt.t-bells .om .box.art { background: none; border: 0; }
+.eqt.t-bells .om .box:not(.art)::before { content: "Fortunes"; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-90deg); font: italic 900 3cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--bone); white-space: nowrap; }
+.eqt.t-bells .om .box:focus-visible { outline: .3cqh solid var(--bone); outline-offset: .6cqh; }
+.eqt.t-bells .om .box .prp { z-index: 1; }
+.eqt.t-bells .om .box.sh1 { transform: rotate(-14deg) translateY(-1cqh); }
+.eqt.t-bells .om .box.sh2 { transform: rotate(12deg) translateY(-1cqh); }
+.eqt.t-bells .om .stick { position: absolute; z-index: 12; left: 62%; bottom: 52cqh; width: 1.2cqh; height: 14cqh; margin-left: -.6cqh; background: #e9d2c2; border-radius: .4cqh; opacity: 0; transform: translateY(6cqh); transition: transform .5s var(--spring), opacity .2s; }
+.eqt.t-bells .om .stick.art { background: none; width: 0; height: 14cqh; margin: 0; }
+.eqt.t-bells .om .stick.out { opacity: 1; transform: translateY(0); }
+.eqt.t-bells .om .stick b { position: absolute; left: 50%; top: -3cqh; transform: translateX(-50%); font: italic 900 2.4cqh/1 var(--loud); color: var(--bone); text-shadow: 0 .2cqh .4cqh #000; }
+.eqt.t-bells .om .prp.rack { z-index: 9; }
+.eqt.t-bells .om .prp.knot, .eqt.t-bells .om .prp.arrow { z-index: 12; }
+.eqt.t-bells .om .prp.knot img, .eqt.t-bells .om .prp.arrow img { animation: eqtb-pop .4s var(--spring); filter: drop-shadow(0 .6cqh .8cqh rgba(5, 1, 2, .6)); }
+@keyframes eqtb-pop { from { transform: scale(.3); opacity: 0; } }
+.eqt.t-bells .om .drack { position: absolute; right: 6cqw; top: 8%; width: 18cqw; height: 26cqh; border-top: .6cqh solid #2a0709; background: repeating-linear-gradient(90deg, transparent 0 1cqw, rgba(239, 230, 222, .5) 1cqw 1.4cqw) 0 1cqh / 100% 6cqh no-repeat; }
+.eqt.t-bells .om .slip { position: absolute; z-index: 15; left: 50%; top: 46%; width: 44cqw; padding: 2.4cqh 2.4cqw; transform: translate(-50%, -50%); background: #efe6de; color: #1e0d0a; box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .6); cursor: default;
+  transform-origin: 50% 0; animation: eqtb-unroll .6s var(--spring); }
+@keyframes eqtb-unroll { from { transform: translate(-50%, -50%) scaleY(.05); } }
+.eqt.t-bells .om .slip h4 { margin: 0 0 .4cqh; font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; color: var(--crim); }
+.eqt.t-bells .om .slip h4 small { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; color: #6b4a44; margin-bottom: .6cqh; }
+.eqt.t-bells .om .slip p { margin: .8cqh 0 0; font: 500 2.3cqh/1.3 var(--body); }
+.eqt.t-bells .om .slip p b { font: italic 800 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: #6b4a44; margin-right: .6cqw; }
+.eqt.t-bells .om .slip .fb { margin-top: 1.6cqh; }
+.eqt.t-bells .om .slip.tied { animation: eqtb-tie .8s ease-in forwards; }
+@keyframes eqtb-tie { to { transform: translate(30cqw, -40cqh) scale(.1) rotate(40deg); opacity: 0; } }
+.eqt.t-bells .om .tap { position: absolute; z-index: 13; left: 62%; bottom: 18cqh; transform: translateX(-50%); white-space: nowrap; font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .eqt.t-bells .bl.hum .bbell, .eqt.t-bells .bl .dbell.ring, .eqt.t-bells .bl .wave, .eqt.t-bells .om .act.wob img, .eqt.t-bells .om .slip, .eqt.t-bells .beads.red b { animation: none; } }
+html.eqx-still .eqt.t-bells .bl.hum .bbell, html.eqx-still .eqt.t-bells .om .act.wob img, html.eqx-still .eqt.t-bells .om .slip, html.eqx-still .eqt.t-bells .beads.red b { animation: none; }
+@media (max-width: 720px) {
+  .eqt.t-bells .beads { width: 15cqh; height: calc(15cqh * 1203 / 906); left: 2cqw; bottom: 3cqh; }
+  .eqt.t-bells .beads:not(.art) { height: 15cqh; }
+  .eqt.t-bells .beads .ring, .eqt.t-bells .beads .shade { width: 15cqh; height: 15cqh; }
+  .eqt.t-bells .beads b { left: 7.5cqh; top: 6.8cqh; font-size: 5.4cqh; }
+  .eqt.t-bells .beads small { left: 7.5cqh; top: 10.4cqh; font-size: 1.2cqh; }
+  .eqt.t-bells .bl .pw { right: 4cqw; height: 30cqh; }
+  .eqt.t-bells .om .slip { width: 86cqw; }
+  .eqt.t-bells .om .box, .eqt.t-bells .om .stick, .eqt.t-bells .om .tap { left: 66%; }
+  .eqt.t-bells .tcard.art p { max-width: 74cqw; }
+}

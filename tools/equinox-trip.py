@@ -63,6 +63,13 @@ OUT
     events' running-with-the-slip cell (5) by head-top height (MATCH). Minji's relay sheet came on a pale grey haze (alpha
     43-100 over the whole sheet): HALO clears it. Jihoon's run sheet repeats its top row in the bottom row (a 3-frame stride,
     looped twice: fine as it is).
+  art batch 232 (Dec 7): the 108 bells (56H): six backgrounds (belltower, belltower-red, line, omikuji, stalls, sunrise),
+    CGS['bells'] (dawn-haechan, dawn-jungwon and the rare 109 cut; dawn-minji, -jihoon, -friends, bell, soba, kotatsu, fortune
+    listed though not made yet, so they never land in bg/), walk / bell / fortune sheets for Solar, Haechan, Jungwon, Minji and
+    Jihoon (STAND 'bell': praying and blowing on the hands, cells 5-6, as the rope cells reach above the head and the strike
+    cells lean; STAND 'fortune': the stick dropping and watching the sunrise, cells 2 and 6, as the hop is in the air), props
+    bell, omikuji, newyear, effects fx-ring (its near-invisible grey checker haze, alpha 1-2, goes in clean_fx's alpha <= 8
+    pass), ui-card, ui-places, and ui-beads (one transparent ring of 108 prayer beads: SINGLE + CUT_ALPHA).
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -101,15 +108,19 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
                     'roof-cg', 'writing-cg', 'stalls-cg', 'upstream', 'rail'],
        # art batch 231 (Dec 6): the sports festival (56G-CG1..14; class wasn't made: listed so it never lands in bg/)
        'sports': ['home-haechan', 'home-jungwon', 'home-minji', 'home-jihoon', 'home-friends', 'slip-haechan', 'slip-jungwon',
-                  'slip-minji', 'slip-jihoon', 'slip-friends', 'class', 'relay', 'cheer', 'nobody']}
+                  'slip-minji', 'slip-jihoon', 'slip-friends', 'class', 'relay', 'cheer', 'nobody'],
+       # art batch 232 (Dec 7): the 108 bells (56H-CG1..10; only dawn-haechan, dawn-jungwon and 109 are cut so far)
+       'bells': ['dawn-haechan', 'dawn-jungwon', 'dawn-minji', 'dawn-jihoon', 'dawn-friends', 'bell', 'soba', 'kotatsu', 'fortune',
+                 '109']}
 # tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
 # -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
 SCROLL = {'snow': ['run'], 'lanterns': ['river-course']}   # art batch 228: lantern night's river (56F)
 PEOPLE = {'solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'}
-SINGLE = {'ui-card', 'ui-blindfold', 'ui-guestbook', 'ui-strip'}   # one picture, not a 3 x 2 sheet
+SINGLE = {'ui-card', 'ui-blindfold', 'ui-guestbook', 'ui-strip', 'ui-beads'}   # one picture, not a 3 x 2 sheet
 KEEP_ALPHA = {'ui-blindfold'}           # see-through on purpose: never cleaned
-CUT_ALPHA = {'ui-guestbook', 'ui-strip'}  # art batch 223b: one transparent picture (the inn's guest-book page): clean_fx, trimmed;
-                                         # art batch 229: lantern night's film strip (2172 x 724, six see-through frames)
+CUT_ALPHA = {'ui-guestbook', 'ui-strip', 'ui-beads'}  # art batch 223b: one transparent picture (the inn's guest-book page): clean_fx, trimmed;
+                                         # art batch 229: lantern night's film strip (2172 x 724, six see-through frames);
+                                         # art batch 232: the 108 bells' prayer-bead ring (1254 x 1254)
 # standing cells per sheet slug (for the scale; walk = every cell): night idle in / out and the can; pillow the wind-up and the
 # throw (the ready crouch, the duck and the hit are low); sneak pressed flat to the doorway and caught in the light
 STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
@@ -128,7 +139,11 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          'lantern': [2, 5],
          # art batch 231 (Dec 6): sports events: the bun in the teeth (cell 2, standing straight; the jump is in the air, the
          # pom-poms go above the head, the squat, the slip run and the tug lean are low)
-         'events': [1]}
+         'events': [1],
+         # art batch 232 (Dec 7): the 108 bells. bell: praying and blowing on the hands (cells 5-6; the rope cells reach above
+         # the head, the pull and the swing lean, the bow bends); fortune: the stick dropping and watching the sunrise (cells 2
+         # and 6; the box is held at the face in cell 1, the hop is in the air, the slip is tied up high)
+         'bell': [4, 5], 'fortune': [1, 5]}
 # art batch 231: sheets with no standing cell, scaled to another sheet of the same person: (trip, slug) -> (that sheet, its
 # cell, this sheet's cells), matching the median head-top height (head_top: the arms and the baton left out). The run's six
 # strides and the relay's run-with-baton (cell 3) vs the events sheet's running-with-the-slip (cell 5)

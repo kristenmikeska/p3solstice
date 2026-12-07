@@ -4,7 +4,8 @@
    layerSrc for its downhill run and snowball field); Dec 4: lake camp (106, data/trips/camp.js, art batches 226-227); Dec 6: lantern night (107, data/trips/lanterns.js,
    art batch 228), split in two: the 8/16 afternoon (`lanterns`) and the river fireworks night on 8/22 (`fireworks`, which
    draws on lantern night's art through the data's `art: 'lanterns'`). Dec 6: the sports festival (108, data/trips/sports.js,
-   art batch 231; 10/11, Sports Day). The last one (bells) waits for its art: one more data file (assets/femc/equinox/data/trips/<trip>.js).
+   art batch 231; 10/11, Sports Day). Dec 7: the 108 bells (109, data/trips/bells.js, art batch 232; 12/31 late and 1/1 early only,
+   through the cal's new `only`, so New Year's Eve's customs and New Year's Day stay as they were).
 
    Loads only on femc-equinox-game.html, after the data files and core.js, before game/ui.js (its first run() must see the
    trip days). No engine file changed:
@@ -90,11 +91,20 @@
   const CAL = W.FEMC_GAME_CALENDAR;
   let ENTRIES = null;
   const entries = () => ENTRIES || (ENTRIES = Object.values(DATA).filter(t => t && t.cal).map(t => ({
-    id: `eqx-${t.id}`, trip: t.id, from: t.cal.from, to: t.cal.to, place: t.cal.place, slots: t.cal.slots, note: t.cal.note || '' })));
+    id: `eqx-${t.id}`, trip: t.id, from: t.cal.from, to: t.cal.to, place: t.cal.place, slots: t.cal.slots, note: t.cal.note || '', only: t.cal.only || null })));
+  /* NEW (Dec 7, the 108 bells): a trip whose cal has `only: { 'M/D': [slots] }` is a trip day only in those slots while it's
+     on (12/31 late and 1/1 early); the rest of those days stay ordinary days off, so the customs, the holiday invites and
+     the Go Out of New Year's Eve and New Year's Day still happen. Other days see the whole trip (the phone's calendar). */
+  function slotOk(g, S, e) {
+    if (!e.only || !S || !g || !g.dayOf || !g.mdOf) return true;
+    const d = S.day; if (d < g.dayOf(e.from) || d > g.dayOf(e.to)) return true;
+    const sl = e.only[g.mdOf(d)];
+    return !!sl && sl.includes(S.slot);
+  }
   if (CAL && !Object.getOwnPropertyDescriptor(CAL, 'trips')?.get) {
     const own = Array.isArray(CAL.trips) ? CAL.trips : [];
     Object.defineProperty(CAL, 'trips', { configurable: true, enumerable: true,
-      get() { const g = G(), S = g && g.S; return own.concat(entries().filter(e => !declined(S, e.trip))); } });
+      get() { const g = G(), S = g && g.S; return own.concat(entries().filter(e => !declined(S, e.trip) && slotOk(g, S, e))); } });
   }
 
   /* ── Which parts a slot plays ── */
