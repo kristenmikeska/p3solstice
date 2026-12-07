@@ -55,6 +55,14 @@ OUT
     (bridge-haechan, -jungwon, -minji, -jihoon, -friends); props boat, rocks, stalls; effects fx-fireworks, fx-fireworks2;
     ui-card, ui-places, and ui-strip (one transparent film strip: SINGLE + CUT_ALPHA, like ui-guestbook). Hyein's lantern sheet
     came with a soft haze hugging the figure: HALO clears it.
+  art batch 231 (Dec 6): sports festival (56G): eight backgrounds (bread, dusk, ground, lane7, obstacle, stands, start, tent),
+    the track's side-on layers (track-far, track-floor: layers.track), CGS['sports'] (home-* / slip-* per romance and the
+    friends, relay, cheer, nobody; class is listed but wasn't made), run / relay / events sheets for all eight mains, props
+    relay, slips, gear, effects fx-dust, ui-card and ui-places. No sports walk sheet, and no standing cell on the run and relay
+    sheets: events scales on its bun-in-teeth cell (2, standing straight; STAND 'events'), then run and relay are matched to
+    events' running-with-the-slip cell (5) by head-top height (MATCH). Minji's relay sheet came on a pale grey haze (alpha
+    43-100 over the whole sheet): HALO clears it. Jihoon's run sheet repeats its top row in the bottom row (a 3-frame stride,
+    looped twice: fine as it is).
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -90,7 +98,10 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
                 'path-minji', 'path-jihoon', 'path-friends', 'curry', 'sheet', 'farlight', 'koromaru'],
        # art batch 228 (Dec 5): lantern night (56F-CG1..11; none cut yet: listed so they never land in bg/)
        'lanterns': ['bridge-haechan', 'bridge-jungwon', 'bridge-minji', 'bridge-jihoon', 'bridge-friends', 'bridge-mitsuru',
-                    'roof-cg', 'writing-cg', 'stalls-cg', 'upstream', 'rail']}
+                    'roof-cg', 'writing-cg', 'stalls-cg', 'upstream', 'rail'],
+       # art batch 231 (Dec 6): the sports festival (56G-CG1..14; class wasn't made: listed so it never lands in bg/)
+       'sports': ['home-haechan', 'home-jungwon', 'home-minji', 'home-jihoon', 'home-friends', 'slip-haechan', 'slip-jungwon',
+                  'slip-minji', 'slip-jihoon', 'slip-friends', 'class', 'relay', 'cheer', 'nobody']}
 # tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
 # -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
 SCROLL = {'snow': ['run'], 'lanterns': ['river-course']}   # art batch 228: lantern night's river (56F)
@@ -114,7 +125,15 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          'curry': [2, 3], 'dark': [5],
          # art batch 228 (Dec 5): lantern night. lantern: standing holding the lantern and the standing prayer (cells 3, 6;
          # the camera cells lift the arms, 4-5 crouch)
-         'lantern': [2, 5]}
+         'lantern': [2, 5],
+         # art batch 231 (Dec 6): sports events: the bun in the teeth (cell 2, standing straight; the jump is in the air, the
+         # pom-poms go above the head, the squat, the slip run and the tug lean are low)
+         'events': [1]}
+# art batch 231: sheets with no standing cell, scaled to another sheet of the same person: (trip, slug) -> (that sheet, its
+# cell, this sheet's cells), matching the median head-top height (head_top: the arms and the baton left out). The run's six
+# strides and the relay's run-with-baton (cell 3) vs the events sheet's running-with-the-slip (cell 5)
+MATCH = {('sports', 'run'): ('events', 4, list(range(6))), ('sports', 'relay'): ('events', 4, [2])}
+MATCH_FIRST = {'events'}
 # measured to the head's top above the torso (hands and ball above the head). art batch 225a: the siege's wind-up holds the
 # snowball above the head, and on the ski weekend's walk the skis on the shoulder reach above the head (so (trip, slug) too)
 HEADTOP = {'volley', 'siege', ('snow', 'walk')}
@@ -136,7 +155,8 @@ SOLAR_PIN = None                       # set in main: Solar's Well walk hairpin-
 # art batch 229 (Dec 6): sheets whose haze is a soft glow hugging the figure (alpha up to ~60 for 16 px and more around Hyein's
 # lantern sheet: pale grey, alpha 75-90 right up to the hair), which clean()'s 6 px keep-zone leaves as a halo: (alpha limit,
 # px, lightness) = also clear pale pixels with alpha <= limit farther than px from the drawing. Our copy only.
-HALO = {('lanterns', 'hyein', 'lantern'): (120, 1, 150)}   # (alpha limit, px, and only pale pixels: mean RGB >= this)
+HALO = {('lanterns', 'hyein', 'lantern'): (120, 1, 150),   # (alpha limit, px, and only pale pixels: mean RGB >= this)
+        ('sports', 'minji', 'relay'): (120, 1, 120)}       # art batch 231: a grey haze over the whole sheet (alpha 43-103, RGB ~190 by the figure)
 
 
 def clean(im, halo=None):
@@ -272,8 +292,8 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
     well2 = Image.open(WALK / 'solar-walk-2.webp').convert('RGBA'); wgy = walk_idx['solar']['walk']['gy']
     for who in sorted(sheets):
         kinds = sheets[who]; entry = ppl.setdefault(who, {})
-        order = sorted(kinds, key=lambda k: (k != 'walk', k))   # the walk first: the others scale to it
-        ref_ht = None
+        order = sorted(kinds, key=lambda k: (k != 'walk', k not in MATCH_FIRST, k))   # the walk first: the others scale to it
+        ref_ht = None; ref_cell = {}
         for slug in order:
             p = kinds[slug]
             src_im = Image.open(p).convert('RGBA'); sheet_im, haze = clean(src_im, HALO.get((trip, who, slug)))
@@ -285,6 +305,10 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
             if base in HEADTOP or (trip, base) in HEADTOP:
                 for i in stand: frames[i][3]['ht'] = frames[i][3]['feet'] - head_top(frames[i][0], frames[i][3])
             if (trip, who, slug) in SCALE_FIX: f, how = SCALE_FIX[(trip, who, slug)], 'fix'
+            elif (trip, base) in MATCH and MATCH[(trip, base)][0] in ref_cell:
+                ref_k, _, cells = MATCH[(trip, base)]
+                st = float(np.median([frames[i][3]['feet'] - head_top(frames[i][0], frames[i][3]) for i in cells]))
+                f, how = ref_cell[ref_k] / st, f'match {ref_k} head-top {ref_cell[ref_k]:.0f} vs {st:.0f}'
             elif who == 'solar':
                 pv_ = [frames[i][3]['feet'] - ps[0][0] for i in stand if (ps := eu.pins(frames[i][0]))]
                 if not pv_: print('NO hairpin in', p.name, '(add a SCALE_FIX)'); continue
@@ -300,6 +324,8 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
             (OUT / trip).mkdir(parents=True, exist_ok=True)
             for i, im in enumerate(ims): save(im, OUT / trip / f'{who}-{slug}-{i}.webp')
             if slug == 'walk': ref_ht = max(m['ht'] for *_, m in frames) * f
+            for (t_, b_), (rk, rc, _) in MATCH.items():   # art batch 231: the cell another sheet of theirs is matched to
+                if t_ == trip and rk == base: ref_cell[base] = (frames[rc][3]['feet'] - head_top(frames[rc][0], frames[rc][3])) * f
             entry[slug] = {'n': len(ims), 'w': w, 'h': h, 'gy': gy, 'ax': ax, 'f': round(f, 3), 'v': ew.sha([p])}
             rep.append(f'{who:8s} {slug:6s} {w}x{h} gy={gy} ax={ax} x{f:.3f} ({how})')
             if pv:

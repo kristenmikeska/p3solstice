@@ -1,0 +1,90 @@
+/* Persona 3: Equinox · the sports festival (10/11, .eqt.t-sports): data/trips/sports.js (Dec 6 2026, art batch 231). Its own
+   file so trips.css stays untouched; loaded after trips.css on femc-equinox-game.html. The shared pieces (CGs, sheets, the art
+   title card, planner badges) copy lantern night's block; the relay and the borrowing race are the demo's
+   (mockups/equinox-ideas/trip-sports.html), with Kat's track, sheets and props on top. Palette: blood red, oxblood, near-black,
+   bone only. */
+.eqt.t-sports .cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.eqt.t-sports .cgl.on { opacity: 1; }
+.eqt.t-sports .sfp, .eqt.t-sports .sdress { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.eqt.t-sports .act, .eqt.t-sports .prp { position: absolute; z-index: 11; width: 0; height: 0; pointer-events: none; }
+.eqt.t-sports .act img, .eqt.t-sports .prp img { position: absolute; max-width: none; }
+.eqt.t-sports .act img { filter: brightness(.9) sepia(.1); }
+.eqt.t-sports .act.l, .eqt.t-sports .prp.l { transform: scaleX(-1); }
+.eqt.t-sports .sfp .act::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; top: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .45); filter: blur(.6cqh); }
+.eqt.t-sports .sdress .prp img { filter: drop-shadow(0 .6cqh .8cqh rgba(5, 1, 2, .6)); }
+.eqt.t-sports .tcard.art { background-size: cover; background-position: center; place-content: center start; text-align: left; padding: 0 0 0 7cqw; }
+.eqt.t-sports .tcard.art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 3, 4, .72), rgba(10, 3, 4, .2) 62%, transparent); }
+.eqt.t-sports .tcard.art p { margin: 0; max-width: 46cqw; }
+.eqt.t-sports .tcard.art .bar { margin: 1.6cqh 0 0; }
+.eqt.t-sports .plan .pl .ic { position: absolute; left: .8cqw; top: .8cqh; width: 7cqh; height: 7cqh; background: center / contain no-repeat; filter: drop-shadow(0 .3cqh .6cqh #000); }
+.eqt.t-sports .hud .t .hb { float: left; width: 4.4cqh; height: 4.4cqh; margin: -.2cqh .8cqw 0 0; }
+
+/* the relay (the demo's, over Kat's stands and track) */
+.eqt.t-sports .rl { position: absolute; inset: 0; z-index: 10; cursor: pointer; overflow: hidden; background: #0d0304; touch-action: manipulation; }
+.eqt.t-sports .rl .far { position: absolute; left: 0; right: 0; top: 0; height: 60%; background: linear-gradient(#1a0507, #2a0509); }
+.eqt.t-sports .rl.far-art .far { background: 0 100% / auto 100% repeat-x; filter: brightness(.85); }
+.eqt.t-sports .rl .trk { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(0deg, #7a1a14 0 31%, rgba(246, 239, 233, .6) 31% 33.3%); }
+.eqt.t-sports .rl.floor-art .trk { background-color: transparent; background-repeat: repeat-x; background-position: 0 0; }
+.eqt.t-sports .rl .zone { position: absolute; border-left: .4cqw solid var(--bone); border-right: .4cqw dashed var(--bone); background: rgba(246, 239, 233, .08); }
+.eqt.t-sports .rl .mark { position: absolute; width: .6cqw; background: var(--red2); box-shadow: 0 0 2cqh var(--red); }
+.eqt.t-sports .rl .act { z-index: 3; }
+.eqt.t-sports .rl .prp.rp, .eqt.t-sports .rl .prp.dust { z-index: 4; }
+.eqt.t-sports .rl .prp.rp.tape { z-index: 2; }
+.eqt.t-sports .rl .prp.rp.down img { transform: rotate(-35deg); transform-origin: 50% 100%; transition: transform .2s; }
+.eqt.t-sports .rn { position: absolute; z-index: 3; width: 0; height: 0; }
+.eqt.t-sports .rn i { position: absolute; left: -2cqw; bottom: 0; width: 4cqw; height: 17cqh; border-radius: 40% 40% 12% 12% / 20% 20% 6% 6%; background: #1a0507; border: .3cqh solid var(--bone); }
+.eqt.t-sports .rn b { position: absolute; left: -4.5cqh; bottom: 16cqh; width: 9cqh; height: 9cqh; border-radius: 50%; border: .3cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); }
+.eqt.t-sports .rn em { position: absolute; left: 1.6cqw; bottom: 8cqh; width: 3cqw; height: 1.4cqh; background: var(--red); border-radius: .4cqh; opacity: 0; }
+.eqt.t-sports .rn.has em { opacity: 1; }
+.eqt.t-sports .rn.run i { animation: eqts-run .28s ease-in-out infinite; }
+@keyframes eqts-run { 50% { transform: translateY(-1cqh) skewX(-6deg); } }
+.eqt.t-sports .lanes { position: absolute; z-index: 25; right: 2.4cqw; top: 12cqh; width: 30cqw; display: grid; gap: .8cqh; padding: 1cqh 1cqw; background: rgba(10, 3, 4, .78); pointer-events: none; }
+.eqt.t-sports .lanes div { display: grid; grid-template-columns: 3.4cqh 5cqw 1fr; align-items: center; gap: .8cqw; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+.eqt.t-sports .lanes div.me { color: var(--bone); }
+.eqt.t-sports .lanes b { width: 3.4cqh; height: 3.4cqh; border-radius: 50%; background: 50% 14% / 165% no-repeat var(--deep); border: .2cqh solid var(--clot); }
+.eqt.t-sports .lanes div.me b { border-color: var(--red); }
+.eqt.t-sports .lanes span { position: relative; height: 1.2cqh; background: #120305; }
+.eqt.t-sports .lanes span i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ash); }
+.eqt.t-sports .lanes div.me span i { background: var(--red2); }
+.eqt.t-sports .call { position: absolute; z-index: 12; left: 50%; top: 24%; transform: translateX(-50%); padding: 1.2cqh 2.6cqw; background: var(--bone); color: var(--ink); font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; white-space: nowrap;
+  letter-spacing: .06em; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); pointer-events: none; animation: eqts-call .7s var(--tick) both; }
+@keyframes eqts-call { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
+
+/* the borrowing race */
+.eqt.t-sports .br { position: absolute; inset: 0; z-index: 10; }
+.eqt.t-sports .brbox { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.eqt.t-sports .br .stands { position: absolute; left: 4cqw; right: 4cqw; top: 36%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4cqh 1.4cqw; }
+.eqt.t-sports .br .st { display: flex; flex-direction: column; align-items: center; gap: .6cqh; padding: 0; background: none; border: 0; cursor: pointer; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); animation: eqts-popin .3s var(--spring) both; }
+.eqt.t-sports .br .st i { width: 12cqh; height: 12cqh; border-radius: 50%; border: .35cqh solid var(--clot); background: 50% 14% / 165% no-repeat var(--deep); transition: transform .15s var(--tick), border-color .15s; }
+.eqt.t-sports .br .st:hover i, .eqt.t-sports .br .st:focus-visible i { transform: scale(1.1); border-color: var(--red2); }
+.eqt.t-sports .br .st.ok i { border-color: var(--bone); transform: scale(1.15); }
+.eqt.t-sports .br .st.no i { border-color: var(--ash); filter: grayscale(1) brightness(.5); }
+.eqt.t-sports .br .st.dark i { background: radial-gradient(circle at 50% 38%, #120305 0 30%, #050102 60%); border-color: #1a0507; }
+.eqt.t-sports .br .st.dark { color: transparent; }
+@keyframes eqts-popin { from { transform: scale(.4); opacity: 0; } }
+.eqt.t-sports .slip { position: absolute; left: 50%; top: 9%; z-index: 12; width: 46cqw; padding: 2cqh 2.4cqw; transform: translateX(-50%) rotate(-2deg); background: #efe6de; color: #1e0d0a; box-shadow: 0 1.4cqh 3cqh rgba(0, 0, 0, .6);
+  font: italic 700 3.6cqh/1.15 "Brush Script MT", "Segoe Script", cursive; text-align: center; animation: eqts-slip .5s var(--spring); }
+.eqt.t-sports .slip small { display: block; margin-bottom: .8cqh; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: #6b4a44; }
+.eqt.t-sports .slip.red { color: var(--crim); }
+@keyframes eqts-slip { from { transform: translateX(-50%) translateY(-6cqh) rotate(-14deg) scale(.6); opacity: 0; } }
+.eqt.t-sports .timer { position: absolute; z-index: 12; left: 50%; top: 28%; width: 40cqw; height: 1cqh; transform: translateX(-50%); background: #120305; }
+.eqt.t-sports .timer i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); }
+.eqt.t-sports .stamp { position: absolute; z-index: 13; left: 66%; top: 12%; padding: .8cqh 1.6cqw; border: .5cqh solid var(--crim); color: var(--crim); font: italic 900 5cqh/1 var(--loud); letter-spacing: .1em; transform: rotate(12deg);
+  animation: eqts-stamp .35s var(--tick); pointer-events: none; }
+@keyframes eqts-stamp { from { transform: rotate(12deg) scale(2.2); opacity: 0; } }
+.eqt.t-sports .br .prp.okslip, .eqt.t-sports .br .prp.crumple, .eqt.t-sports .br .prp.rslip { z-index: 13; }
+.eqt.t-sports .br .prp.okslip img { animation: eqts-stamp .35s var(--tick); filter: drop-shadow(0 1cqh 1.4cqh rgba(5, 1, 2, .6)); }
+.eqt.t-sports .br .prp.rslip img { filter: drop-shadow(0 0 1.4cqh rgba(215, 16, 44, .45)); }
+
+@media (prefers-reduced-motion: reduce) { .eqt.t-sports .rn.run i, .eqt.t-sports .call, .eqt.t-sports .slip, .eqt.t-sports .stamp, .eqt.t-sports .br .st { animation: none; } }
+html.eqx-still .eqt.t-sports .rn.run i, html.eqx-still .eqt.t-sports .call, html.eqx-still .eqt.t-sports .slip { animation: none; }
+@media (max-width: 720px) {
+  .eqt.t-sports .br .stands { grid-template-columns: repeat(4, 1fr); top: 34%; }
+  .eqt.t-sports .br .st i { width: 8.4cqh; height: 8.4cqh; }
+  .eqt.t-sports .slip { width: 84cqw; }
+  .eqt.t-sports .timer { width: 70cqw; }
+  .eqt.t-sports .lanes { width: 56cqw; top: 14cqh; }
+  .eqt.t-sports .rn i { width: 6cqw; left: -3cqw; height: 12cqh; }
+  .eqt.t-sports .rn b { bottom: 11cqh; width: 7cqh; height: 7cqh; left: -3.5cqh; }
+  .eqt.t-sports .tcard.art p { max-width: 74cqw; }
+}

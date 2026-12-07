@@ -3,8 +3,8 @@
    hot-spring inn (104), from their demos; Dec 4: the ski weekend (105, data/trips/ski.js; the only change here was scrollSrc /
    layerSrc for its downhill run and snowball field); Dec 4: lake camp (106, data/trips/camp.js, art batches 226-227); Dec 6: lantern night (107, data/trips/lanterns.js,
    art batch 228), split in two: the 8/16 afternoon (`lanterns`) and the river fireworks night on 8/22 (`fireworks`, which
-   draws on lantern night's art through the data's `art: 'lanterns'`). The other two (sports, bells) wait for their art: each
-   is one more data file (assets/femc/equinox/data/trips/<trip>.js).
+   draws on lantern night's art through the data's `art: 'lanterns'`). Dec 6: the sports festival (108, data/trips/sports.js,
+   art batch 231; 10/11, Sports Day). The last one (bells) waits for its art: one more data file (assets/femc/equinox/data/trips/<trip>.js).
 
    Loads only on femc-equinox-game.html, after the data files and core.js, before game/ui.js (its first run() must see the
    trip days). No engine file changed:
