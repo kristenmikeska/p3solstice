@@ -76,3 +76,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .eqx-log .eql-ln { transition: none; opacity: 1; transform: none; } }
 html.eqx-still .eqx-log .eql-ln { transition: none; opacity: 1; transform: none; }
+/* Dec 7 2026: faces centred from portraits/logface.js (log.js sets the size and offsets). */
+.eqx-log .eql-fc.lf { position: relative; }
+.eqx-log .eql-fc.lf img { position: absolute; max-width: none; object-fit: fill; }

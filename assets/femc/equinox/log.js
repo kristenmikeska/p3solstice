@@ -30,7 +30,19 @@
     if (!url) { fc.classList.add('none'); return fc; }
     const im = mk('img'); im.alt = ''; im.decoding = 'async'; im.src = url;
     const f = /portraits\/([^/]+)\//.exec(url), cx = f && (W.FEMC_PORTRAIT_PLACE || {})[f[1]]?.[0];
-    if (cx != null) im.style.objectPosition = `${(cx * 100).toFixed(1)}% 4%`;
+    // Dec 7 2026 (Kat: faces sat unevenly in the boxes): centre the measured face (portraits/logface.js) at the same size in
+    // every frame; a portrait not in that list keeps the old top crop.
+    const lf = f && (W.FEMC_LOG_FACE || {})[f[1]];
+    if (lf) {
+      fc.classList.add('lf');
+      const place = () => {
+        const a = im.naturalWidth / im.naturalHeight || 1, box = fc.clientWidth || 64;
+        const h = box * 0.58 / lf[2], w = h * a;
+        im.style.width = `${w}px`; im.style.height = `${h}px`;
+        im.style.left = `${box / 2 - lf[0] * w}px`; im.style.top = `${box * 0.54 - lf[1] * h}px`;
+      };
+      if (im.complete && im.naturalWidth) place(); else im.addEventListener('load', place, { once: true });
+    } else if (cx != null) im.style.objectPosition = `${(cx * 100).toFixed(1)}% 4%`;
     im.addEventListener('error', () => { im.remove(); fc.classList.add('none'); });
     fc.append(im);
     return fc;
