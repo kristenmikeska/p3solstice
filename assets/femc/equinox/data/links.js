@@ -12,8 +12,9 @@
                they live.
      arrives   the date they arrive, when that's before `starts` (someone who arrives in the night is first around the
                next day).
-   Homes: the guesthouse and the boarding house aren't places on the Go Out map yet, so Mrs. Oka, the parents and LE SSERAFIM
-   are found in town for now; their homes move once those places exist.
+   Homes: the boarding house is a Go Out area now (places-extra.js `okahouse`; Mrs. Oka's written file uses it). The
+   guesthouse isn't on the Go Out map yet, so its people, and the parents and LE SSERAFIM, are found in town for now; their
+   homes can move to `okahouse` / the guesthouse once wanted.
    Kinds: 'sees', 'searcher' and 'frame' as in Solstice; 'native' for people who live here; 'arrival' for people new to the
    Personaverse; 'group' for duo and group links; 'parent' for the parents.
    Ids: a returning solo link keeps its Solstice id, so portraits, contacts and gifts find them. Duo and group links have their

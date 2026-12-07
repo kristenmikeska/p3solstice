@@ -13,7 +13,7 @@
    Rank 8 (after 11/28, '8: strawberries': the bakery → the station plaza): practice cake eleven, white with strawberries
    (the real one is 12/21's, day 259; THE CLUB's envelope paid for the strawberries). A second postcard: Mr. Bakery's
    daughter writes he's staying in Osaka "until spring" (the shop is Cherry's till then); stay/go: who opens at six. Reads ifChoice asks.cherry,
-   eqx-girls-left (five new rows; Kazuha counts with her; she once sold Edogawa a melon bread), eqx-seams (bread to the dorm
+   eqx-girls-left (four new rows + Yunjin (sometimes); Kazuha counts with her; she once sold Edogawa a melon bread), eqx-seams (bread to the dorm
    at 6:30; Mrs. Kim remembers the mint chocolate in the lent coat), dead.aigis (a ribbon drawn over the empty boxes; Hyein's
    melon breads) else Aigis's "baseline". Her own ask, not the town's: "count me". Sets eqx-cherry-counted (Solar counts her
    fingers / promises to start at the door): fair, unmarked 1/20 groundwork.
@@ -928,8 +928,8 @@
       ] },
       { n: "On the wall by the till the five sheets were six now. Solar saw the new one before Cherry pointed at it." },
       { ifFlag: 'eqx-girls-left', then: [
-        { n: "Five new rows at the bottom. *Chaewon. Sakura. Kazuha. Eunchae. Yunjin (sometimes).* Ticked every day since the ninth." },
-        { s: 'cherry', f: 'neutral', t: "The girls are at the guesthouse now. Since the teacher. Since the tree. Five more on the door. I count them twice a night. Kazuha counts with me, she doesn't sleep either. She counts in Japanese. We meet in the middle." },
+        { n: "Four new rows at the bottom. *Chaewon. Sakura. Kazuha. Eunchae.* Ticked every day since the ninth. And under them, in pencil, *Yunjin (sometimes)*." },
+        { s: 'cherry', f: 'neutral', t: "The girls are at the guesthouse now. Since the teacher. Since the tree. Four more on the door. Five when Yunjin stays late. I count them twice a night. Kazuha counts with me, she doesn't sleep either. She counts in Japanese. We meet in the middle." },
         { s: 'cherry', f: 'sad', t: "I sold him a melon bread once. The teacher. He paid in ten-yen coins and said it was for luck. I didn't know his name till the assembly." }
       ] },
       { ifEvent: 'eqx-seams', then: [

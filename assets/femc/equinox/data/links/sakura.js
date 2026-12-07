@@ -807,7 +807,7 @@
       { n: "She said *home* and didn't say which one. Solar heard her not say it." },
 
       { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'mystery' },
-      { n: "Mitsuru's rule was that nobody went down alone and nobody went down without a navigator, and the rule had been in her handwriting on the whiteboard since April, and it was the only thing on the board nobody had ever rubbed out by leaning on it. So at half past eleven there were three of them in coats in the lounge: Solar, Sakura, and Yunjin, who had heard where they were going from Chaewon, who had heard it from the shoebox being left on the guesthouse stairs, and had come up the hill without being asked and sat down on the arm of the sofa and said *obviously*." },
+      { n: "Mitsuru's rule was that nobody went down alone and nobody went down without a navigator, and the rule had been in her handwriting on the whiteboard since April, and it was the only thing on the board nobody had ever rubbed out by leaning on it. So at half past eleven there were three of them in coats in the lounge: Solar, Sakura, and Yunjin, who had heard where they were going from Chaewon, who had heard it from the shoebox being left on the guesthouse stairs, and had come down from her room without being asked and sat down on the arm of the sofa and said *obviously*." },
       { s: 'yunjin', f: 'neutral', t: "Obviously. She's not going up into a stadium full of coffins with just you. No offence. You're very brave. You're also one person." },
       { s: 'sakura', f: 'neutral', t: "You don't have to." },
       { s: 'yunjin', f: 'serious', t: "I know I don't have to. I'm doing it on purpose. There's a difference. I've been told." },

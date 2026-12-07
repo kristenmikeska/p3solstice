@@ -404,7 +404,7 @@
       { n: "Jihoon, from the guesthouse: Cherry had gone out to the bakery at half four to *do the morning dough early* and her phone was ringing on her bed." }
     ] },
     { ifCount: { of: ['eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae'], min: 1 }, then: [
-      { ifFlag: 'eqx-kept-yunjin', then: [{ n: "Jaehyun, from the guesthouse, his voice very flat and very fast: the girls' room. Beds made. Coats gone. All four pairs of indoor shoes in a row by the door, toes out, the way you'd leave them if you were coming straight back." }], else: [{ n: "Yunjin, from the guesthouse, her voice very flat and very fast: the girls' room. Beds made. Coats gone. All four pairs of indoor shoes in a row by the door, toes out, the way you'd leave them if you were coming straight back." }] },
+      { ifFlag: 'eqx-kept-yunjin', then: [{ n: "Jaehyun, from the guesthouse, his voice very flat and very fast: the girls' room. Beds made. Coats gone. All four pairs of indoor shoes in a row by the door, toes out, the way you'd leave them if you were coming straight back." }], else: [{ n: "Yunjin, ringing from the guesthouse, where she'd run down at first light, her voice very flat and very fast: the girls' room. Beds made. Coats gone. All four pairs of indoor shoes in a row by the door, toes out, the way you'd leave them if you were coming straight back." }] },
       { ifCount: { of: ['eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae'], max: 3 }, then: [
         { n: "Not all four of them were gone. That was worse, somehow. The ones who were left were sitting on their beds with their hands in their laps, looking at the shoes." }
       ] }

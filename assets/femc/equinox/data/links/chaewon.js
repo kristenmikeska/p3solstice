@@ -12,7 +12,7 @@
    Shared memory: the strangers epilogue (Yunjin's Songdo studio friends, the Daeboreum committee, "for margin"); the 6/26
    atrium and the boarding house at five in the morning. She carries all three of her lives at once; the link never says what
    she is at home in the Runners or HOAX worlds beyond "a stranger to the others" (keep it that way).
-   The hook: she's the one who counts. Here all five of them are under one roof for the first time in any life.
+   The hook: she's the one who counts. Here all five of them are in one town for the first time in any life.
    Reads: ifEvent eqx-hunted (7/27 night: the girls moved into one room with the light on) for one line.
    Flags this file sets: eqx-chaewon-count (rank 1: Solar counts the room with her; read by rank 2).
    Rank 2: eqx-chaewon-rule-wait | eqx-chaewon-rule-twos | eqx-chaewon-rule-counted (the rule Solar writes in RULES; cosmetic).
@@ -123,7 +123,7 @@
       { place: 'Paulownia Mall · Fountain', time: 'Night', bg: 'paulownia-mall-night', music: 'tender', soft: true },
       { n: "At ten the doorman took over and Chaewon gave him back the counter, reluctantly, the way you hand over a baby, and the two of them walked down to the fountain and sat on its rim with two cans of peach soda from the vending machine. The water had been turned off for the night. It sat in the basin flat and black and full of coins." },
       { s: 'chaewon', f: 'neutral', t: "Five. That's the number I like." },
-      { s: 'chaewon', f: 'neutral', t: "Kazuha, Sakura, Eunchae, me. And Yunjin. Five. In the boarding house, at breakfast, there are five of us at the end of the table. Every morning. I count it every morning and it's five every time." },
+      { s: 'chaewon', f: 'neutral', t: "Kazuha, Sakura, Eunchae, me. And Yunjin, who comes down the hill for breakfast before school. Five. In the boarding house, at breakfast, there are five of us at the end of the table. Every morning. I count it every morning and it's five every time." },
       { s: 'chaewon', f: 'happy', t: "Do you know how many times in my whole life that's happened? Counting all three? It's happened since we came. That's it. That's all the times." },
       { n: "She said it brightly. She was holding the can in both hands, her thumbs running round and round its rim, and Solar knew that brightness, knew it from the inside, the face you put on over a thing so heavy that if you let it show on your face you'd have to sit down." },
       { s: 'chaewon', f: 'neutral', t: "At home, in two of them, I walk past Sakura and don't know her. In one I've never seen Kazuha at all. In one, Eunchae's a girl from a different school. It's only in Songdo we're all in a room. And Songdo isn't..." },
@@ -861,7 +861,7 @@
       { ifAfter: '12/22', then: [
         { n: "Mitsuru had said nobody went back to the boarding house, and nobody did. This was the other way down, the one that still went somewhere: the rope in the courtyard, the Well, the Road Home, and whatever had stood behind the landlady all year, still standing in it." }
       ] },
-      { n: "Mitsuru's rule was never alone, so they were four. Solar and Chaewon, and Yunjin, who'd heard it from the girls' room through a wall at the guesthouse and was dressed and waiting in the lobby before anybody asked her, and Haechan, who said he was only coming because the Road Home was boring and somebody had to make it less so, and then didn't say anything at all for the whole of the way down." },
+      { n: "Mitsuru's rule was never alone, so they were four. Solar and Chaewon, and Yunjin, who'd heard it from the girls' room over the phone and was dressed and waiting in the dorm lobby before anybody asked her, and Haechan, who said he was only coming because the Road Home was boring and somebody had to make it less so, and then didn't say anything at all for the whole of the way down." },
       { n: "The Road Home was the same as it always was. A long, straight, wet road through nothing, lit at the edges, the white line running on ahead into the red, and the sound of traffic that never came. Then, where Chenle said it would be, a slip road. A blue sign with a knife and fork on it, and a petrol pump, and a P." },
       { s: 'chenle', f: 'serious', t: "Okay. You're on it. Left, then down. Fuuka says it's quiet. Too quiet, she says. She says it like that, too. I'm just telling you." },
       { n: "The car park was empty and enormous. Lamps on tall poles, every one of them lit, each with its circle of wet tarmac under it. At the far end a row of vending machines hummed, the only noise, their fronts lit up white and blue with cans of coffee and corn soup and a peach soda, the one Chaewon liked, in the second row, with a red light under it that said it was sold out." },

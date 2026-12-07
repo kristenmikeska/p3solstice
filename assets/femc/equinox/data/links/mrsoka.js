@@ -1,10 +1,10 @@
 /* Persona 3: Equinox · Mrs. Oka (Empress). Link data for femc-equinox-game.html; replaces her stub in ../links.js (same id).
    Format: link fields in assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
-   Written so far: ranks 1-2 (rank 1 opens 4/13, rank 2 opens 4/20, both after school at her house; rank 2 reads the
-   4/16 supper flags and branches on eqx-tanabe, eqx-tale and Akihiko's / Jungwon's ranks). Rank 3 (from 6/1, after school at her house; branches on eqx-last-grain, eqx-hunted, eqx-stage, eqx-mitsuru-watch,
+   Written: ranks 1-10. Rank 1 opens 4/13, rank 2 opens 4/20, both after school at her house; rank 2 reads the
+   4/16 supper flags and branches on eqx-tanabe, eqx-tale and Akihiko's / Jungwon's ranks. Rank 3 (from 6/1, after school at her house; branches on eqx-last-grain, eqx-hunted, eqx-stage, eqx-mitsuru-watch,
    Mitsuru's rank) holds her first link ask, to Solar: tally asks.solar.night (+ cakes / choose), flags eqx-oka-night-stayed,
    eqx-oka-night-mine; cosmetic eqx-oka-ate-own. Speaker hanni appears (post-eqx-hunted, waiting at the gate).
-   Written: ranks 1-6. Every rank from 4 ends with one of her asks to Solar (Solar's own asks, asks.solar.*, escalating):
+   Every rank from 4 ends with one of her asks to Solar (Solar's own asks, asks.solar.*, escalating):
    Rank 4 (from 7/2, after school: out the back, then the kitchen; branches on eqx-stage, eqx-last-grain): salting plums under
    river stones she lifts one-handed, red shiso staining her gloves, a covered hand mill out the back, Nozomi alive (or his
    place), Chaewon's warm floor; Solar writes her own name on a crock (Mrs. Oka never writes). Ask "You'll be here next summer":
@@ -19,7 +19,6 @@
    the slip "Your mothers *had* such different hands" (before 11/22), "Sol-ah" in Miseon's voice. Ask "You'll stay till
    spring": tally asks.solar.spring, flags eqx-oka-spring-yes (she kisses her forehead), eqx-oka-spring-mine.
    No ask floor for her (she's the tiger); rank 6 sets no floor flag.
-   Written: ranks 1-8.
    Rank 7 (from 10/28, after school: the garden with every shoji out, the kitchen, upstairs; Hanni at the gatepost; branches on
    eqx-lease, eqx-persimmon, eqx-girls-left, dead.shinjiro / eqx-oka-told-shinji / eqx-shinji-lived, dead.aigis + Aigis's rank 6,
    eqx-1122, eqx-oka-night-stayed): re-papering the screens with rice paste from her bin; Kazuha's warning about the end room;
@@ -31,10 +30,10 @@
    the hoshigaki bloom white like flour, packed in a red-corded box "for New Year, don't open it before"; she knows how the
    mothers sleep now; if told they lost the tale she starts it in Solji's voice. Her hands stay gloved. Ask the name ("Oka-san…
    one sound short"): tally asks.solar.name, flags eqx-oka-name-yes, eqx-oka-name-mine; cosmetic eqx-oka-edogawa-asked,
-   eqx-oka-tale-told. `closes: '12/21'` + `farewell` (the card turns over; tiger stripes on its back). Ranks 9-10 to come.
+   eqx-oka-tale-told. `closes: '12/21'` + `farewell` (the card turns over; tiger stripes on its back).
    Rank 2 holds no ask (she starts one and stops). Speaker without a portrait: hayashi.
-   Her house isn't a Go Out area yet: `home` is the stub's stand-in on the Iwatodai Strip, and the scene uses stand-in
-   backgrounds (BG comments mark the art it wants). No portrait art yet (speaker `mrsoka`, face 'neutral').
+   Her house is a Go Out area (places-extra.js `okahouse`): `home` is its kitchen. Some scenes still use stand-in
+   backgrounds (BG comments mark the art they want). No portrait art yet (speaker `mrsoka`, face 'neutral').
    Flags this file sets: see the rank notes above (none before rank 4).
    Round 5 (Nov 20): ranks 9-10, MAX before 12/21 (her link closes then). Rank 9 '9: the mallet' (from 12/6; Haechan at the post;
    ifEvent eqx-persimmon): mochitsuki in the garden, the gloved hand under the mallet, kagami mochi for the dorm (Haechan sets it on the
@@ -50,7 +49,7 @@
   id: 'mrsoka', name: 'Mrs. Oka', short: 'Mrs. Oka', arcana: 'Empress', numeral: 'III', from: 'Iwatodai', kind: 'native',
   romance: null, starts: '4/9', closes: '12/21', lodging: 'boarding',
   // closes (Nov 16): after the 12/21 reveal she can't be met (12/22 her house stands empty). core.js plays `farewell` the
-  // morning after `closes` if the link stopped short of rank 10. Ranks 9-10, when written, must open before 12/21.
+  // morning after `closes` if the link stopped short of rank 10. Ranks 9-10 open before 12/21.
   farewell: [
     { n: "She didn't go down to the river side. Nobody did. Nobody had to." },
     { n: "She knew it the way she'd always known a link, in her chest, under the breastbone, where all of them sat like cards in a hand. One of them had turned over in the night. The Empress. The mother. Round and kind and floury at the edges, and on its back, where the pattern should have been, there were stripes." },

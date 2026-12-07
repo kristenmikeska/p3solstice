@@ -989,7 +989,7 @@
       { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.eunchae'], min: 1 }, then: [
         { n: "She looked down the row of stones. Five of them, pale and cold, with the black ground between. Solar watched her count them. Not with her lips, the way Chaewon counted. With her eyes, the way a dancer marks where the others will be standing before the music starts." },
         { ifFlag: 'dead.chaewon', then: [
-          { s: 'kazuha', f: 'sad', t: "Nobody counts us now. At night. At the guesthouse. Yunjin tried, the first night. She got to three and stopped and went into the bathroom and ran the tap." },
+          { s: 'kazuha', f: 'sad', t: "Nobody counts us now. At night. At the guesthouse. Yunjin stayed late the first night and tried. She got to three and stopped and went into the bathroom and ran the tap." },
           { s: 'kazuha', f: 'sad', t: "I keep waiting for it. At nine. *Here?* I lie there and I say *here* to nobody. I say it out loud. In case. In case somebody's keeping the list." }
         ] },
         { ifFlag: 'dead.sakura', then: [
