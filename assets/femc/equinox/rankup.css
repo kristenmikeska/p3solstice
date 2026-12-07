@@ -117,3 +117,8 @@
   .gs-rank.eqx-rk .eqx-rk-line { left: 3cqw; right: 3cqw; bottom: 14cqh; }
   .gs-rank.eqx-rk .eqx-rk-maxstamp { left: 5cqw; top: 46cqh; font-size: 6cqh; }
 }
+/* Dec 7 2026 (Kat's notes): Solar's face centred in her bubble (rankup.js fitMe), and the thread runs BEHIND the link's portrait
+   (it reaches them, it doesn't cross them) and under Solar's bubble. */
+.gs-rank.eqx-rk .eqx-rk-me.lf img { position: absolute; max-width: none; object-fit: fill; transform: none; }
+.gs-rank.eqx-rk .eqx-rk-thread { z-index: 1; }
+.gs-rank.eqx-rk .eqx-rk-face { z-index: 3; }

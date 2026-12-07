@@ -83,6 +83,20 @@
     const x = cx == null ? '50%' : `${(cx * 100).toFixed(1)}%`;
     return `<img src="${src}" alt="" style="object-position:${x} 6%;transform-origin:${x} 10%">`;
   }
+  // Dec 7 2026 (Kat: Solar's face sat off-centre and wrong-sized in the bubble): centre her measured face (portraits/logface.js,
+  // as the Log does) at a fixed share of the bubble; without a measurement the old crop stays.
+  function fitMe(me) {
+    const im = me && me.querySelector('img'); if (!im) return;
+    const f = /portraits\/([^/]+)\//.exec(im.src), lf = f && (window.FEMC_LOG_FACE || {})[f[1]];
+    if (!lf) return;
+    const go = () => {
+      const a = im.naturalWidth / im.naturalHeight || 1, h = 0.6 / lf[2], w = h * a;
+      me.classList.add('lf');
+      Object.assign(im.style, { width: `${(w * 100).toFixed(2)}%`, height: `${(h * 100).toFixed(2)}%`,
+        left: `${(50 - lf[0] * w * 100).toFixed(2)}%`, top: `${(54 - lf[1] * h * 100).toFixed(2)}%` });
+    };
+    if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
+  }
 
   function build(box, l, n) {
     const inner = box.querySelector('.gs-rank-inner'), card = box.querySelector('.gs-card');
@@ -120,6 +134,7 @@
       `<svg class="eqx-rk-thread" aria-hidden="true"><path id="eqx-rk-tp" d=""/><g class="kn"></g></svg>` +
       (max ? '<div class="eqx-rk-maxstamp" aria-hidden="true">MAX</div>' : '') +
       (ln ? `<div class="eqx-rk-line${ln.note ? ' note' : ''}"><b>${esc(G().name(speaker) || l.short)}</b><p>${esc(ln.t)}</p></div>` : ''));
+    fitMe(inner.querySelector('.eqx-rk-me'));
     thread(box, n, top);
   }
 
@@ -198,7 +213,9 @@
     svg.setAttribute('viewBox', `0 0 ${fr.width} ${fr.height}`);
     const x1 = a.left - fr.left + a.width / 2, y1 = a.top - fr.top + a.height / 2;
     const x2 = b.left - fr.left + b.width * (isFace ? 0.4 : 0.5), y2 = b.top - fr.top + b.height * (isFace ? 0.8 : 0.92);
-    const mx = (x1 + x2) / 2, my = Math.max(y1, y2) + k * fr.height * 0.42 - (1 - k) * fr.height * 0.08;
+    // Dec 7 2026 (Kat: the thread was cut off at the bottom): a gentler sag, and its lowest point kept on screen.
+    const mx = (x1 + x2) / 2, low = fr.height * 0.94;
+    const my = Math.min(Math.max(y1, y2) + k * fr.height * 0.3 - (1 - k) * fr.height * 0.08, 2 * low - (y1 + y2) / 2);
     const tp = svg.querySelector('path');
     tp.setAttribute('d', `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
     let L = 0; try { L = tp.getTotalLength(); } catch (e) { L = 0; }
