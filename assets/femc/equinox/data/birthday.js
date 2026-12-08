@@ -55,8 +55,7 @@
    Art: the two backgrounds are in (art batch 202, Nov 28: eqx-dorm-livingroom-birthday, eqx-dorm-back-step-rain; were stand-ins
    iwatodaidorm-livingroom-birthday / iwatodaidorm-front-night); CGs in (art batch 203, Nov 28): eqx-bday-surprise, eqx-bday-oka-box,
    eqx-bday-haechan, eqx-bday-jungwon ({ cg } / { cg: null } pairs at their comments); in (art batch 224, Dec 4, same pairs):
-   eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji; still wanted (comments at the lines):
-   // CG: eqx-bday-haechan-friend, eqx-bday-shinjiro. */
+   eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji; in (art batch 233, Dec 8, same pairs): eqx-bday-haechan-friend, eqx-bday-shinjiro. */
 {
   // Who she's closest to in romance terms (story-act3.js's lists and helper): the romance route, or a kiss flag this year.
   const KISS = {
@@ -164,10 +163,12 @@
       ] }
     ] },
     { n: "At midnight the dryer stopped mid-turn, because everything did, and the light went red, and through the little high window over the sink they watched the rain stop in the air and hang there, every drop, a whole curtain of them strung down the dark to the yard." },
-    // CG: eqx-bday-haechan-friend — a dorm laundry room in the red hour, a boy and a girl sitting on the floor against a stopped dryer, the small high window above the sink full of motionless rain, a strip of paper on her knee.
+    // CG: eqx-bday-haechan-friend (in, art batch 233, Dec 8) — a dorm laundry room in the red hour, a boy and a girl sitting on the floor against a stopped dryer, the small high window above the sink full of motionless rain, a strip of paper on her knee.
+    { cg: 'eqx-bday-haechan-friend' },
     { s: 'haechan', f: 'neutral', t: "Two more nights." },
     { s: 'solar', f: 'neutral', t: "I know." },
     { s: 'haechan', f: 'neutral', t: "I know you know. I'm saying it so it's said in here and not in your head. Your head's crowded enough. It's your birthday. It should get a night off." },
+    { cg: null },
     { n: "They sat through the hour on the tiles with the dryer cooling against their backs. He talked, because he always talked into a silence, low, about nothing: the umbrella stand, the soup, Junpei's popper going off early two years running and landing on Yukari both times, which he said was not a coincidence but a pattern, and patterns were his business. At some point she fell asleep against him. She knew because she woke when the rain came down, all at once, a whole hour of it landing on the town in the same instant like applause, and his hand was flat on the top of her head where she'd left it, and he said *still here*, and she said *still here*, and the dryer, which nobody had touched, started up again by itself and went on thumping." }
   ];
 
@@ -370,12 +371,14 @@
     { n: "He'd seen. In the lounge. Nineteen candles, and the smoke off every one of them leaning the same way across the room, toward the front door, with every window shut. He hadn't said anything then. He said it now, to the smoke, in the dark, as if the smoke could hear." },
     { n: "Then the red came down." },
     { n: "The window over the sink went the color of a held breath, and the rain stopped in the air outside it and hung there, and the fridge went silent mid-hum, and in the red she could see him: the long shape of him against the counter with his arms folded and his bad hand tucked under his good arm, and his face turned to the window, not looking at it." },
-    // CG: eqx-bday-shinjiro — a dark dorm kitchen in the red hour, rain hanging still outside the window over the sink, a tall young man in a beanie leaning back against the counter with a girl standing close in front of him, his bad right hand flat on the small of her back, a small square white cake with one blown-out candle on the table behind them.
+    // CG: eqx-bday-shinjiro (in, art batch 233, Dec 8) — a dark dorm kitchen in the red hour, rain hanging still outside the window over the sink, a tall young man in a beanie leaning back against the counter with a girl standing close in front of him, his bad right hand flat on the small of her back, a small square white cake with one blown-out candle on the table behind them.
+    { cg: 'eqx-bday-shinjiro' },
     { s: 'shinjiro', f: 'neutral', t: "Two nights. Saturday." },
     { s: 'solar', f: 'neutral', t: "You're on the rope." },
     { s: 'shinjiro', f: 'neutral', t: "I'm on the rope. Mitsuru says. I can hold a pan. I can hold an Evoker." },
     { s: 'shinjiro', f: 'neutral', t: "...C'mere." },
     { n: "It wasn't a question. Nothing he said was ever a question. She went anyway. He unfolded his arms and she stepped into the space between them and he put his left hand at the back of her neck and his right, the bad one, flat on the small of her back, where it stayed, she could feel it, trembling a little with the effort of staying, the way it trembled holding a cup for forty seconds, and he held it there anyway, and kissed her." },
+    { cg: null },
     { n: "Slow. He did everything slow now, and this he did slowest, his mouth on hers and then on her temple, the side of her face, her jaw, the low rough sound he made when she pressed up into him, both her hands in his coat, the counter at his back and the hung red rain over his shoulder in the window, and the bad hand on her back pressing, once, harder, as if he'd told it to and for once it had listened." },
     { n: "They didn't put the light back on when the hour ended. She sat on the counter by the sink in the dark with her knees either side of him and his forehead on her shoulder and his arms round her, and the rain came down outside all at once, an hour of it landing together like applause, and the fridge started up again with a shudder, and he said, into her shoulder, so low she almost didn't hear it, *you ate*, with no question mark, the way he always said it, and she said *I ate*, and he breathed out like a man setting something down." }
   ];

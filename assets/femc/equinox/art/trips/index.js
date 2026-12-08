@@ -2200,7 +2200,13 @@ window.EQX_TRIPS = {
    "bridge-haechan",
    "bridge-jihoon",
    "bridge-jungwon",
-   "bridge-minji"
+   "bridge-minji",
+   "bridge-mitsuru",
+   "rail",
+   "roof-cg",
+   "stalls-cg",
+   "upstream",
+   "writing-cg"
   ],
   "people": {
    "haechan": {
@@ -3341,6 +3347,7 @@ window.EQX_TRIPS = {
    "caught",
    "class-photo",
    "count",
+   "kimono-cg",
    "pillowfight",
    "train-cards",
    "vending-friends",
@@ -4798,6 +4805,7 @@ window.EQX_TRIPS = {
   ],
   "cg": [
    "cheer",
+   "class",
    "home-friends",
    "home-haechan",
    "home-jihoon",
