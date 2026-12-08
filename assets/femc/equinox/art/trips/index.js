@@ -933,10 +933,12 @@ window.EQX_TRIPS = {
   "cg": [
    "109",
    "bell",
+   "dawn-friends",
    "dawn-haechan",
    "dawn-jihoon",
    "dawn-jungwon",
    "dawn-minji",
+   "fortune",
    "kotatsu",
    "soba"
   ],
