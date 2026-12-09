@@ -158,7 +158,7 @@
      (the bathroom, the empty classroom and the lounge at dawn are rooms with windows); the dorm kitchen in the Red Hour has no
      town weather. The new school / lounge / house backgrounds are everyday light without an eqx- name, so game.css's Dark Hour
      drain already reads them red; eqx-dorm-kitchen-redhour is painted red. The CGs that sit off-centre on narrow screens: */
-  add('outdoor', 'gekkoukan-front-gate-morning', 'gekkoukan-fire-stairs', 'arai-house-step');
+  add('outdoor', 'gekkoukan-front-gate-morning', 'gekkoukan-fire-stairs', 'arai-house-step');  // fire-stairs also matches -winter (46F)
   add('none', 'eqx-dorm-kitchen-redhour');
   Object.assign(P.cgFocus, { 'eqx-bday-oka-box': '38% 50%', 'eqx-bday-surprise': '58% 45%', 'eqx-bday-jungwon': '45% 45%',
     'eqx-hs-blazer': '32% 45%', 'eqx-hs-one-umbrella': '72% 50%', 'eqx-aki-envelope': '40% 45%' });

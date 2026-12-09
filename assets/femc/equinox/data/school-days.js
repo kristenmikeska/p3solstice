@@ -986,8 +986,8 @@
   { id: 'eqx-sd-oni', date: '2/2', slot: 'lunch', consumes: true, title: 'out with the demons', place: 'Gekkoukan High · Fire Stairs', time: 'Lunchtime',
     cast: { solar: 'Solar', junkyu: 'Junkyu', jaehyuk: 'Jaehyuk', asahi: 'Asahi', hyunsuk: 'Hyunsuk' },
     scene: [
-    { bg: 'gekkoukan-fire-stairs', music: SCHOOL },
-    // BG: gekkoukan-fire-stairs (as 9/2), the winter version: frost in the corners of the steel steps, the playing field white, the bay gray.
+    { bg: 'gekkoukan-fire-stairs-winter', music: SCHOOL },
+    // BG: gekkoukan-fire-stairs-winter (in, art batch 234, Dec 9; 46F), the winter version of 9/2's stairs: frost in the corners of the steel steps, the playing field white, the bay gray.
     { n: "The Club still had the fire stairs. In February that took dedication." },
     { n: "It was so cold the steel steps burned through your skirt, and the rail was furred with frost in the shade, and the field below had a crust of white on it that hadn't melted since Saturday, and the four of them were out there anyway, at lunch, in their coats and scarves, two floors up on the outside of the building with the wind coming in off the gray bay like it had a grudge, because it was theirs, and because, Junkyu said, the moment you gave up a place in winter you never got it back in spring." },
     { n: "They had glue. They had scissors. They had a stack of cardboard from the back of the art room and four pots of poster paint, red, white, black and a yellow that had gone lumpy, and they were making oni masks." },
