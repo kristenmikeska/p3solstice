@@ -101,6 +101,8 @@ window.FEMC_GAME_CONFIG = {
     'paulownia-mall-night': 'eqx-paulownia-mall-night', 'paulownia-mall': 'eqx-paulownia-mall', 'port-island-pier': 'eqx-port-island-pier',
     'port-island-seaside-park': 'eqx-port-island-seaside-park', 'portisland-station-night': 'eqx-portisland-station-night',
     'station-concourse-evening': 'eqx-station-concourse-evening',
+    // art batch 234 (Dec 9, EQUINOX-ART-WIRING 40): the last one, 40.120 the konbini at night (Chaewon's link)
+    'port-island-konbini-night': 'eqx-port-island-konbini-night',
     // art batch 201 (Nov 28, EQUINOX-ART-WIRING 40): Part 2's first 28 (40.32-40.59); variants in places-extra.js, the bridge
     // in the Dark Hour is painted red already (game.css leaves eqx- art alone)
     'akihiko-bedroom': 'eqx-akihiko-bedroom', 'clothing-store': 'eqx-clothing-store',

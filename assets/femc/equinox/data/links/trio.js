@@ -750,13 +750,15 @@
       ] },
       { n: "On the little screen, where a name should have been, one word, in the phone's blocky font. *집.*" },
       { s: 'fuuka', f: 'sad', t: "Solar. It's asking. Very gently. I can hear it, it's... it isn't words. It's like somebody holding a coat out for you. It wants them to hang up the coats they came in. One each. It says it'll keep the other ones. It says they'll be warm. It says nobody rings here." },
+      { cg: 'eqx-three-coats' },
       { n: "Sunghoon had walked to the chair. Solar didn't see him decide to. He was just standing behind it, on the left, with one hand resting on its back, his eyes on the empty dark where a door would have been, the way he'd stood behind a chair in a house on a hill every day for six years. He looked down at his own hand on the wood and didn't move it." },
       { s: 'sunghoon', f: 'neutral', t: "...Left side. Sunghoon remembered. Sunghoon didn't even have to count." },
       { n: "Jay stood in front of the apron. He reached up and touched the cigarette in its pocket, and then the one behind his own ear, the same, exactly the same, and laughed once, not a real laugh." },
       { s: 'jay', f: 'neutral', t: "I never wore it home. Not once. Not in six years. You leave it on the hook in the kitchen. That's the rule. You don't carry that kitchen out the door." },
       { n: "Niki was looking at the phone on the step. Not at the puffer. At the phone. His legs were very still. Too still; the stillness of a runner on the line." },
       { n: "Jungwon stood off to the side with his hands in his coat and didn't say anything at all. He was looking at Solar. Two lives, his face said. I know which coat's which. I'm not going to tell you." },
-      // CG: eqx-three-coats — on a red-lit mudflat under a standing wall of gray water, a lone stone doorstep and an empty doorframe with a little brass bell, three coats hanging beside it (a white cook's apron, a silver puffer jacket, a long dark coat over a wooden chair), three young men each standing before one of them, an old silver folding phone lit on the step.
+      // CG: eqx-three-coats (in, art batch 234, Dec 9) — on a red-lit mudflat under a standing wall of gray water, a lone stone doorstep and an empty doorframe with a little brass bell, three coats hanging beside it (a white cook's apron, a silver puffer jacket, a long dark coat over a wooden chair), three young men each standing before one of them, an old silver folding phone lit on the step.
+      { cg: null },
       { choose: [
         { t: "Leave them here. Hang them up. Be one boy for a while.", notes: 1, tally: { cakes: 1 }, flag: 'eqx-trio-floor-left', then: [
           { n: "She said it gently. It came out warm, exactly right, the voice for doorways, and she watched all three of them let go at once." },

@@ -30,7 +30,7 @@
    red hour stops the temple bell at stroke 107 and it rings the 108th after.
    Art (none needed; every bg exists):
    // CG: eqx-custom-koshin (in, art batch 203, Nov 28) — Hanni and Solar at the lounge table at 23:59 with cards and tea, Hyein asleep, the clock behind them
-   // CG: eqx-custom-mukaebi — Ken crouched lighting the little hemp-stalk fire at the dorm gate, Koromaru beside him, Solar and Akihiko behind in the dark
+   // CG: eqx-custom-mukaebi (in, art batch 234, Dec 9) — Ken crouched lighting the little hemp-stalk fire at the dorm gate, Koromaru beside him, Solar and Akihiko behind in the dark
    // CG: eqx-custom-bell (in, art batch 206, Nov 29) — Solar and Haechan (or Jungwon) under a red sky, the temple bell stopped mid-swing, the monk a coffin
    // BG: eqx-dorm-kotatsu (in, art batch 206, Nov 29) — the dorm lounge with a kotatsu set out on the rug, quilt, a bowl of mikan, night */
 (function () {
@@ -147,12 +147,13 @@
   add('ken-koromaru', '8/13', {
     ask: 'Obon starts today. I’m lighting the welcome fire at the dorm gate tonight so they can find the way. Would you come? Koromaru will be there. (He’s sitting on my foot.)', yes: 'I’ll be there.', ok: 'Thank you. After dinner, at the gate.', sorry: 'I can’t tonight, Ken. I’m sorry.', no: 'That’s alright. I’ll make it big enough to see from anywhere.',
     slot: 'evening', title: 'the way home', place: 'Iwatodai Dorm · Front Gate', time: 'Evening', music: 'tender', bg: 'iwatodaidorm-front-night',
-    // CG: eqx-custom-mukaebi (44G): Ken crouched over the little hemp-stalk fire in a clay dish at the dorm gate post, Koromaru leaning on him, the cucumber horse and aubergine cow on the step, Solar crouched opposite.
+    // CG: eqx-custom-mukaebi (44G, in: art batch 234, Dec 9): Ken crouched over the little hemp-stalk fire in a clay dish at the dorm gate post, Koromaru leaning on him, the cucumber horse and aubergine cow on the step, Solar crouched opposite.
     scene: [
       { n: "Ken had laid it all out on a sheet of newspaper on the step: a little earthenware dish, a bundle of pale hemp stalks from the market, matches, and two vegetables with four disposable chopsticks stuck in each for legs. A cucumber and an aubergine. A horse and a cow." },
       { s: 'ken', f: 'serious', t: "The horse is so they come home fast. The cow is so they go back slowly. My mother told me that. I was six. I thought it was the stupidest thing I'd ever heard." },
       { s: 'ken', f: 'neutral', t: "I made the legs even this year. Last year one was shorter and I worried about it for a week." },
       { n: "Koromaru sat at his elbow with his ears up and watched the matches with the deep professional interest of a dog who has been told about fire. When the stalks caught he leaned his whole weight against Ken's side, gently, and stayed there." },
+      { cg: 'eqx-custom-mukaebi' },
       { n: "The flame was small and very bright against the dark street. It made the gate posts gold. Down the road someone else's gate had a fire too, and further down another, a line of small lights along the river street going out toward the water like a runway." },
       { s: 'ken', f: 'sad', t: "There are more this year. Down the street. I counted. ...There's one outside the hospital. Somebody lit it for the old man in Shinjiro's ward." },
       { s: 'koromaru', f: 'neutral', t: "Arf." },
@@ -166,6 +167,7 @@
         ] }
       ] },
       { n: "When it was out Ken set the cucumber horse on the step, facing the street, and put the cow beside it facing the door. He looked at them for a while. Then he turned the horse very slightly, so it was pointing exactly at the road." },
+      { cg: null },
       { stat: { kindness: 2 } }
     ] });
 

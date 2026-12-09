@@ -138,7 +138,7 @@
     'naganaki-shrine-festival', 'naganaki-shrine-newyear', 'naganaki-shrine-spring', 'park', 'park-2', 'paulownia-atrium',
     'paulownia-velvet-door', 'portisland-back-streets', 'portisland-christmas', 'rooftop-day-winter', 'rooftop-evening',
     'school-entryhallway', 'school-hallway', 'seaside-park-rink-day', 'seaside-park-rink-night', 'shopping-street',
-    'station-platform-day', 'train-car-inside', 'velvetroom-elevator', 'yakushima-ferry'];
+    'station-platform-day', 'train-car-inside', 'velvetroom-elevator', 'yakushima-ferry', 'port-island-konbini-night'];  // + konbini, art batch 234
   OWN205.forEach(k => {
     if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].slice();
     if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k].slice();
