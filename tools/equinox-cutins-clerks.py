@@ -32,7 +32,8 @@ ew = _load('equinox_walk', 'tools/equinox-walk.py')
 su = _load('equinox_statup', 'tools/equinox-statup.py')   # clean(), cells(), gray(), place()
 ART = ROOT / 'assets/femc/equinox/art'
 
-WHO = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon']
+WHO = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon',
+       'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru']   # 72A (art batch 237, Dec 11)
 MOODS = ['surprised', 'flustered', 'angry']
 # eye line (y of the pupils' centre, source px of the 1536 x 1024 picture), measured Dec 1 2026
 EYES = {
@@ -43,6 +44,13 @@ EYES = {
     'jungwon-angry': 426, 'jungwon-flustered': 435, 'jungwon-surprised': 383,
     'minji-angry': 451, 'minji-flustered': 374, 'minji-surprised': 323,
     'solar-angry': 533, 'solar-flustered': 410, 'solar-surprised': 427,
+    # 72A, measured Dec 11 2026 off a contact sheet
+    'akihiko-angry': 398, 'akihiko-flustered': 324, 'akihiko-surprised': 312,
+    'shinjiro-angry': 384, 'shinjiro-flustered': 355, 'shinjiro-surprised': 333,
+    'yukari-angry': 443, 'yukari-flustered': 384, 'yukari-surprised': 372,
+    'junpei-angry': 395, 'junpei-flustered': 387, 'junpei-surprised': 320,
+    'aigis-angry': 431, 'aigis-flustered': 419, 'aigis-surprised': 394,
+    'mitsuru-angry': 467, 'mitsuru-flustered': 420, 'mitsuru-surprised': 400,
     'yunjin-angry': 436, 'yunjin-flustered': 380, 'yunjin-surprised': 412,
 }
 EYE_AT = 0.42

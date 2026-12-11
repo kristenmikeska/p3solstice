@@ -1,6 +1,6 @@
 /* Persona 3: Equinox · emotional cut-in strips (portraits.js). Key '<who>-<mood>' → version (busts the picture's cache),
    for each `assets/femc/equinox/art/cutins/<who>-<mood>.webp` that is in. Moods: surprised, flustered, angry.
-   All 24 in since Dec 1 2026 (tools/equinox-cutins-clerks.py cutins); one not listed falls back to the speaker's own Equinox face. */
+   All 24 in since Dec 1 2026; the six S.E.E.S. sets (18) since Dec 11 (tools/equinox-cutins-clerks.py cutins); one not listed falls back to the speaker's own Equinox face. */
 window.EQX_CUTINS = {
   'solar-angry': 1,
   'solar-flustered': 1,
@@ -25,5 +25,23 @@ window.EQX_CUTINS = {
   'hyein-surprised': 1,
   'jihoon-angry': 1,
   'jihoon-flustered': 1,
-  'jihoon-surprised': 1
+  'jihoon-surprised': 1,
+  'akihiko-angry': 1,
+  'akihiko-flustered': 1,
+  'akihiko-surprised': 1,
+  'shinjiro-angry': 1,
+  'shinjiro-flustered': 1,
+  'shinjiro-surprised': 1,
+  'yukari-angry': 1,
+  'yukari-flustered': 1,
+  'yukari-surprised': 1,
+  'junpei-angry': 1,
+  'junpei-flustered': 1,
+  'junpei-surprised': 1,
+  'aigis-angry': 1,
+  'aigis-flustered': 1,
+  'aigis-surprised': 1,
+  'mitsuru-angry': 1,
+  'mitsuru-flustered': 1,
+  'mitsuru-surprised': 1
 };
