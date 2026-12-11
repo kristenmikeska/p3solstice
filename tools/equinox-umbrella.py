@@ -185,7 +185,7 @@ def well_ref():
 def people_sources():
     got = {}
     for p in ew.src_files('eq-umb-*.png'):
-        m = re.match(r'eq-umb-(solar|haechan|jungwon|minji|jihoon|hanni|hyein|yunjin)-([a-z-]+)$', p.stem)
+        m = re.match(r'eq-umb-(solar|haechan|jungwon|minji|jihoon|hanni|hyein|yunjin|akihiko|shinjiro)-([a-z-]+)$', p.stem)
         if m: got.setdefault(m.group(1), {})[m.group(2)] = p
     return got
 

@@ -2,11 +2,11 @@
    mockups/equinox-ideas/bond-umbrella.html, played as demo umbrella-walk.html with her art; EQUINOX-ART-TODO / -WIRING 49,
    EQUINOX-TECH "One umbrella, built").
 
-   When: an evening spent out with one of the seven who have walk art (romances Haechan, Jungwon, Minji, Jihoon; friends
+   When: an evening spent out with one of the nine who have walk art (romances Haechan, Jungwon, Minji, Jihoon, and from Dec 11 Akihiko and Shinjiro; friends
    Hanni, Hyein, Yunjin) ends on a wet day (core.js wx(): rain, drizzle or storm), Solar has no umbrella of her own, and
    it wasn't at the dorm or the Well. "Out with": a live scene with that link whose label starts with their name (a rank, a
    hangout, an after-MAX evening, a holiday) in the evening slot; not a call, not a late night, never a replay. No umbrella
-   of her own: the first rainy evening out always (so Kat meets it), then a seeded roll (run, day, who) of 50%, and never
+   of her own: (Dec 11, rarer) the first rainy evening out with each person always, then a seeded roll of 25%; never within 14 days of any walk, 30 of a walk with the same person. Was: the first ever, then 50%, and never
    within 4 days of the last walk. Nothing plays in the week after someone was lost (the same nights seen.js keeps).
    The walk plays when that scene ends, before the game's own after-scene steps (the ♪ meter, a rank up, the dorm), so
    the evening goes on exactly as before once the door shuts.
@@ -45,8 +45,8 @@
    file loads; until then that slot shows the phone photo or nothing. Drop the cut CG in assets/femc/cg/ and it appears.
 
    Switches: ?noumbrella turns all of this off. ?umbrella=<who>[-A|-B|-C][-apart][-street|-riverside|-shops] plays the walk
-   right away over whatever is on screen (a look only: nothing saved, no text; <who> one of the seven, or solar for Solar
-   alone; -apart plays a romance as not together yet). ?umbrella=next: the next evening out with one of the seven plays it,
+   right away over whatever is on screen (a look only: nothing saved, no text; <who> one of the nine, or solar for Solar
+   alone; -apart plays a romance as not together yet). ?umbrella=next: the next evening out with one of the nine plays it,
    whatever the weather and the roll (that one is saved as usual).
    Debug: window.__eqxUmbrella.play({ who, hold, apart, far, game }) (a look; game: true saves it as a real walk, for tests), .state(), .plan(id, place) (would tonight play?),
    .next() (as ?umbrella=next), .reset() (this save's walks, flags and texts).
@@ -66,18 +66,24 @@
   const RMQ = W.matchMedia ? W.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const RM = () => RMQ.matches || root.classList.contains('eqx-still');
 
-  /* ── Who walks with her: the seven with pair art. pr = pronouns; coat = what C holds up. ── */
+  /* ── Who walks with her: the nine with pair art (Akihiko and Shinjiro added Dec 11 2026). pr = pronouns; coat = what C holds up. ── */
   const HE = { he: 'he', him: 'him', his: 'his', He: 'He', His: 'His' }, SHE = { he: 'she', him: 'her', his: 'her', He: 'She', His: 'Her' };
-  const ROM = ['haechan', 'jungwon', 'minji', 'jihoon'], FRIENDS = ['hanni', 'hyein', 'yunjin'], SEVEN = [...ROM, ...FRIENDS];
+  const ROM = ['haechan', 'jungwon', 'minji', 'jihoon', 'akihiko', 'shinjiro'], FRIENDS = ['hanni', 'hyein', 'yunjin'], SEVEN = [...ROM, ...FRIENDS];
   // Kiss flags = "together" before a route locks (story-act4.js KISS; the same lists birthdays.js and haechan-school.js use).
   const KISS = {
     haechan: ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'],
     jungwon: ['eqx-jw-council-kiss', 'eqx-jw-summer-kiss', 'eqx-jw-room-four', 'eqx-jw-both-names', 'eqx-jw-last-train', 'eqx-jw-chosen'],
     jihoon: ['eqx-jihoon-roof', 'eqx-jihoon-booth-kiss', 'eqx-jihoon-canal-kiss', 'eqx-jihoon-dark-kiss', 'eqx-jihoon-room'],
-    minji: ['eqx-minji-kiss']
+    minji: ['eqx-minji-kiss'],
+    // Dec 11 2026 (Kat: every romance gets the walk): story-act4.js KISS's lists for the two S.E.E.S. romances.
+    akihiko: ['eqx-aki-lamp-kiss', 'eqx-aki-gate-kiss', 'eqx-aki-shallows-kiss', 'eqx-aki-room-kiss', 'eqx-aki-woke'],
+    shinjiro: ['eqx-shinji-sink-kiss', 'eqx-shinji-awning-kiss', 'eqx-shinji-stayed-night', 'eqx-shinji-seed-kiss']
   };
-  const ODDS = { haechan: [0.35, 0.40, 0.25], jungwon: [0.60, 0.20, 0.20], minji: [0.55, 0.25, 0.20], jihoon: [0.40, 0.20, 0.40], friend: [0.65, 0.35, 0] };
-  const CHANCE = 0.5, COOL = 4;
+  const ODDS = { haechan: [0.35, 0.40, 0.25], jungwon: [0.60, 0.20, 0.20], minji: [0.55, 0.25, 0.20], jihoon: [0.40, 0.20, 0.40], akihiko: [0.45, 0.20, 0.35], shinjiro: [0.55, 0.15, 0.30], friend: [0.65, 0.35, 0] };
+  // Rarer (Kat, Dec 11 2026: "I'm worried the feature will get too annoying or repetitive"): the first walk with each person
+  // always plays (rain and the gaps allowing); after that a 25% roll, never within 14 days of the last walk with anyone, and
+  // never within 30 days of the last one with the same person. (Was: only the very first walk sure, then 50%, 4 days apart.)
+  const CHANCE = 0.25, COOL = 14, COOL_WHO = 30;
   // Nights someone can be lost (seen.js MOURN): no walk in the week after one with its flag set.
   const MOURN = [['10/23', ['dead.shinjiro']], ['11/22', ['dead.aigis']], ['1/20', ['dead.cherry', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.mark']], ['2/18', ['dead.junpei']]];
 
@@ -156,6 +162,42 @@
         yours: 'tell me you took a hot shower',                                // NEW
         both: 'still hearing that car',                                        // NEW
         C: 'my jacket’s on the chair. smells like your shampoo now' } },       // NEW
+    akihiko: { n: 'Akihiko', pr: HE, coat: 'jacket',                       // Dec 11 2026, all NEW
+      open: 'Get under. I run in worse than this every morning.',
+      talk: 'Match my pace. Left, right. You’re a natural.',
+      close: '(He stops counting steps.)',
+      catch: '(He shakes the rain off his fist like it’s a glove, and grins at her.)',
+      gust: { B: 'Grip low, both hands. Like a bar.', C: 'Jacket. Over. Go.' },
+      car: { his: 'Reflexes. Don’t worry about it.', yours: 'You stepped in front of me? That’s my move.', both: 'Okay. Cooldown lap. Through the puddles.' },
+      home: { dry: 'Door to door, under a minute a block. Not bad.',
+        his: 'Cold shower’s good for recovery anyway.',
+        yours: 'Inside. Hot shower. I’m timing you.',
+        both: 'That counts as training. I’m logging it.' },
+      keep: 'Keep the jacket. I’ve got six of the same one.',
+      night: '(He pushes the wet hair out of her eyes, careful, like she might bruise.)',
+      text: { dry: 'home safe? good',
+        his: 'shoulder’s dry. i ran it off',
+        yours: 'did you warm up? eat something too. protein',
+        both: 'same route tomorrow. no umbrella. kidding. mostly',
+        C: 'jacket’s on my chair. it smells like your shampoo now. not complaining' } },
+    shinjiro: { n: 'Shinjiro', pr: HE, coat: 'coat',                      // Dec 11 2026, all NEW
+      open: '…Get under. Don’t make it a thing.',
+      talk: 'You’re dragging your feet. Tired, or just slow?',
+      close: '(He doesn’t say anything. He tilts the umbrella her way and leaves it there.)',
+      catch: '(He watches her catch the rain like it’s the dumbest thing he’s ever seen. He doesn’t stop her.)',
+      gust: { B: 'Hold it into the wind. Into it. There.', C: 'Coat. Stay close.' },
+      car: { his: 'Tch. It’s a coat. It’s seen worse.', yours: 'Idiot. …Thanks.', both: 'Great. Now we both need a bath.' },
+      home: { dry: 'There. Dry.',
+        his: 'I’ll live. Go in.',
+        yours: 'You’re soaked. There’s soup in the fridge. Heat it up.',
+        both: 'Don’t track that through the lounge.' },
+      keep: 'Keep it till morning. You’re shaking.',
+      night: '(He tugs her collar straight and turns away before she can look at him.)',
+      text: { dry: 'you get in',
+        his: 'coat’s fine. stop asking',
+        yours: 'eat something hot. not instant',
+        both: 'hung everything by the stove. yours too',
+        C: 'coat’s by the stove. smells like you now. whatever' } },
     hanni: { n: 'Hanni', pr: SHE, friend: true,
       open: 'One umbrella! We share. Rules are rules.',                        // NEW
       talk: 'Left foot, right foot. We’re on a schedule.',                     // NEW
@@ -248,7 +290,9 @@
       if (!g.wx().wet) return null;
       if (mourning()) return null;
       if (S.day - x.last < COOL) return null;
-      if (x.n > 0 && seeded(`go-${id}`) >= CHANCE) return null;
+      const mine = x.by[id];
+      if (mine && mine.walks && mine.day != null && S.day - mine.day < COOL_WHO) return null;   // b.day: the day of their last walk
+      if (!first && seeded(`go-${id}`) >= CHANCE) return null;
     }
     return { who: id, hold: pickHold(id, apart, first), apart, far: farOf(place), game: true };
   }
@@ -724,7 +768,7 @@
     function record(k) {
       if (!who) return;
       const g = G(), x = st(), b = x.by[who] ||= {}, f = g.S.flags ||= {};
-      b.walks = (b.walks || 0) + 1; b.close = (b.close || 0) + (S.closed ? 1 : 0); b.v = S.hold; b.last = k;
+      b.walks = (b.walks || 0) + 1; b.close = (b.close || 0) + (S.closed ? 1 : 0); b.v = S.hold; b.last = k; b.day = g.S.day;
       x.last = g.S.day; x.n = (x.n || 0) + 1;
       f[`umb.${who}.last`] = k; f[`umb.${who}.v`] = S.hold; f[`umb.${who}.walks`] = b.walks;
       if (!friend) f[`umb.${who}.close`] = b.close;
@@ -818,7 +862,7 @@
   const api = {
     play: (opt = {}) => { const id = opt.who || 'haechan'; open({ who: id, hold: opt.hold || 'A', apart: !!opt.apart, far: opt.far || 'street', game: !!opt.game, after: opt.after }); return opt.game ? 'playing (saved, as in the game)' : 'playing (a look: nothing saved)'; },
     plan: (id, place) => plan(id, place || 'Iwatodai Strip', false),
-    next: () => { mem.next = true; return 'the next evening out with one of the seven plays the walk'; },
+    next: () => { mem.next = true; return 'the next evening out with one of the nine plays the walk'; },
     state: () => { const g = G(); return { saved: g && g.S && g.S.eqxUmbrella ? JSON.parse(JSON.stringify(g.S.eqxUmbrella)) : null, next: mem.next, wet: g && g.S ? g.wx().wet : null, together: ROM.filter(together) }; },
     reset: () => { const g = G(); if (!g || !g.S) return; delete g.S.eqxUmbrella; Object.keys(g.S.flags || {}).forEach(k => { if (/^umb\./.test(k)) delete g.S.flags[k]; }); synced = ''; sync(); g.save(); return 'cleared'; },
     lines: P, current: null, lastResult: null
