@@ -66,6 +66,17 @@ PIECES = {
     'eq-lvup-haechan.png': ('levelup', 'one', ['haechan'], False),        # 67J2
     'eq-lvup-jungwon.png': ('levelup', 'one', ['jungwon'], False),        # 67J3
     'eq-lvup-minji.png': ('levelup', 'one', ['minji'], False),            # 67J4
+    'eq-lvup-jihoon.png': ('levelup', 'one', ['jihoon'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-hanni.png': ('levelup', 'one', ['hanni'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-yunjin.png': ('levelup', 'one', ['yunjin'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-hyein.png': ('levelup', 'one', ['hyein'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-akihiko.png': ('levelup', 'one', ['akihiko'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-mitsuru.png': ('levelup', 'one', ['mitsuru'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-yukari.png': ('levelup', 'one', ['yukari'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-junpei.png': ('levelup', 'one', ['junpei'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-aigis.png': ('levelup', 'one', ['aigis'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-shinjiro.png': ('levelup', 'one', ['shinjiro'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-koromaru.png': ('levelup', 'one', ['koromaru'], False),   # 72B (art batch 237, Dec 11)
     'eq-menu-date-plate.png': ('menu', ('rows', 2), ['date-plate', 'date-plate-time'], False),  # 67K
     'eq-menu-sink.png': ('menu', 'one', ['menu-sink'], True),             # 67Q (drawn upright; the page turns it over)
     'eq-menu-sink-open.png': ('menu', 'one', ['menu-sink-open'], True),  # 67U (the same picture, eyes open: the blink's rest frame)
