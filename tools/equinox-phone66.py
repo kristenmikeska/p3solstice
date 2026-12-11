@@ -35,16 +35,24 @@ SRC = Path.home() / 'Documents/UniverseHub-Images/Femc Mode Images/Equinox'
 ART = ROOT / 'assets/femc/equinox/art'
 CONTACTS = ART / 'phone/contacts'
 STICKERS = ROOT / 'assets/femc/game/art/stickers'
-PEOPLE = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru']
+PEOPLE = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru',
+          # 72E (art batch 237, Dec 11): the friends who text the most
+          'jaehyun', 'chenle', 'chaewon', 'fuuka', 'mark', 'cherry', 'kazuha', 'sakura', 'eunchae', 'danielle', 'jaemin', 'sunoo',
+          'rio', 'saori', 'mrsoka']
 # face centre (x, y) and the circle's side, as shares of the photo (looked at by eye, Dec 1; see the preview sheet)
 FACE = {
     'haechan': (.47, .24, .6), 'jungwon': (.50, .26, .6), 'minji': (.45, .22, .6), 'jihoon': (.45, .26, .6),
     'yunjin': (.37, .16, .56), 'hanni': (.55, .22, .6), 'hyein': (.54, .20, .6), 'akihiko': (.45, .23, .6),
     'shinjiro': (.48, .21, .52), 'yukari': (.45, .23, .6), 'junpei': (.55, .27, .6), 'aigis': (.45, .30, .6),
     'mitsuru': (.50, .21, .6),
+    **{k: (.50, .30, .6) for k in ['jaehyun', 'chenle', 'chaewon', 'fuuka', 'mark', 'cherry', 'kazuha', 'sakura', 'eunchae', 'danielle', 'jaemin', 'sunoo', 'rio', 'saori', 'mrsoka']},
 }
-PACKS = [('solar', 3, 3), ('haechan', 3, 3), ('jungwon', 3, 3), ('minji', 3, 3), ('jihoon', 3, 3)]
-PHOTOS = ['crane', 'recorder', 'baduk', 'seawall', 'gulls', 'mannequin', 'stampcard', 'tomatoes', 'stopwatch']
+PACKS = [('solar', 3, 3), ('haechan', 3, 3), ('jungwon', 3, 3), ('minji', 3, 3), ('jihoon', 3, 3),
+         # 72D (art batch 237, Dec 11): the rest of the cast
+         ('hanni', 3, 3), ('yunjin', 3, 3), ('hyein', 3, 3), ('akihiko', 3, 3), ('shinjiro', 3, 3), ('yukari', 3, 3), ('junpei', 3, 3),
+         ('mitsuru', 3, 3), ('aigis', 3, 3), ('koromaru', 3, 3)]
+PHOTOS = ['crane', 'recorder', 'baduk', 'seawall', 'gulls', 'mannequin', 'stampcard', 'tomatoes', 'stopwatch',
+          'koromaru', 'dinner', 'rain-strip', 'cat', 'vending', 'snacks', 'monorail']   # 66P10-16 (batches 236-237)
 
 
 def src(name):

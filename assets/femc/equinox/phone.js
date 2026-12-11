@@ -46,7 +46,9 @@
   // Equinox's sticker packs and emoji (Dec 1 2026, EQUINOX-ART-TODO 66S1-S6; tools/equinox-phone66.py → game/art/stickers/
   // eq<who>-<n>.webp, the folder ui.js stickerSrc reads). Listed here, so only Equinox draws them: a text's
   // `sticker: 'eqhaechan-4'` (or a reply option's) shows the picture, `t` its fallback. No Equinox text uses one yet.
-  Object.assign((window.FEMC_STICKERS = window.FEMC_STICKERS || {}), { eqsolar: 9, eqhaechan: 9, eqjungwon: 9, eqminji: 9, eqjihoon: 9, eqemoji: 12 });
+  Object.assign((window.FEMC_STICKERS = window.FEMC_STICKERS || {}), { eqsolar: 9, eqhaechan: 9, eqjungwon: 9, eqminji: 9, eqjihoon: 9, eqemoji: 12,
+    // 72D (art batch 237, Dec 11): the rest of the cast
+    eqhanni: 9, eqyunjin: 9, eqhyein: 9, eqakihiko: 9, eqshinjiro: 9, eqyukari: 9, eqjunpei: 9, eqmitsuru: 9, eqaigis: 9, eqkoromaru: 9 });
   const VM = window.FEMC_EQX_VOICEMAIL || { list: [], answer: [], ghost: [] };
   const G = () => window.FemcGame;
   const UI = () => window.FemcGameUI;
@@ -206,7 +208,9 @@
      what was there (the portrait crop or the initial). Where: this file's own rows (Free today, Calls, Voicemail), and after
      every engine draw (dress → cpDress) the engine's Messages, People and This week rows and the contact card's picture;
      new-message banners (cpBanner, the portrait's folder names the person). Never in an epilogue world's phone. */
-  const PHOTOS = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru'];
+  const PHOTOS = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru',
+    // 72E (art batch 237, Dec 11): the friends who text the most
+    'jaehyun', 'chenle', 'chaewon', 'fuuka', 'mark', 'cherry', 'kazuha', 'sakura', 'eunchae', 'danielle', 'jaemin', 'sunoo', 'rio', 'saori', 'mrsoka'];
   const PHOTO_V = 1;
   const cpUrl = (id, big) => (PHOTOS.includes(id) ? `${base()}${ART}contacts/${id}${big ? '' : '-face'}.webp?v=${PHOTO_V}` : '');
   // swap what's inside a little circle (<i>) for the face photo; on a load error the old contents come back
