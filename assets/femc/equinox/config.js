@@ -76,7 +76,14 @@ window.FEMC_GAME_CONFIG = {
   /* art (art batch 3): Equinox's own picture for a Solstice one, keyed by the path under assets/femc/. Read by battle/data.js
      (the Personas' art: the menu's Personas tab and Forms, the battle frame's cards) and scene.js { summon } lines. */
   art: { 'battle/art/personas/haenim.webp': 'equinox/art/personas/haenim.webp?v=1', 'battle/art/personas/dalnim.webp': 'equinox/art/personas/dalnim.webp?v=1',
-    'battle/art/personas/haenim-unveiled.webp': 'equinox/art/personas/haenim-equinox.webp?v=1' }, // art batch 18 (Nov 23): Haenim's Equinox form
+    'battle/art/personas/haenim-unveiled.webp': 'equinox/art/personas/haenim-equinox.webp?v=1', // art batch 18 (Nov 23): Haenim's Equinox form
+    // art batch 238 (Dec 11, EQUINOX-ART-TODO 72H / 72I1): the Equinox versions of six more Personas, used everywhere the old picture was
+    'battle/art/personas/theia.webp': 'equinox/art/personas/theia-equinox.webp?v=1',
+    'battle/art/personas/hyeonmu.webp': 'equinox/art/personas/hyeonmu-equinox.webp?v=1',
+    'battle/art/personas/dokkaebi.webp': 'equinox/art/personas/dokkaebi-equinox.webp?v=1',
+    'battle/art/personas/castor.webp': 'equinox/art/personas/castor-equinox.webp?v=1',
+    'battle/art/personas/cerberus.webp': 'equinox/art/personas/cerberus-equinox.webp?v=1',
+    'battle/art/personas/caesar.webp': 'equinox/art/personas/caesar-equinox.webp?v=1' },
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',

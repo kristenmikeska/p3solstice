@@ -30,9 +30,9 @@
      hover / focus (Kat, demo 159). ── */
   const TAKE = { haechan: 1, jihoon: 1, hyein: 1 };
   const PSH = { solar: 'equinox/art/personas/haenim-equinox', haechan: 'equinox/art/personas/dalnim', hanni: 'equinox/art/personas/au-co',
-    yunjin: 'equinox/art/personas/bari', hyein: 'equinox/art/personas/jiknyeo', minji: 'battle/art/personas/theia', jungwon: 'battle/art/personas/hyeonmu',
-    jihoon: 'battle/art/personas/dokkaebi', akihiko: 'battle/art/personas/polydeuces', yukari: 'battle/art/personas/io', mitsuru: 'battle/art/personas/penthesilea',
-    junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'battle/art/personas/castor', koromaru: 'battle/art/personas/cerberus', ken: 'battle/art/personas/nemesis' };
+    yunjin: 'equinox/art/personas/bari', hyein: 'equinox/art/personas/jiknyeo', minji: 'equinox/art/personas/theia-equinox', jungwon: 'equinox/art/personas/hyeonmu-equinox',
+    jihoon: 'equinox/art/personas/dokkaebi-equinox', akihiko: 'battle/art/personas/polydeuces', yukari: 'battle/art/personas/io', mitsuru: 'battle/art/personas/penthesilea',
+    junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'equinox/art/personas/castor-equinox', koromaru: 'equinox/art/personas/cerberus-equinox', ken: 'battle/art/personas/nemesis' };
   function dress(pm) {
     const id = pm.dataset.pm, g = G(), base = (g && g.base) || '', A = W.EQX_MENU_ART || {}, PC = A.partycard;
     if (PSH[id] && !pm.querySelector('.eqx-pa-psh')) pm.insertAdjacentHTML('afterbegin', `<span class="eqx-pa-psh" aria-hidden="true"><img src="${esc(base)}assets/femc/${PSH[id]}.webp" alt=""></span>`);
