@@ -273,7 +273,7 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bday-party', 'eqx-bday-wish-room', 'eqx-bday-wish-home', 'eqx-bday-wish-mine', 'eqx-bday-wish-none', 'eqx-bday-oka-ate',
     'eqx-bday-oka-fridge', 'eqx-bday-oka-shinji', 'eqx-bday-gift-akihiko', 'eqx-bday-gift-fuuka', 'eqx-bday-gift-jaehyun',
     'eqx-bday-gift-yunjin', 'eqx-bday-gift-seoul', 'eqx-bday-gift-sisters', 'eqx-bday-gift-minji', 'eqx-bday-gift-ken',
-    'eqx-bday-gift-mitsuru', 'eqx-bday-gift-junpei', 'eqx-bday-hc-receipt', 'eqx-bday-hc-woke', 'eqx-bday-jw-hour',
+    'eqx-bday-gift-mitsuru', 'eqx-bday-gift-junpei', 'eqx-bday-hc-receipt', 'eqx-bday-hc-cd', 'eqx-bday-hc-woke', 'eqx-bday-jw-hour',
     'eqx-bday-aki-uncounted', 'eqx-bday-jihoon-step', 'eqx-bday-minji-capped', 'eqx-bday-shinji-cake',
     // Birthdays (data/birthdays.js; nothing outside it reads them; eqx-bd-hc-day is read by its own 6/6 late event).
     'eqx-bd-hyein-meter', 'eqx-bd-aigis-candles', 'eqx-bd-minji-burned', 'eqx-bd-minji-filmed', 'eqx-bd-rio-serve',

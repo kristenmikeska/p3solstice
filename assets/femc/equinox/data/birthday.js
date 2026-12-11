@@ -27,7 +27,7 @@
      party    eqx-bday-party (always); eqx-bday-wish-room | -wish-home | -wish-mine | -wish-none; eqx-bday-oka-ate | -oka-fridge |
               -oka-shinji; gifts (one per room visited / given): eqx-bday-gift-akihiko, -fuuka, -jaehyun, -yunjin, -seoul (Jungwon's
               certificate, Jihoon's strip, Cherry's liner), -sisters (Hyein's dress, Hanni's stamp card), -minji, -ken, -mitsuru, -junpei
-     late     eqx-bday-hc-receipt (both Haechan versions); eqx-bday-hc-woke; eqx-bday-jw-hour; eqx-bday-aki-uncounted;
+     late     eqx-bday-hc-receipt, eqx-bday-hc-cd (both Haechan versions); eqx-bday-hc-woke; eqx-bday-jw-hour; eqx-bday-aki-uncounted;
               eqx-bday-jihoon-step; eqx-bday-minji-capped; eqx-bday-shinji-cake
    No tallies, no asks, no ranks, no routes. Nobody asks anybody to stay. Mrs. Oka never comes in and never knocks (12/21 keeps
    the knock); she's only the kind landlady here, with clue plants (Koromaru, Shinjiro's nose, Aigis's reading, Mitsuru's
@@ -52,6 +52,16 @@
    Jihoon's photo strip, Cherry's eyeliner, Akihiko's red hand wraps, Shinjiro's small square cake in person, Haechan's
    handwritten receipt for two birthdays); the late scenes' places (Haechan's room / the laundry room; Jungwon kept at the dorm
    for the hour; Akihiko and Minji on the roof; Jihoon on the back step; Shinjiro in the kitchen).
+   Dec 10 2026 (Kat: Haechan's moment should be more special; he'd get her more than a receipt, he wasn't there last year;
+   vary it by the imported epilogue): both Haechan late scenes keep the receipt as the paperwork, then HC_GIFT: a burned CD and
+   a secondhand CD player, his own headphones on her; track 1 last year's party rebuilt from S.E.E.S.'s memories, track 2
+   HC_TRACK2 by import (byImport: rh Fifth Avenue at midnight, sh the Incheon tide and *자?* through a door, r Syracuse snow the
+   night she went, s the seventh stair and nobody knocking, h forty seconds of nothing for Seoul, stay this dorm after she went,
+   true three places at once, none the Well and *There you are*), track 3 tonight's party. The disc stops at midnight.
+   [INVENTED — confirm]: the CD, its till-style insert, the 800-yen player from the secondhand place by the station, each
+   S.E.E.S. member recording one memory (Mitsuru only clears her throat, Akihiko 11 dB too loud, Junpei's popper eleven times,
+   Koromaru barking on cue), the recorder on the lounge bookshelf during the party, the track-2 rebuilds (rice for slush, a
+   bathtub tide, a dog on the strip for Seoul).
    Art: the two backgrounds are in (art batch 202, Nov 28: eqx-dorm-livingroom-birthday, eqx-dorm-back-step-rain; were stand-ins
    iwatodaidorm-livingroom-birthday / iwatodaidorm-front-night); CGs in (art batch 203, Nov 28): eqx-bday-surprise, eqx-bday-oka-box,
    eqx-bday-haechan, eqx-bday-jungwon ({ cg } / { cg: null } pairs at their comments); in (art batch 224, Dec 4, same pairs):
@@ -71,6 +81,71 @@
   const byImport = v => [{ ifFlag: 'eqx-from-runners-haechan', then: v.rh, else: [{ ifFlag: 'eqx-from-strangers-haechan', then: v.sh,
     else: [{ ifFlag: 'eqx-from-runners', then: v.r, else: [{ ifFlag: 'eqx-from-strangers', then: v.s, else: [{ ifFlag: 'eqx-from-hoax', then: v.h,
     else: [{ ifFlag: 'eqx-from-stay', then: v.stay, else: [{ ifFlag: 'eqx-from-true', then: v.true, else: v.none }] }] }] }] }] }] }];
+
+  /* ── Haechan's real present (Dec 10 2026, Kat: "the receipt is cute, but I feel like he would get her more than that
+     especially because he wasn't there last year"). The receipt stays, as the paperwork; the present is a disc: track 1
+     last year's party rebuilt from the house's memories (he wasn't there), track 2 the world they came from (by import),
+     track 3 tonight's party, so nobody has to rebuild it. Shared by the romance and friend late scenes. ── */
+  const HC_TRACK2 = byImport({
+    rh: [
+      { n: "Track two was snow. Not the sound of it falling, which is no sound, but the sound of it on a city: tires hissing through slush on a wide avenue, a bus kneeling at a stop, a crowd a long way off counting down from ten in English. Then the first firework. She pulled one ear cup off because she couldn't, and put it back on, because she had to." },
+      { s: 'haechan', f: 'serious', t: "Fifth Avenue. Midnight. I didn't have a recorder over there, so it's out of my head, and a bag of rice for the slush, and Junpei's popper slowed down to half speed for the first one. It's close. It's not right." },
+      { s: 'haechan', f: 'neutral', t: "Last time I heard that, you were going through my hands like light through a window. I wanted it on the same disc as a night you didn't. So it's outnumbered." }
+    ],
+    sh: [
+      { n: "Track two was water. The flat slap of a harbor against a sea wall, gulls, an engine idling a long way off, and then, slowly, the water going out: a long draining hush across mud, going and going. Then it stopped. Not faded. Stopped, the way the tide had stopped, and in the stop, very close to the microphone, his voice, in Korean, one word. *자?*" },
+      { s: 'haechan', f: 'serious', t: "Bathtub. Bucket. The gulls are off the pier here. Same gulls. Gulls don't care which world." },
+      { s: 'haechan', f: 'serious', t: "Over there I'd have said happy birthday through your door. Lights off, your father's rule, me in the hall. So the last thing on it is me asking if you're asleep. Through a door. It's the only way I knew how to say it there. Track three's the other way." }
+    ],
+    r: [
+      { n: "Track two was a city at night under snow. Plows a few streets over, the long scrape and the warning beep, a radiator knocking in an old building, somebody's music through a wall, a door to a porch opening and the cold coming in so loud it was nearly a sound of its own." },
+      { s: 'haechan', f: 'neutral', t: "Syracuse. The night you went. Somebody else was holding your hands for that. I know. I was in the room anyway. After, I went out on a porch and stood in it. That's what it sounded like. I'm putting it next to the party so it's got company." }
+    ],
+    s: [
+      { n: "Track two was a house at night. A big one; she could hear how big by the way a clock in it echoed. Rain on a tiled roof. Then a stair, creaking, and she knew which stair before she'd counted, because there was only one in that house that said anything. Footsteps stopping outside a door. Then nothing. Nobody knocking, for a long time." },
+      { s: 'haechan', f: 'neutral', t: "My job, over there, was the hall outside your door. Every night. Seventh stair. I never knocked. I'm putting the not knocking on a disc so you know it was there. It was there a lot." }
+    ],
+    h: [
+      { n: "Track two was nothing. Forty seconds of nothing: a room with nobody in it, the faint hiss of the recorder hearing itself, a fridge two rooms away. She waited for something to happen in it. Nothing did." },
+      { s: 'haechan', f: 'neutral', t: "Seoul. I stayed out of it. I said I would. That's what I sounded like, the whole time. I'm not complaining. I'm putting it on because it was there. And because the next one's loud." }
+    ],
+    stay: [
+      { n: "Track two was this house. She knew it at once: the lounge clock, the radiator under the window that ticked as it cooled, the third stair, the fridge, and Koromaru's claws going down the hall to a door at the end and stopping there and, after a while, coming back." },
+      { s: 'haechan', f: 'neutral', t: "Here. After. You stayed in this town the whole year and you still went, and this is what it sounded like. I didn't record it then. Nobody records that. I did it last week, everyone at school, your door shut." },
+      { s: 'haechan', f: 'serious', t: "It sounded exactly the same. That's why it's on there. So it's on a disc, and not in the house any more." }
+    ],
+    true: [
+      { n: "Track two was three places, one after the other. A ship's horn across flat water. Snow ticking against a window. A dog in a yard somewhere, barking at nothing. Then all three at once, on top of each other, too much, and then all three gone at the same moment, the way a slide goes out of a projector, and under them the lounge clock downstairs, ticking, still there." },
+      { s: 'haechan', f: 'neutral', t: "Incheon. Syracuse. The dog's for Seoul. I was in two of them. I made up the third from a dog on the strip. He was very professional." },
+      { s: 'haechan', f: 'serious', t: "You went to all three at once and then none. I wanted them in one place for once. Somewhere you can turn them down." }
+    ],
+    none: [
+      { n: "Track two was water dripping into water, slow, a long way down, and the sound a big stone space makes around a small sound. She knew where it was before her body did, and then her body knew too. Then, close to the microphone, warm, his voice. *There you are.*" },
+      { s: 'haechan', f: 'neutral', t: "First thing I said to you this year. I said it down a hole in the ground. I said it again for this in a nicer room, with a tap. It's better the second time. Most things are, if you're me." }
+    ]
+  })[0];
+  // Track 1 and track 3, the same in both scenes; `who` says how the headphones went on.
+  const HC_GIFT = on => [
+    { s: 'haechan', f: 'neutral', t: "That's the paperwork, by the way. The receipt. That's not the present. Nobody gets handed a receipt instead of the thing. That's backwards." },
+    { s: 'haechan', f: 'smirk', t: "You thought it was all paper. I let you. Some of it's plastic." },
+    { n: "He'd had it behind him the whole time. A CD in a clear jewel case, the cheap kind from the hundred-yen shop on the strip, the disc written on in black marker, and an insert he'd cut to size and folded twice, and on the insert, in the same blocky till letters as the receipt, a track list." },
+    { n: "*1. 6/24/2009 (REBUILT) · 2. SOMEWHERE ELSE · 3. 6/24/2010 (LIVE) · RUNNING TIME: 1 BIRTHDAY OWED + 1 BIRTHDAY NOW · no refunds*" },
+    { n: "And a portable CD player, the old fat kind with a lid that clicked shut, gray, a sticker half picked off the top, its cable wound round it the way he wound every cable he owned, tight, in loops the same size." },
+    { s: 'haechan', f: 'smirk', t: "Secondhand place by the station. Eight hundred yen. It skips if you walk. So you can't walk. You have to sit still and listen. I didn't plan that. I did plan that." },
+    { flag: 'eqx-bday-hc-cd' },
+    ...on,
+    { n: "Track one." },
+    { n: "Rain first. Not tonight's rain; a lighter one, June rain with gaps in it. Under it, the lounge downstairs. She knew the lounge by its sound the way she knew it by its smell: the clock over the door, the sofa springs. Then a party popper going off much too early. Then Junpei, unmistakably Junpei, saying *that one doesn't count, that one doesn't count*, and Yukari saying his name in the voice she kept for his name. A dog barking twice, delighted. A plate. And Fuuka, small and close to the microphone, *and then the cake started to lean*, and all of them laughing, at once, in one room." },
+    { n: "It took her a second to understand that it hadn't happened like that. It had happened a year ago, and nobody had recorded it. He'd gone round the house. He'd sat them down one at a time with the recorder and asked each of them for one thing they remembered. He'd got Junpei to do the popper again, and Fuuka to tell it, and Koromaru to bark on cue, which couldn't have been quick, and cut it all together under a June rain he must have taped off the roof, into a party she'd been at and he hadn't." },
+    { s: 'haechan', f: 'neutral', t: "Mitsuru wouldn't do a line. She said she hadn't said anything memorable. So that's her at two minutes ten. Clearing her throat. It's the most memorable thing on there." },
+    { s: 'haechan', f: 'neutral', t: "Akihiko did his in one take. Shouted it. I had to bring him down eleven decibels. He asked if that was a lot. It's a lot." },
+    { s: 'haechan', f: 'serious', t: "I wasn't there. Now I've got it. That's what it's for. It's not for me. ...It's a bit for me." },
+    HC_TRACK2,
+    { n: "Track three was downstairs, three hours ago. The whole party, much too loud, the recorder plainly left on top of the bookshelf where nobody would knock it: somebody hissing *NOW* in the dark, Mitsuru's *I KNOW*, a popper half a second early and Yukari saying *every year, every single year*, twenty people going quiet at once for the candles, Hyein shrieking about the dress later, Shinjiro telling somebody not to touch the cake. And very near the microphone, under all of it, somebody who'd laughed out loud at her face when the lights came on, and not stopped for a while." },
+    { s: 'haechan', f: 'neutral', t: "So next year nobody has to rebuild it. I'm not doing that again. Junpei did the popper eleven times." },
+    { s: 'solar', f: 'neutral', t: "Eleven." },
+    { s: 'haechan', f: 'smirk', t: "He wanted it right. He said it was for you. I think it was for him. Everybody's a bit for them." }
+  ];
 
   /* ── The late scenes, one per romance, and the friend version ── */
   const LATE_HAECHAN = [
@@ -93,14 +168,16 @@
     { s: 'haechan', f: 'neutral', t: "It's two now. It was one for three goes. I kept forgetting I owed you last year. Then I'd remember, and it'd go up, and I'd have to start again because you can't correct a receipt. That's fraud." },
     { s: 'haechan', f: 'serious', t: "I wasn't here. Last June. Everybody downstairs has a story about the cake that leaned. Junpei's told me it four times. I don't have one. I was somewhere else, not knowing which way to look." },
     { s: 'haechan', f: 'neutral', t: "So that one's paid now. That's all. You don't have to say anything about it. It's a receipt. You just keep it." },
-    { ...byImport({
-      rh: [{ s: 'haechan', f: 'serious', t: "Last birthday-ish thing I had of you, over there, you were going through my hands on Fifth Avenue like light through a window. This is better. This has a total." }],
-      sh: [{ s: 'haechan', f: 'serious', t: "Over there I'd have been in the hall. Lights off. Your father's rule. I'd have said it through the door. This is the first one I've ever said to your face." }],
-      r: [], s: [], h: [], stay: [], true: [], none: []
-    })[0] },
+    ...HC_GIFT([
+      { n: "He took the headphones off his own neck, the big black ones he never took off, not even for the shower, Junpei swore, and put them on her. Carefully. Both hands, the band settled over her braids, one ear cup turned a quarter so it sat right, and his fingers stayed at her temples a second after they'd finished, as if he were checking a level." },
+      // CG: eqx-bday-haechan-cd (not made yet; EQUINOX-ART-TODO 42J) — a boy's room at night by lamplight, rain on the window, a girl on the floor against the bed with big black headphones on, eyes shut, a clear CD case in her hands, a small gray CD player between them, the boy beside her watching her face and not the player.
+      { cg: 'eqx-bday-haechan-cd' },
+      { n: "He pressed play with his thumb and watched her, not the player." }
+    ]),
+    { cg: null },
     { choose: [
-      { t: "(Fold it once and put it in your pocket, with the pick.)", then: [
-        { n: "She folded it once along the ruled line and put it in her cardigan pocket, in with the guitar pick, and he watched her do it the way he'd watched her shut the door, and let out a breath through his nose that was very nearly a laugh and very nearly something else." }
+      { t: "(Fold the receipt once and put it in your pocket, with the pick. Keep the headphones on.)", then: [
+        { n: "She folded it once along the ruled line and put it in her cardigan pocket, in with the guitar pick, and kept the headphones on, with track three going round again, and he watched her do it the way he'd watched her shut the door, and let out a breath through his nose that was very nearly a laugh and very nearly something else." }
       ] },
       { t: "You can't owe someone a birthday, Hyuck.", then: [
         { s: 'haechan', f: 'neutral', t: "You can if you're me. I'm very good at owing things. I've got a whole wall." },
@@ -112,11 +189,12 @@
     ] },
     { n: "At eleven fifty-nine he reached over and switched the lamp off himself, because Hanni's rule was nothing on, nothing open, and the room went dark and then, a minute later, went red." },
     { n: "Not the lamp. Everything. The window turned the color of the inside of an eyelid, and the rain stopped. Not tailed off. Stopped. Every drop she could see, all the way down past the glass to the yard, hung where it was in the red air like beads on a curtain nobody had drawn, and the whole building went so quiet she could hear the dryer downstairs not running, which was a sound, it turned out, if you'd been listening to it all year." },
+    { n: "In the headphones the disc stopped dead, halfway through somebody laughing, and the silence in them was a different silence from the room's: closer, like being under water. He lifted them off her head with both hands, the way he'd put them on, and hung them round his own neck again, where they lived." },
     // CG: eqx-bday-haechan — a boy's room in the red hour, the rain hanging motionless outside the window, a boy and a girl on the floor against the bed, his headphones round his neck, a small folded paper in her hand, both of them looking at each other and not at the window.
     { cg: 'eqx-bday-haechan' },
     { s: 'haechan', f: 'neutral', t: "Two more nights. Then the moon." },
     { s: 'haechan', f: 'serious', t: "I'm not going to say anything about it. I'm just telling you I know. So you don't have to be the only one in the room who knows." },
-    { n: "Then he did the thing he did with silences, which was fill them, except this time with his mouth on her throat, under her jaw, slow, the way he'd put his hand flat over a headphone to keep a sound in, and the red hour went on outside the glass for sixty-two minutes, which she knew only because she'd stopped counting at about four, and the rest of it was his hands, and her hands in his hair, and her cardigan somewhere, and the bed at their backs and then under them, and the receipt, at some point, carefully, taken out of her fingers and put on the desk where it wouldn't get crushed, which was the most him thing that had ever happened to her." },
+    { n: "Then he did the thing he did with silences, which was fill them, except this time with his mouth on her throat, under her jaw, slow, the way he'd put his hand flat over a headphone to keep a sound in, and the red hour went on outside the glass for sixty-two minutes, which she knew only because she'd stopped counting at about four, and the rest of it was his hands, and her hands in his hair, and her cardigan somewhere, and the bed at their backs and then under them, and the receipt, at some point, carefully, taken out of her fingers and put on the desk where it wouldn't get crushed, on top of the CD case, squared up to its edges, which was the most him thing that had ever happened to her." },
     { cg: null },
     { n: "The rain fell all at once at four minutes past one, the whole hour of it landing on the town at the same instant like applause. Neither of them looked." },
     { choose: [
@@ -145,16 +223,18 @@
     { flag: 'eqx-bday-hc-receipt' },
     { s: 'haechan', f: 'neutral', t: "I wasn't here last year. For the leaning cake. Junpei's told me about it four times like he's trying to give me the memory by hand. It doesn't work. So that one's on the receipt. Owed. Paid." },
     { s: 'haechan', f: 'neutral', t: "Don't make a face. It's a receipt. Receipts are the least romantic thing in the world. That's why I use them." },
-    { ...byImport({
-      rh: [{ s: 'haechan', f: 'serious', t: "You already got the Fifth Avenue speech on the roof. I'm not doing it twice. So. A piece of paper you can actually hold. I'm a simple man." }],
-      sh: [{ s: 'haechan', f: 'serious', t: "Over there I'd have said it through your door. Lights off, your father's rule, me in the hall. Here I get the floor. I'll take the floor." }],
-      r: [], s: [], h: [], stay: [], true: [], none: []
-    })[0] },
+    ...HC_GIFT([
+      { n: "He took the headphones off his neck and held them out to her instead of putting them on her, which she watched him decide. She put them on herself. They were warm from him, and too big, and smelled of his shampoo, and he reached over without a word and turned one ear cup a quarter so it sat right, and took his hand back." },
+      // CG: eqx-bday-haechan-cd-friend (not made yet; EQUINOX-ART-TODO 42K) — a dorm laundry room at night, a girl and a boy on the floor against a running dryer, big black headphones on her, a clear CD case on her knee and a small gray CD player between them, the boy looking hard at the washing machine across the room.
+      { cg: 'eqx-bday-haechan-cd-friend' },
+      { n: "He pressed play and looked at the washing machine across the room, very hard, the whole time." }
+    ]),
+    { cg: null },
     { choose: [
-      { t: "(Put it in your pocket with the pick.)", then: [
-        { n: "She put it in her cardigan pocket, in with the black guitar pick, and he saw her do it and looked very hard at the washing machine across the room, as if the washing machine had said something." }
+      { t: "(Put the receipt in your pocket with the pick. Hold the CD in your lap.)", then: [
+        { n: "She put the receipt in her cardigan pocket, in with the black guitar pick, and the CD on her knee with both hands over it, and he saw her do it and looked very hard at the washing machine across the room, as if the washing machine had said something." }
       ] },
-      { t: "It's the best present I got.", then: [
+      { t: "It's the best present I got. Both of them.", then: [
         { s: 'haechan', f: 'surprised', t: "...Better than Hyein's dress? She's going to kill you. She's going to make you a second dress and kill you in it." },
         { s: 'haechan', f: 'neutral', t: "...Okay. Thanks. Okay." }
       ] },
@@ -162,7 +242,7 @@
         { n: "She leaned her head on his shoulder. He went still, the way he did, a held breath, and then let it out and put his chin down on top of her head, briefly, the way you'd check something was still where you'd left it, and took it away again." }
       ] }
     ] },
-    { n: "At midnight the dryer stopped mid-turn, because everything did, and the light went red, and through the little high window over the sink they watched the rain stop in the air and hang there, every drop, a whole curtain of them strung down the dark to the yard." },
+    { n: "At midnight the dryer stopped mid-turn, and the disc stopped in her ears halfway through somebody laughing, because everything did, and the light went red, and through the little high window over the sink they watched the rain stop in the air and hang there, every drop, a whole curtain of them strung down the dark to the yard." },
     // CG: eqx-bday-haechan-friend (in, art batch 233, Dec 8) — a dorm laundry room in the red hour, a boy and a girl sitting on the floor against a stopped dryer, the small high window above the sink full of motionless rain, a strip of paper on her knee.
     { cg: 'eqx-bday-haechan-friend' },
     { s: 'haechan', f: 'neutral', t: "Two more nights." },
