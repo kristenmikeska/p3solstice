@@ -325,6 +325,18 @@
     field: ['Everything down here is breathing slow. Like a server with nobody on it.', 'Fuuka-noona can’t hear you this far down. I can. Barely. Keep talking.']
   });
 
+  // Dec 11 2026 (Kat: more gore): one more line per block, darker.
+  if (TT.BLOCK_LINES) Object.entries({
+    mouth: 'There’s something knotted in the rope above you. Don’t look up. I mean it. It’s hair.',
+    doorstep: 'One of the doors you passed is bleeding under the gap. It wasn’t, before.',
+    firsthill: 'The snow’s warm on my readings. Body warm. Please keep moving.',
+    secondhill: 'There are a lot of people under the water. None of them are moving either.',
+    thirdhill: 'Someone’s screaming on every frequency. The same scream, on a loop. Don’t wait for the end of it.',
+    roadhome: 'The road’s wet up ahead. It hasn’t rained. Walk on the white line.',
+    tree: 'The tree’s eating something. I can hear it chewing. Just go round.',
+    field: 'The rows go further than I can see. There’s something lying at the end of every one.'
+  }).forEach(([k, t]) => { if (Array.isArray(TT.BLOCK_LINES[k])) TT.BLOCK_LINES[k].push(t); });
+
   const WELL_EVENTS = [
     /* ── The Doorstep: Iwatodai upside down, doors everywhere, every one knocking ── */
     { id: 'wl-knock', when: inBlock(1), title: 'TWO KNOCKS', body: 'A door set flat into the floor, like a cellar hatch. Something knocks on it from underneath. Twice. Then it waits, politely, for someone to answer.',
@@ -504,7 +516,73 @@
       body: (c, f) => `A door stands on its own in the middle of ${String(f.block).replace(/^The /, 'the ')}, with no wall round it: ${BLEED_DOOR[f.bi]} Light comes from under it. It isn’t the Well’s light.`,
       choices: [
         { v: 'in', label: 'Go through', small: 'A few rooms · the block’s strongest Shadows', run: (c, f) => bleed(c, f) },
-        { v: 'no', label: 'Leave it shut', run: () => 'Nobody touches it. When Solar looks back from the next room, it’s gone, and there’s only wall.' }] }
+        { v: 'no', label: 'Leave it shut', run: () => 'Nobody touches it. When Solar looks back from the next room, it’s gone, and there’s only wall.' }] },
+    /* ── Dec 11 2026 (Kat: "more gore … would help add to the creepy horror factor"): two gorier rooms per block. Same format and
+       helpers as above; no member speaks, nobody named is ever the body, effects reuse the existing ones. ── */
+    { id: 'wl-g-hair', when: inBlock(0), title: 'THE ROPE', body: 'Something is knotted into the rope along with the rope. Hair: a long dark hank of it, braided in tight, still attached at one end to a flap of scalp the size of a palm, dry as paper, the parting neat.',
+      choices: [
+        { v: 'cut', label: 'Cut it out', run: c => { ward(c); return 'It comes away with a sound like tape. Nobody wants to hold it, so Solar drops it down the shaft. It doesn’t land. The next fight starts with Defense up.'; } },
+        { v: 'leave', label: 'Climb past it', run: c => { th(c, 10); return 'Everyone climbs down past it without touching it, and nobody looks at the parting. Everyone’s Theurgy gauge rises a little.'; } }] },
+    { id: 'wl-g-bucket', when: inBlock(0), title: 'THE BUCKET', body: 'An old well bucket on a chain, full to the brim. It isn’t water. It’s dark and thick and still warm, and something small and pale turns over in it, slowly, when the chain moves.',
+      choices: [
+        { v: 'tip', label: 'Tip it out', run: async (c, f) => (c.rand() < 0.5 ? `It goes everywhere. It goes on everyone’s shoes. At the bottom of the bucket, clean, as if somebody washed it first: a ${item(c, f)}.` : ambush(c, f)) },
+        { v: 'round', label: 'Walk around it', run: c => { steps(c, -2); return 'The chain creaks after you for a long time. The Mother is 2 steps further off.'; } }] },
+    { id: 'wl-g-mat', when: inBlock(1), title: 'WELCOME', body: 'A welcome mat outside a door in the floor, soaked through and squelching. Something has been wiped on it over and over, the way you’d wipe muddy shoes, and the trail leading up to it is red, and the width of bare toes.',
+      choices: [
+        { v: 'knock', label: 'Knock', run: async (c, f) => (c.rand() < 0.4 ? `A voice says come in, you’re letting the warm out. Nobody goes in. On the mat, folded small and wet: ${cash(c, f, 50)}.` : ambush(c, f)) },
+        { v: 'over', label: 'Step over the trail', run: c => { steps(c, -2); return 'Everyone steps over it, high, like a puddle. Nobody looks at the toes. The Mother is 2 steps further off.'; } }] },
+    { id: 'wl-g-letterbox', when: inBlock(1), title: 'THE LETTERBOX', body: 'A letterbox in a door in the wall, its flap held open from inside by four fingers. They’re grey. The nails are gone. When the light touches them they curl, very slowly, the way you’d beckon a cat.',
+      choices: [
+        { v: 'post', label: 'Post a coin through', run: c => { heal(c, 0.15, 0); return 'The fingers close on the coin and pull it in, and the flap shuts with a satisfied clack. Everyone feels oddly rested: 15% HP back.'; } },
+        { v: 'shut', label: 'Shut the flap on them', run: c => { edge(c); return 'The flap comes down hard. Something behind the door makes a wet, startled noise. Nobody apologises. The next fight starts with Attack up.'; } }] },
+    { id: 'wl-g-encore', when: inBlock(2), title: 'ENCORE', body: 'A theatre seat bolted to the slope, and in it an audience member, still clapping, slow, wet. The palms have worn through. You can see the bones of the hands meeting, click, click, in time with nothing.',
+      choices: [
+        { v: 'bow', label: 'Take a bow', run: c => { edge(c); return 'Solar bows. The clapping speeds up, and something gives in one wrist and the hand hangs on by a thread and keeps clapping anyway. The next fight starts with Attack up.'; } },
+        { v: 'hold', label: 'Hold their hands still', run: c => { heal(c, 0, 0.15); return 'Solar holds them. They’re cold and they keep trying. After a while they stop, and the seat sighs, and everyone’s head clears: 15% SP back.'; } }] },
+    { id: 'wl-g-snowman', when: inBlock(2), title: 'SNOWMAN', body: 'Somebody has built a snowman on the hill. The snow is pink all the way through. The eyes aren’t coal, and they move to follow the lantern; the nose is a finger, and there’s a ring on it.',
+      choices: [
+        { v: 'ring', label: 'Take the ring', run: async (c, f) => (c.rand() < 0.5 ? `It slides off easily. Too easily. Wrapped inside the band, small: a ${item(c, f)}.` : ambush(c, f)) },
+        { v: 'head', label: 'Knock its head off', run: c => { th(c, 15); steps(c, 1); return 'The head rolls a long way down the hill, still watching you the whole way. Everyone’s Theurgy gauge rises. The Mother comes 1 step sooner.'; } }] },
+    { id: 'wl-g-tideline', when: inBlock(3), title: 'THE TIDE LINE', body: 'Along the tide wall, where the water should reach and never moves: a line of things the sea gave back. Shoes with the feet still in them. A wedding glove, full to the wrist. A jaw, very white, every tooth in it, set down neatly as if it were waiting for the rest.',
+      choices: [
+        { v: 'search', label: 'Search the line', run: (c, f) => `Nobody looks at what they’re moving. Tucked inside the glove, folded small and dry: ${cash(c, f, 60)}.` },
+        { v: 'leave', label: 'Leave it all for the tide', run: c => { ward(c); return 'It seems like the respectful thing. The water doesn’t move, but something in it approves. The next fight starts with Defense up.'; } }] },
+    { id: 'wl-g-breath', when: inBlock(3), title: 'HELD BREATH', body: 'A swimmer floats face down in the still water, arms out, grey and swollen, the skin of the hands slipping loose like wet gloves about to come off. Every few seconds a bubble rises from under them. They are still holding their breath.',
+      choices: [
+        { v: 'turn', label: 'Turn them over', run: async (c, f) => (c.rand() < 0.5 ? `There’s no face left. Only the teeth, and held carefully in them: a ${item(c, f)}.` : ambush(c, f)) },
+        { v: 'breathe', label: 'Breathe out for them', run: c => { heal(c, 0.1, 0.1); return 'Solar breathes out, slow and long, over the water. The bubbles stop. Everyone feels lighter: 10% HP and SP back.'; } }] },
+    { id: 'wl-g-screen', when: inBlock(4), title: 'CRACKED SCREEN', body: 'A phone face up on the floor, screen spiderwebbed and lit. On it, a video is playing: a hand pressing on the glass from the inside, from under it, hard enough that the cracks are bleeding. The phone is warm. The battery says 100%. It always will.',
+      choices: [
+        { v: 'answer', label: 'Answer it', run: c => { th(c, 20); steps(c, 2); return 'The hand stops pressing. On the screen, slowly, it waves. Everyone’s Theurgy gauge rises, and the Mother comes 2 steps sooner.'; } },
+        { v: 'down', label: 'Turn it face down', run: c => { look(c, 2); return 'It keeps pressing from underneath, against the floor now. With the light off, the dark is easier to read. The rooms nearby show on the map.'; } }] },
+    { id: 'wl-g-desk', when: inBlock(4), title: 'THE DESK', body: 'An office desk in the static, the chair pushed back, a mug of coffee still steaming. The keyboard is red to the space bar. Somebody typed until there was nothing left to type with, and the screen says: I’M STILL HERE I’M STILL HERE I’M STILL',
+      choices: [
+        { v: 'finish', label: 'Finish the sentence', run: c => { favour(c); return 'Solar types the last word. The screen goes dark, satisfied. The next fight gives 25% more EXP.'; } },
+        { v: 'plug', label: 'Pull the plug', run: c => { edge(c); return 'The screen dies screaming, in capitals. Everyone wants to hit something: the next fight starts with Attack up.'; } }] },
+    { id: 'wl-g-smear', when: inBlock(5), title: 'ON THE ROAD', body: 'Something was hit on the road home and dragged. A long red smear under the streetlamps, a school shoe at the start of it, a bag strap halfway along. At the end of it, nothing. The smear goes on into the dark, still wet, a little further every time you look.',
+      choices: [
+        { v: 'follow', label: 'Follow the smear', run: c => { toStairs(c); return 'It knows the way. That’s the worst part. The way to the stairs is marked on the map.'; } },
+        { v: 'cross', label: 'Walk on the other side', run: c => { steps(c, -3); return 'Everyone crosses. Nobody looks. The Mother is 3 steps further off.'; } }] },
+    { id: 'wl-g-porch', when: inBlock(5), title: 'PORCH LIGHT', body: 'A house on the road with the porch light on and the door open. In the hall, someone has waited up for a long time: in the chair facing the door, gone soft and dark and sunk into the upholstery, the clock above them stopped at 11:47.',
+      choices: [
+        { v: 'off', label: 'Turn the porch light off', run: c => { ward(c); return 'The light clicks off. In the dark hall, the chair creaks once, as if someone in it finally let their shoulders go. The next fight starts with Defense up.'; } },
+        { v: 'home', label: 'Say you’re home', run: c => { heal(c, 0.2, 0); return 'Solar says it from the step: I’m home. Something in the chair settles with a sound like a long breath out. Everyone gets 20% HP back.'; } }] },
+    { id: 'wl-g-ripe', when: inBlock(6), title: 'RIPE', body: 'The fruit on the low branches has split in the heat. Packed inside each one where the seeds should be: teeth. Human, milk-white, dozens to a fruit, and the juice running down the bark is thick and red and smells like a cut lip.',
+      choices: [
+        { v: 'pick', label: 'Pick one', run: async (c, f) => (c.rand() < 0.5 ? `It comes away warm and heavy in the hand. Under the teeth, where a stone would be: a ${item(c, f)}.` : ambush(c, f)) },
+        { v: 'leave', label: 'Leave the tree alone', run: c => { steps(c, -2); return 'Behind you, one of the fruit drops and bursts, and something in it rattles. The Mother is 2 steps further off.'; } }] },
+    { id: 'wl-g-roots', when: inBlock(6), title: 'THE ROOTS', body: 'The roots have come up through someone. Not a Shadow: someone, lying where they sat down to rest, the roots threaded in through the ribs and out of the open mouth, and flowering. The flowers turn toward your light.',
+      choices: [
+        { v: 'cut', label: 'Cut them free', run: c => { th(c, 10); ward(c); return 'It takes everyone. The roots bleed when they’re cut, and nobody mentions it. The body settles, lighter. Theurgy rises, and the next fight starts with Defense up.'; } },
+        { v: 'flower', label: 'Pick a flower', run: c => { heal(c, 0, 0.2); return 'It’s warm. It smells like somebody’s home. Everyone’s head clears: 20% SP back.'; } }] },
+    { id: 'wl-g-scarecrow', when: inBlock(7), title: 'SCARECROW', body: 'A scarecrow in the sorghum, arms out, in a school uniform nobody has worn for years. It isn’t stuffed with straw. Where the stitching has opened at the belly it’s packed with the sorghum, red heads of grain pushed in wet, and the face under the hat is real, and very patient.',
+      choices: [
+        { v: 'stitch', label: 'Close the stitching', run: c => { ward(c); return 'Solar holds it shut while someone ties it. It’s warm under the cloth. The face closes its eyes. The next fight starts with Defense up.'; } },
+        { v: 'hat', label: 'Take its hat', run: async (c, f) => (c.rand() < 0.5 ? `Tucked in the band, folded small: ${cash(c, f, 80)}. The face doesn’t seem to mind.` : ambush(c, f)) }] },
+    { id: 'wl-g-harvest', when: inBlock(7), title: 'HARVEST', body: 'A sickle stuck in the earth, dark to the handle. Around it the stalks are cut in a perfect ring and laid down in rows, and between the rows, laid down just as neatly, in the same careful rows: the harvesters.',
+      choices: [
+        { v: 'leave', label: 'Leave the sickle', run: c => { steps(c, -3); return 'Nobody touches it. Nobody walks between the rows. The Mother is 3 steps further off.'; } },
+        { v: 'pull', label: 'Pull it out', run: c => { edge(c); return 'It comes out wet. Whoever pulls it carries it a few steps and doesn’t want to put it down. The next fight starts with Attack up.'; } }] }
   ];
   TT.EVENTS.push(...WELL_EVENTS);
 
@@ -776,7 +854,7 @@
 @media (max-width:720px){.eqr-fig{left:50%;height:34%;opacity:.55}}
 @media (prefers-reduced-motion:reduce){.eqr-layer *,.eqr-fig,.eqr-glass{animation:none!important;opacity:.85}.eqr-cracks path{stroke-dashoffset:0}.eqr-wh{display:none}}`;
   const style = () => { if (!document.getElementById('eqr-css')) { const s = document.createElement('style'); s.id = 'eqr-css'; s.textContent = CSS; document.head.appendChild(s); } };
-  const WHISPER = ['look down', 'you blinked first', 'we stay when you go up', 'closer', 'it’s warmer down here', 'we counted your steps', 'don’t look away', 'say it again', 'we know the way you breathe', 'stay'];
+  const WHISPER = ['look down', 'you blinked first', 'we stay when you go up', 'closer', 'it’s warmer down here', 'we counted your steps', 'don’t look away', 'say it again', 'we know the way you breathe', 'stay', 'it only hurts at the start', 'the teeth come out easy down here', 'we kept the warm parts', 'we’ll hold the pieces for you'];
   const WHISPER_BACK = ['you looked away', 'again', 'we remember', 'not twice', 'we kept it', 'it’s still here', 'you came back', 'you said nothing'];
   const still = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function cracks(rnd, n, ox) {
