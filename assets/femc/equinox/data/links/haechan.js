@@ -468,7 +468,7 @@
       { s: 'solar', f: 'neutral', t: "You said that already." },
       { s: 'haechan', f: 'smirk', t: "I'm going to keep saying it till one of us believes it." },
       { choose: [
-        { t: "(Kiss him against the window.)", notes: 3, then: [
+        { t: "(Kiss him against the window.)", notes: 3, flag: 'eqx-hc-window-kiss', then: [
           { n: "She kissed him with the rain hanging behind him and the red on his face, and his back went against the glass and his free hand came up into her hair, and he kissed her back like he'd been sitting on the stairs of a house for a year waiting for someone to come down them." },
           { n: "It didn't stay slow. It never had, with him. Somewhere in it the window became the bed, she couldn't have said how, his hands under the hem of her cardigan and then under the hem of what was under it, warm on her back, and her name in his mouth in two languages, one after the other, as if neither one of him wanted to be left out of it." },
           { n: "The hour went on a little longer than an hour. Neither of them was counting." }
@@ -1474,7 +1474,7 @@
           { s: 'solar', f: 'happy', t: "No. It's the forecast." },
           { n: "He put his face in his hands. Then he took them away and put them on her instead, both of them, either side of her face, palms over her ears the way he'd held headphones on her on a roof in April, so the whole world went soft and far, and kissed her like a man putting down something he'd carried for a very long way." }
         ] },
-        { t: "You're my person, Hyuck. In every world. But not like that. Not here.", route: 'friend', notes: 3, then: [
+        { t: "You're my person, Hyuck. In every world. But not like that. Not here.", route: 'friend', flag: 'eqx-hc-friend', notes: 3, then: [
           { n: "She said it gently. She said it with her hand on his, on the concrete, so he'd have something to hold while it landed. She watched it land. It went in, she saw the exact place, under the breastbone; and his face did the small sideways thing at the jaw, once; and then something she hadn't expected. It settled." },
           { s: 'haechan', f: 'neutral', t: "...Not like that." },
           { s: 'solar', f: 'serious', t: "Not this year. Not with everything. I don't want to be with you because a well's been asking us both to. I want you to be mine in the way that doesn't need a door." },
