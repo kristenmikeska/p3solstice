@@ -67,7 +67,7 @@
   const has = (k, slug) => ((((window.EQX_TRIPS || {}).lanterns || {})[k]) || []).includes(slug);
   const cgIf = (T, slug) => () => { if (has('cg', slug)) T.cg(`eqx-trip-lanterns-${slug}`); };
   const setBg = (T, n, f) => { T.setBg(T.F, n, f || null); };
-  const CAST = ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'];
+  /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ const CAST = ['mitsuru', 'fuuka', 'aigis', 'akihiko', 'yukari', 'junpei', 'ken', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'];
   // the friends Solar is closest to, in the order the trips use when nobody is picked (Haechan first when he's around)
   const CLOSE_ORDER = ['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'];
 

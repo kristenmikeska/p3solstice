@@ -60,7 +60,7 @@
   const cgIf = (T, slug) => () => { if (has('cg', slug)) T.cg(`eqx-trip-bells-${slug}`); };
   const BG = n => `eqx-trip-bells-${n}`;
   const setBg = (T, n, f) => { T.setBg(T.F, n, f || null); };
-  const CAST = ['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin', 'yukari', 'junpei', 'fuuka', 'aigis', 'akihiko', 'mitsuru', 'ken', 'koromaru'];
+  const CAST = ['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin', 'yukari', 'junpei', 'fuuka', 'aigis', 'akihiko', 'mitsuru', 'ken', 'koromaru', 'shinjiro'];   // Shinjiro too (Kat, Dec 11: the whole dorm)
   const GND = T => `calc(100% - ${T.PHONE.matches ? 22 : 24}cqh)`;
   const SH = T => (T.PHONE.matches ? 24 : 34);
   const HE = { haechan: 1, jungwon: 1, jihoon: 1, junpei: 1, akihiko: 1, ken: 1, koromaru: 1, shinjiro: 1 };
@@ -105,14 +105,15 @@
         jihoon: 'Jihoon wins a paper fortune cat at the ring toss and gives it to her without a word, like it’s nothing. It isn’t nothing.' /* NEW */,
         yunjin: 'Yunjin knows the man at the grilled-mochi stall somehow. They get four for the price of two and a song.' /* NEW */, _: '' } }] },
     { k: '11:30 p.m.', q: 'The temple’s ringing the bell. Who goes in line with her?', places: [
-      { n: 'The temple line', s: 'cold, slow, lovely', bg: BG('line'), ic: 3, walk: 1, who: ['haechan', 'jungwon', 'minji', 'jihoon', 'aigis', 'mitsuru', 'hanni'], m: 'neutral', lines: {
+      { n: 'The temple line', s: 'cold, slow, lovely', bg: BG('line'), ic: 3, walk: 1, who: ['haechan', 'jungwon', 'minji', 'jihoon', 'aigis', 'mitsuru', 'hanni', 'shinjiro'], m: 'neutral', lines: {
         haechan: 'In line he puts her cold hands in his coat pockets, with his own, and the line moves very slowly, and he doesn’t mind.',
         jungwon: 'Jungwon counts the strikes under his breath, very seriously, all the way up the line.',
         minji: 'Minji has brought a thermos and two paper cups and doesn’t mention it until they’re frozen. Then she’s a hero.' /* NEW */,
         jihoon: 'Jihoon reads every stone lantern’s name out loud on the way up, in a newsreader voice, until the old man in front of them laughs.' /* NEW */,
         aigis: 'Aigis asks why it’s a hundred and eight. Solar explains. Aigis thinks a long time. “I would like to ring the one for loneliness.”',
         mitsuru: 'Mitsuru waits in line like everyone else, for the first time in her life, she says, and seems to like it.',
-        hanni: 'Hanni jumps up and down to stay warm and makes Solar jump too.', _: 'Solar queues on her own between strangers in good coats, and the cold makes everyone friendly.' /* NEW */ } }] }] };
+        hanni: 'Hanni jumps up and down to stay warm and makes Solar jump too.',
+        shinjiro: 'Shinjiro says the line is stupid and stands in it anyway, a step behind her, blocking the wind off the steps without ever saying that’s what he’s doing.' /* Kat, Dec 11: Shinjiro picks on his trips */, _: 'Solar queues on her own between strangers in good coats, and the cold makes everyone friendly.' /* NEW */ } }] }] };
 
   // the planner's dressing (newyear props: 0 soba bowl, 1 amazake cup, 3 mandarins) and its walk-ins (bells walk sheets)
   function dressUp(T, cells) {

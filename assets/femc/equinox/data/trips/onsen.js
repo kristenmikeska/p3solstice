@@ -34,11 +34,12 @@
   }
   const PLAN = { title: 'The inn · <span>day plan</span>', sub: '1/4 – 1/6 · snowed in', slots: [
     { k: 'Day 1 · Afternoon', q: 'Snow on everything. Where first?', places: [
-      { n: 'The old street', s: 'steam from the gutters, sweets', bg: 'eqx-trip-onsen-street', ic: 0, who: ['haechan', 'hyein', 'junpei', 'ken'], lines: {
+      { n: 'The old street', s: 'steam from the gutters, sweets', bg: 'eqx-trip-onsen-street', ic: 0, who: ['haechan', 'hyein', 'junpei', 'ken', 'shinjiro'], lines: {
         haechan: 'He buys onsen eggs from a stall and eats his in one bite to prove something. It’s very hot. He does not admit this.',
         hyein: 'Hyein buys a hand-warmer in every colour and hands them out like medals.',
         junpei: 'Junpei throws a snowball at Akihiko. It goes badly for Junpei for the rest of the street.',
-        ken: 'Ken carries everyone’s bags and won’t be talked out of it.', _: '' } },
+        ken: 'Ken carries everyone’s bags and won’t be talked out of it.',
+        shinjiro: 'Shinjiro buys one of every pickle at a stall “to see how they do it” and frowns at each one like it owes him a recipe. He saves her the best.' /* Kat, Dec 11: Shinjiro picks on his trips */, _: '' } },
       { n: 'The foot bath', s: 'in the open, under the snow', bg: 'eqx-trip-onsen-footbath', ic: 1, who: ['minji', 'jungwon', 'fuuka'], m: 'happy', lines: {
         minji: 'Minji puts her feet in and makes a sound Solar has never heard her make before.',
         jungwon: 'Jungwon’s ears go red from the cold or from something else. He says it’s the cold.',
@@ -326,7 +327,7 @@
   D.onsen = {
     id: 'onsen', title: 'The hot-spring inn', place: 'The hot-spring inn', music: 'trip', bg: 'eqx-trip-onsen-inn-day',
     cal: { from: '1/4', to: '1/6', place: 'The hot-spring inn', slots: ['early', 'after', 'evening', 'late'], note: 'Three days snowed in at a hot-spring inn in the mountains.' },
-    cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
+    /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['mitsuru', 'akihiko', 'junpei', 'shinjiro', 'yukari', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
     days: {
       '1/4': { early: 'depart', after: 'plan1', evening: ['night1', 'pong'], late: 'slippers' },
       '1/5': { early: 'plan2', evening: 'lanterns', late: 'sleep2' },

@@ -115,7 +115,9 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
 # tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
 # -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
 SCROLL = {'snow': ['run'], 'lanterns': ['river-course']}   # art batch 228: lantern night's river (56F)
-PEOPLE = {'solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'}
+PEOPLE = {'solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin',
+          # art batch 239 (Dec 11, EQUINOX-ART-TODO 73): the S.E.E.S. members on the trips they go on (EQUINOX-PLAN 'Trip groups')
+          'yukari', 'junpei', 'fuuka', 'aigis', 'akihiko', 'mitsuru', 'shinjiro', 'ken', 'koromaru'}
 SINGLE = {'ui-card', 'ui-blindfold', 'ui-guestbook', 'ui-strip', 'ui-beads'}   # one picture, not a 3 x 2 sheet
 KEEP_ALPHA = {'ui-blindfold'}           # see-through on purpose: never cleaned
 CUT_ALPHA = {'ui-guestbook', 'ui-strip', 'ui-beads'}  # art batch 223b: one transparent picture (the inn's guest-book page): clean_fx, trimmed;

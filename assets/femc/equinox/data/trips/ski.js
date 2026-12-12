@@ -415,7 +415,7 @@
   D.snow = {
     id: 'snow', title: 'The ski weekend', place: 'The ski lodge', music: 'trip', bg: 'eqx-trip-snow-lodge-day',
     cal: { from: '1/9', to: '1/10', place: 'The ski lodge', slots: ['early', 'after', 'evening', 'late'], note: 'A long weekend at the Kirijo lodge in the mountains.' },
-    cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
+    /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['akihiko', 'mitsuru', 'ken', 'koromaru', 'junpei', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
     // missing pictures stand in for each other until cut (trips.js realBg; both cut since art batch 225a)
     ph: { 'eqx-trip-snow-sled': 'eqx-trip-snow-lodge-day', 'eqx-trip-snow-whiteout': 'eqx-trip-snow-slope' },
     days: {

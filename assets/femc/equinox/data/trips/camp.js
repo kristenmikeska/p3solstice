@@ -95,11 +95,12 @@
         jungwon: 'Jungwon finds a stream and builds a tiny dam with total seriousness, and is genuinely proud.',
         fuuka: 'Fuuka identifies every bird by its song. She’s wrong about one and laughs at herself for a long time.',
         hanni: 'Hanni catches a cicada, apologises to it, and lets it go, and it lands in Solar’s hair.', _: '' } },
-      { n: 'The campsite', s: 'hammocks, cards, a radio', bg: 'eqx-trip-camp-campsite', ic: 2, who: ['jihoon', 'hyein', 'junpei', 'yunjin'], m: 'happy', lines: {
+      { n: 'The campsite', s: 'hammocks, cards, a radio', bg: 'eqx-trip-camp-campsite', ic: 2, who: ['jihoon', 'hyein', 'junpei', 'yunjin', 'shinjiro'], m: 'happy', lines: {
         jihoon: 'Jihoon strings up a hammock for two. It holds for nine minutes. The nine minutes are excellent.',
         hyein: 'Hyein braids everyone’s hair, in order, whether they asked or not.',
         junpei: 'Junpei says he’s “prepping something for tonight” and won’t say what. He has a bedsheet.',
-        yunjin: 'Yunjin finds a station on the radio that only plays old ballads and makes everyone slow-dance with a tent pole.', _: '' } }] }] };
+        yunjin: 'Yunjin finds a station on the radio that only plays old ballads and makes everyone slow-dance with a tent pole.',
+        shinjiro: 'Shinjiro takes over the camp stove without asking and has the rice going before anyone else has found the pot. He lets her stir. Once.' /* Kat, Dec 11: Shinjiro picks on his trips */, _: '' } }] }] };
 
   /* ── 1 · the day ── */
   function depart(T, done) {
@@ -460,7 +461,7 @@
   D.camp = {
     id: 'camp', title: 'Lake camp', place: 'The lake', music: 'trip', bg: 'eqx-trip-camp-lake',
     cal: { from: '8/18', to: '8/19', place: 'Lake camp', slots: ['early', 'after', 'evening', 'late'], note: 'Two days in tents by a lake in the mountains.' },
-    cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
+    /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['junpei', 'yukari', 'fuuka', 'shinjiro', 'koromaru', 'akihiko', 'mitsuru', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
     days: {
       '8/18': { early: 'depart', after: 'plan', evening: 'curry', late: ['courage', 'dock'] },
       '8/19': { early: 'morning', after: 'home' }

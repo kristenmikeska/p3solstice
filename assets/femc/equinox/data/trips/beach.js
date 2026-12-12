@@ -252,7 +252,7 @@
       SX = 50 + x * 8; SY = 80 - y * 9; const MX = 50 + mx * 8, MY = 80 - my * 9;
       const KIT = T.prop('beachkit');
       if (KIT) { T.cellEl(W, KIT, 0, 88, 44, { own: true, cls: 'kit' }); T.cellEl(W, KIT, 1, 79, 47, { own: true, cls: 'kit', s: 0.8 }); }
-      [['hanni', 9, 70, 4, false], ['minji', 17, 97, 0, false], ['haechan', 90, 80, 0, true]].filter(f => T.came(f[0])).forEach(f => T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd' }));
+      [['hanni', 9, 70, 4, false], ['minji', 17, 97, 0, false], ['haechan', 90, 80, 0, true], ['yukari', 25, 63, 0, false], ['junpei', 80, 64, 0, true]] /* Yukari, Junpei: art batch 239 idle sheets (Dec 11) */.filter(f => T.came(f[0])).forEach(f => T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd' }));
       if (WMP) { W.querySelector('.melon').style.display = 'none'; mel = T.cellEl(W, WMP, 0, MX, MY + 3, { own: true, cls: 'mel' }); }
       else { const m = W.querySelector('.melon'); m.style.left = `${MX}%`; m.style.top = `${MY}%`; }
       me = T.actor(W, 'solar', 'melon', SX, SY + 6, { i: cl || 0, left: MX < SX - 2, cls: 'me' });
@@ -384,7 +384,7 @@
   D.beach = {
     id: 'beach', title: 'The beach', place: 'Down the coast', music: 'trip', bg: 'eqx-trip-beach-morning', rest: 'idle',
     cal: { from: '8/3', to: '8/3', place: 'The beach', slots: ['early', 'after', 'evening', 'late'], note: 'A day at the beach down the coast.' },
-    cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
+    /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['junpei', 'akihiko', 'yukari', 'koromaru', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
     days: { '8/3': { early: 'depart', after: ['plan', 'volley', 'melon'], evening: 'dusk' } },
     parts: { depart: Object.assign(depart, { noBegin: true }), plan, volley, melon, dusk }
   };

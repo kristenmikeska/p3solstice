@@ -78,6 +78,46 @@
     return p.route === 'romance' && !p.reversed && around(id);
   }
 
+  /* NEW (Dec 11): who is drawn in each trip CG besides Solar (the Dec 11 audit of every eqx-trip-* CG; Hyein / Yunjin read
+     from the art). trips.js cg() skips a CG when any of them didn't come (not on the trip's roster, not met yet, gone).
+     CGs of Solar alone, of nobody, or of only the person she picked need no entry. */
+  const DRAWN = {
+    'school-train-cards': ['junpei', 'yukari', 'hanni', 'haechan'],
+    'school-class-photo': ['yukari', 'junpei', 'fuuka', 'aigis', 'hanni', 'haechan', 'hyein', 'minji'],
+    'school-kimono-cg': ['yukari', 'hyein', 'yunjin'],
+    'school-pillowfight': ['yukari', 'hanni', 'minji', 'hyein', 'yunjin'],
+    'school-caught': ['junpei', 'haechan'],
+    'school-vending-friends': ['hanni', 'yunjin', 'hyein'],
+    'beach-beachhouse-cg': ['jihoon', 'hyein', 'yunjin', 'koromaru'],
+    'beach-pier-cg': ['haechan', 'junpei', 'hanni'],
+    'beach-volleyball': ['akihiko', 'junpei', 'hanni'],
+    'beach-watermelon': ['hanni', 'junpei', 'haechan', 'minji'],
+    'beach-dusk-friends': ['hanni', 'yunjin', 'hyein'],
+    'onsen-pingpong': ['junpei', 'akihiko', 'mitsuru'],
+    'onsen-coffeemilk': ['yukari', 'hanni', 'yunjin', 'hyein', 'minji'],
+    'onsen-slippers': ['hanni', 'haechan', 'junpei'],
+    'onsen-hut-friends': ['hanni', 'hyein'],
+    'snow-lesson': ['haechan', 'jungwon', 'hyein', 'junpei'],
+    'snow-liftride': ['akihiko', 'minji'],
+    'snow-fire-friends': ['hyein', 'hanni', 'yunjin'],
+    'snow-siege': ['hanni', 'junpei', 'akihiko', 'koromaru'],
+    'camp-curry': ['akihiko', 'mitsuru', 'junpei', 'koromaru'],
+    'camp-path-friends': ['hanni'],
+    'camp-dock-friends': ['hanni', 'hyein', 'yunjin'],
+    'camp-campfire-cg': ['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'],
+    'camp-sheet': ['hanni', 'junpei'],
+    'lanterns-bridge-friends': ['yunjin', 'hyein', 'hanni'],
+    'lanterns-roof-cg': ['mitsuru', 'akihiko', 'yukari'],
+    'lanterns-stalls-cg': ['hanni', 'junpei', 'ken'],
+    'sports-cheer': ['yunjin', 'hanni'],
+    'sports-class': ['junpei', 'fuuka', 'aigis', 'yukari', 'hyein', 'haechan', 'hanni', 'minji'],
+    'sports-home-friends': ['hanni', 'hyein', 'yunjin'],
+    'bells-soba': ['akihiko', 'ken', 'fuuka', 'koromaru'],
+    'bells-kotatsu': ['junpei', 'yukari', 'hanni', 'hyein'],
+    'bells-bell': ['mitsuru', 'aigis', 'jungwon', 'haechan'],
+    'bells-fortune': ['hanni', 'junpei', 'aigis'],
+    'bells-dawn-friends': ['yukari', 'akihiko', 'hanni', 'hyein', 'yunjin'] };
+
   /* ── State ── */
   function all() {
     const S = G().S;
@@ -403,11 +443,14 @@
     function placeSprite(img, e, h) { const sc = h / FIG; img.style.height = `${e.h * sc}cqh`; img.style.left = `${-e.ax * sc}cqh`; img.style.bottom = `${-(e.h - e.gy) * sc}cqh`; }
     // a CG over the backdrop (under the talk box). name: a CG slug; ph: what stands in until it's cut (another CG, or a
     // background, crossfaded in as the backdrop). cg(null) fades it out.
+    // NEW (Dec 11, Kat's trip groups): a CG shows only when everyone drawn in it (DRAWN) came on this trip; otherwise it's
+    // as if it weren't cut (its `ph`, or nothing). No one is told why; the trip just goes on.
+    const drawnOk = n => (DRAWN[String(n).replace(/^eqx-trip-/, '')] || []).every(came);
     function cg(nm, ph) {
       const old = F.querySelector('.cgl'); if (old) { old.classList.remove('on'); setTimeout(() => old.remove(), 800); }
       if (!nm) return null;
-      let use = listed('cg', nm) ? nm : null;
-      if (!use && ph) { if (listed('cg', ph) && !(Array.isArray(TX.bg) && TX.bg.includes(ph.replace(`eqx-trip-${AID}-`, '')))) use = ph; else { setBg(F, ph); return 'bg'; } }
+      let use = listed('cg', nm) && drawnOk(nm) ? nm : null;
+      if (!use && ph) { if (listed('cg', ph) && drawnOk(ph) && !(Array.isArray(TX.bg) && TX.bg.includes(ph.replace(`eqx-trip-${AID}-`, '')))) use = ph; else { setBg(F, ph); return 'bg'; } }
       if (!use) return null;
       const c = dyn(F, 'cgl'); c.style.backgroundImage = `url(${CGP}${use}.webp)`; void c.offsetWidth; c.classList.add('on');
       const S = g.S, a = S.album || (S.album = { v: 1 }), list = a.cg || (a.cg = []); if (!list.includes(use)) { list.push(use); g.saveQuiet ? g.saveQuiet() : g.save(); }
