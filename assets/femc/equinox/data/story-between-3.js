@@ -601,6 +601,8 @@
     { s: 'akihiko', f: 'serious', t: "They always face the island. Since April. That's not new, Ken." },
     { s: 'ken', f: 'serious', t: "No. Look properly. They're leaning." },
     { n: "They were. Solar crouched beside the one at the bus stop and looked along its side at the line of the pavement, the way you'd check a picture was straight. It wasn't straight. It leaned. A degree, two. The top of it tipped forward, toward the island, toward the dark beyond the end of the street, the way a man leans when he's looking down into a hole and trying not to get too close to the edge." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "Where its base met the pavement the lean had opened a seam, a finger's width, and out of the seam ran a thin dark line, very slowly, the same way everything else was going. South. Downhill. Toward the water. Solar didn't touch it. In the red it was warm enough to steam." },
     { place: 'Iwatodai · Moonlight Bridge', time: 'The Red Hour', bg: 'darkhour-moonlight-bridge', music: 'darkhour', soft: true },
     { n: "They went to the bridge to see. Every coffin they passed, the same. Leaning. In the windows of the flats along the river, a whole building of them, every one in its bed or its kitchen or its bath tipped the same small degree toward the bay, like a field of grain in a wind that wasn't there." },
     { n: "On the bridge they stopped in the middle, where the lamps were, and looked across at Port Island. It was the clearest you could ever see it: the red hour stripped every light off the island except the red, so it lay out there on the black water like something drawn in rust. You could see the shape of the school. The roofline, the clock, the gym." },

@@ -330,6 +330,10 @@
     { n: "They went down by the fire stairs, the way everyone did now. Through the empty streets in the red, past the coffins standing in the bus shelter, past the konbini with its door stopped half open and the clerk's coffin upright behind the register, and up the stairs to the overpass, because Fuuka had said not to and they both knew they were going to." },
     { n: "The overpass ran over the ticket gates, a long glass-sided bridge with a rail along the inside where you could lean and look down at the concourse and watch people go through the gates in the morning. In the red the glass was black and the rail was black and the concourse below was full." },
     { n: "Coffins. Dozens of them. The last trains' last passengers, the cleaners, the man from the noodle stand, a whole tour group in matching caps who'd been waiting for the night bus, standing upright on the concourse floor in the red, in their rows, where the Dark Hour had caught them." },
+    // Dec 12 2026 (Kat): more gore
+    { cg: 'eqx-gore-concourse' },
+    { n: "Under the noodle man's coffin the tiles were dark. The hour had caught him with the knife in his hand over the board, and he'd cut himself on the stroke of twelve, and it had gone on bleeding the whole hour without him, out from under the black lid in a thin bright line across the concourse toward the ticket gates, very slowly. The only thing in the station that moved." },
+    { cg: null },
     { n: "And every one of them had turned to face up." },
     { n: "Not toward the island. Not toward the school. Every coffin in that concourse, every single one, tilted back on its base by a few degrees, the way a crowd tilts its heads back at a stage, all of them pointing at the same place on the overpass rail, about ten meters from where Solar stood. An empty place. Just rail. Just black glass behind it." },
     // CG: eqx-bt4-overpass-seat (in, art batch 205, Nov 29) — a glass-sided station overpass at midnight lit red, an empty stretch of handrail, and below it a crowded concourse of upright black coffins all tilted back toward that one empty spot, like an audience looking up at a stage nobody is on.

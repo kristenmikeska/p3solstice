@@ -468,6 +468,8 @@
     { battle: { id: 'eqx-1023', op: 'eqx-1023', kind: 'operation', title: 'Full Moon · The Fathers’ Hill', desc: 'A night road over endless hills, shoes on the steps going down, and three aprons walking up them with nobody inside and something behind them the size of the hill.', forced: true } },
     { music: 'night' },
     { n: "The clothes came down empty on the steps. The aprons, the cardigans, the vest: they folded down onto the stone like washing off a line, flat, nothing in them, and lay there. The thing behind them went out like dust settling on a road; a long low sigh up the hillside; then nothing but the wind." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "The stone under them was dark. The steps had been worn into hollows where something had knelt on them, over and over, for longer than the hill had been there, and every hollow was full to the brim, black in the red, and the fallen clothes lay in it and drank it up from the hems." },
     { n: "Mr. Kim was on his knees on the step beside the navy vest, touching it. Just touching it. Its collar." },
     { s: 'kim-dad', f: 'sad', t: "It's not her. It's not even hers. It's the right one, it's the exact one, but it's not hers, it smells wrong. It smells of sugar." },
     { n: "Ken was holding Koromaru round the neck. Mitsuru was counting again, touching shoulders. Jaehyun had his hand fisted in the back of his father's borrowed coat." },
@@ -1082,6 +1084,10 @@
     { music: 'night' },
     { n: "The Tree came apart." },
     { n: "Not like ash. Like fruit going over: the faces on the branches going soft all at once, all thousand of them, and dropping, *thud, thud, thud*, like rain on a roof, into the water, and sinking; the roots overhead going limp and hanging, dripping, still; and the trunk, the great upside-down trunk going down into the black, splitting. Down its length. Along a line, straight as a seam, the bark parting, opening a finger's width, then a hand's, then a door's." },
+    // Dec 12 2026 (Kat): more gore
+    { cg: 'eqx-gore-tree-rain' },
+    { n: "Some of them didn't reach the water. They burst on the roots on the way down, and what came out of them was red and full of teeth, small and white and loose as rice, and it ran down the bark in long strings and fell on the four of them in a warm rain that nobody wiped off until it was over." },
+    { cg: null },
     { n: "The viola stopped. Hanne was sitting on the root with the instrument in her lap and her head down. When Solar looked again she was gone, and the root was empty, and there were three long blue threads caught on the bark." },
     { n: "Inside the split in the trunk, in the hollow of the Tree, the mothers." },
     { n: "Three of them. Sitting on the floor of the hollow in the dark, in the wet, back to back to back, the way you'd sit to keep warm. Barefoot. In their own clothes, the cream cardigan and the gray house cardigan and the navy vest, filthy, stiff with dried water and something darker. Their heads bowed. Their hair down, all three, loose, tangled with root." },
@@ -1584,6 +1590,10 @@
     { battle: { id: 'eqx-1221', op: 'eqx-1221', kind: 'operation', title: 'Full Moon · Red Moon', desc: 'The bottom of the Well, a field of red sorghum to the horizon with the sky underfoot, the eclipsed moon come down to stand in the rows, and something enormous lying among them with its chin on its paws, watching.', forced: true } },
     { music: 'night' },
     { n: "The red moon broke like a plate. It went down into the field in pieces, and every piece was dust, white, fine, sweet; and the sorghum that had walked lay down in its rows, and the field was quiet." },
+    // Dec 12 2026 (Kat): more gore
+    { cg: 'eqx-gore-rows' },
+    { n: "The rows weren't empty. Between the stalks, laid down as neatly as the field laid everything down, were the ones it had kept before tonight: a school bag, a pair of work boots, a coat, and inside the coat what the roots had left, brown and dry as a husk, with the sorghum grown up through the ribs and out of the collar and flowering, red, at the height of a face." },
+    { cg: null },
     { n: "The thing among the rows hadn't moved. It was still lying with its chin on its paws. It had watched all of it." },
     { n: "Now it lifted its head." },
     { n: "And spoke. Across the whole field, without raising its voice, so that it was in Solar's ear the way Fuuka was in her ear. In Mrs. Oka's voice. And then in Solji's. And Miseon's. And Mrs. Kim's. All of them at once, a chord of mothers." },

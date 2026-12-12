@@ -117,6 +117,27 @@
   if (E.reaper) Object.assign(E.reaper, { name: STALKER, img: 'eqx-stalker', idle: 'breathe', h: 300,
     note: 'Something far too tall in a house dress and a clean white apron, with nobody inside either. It walks the floors humming, a ring of keys at its hip. It never runs. It knocks twice on the room you’re in, and then it comes in.' });
   if (D.glossary) D.glossary.forEach(g => { if (g.id === 'reaper') Object.assign(g, { name: STALKER, text: 'Linger too long on one floor and the Mother comes. You’ll hear her humming first, and then two knocks. She walks, room by room, and she doesn’t stop. She’s far stronger than anything else down here. Find the stairs, or run if she catches you. Story difficulty keeps her away.' }); });
+  // Dec 12 2026 (Kat): more gore. One more sentence on each Well Shadow's Compendium note (the Worn, the guardians, the Mother, Act V's two).
+  Object.entries({
+    wn_mask: 'The paint on its smile is still wet. It isn’t paint.',
+    wn_glove: 'Something is still inside the fingers, at the very tips. It rattles when it runs.',
+    wn_audience: 'Its palms have worn through from clapping. You can hear the bones meet.',
+    wn_net: 'Whatever it held, it held too long. Bits of it are still caught in the knots.',
+    wn_uniform: 'The collar is stiff and brown all the way round, as if it bled from the neck for a very long time.',
+    wn_pilgrim: 'The heavy things in its pockets are teeth. It has walked a long way collecting them.',
+    wn_fruit: 'It split when it landed. It is still split. It does not seem to mind.',
+    wn_harvester: 'Its blade has never been cleaned. The red in the field is not all sorghum.',
+    wg_latch: 'There are fingernails in the wood of it, a whole row, where somebody tried the other side.',
+    wg_front_row: 'Its seat is soaked dark from the cushion down. It has never once stood up.',
+    wg_slack_water: 'The people it holds are still in it, pale and slow, turning over when it moves.',
+    wg_roll_call: 'Each name it reads is crossed out in something red. The ink is fresh.',
+    wg_last_step: 'Its treads are worn into hollows the shape of knees, and the hollows are full.',
+    wg_old_root: 'It found others before you. They are still on it, threaded through, flowering.',
+    wg_scarecrow: 'Under the coat it is stuffed with grain and something wetter. The crows learned that a long time ago.',
+    reaper: 'Her apron is clean every time. Nobody knows where she washes it.',
+    eqb_sower: 'Not everything it sows is seed. Some of it has fingernails.',
+    eqb_rope: 'It is plaited with hair as well as stalks, and it is heavier at the bottom.'
+  }).forEach(([id, t]) => { if (E[id] && E[id].note) E[id].note += ' ' + t; });
   if (D.tips && D.tips.reaper) D.tips.reaper = [D.tips.reaper[0], 'Someone hums on any floor you linger on. Two knocks means she’s here. Don’t stay too long!'];
   if (D.difficulty && D.difficulty.story) D.difficulty.story.desc = D.difficulty.story.desc.replace('the Reaper', 'the Mother');
   // The full moons fight renamed Solstice bosses (battle.js SCRIPTS `eqx-*` setup lines) that keep their gimmicks, so their art is
@@ -243,6 +264,14 @@
     ['I picked up a signal that doesn’t belong here. It sounded like a phone ringing.', 'surprised'],
     ['I can hear the rope creaking from here. It’s holding. It’s fine.', 'neutral'],
     ['Solar, Haenim reacted to something in this room. Does it feel familiar?', 'neutral']);
+  // Dec 12 2026 (Kat): more gore. Six more of Fuuka's event-room lines.
+  D.events.lines.push(
+    ['There’s a smell on your channel. I can’t smell through a headset. I can smell it anyway. It’s like pennies.', 'sad'],
+    ['Something in that room was a person once. It’s spread out a bit now. Please don’t step in it.', 'sad'],
+    ['The floor’s warm under you. Body warm. It shouldn’t be. Keep moving.', 'surprised'],
+    ['I counted the coffins on this floor. One of them is open, and it’s full, and it isn’t a person in there. Not anymore.', 'sad'],
+    ['There’s writing on the wall by the door. It’s in somebody’s… it’s not paint. Don’t read it. I already did.', 'sad'],
+    ['Someone’s dripping, near you. Not one of you. I checked twice. It’s coming from the ceiling.', 'surprised']);
   // Fuuka's, wherever they play (battle.js reads a line's 4th element as its speaker; below Chenle's floors she still talks from the top).
   D.events.lines.forEach(l => { l[3] = 'fuuka'; });
 
@@ -1033,6 +1062,9 @@
     puzzleFail: ['It locked. It locked itself on purpose. Leave it.', 'sad'],
     altar: ['Shrine. It wants yen. Only yen. Don’t give it anything else.', 'neutral']
   });
+  // Dec 12 2026 (Kat): more gore. Extra variants for Fuuka's floor and empty-room lines.
+  if (D.nav.floor && Array.isArray(D.nav.floor[0])) D.nav.floor[0].push('Shadows ahead. Something’s been eating down there. There are… pieces. Go round them if you can.', 'They’re standing over something on the floor. They stop when you look. Be careful.');
+  if (D.nav.empty && Array.isArray(D.nav.empty[0])) D.nav.empty[0].push('Empty. Just a chair, and what’s on it. It’s not a Shadow. It’s not anyone anymore.', 'Nothing alive. There’s a red line on the floor going out under the far door. Don’t follow it.');
   // Tired, the access points and bond perks in the glossary and the link perks (build.js, loaded before this file) said Tartarus.
   const unT = t => (typeof t !== 'string' ? t : t.replace(/after a Tartarus night/g, 'after a night in the Well').replace(/next Tartarus night/g, 'next night in the Well')
     .replace(/Going to Tartarus/g, 'Going down the Well').replace(/Tartarus Key/g, 'Well Key').replace(/leaving Tartarus/g, 'going back up').replace(/leave Tartarus/g, 'go back up')

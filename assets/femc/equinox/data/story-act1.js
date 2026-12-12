@@ -313,6 +313,8 @@
     { battle: { id: 'eqx-knock', op: 'eqx-knock', kind: 'operation', title: 'Full Moon · The Knock', desc: 'Something made of knocking is walking the town, and every door it stops at answers in a voice somebody loves.', forced: true } },
     { music: 'night' },
     { n: "It came apart the way they all came apart, into ash, black and soft, except that this ash was pale. Gray-white, fine as dust, and it didn't drift off the way Shadow ash drifted. It fell. It came down over the road and the hedges and the roofs of the dead cars like the first light snow of a winter, and settled, and lay there, and Solar stood in it up to her ankles and breathed it in before she could stop herself, and it was dry, and faintly sweet, and it caught in her throat." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "On the gatepost, where it had stopped and turned to them, there were knuckle-prints. A row of them, small, at the height of a child's fist, in something dark that hadn't been there a minute ago and was still running, slowly, down the stone toward the pavement. Haechan looked at it, and looked away, and stood so she didn't have to walk past it." },
     { n: "The knocking stopped. All of it. All at once, all over the town, so suddenly the silence rang." },
     { s: 'yukari', f: 'sad', t: "...Is it over?" },
     { s: 'haechan', f: 'neutral', t: "It stopped. That's not the same thing." },
@@ -799,6 +801,8 @@
     { n: "The lights went out one at a time." },
     { n: "Building by building, window by window, all across the snowy hill, the way the town went out at midnight, until there was only the moon, and the snow, and the black ice holding the dark campus upside down, and the thing on the ice in front of her coming apart into fine pale dust that fell, and fell, and lay on the snow, and was the same color as the snow, so that in a moment you couldn't tell where it had been." },
     { n: "The coffins in the quad closed. All of them, all at once, every lid swinging shut together with one soft wooden sound like an audience settling back into its seats." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "Not all of them clean. The nearest lid had shut on something, and from its seam a dark thread came down the black side, slow, and pooled at the foot of it, and the snow drank it pink in a widening ring. Solar told herself it was rust. It was steaming." },
     { n: "Minji was sitting in the snow with the camera in her lap, not filming. Akihiko was on one knee, breathing hard, his scraped knuckles bleeding again. Haechan was standing beside her with his hand already out, open, as if he hadn't noticed he'd put it there." },
     { n: "And across the ice, at the edge of the quad, where the campus walk went up the hill between the dark trees, there was a door." },
     { n: "Not a door in a building. A door on its own. Standing up in the snow at the end of the path, an ordinary house door, white painted, with a brass number and a little square of glass at the top, and through the glass, warm yellow light." },

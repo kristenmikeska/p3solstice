@@ -581,6 +581,10 @@
     { battle: { id: 'eqx-table-op', op: 'eqx-table-op', kind: 'operation', title: 'Full Moon · The Long Table', desc: 'A long table in the red, set three deep, three place cards in three hands at its head, and one empty chair. The chairs want to know which one of her is theirs.', forced: true } },
     { music: 'night' },
     { n: "The last chair came down on the table and broke. Not like a Shadow breaks, into ash; like a chair breaks, with a crack of dry wood, the legs going out four ways and the seat splitting down the grain. It lay across the three settings. The voices went out of it in a long sigh, six voices letting go of one word." },
+    // Dec 12 2026 (Kat): more gore
+    { cg: 'eqx-gore-bowls' },
+    { n: "The broken bowls weren't empty. Whatever had been served in them ran out over the three settings in a slow dark sheet, warm, thick, and dripped off the edge of the low table onto the tatami in a long patient line, and the room filled with the smell of iron under the smell of soy and rice, like a kitchen where somebody had been cut and kept on cooking." },
+    { cg: null },
     { n: "Then it was quiet. The red, and the long table, and the broken bowls, and the four of them standing in it breathing hard." },
     { n: "And then it wasn't empty." },
     { n: "Solar didn't see them come. Nobody did; she asked, after, and nobody had. She looked down at the broken chair on the table, and looked up, and there were people sitting at the long table." },
@@ -1174,6 +1178,8 @@
     { music: 'night' },
     { n: "The beam came down. Not like ash. Like dust shaken off a cloth: white, fine, sweet, a long pale cloud of it going out over the rail on a wind that wasn't there and down onto the black water of the bay, where it lay on the surface in a skin, and didn't sink." },
     { n: "The three suits fell where they stood. Flat. Finally. Empty. Kubo's against the rail. Sakai's across the walk. Ishida's at Solar's feet, face down, if he'd had a face; the face was on the rail, still, looking at the moon." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "Under them the walkway was wet. Not with the bay. It had run out of the cuffs and the collars as they fell, dark and slow, a long slick of it along the boards that found the gaps and went through them, dripping down onto the black water below in a sound like a tap left on. It was warm. It had been inside something, until just now." },
     { n: "Mitsuru went down on her knees beside it. She took off her jacket. She reached up and took Ishida's face off the rail, in both hands, gently, the way you'd take down a photograph; and laid it face down on the jacket, and folded the jacket over it, and sat back on her heels with it in her lap and didn't move." },
     { s: 'mitsuru', f: 'sad', t: "...Ishida Tetsuo. Fifty-four. Two daughters. He used to bring me sweets in a paper bag when I was eight. He was in my father's night unit before I could walk." },
     { s: 'mitsuru', f: 'sad', t: "Kubo Ryota. Twenty-six. His mother lives in Okayama. He sends her money on the twenty-fifth." },

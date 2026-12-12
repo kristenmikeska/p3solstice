@@ -403,6 +403,8 @@
     { s: 'solar', f: 'neutral', t: "Since when?" },
     { s: 'akihiko', f: 'neutral', t: "Since Wednesday, I think. I wasn't sure Wednesday. I thought I was tired. I'm sure now." },
     { n: "They walked. Every window. Every coffin in every window along the river street, upstairs and down, the old houses and the flats and the little shop with the family who lived above it, all of them tipped the same way, the same angle, like the needles of a hundred compasses that had all found the same north. Toward the mouth of the river. Toward the bay." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "In the little shop's upstairs window the coffin had tipped so far that one side of its base had lifted off the floor, and the gap under it was black and wet, and something had run down the inside of the glass from the sill in a long slow line and dried there, rust-brown, at exactly the angle it was leaning." },
     { n: "Toward the bridge." },
     { n: "Akihiko didn't say it. She didn't either. They followed the direction the coffins were looking, the way you'd follow a crowd's eyes in a stadium to see what everyone's watching, down the river street, along the bank, to the foot of Moonlight Bridge, where the road went up onto the span." },
     { place: 'Moonlight Bridge', time: 'The Red Hour', bg: 'darkhour-moonlight-bridge', music: 'darkhour' },

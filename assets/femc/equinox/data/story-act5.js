@@ -434,6 +434,8 @@
     { battle: { id: 'eqx-0120', op: 'eqx-0120', kind: 'operation', title: 'Full Moon · The Kept', desc: 'The Sorghum Field under a full red sky, the rows grown tall, and something walking them with its arms out, sowing.', forced: true } },
     { music: 'badfeeling' },
     { n: "It came apart into seed. Its sacks split and poured out over the field in a long hiss, and its coat lay down empty in a row, and the crackling of the roots slowed. It didn't stop." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "Not all of it was seed. In the hiss there were teeth, and little white bones the size of finger joints, pattering down into the furrows like hail on a roof, and the roots took them as they landed, the way they took everything." },
     { n: "Chenle's voice in her ear, very calm, the calm of somebody who has decided to be calm because there's no other useful thing to be." },
     { s: 'chenle', f: 'serious', t: "Okay. The roots are still going in. Slower. Dawn up there is six-forty-one. When the hour ends down here, everything still in a row stays in it. Fuuka can hold the lines open to the rows. Each line is one of us. One strand. I'm counting how many we've got." },
     { ifFlag: 'eqx-reach-4', then: [{ s: 'chenle', f: 'happy', t: "...Four. We can hold four lines. That's a lot. That's a really lot. Go." }] },
@@ -793,6 +795,8 @@
     { n: "Not the field. The Well. Above them, every floor of it, all the way up, the Tree and the Road and the Hills and the Doorstep, started to come down. They heard it begin far overhead, a sound like a building settling, then like a building falling; and Fuuka was screaming in their ears to climb, *climb, climb now, all of you, the floors are going*, and there was nothing to climb but the rope." },
     { n: "They climbed." },
     { n: "Nineteen people on one rope, hand over hand, in the red, with the Well coming down round them in pieces, stone and roots and doors falling past them into the dark below, the stairs of the Doorstep going by in a long clattering cascade of front doors, all of them knocking as they fell." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "Bodies went past too. Not theirs. The Well's: the Worn with their empty sleeves flapping, and the things that had never got out, a man in a raincoat, a girl in a blazer with her shoes gone, falling by with their arms out as if somebody below was going to catch them. One brushed Solar's heel on the way down, wet and heavy and soft, and was gone into the dark, and she didn't look, and she climbed." },
     { n: "And the rope was rotting. Not the gold. The strands. The golden rope was braided out of a great many strands, and here and there, all the way up, some of them had gone grey, soft, like the rotten rope; and when a hand closed on one of those, it came apart." },
     { n: "Solar understood it halfway up with her arms on fire. Every grey strand was a yes. A rice cake. Somebody, sometime this year, had been asked, and given, and that was the place the rope wouldn't hold." },
     { ifTally: { cakes: 8 }, then: [

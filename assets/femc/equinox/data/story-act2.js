@@ -422,6 +422,8 @@
     { battle: { id: 'eqx-second-hill', op: 'eqx-second-hill', kind: 'operation', title: 'Full Moon · The Second Hill', desc: 'A harbor at low tide, the sea standing up in walls on either side, a kitchen left on the mud, and a calendar with one day circled that nobody will read aloud.', forced: true } },
     { music: 'night' },
     { n: "It came apart the way the tide goes out. All at once and then slowly. The water woman fell into the mud in a long sheet, and ran away across the flats toward the walls in a hundred little streams, and the calendar lay face down where she'd stood, soaked through, and when Jungwon turned it over with the toe of his shoe there was nothing on it. A mountain. A grid. No circle. No month." },
+    // Dec 12 2026 (Kat): more gore
+    { n: "The mud where she'd fallen wasn't all mud. The tide had kept things, the way tides do, and left them where the water woman had stood: a child's sandal with the strap still buckled round something, a set of house keys on a lanyard, and a hand, gray and soft from the water, the skin slipping loose at the wrist like a glove halfway off, still wearing a wedding ring. Nobody picked any of it up. Jungwon stepped back off the calendar very carefully, as if the mud might notice him." },
     { n: "The walls of the sea didn't fall. They leaned. Very slowly, both of them, inward, toward the corridor, a centimeter, two, and the pale things hanging in the water turned in their sleep, all at once, toward the four of them standing on the mud." },
     { s: 'fuuka', f: 'surprised', t: "*It's moving. Solar, the water's moving, both sides, it's— I can hear it start, you need to—*" },
     { n: "And in the mud at the end of the corridor, where the walls met and the red coin of the moon sat in the water, there was a staircase." },
@@ -1035,6 +1037,10 @@
     { n: "It came apart into paper." },
     { n: "Every ballot, all at once, unfolding in the air over the gym like a flock of white birds and then falling, slowly, thousands of them, onto the empty desks and the stage and the four of them, and when they landed they were blank. All of them. Every last one. As if nobody had ever written anything on any of them." },
     { n: "The masks lay on the gym floor in rows where the voters had stood, face up, painted, smiling, empty. The lights went out, one bank at a time, from the back of the gym to the front." },
+    // Dec 12 2026 (Kat): more gore
+    { cg: 'eqx-gore-masks' },
+    { n: "Not quite empty. From under each one, when the lights at the back went, something came out across the boards, dark and slow and warm enough that she felt it through the soles of her shoes, a little pool to every mask, all of them spreading toward the stage at the same speed, like a class lining up." },
+    { cg: null },
     { n: "The phones on the corridor floor went dark. Every one. All at once, the way a town goes out at midnight." },
     { n: "In the dark at the end of the hall, by the stairwell, there was one light left. A door with a narrow window in it, wired glass, and a plaque beside it. STUDENT COUNCIL. The light was on behind the glass. On the handle, looped over it, the way she used to loop it every evening when she went home so she'd remember it in the morning, there was an armband." },
     // CG: eqx-door-h2 — a school student council room door at the dark end of a long empty corridor, light shining through its narrow wired-glass window, a red armband looped over the door handle, blank paper ballots scattered across the floor.
