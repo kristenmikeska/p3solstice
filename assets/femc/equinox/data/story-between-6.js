@@ -46,8 +46,10 @@
    Art: eqx-dorm-roof-coats (in, art batch 205, Nov 29; was stand-in iwatodaidorm-roof-planters).
    No { cg } lines (no art exists for these). */
 {
-  const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'];
-  const datingHc = (then, els) => ({ ifRomance: 'haechan', then, else: [{ ifCount: { of: KISS_HC, min: 1 }, then, else: els || [] }] });
+  // Dec 11 2026 (Kat: more heat with Haechan): the pull also counts the rank-3 window kiss and a Solstice ending on his route,
+  // and his friend route turns it off (as haechan-heat.js).
+  const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-window-kiss', 'eqx-hc-stayed-night', 'eqx-from-runners-haechan', 'eqx-from-strangers-haechan'];
+  const datingHc = (then, els) => ({ ifRomance: 'haechan', then, else: [{ ifFlag: 'eqx-hc-friend', then: els || [], else: [{ ifCount: { of: KISS_HC, min: 1 }, then, else: els || [] }] }] });
 
 (window.FEMC_GAME_EVENTS ||= []).push(
 

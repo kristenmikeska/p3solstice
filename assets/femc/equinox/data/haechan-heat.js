@@ -40,6 +40,7 @@
           O("(Leave the lock. Tell him to come here.)", 3, [
             N("He shut the laptop very slowly, the way you'd set down something that might go off, and slid off the table, and came, and stopped close enough that she had to tip her head back to keep looking at him, and didn't touch her. He just stood there being close, on purpose, letting her feel exactly how close, the warmth coming off him and the soap smell of the room and his breathing, which wasn't as even as his face."),
             T('smirk', "Say it again. Slower. I'm sampling."),
+            { cg: 'eqx-hc-heat-lock' },
             N("She didn't say it again. She took a fistful of the front of his hoodie and pulled, and he came the rest of the way laughing into her mouth, and the laugh went out of him somewhere in the middle and turned into something else. He backed her against the door they'd just locked, one hand flat on the wood beside her head, the other at her waist, his thumb finding the strip of skin above her waistband and staying there, slow, moving a quarter-inch at a time like he was learning a fretboard."),
             N("Footsteps went over their heads, somebody in the hall upstairs on the way to the bathroom, and they both froze, his forehead on hers, his breath coming hot and uneven against her mouth, his heart going so hard she could feel it through two layers of cotton."),
             T('blushing', "...Ventilation."),
@@ -84,6 +85,7 @@
             N("He got down. He took his time. He came across the little room and took the two drawstrings at her collar, one in each hand, and pulled them, very gently, so she had to come forward a step, and then another, until she was standing right up against him with the hood drawn half shut round her face."),
             T('smirk', "That's mine."),
             S('flustered', "Prove it."),
+            { cg: 'eqx-hc-heat-hoodie' },
             N("He let go of the strings and put his hands under the hem of it instead, flat on her bare back, cold for one second and then not, and she gasped and he kissed the gasp, and walked her backwards until her shoulders found the wall; and he didn't take it off her. He seemed to have decided, somewhere in the middle, that he liked it exactly where it was, his hands moving underneath it, slow, up the line of her spine and down again, her name against her neck, the soldering burn on the cuff rubbing her wrist where her arms had gone round him."),
             N("The hoodie stayed on, mostly. She took it back upstairs with her. He didn't ask for it back. Two days later she found the other one, the black one, folded on top of her basket, with a receipt in the pocket: *Set.*")
           ]),
@@ -106,7 +108,8 @@
       HOT([
         N("She heard him get down. She heard him cross the floor, not fast, finding his way, and then his hand found her knee in the dark, and her hip, and her face, the side of it, his palm cupped there, his thumb at the corner of her mouth."),
         T('neutral', "Checking. I can't see you. I have to do it by hand."),
-        N("He did it by hand. Her jaw, her throat, the dip at the base of it where her pulse was going, which he found and stayed on, two fingertips, light, and she heard him breathe out when he felt how fast it was. Her collarbone. Her shoulder under the strap of her top. He did it like he was reading something in the dark that he'd wanted to read for a long time, and she sat very still and let him, and then she couldn't sit still, and found his face with both hands and kissed him blind."),
+        { cg: 'eqx-hc-heat-dark' },
+            N("He did it by hand. Her jaw, her throat, the dip at the base of it where her pulse was going, which he found and stayed on, two fingertips, light, and she heard him breathe out when he felt how fast it was. Her collarbone. Her shoulder under the strap of her top. He did it like he was reading something in the dark that he'd wanted to read for a long time, and she sat very still and let him, and then she couldn't sit still, and found his face with both hands and kissed him blind."),
         N("In the dark everything was louder. The rustle of cotton. The dryer ticking as it cooled. Her own breath. His, catching every time her hands moved under his shirt. The way he said her name, only once, rough, right against her ear, as if it had got out of him without permission."),
         N("When Akihiko came down the stairs with a torch at midnight to see why the breaker had tripped, he found the laundry room door shut, and stood in front of it for a moment, and then, very audibly, went back upstairs and decided to deal with the breaker in the morning.")
       ], [
@@ -143,6 +146,7 @@
         N("He didn't go. Neither did she. They stood in the hall with the timer light ticking down above them and looked at each other, and she watched him do the thing he did, the not-asking, the jaw set, the whole of him leaning toward her and staying exactly where it was."),
         { choose: [
           O("(Take him by the collar and pull him in.)", 3, [
+            { cg: 'eqx-hc-heat-door' },
             N("She took his collar in her fist and pulled, and he came off the wall like he'd been waiting all year for someone to give him permission, and the hall light clicked off above them on its timer and left them in the dark. He kissed her against her own door. Then her door was open and they were through it and he kicked it shut behind him with his heel without letting her go, and her back met the inside of it, and his hands were in her hair and then lower, and then lower, and she pulled his shirt over his head and he got caught in it and swore into the cotton and she laughed into his chest."),
             N("He stayed. She asked him to. Out loud, with her mouth against his throat. He'd never once asked; he didn't have to. The rest of the night was theirs, and she didn't count anything, and neither, for once, did he.")
           ]),

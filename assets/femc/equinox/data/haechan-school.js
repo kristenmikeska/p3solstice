@@ -51,8 +51,10 @@
    of only where their flags say so; Koromaru not here.
    Art: gekkoukan-front-gate-morning (was outside-school), eqx-hs-blazer, eqx-hs-one-umbrella (art batch 203, Nov 28), eqx-hs-last-corner (art batch 213, Nov 30). */
 {
-  const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'];
-  const datingHc = (then, els) => ({ ifRomance: 'haechan', then, else: [{ ifCount: { of: KISS_HC, min: 1 }, then, else: els || [] }] });
+  // Dec 11 2026 (Kat: more heat with Haechan): the pull also counts the rank-3 window kiss and a Solstice ending on his route,
+  // and his friend route turns it off (as haechan-heat.js).
+  const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-window-kiss', 'eqx-hc-stayed-night', 'eqx-from-runners-haechan', 'eqx-from-strangers-haechan'];
+  const datingHc = (then, els) => ({ ifRomance: 'haechan', then, else: [{ ifFlag: 'eqx-hc-friend', then: els || [], else: [{ ifCount: { of: KISS_HC, min: 1 }, then, else: els || [] }] }] });
   const SCHOOL = 'school';
 
 (window.FEMC_GAME_EVENTS ||= []).push(
@@ -402,6 +404,8 @@
         { n: "She tipped two fingers off her brow at Solar like a salute and went, and Haechan went back to the Meiji Restoration with his ears red to the tips, and Fuuka very kindly asked him the date of something easy." }
       ] }
     ] },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "Under the desks, where nobody could see, his knee found hers and stayed there the whole of fifth period, warm through two layers of summer cotton, and every time the teacher turned to the board his thumb drew one slow line along the outside of her leg just above the knee, and back, and she didn't take in a single word about the Meiji Restoration." } ]),
     { n: "After, when the fan or the corridor or the history book had been dealt with, Fuuka closed the book over her finger and said quietly, to nobody, that the strips at the shrine had all come back with the same word on them on Thursday morning, every one, and that she could still hear the bamboo rustling if she listened for it, in the red, even here. Nobody at the desk said what the word was. Haechan put a sticky note in the book over 1868, a yellow one, and wrote nothing on it." }
   ] },
 
@@ -438,6 +442,8 @@
         { n: "Junpei made a noise like a man shot. Hanni stopped walking. Haechan didn't say anything, but he came up from a step behind to beside her, and stayed there all the way to the station." }
       ] }
     ] },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "In the crush at the shoe lockers, with the whole school going home round them, he pulled her round the end of the last row by two fingers hooked in her belt loop and kissed her like it was the last day of something, which it was, slow, the heat thick in the entrance hall and her back against the cool metal of the lockers, until somebody's locker banged shut one row over and they both jumped, and he laughed into her hair." } ]),
     { n: "At the bottom of the hill she looked back once. The school was white in the sun, and the clock said ten past twelve, and over the wall, from the courtyard where nobody went anymore, a thin cold smell came down the hill against the heat, like a cellar door left open. Haechan had looked back too. They didn't say anything. It was summer." }
   ] },
 
@@ -475,6 +481,8 @@
       ] }
     ] },
     { n: "When they stood up he folded the blue cloth into a small square and put it in his shirt pocket, with the receipt, and patted it once through the cotton, the way you check for keys." },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "In the corner out of the wind he lay back on the warm concrete with his head in her lap and his eyes shut, and she ran her fingers through his hair, and he caught her wrist without opening his eyes and kissed the inside of it, then the heel of her hand, then each fingertip, slowly, one at a time, as if he were counting them again. Ten. The bell went. He didn't get up for two more minutes." } ]),
     { n: "Down in the courtyard the plank lid was warm in the sun, and the third years who'd come back from the summer didn't walk round the well anymore. They didn't seem to see it at all. Haechan finished the last sweet and screwed up the wax paper and looked at the gate. It was three weeks to the equinox. Neither of them had said so." }
   ] },
 
@@ -508,6 +516,8 @@
         { s: 'haechan', f: 'neutral', t: "Roof. Come on. It's still summer up there." }
       ] }
     ] },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "On the roof he backed her into the corner out of the wind and kissed her hard, like he needed something to hold that wasn't chalk, both hands on her face, and she took two fistfuls of his shirt and let him, until he slowed, and breathed, and rested his forehead against hers and stayed there." } ]),
     { n: "They went up eventually. They didn't talk about it in the corner. But on the way out of 3-F he stopped at the board, in the doorway, and looked at the row of hills one more time, and counted them under his breath in Korean, *hana, dul, set*, the way you'd count steps in the dark, and she heard him get to the end, and start again from before the beginning." }
   ] },
 
@@ -539,6 +549,8 @@
         { n: "She didn't go home. She turned down the river road instead, toward the boarding house, and he said *Sol*, and she kept walking, and after a second he came, and they went the long way down by the water to where a man sat on the seventh stair inside an open door with his hands on his knees, and she left him there, on the stair below, and walked home on her own in the last of the light, and didn't look back, which was the hardest part." }
       ] }
     ] },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "At the gate he took her hand where everyone leaving could see, and didn't let go of it all the way down the hill, and at the bottom, in the shade of the wall, he pulled her in by it and kissed her once, slow, in front of half the third year, and then walked on as if nothing had happened with his ears on fire." } ]),
     { n: "That night, Hanni's rota had Haechan down for the fathers from seven till ten. In the margin, in a different pen, somebody had added *and the gate, 3:30, every day*, and drawn a box round it, and nobody ever owned up to it." }
   ] },
 
@@ -574,6 +586,8 @@
         { n: "She took the bottle off him and drank from it. He let her. Junpei made a noise and wrote something in his notebook, and Hyein leaned over and read it and shrieked, and the room came back to noise, and Haechan, finally, laughed." }
       ] }
     ] },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "Later, in the empty PE storeroom, where he'd gone to put the bibs back and she'd gone to make sure he did, he caught her round the waist and lifted her onto the vaulting box and kissed her with his hair still damp from the run and his heart still going from it. The door had no lock. Somebody's footsteps went past it twice. They didn't stop either time." } ]),
     { n: "In ten days it would be the full moon again, and three men at the boarding house had stopped asking what it would be like and started asking what time, and nobody at lunch in 3-F said so. The baton was still on Junpei's desk. He'd kept it. He'd said it was a trophy. It sat there all afternoon, a little white stick, and every so often Solar saw Haechan look at it like it was something he'd been given to hold." }
   ] },
 
@@ -620,6 +634,8 @@
     { ifFlag: 'eqx-hs-box-traded', then: [
       { n: "When the rush finally broke, at ten to one, he made two plates off the last of the griddle and put one in front of her on the money box, and before she could pick up her chopsticks he took a strand of noodle off hers and put it on his, and a strand off his and put it on hers, very seriously, without looking at her. Hanni watched him do it and didn't ask. It was the same yakisoba. That had never been the point, in September either." }
     ] },
+    // Dec 11 2026 (Kat): more heat with Haechan
+    datingHc([ { n: "Behind the stall, between the gas bottles and the stacked cabbage crates, he kissed her with flour on his hands and left two white prints on her waist, one each side, and she had to wear them for the rest of the festival, and Hyein saw them and said nothing about it, loudly, all afternoon." } ]),
     { n: "At one o'clock Mitsuru's man on the gate came in and took the banner off the well. By two it was back." }
   ] },
 
