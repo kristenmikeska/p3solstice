@@ -673,7 +673,7 @@
       { cg: 'eqx-twelfth' },
       { n: "He put the phone down on the rim of the fountain between them, face up, the screen still lit. He didn't take his hand off it." },
       { s: 'jaesang-runners', f: 'neutral', t: "There's a twelfth." },
-      { n: "She looked. The little gray list: eleven rows, her mother's name eleven times, eleven dates going back nine years. And above them, at the top, in the bold type a phone keeps for things you haven't opened yet." },
+      { n: "She looked. The little gray list: eleven rows, her mother's name eleven times, eleven dates going back twelve years. And above them, at the top, in the bold type a phone keeps for things you haven't opened yet." }, // Dec 13 2026 (review) (he's moved them phone to phone since '98, :641)
       { n: "*Solji. Sun 10/31. 10:00 AM. 0:41.*" },
       { ifEvent: 'eqx-1122', then: [
         { n: "The thirty-first of October. Halloween. More than a month ago, on a morning when her mother was underneath the town in the dark, nowhere a phone could reach. Nowhere anything could." }
@@ -834,7 +834,7 @@
           { s: 'jaesang-runners', f: 'neutral', t: "Minji Kim came to see your mother with her camera in the bag and didn't take it out once. Your mother noticed. Your mother notices that girl. I'm beginning to." }
         ], [
           dating('akihiko', [
-            { s: 'jaesang-runners', f: 'neutral', t: "The tall boy stood outside your mother's door for four hours on Saturday. The nurses thought he was security. I didn't correct them. When they wheeled her past he stood up straighter, which I wouldn't have said was possible." }
+            { s: 'jaesang-runners', f: 'neutral', t: "The tall boy stood outside your mother's door for four hours the other day. The nurses thought he was security. I didn't correct them. When they wheeled her past he stood up straighter, which I wouldn't have said was possible." } // Dec 13 2026 (review) (rank 5 can play 11/25-26, when the last Saturday was before she came back)
           ])
         ])
       ]),
@@ -1074,7 +1074,7 @@
       // Solji's turn: her third of the tale book (the mothers' table, from 1/2). After the Kept (1/20) and the ward (1/21).
       { bg: 'paulownia-mall-night' },
       { n: "Her mother was walking the fountain on her own. The right way round." },
-      { n: "Solar saw it from the top of the escalator and stopped, so that the couple behind her had to go round. Shoe shop, flowers, stationer. Her mother in the yellow coat, slow, a notebook held against her chest in both arms the way a girl carries books across a campus; and at the shoe shop she stopped. Not for long. She turned her head and looked in the window at the shoes, and then walked on, and Solar let out a breath she'd been holding since December." },
+      { n: "Solar saw it from the top of the escalator and stopped, so that the couple behind her had to go round. Shoe shop, stationer, flowers. Her mother in the yellow coat, slow, a notebook held against her chest in both arms the way a girl carries books across a campus; and at the shoe shop she stopped. Not for long. She turned her head and looked in the window at the shoes, and then walked on, and Solar let out a breath she'd been holding since December." }, // Dec 13 2026 (review) (her order is shoe shop, stationer, flowers, :466)
       { n: "Her father was on the rim with his coat open, watching her go round the way he'd once watched the ticker in the corner of a television." },
       { s: 'jaesang-runners', f: 'neutral', t: "She found it on Tuesday. The way round. She didn't tell me she'd found it. She just went. I've been counting. That's the fourth evening." },
       { s: 'jaesang-runners', f: 'neutral', t: "I'm going for a coffee. Over there. In sight of the fountain. She's asked for you, not me, and I've been told very clearly which of those I am." },
@@ -1162,7 +1162,7 @@
       { n: "The old one. Not the gray one from the stationer's in November, which she'd never seen him without either. The first one. The graph paper from August, soft as a cloth now, the corners gone round, the cover held on at the spine with a strip of the dorm's packing tape that Ken had found him." },
       { s: 'jaesang-runners', f: 'neutral', t: "Sit down. I'm going to read you something. It's short. It's shorter than it was." },
       { n: "He opened it. He didn't need to look; he read it the way he'd read a contract he'd drafted himself, from memory, his eyes on her." },
-      { s: 'jaesang-runners', f: 'neutral', t: "*One. Find your mother.* Crossed out. Not by me. I've told you that." },
+      { s: 'jaesang-runners', f: 'neutral', t: "*One. Find your mother.* Crossed out. Not done by me. I've told you that." }, // Dec 13 2026 (review) (rank 5: he crossed it out himself; someone else found her)
       { s: 'jaesang-runners', f: 'neutral', t: "*Two. Take her home. Before it sets.* March, in brackets. The doctor said a year. I've asked him again since. He still says a year. I've stopped asking him; he's started to look at me the way people look at your mother." },
       { ifFlag: 'eqx-jaesang-his-call', then: [
         { s: 'jaesang-runners', f: 'neutral', t: "*Three. Decide.* Underlined. You made me write that. It's been sitting there since November looking at me like a junior who knows something." }
@@ -1285,12 +1285,12 @@
         { s: 'jaesang-runners', f: 'neutral', t: "And you said all of them. In the field. Miss Kirijo explained it to me with a diagram. Three doors. She drew three boxes and an arrow going into all of them at once and then looked at it for a long time and put the pen down." },
         { s: 'jaesang-runners', f: 'neutral', t: "I don't understand it. I've decided I don't have to. I've backed a lot of things I didn't understand because the person pitching them looked at me exactly the way you're looking at me now." }
       ] } ] } ] },
-      { n: "Her mother turned on the stone, slowly, and looked at the fountain. The three tiers, the gold light coming up through the water from underneath, the coins on the bottom: a hundred yen of her father's from November, a hundred yen of a small witch's from Halloween, a hundred years of other people's." },
+      { n: "Her mother turned on the stone, slowly, and looked at the fountain. The three tiers, the gold light coming up through the water from underneath, the coins on the bottom: a hundred yen of her father's from November, a hundred years of other people's." }, // Dec 13 2026 (review) (the witch's coin was one rank-4 choice)
       { s: 'solji-runners', f: 'neutral', t: "Three times round. Then home. Come with us. Not asking. Telling you where we'll be." },
       { s: 'solji-runners', f: 'neutral', t: "Which way? I've been going the right way since January. I'm not sure I like it. You pick." },
       { choose: [
         { t: "The old way. Shoe shop first.", notes: 2, flag: 'eqx-solji-way-old', then: [
-          { n: "So they went the old way. Shoe shop, flowers, stationer. Her mother stopped at the shoe shop and looked in the window for exactly as long as she always had, at shoes she'd never buy; and her father didn't get out his phone; and Solar, on her mother's other side, from the front, looked in the window too, and for once didn't think about anything else." }
+          { n: "So they went the old way. Shoe shop, stationer, flowers. Her mother stopped at the shoe shop and looked in the window for exactly as long as she always had, at shoes she'd never buy; and her father didn't get out his phone; and Solar, on her mother's other side, from the front, looked in the window too, and for once didn't think about anything else." } // Dec 13 2026 (review) (her order is shoe shop, stationer, flowers, :466)
         ] },
         { t: "The other way. The way you found in December.", notes: 2, flag: 'eqx-solji-way-new', then: [
           { n: "So they went the other way. Flowers, stationer, shoe shop. Past the window, and this time her mother turned her head and looked, on purpose, and laughed at herself for it, and walked on; and her father said *it's a fountain, it hasn't got another way round*, and she said *it has now*." }

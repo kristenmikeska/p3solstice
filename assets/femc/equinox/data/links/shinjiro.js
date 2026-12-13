@@ -776,7 +776,7 @@
           { s: 'shinjiro', f: 'serious', t: "Nothing in here gives you anything for free. I know what free looks like. I took pills for two years that gave me everything I wanted for free. This feels like that. Like the first one. *Here. Look what you can do. You could stay like this.*" }
         ] },
         { t: "(Put your hand on his arm. Feel it not shake.)", notes: 3, then: [
-          { n: "She put her hand on his forearm, below the rolled sleeve, where the tendons were. Under her palm it was still. Dead still. Warm, and still, and it was the stillness that frightened her, not the red, because she'd held that arm in the rain three weeks ago and felt it trying, every muscle in it trying, and there was no trying in it now at all. It wasn't his. It was lent." },
+          { n: "She put her hand on his forearm, below the rolled sleeve, where the tendons were. Under her palm it was still. Dead still. Warm, and still, and it was the stillness that frightened her, not the red, because she'd watched that arm in the rain under the awning, on the bag strap, trying, every muscle in it trying, and there was no trying in it now at all. It wasn't his. It was lent." }, // Dec 13 2026 (review) (rank 4's awning: she held it on one choice only; rank 5 can play weeks later)
           { s: 'shinjiro', f: 'neutral', t: "...Yeah. You feel it. Wrong, right? Too good. Like the rice cakes." }
         ] },
         { t: "Don't use it. Not for anything.", notes: 3, then: [
@@ -897,7 +897,7 @@
       ], else: [
         { n: "And on a small saucer at the edge of her tray, on its own, cut in four, a tomato. Red. Properly red, the skin split a little at the top from too much sun. He put it down without a word, and she knew where it was from, and that it was the first, and that he'd waited for her to eat it." }
       ] },
-      { n: "He watched her eat. He leaned on the counter with his arms folded and his bad hand tucked under his good arm, still shaking, and watched her eat all of it, and when she ate the tomato he looked away at the window, and his jaw did the complicated thing, and when the tray was empty he let out a breath through his nose and said *good*, very quietly, the way he'd said it at the fireworks over a rice ball." },
+      { n: "He watched her eat. He leaned on the counter with his arms folded and his bad hand tucked under his good arm, still shaking, and watched her eat all of it, and when she ate the tomato he looked away at the window, and his jaw did the complicated thing, and when the tray was empty he let out a breath through his nose and said *good*, very quietly, the way he said it to an empty plate." }, // Dec 13 2026 (review) (the fireworks with him were one story-act3 choice)
       { choose: [
         { t: "It's the best thing you've ever made me.", notes: 2, then: [
           { s: 'shinjiro', f: 'neutral', t: "It's ginger pork. I made it better last year. Pork was cheaper." },
@@ -1418,9 +1418,9 @@
       ] },
       { s: 'shinjiro', f: 'neutral', t: "Sit. Don't touch the jar. I'm gonna do a thing and I want somebody watching so I can't back out." },
       { n: "He turned the sheet of paper over." },
-      { n: "The hospital's crest at the top. The therapist's form, the one he'd been given three times now, in April and June and at the last appointment in December when she'd signed him off for good. *What do you want to be able to do by summer?* And the box, under it, empty." },
+      { n: "The hospital's crest at the top. The therapist's form, the same as the others, one more, from the last appointment in December when she'd signed him off for good. *What do you want to be able to do by summer?* And the box, under it, empty." }, // Dec 13 2026 (review) (how many forms he got depends on asks.shinjiro)
       { s: 'shinjiro', f: 'neutral', t: "Asked her for one more. At the last appointment. She looked at me funny. Said I didn't need it, I was discharged. I said I know. I said I want one anyway. To keep." },
-      { s: 'shinjiro', f: 'neutral', t: "First one, I couldn't write. You did it. *Hold a pan.* Second one, the winter one, I wrote with my fist, twenty minutes, couldn't read it back. Third one, *be awake for it*. Nine minutes." },
+      { s: 'shinjiro', f: 'neutral', t: "First one, *hold a pan*, I wrote with my fist like a kid with a crayon. Then couldn't look at it for four months." }, // Dec 13 2026 (review) (he wrote the first sheet himself in rank 1; the winter sheet differs on each asks.shinjiro path)
       { s: 'shinjiro', f: 'serious', t: "This one I'm writing in front of somebody. With the hand. And then it's mine. And I'm not gonna show it to anybody till summer. Not even you." },
       { n: "He picked up the pencil. In his right hand. Not in his fist. In his fingers, the way you'd hold a pencil, the thumb and the first two, and it shook, a little, and he waited for it to stop, and it mostly did." },
       { n: "He wrote. She didn't look. She looked at his face instead, while he did it, and that was worse, and better: the concentration, the jaw set, the tongue just at the corner of his mouth like Ken's, the hair in his eyes he didn't push back, a man doing a hard thing slowly and on purpose and not for anybody else." },
@@ -1806,15 +1806,15 @@
       { n: "*You could keep it, child.*" },
       { n: "*You've kept so little. Keep this one. Nobody would mind.*" },
       { n: "Solar's whole body went cold from the back of the neck down, in a line, the way it went cold in the field at the sound of the lullaby. She didn't turn round. Every part of her that had been eaten at by a voice at a door, this year, in three lives, told her not to turn round. She looked at his face instead." },
-      { n: "He'd gone white. Not frightened. She'd seen him frightened, in April, on a ward. This was something else. This was a man hearing a sound he'd been hearing in his sleep for two years, and finding out it had been real." },
+      { n: "He'd gone white. Not frightened. She'd seen him frightened, in April, on a ward. This was something else. This was a man hearing a sound he'd been hearing in his sleep for three years, and finding out it had been real." }, // Dec 13 2026 (review) (Ken's mother died three years before this winter; ken-koromaru.js 10/4 says three)
       { s: 'shinjiro', f: 'sad', t: "...I know that voice." },
-      { s: 'shinjiro', f: 'sad', t: "Heard it once. Two years back. Behind the Strip. That night. She was on the stairs of a building that isn't there anymore, calling up for her kid. Saying his name. She didn't sound scared. That's the thing. She just sounded like somebody calling a kid in for dinner." },
+      { s: 'shinjiro', f: 'sad', t: "Heard it once. Three years back. Behind the Strip. That night. She was on the stairs of a building that isn't there anymore, calling up for her kid. Saying his name. She didn't sound scared. That's the thing. She just sounded like somebody calling a kid in for dinner." }, // Dec 13 2026 (review) (three years, as ken-koromaru.js has it)
       { s: 'shinjiro', f: 'serious', t: "And then I didn't hear it anymore. 'Cause of me." },
       { n: "He didn't say whose. He didn't have to." },
       { ifRank: { 'ken-koromaru': 6 }, then: [
         { n: "She'd stood at a chain-link fence behind the Strip with a boy and a dog and a bunch of white flowers. She knew exactly which building wasn't there anymore." }
       ], else: [
-        { n: "Everybody in the dorm knew the shape of it. Two years ago, a building behind the Strip, a boy, and a Persona that got away from the one holding it. Nobody said it in front of Ken. Nobody had to." }
+        { n: "Everybody in the dorm knew the shape of it. Three years ago, a building behind the Strip, a boy, and a Persona that got away from the one holding it. Nobody said it in front of Ken. Nobody had to." } // Dec 13 2026 (review) (three years, as ken-koromaru.js has it)
       ] },
       { n: "*Keep it,* the voice behind the door went on, gently, in no hurry at all. *You took everything else.*" },
       { choose: [
@@ -1903,7 +1903,7 @@
       ] },
       { ifFlag: 'dead.junpei', then: [
         { n: "She didn't say anything about the hand. Neither of them could. The house was too quiet for it. It had been quiet since the courtyard, the specific quiet of a house where somebody's missing who made most of the noise, and the television in the lounge was on with the sound down because Yukari had turned it on and nobody could bear to turn it off." },
-        { n: "He was making rice balls. Small ones. Smaller than she'd ever seen him make, the size of a walnut, a whole tray of them, salted, with a single shred of Kanda-san's plum in each, and he was shaping each one in his left palm with the fingers of his bandaged right, slowly, painfully, very carefully, and laying them in rows." },
+        { n: "He was making rice balls. Small ones. Smaller than she'd ever seen him make, the size of a walnut, a whole tray of them, salted, with a single shred of Kanda-san's plum in each, and he was shaping each one in his bandaged left palm with the fingers of his raw right, slowly, painfully, very carefully, and laying them in rows." }, // Dec 13 2026 (review) (the left is the bandaged hand, two lines up)
         { s: 'shinjiro', f: 'neutral', t: "...For Aki. He can't hold chopsticks. Can't hold a spoon. Hands won't shut. Doctor says there's nothing wrong with 'em." },
         { s: 'shinjiro', f: 'sad', t: "So you make 'em small. Small enough to sit on an open hand. He can tip 'em in. Doesn't have to close anything. Did it all morning. He ate eleven. Said he wasn't hungry. Ate eleven." },
         { s: 'shinjiro', f: 'sad', t: "...Spent a whole winter feeding me, he did. Spoon by spoon, in that ward, while I couldn't. Told me so, after. Like it was nothing. Now I'm the one doing it. Backwards. Same guy." },
@@ -2138,7 +2138,7 @@
       { s: 'shinjiro', f: 'neutral', t: "...Two. This morning. Day eight. She said seven. Late. Like me." },
       { choose: [
         { t: "(Sit down. Look at them with him.)", notes: 3, then: [
-          { n: "She sat down beside him and put her chin on her fist too and looked at them, two crooked green things in a cardboard egg carton on a windowsill in January, and he didn't say anything, and nor did she, and after a while Ken came in for water and stopped in the doorway and looked at the two of them looking at an egg carton, and backed out without a word, and they heard him on the stairs telling Junpei, in a hushed voice, that something important was happening in the kitchen." }
+          { n: "She sat down beside him and put her chin on her fist too and looked at them, two crooked green things in a cardboard egg carton on a windowsill in January, and he didn't say anything, and nor did she, and after a while Ken came in for water and stopped in the doorway and looked at the two of them looking at an egg carton, and backed out without a word, and they heard him on the stairs telling somebody, in a hushed voice, that something important was happening in the kitchen." } // Dec 13 2026 (review) (afterMax can play after 2/18; Junpei can be gone)
         ] },
         { t: "The corner one's mine.", notes: 2, then: [
           { s: 'shinjiro', f: 'neutral', t: "...Yeah. Came up first. Course it did. Pushy." },
