@@ -378,7 +378,7 @@
     { s: 'fuuka', f: 'neutral', t: "...That's not on the test, the last part." },
     { s: 'haechan', f: 'neutral', t: "It's on mine." },
     { n: "Hyein was fanning herself with a clear file on the desk behind them, her bangs stuck to her forehead, and Junpei was lying with his face on the cool of the window glass and moaning softly about a world without air-conditioning, and that was when the door slid open and Yunjin put her head round it." },
-    { n: "Yunjin was in another class, down the hall, since the end of June, with the girls she'd come through with; she'd taken to the uniform like a coat she'd stolen off somebody's chair, the sleeves of her summer shirt rolled to the shoulder, her skirt the length of a dare, and the third-year floor had learned in about four days to get out of her way in the corridor. She looked round 3-F as if she were pricing it." },
+    { n: "Yunjin was in another class, down the hall, with the boarding-house girls since the end of June; she'd taken to the uniform like a coat she'd stolen off somebody's chair, the sleeves of her summer shirt rolled to the shoulder, her skirt the length of a dare, and the third-year floor had learned in about four days to get out of her way in the corridor. She looked round 3-F as if she were pricing it." }, // Dec 13 2026 (review) (Yunjin came through on 4/6, not with the girls on 6/26)
     { s: 'yunjin', f: 'neutral', t: "Sol. Lunch. There's a fan in our room that works. I'm stealing you." },
     { n: "Haechan didn't look up from the history book. He turned a page." },
     { s: 'haechan', f: 'neutral', t: "She's busy. She's quizzing me." },
@@ -647,7 +647,7 @@
     { n: "He'd been asleep since homeroom." },
     { n: "Not dozing. Gone. Head down on his folded arms on the desk behind hers, his face turned to the window, his blazer on, the collar up round his ears like a man asleep on a night bus, and he'd slept through the register, through maths, through the classics teacher's poem, through English, where the young teacher with the clip had looked at him for a long second with something almost tender and then picked on Junpei instead. Nobody had woken him. It had become a sort of rule in 3-F that nobody did, the way nobody rubbed out the hills on the board." },
     { n: "Everyone knew roughly why. Nobody knew exactly. The exchange students looked like this some mornings, a whole row of them, gray under the eyes, as if they'd all been up together doing something hard, and the class had decided it was jet lag or a cult or a very serious study group and stopped asking in October." },
-    { n: "Solar knew exactly. Last week the Well had opened onto a garden at low tide, and onto rooms from home with nobody in them, and he'd gone down with her two nights out of three and spent the third on the boarding house stairs till five in the morning, one step below a man who didn't sleep either." },
+    { n: "Solar knew exactly. Last week the Well had opened onto a garden at low tide, and onto rooms from home with nobody in them, and he'd gone down with her two nights out of three and spent the third on the dorm stairs till five in the morning, one step below a man who didn't sleep either." }, // Dec 13 2026 (review) (the fathers live at the dorm from 10/26)
     { n: "The lunch bell went. He didn't move." },
     { s: 'hyein', f: 'sad', t: "...Should we wake him? He's going to miss lunch. He's going to be so mad he missed lunch." },
     { s: 'minji', f: 'neutral', t: "He's going to be mad if we wake him. Pick a mad." },
