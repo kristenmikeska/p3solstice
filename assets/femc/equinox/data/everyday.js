@@ -38,7 +38,7 @@
 
   add('eqx-life-koromogae-summer', { slot: 'early', after: '6/1', until: '6/5', schoolOnly: true, time: 'Early Morning',
     place: "Iwatodai Dorm · Solar's Room", bg: 'eqx-solar-dormroom-day', music: 'school', scene: [
-    N("The first of June, and the uniform change. The summer blouse had been hanging on the back of her door in its dry-cleaning plastic since Sunday, short sleeves, the ribbon, no blazer, and when she put it on the whole of her felt about three kilos lighter and a little underdressed, like she'd left the house without her keys."),
+    N("June, and the uniform change. The summer blouse had been hanging on the back of her door in its dry-cleaning plastic since Sunday, short sleeves, the ribbon, no blazer, and when she put it on the whole of her felt about three kilos lighter and a little underdressed, like she'd left the house without her keys."), // Dec 13 2026 (review) (plays 6/1-6/5)
     N("She moved the small gold Kirijo pin from the blazer lapel to the blouse collar. It took three tries. The clasp was stiff. In the mirror the girl in white short sleeves looked younger than she felt, which was most days, and also like someone who had a summer coming, which she hadn't decided about yet."),
     N("Downstairs the whole house was in white, everyone looking at everyone else's arms like they'd never seen arms, and somebody had already got soy sauce down the front of theirs."),
     H('happy', "Look at you. Elbows. I forgot you had elbows."),
@@ -108,7 +108,7 @@
   add('eqx-life-august', { slot: 'after', after: '7/26', until: '8/22', offOnly: true, time: 'Afternoon',
     place: 'Iwatodai Dorm · Lounge', bg: 'iwatodaidorm-livingroom-night-summer', music: 'tender', scene: [
     N("By two in the afternoon in August the dorm gave up. The air conditioning in the lounge made a noise like an argument and produced a breath of cool air about the width of a doormat, and the whole house lay down in it, on the floor, in a row, like fish on a slab, nobody talking."),
-    N("Solar lay on the end with her cheek on the cool part of the floorboards. Somebody had put a bowl of ice on the coffee table and it was melting audibly. A wind chime on the window frame moved, once, with nothing to move it, and nine heads turned, and then it was just the chime."),
+    N("Solar lay on the end with her cheek on the cool part of the floorboards. Somebody had put a bowl of ice on the coffee table and it was melting audibly. A wind chime on the window frame moved, once, with nothing to move it, and every head turned, and then it was just the chime."), // Dec 13 2026 (review) (head count: more than nine live at the dorm)
     N("Haechan was beside her with a cold can of something on his forehead, eyes shut."),
     H('neutral', "I'm not asleep. I'm conserving."),
     { choose: [
@@ -127,8 +127,8 @@
 
   add('eqx-life-homework', { slot: 'evening', after: '8/28', until: '8/31', offOnly: true, time: 'Evening',
     place: 'Iwatodai Dorm · Dining Room', bg: 'iwatodaidorm-diningroom-night', music: 'day', scene: [
-    N("The summer homework. Gekkoukan sent its third-years off in July with a workbook of practice problems, a reading log and an essay on *a person who changed my thinking*, and for six weeks the workbooks had sat in their rooms the way workbooks do, and on the last weekend of August they all came down to the dining table at once."),
-    N("Twelve people, one table, a single working eraser being passed round like contraband, and somebody keeping a list on the back of a takeout menu of who had copied whose maths. Solar sat at the corner with her essay and wrote the title and stopped."),
+    N("The summer homework. Gekkoukan sent its third-years off in July with a workbook of practice problems, a reading log and an essay on *a person who changed my thinking*, and for six weeks the workbooks had sat in their rooms the way workbooks do, and in the last days of August they all came down to the dining table at once."), // Dec 13 2026 (review) (plays 8/28-8/31, Sat to Tue)
+    N("Everybody at one table, a single working eraser being passed round like contraband, and somebody keeping a list on the back of a takeout menu of who had copied whose maths. Solar sat at the corner with her essay and wrote the title and stopped."), // Dec 13 2026 (review) (head count varies)
     N("*A person who changed my thinking.* She had too many and none of them existed here, or all of them were sitting round this table, depending on how you counted. She wrote about her grandmother, in the end, who was a grandmother in every life, and it came out true, and she got to the bottom of the page and found her eyes stinging and blamed the eraser dust."),
     { choose: [
       { t: "(Pass the eraser on.)", then: [

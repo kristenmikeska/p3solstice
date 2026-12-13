@@ -187,7 +187,7 @@
 
     { after: '7/22', title: '2: an empty flat', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
       { bg: 'eqx-station-steps-night' },
-      { n: "Summer break had started, and the whole town had gone soft and slow with heat. Even at seven the steps were warm through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it sweating." },
+      { n: "The whole town had gone soft and slow with heat. Even at seven the steps were warm through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it sweating." }, // Dec 13 2026 (review) (rank 2 can play after summer break ends)
       { n: "She bought two. Cold barley tea. She came up the steps with her eyes on her shoes, past the music, turned, sat; and then, without looking, she reached back over her own shoulder and set the second can on the top step, beside where the sound was coming from, the way you'd put a saucer of milk out for something that didn't like to be watched eating." },
       { s: 'solar', f: 'happy', t: "Hanne. That one's yours." },
       { n: "The music went on to the end of the phrase. Then it stopped. A pause. And then, behind her, small and ordinary and so surprising that she nearly turned round after all, the crack and hiss of a ring-pull." },
@@ -249,7 +249,7 @@
       { n: "She went up as far as the step below the landing and sat, and the coat didn't move." },
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "No note. No music. A paper, after a long time, pushed along the landing until its corner touched her hand." },
-      { n: "*It's August. Do you know what happened in August. Last year. Not here. There.*" },
+      { n: "*Do you know what happened in August. Last year. Not here. There.*" }, // Dec 13 2026 (review) (rank 3 can play in September or later)
       { n: "She knew. Everyone in the dorm who'd been there knew. The Last Train. The night of the sixth, last summer, when the trains had kept running in the green and taken the people nobody held, one carriage at a time." }, // Dec 12 2026 (review) (the Last Train was 8/6 of the Solstice year: last year)
       { n: "*I was on the platform for the eight-fourteen. It came at midnight instead. I got on because it was the train I always got on. Nobody said wait. There wasn't anybody there to say it.*" },
       { n: "*I've thought about it every day for a year. Not the train. The platform. All the people standing on it not saying wait.*" },
@@ -438,7 +438,7 @@
 
     { after: '9/28', title: '6: turning round', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'rain', scene: [
       { bg: 'eqx-station-steps-overhang' },
-      { n: "It rained most of that week, and on the evening it stopped she went to the steps without deciding to, and Hanne was under the overhang at the side, where she'd been on Monday. Against the wall, out of the wet. The case standing beside her. Her knees up. Both hands in her lap, held together, the way you'd hold something you'd been asked to carry and weren't sure you were allowed to put down." },
+      { n: "It rained most of that week, and on the evening it stopped she went to the steps without deciding to, and Hanne was under the overhang at the side, where she'd been the day of the café. Against the wall, out of the wet. The case standing beside her. Her knees up. Both hands in her lap, held together, the way you'd hold something you'd been asked to carry and weren't sure you were allowed to put down." }, // Dec 13 2026 (review) (rank 6 can play weeks after Monday 9/27)
       { n: "Solar came up the steps and stopped on the second from the top, and her body began, out of habit, to turn round." },
       { n: "*Don't,* Hanne said. Out loud. Hoarse, and low, and very tired. *Don't. There's no point now. You've seen my face. In the café. Sit in front of me.*" },
       { n: "So she sat on the top step, facing her. Under the lamp. For the first time." },
@@ -464,7 +464,7 @@
         ] }
       ] },
       { ifFlag: 'eqx-hanne-promised', then: [
-        { n: "*You kept it,* Hanne said. *Your promise. Nobody came looking. I sat here all week watching for the red hair and the board, and nobody came.*" },
+        { n: "*You kept it,* Hanne said. *Your promise. Nobody came looking. I sat here every night watching for the red hair and the board, and nobody came.*" }, // Dec 13 2026 (review) (rank 6 can play weeks after the café)
         { s: 'solar', f: 'neutral', t: "I told Mitsuru I didn't know where you were. She knew I was lying. She let me." },
         { n: "*That's kind of her.* Hanne thought about it. *That's very kind of her. I'll remember that.*" }
       ], else: [
@@ -500,11 +500,11 @@
       { bg: 'eqx-station-steps-night' },
       { n: "Autumn now. Really autumn. The vending machine had changed over to hot drinks, red buttons instead of blue, and Solar bought two cans of milk tea that burned her palms through her sleeves, and Hanne held hers between her two good fingers and her two good thumbs and her face against the steam." },
       { ifFlag: 'dead.shinjiro', then: [
-        { n: "*Someone fell on Saturday,* Hanne said. Quietly, before anything else. *Off the rope. I felt it go. Like a string you've been tuning going slack under your thumb all at once.*" },
+        { n: "*Someone fell at the full moon,* Hanne said. Quietly, before anything else. *Off the rope. I felt it go. Like a string you've been tuning going slack under your thumb all at once.*" }, // Dec 13 2026 (review) (rank 7 can play weeks after Saturday 10/23)
         { n: "*I'm sorry. I don't know who. I only know that one of them was holding on to you, and now he isn't.*" },
         { n: "Solar didn't say who. She found she couldn't. Hanne didn't ask. She put her can down on the step, and moved, awkwardly, the case knocking, until her shoulder was against Solar's; and they sat like that, the two of them, and watched the steam go up off the tea, and neither of them drank it." }
       ], else: [
-        { n: "*Saturday the rope went tight,* Hanne said, before anything else. *All at once. Like a string coming up to pitch. Somebody held on to somebody. I felt it from here. I nearly dropped my bow.*" },
+        { n: "*At the full moon the rope went tight,* Hanne said, before anything else. *All at once. Like a string coming up to pitch. Somebody held on to somebody. I felt it from here. I nearly dropped my bow.*" }, // Dec 13 2026 (review) (rank 7 can play weeks after Saturday 10/23)
         { n: "Solar thought of the steps at the bottom of the Road Home, and her father falling behind, and a hand in a coat sleeve closing on the back of his collar. She didn't say who. Hanne didn't ask. She only smiled, a little, at the steam." }
       ] },
       { n: "Then Hanne said, *Will you tell me what you remember? Of me. From before. I'd like to know what I looked like from the outside.*" },
@@ -515,7 +515,7 @@
       { choose: [
         { t: "I'm sorry I was two of them.", notes: 3, then: [
           { n: "*You were two of forty thousand,* Hanne said. *And then you were the one who came back. That's not the same as being two.*" },
-          { n: "*Besides.* She looked at her. *You came back. Most people don't get to come back to a step. You came back to this one every week since July. I counted those too.*" },
+          { n: "*Besides.* She looked at her. *You came back. Most people don't get to come back to a step. You came back to this one again and again. I counted those too.*" }, // Dec 13 2026 (review) (she can be found as late as 9/22; visits vary)
           { s: 'solar', f: 'neutral', t: "How many?" },
           { n: "*Enough,* Hanne said. *Enough to stop counting.*" }
         ] },
@@ -557,7 +557,7 @@
       { n: "*I keep dropping it,* she said, round the cloth. *At the tree I nearly dropped it. If I drop it, it goes wide again. All at once. I can't hold the bow, so the bow will have to hold me.*" },
       { ifFlag: 'dead.aigis', then: [
         { n: "She took the cloth out of her mouth. *I held the tree,* she said. *I couldn't hold the water too. I tried. I heard her go. I'm sorry. I'm so sorry. I only had one note.*" },
-        { n: "Solar sat down beside her. She didn't say it wasn't her fault. Everyone had been saying that to everyone for a week, and it didn't help anybody, and Hanne would have known it for what it was." }
+        { n: "Solar sat down beside her. She didn't say it wasn't her fault. Everyone had been saying that to everyone since the tree, and it didn't help anybody, and Hanne would have known it for what it was." } // Dec 13 2026 (review) (rank 8 can play in December)
       ], else: [
         { n: "*You came back up,* she said. *All of you. I counted you through the water. I held the note till I'd counted everyone.*" }
       ] },
@@ -581,7 +581,7 @@
       { cg: null },
       { choose: [
         { t: "(Tell her about the door.)", notes: 3, then: [
-          { n: "She told her. The door Elizabeth had held on the sixth of March so Hanne could go home; held, and never let go of, because nobody had ever told her how; the finger's width it had stayed open, for a year and a half. And what had come through." },
+          { n: "She told her. The door Elizabeth had held on the sixth of March so Hanne could go home; held, and never let go of, because nobody had ever told her how; the finger's width it had stayed open, ever since. And what had come through." }, // Dec 13 2026 (review) (3/6 last year to now is under a year)
           { n: "Hanne listened without stopping the note. When it ran out of bow she drew another." },
           { n: "*I know,* she said at last. *I've always known it was my door. I could feel it at my back, every night, open, the way you feel a window open behind you in a cold room. I just didn't know whose hand was on the other side.*" },
           { n: "*She held it for me. Nobody's ever held anything for me. And look what it let in.*" },
@@ -602,14 +602,14 @@
     { after: '1/8', title: '9: the knock', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
       { bg: 'eqx-station-steps-winter' },
       // BG: eqx-station-steps-winter — the steps of Iwatodai station on a winter night, a thin crust of old snow along the edges, the lamp over the top step haloed in the cold, an empty vending machine glowing at the bottom.
-      { n: "January. The new year had come in with three mothers tying fortunes to one branch, and the holidays had gone quiet and gray, and there was snow along the edges of the station steps, old snow, gone hard and dirty where nobody swept." },
+      { n: "The new year had come in with three mothers tying fortunes to one branch, and the holidays had gone quiet and gray, and there was snow along the edges of the station steps, old snow, gone hard and dirty where nobody swept." }, // Dec 13 2026 (review) (rank 9 can play in February)
       { n: "Hanne was on the top step. She hadn't been there all through the holidays; Solar had gone up every night and found the step empty and the lamp buzzing over nothing. Now she was back, in the blue coat, with the case, not playing. Just sitting." },
       { ifEvent: 'eqx-held-door', then: [
         { n: "*I heard,* she said, before Solar could sit. *About the brother. Theodore. The one who minded things.*" },
         { n: "Her voice was very flat. *It was my door, Solar. He was holding it. It came through my door and he was standing in front of it, because that's what they're for, he said that to you, didn't he, she told me he said that. And it came through.*" },
         { n: "*I sat on a train for nine days. Up and down the line. I didn't get off. I thought if I got off I'd have to go somewhere, and everywhere I could go is somewhere I let it into.*" }
       ] },
-      { n: "Solar sat down on the step beside her. Not below. Beside. She'd stopped sitting below in October." },
+      { n: "Solar sat down on the step beside her. Not below. Beside. She'd stopped sitting below in the autumn." }, // Dec 13 2026 (review) (rank 6 can play in late September)
       { choose: [
         { t: "It wasn't you who came through the door.", notes: 3, then: [
           { n: "*No,* Hanne said. *I only opened it.*" },
@@ -641,7 +641,7 @@
         { t: "I've decided. Same step, same time. I'm going to keep coming.", notes: 3, then: [
           { n: "Hanne didn't say anything. Her face did a slow, difficult thing, like ice on a pond in the morning, a crack running across it." },
           { n: "*You didn't take any time,* she said. *You didn't even think about it.*" },
-          { s: 'solar', f: 'neutral', t: "I thought about it in October. On the step. When you said I'd have turned round." }
+          { s: 'solar', f: 'neutral', t: "I thought about it in the autumn. On the step. When you said I'd have turned round." } // Dec 13 2026 (review) (rank 6 can play in late September)
         ] },
         { t: "Your mother sang it. The song. It was hers first.", notes: 3, then: [
           { n: "Hanne turned and stared at her." },
@@ -651,7 +651,7 @@
         ] }
       ] },
       { n: "They sat until the last train. When it came, Hanne stood, and stopped; and then, instead of going down into the street, she reached into the coat and took out a folded paper, very small, worn soft at the folds, and put it into Solar's hand." },
-      { n: "Solar knew it before she unfolded it. The music paper from September. *Will you* and a gap, and the little gray dot where the pencil had stopped on the *u*." },
+      { n: "Solar knew it before she unfolded it. The music paper. *Will you* and a gap, and the little gray dot where the pencil had stopped on the *u*." }, // Dec 13 2026 (review) (rank 5 can play in October on a late find)
       { n: "*I kept it,* Hanne said. *I never finished it. I never will. I wanted you to have the part where I didn't.*" }
     ] },
 
@@ -660,12 +660,12 @@
       { ifFlag: 'dead.junpei', then: [
         { n: "The day after the rope, everything was too loud and too quiet at once. The dorm had a cap on the back of a chair that nobody would touch. Solar couldn't be in it. She went to the steps at seven because there was nowhere else in Iwatodai that didn't have somebody's absence in it, and she wanted, very badly, to sit next to someone who'd been nobody's for a long time and had lived." }
       ], else: [
-        { n: "The day after the rope, the whole household slept until noon and woke up hungry and stupid and alive, and Junpei made eggs for nineteen people badly and everyone ate them. In the evening Solar went to the steps, because she'd been going to the steps since July, and because she wanted to tell somebody who'd understand what it was to hold a strand and feel it go soft, and not let go." }
+        { n: "The day after the rope, the whole household slept until noon and woke up hungry and stupid and alive, and Junpei made eggs for everybody badly and everyone ate them. In the evening Solar went to the steps, because she'd been going to the steps since the summer, and because she wanted to tell somebody who'd understand what it was to hold a strand and feel it go soft, and not let go." } // Dec 13 2026 (review) (head count varies by route; she can be found as late as 9/22)
       ] },
       { n: "Hanne wasn't alone." },
       { n: "Solar stopped at the bottom of the steps with the two cans of milk tea in her hands and stood there in the cold and stared." },
       { n: "Akihiko was on the third step down, in his running jacket, with his stopwatch round his neck on its cord, sitting with his elbows on his knees the way he sat on the pier. Mitsuru was two steps above him, in her good coat, very upright, with her gloves in her lap. Elizabeth stood by the rail with her hands folded, in her black coat, buttoned to the throat the same as Hanne's. Hanni was sitting right up beside Hanne on the top step with a blanket from the dorm round both of their shoulders, the dorm's, the green one from the lounge couch, talking. Haechan was at the very bottom, on the last step, with his hood up, and he looked up at Solar as she came and lifted one hand off his knee and didn't say anything." },
-      { n: "She hadn't told any of them. She'd promised, in September. She'd kept it." },
+      { n: "She hadn't told any of them where to find her. Not in September, not since." }, // Dec 13 2026 (review) (on eqx-hanne-reported she told Mitsuru, and never promised)
       { s: 'akihiko', f: 'neutral', t: "I run past here. I've been running past here since August. You think I didn't see you on that step every week?" },
       { s: 'akihiko', f: 'earnest', t: "I never came up. It wasn't mine. Tonight I wanted to. So I did." },
       { s: 'mitsuru', f: 'neutral', t: "Akihiko told me in October where you went. I told him I didn't want to know. That was a lie; I wanted very much to know. But you'd been asked not to bring us, and you didn't, and that was yours to keep." },
@@ -683,7 +683,7 @@
           { s: 'solar', f: 'happy', t: "You don't have to do anything. That's the whole thing." }
         ] },
         { t: "(Stay where you are. Let it be theirs.)", notes: 3, then: [
-          { n: "She stayed on the step by Haechan. It wasn't hers, tonight. It had been hers since July, and tonight it wasn't, and that was exactly right." },
+          { n: "She stayed on the step by Haechan. It wasn't hers, tonight. It had been hers since the summer, and tonight it wasn't, and that was exactly right." }, // Dec 13 2026 (review) (she can be found as late as 9/22)
           { n: "Up at the top, under the green blanket, Hanne looked down past all of them and found her; and Solar lifted her can of tea, a little, the way you'd lift a glass. Hanne laughed. Out loud, on the steps, in front of everybody." }
         ] },
         { t: "Hanne. Look how many.", notes: 3, then: [
@@ -692,21 +692,21 @@
           { n: "*That's not many,* she said, and her voice went. *That's not many at all. Why does it feel like so many.*" }
         ] }
       ] },
-      { n: "Nobody made a speech. Nobody said anything about the year or the rope or the field or Saturday. Mitsuru asked about the viola, and Hanne told her what it was made of, the woods, the age, the maker's label inside the f-hole that you could just read with a torch. Akihiko asked whether four fingers was enough to keep the bow up, and Hanne lifted her right wrist and showed him the blue strip, and he looked at the knot and said *that's a hand-wrap knot*, and looked at Solar, and Solar looked at the street." },
+      { n: "Nobody made a speech. Nobody said anything about the year or the rope or the field. Mitsuru asked about the viola, and Hanne told her what it was made of, the woods, the age, the maker's label inside the f-hole that you could just read with a torch. Akihiko asked whether four fingers was enough to keep the bow up, and Hanne lifted her right wrist and showed him the blue strip, and he looked at the knot and said *that's a hand-wrap knot*, and looked at Solar, and Solar looked at the street." }, // Dec 13 2026 (review) (the rope was Friday; rank 10 can play later)
       { n: "Elizabeth asked, very formally, if she might hear something. Anything. Hanne said she only really played one note now. Elizabeth said that one note would do beautifully." },
       { n: "So Hanne took the viola out. Hanni held the case. And Hanne showed them the strings first, one by one, because Elizabeth had never seen one up close and wanted to know their names; low to high, and the last one, the highest, the thin bright one that caught the lamp." },
       { n: "*That one cuts,* she said, and ran her good thumb along it, lightly, not pressing. *When you're learning. It's the one that cuts your fingers. You get calluses for it first.*" },
       { n: "Then she played. One note. Long. Low. Held. Steady." },
       // CG: eqx-held — the steps of Iwatodai station on a cold February night under one haloed lamp: Hanne on the top step in her blue coat with a green blanket round her shoulders, a viola under her chin and the bow tied to her wrist with a strip of blue cloth; Hanni beside her under the same blanket; below them on the steps Mitsuru, Akihiko, Solar and Haechan, sitting close together; Elizabeth standing at the rail; nobody looking at the camera.
       { cg: 'eqx-held' },
-      { n: "Six people sat on the station steps in the cold and listened to it, and the evening crowd came up out of the stairwell and parted round them, the way it always had; and then, one by one, some of them didn't. A woman with shopping stopped at the bottom and stood for the length of the note. A boy in a Gekkoukan blazer. The man from the konbini by the ramp, in his apron, with his arms folded. Nobody had asked them either." },
+      { n: "Six people on the station steps in the cold listened to it, and the evening crowd came up out of the stairwell and parted round them, the way it always had; and then, one by one, some of them didn't. A woman with shopping stopped at the bottom and stood for the length of the note. A boy in a Gekkoukan blazer. The man from the konbini by the ramp, in his apron, with his arms folded. Nobody had asked them either." }, // Dec 13 2026 (review) (Elizabeth stands at the rail)
       { n: "When the note ended Hanne lowered the bow on its blue strip and looked at all of them; at the step full of people, and the people at the bottom of it, and the lamp, and the street." },
       { n: "*So this is what it's like,* she said." },
       { n: "She didn't say what. She didn't need to. Hanni's arm was round her under the blanket, and Mitsuru had put one gloved hand flat on the step beside her shoe, and Akihiko's shoulder was against her knee, and Elizabeth at the rail had taken off one glove, the first time Solar had ever seen her hand bare, and laid it very lightly on the top of Hanne's head, the way you'd bless someone, or check them for a fever." },
       { n: "Every one of them was holding on to some part of her. Nobody had planned it. Nobody had asked." },
       { flag: 'eqx-hanne-held' },
       { cg: null },
-      { n: "Later, when the others had gone home in twos, the way they still did out of habit, Solar stayed. She sat on the step below the top one, facing the street, the way she had in July, and Hanne sat on the top step behind her with the blanket round her and her free foot against Solar's back through her coat." },
+      { n: "Later, when the others had gone home in twos, the way they still did out of habit, Solar stayed. She sat on the step below the top one, facing the street, the way she had the first night, and Hanne sat on the top step behind her with the blanket round her and her free foot against Solar's back through her coat." }, // Dec 13 2026 (review) (she can be found as late as 9/22)
       { n: "*I'm glad you walked past me twice,* Hanne said. *Otherwise you wouldn't have known which step to come back to.*" },
       { choose: [
         { t: "Hanne.", notes: 3, then: [{ n: "The foot against her back pressed, once. Then the note: up, and held, and held." }] },

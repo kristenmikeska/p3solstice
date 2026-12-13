@@ -505,7 +505,7 @@
     { id: 'eqhp-up-stairs', after: '9/26', until: '11/21', kind: 'dorm', place: 'Iwatodai Dorm · Stairs', time: 'Late Night', music: 'tender', bg: 'iwatodaidorm-stairs-night', events: ['eqx-equinox'],
       scene: door("There was somebody sitting on the stairs between the second floor and the third, in the dark, with their phone screen lighting their face from underneath. She knew the shape of him from the top of the flight.",
         [
-          { n: "He was reading the Lee house group chat. Not writing in it. Reading it, scrolling up, all the way back to August, to the messages that had stopped." },
+          { n: "He was reading the Lee house group chat. Not writing in it. Reading it, scrolling up, all the way back to September, to the messages that had stopped." }, // Dec 13 2026 (review) (Miseon's texts stopped when she was taken on 9/23)
           { s: 'haechan', f: 'sad', t: "Eomma's last one's from before. *Did you eat.* I used to think that was the least she could say. It was the most." },
           { s: 'haechan', f: 'neutral', t: "...I'm fine. I'm reading. You can sit. You don't have to." },
           { choose: [

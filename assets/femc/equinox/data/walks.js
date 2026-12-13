@@ -159,15 +159,15 @@
 
   walk('eqx-walk-jaehyun', 'jaehyun', { place: 'Naganaki Shrine', time: 'Evening', bg: 'naganaki-shrine-night', scene: [
     { n: "Jaehyun walked her down the shrine steps, all of them, counting under his breath, and then down the street past the shuttered shops. He walked like someone who'd been waiting on steps all afternoon and was glad, finally, to be going somewhere." },
-    { s: 'jaehyun', f: 'neutral', t: "Seventy-two steps. I count them every time. It was seventy-two yesterday." },
-    { s: 'jaehyun', f: 'serious', t: "If it's ever seventy-three, I'm not going down them. I'm telling you now so you know." },
+    { s: 'jaehyun', f: 'neutral', t: "A hundred and twelve steps. I count them every time. It was a hundred and twelve yesterday." }, // Dec 13 2026 (review) (his link and contacts: the Naganaki steps are 112)
+    { s: 'jaehyun', f: 'serious', t: "If it's ever a hundred and thirteen again, I'm not going down them. I'm telling you now so you know." }, // Dec 13 2026 (review) (112; his rank 2 already counted 113 once)
     { choose: [
       { t: "Then I'll count with you. Every time.", then: [
         { s: 'jaehyun', f: 'happy', t: "Two people counting. Much better. If we disagree we'll know something's up." },
         { bond: { jaehyun: 1 } }
       ] },
-      { t: "(Count them back up in your head, and get seventy-two.)", then: [
-        { n: "Seventy-two. She told him. He let out a breath and laughed at himself and bought them both a can of hot coffee from the machine at the bottom, and they drank it walking." },
+      { t: "(Count them back up in your head, and get a hundred and twelve.)", then: [ // Dec 13 2026 (review) (112 steps)
+        { n: "A hundred and twelve. She told him. He let out a breath and laughed at himself and bought them both a can of hot coffee from the machine at the bottom, and they drank it walking." }, // Dec 13 2026 (review) (112 steps)
         { bond: { jaehyun: 1 } }
       ] }
     ] }

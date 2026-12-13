@@ -131,7 +131,7 @@
       walk: d => [N(`Akihiko had his hood up and one earbud in and a carton of milk in his hand, mid-run, and he stopped dead like he’d hit the end of a lap.`),
         d === 'haechan' ? T('akihiko', 'competitive', 'Haechan. Round two, then.') : T('akihiko', 'surprised', 'Huh. Didn’t know you liked this place.')],
       sit: (d, open) => (open ? [T('akihiko', 'competitive', 'Mind if I sit? Kidding. Mostly.'), N(`He sat. He shook ${NAME[d]}’s hand like it was the bell for round one and grinned the whole time, all teeth.`)]
-        : [T('akihiko', 'serious', 'Good to meet you. Properly.'), N(`He shook ${NAME[d]}’s hand like it was the bell for round one, and sat, and drank his milk, and didn’t look at Solar once, which for Akihiko took training.`)]),
+        : [T('akihiko', 'serious', 'Mind if I sit. I’ll be good.'), N(`He shook ${NAME[d]}’s hand like it was the bell for round one, and sat, and drank his milk, and didn’t look at Solar once, which for Akihiko took training.`)]), // Dec 13 2026 (review) (he lives or trains with every date; not a stranger's greeting)
       wave: (d, open) => (open ? [T('akihiko', 'competitive', 'Rematch for your time this weekend. Fair’s fair.')]
         : [N(`He lifted the carton an inch, which was a wave, and went back out into the evening at a pace that was not his warm-down pace.`)]),
       hold: (d, open) => (open ? [N(`Akihiko clocked their hands and grinned, the grin he wore at the start of a spar.`), T('akihiko', 'competitive', 'Noted. I train harder than him.')]
@@ -175,7 +175,7 @@
       walk: () => [N(`Jungwon had a stack of council folders against his chest and was walking fast, the way he walked when he’d stayed too late, and he stopped so neatly that the girl behind him nearly walked into his back.`),
         T('jungwon', 'surprised', 'Oh. Hi.')],
       sit: (d, open) => (open ? [T('jungwon', 'happy', 'Hi. Have fun. Tell me about it later? With details. I’m making a list.')]
-        : [T('jungwon', 'neutral', 'It’s good to meet you. Properly.'), N(`He sat down on the very edge of the seat like he’d been called to the principal’s office, folders on his knees, and asked ${NAME[d]} three polite questions in a row.`)]),
+        : [T('jungwon', 'neutral', 'Hello. I’ll only stay a minute.'), N(`He sat down on the very edge of the seat like he’d been called to the principal’s office, folders on his knees, and asked ${NAME[d]} three polite questions in a row.`)]), // Dec 13 2026 (review) (he has known every date for years; not a stranger's greeting)
       wave: (d, open) => (open ? [N(`He waved back with the folders, which was a mistake, and caught two of them, and laughed at himself, and went.`)]
         : [T('jungwon', 'neutral', 'No, it’s fine. I was just leaving. I was always just leaving.')]),
       hold: (d, open) => (open ? [T('jungwon', 'happy', 'That’s fine. I’m noting it. For the minutes.')]
@@ -235,7 +235,7 @@
       opener: `Minji filmed the whole afternoon and never once turned the camera on her, which Solar didn’t notice until the end, and then couldn’t stop noticing.`,
       thaw: ['i filmed the sea for an hour today and it was boring without you in it', 'that’s the nicest thing i’ve said all week. don’t make it weird'],
       thawReply: [{ t: 'too late. it’s weird', then: [{ from: 'minji', t: 'ok GOOD' }] }, { t: '(Send her a picture of the sea.)', silent: true, then: [{ from: 'minji', t: 'wrong. there’s no you in it. try again' }] }],
-      talk: () => [N(`Minji turned the camera off. Not down; off, the little red light going out, which in all the months Solar had known her she had never once seen her do on purpose.`),
+      talk: () => [N(`Minji turned the camera off. Not down; off, the little red light going out, which in all the time Solar had known her she had never once seen her do on purpose.`), // Dec 13 2026 (review) (Solar has known Minji for years, in Syracuse)
         T('minji', 'serious', 'Okay. So when I film you, I’m filming all of it.'),
         T('minji', 'neutral', '…I’d rather have all of it. Even the bits I’m not in.'),
         N(`Then she turned it back on and pointed it at Solar’s face, very close, and said *say that again for the record*, and Solar laughed, which was what it was for.`)]

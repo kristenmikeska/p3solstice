@@ -191,7 +191,7 @@
       [
         { n: "Yunjin was at the sink scrubbing her hands with the nail brush, both palms, hard, under water too hot to stand. The water ran off them faintly red. Not blood. Something gritty and fine, like brick dust, that wouldn't come out of the lines of her hands." },
         { s: 'yunjin', f: 'sad', t: "It doesn't come off. I've been doing this twenty minutes. It doesn't come off, Sol." },
-        { n: "Through the wall the mothers' lamp was on in the dining room. Somebody in there turned a page." },
+        { n: "Through the wall a lamp was on in the dining room. Somebody in there turned a page." }, // Dec 13 2026 (review) (plays from 12/23; the mothers' table is nightly from 1/2)
         { choose: [
           { t: "(Turn the tap off and dry her hands in a towel, gently.)", notes: 1, then: [
             { n: "She let Solar do it. Her hands were raw and shaking and the red was still in every line of them, and Solar held them in the towel and didn't look at the red, only at her." },
@@ -307,7 +307,7 @@
       "The dining room lamp was on. Yukari's pink pen was going steadily, and every so often it stopped, and there was the sound of a page being torn out.",
       [
         { n: "She had a writing pad and a pile of crumpled pages beside her elbow and her hair tied up in the way that meant business. The top of the page said *Mom,* and then nothing, and then a lot of crossing out." },
-        { s: 'yukari', f: 'sad', t: "Your parents came. All six of them came through a *door,* Sol, and they're sitting at a boarding house eating rice, and mine is somewhere in Tokyo not knowing any of this is happening. And I'm glad. I'm *glad.* She's safe. I just..." },
+        { s: 'yukari', f: 'sad', t: "Your parents came. All six of them came through a *door,* Sol, and they're here, in this town, and mine is somewhere in Tokyo not knowing any of this is happening. And I'm glad. I'm *glad.* She's safe. I just..." }, // Dec 13 2026 (review) (plays from 9/25: the mothers are gone and the fathers leave the boarding house)
         { s: 'yukari', f: 'serious', t: "I'm writing to tell her I'm okay. Which I am. Which is a lie. Which is why I keep tearing it up." },
         { choose: [
           { t: "Then tell her you're not okay. And that you have people.", notes: 1, then: [
