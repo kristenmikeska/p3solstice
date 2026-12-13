@@ -10,13 +10,14 @@
 (() => {
   const card = t => ({ n: 'ENDING · ' + t });
   // The year's dead, in the order they died. `lead` opens the roll; the last line is the same on every ending.
-  const roll = lead => [
+  // // Dec 13 2026 (Kat's answers) (`early`: the bad ending leaves on 12/24, before January's dead and the rows)
+  const roll = (lead, early) => [
     { n: lead },
     { n: "Mr. Hata, in the bed by the window. Mr. Tanabe, at his little table. Nozomi, at the long one. Three men on a bridge, whose names Mitsuru said out loud in December so that somebody had: Ishida, Kubo, Sakai." }, // Dec 12 2026 (review) (order of death: Edogawa (12/9) moved after Shinjiro and Aigis)
     { ifFlag: 'dead.shinjiro', then: [{ n: "Shinjiro, on the steps, in October, with his coat open, asking whether she'd eaten." }] },
     { ifFlag: 'dead.aigis', then: [{ n: "Aigis, in the water, in November, with her hand still closed on someone else's coat." }] },
     { n: "Mr. Edogawa, in the persimmon tree. Theodore, on the velvet, who held a door." }, // Dec 12 2026 (review) (order of death: Edogawa 12/9, then Theodore 12/21)
-    { n: "Bunkichi, in his temple coat, in January, waiting for a boy to come home." },
+    ...(early ? [] : [{ n: "Bunkichi, in his temple coat, in January, waiting for a boy to come home." }]), // Dec 13 2026 (Kat's answers) (not on the 12/24 bad ending)
     { ifFlag: 'eqx-iori-dead', then: [{ n: "Mr. Iori, shaved, his hair combed, three hundred and twenty days sober." }] },
     { ifFlag: 'dead.cherry', then: [{ n: "Cherry, in her apron, with one hand still shaped round a sleeve." }] },
     { ifFlag: 'dead.chaewon', then: [{ n: "Chaewon, counting." }] },
@@ -25,7 +26,8 @@
     { ifFlag: 'dead.eunchae', then: [{ n: "Eunchae, on a note." }] },
     { ifFlag: 'dead.mark', then: [{ n: "Mark, with his hands over keys, and a letter nobody opened." }] },
     { ifFlag: 'dead.junpei', then: [{ n: "Junpei, in February, who opened somebody's hand one finger at a time and fell with the piece of rope still in his." }] },
-    { n: "And the ones in the rows whose names nobody learned. The woman from the flower shop. The station grandmother. Everyone who'd said yes to supper. Every rice cake." }
+    early ? { n: "And the ones whose names nobody learned. The woman from the flower shop. The station grandmother. Everyone who'd said yes to supper. Every rice cake." } // Dec 13 2026 (Kat's answers) (no rows yet on 12/24)
+      : { n: "And the ones in the rows whose names nobody learned. The woman from the flower shop. The station grandmother. Everyone who'd said yes to supper. Every rice cake." }
   ];
   // Hanne, on every route but the true one: held, crippled, through a door of her own.
   const hanneHome = [
@@ -33,12 +35,12 @@
   ];
   // Elizabeth, on every route but the true one.
   const elizabethRoom = [
-    { n: "Elizabeth closed the doors behind them, one by one, as each of them went through. When the last of them was through, she went back to the Velvet Room, and stood in front of the last door, the one with the red line under it, and held it for exactly as long as it took to shut. Not a second longer. She'd decided that, she said, in February. She'd been practising." }
+    { n: "Elizabeth closed the doors behind them, one by one, as each of them went through. When the last of them was through, she went back to the Velvet Room, and stood in front of the last door, the one with the red line under it, and held it for exactly as long as it took to shut. Not a second longer. She'd decided that, she said, in February. She'd been practicing." } // Dec 13 2026 (Kat's answers) (American spelling)
   ];
   // The bottom of the Well at the end of the hour (every ending but the bad one).
   const lastHour = [
     { place: 'The Well · The Bottom', time: 'The Red Hour', bg: 'eq-well-8', music: 'tender' },
-    { n: "They came out of the field at the last minutes of the last Dark Hour, the living, with the doors standing open along its edge in a long line under the stars, each one a different shape, each one with a light under it of a different colour, gold and green and white, and one, at the very end, red." },
+    { n: "They came out of the field at the last minutes of the last Dark Hour, the living, with the doors standing open along its edge in a long line under the stars, each one a different shape, each one with a light under it of a different color, gold and green and white, and one, at the very end, red." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Nobody talked much. People found their own doors. They knew them by the light, and the smell, and the sound coming through: a radiator banging, a ship's horn, a dog barking at nothing." },
     { dark: true }
   ];
@@ -47,7 +49,11 @@
   const runners = [
     ...lastHour,
     ...roll("She went last. She stood at the edge of the field before her door and said their names, all of them, out loud, the way Mitsuru had in December, because somebody had to before she left."),
-    { n: "Then the others went. The Incheon people through a door that smelled of salt, Yunjin first, then Haechan's other half of himself, and the trio, and the Lees, Taejoon with one hand on Miseon's back below the seam, very lightly, the way she let him now. The Seoul people through a door with gym lights under it; Jungwon held it, and then Jihoon held it for him, which made Jungwon laugh. The Kims last of theirs, Mrs. Kim turning on the threshold to look at her with both hands over her mouth." },
+    { ifFlag: 'eqx-yunjin-staying', then: [ // Dec 13 2026 (Kat's answers) (Yunjin isn't first through the salt door when she's staying)
+      { n: "Then the others went. The Incheon people through a door that smelled of salt, Haechan's other half of himself first, and the trio, and the Lees, Taejoon with one hand on Miseon's back below the seam, very lightly, the way she let him now. The Seoul people through a door with gym lights under it; Jungwon held it, and then Jihoon held it for him, which made Jungwon laugh. The Kims last of theirs, Mrs. Kim turning on the threshold to look at her with both hands over her mouth." }
+    ], else: [
+      { n: "Then the others went. The Incheon people through a door that smelled of salt, Yunjin first, then Haechan's other half of himself, and the trio, and the Lees, Taejoon with one hand on Miseon's back below the seam, very lightly, the way she let him now. The Seoul people through a door with gym lights under it; Jungwon held it, and then Jihoon held it for him, which made Jungwon laugh. The Kims last of theirs, Mrs. Kim turning on the threshold to look at her with both hands over her mouth." }
+    ] },
     { ifFlag: 'eqx-yunjin-staying', then: [
       { n: "Not Yunjin. Yunjin stood back from the salt door and let it close, and went up the rope with S.E.E.S. instead, to the dorm, to the room at the end of the hall that somebody had to keep made up. She'd said yes in the summer to *stay where nobody dies*. She'd meant it. She held Solar's face in both hands at the foot of the rope and didn't say goodbye, and Solar didn't either, and it was the saddest thing that happened that night." }
     ] },
@@ -106,9 +112,11 @@
     { ifFlag: 'xmas-jungwon', then: [
       { n: "Later, at the breakfast table, Jungwon across from her, very upright, eating, two lives in one careful face. Under the table, without looking up from his rice, he put his hand flat on the floor between their feet. Near. That was all. Near." }
     ] },
-    { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 1 }, then: [
+    { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 4 }, then: [ // Dec 13 2026 (Kat's answers) (all four gone: none of them knows her; fewer: the ones who crossed remember)
       { n: "In Songdo, that afternoon, Yunjin went to the dance studio, the way she did on Thursdays. Her friends were warming up at the barre. They said *unnie, you're late*. They didn't know where she'd been. They didn't know where they'd been. They laughed at something on a phone, and Yunjin stood in the doorway and watched them laugh, alive, at a barre, not knowing, and then went and took her place at the end of the line." }
-    ] },
+    ], else: [{ ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 1 }, then: [
+      { n: "In Songdo, that afternoon, Yunjin went to the dance studio, the way she did on Thursdays. Her friends were warming up at the barre. They said *unnie, you're late*. Not all of them had been where she'd been; the ones who had looked up and held her eyes in the mirror a second too long, and said nothing. The ones who hadn't didn't know where they'd been. They laughed at something on a phone, and Yunjin stood in the doorway and watched them laugh, alive, at a barre, not knowing, and then went and took her place at the end of the line." }
+    ] }] },
     { n: "Somewhere very far away, in a dormitory by a bay, a room at the end of the girls' hall was kept made up. Its light came on at midnight, sometimes." },
     { n: "She knew how to be who they needed. She could do it perfectly. Some mornings, now, she sat on the seventh stair until the light came, and didn't." },
     card('before the tide')
@@ -118,7 +126,11 @@
   const hoax = [
     ...lastHour,
     ...roll("She said their names before she went. Jungwon held her hand while she did, and when her voice went, he said the next one for her, and then gave it back."),
-    { n: "Then the others went. The Syracuse people through the radiator door. The Incheon people through the salt door, Yunjin last, turning on the threshold with her hand held out flat to the space on her left." },
+    { ifFlag: 'eqx-yunjin-staying', then: [ // Dec 13 2026 (Kat's answers) (Yunjin said yes to staying: she goes up the rope)
+      { n: "Then the others went. The Syracuse people through the radiator door. The Incheon people through the salt door; not Yunjin, who stood back from it with her hand held out flat to the space on her left, and let it close, and went up the rope with S.E.E.S., to the room at the end of the hall that somebody had to keep made up." }
+    ], else: [
+      { n: "Then the others went. The Syracuse people through the radiator door. The Incheon people through the salt door, Yunjin last, turning on the threshold with her hand held out flat to the space on her left." }
+    ] },
     { n: "Haechan stood at the salt door with his hands in his pockets. He'd said, in the spring, that he wouldn't come looking. That had been the deal. He'd broken it once, coming down a rope in April. He looked at her now across the line of doors, and she saw him decide to keep it again; and this time she knew, absolutely, that he could have broken it, that he could come through any door he liked, now, two lives and all, and wasn't going to. Not because he couldn't. Because it was hers." },
     { s: 'haechan', f: 'neutral', t: "...Go on. Go be vice president of something." },
     { n: "He went through. He didn't look back. He'd never once looked back; it was the most him thing in any world." },
@@ -142,7 +154,7 @@
       { n: "She went out to the gate in her socks. He was there. He lived a block away. He'd been standing at the gate for an hour, his watch running, a list in his pocket he wasn't going to read. He didn't ask where she'd been. He'd been there." }
     ] },
     { ifFlag: 'dead.cherry', then: [{ n: "At school on Monday, Cherry came down the hall with her bag over one shoulder, laughing at something on her phone with Jihoon's crew. She passed Solar at the lockers and said *hey, VP* the way she always had at home, the way she'd said it before any of it, and kept walking." }] },
-    { ifCount: { of: ['dead.kazuha', 'dead.eunchae'], min: 1 }, then: [{ n: "In the music room at lunch, two girls from the year below were practising, and stopped when the vice president came in, and bowed, and waited politely for her to go." }] },
+    { ifCount: { of: ['dead.kazuha', 'dead.eunchae'], min: 2 }, then: [{ n: "In the music room at lunch, two girls from the year below were practicing, and stopped when the vice president came in, and bowed, and waited politely for her to go." }], else: [{ ifCount: { of: ['dead.kazuha', 'dead.eunchae'], min: 1 }, then: [{ n: "In the music room at lunch, a girl from the year below was practicing, and stopped when the vice president came in, and bowed, and waited politely for her to go." }] }] }, // Dec 13 2026 (Kat's answers) (two girls only if both died: the one who lived remembers)
     { n: "Somewhere very far away, in a dormitory by a bay, a room at the end of the girls' hall was kept made up." },
     { n: "Nobody had arranged any of it. She drove, the next week, for the first time, with her mother in the passenger seat gripping the door, nowhere in particular. Nowhere anybody needed her to be." },
     card('a life nobody arranged')
@@ -154,7 +166,12 @@
     ...roll("She said their names in the field. Everyone who was going stood and listened."),
     { n: "Then the doors. She went to every one of them. That was what staying meant this time: you stood at the door, and said goodbye, and the door was the one that closed." },
     { n: "The radiator door. Hanni and Hyein, who wouldn't let go of her until Jaehyun physically separated them, gently, a hand on each. Solji, who held her face in both hands at the threshold and didn't say *come home*. She'd stopped saying it. She said *eat*, and *sleep*, and *I'm so proud of you I can't see*, and then Jaesang took her through." },
-    { n: "The salt door. Taejoon, who looked at her for a long time and said nothing very loudly. Miseon, who let her hair down, there, on the step, the long pin out, and put it in Solar's hand. Yunjin." },
+    { n: "The salt door. Taejoon, who looked at her for a long time and said nothing very loudly. Miseon, who let her hair down, there, on the step, the long pin out, and put it in Solar's hand." }, // Dec 13 2026 (Kat's answers) (Yunjin at the salt door only if she's going)
+    { ifFlag: 'eqx-yunjin-staying', then: [
+      { n: "Not Yunjin. Yunjin stood beside her at the salt door and watched it close, with her hand held out flat to the space on her left, and Solar put hers in it." }
+    ], else: [
+      { n: "Yunjin." }
+    ] },
     { n: "The door with gym lights. Mrs. Kim, who gave her a car key. Mr. Kim, crying. The council. The crew." },
     { n: "Her parents. Three pairs of them. At three doors. She said goodbye to every one of them, at the door, with her own mouth, which she had never once in any life done before." },
     ...hanneHome,
@@ -208,7 +225,7 @@
     { n: "The sun and the moon. In one sky. Neither of them chasing the other." },
     { cg: null },
     { n: "Solar didn't have a Persona anymore. Neither did Haechan. She looked at her hands. Nothing. No veil, no gold, no light. Ordinary hands. He looked at his and laughed, once, out loud, like he'd put something heavy down." },
-    { n: "Everyone else kept theirs. S.E.E.S. had a world to go on looking after. But the Dark Hour went out of Iwatodai that night and never came back, red or green. Mitsuru stood in the courtyard at 12:01 and watched the town not change colour, and sat down on the edge of the well with her hand over her eyes." },
+    { n: "Everyone else kept theirs. S.E.E.S. had a world to go on looking after. But the Dark Hour went out of Iwatodai that night and never came back, red or green. Mitsuru stood in the courtyard at 12:01 and watched the town not change color, and sat down on the edge of the well with her hand over her eyes." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "At the very bottom of the rope, when they looked down for the last time, there was something tied to it. A ribbon. Pink. Small. Knotted to the last strand by someone with no time to do it properly. Nobody had seen it on the way down. Solar didn't untie it." },
     { n: "Elizabeth stood at the top of the rope with the book closed under her arm. She'd left the Velvet Room. She said so as if it were a small thing. She'd asked herself whether to stay there, she said, and she'd found that nobody was asking her anything, and she'd decided she would rather keep this door." },
     { s: 'elizabeth', f: 'happy', t: "It opens twice a year. On the equinoxes. One night each. I'll be here. Somebody has to keep it, and I find I'm rather good with doors, now. I've had the practice." },
@@ -231,7 +248,7 @@
   // ── Bad · it's only me ──
   const bad = [
     { place: 'The Oka Boarding House · The Long Table', time: 'Dusk', bg: 'eqx-oka-dining-room-redhour', music: 'eerie' },
-    ...roll("Before the door, there had been a roll. Names, said aloud, the way you say them at the end of a year. Nobody said them anymore. Nobody needed to."),
+    ...roll("Before the door, there had been a roll. Names, said aloud, the way you say them at the end of a year. Nobody said them anymore. Nobody needed to.", true), // Dec 13 2026 (Kat's answers) (the bad ending's roll stops at 12/24)
     // CG: eqx-every-place — a long dining table in a wooden house at an endless dusk, every place set, people of all ages sitting along it smiling with their eyes half closed, a woman in a white apron at the head with her gloved hands folded.
     { cg: 'eqx-every-place' },
     { n: "It was always dusk at the boarding house. That was the first thing she stopped noticing. The light lay long and gold through the shoji, an equinox light, day and night exactly the same length and neither of them ever ending, and the table was always set." },

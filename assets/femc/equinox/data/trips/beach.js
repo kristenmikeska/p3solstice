@@ -30,12 +30,12 @@
         akihiko: 'Akihiko times their laps with his waterproof watch and gives her notes. Very good notes.',
         junpei: 'Junpei loses his sunglasses in the first wave and spends the morning looking for them.', _: '' } },
       { n: 'The shallows', s: 'rock pools, crabs, the tide going out', bg: 'eqx-trip-beach-pools', ic: 1, who: ['fuuka', 'hanni', 'ken', 'koromaru'], lines: {
-        fuuka: 'Fuuka names every creature in the pools and then apologises to each one for the shadow she casts.',
+        fuuka: 'Fuuka names every creature in the pools and then apologizes to each one for the shadow she casts.', // Dec 13 2026 (Kat's answers) (American spelling)
         hanni: 'Hanni finds a crab, names it, and makes Solar swear to visit it again before they leave.',
         ken: 'Ken finds a starfish and holds it so carefully it’s like he’s holding someone’s hand.',
         koromaru: 'Koromaru digs a hole the size of Koromaru and sits in it, very pleased, for an hour.', _: '' } },
       { n: 'The beach house', s: 'shade, shaved ice, a fan', bg: 'eqx-trip-beach-beachhouse', ic: 2, cg: { n: 'eqx-trip-beach-beachhouse-cg', who: ['hyein', 'yunjin', 'jihoon'] }, who: ['hyein', 'yunjin', 'jihoon'], m: 'happy', lines: {
-        hyein: 'Hyein orders shaved ice in a flavour that isn’t on the menu, and somehow gets it.',
+        hyein: 'Hyein orders shaved ice in a flavor that isn’t on the menu, and somehow gets it.', // Dec 13 2026 (Kat's answers) (American spelling)
         yunjin: 'Yunjin finds the beach house karaoke machine. The beach house regrets having one.',
         jihoon: 'Jihoon reads in the shade, and every time she looks over he’s on the same page.', _: '' } }] },
     { k: 'Afternoon', q: 'The hottest part of the day.', places: [
@@ -299,7 +299,7 @@
         [T.cgLine(null), () => { if (mel) { mel.el.classList.remove('split'); mel.set(4); } },
           { t: '(Solar takes the first slice off the plate.) Winner eats first. That’s the rule. I just made it.' },
           () => { if (mel) mel.set(5); }]) : [
-        { who: T.came('haechan') ? 'haechan' : 'junpei', m: T.came('haechan') ? 'smirk' : 'happy', stand: { id: T.came('haechan') ? 'haechan' : 'junpei', m: 'happy' }, t: 'In your defence, the sand looked a lot like a watermelon.' },
+        { who: T.came('haechan') ? 'haechan' : 'junpei', m: T.came('haechan') ? 'smirk' : 'happy', stand: { id: T.came('haechan') ? 'haechan' : 'junpei', m: 'happy' }, t: 'In your defense, the sand looked a lot like a watermelon.' }, // Dec 13 2026 (Kat's answers) (American spelling)
         { who: 'yukari', m: 'happy', stand: { id: 'yukari', m: 'happy' }, t: 'My turn! Spin me harder than her!' }, { stand: null }];
       T.scene(F, L, () => { hud.remove(); bar.remove(); done({ won, grade: won ? 'A' : 'B' }); });
     }

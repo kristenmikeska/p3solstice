@@ -56,7 +56,7 @@
    New art (comments in place): BG eqx-guesthouse-linen-cupboard, eqx-guesthouse-darkroom (in, art batch 224);
    BG paulownia-photo-counter reused from danielle.js; CG eqx-thirty-seven, eqx-in-between, eqx-ninety-seconds.
    [INVENTED] (Nov 26): the one-hour photo man (danielle.js) sells Minji a secondhand film camera for ¥3,000 with three rolls
-   (colour, black-and-white, colour; the last colour film he has); the linen cupboard under the guesthouse stairs is the
+   (color, black-and-white, color; the last color film he has); the linen cupboard under the guesthouse stairs is the // Dec 13 2026 (Kat's answers) (American spelling)
    only dark room in the building; the first roll prints 37 frames; prints come out faint where no one in frame is looking
    at the person (Mr. Kim and his ramen cup, sharp once Mrs. Kim looks); the guesthouse's unused ground-floor bathroom
    becomes her darkroom with the photo man's lent safelight, trays and enlarger; Minji's last video this year is the
@@ -480,7 +480,7 @@
       ] },
       { n: "The rain reached the breakwater. The line of it came over the last of the flat water and Minji leaned in to the viewfinder, very still, to get the moment it hit the wall; and it hit, a long hiss down the whole length of the sea wall at once, and both of them got wet, and Minji didn't move until the shot was done." },
       { ifChoice: { 'asks.minji': 'yes' }, then: [
-        { n: "After, under the shelter by the vending machines with water running off the roof in a sheet, she showed Solar the file. She'd been doing it. Every day since the roof. One second. Sixteen of them now, in a row on the little screen, sixteen days of Solar." },
+        { n: "After, under the shelter by the vending machines with water running off the roof in a sheet, she showed Solar the file. She'd been doing it. Every day since the roof. One second. A row of them now on the little screen, a second for every day of Solar." }, // Dec 13 2026 (Kat's answers) (rank 4 can play weeks later)
         { n: "Solar at breakfast with a spoon in her mouth. Solar on the monorail, asleep against the window. Solar turning round at the gate. Solar laughing at something off-screen, Junpei probably. Solar's hands round a can. Sixteen seconds, and Minji played them through once, and it went by so fast it was almost a single movement, a girl turning her head across sixteen days." },
         { s: 'minji', f: 'happy', t: "The pilot's still the longest. Forty seconds. I'm not cutting it. Directors' privilege." },
         { s: 'minji', f: 'neutral', t: "...Except. Look at day nine. I want you to look at day nine and tell me I'm crazy." },
@@ -495,23 +495,39 @@
           { s: 'minji', f: 'sad', t: "...They're bad. I can't draw. I keep doing your face from memory and getting it wrong. It's somehow worse than not having it." }
         ], else: [
           { n: "After, under the shelter by the vending machines with water running off the roof in a sheet, she showed Solar the file anyway. Not to prove anything. Just to show." },
-          { n: "Nine seconds. Over sixteen days. Some days there, some days not, no pattern Solar could see, and Minji scrolled past the gaps without stopping, the way you'd walk past a doorway you'd decided not to look into." },
-          { s: 'minji', f: 'neutral', t: "I filmed Tuesday. Then I deleted it. I don't delete things. Then Wednesday I filmed you twice and kept both. I don't know what I'm doing. You said it was mine and I believed you and now I have to decide every single day." },
+          { n: "A handful of seconds. Over all those days. Some days there, some days not, no pattern Solar could see, and Minji scrolled past the gaps without stopping, the way you'd walk past a doorway you'd decided not to look into." }, // Dec 13 2026 (Kat's answers) (rank 4 can play weeks later)
+          { s: 'minji', f: 'neutral', t: "I filmed you one day. Then I deleted it. I don't delete things. Then the next day I filmed you twice and kept both. I don't know what I'm doing. You said it was mine and I believed you and now I have to decide every single day." }, // Dec 13 2026 (Kat's answers) (weekday pin)
           { s: 'minji', f: 'sad', t: "It's exhausting. It's the best thing anyone's ever done to me. I'm so mad at you." }
         ] }
       ] },
-      { choose: [
-        { t: "It's the rain. The light was bad.", notes: 1, then: [
-          { s: 'minji', f: 'neutral', t: "Yeah. Sure. The rain." },
-          { n: "She said it the way Hyein said *it's the phone*: once, kindly, to make it true for a minute. She put the camera in her bag and zipped the bag shut and kept her hand on the zip." }
-        ] },
-        { t: "Then keep looking. I'll stand still.", notes: 3, then: [
-          { s: 'minji', f: 'neutral', t: "...Okay. Okay. Stand still. Right there. Under the drip." },
-          { n: "She stood still. Minji looked at her, without the camera, the way she'd only ever done a handful of times, and Solar felt it like warmth on her face, and stood in it, under the drip off the shelter's roof, and didn't do the face." }
-        ] },
-        { t: "(Take her hand off the camera.)", notes: 3, then: [
-          { n: "She took Minji's hand off the camera, and Minji let her, and looked at her own empty hand in Solar's, and laughed, short, through her nose." }, // Dec 13 2026 (review) (taking her hand was one rank-2 choice; rank 2 can play in May)
-          { s: 'minji', f: 'neutral', t: "You're taking it off me. Like a gun." } // Dec 13 2026 (review) (the earlier hand-taking was one choice)
+      { ifChoice: { 'asks.minji': 'yes' }, then: [ // Dec 13 2026 (Kat's answers) (day nine's autofocus is on the yes path only)
+        { choose: [
+          { t: "It's the rain. The light was bad.", notes: 1, then: [
+            { s: 'minji', f: 'neutral', t: "Yeah. Sure. The rain." },
+            { n: "She said it the way Hyein said *it's the phone*: once, kindly, to make it true for a minute. She put the camera in her bag and zipped the bag shut and kept her hand on the zip." }
+          ] },
+          { t: "Then keep looking. I'll stand still.", notes: 3, then: [
+            { s: 'minji', f: 'neutral', t: "...Okay. Okay. Stand still. Right there. Under the drip." },
+            { n: "She stood still. Minji looked at her, without the camera, the way she'd only ever done a handful of times, and Solar felt it like warmth on her face, and stood in it, under the drip off the shelter's roof, and didn't do the face." }
+          ] },
+          { t: "(Take her hand off the camera.)", notes: 3, then: [
+            { n: "She took Minji's hand off the camera, and Minji let her, and looked at her own empty hand in Solar's, and laughed, short, through her nose." }, // Dec 13 2026 (review) (taking her hand was one rank-2 choice; rank 2 can play in May)
+            { s: 'minji', f: 'neutral', t: "You're taking it off me. Like a gun." } // Dec 13 2026 (review) (the earlier hand-taking was one choice)
+          ] }
+        ] }
+      ], else: [
+        { choose: [
+          { t: "Then keep looking. I'll stand still.", notes: 3, then: [
+            { s: 'minji', f: 'neutral', t: "...Okay. Okay. Stand still. Right there. Under the drip." },
+            { n: "She stood still. Minji looked at her, without the camera, the way she'd only ever done a handful of times, and Solar felt it like warmth on her face, and stood in it, under the drip of the shelter roof, until Minji looked away first." }
+          ] },
+          { t: "(Take it off her. Hold her hand instead.)", notes: 3, then: [
+            { n: "She took it off her, whatever it was today, and put it on the bench, and took Minji's hand instead, and Minji looked at her own empty hand in Solar's, and laughed, short, through her nose." },
+            { s: 'minji', f: 'neutral', t: "You're taking it off me. Like a gun." }
+          ] },
+          { t: "It's yours. Whatever you keep.", notes: 1, then: [
+            { s: 'minji', f: 'neutral', t: "Yeah. I know. That's the problem." }
+          ] }
         ] }
       ] },
 
@@ -562,7 +578,9 @@
         { s: 'minji', f: 'neutral', t: "...Thanks." },
         { n: "She went back down the hill with the can in both hands. Solar went up the steps and sat down on the one below Haechan's, and he moved his foot an inch so her shoulder had somewhere to go, and they watched the street steam together, and nobody said anything about anything until Junpei opened the door behind them in his pajamas and said *oh, no, no, no, not on the steps, the book doesn't have a column for the steps*." }
       ] },
-      { n: "Later, much later, she'd think about the second on the platform. Day nine. Everything sharp but her. A lens going in and out, in and out, the way you'd feel along a wall in the dark for a light switch you were sure was there." }
+      { ifChoice: { 'asks.minji': 'yes' }, then: [ // Dec 13 2026 (Kat's answers) (day nine is on the yes path only)
+        { n: "Later, much later, she'd think about the second on the platform. Day nine. Everything sharp but her. A lens going in and out, in and out, the way you'd feel along a wall in the dark for a light switch you were sure was there." }
+      ], else: [] }
     ] },
     { after: '8/1', title: '5: twos', place: 'Port Island · Seaside Park', time: 'Daytime', music: 'tender', scene: [
       { bg: 'port-island-seaside-park' },
@@ -581,7 +599,7 @@
           { n: "She sat down in the pine needles behind her with her knees on either side of Minji's hips, and after a second Minji leaned back against her, all her weight, the camera still up, still rolling, the back of her head on Solar's collarbone and her hair smelling of sun and the green-apple shampoo." },
           { s: 'minji', f: 'neutral', t: "...Okay. That's better. Now the sea's got something to do. It's being looked at by two people." }
         ] },
-        { t: "Ken's still not eating anything soft.", notes: 2, then: [
+        { t: "Ken's still not eating anything soft.", when: { ifCount: { of: ['dead.shinjiro'], max: 0 } }, notes: 2, then: [ // Dec 13 2026 (Kat's answers) (Shinjiro making toast: only while he lives)
           { s: 'minji', f: 'sad', t: "I know. Shinjiro's making him toast and burning it on purpose. Everybody pretends not to notice it's on purpose." },
           { s: 'minji', f: 'neutral', t: "I'm not filming that either. I'm learning. Jaehyun says I'm learning. He says it like a dad at a recital." }
         ] },
@@ -707,7 +725,11 @@
           { n: "She sat down on the wall beside her, close, but she didn't touch the bag, and didn't look at it, and after a while Minji's arms loosened round it, a little, the way a fist loosens when it forgets it's a fist." }
         ] },
         { t: "How's Jaehyun?", notes: 3, then: [
-          { s: 'minji', f: 'sad', t: "...He sleeps on the floor outside his dad's door at the boarding house. On the boards. With his shoes on. He says it's because the futon's too short. It isn't." },
+          { ifEvent: 'eqx-empty-chair', then: [ // Dec 13 2026 (Kat's answers) (the fathers live at the dorm from 10/26)
+            { s: 'minji', f: 'sad', t: "...He sleeps on the lounge floor at the dorm, at the foot of the couch where his dad sleeps. On the boards. With his shoes on. He says it's because the futon's too short. It isn't." }
+          ], else: [
+            { s: 'minji', f: 'sad', t: "...He sleeps on the floor outside his dad's door at the boarding house. On the boards. With his shoes on. He says it's because the futon's too short. It isn't." }
+          ] },
           { s: 'minji', f: 'neutral', t: "I take him tea now. At night. Three knocks. I say his name and then mine. He opens the door every time, before I've finished. Every time. Like he was standing right behind it." }
         ] },
         { t: "You don't have to be fine.", notes: 2, then: [
@@ -765,8 +787,16 @@
       { ifEvent: 'eqx-empty-chair', then: [
         { place: 'Iwatodai Dorm · Front Gate', time: 'Evening', bg: 'iwatodaidorm-front-night', music: 'night', soft: true },
         { n: "At seven she took a thermos up the hill to the dorm. The fathers were there now, out of that house; Jaehyun had a futon on the lounge floor at the foot of the couch where his father slept, and Minji stood at the gate under the light and knocked three times on the gatepost, and said his name, and then her own, the procedure, his procedure, in her voice." },
-        { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, and both of them heard it not being said." },
-        { s: 'jaehyun', f: 'neutral', t: "...She'd have liked this. Mom. Somebody bringing somebody tea at a gate. She'd have made it a whole thing." },
+        { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers are back)
+          { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, upstairs in a room with the lamp on all night, and both of them heard it not being said." }
+        ], else: [
+          { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, and both of them heard it not being said." }
+        ] },
+        { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers are back)
+          { s: 'jaehyun', f: 'neutral', t: "...She'll like this. Mom. When she can come down the stairs. Somebody bringing somebody tea at a gate. She'll make it a whole thing." }
+        ], else: [
+          { s: 'jaehyun', f: 'neutral', t: "...She'd have liked this. Mom. Somebody bringing somebody tea at a gate. She'd have made it a whole thing." }
+        ] },
         { n: "He went back up the steps with the thermos held against his chest, and at the door he turned round and lifted it an inch, and Minji lifted her empty hand back, and Solar watched her not reach for the bag." }
       ], else: [
         { place: 'The Oka Boarding House · Gate', time: 'Evening', bg: 'eqx-oka-gate', music: 'eerie', soft: true },
@@ -866,7 +896,7 @@
         ] },
         { t: "Jaehyun asked you not to film her.", notes: 3, then: [
           { s: 'minji', f: 'neutral', t: "I know. I'm not. Rooms. Only rooms. I've got a whole plan for not filming her. It's called *I'll cut*." },
-          { s: 'minji', f: 'serious', t: "If she comes into frame I stop. I've been practising on Cherry. Cherry walks into everything." }
+          { s: 'minji', f: 'serious', t: "If she comes into frame I stop. I've been practicing on Cherry. Cherry walks into everything." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] },
         { t: "(Take the camera bag off her shoulder. Carry it for her.)", notes: 2, then: [
           { n: "She lifted the bag off Minji's shoulder and put it on her own, and Minji watched her do it with a look that said she'd have fought anybody else for it, and didn't." },
@@ -1118,7 +1148,7 @@
         ] }
       ] },
       { ifChoice: { 'asks.minji': 'yes' }, then: [
-        { n: "Later, going down the stairs with the blanket, Minji said that the file was a hundred and seventy-three seconds long now. She said she'd watched it all the night before, on the floor of her room, before the Well, and that it went by so fast it was one movement, a girl turning her head across half a year. She said she wasn't going to stop. She said, for the first time, that she didn't think she needed to keep it. She just liked it." }
+        { n: "Later, going down the stairs with the blanket, Minji said that the file was minutes long now. She said she'd watched it all the night before, on the floor of her room, before the Well, and that it went by so fast it was one movement, a girl turning her head across half a year. She said she wasn't going to stop. She said, for the first time, that she didn't think she needed to keep it. She just liked it." } // Dec 13 2026 (Kat's answers) (the count was right on 11/28 only)
       ], else: [
         { ifChoice: { 'asks.minji': 'no' }, then: [
           { n: "Later, going down the stairs with the blanket, Minji said she'd filled the black notebook. Every page. A hundred and forty bad drawings of Solar and one good mouth. She said she was going to start a new one, and that the new one could have other people in it, now. She said maybe even her." }
@@ -1138,7 +1168,7 @@
     { after: '12/26', title: '9: the edges', place: 'Port Island · Seaside Park', time: 'Daytime', music: 'tender', scene: [
       { bg: 'port-island-seaside-park' },
       { n: "It had snowed on Christmas Eve and then not stopped being cold enough for the snow to leave, and two days later the slope down to the sea wall at Seaside Park was still white under the pines, crusted, printed all over with the tracks of crows and one dog and a child who had walked in circles, and the sea beyond the wall was the flat gray of a screen that had been switched off." },
-      { n: "Minji wasn't on the wall. She was on the bench under the pines with her laptop open on her knees, a thick blue one with a sticker of a cartoon cat on the lid, and her camera beside her on the bench, and a carrier bag of memory cards, actual dozens of them, in little plastic cases, each labelled in her tiny handwriting with a date." },
+      { n: "Minji wasn't on the wall. She was on the bench under the pines with her laptop open on her knees, a thick blue one with a sticker of a cartoon cat on the lid, and her camera beside her on the bench, and a carrier bag of memory cards, actual dozens of them, in little plastic cases, each labeled in her tiny handwriting with a date." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'minji', f: 'neutral', t: "Hi. Don't sit there, that's April. Sit there. That's September. September's done." },
       { ifFlag: 'xmas-minji', then: [
         { n: "She looked up at Solar and something went across her face, quick, the memory of a river path in the snow and a heater ticking and eleven minutes of black, and she looked down again at the laptop very fast, and her ears went red under her hat." },
@@ -1205,7 +1235,7 @@
         { n: "Minji shut the laptop. She turned the desk lamp off, so the only light was the streetlamp through the snow on the window, and sat on the floor beside Solar with her back against the bed and her shoulder against Solar's, and was quiet for a long time." },
         { s: 'minji', f: 'neutral', t: "I'm not going to film tonight. I've seen enough of us tonight. Sixty of you. I want the one that's actually here." },
         { n: "She turned her head and kissed Solar's jaw, then her mouth, slowly, like somebody checking a frame for focus, and then not slowly; and Solar's hands were in her hair, and the wall of frames watched them from over the bed, sixty girls with sixty red dots, and Minji reached up without looking and pulled the nearest one down off its pin and turned it face down on the floor, and then the next, and then gave up and pulled the blanket off the bed over both of them instead." },
-        { n: "Later, much later, with the heater ticking and the snow on the window and their clothes in a heap on the cards labelled *September*, Minji lay with her ear on Solar's chest and said, *don't move, I'm counting your heart*, and Solar said *are you filming*, and Minji said *no*, and then, *I'm memorizing. It's different. It's worse. It doesn't have a backup.*" }
+        { n: "Later, much later, with the heater ticking and the snow on the window and their clothes in a heap on the cards labeled *September*, Minji lay with her ear on Solar's chest and said, *don't move, I'm counting your heart*, and Solar said *are you filming*, and Minji said *no*, and then, *I'm memorizing. It's different. It's worse. It doesn't have a backup.*" } // Dec 13 2026 (Kat's answers) (American spelling)
       ], else: [
         { n: "Minji shut the laptop and sat on the floor beside Solar with her back against the bed, and took Hyein's gray scarf off and wound it round both their necks at once, which didn't really work, and they sat there choking slightly in it and laughing." },
         { s: 'minji', f: 'neutral', t: "Best friend with a camera. Item five. You know what's the best part of item five? I'm allowed to sit on the floor with you at midnight and not have to wonder if it means anything. It just means midnight." },
@@ -1255,7 +1285,7 @@
       { s: 'minji', f: 'neutral', t: "Thirty-one thousand and six frames." },
       { s: 'minji', f: 'serious', t: "That's the number. That's the last time I count. I'm stopping. Not the camera. I love the camera. I'm going to film till I die. I'm stopping *counting*. The fourteen thousand from Syracuse and the thirty-one thousand from here. I'm not adding them up. I'm not looking for the last one." },
       { ifChoice: { 'asks.minji': 'yes' }, then: [
-        { s: 'minji', f: 'sad', t: "The one-second file. The one I made every day because you said yes, keep filming, hold on. It's two hundred and twenty-six seconds long. I watched it on the ward with my fingers in splints. Every second of you turning your head. It went by so fast it was one movement." }, // Dec 13 2026 (review) (rank 3 can play after June)
+        { s: 'minji', f: 'sad', t: "The one-second file. The one I made every day because you said yes, keep filming, hold on. It's about four minutes long. I watched it on the ward with my fingers in splints. Every second of you turning your head. It went by so fast it was one movement." }, // Dec 13 2026 (review) (rank 3 can play after June) // Dec 13 2026 (Kat's answers) (the count was right on one day only)
         { s: 'minji', f: 'sad', t: "...I'm not deleting it. I'm just not making the next one. Tomorrow there's no second. That's the bravest thing I've ever done and it's nothing. It's not doing something." }
       ], else: [ { ifChoice: { 'asks.minji': 'no' }, then: [
         { s: 'minji', f: 'neutral', t: "You said no. You said I couldn't keep you. You were right. I filled the black notebook and started a new one and the new one's got everybody in it. Jaehyun. Hanni. Your three dads. Taejoon looking at a vending machine like it insulted him." } // Dec 13 2026 (review) (rank 3 can play after June)
@@ -1447,7 +1477,7 @@
         { s: 'minji', f: 'flustered', t: "...It's good. I hate it. It's good. I'm never forgiving you." }
       ] },
       { ifFlag: 'eqx-minji-frame1-you', then: [
-        { n: "The first print was Solar in the lobby doorway with the night behind her. Minji brought it right up to her face and went round the edges of it slowly with her eyes, all four sides, the way you'd check a door for a draught. Then she breathed out." },
+        { n: "The first print was Solar in the lobby doorway with the night behind her. Minji brought it right up to her face and went round the edges of it slowly with her eyes, all four sides, the way you'd check a door for a draft. Then she breathed out." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'minji', f: 'neutral', t: "...Clean. There's nothing at the edges. Two of them now. April and February. I've got a pair." }
       ] },
       { ifFlag: 'eqx-minji-frame1-both', then: [
@@ -1457,7 +1487,7 @@
       { n: "Then the rest. One at a time, between them, on the bench." },
       { n: "Hyein on the dorm sofa knitting with her tongue between her teeth, a gray scarf pooling into her lap like smoke. Hanni asleep on the same sofa an hour later with the scarf over her face. Koromaru in the dorm doorway, white against the dark, looking straight at the lens, ears up, absolutely certain he was the subject. The bridge at dusk with its lamps on: Solar counted them in the print without meaning to and got to sixty and stopped. Haechan on the dorm steps with his elbows on his knees and two cans, one open and one not, looking at the camera with an expression that said he knew exactly what it was for." },
       { s: 'minji', f: 'neutral', t: "He asked. Before I took it. He said *is this for the thing*. I said yes. He said *then I'll do the face*. That's his face. That's apparently his good face." },
-      { n: "Then the dorm dining room, the long table, at dinner. Twenty people with their mouths full. And something wrong with it." },
+      { n: "Then the dorm dining room, the long table, at dinner. The whole house with its mouth full. And something wrong with it." }, // Dec 13 2026 (Kat's answers) (head count loosened)
       { n: "Everybody was sharp. Hanni turning to say something. Taejoon with his chopsticks halfway. Jaehyun passing a bowl. Every face clear down to the pores, except one, at the far end, where Mr. Kim sat looking down into a ramen cup he'd brought from the konbini against all advice. He was pale. Not blurred, not moving: faint, the way a photograph goes faint after years in a window, as if there was less of him on the paper than there was of everyone else. You could see the wall through his shoulder." },
       { n: "Minji didn't say anything. She took the next print off the pile. The same table, a second later. Mrs. Kim had turned in her chair to look at her husband and his cup, laughing, her whole face going toward him. And in that one he was sharp. Every line of his silly hair. As sharp as anyone at the table." },
       { s: 'minji', f: 'serious', t: "...I went through them twice on the counter while you were getting the cans. It's every print. Anybody nobody in the frame's looking at comes out faint. Anybody somebody's looking at comes out." },
@@ -1517,8 +1547,10 @@
         { s: 'minji', f: 'happy', t: "Best friend with a camera. Item five. You know what item five gets? Item five gets to sit on the floor with prints all over her socks at midnight and give away February one picture at a time. I love item five. I'm getting less sad about item five every single week." }
       ] },
       { ifTaken: 'minji', then: [
-        { n: "She picked up the print of Haechan on the dorm steps, with his good face on and the closed can in his hand, and looked at it a long time. Then she held it out." },
-        { s: 'minji', f: 'neutral', t: "That one's yours. I don't mean the print." }
+        { ifRomance: 'haechan', then: [ // Dec 13 2026 (Kat's answers) (ifTaken fires for any other romance; the Haechan print fits his route only)
+          { n: "She picked up the print of Haechan on the dorm steps, with his good face on and the closed can in his hand, and looked at it a long time. Then she held it out." },
+          { s: 'minji', f: 'neutral', t: "That one's yours. I don't mean the print." }
+        ] }
       ] },
       { n: "Before she put the light out she opened the fridge in the corner, the little one that hummed, and took out the second roll. Black-and-white this time, in a black can with a yellow label. She turned it over in her careful fingers." },
       { s: 'minji', f: 'serious', t: "I'm developing this one myself. The man's going to lend me his things. I'm not letting a machine find the thirty-seventh before I do. Next time, if it's there, I want to be the one in the room when it comes up." }
@@ -1538,7 +1570,7 @@
           { s: 'minji', f: 'flustered', t: "Hi. I'm still thinking about the chocolate. The lumpy one. I filmed it, you know I filmed it, ten seconds in my palm. It's the last video I shot. It's going to be the last video I shoot this year. My last ten seconds of video ever, in this world, is a chocolate you made with your feet." },
           { s: 'minji', f: 'happy', t: "I'm so happy about that I could throw up." }
         ], else: [
-          { s: 'minji', f: 'neutral', t: "Hi. Yukari threw a box of something in the incinerator yesterday and stood there till it caught. I didn't film it. I didn't ask. Everybody in the dorm just went quiet when they walked past the gym and nobody said why. That's fine. That's a February thing." }
+          { s: 'minji', f: 'neutral', t: "Hi. Yukari threw a box of something in the incinerator the other day and stood there till it caught. I didn't film it. I didn't ask. Everybody in the dorm just went quiet when they walked past the gym and nobody said why. That's fine. That's a February thing." } // Dec 13 2026 (Kat's answers) (rank 13 can play after 2/15)
         ] }
       ] },
       { s: 'minji', f: 'neutral', t: "The man lent me everything. Trays and tongs and the chemicals in brown bottles and an enlarger that's older than the camera, in a cardboard box, and a light. A safelight. He lent it to me like a man lending you an umbrella. He said *bring it back when it stops raining*." },
@@ -1611,11 +1643,13 @@
         { n: "Three knocks on the door at half eleven. Jaehyun's voice, saying its name, saying he could smell the fixer from the lobby, saying the tea was on the floor. Minji said *thank you* through the door, and he went to stand in the hallway again, and they drank it on the edge of the tub, in the red, which was hers." }
       ] },
       { ifTaken: 'minji', then: [
-        { n: "When Solar left, Minji unpegged one more print from the line and slid it into her coat pocket without saying which. It turned out to be Haechan on the dorm steps, the black-and-white one, his good face. On the back, in Minji's tiny pencil capitals: *HE LOOKS AT YOU TOO. YOU'RE SHARP IN HIS.*" }
+        { ifRomance: 'haechan', then: [ // Dec 13 2026 (Kat's answers) (ifTaken fires for any other romance; the Haechan print fits his route only)
+          { n: "When Solar left, Minji unpegged one more print from the line and slid it into her coat pocket without saying which. It turned out to be Haechan on the dorm steps, the black-and-white one, his good face. On the back, in Minji's tiny pencil capitals: *HE LOOKS AT YOU TOO. YOU'RE SHARP IN HIS.*" }
+        ] }
       ] }
     ] },
 
-    // Rank 14 (after 2/20, Sunday: after the Rotten Rope. Seaside Park, a walk with the third roll (colour, the last the man
+    // Rank 14 (after 2/20, Sunday: after the Rotten Rope. Seaside Park, a walk with the third roll (color, the last the man // Dec 13 2026 (Kat's answers) (American spelling)
     // had) to the monorail gate and the guesthouse, then the guesthouse roof at dusk). A "location scout": Solar shoots, Minji
     // names where she'd point a camera here and at home (the flickering lamppost outside the honors dorm, never caught on;
     // the sea's ninety seconds of hammered metal, missed since April). Not deciding her door. Jaehyun asks for one of the
@@ -1642,7 +1676,7 @@
         ] }
       ] },
       { n: "She turned the camera over and showed her the counter on top. *1*. A fresh roll." },
-      { s: 'minji', f: 'neutral', t: "Colour. The last one the man had in his fridge. He said nobody buys it anymore, he said it like a man announcing a death in the family. After this there isn't any more film. Not in this world. Not for me." },
+      { s: 'minji', f: 'neutral', t: "Color. The last one the man had in his fridge. He said nobody buys it anymore, he said it like a man announcing a death in the family. After this there isn't any more film. Not in this world. Not for me." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'minji', f: 'serious', t: "So I'm doing a location scout. You know what that is? Before you shoot a film you go to every place and stand there and decide what the shot is. Where the camera goes. What's in the edge. I'm scouting this year. Not shooting it. I've shot it. Thirty-one thousand and six, and the rest." },
       { s: 'minji', f: 'neutral', t: "You're shooting. I'm telling you where to stand." },
 
@@ -1699,7 +1733,7 @@
         { n: "They sat against the tank with the blanket round both their shoulders and Hyein's gray scarf round both their necks, which still didn't work, and Minji leaned her head on her and said she was a bit sad, still, on her own time, and that she was getting less sad every week now, she could feel it, like a bruise going yellow, and that she wanted Solar to know both halves of that, and Solar said *noted*, and Minji laughed into the scarf." }
       ] },
       { n: "Later, she held the camera up to the last of the light and tapped the counter with her finger. *24*." },
-      { s: 'minji', f: 'neutral', t: "Twelve left. Twelve frames of colour film and then there isn't any more in the world. I'm saving them. I'm not telling you for what. I'm a director now. I'm allowed secrets." }
+      { s: 'minji', f: 'neutral', t: "Twelve left. Twelve frames of color film and then there isn't any more in the world. I'm saving them. I'm not telling you for what. I'm a director now. I'm allowed secrets." } // Dec 13 2026 (Kat's answers) (American spelling)
     ] },
 
     // Rank 15 (after 2/24, Thursday: Seaside Park, the sea's ninety seconds at last (she watches, doesn't shoot), then the
@@ -1736,7 +1770,7 @@
         ] }
       ] },
       { n: "Then Minji took a small black can out of her coat pocket. Film. A finished roll, wound all the way back into itself, the little tongue gone inside. She held it up in the sun between her finger and thumb, the way she'd held the last memory card over the water." }, // Dec 13 2026 (review) (rank 10 can play in February)
-      { s: 'minji', f: 'neutral', t: "The colour roll. The last one there is. I finished it this morning. The twelve. You're in some of them. Some of them are just things. One of them's that sea, before, when it hadn't done it yet. I'm not telling you which ones are which." },
+      { s: 'minji', f: 'neutral', t: "The color roll. The last one there is. I finished it this morning. The twelve. You're in some of them. Some of them are just things. One of them's that sea, before, when it hadn't done it yet. I'm not telling you which ones are which." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'minji', f: 'serious', t: "And I'm not developing it." },
       { s: 'minji', f: 'serious', t: "Nobody's seen it. Not the man. Not the machine. Not me. Not anything at the bottom of anything. It's the only February in the world that nothing's had a look at first." },
       { s: 'minji', f: 'neutral', t: "Elizabeth says anything you're holding when you go through comes with you. Anything you're not doesn't. So whoever's holding this at the door, it goes where they go. And they develop it there. On whatever side. In whatever world. And they see the last of this year for the first time in a bathroom with bin bags on the window, wherever they are, and they don't know what's coming up till it comes up." },

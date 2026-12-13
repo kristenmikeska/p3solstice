@@ -52,7 +52,7 @@
       R('shinjiro', 'can junpei count', 2, [M('shinjiro', 'junpei counts to eleven and starts betting on it. no')])] });
   // shinjiro 5: the roof garden; tomatoes he planted the week he got out; the lent hand in the red
   ar('shinjiro', 5, { slot: 'early', msgs: [{ ...M('shinjiro', 'watered the tomatoes. left hand. took twice as long'), img: 'tp-equinox-tomatoes' }, M('shinjiro', "first one's going red. don't tell junpei")],
-    reply: [R('shinjiro', 'save it for august', 3, [M('shinjiro', "that's the plan. be around"), M('shinjiro', '...in august. for the tomato')]),
+    reply: [R('shinjiro', 'save it for me', 3, [M('shinjiro', "that's the plan. be around"), M('shinjiro', "...when it's ripe. for the tomato")]), // Dec 13 2026 (Kat's answers) (no August pin: rank 5 can play late)
       R('shinjiro', 'use the left hand. keep the other one yours', 3, [M('shinjiro', "yeah. i got it. don't make it a thing")])] });
   // shinjiro 7: the pink therapy ball, one catch in thirty, the seed glass on the sill
   ar('shinjiro', 7, { slot: 'evening', msgs: [M('shinjiro', 'two in thirty today'), M('shinjiro', "dog's sick of me. he brought it back anyway")],
@@ -291,7 +291,7 @@
     reply: [R('parents-runners', 'keep her pace, dad', 3, [M('jaesang-runners', 'I intend to.'), M('jaesang-runners', 'Eat something.')]),
       R('parents-runners', 'i’ll tell you the story again. any night', 3, [M('jaesang-runners', 'I\'ve written it down.'), M('jaehyun', 'He has. It\'s on page one.')])] });
   // parents-runners 5: the new graph-paper notebook, "1. Find your mother." crossed out, "2. Take her home. Before it sets."
-  ar('parents-runners', 5, { slot: 'evening', thread: 'lees', msgs: [M('jaehyun', 'He\'s labelled the new notebook.'), M('jaehyun', 'It says PLAN on the front. He crossed it out and wrote PLAN again.'), M('jaesang-runners', 'It was the wrong pen.')],
+  ar('parents-runners', 5, { slot: 'evening', thread: 'lees', msgs: [M('jaehyun', 'He\'s labeled the new notebook.'), M('jaehyun', 'It says PLAN on the front. He crossed it out and wrote PLAN again.'), M('jaesang-runners', 'It was the wrong pen.')], // Dec 13 2026 (Kat's answers) (American spelling)
     reply: [R('parents-runners', 'it’s a good plan, dad', 3, [M('jaesang-runners', 'It\'s two lines.'), M('jaesang-runners', 'Thank you.')]),
       R('parents-runners', 'jae make him sleep', 2, [M('jaehyun', 'We\'re taking turns. Nobody\'s sleeping. It\'s fine.')])] });
   // parents-runners 7: the camping lantern on Mom's sill "from the hardware store", the light that dies at twelve
@@ -350,7 +350,7 @@
   // trio 7: the tare, the old cook's shop, the Christmas Day noon invite (ramen with strawberries)
   ar('trio', 7, { slot: 'evening', msgs: [M('niki', 'christmas. noon. ramen with strawberries. youre coming'), M('jay', "it's not WITH strawberries. it's ramen. and then strawberries"), M('sunghoon', 'Sunghoon has seen the strawberries. They are on.')],
     reply: [R('trio', "noon. i'll be there", 3, [M('niki', '11:58 then'), M('sunghoon', 'He means early. Sunghoon will be earlier.')]),
-      R('trio', 'jay did you decide about the shop', 2, [M('jay', "not yet. i keep tasting it"), M('jay', "forty-one years in one pot. you don't decide that on a monday")])] });
+      R('trio', 'jay did you decide about the shop', 2, [M('jay', "not yet. i keep tasting it"), M('jay', "forty-one years in one pot. you don't decide that over one bowl")])] }); // Dec 13 2026 (Kat's answers) (no weekday pin)
   // trio 9: eggs at six, all four at dawn; Sunghoon says "I" now
   ar('trio', 9, { slot: 'late', msgs: [M('jay', 'eggs at six. you in'), M('niki', 'i did the shells tonight. no shell in anything. checked every one'), M('sunghoon', "I'm saving you the stool by the window.")],
     reply: [R('trio', "six. i'll be there", 3, [M('sunghoon', "I know. I'll be there first.")]),
@@ -392,7 +392,7 @@
 
   // cherry 3: the bread girl at the station bakery, Mr. Bakery's rough flour, the wrist at two digits
   ar('cherry', 3, { slot: 'evening', noFlag: 'dead.cherry', msgs: [M('cherry', 'mr bakery let me do the melon breads ALONE'), M('cherry', "seven came out looking like melons. two look like jihoon's haircut"), M('cherry', 'irasshaimase. still the only word')],
-    reply: [R('cherry', 'save me a jihoon one', 2, [M('cherry', "already bagged. it's in the back. labelled")]),
+    reply: [R('cherry', 'save me a jihoon one', 2, [M('cherry', "already bagged. it's in the back. labeled")]), // Dec 13 2026 (Kat's answers) (American spelling)
       R('cherry', 'you sound happy', 3, [M('cherry', "don't SAY it!! you'll jinx it"), M('cherry', '...i am tho')])] });
   // cherry 5: the roof party door, twelve in the glass, a gloved woman on the empty end of the bench
   ar('cherry', 5, { slot: 'early', noFlag: 'dead.cherry', msgs: [M('cherry', 'post-party headcount: everyone got home'), M('cherry', "i checked the roof at 2. bench was empty. i'm just saying it was empty"), M('cherry', 'eleven plus me. twelve. i remembered to count me')],
@@ -484,8 +484,9 @@
     reply: [R('kazuha', 'tell him to save it for me', 3, [M('kazuha', 'He will sit on it. That is how cats save things, Solar-senpai.')]),
       R('kazuha', 'did you get all of it cut', 2, [M('kazuha', 'All of it. My hands smell green. The others say I smell like a field.')])] }); // Dec 13 2026 (review) (rank 3 can play after 1/20: no Chaewon by name)
   // kazuha 5: the sprung stage in the gym, "you walk like her now", walking loud on purpose, counted out to the gate
-  ar('kazuha', 5, { slot: 'early', noFlag: 'dead.kazuha', msgs: [M('kazuha', 'I walked loud all the way down the stairs this morning. On purpose.'), M('kazuha', 'Chaewon heard me from the hall and said good. She has never said good about my feet before.')],
-    reply: [R('kazuha', 'keep walking loud', 3, [M('kazuha', 'Every step. They are mine. I keep telling them.')]),
+  ar('kazuha', 5, { slot: 'early', noFlag: ['dead.kazuha', 'dead.chaewon'], msgs: [M('kazuha', 'I walked loud all the way down the stairs this morning. On purpose.'), M('kazuha', 'Chaewon heard me from the hall and said good. She has never said good about my feet before.')],
+    reply: [R('kazuha', 'keep walking loud', 3, // Dec 13 2026 (Kat's answers) (rank 5 names Chaewon: not after she's gone)
+      [M('kazuha', 'Every step. They are mine. I keep telling them.')]),
       R('kazuha', "i'll get us into the gym again", 2, [M('kazuha', 'After the rain. You count. I will dance.')])] });
   // kazuha 7: her ask floor on the Second Hill; she turned her back on the mirrors and danced her own eight; three on one stone
   ar('kazuha', 7, { slot: 'evening', noFlag: 'dead.kazuha', msgs: [M('kazuha', 'My legs stopped shaking at about four this morning.'), M('kazuha', 'Yunjin slept on my floor. She says it is the rule. You do not go alone.'), M('kazuha', 'There is a little bit of floor in my knee. I keep it very still in class.')],
@@ -513,16 +514,17 @@
     reply: [R('eunchae', "it's true", 3, [M('eunchae', "it's true!! two of us heard it")]),
       R('eunchae', 'send me that one again', 2, [M('eunchae', 'sent!! twice!! in case')])] });
 
+  // // Dec 13 2026 (Kat's answers) (mrsoka 3 / 5 / 7 stop after 12/21, like 9)
   // mrsoka 3: tin day; the first one Solar made, closed all the way; the room upstairs aired for her
-  ar('mrsoka', 3, { slot: 'evening', msgs: [M('mrsoka', 'Good evening, child. The tin is on the step tonight, and yours is in it. I knew it straight away.'), M('mrsoka', 'The room upstairs is aired. It always is.')],
+  ar('mrsoka', 3, { noEvents: ['eqx-1221'], slot: 'evening', msgs: [M('mrsoka', 'Good evening, child. The tin is on the step tonight, and yours is in it. I knew it straight away.'), M('mrsoka', 'The room upstairs is aired. It always is.')],
     reply: [R('mrsoka', 'how did you know which one', 1, [M('mrsoka', 'Closed all the way. Nothing in, nothing out. You have careful hands. I could pick them out of a hundred.')]),
       { t: '(Leave it.)', silent: true }] });
   // mrsoka 5: drying the plums in the garden; "you'll stay till the persimmons"
-  ar('mrsoka', 5, { slot: 'early', msgs: [M('mrsoka', 'The plums took the sun beautifully, child. Three days and three nights, the way my mother did them.'), M('mrsoka', "The persimmon by the gate has set its fruit. Isn't it early. I'll tell you when they're ready.")],
+  ar('mrsoka', 5, { noEvents: ['eqx-1221'], slot: 'early', msgs: [M('mrsoka', 'The plums took the sun beautifully, child. Three days and three nights, the way my mother did them.'), M('mrsoka', "The persimmon by the gate has set its fruit. Isn't it early. I'll tell you when they're ready.")],
     reply: [R('mrsoka', "i'll come and turn them", 2, [M('mrsoka', "Good girl. Come while the dew's still on. Dew is good for a thing that's kept.")]),
       { t: '(Leave it.)', silent: true }] });
   // mrsoka 7: new paper on every screen; the four holes from inside the end room gone under it
-  ar('mrsoka', 7, { slot: 'evening', msgs: [M('mrsoka', "The new paper is up in every room, child. You'd never know there had been holes."), M('mrsoka', "It's very quiet in the end room now. A room likes to be finished.")],
+  ar('mrsoka', 7, { noEvents: ['eqx-1221'], slot: 'evening', msgs: [M('mrsoka', "The new paper is up in every room, child. You'd never know there had been holes."), M('mrsoka', "It's very quiet in the end room now. A room likes to be finished.")],
     reply: [R('mrsoka', 'it looks clean', 1, [M('mrsoka', 'Clean as a new year. Thank you for your hands. They always help.')]),
       { t: '(Leave it.)', silent: true }] });
   // mrsoka 9: the mallet; the kagami mochi for the dorm, for the breaking on the eleventh (Koromaru growled at it)
@@ -531,7 +533,7 @@
       { t: '(Leave it.)', silent: true }] });
 
   // rio-saori 3: next year (if); the list, Saori's nine hours since she stopped going to the drawer, Rio walking her to the bus
-  ar('rio-saori', 3, { slot: 'evening', msgs: [M('rio', 'senpai. saori wants me to tell you the list is in a plastic sleeve now'), M('saori', "So it doesn't get rained on. Sorry. It's June.")],
+  ar('rio-saori', 3, { slot: 'evening', msgs: [M('rio', 'senpai. saori wants me to tell you the list is in a plastic sleeve now'), M('saori', "So it doesn't get rained on. Sorry. It rains here.")], // Dec 13 2026 (Kat's answers) (no June pin)
     reply: [R('rio-saori', 'good. june is wet', 2, [M('saori', 'It is. Thank you. Sorry.')]),
       R('rio-saori', 'did she sleep?', 3, [M('rio', "nine hours again. i checked. i'm the checker"), M('saori', 'She phoned at seven to check. I was asleep. That was the point. Sorry.')])] });
   // rio-saori 5: Rio's last tournament; the rice cake binned through the fence, the warning, 7-5 in the third; "retired"

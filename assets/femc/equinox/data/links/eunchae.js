@@ -88,7 +88,7 @@
   home: { area: 'portisland', spot: 'Central Concourse', slot: 'after', days: [0, 3, 6],
           hint: 'After school on Wednesdays, and in the daytime on weekends, on the concourse at Port Island Station, taking pictures of everything.' },
   cast: { chenle: 'Chenle' },
-  approach: "In the middle of Port Island Station's concourse a girl is lying flat on her back on the tiles with her phone held up over her face, photographing the departure board from underneath, while commuters step round her like water round a rock and she says sorry to every one of them without moving.",
+  approach: "In the middle of Port Island Station's concourse Eunchae is lying flat on her back on the tiles with her phone held up over her face, photographing the departure board from underneath, while commuters step round her like water round a rock and she says sorry to every one of them without moving.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '6/27', title: '1: camera roll', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'joy', scene: [
       { bg: 'station-concourse-busy' },
@@ -156,7 +156,7 @@
       { s: 'eunchae', f: 'neutral', t: "At Hanlim I started the stream because nobody sat with me at lunch. If you're filming, you're doing something. You're not just a girl on her own. You're a girl working." },
       { s: 'eunchae', f: 'neutral', t: "Here I sit with four people at every meal. Five, when Yunjin comes down the hill. They save me a seat. They save it *before* I get there. Nobody's ever done that. In any of them." },
       { s: 'eunchae', f: 'happy', t: "So I don't really need the camera here. I just like it. That's different. That's a nice different." },
-      { n: "She said it easily, happily, with a melon-soda moustache, and it went into Solar like a splinter, because she'd heard the other half of it under the first half, the way you hear a second singer a fraction behind the first: *here's the only place I don't need it*." },
+      { n: "She said it easily, happily, with a melon-soda mustache, and it went into Solar like a splinter, because she'd heard the other half of it under the first half, the way you hear a second singer a fraction behind the first: *here's the only place I don't need it*." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { place: 'Port Island Station · Monorail Platform', time: 'Evening', bg: 'station-platform-day', music: 'eerie', soft: true },
       { n: "On the platform, waiting for the monorail back to Iwatodai, Eunchae scrolled to the newest pictures, to show her the boarding house. The tatami room where they rehearsed, with four pairs of shoes in a row by the door. The long table at dinner. Mrs. Oka's hands, in their white cotton gloves, setting down a bowl, very blurred, as if she'd moved faster than the shutter." },
       { ifEvent: 'eqx-last-grain', then: [
@@ -381,7 +381,7 @@
       { s: 'eunchae', f: 'neutral', t: "Thirty seconds. The shutter stays open for thirty seconds. Everything that moves goes. Only what stays still stays." },
       { s: 'eunchae', f: 'neutral', t: "I bought the tripod at the camera shop by the west exit. The man said it's for stars. You leave it open and you get stars. I didn't want stars. I wanted this. A place with everybody gone out of it and the place still there." },
       { ifEvent: 'eqx-persimmon', then: [
-        { s: 'eunchae', f: 'neutral', t: "At the boarding house I took the long table every night. Now there isn't one. At the guesthouse I take the counter, and whoever's standing at it, and that's fine. That's fine. I'm practising thirty seconds instead. Things that stay." }
+        { s: 'eunchae', f: 'neutral', t: "At the boarding house I took the long table every night. Now there isn't one. At the guesthouse I take the counter, and whoever's standing at it, and that's fine. That's fine. I'm practicing thirty seconds instead. Things that stay." } // Dec 13 2026 (Kat's answers) (American spelling)
       ], else: [
       { ifChoice: { 'asks.eunchae': 'yes' }, then: [
         { s: 'eunchae', f: 'happy', t: "I started again. Taking pictures. Like I said I would, on the steps. Every night at supper, the table, and the seat, and the seat next to it for you." },
@@ -470,7 +470,7 @@
       { n: "Solar went down the ladder. The cold came up off the tiles like the cold off a cellar floor, and the air down there was still in a way it never was up on the side, held, a box of air with a lid of sky. She stood on the faded black line that ran down the middle of the lane and clapped once." },
       { n: "The pool took it. The sound went out from her hands to every wall at once and came back and went out again, flatter, wider, round and round the blue box, and hung, and thinned, and went on thinning, longer than it should have, long after her hands had dropped." },
       { s: 'eunchae', f: 'happy', t: "Five. Five seconds. I timed it ten times, like the stairwell. Five every time. I told you I'd find five. I told you every time it'd be somewhere it stays longer." },
-      { s: 'eunchae', f: 'neutral', t: "I found it on Thursday. I came to watch Mr. Kim. He comes to the fence. With his camera, the heavy one from the pawn shop. He films the empty pool, for a minute, every afternoon. He says it's practice. He says he has to practise filming things that aren't terrible so he'll be ready when there's something good." },
+      { s: 'eunchae', f: 'neutral', t: "I found it on Thursday. I came to watch Mr. Kim. He comes to the fence. With his camera, the heavy one from the pawn shop. He films the empty pool, for a minute, every afternoon. He says it's practice. He says he has to practice filming things that aren't terrible so he'll be ready when there's something good." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { ifEvent: 'eqx-culture-stage', then: [
         { s: 'eunchae', f: 'neutral', t: "He filmed us. At the festival. You were there. He cried the whole time and the camera didn't shake once. He gave me the tape after. He said, *you're the photographer, you keep it*." },
         { s: 'eunchae', f: 'flustered', t: "I watched it eleven times. I'm at the back, the whole way. Mouthing. I'm good, though. I'm good at the back. I didn't know." }
@@ -527,7 +527,7 @@
           { s: 'eunchae', f: 'flustered', t: "Me? Start? I'm the back. I'm the mouthing." }, // Dec 12 2026 (review) (the rank 2 duet is one choice)
           { s: 'solar', f: 'neutral', t: "You're good at the back. You said." },
           { n: "So Eunchae started, flat, small, the chorus of something from a Songdo studio radio, and Solar came in under her, and the pool took the two of them and gave them back five seconds late, so that there were four of them in the deep end, then six, two girls singing and their echoes singing after them and the echoes' echoes, like a whole row of girls at the back of a stage, all mouthing it, all good." },
-          { s: 'eunchae', f: 'happy', t: "...We're a group. Down here we're a whole group. I'm going to come down here and practise every day till they drain it again." }
+          { s: 'eunchae', f: 'happy', t: "...We're a group. Down here we're a whole group. I'm going to come down here and practice every day till they drain it again." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] },
         { t: "You sing. I'll listen.", notes: 3, flag: 'eqx-eunchae-solo', then: [
           { s: 'eunchae', f: 'surprised', t: "Me? On my own?" },
@@ -673,7 +673,7 @@
       { n: "She scrolled. A bowl in midair. A teapot pouring into a cup with nothing holding the teapot. A row of four pairs of slippers in the genkan with a fifth pair, small, straw, at the end, set out by nobody. The garden in August with the persimmon tree and a white shape that wasn't there anymore, so that the hose on the grass was running into the air by itself, a curve of water coming out of nothing." },
       // CG: eqx-midair — a phone screen held in two hands, showing a warm summer supper photo at a long low table in an old Japanese dining room: Sakura Miyawaki with her elbows on the table and Kim Chaewon with her cheeks full of rice, and a steaming bowl hanging tilted in midair an inch above the table with no hand holding it.
       { cg: 'eqx-midair' },
-      { n: "Solar's stomach turned over, slowly, the way it had at the tin. She'd eaten at that table. She'd eaten what came out of that kitchen. They all had. They'd all been sick at three in the morning, on their knees on cold tiles, apologising to each other." },
+      { n: "Solar's stomach turned over, slowly, the way it had at the tin. She'd eaten at that table. She'd eaten what came out of that kitchen. They all had. They'd all been sick at three in the morning, on their knees on cold tiles, apologizing to each other." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'eunchae', f: 'sad', t: "I photographed every supper. You know I did. I photographed what we ate. Every night. The rice cakes on the plate with the cranes. I've got a hundred and forty pictures of the rice cakes. I used to think they were the prettiest thing I'd ever seen." },
       { s: 'eunchae', f: 'sad', t: "I can't look at them. I can't delete them either. They're the only ones of the summer where everyone's in." },
       { cg: null },
@@ -1099,8 +1099,12 @@
           { s: 'eunchae', f: 'happy', t: "...Red. Everybody. Everybody's red." },
           { cg: null },
           { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], min: 1 }, then: [
-            { n: "And in the line, where they'd left it, the gap. Clear. Sharp. Nobody in it. The wall behind and the dusk through it and Yunjin's arm out into the air, round nothing, round somebody." },
-            { s: 'eunchae', f: 'sad', t: "...She's in it. Look. She's in it. You can tell exactly where she'd be." }
+            { n: "And in the line, where they'd left room, the gap. Clear. Sharp. Nobody in it. The wall behind and the dusk through it and Yunjin's arm out into the air, round nothing, round somebody." }, // Dec 13 2026 (Kat's answers) (reads for one gap or more)
+            { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], max: 1 }, then: [ // Dec 13 2026 (Kat's answers) (singular only when one girl is gone)
+              { s: 'eunchae', f: 'sad', t: "...She's in it. Look. She's in it. You can tell exactly where she'd be." }
+            ], else: [
+              { s: 'eunchae', f: 'sad', t: "...They're in it. Look. They're in it. You can tell exactly where they'd be." } // Dec 13 2026 (Kat's answers) (two or three gone)
+            ] }
           ] },
           { s: 'yunjin', f: 'neutral', t: "Send it to all of us. Then go put it in the books. Every one. On the last page." },
           { s: 'eunchae', f: 'neutral', t: "Solar's is full. Solar's last page is me." },

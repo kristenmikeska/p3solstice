@@ -37,14 +37,14 @@
     place: 'Iwatodai Station · Steps', time: 'Evening',
     scene: [
       { bg: 'iwatodaidorm-livingroom-night-summer', music: 'night' },
-      { n: "The lounge was loud in the ordinary way. Junpei losing at something on the television and blaming the controller. Koromaru asleep across the bottom stair so that everybody who went up had to step over him and apologise. Somebody's rice cooker clicking over to warm in the kitchen. Solar sat on the arm of the couch with a magazine open on her knee that she hadn't read a word of, and under all of it, so far down she'd have said it was the pipes, she heard it." },
+      { n: "The lounge was loud in the ordinary way. Junpei losing at something on the television and blaming the controller. Koromaru asleep across the bottom stair so that everybody who went up had to step over him and apologize. Somebody's rice cooker clicking over to warm in the kitchen. Solar sat on the arm of the couch with a magazine open on her knee that she hadn't read a word of, and under all of it, so far down she'd have said it was the pipes, she heard it." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Up toward the top of a tune. And turning away." },
       { n: "Nobody else looked up. She put the magazine down and went to the door and put her shoes on, and Yukari said *where are you going* without taking her eyes off the screen, and Solar said *konbini*, which was the answer everybody gave, and nobody had ever once checked." },
       { place: 'Iwatodai Station · Steps', time: 'Evening', bg: 'eqx-station-steps-night', music: 'mystery' },
       // BG: eqx-station-steps-night — the steps up to Iwatodai station at night, wet, under one buzzing lamp, a woman's black instrument case open on the top step (Act V asks for it too).
       { n: "The evening rush was nearly over. People came down the station steps in twos and threes with their jackets over their arms and their ties pulled loose, and went off along the street toward the strip and the river and their own front doors, and none of them looked back up the steps, and none of them looked at the top one." },
       { n: "There was a case on the top step. Black. Long, with a curved shoulder and a narrow waist, the shape of something sleeping on its side. Open. The lining inside it was blue velvet worn shiny in two places, and there was nothing in it, only the hollow where something had lain, and a little white dust in the corners, and the lamp over the top step buzzing and buzzing the way it always had, because nobody in Iwatodai had ever reported it." },
-      { n: "She'd walked past this. Twice. In another March, in another April, on these exact steps. A case and a coat and a face like a held breath, and she'd gone by, because she had somewhere to be, and because that was the whole point of that woman: everyone went by." },
+      { n: "She'd walked past this. Twice. Last year, in June, on these exact steps. A case and a coat and a face like a held breath, and she'd gone by, because she had somewhere to be, and because that was the whole point of that woman: everyone went by." }, // Dec 13 2026 (Kat's answers) (the sightings were last June: Solar arrived 4/6/2009)
       { n: "The music started again. Above her. Not on the steps. Up, behind, inside the station, where the stairwell went up past the ticket machines to the overpass. Low and slow. The long way round a song." },
       { n: "She climbed. Past the case. Up the stairwell, two at a time, the music getting louder and then, at the top, on the overpass, with the tracks below and the bay a dark line beyond them, stopping. Nobody. A long empty walkway under strip lights. The smell of hot metal and someone's cigarette." },
       { n: "And then the music again, behind her. Down. Back where she'd come from." },
@@ -170,7 +170,7 @@
           { n: "*Don't be. Everyone did. You had somewhere to be. Everyone always has somewhere to be.*" },
           { n: "*Nobody else ever came back.*" }
         ] },
-        { t: "March and April. You had your case on that step.", notes: 3, then: [
+        { t: "Last June. Twice. You had your case on that step.", notes: 3, then: [ // Dec 13 2026 (Kat's answers) (the sightings were last June)
           { n: "A sound behind her. Not the viola. A laugh, she thought, almost. A breath with a crack down the middle." },
           { n: "*That step. Yes. The orchestra was on the eight-fourteen. I sat there every morning and every evening for a year and nobody knew where I sat.*" },
           { n: "*You knew.*" }
@@ -181,13 +181,17 @@
       ] },
       { n: "At nine the lamp stopped buzzing, the way it did; and in the quiet she heard the case latches go, one, two, and the light feet going up into the station." },
       { n: "The last sheet was on the step beside her. No words on it. Only music: four bars in pencil, very neat, with a little arc over the last note that meant hold it as long as you like." },
-      { n: "She couldn't read music. She kept it anyway, flat, inside the cover of her maths book, where it would be safe." },
+      { n: "She couldn't read music. She kept it anyway, flat, inside the cover of her math book, where it would be safe." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { flag: 'eqx-hanne-bars' }
     ] },
 
     { after: '7/22', title: '2: an empty flat', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
       { bg: 'eqx-station-steps-night' },
-      { n: "The whole town had gone soft and slow with heat. Even at seven the steps were warm through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it sweating." }, // Dec 13 2026 (review) (rank 2 can play after summer break ends)
+      { ifEvent: 'eqx-glove', then: [ // Dec 13 2026 (Kat's answers) (a late finder plays rank 2 in the autumn)
+        { n: "The heat had gone out of the town at last. Even at seven the steps were cold through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it cold enough to hurt her fingers." }
+      ], else: [
+        { n: "The whole town had gone soft and slow with heat. Even at seven the steps were warm through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it sweating." }
+      ] },
       { n: "She bought two. Cold barley tea. She came up the steps with her eyes on her shoes, past the music, turned, sat; and then, without looking, she reached back over her own shoulder and set the second can on the top step, beside where the sound was coming from, the way you'd put a saucer of milk out for something that didn't like to be watched eating." },
       { s: 'solar', f: 'happy', t: "Hanne. That one's yours." },
       { n: "The music went on to the end of the phrase. Then it stopped. A pause. And then, behind her, small and ordinary and so surprising that she nearly turned round after all, the crack and hiss of a ring-pull." },
@@ -250,7 +254,7 @@
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "No note. No music. A paper, after a long time, pushed along the landing until its corner touched her hand." },
       { n: "*Do you know what happened in August. Last year. Not here. There.*" }, // Dec 13 2026 (review) (rank 3 can play in September or later)
-      { n: "She knew. Everyone in the dorm who'd been there knew. The Last Train. The night of the sixth, last summer, when the trains had kept running in the green and taken the people nobody held, one carriage at a time." }, // Dec 12 2026 (review) (the Last Train was 8/6 of the Solstice year: last year)
+      { n: "She knew. Everyone in the dorm who'd been there knew. The Last Train. The night of the sixth, her first summer here, when the trains had kept running in the green and taken the people nobody held, one carriage at a time." }, // Dec 12 2026 (review) (the Last Train was 8/6 of the Solstice year: last year) // Dec 13 2026 (Kat's answers) (rank 3 can play in the new year, when 'last summer' would point at this one)
       { n: "*I was on the platform for the eight-fourteen. It came at midnight instead. I got on because it was the train I always got on. Nobody said wait. There wasn't anybody there to say it.*" },
       { n: "*I've thought about it every day for a year. Not the train. The platform. All the people standing on it not saying wait.*" },
       { choose: [
@@ -375,7 +379,11 @@
 
     { after: '9/6', title: '5: ten', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'eerie', scene: [
       { bg: 'eqx-station-steps-night' },
-      { n: "September came in hot and stayed hot, and the evenings got shorter anyway, the way they do whether the weather agrees or not. By seven the steps were in shadow. By eight the lamp was the only light on them, and the moths had found it." },
+      { ifEvent: 'eqx-glove', then: [ // Dec 13 2026 (Kat's answers) (a late finder plays rank 5 in October or November)
+        { n: "The heat went at last, and the evenings got shorter, the way they do whether the weather agrees or not. By six the steps were in shadow. By seven the lamp was the only light on them." }
+      ], else: [
+        { n: "September came in hot and stayed hot, and the evenings got shorter anyway, the way they do whether the weather agrees or not. By seven the steps were in shadow. By eight the lamp was the only light on them, and the moths had found it." }
+      ] },
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "The note went up. And the paper came, and it was already long; she'd been writing it before Solar came. Solar could tell, because the pencil was blunt at the end and sharp at the beginning." },
       { ifEvent: 'eqx-glove', then: [
@@ -470,12 +478,16 @@
       ], else: [
         { ifFlag: 'eqx-hanne-reported', then: [
           { n: "*You told her I'm alive,* Hanne said. *The one with the board.*" },
-          { s: 'solar', f: 'happy', t: "Just that. She didn't ask where. She drew a line under your name. Not through it. Under it." },
+          { ifFlag: 'eqx-hanne-told', then: [ // Dec 13 2026 (Kat's answers) (her name is on the board only if Solar gave it in August)
+            { s: 'solar', f: 'happy', t: "Just that. She didn't ask where. She drew a line under your name. Not through it. Under it." }
+          ], else: [
+            { s: 'solar', f: 'happy', t: "Just that. She didn't ask where. She wrote *the violist* on the board and drew a line under it. Not through it. Under it." }
+          ] },
           { n: "Hanne was quiet a moment. *Under,* she said. *Like it's the answer to a sum.*" }
         ] }
       ] },
       { n: "She talked, a little. Never much at once, and never near anything Solar wanted to ask. Solar learned the shape of the edge quickly: there was a place in every sentence where Hanne's eyes went to her left hand and her mouth went careful, and turned the sentence round, and went the long way." },
-      { n: "She slept on the trains, she said. The last one out went to the depot at Tatsumi and nobody checked the end car; you lay down on the seats with the case under your head and the cleaners woke you at five and didn't mind. She ate what Solar brought. She practised every evening, here, because the steps had the right sound: the wall at your back, the open street in front, nothing to swallow the note." },
+      { n: "She slept on the trains, she said. The last one out went to the depot at Tatsumi and nobody checked the end car; you lay down on the seats with the case under your head and the cleaners woke you at five and didn't mind. She ate what Solar brought. She practiced every evening, here, because the steps had the right sound: the wall at your back, the open street in front, nothing to swallow the note." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Then she took the viola out, and showed her." },
       { n: "She couldn't hold the bow. Not properly. She held it with the thumb and the first finger of the splinted hand, pinched, like a pencil, and the bow wobbled, and the note skidded. She stopped the string with the thumb of her left hand, and then the first finger. That was all the notes she had: what one finger could make, sliding." },
       { n: "*Steady,* she said, to the viola. *Not wide. Steady.*" },
@@ -509,7 +521,7 @@
       ] },
       { n: "Then Hanne said, *Will you tell me what you remember? Of me. From before. I'd like to know what I looked like from the outside.*" },
       { n: "So Solar told her." },
-      { n: "March, last year, the week she'd arrived. The station steps every morning at seven-forty because she was always late for the eight-fourteen. A woman on the top step, at the side, against the wall, with a long black case. A blue coat. A face like a held breath. She'd thought: she's waiting for somebody. And gone past. And April, the same woman, the same step, a little thinner, and she'd thought: whoever she's waiting for isn't coming. And gone past." }, // Dec 12 2026 (review) (the Solstice year is last year)
+      { n: "June, last year, in the rains. The station steps every morning at seven-forty because she was always late for the eight-fourteen. A woman on the top step, at the side, against the wall, with a long black case. A blue coat. A face like a held breath. She'd thought: she's waiting for somebody. And gone past. And a week or two on, the same woman, the same step, a little thinner, and she'd thought: whoever she's waiting for isn't coming. And gone past." }, // Dec 12 2026 (review) (the Solstice year is last year) // Dec 13 2026 (Kat's answers) (both sightings were last June, as story-act2 has it)
       { n: "*Yes,* Hanne said. *That's me.*" },
       { n: "And then she told her own half of it. The orchestra on the far side of Port Island, rehearsals at nine. The eight-fourteen. The step at the side, because the wall at your back meant nobody could come up behind you. Every morning and every evening for a year. *I used to count,* she said. *How many people went past. To see if one would stop. I got to forty thousand, about. I stopped counting in the summer. Then the train came.*" },
       { choose: [
@@ -624,7 +636,7 @@
         ] }
       ] },
       { n: "She told it slowly. Carefully. Solar watched her left hand the whole time, lying on her knee, the thumb and the first finger; and every time the story came near a certain place, Hanne's eyes went to the hand too, and she went round. She'd got good at going round." },
-      { n: "*The season ended. I told you that. The party and the card. And I went home with the card and sat in the chair by the window, every night, for weeks. I stopped practising. I'd never stopped practising in my life, not for a day, not since I was six. I just sat.*" },
+      { n: "*The season ended. I told you that. The party and the card. And I went home with the card and sat in the chair by the window, every night, for weeks. I stopped practicing. I'd never stopped practicing in my life, not for a day, not since I was six. I just sat.*" }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "*And one night there was a knock. Twice. Late. Nobody had knocked on my door in two years; there was nobody to knock. And through the door, a voice said, open the door, it's only me.*" },
       { n: "*It was my mother's voice. I hadn't heard it since I was five. I'd forgotten it completely; I'd have told you I didn't remember it at all. And I heard it through the door and I knew it the way you know your own hand.*" },
       { n: "*I knew she was dead. I want you to understand that. I wasn't confused. I knew she was dead and I knew it couldn't be her and I got up out of the chair anyway and went to the door, because it was the first time in my whole life anyone had come to my door asking to be let in.*" },
@@ -658,9 +670,9 @@
     { after: '2/19', title: '10: held', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
       { bg: 'eqx-station-steps-night' },
       { ifFlag: 'dead.junpei', then: [
-        { n: "The day after the rope, everything was too loud and too quiet at once. The dorm had a cap on the back of a chair that nobody would touch. Solar couldn't be in it. She went to the steps at seven because there was nowhere else in Iwatodai that didn't have somebody's absence in it, and she wanted, very badly, to sit next to someone who'd been nobody's for a long time and had lived." }
+        { n: "Since the rope, everything had been too loud and too quiet at once. The dorm had a cap on the back of a chair that nobody would touch. Solar couldn't be in it. She went to the steps at seven because there was nowhere else in Iwatodai that didn't have somebody's absence in it, and she wanted, very badly, to sit next to someone who'd been nobody's for a long time and had lived." } // Dec 13 2026 (Kat's answers) (rank 10 can play any evening after 2/19)
       ], else: [
-        { n: "The day after the rope, the whole household slept until noon and woke up hungry and stupid and alive, and Junpei made eggs for everybody badly and everyone ate them. In the evening Solar went to the steps, because she'd been going to the steps since the summer, and because she wanted to tell somebody who'd understand what it was to hold a strand and feel it go soft, and not let go." } // Dec 13 2026 (review) (head count varies by route; she can be found as late as 9/22)
+        { n: "The day after the rope, the whole household had slept until noon and woken up hungry and stupid and alive, and Junpei had made eggs for everybody badly and everyone had eaten them. Solar went to the steps in the evening, because she'd been going to the steps since the summer, and because she wanted to tell somebody who'd understand what it was to hold a strand and feel it go soft, and not let go." } // Dec 13 2026 (review) (head count varies by route; she can be found as late as 9/22) // Dec 13 2026 (Kat's answers) (rank 10 can play any evening after 2/19)
       ] },
       { n: "Hanne wasn't alone." },
       { n: "Solar stopped at the bottom of the steps with the two cans of milk tea in her hands and stood there in the cold and stared." },
@@ -669,7 +681,11 @@
       { s: 'akihiko', f: 'neutral', t: "I run past here. I've been running past here since August. You think I didn't see you on that step every week?" },
       { s: 'akihiko', f: 'earnest', t: "I never came up. It wasn't mine. Tonight I wanted to. So I did." },
       { s: 'mitsuru', f: 'neutral', t: "Akihiko told me in October where you went. I told him I didn't want to know. That was a lie; I wanted very much to know. But you'd been asked not to bring us, and you didn't, and that was yours to keep." },
-      { s: 'mitsuru', f: 'neutral', t: "I came because I took a name off a whiteboard this morning. It was under a word I'd written in July. I wanted to tell her myself that it isn't under that word anymore." },
+      { ifFlag: 'eqx-hanne-told', then: [ // Dec 13 2026 (Kat's answers) (her name is on the board only if Solar gave it in August)
+        { s: 'mitsuru', f: 'neutral', t: "I came because I took a name off a whiteboard this morning. It was under a word I'd written in July. I wanted to tell her myself that it isn't under that word anymore." }
+      ], else: [
+        { s: 'mitsuru', f: 'neutral', t: "I came because there's a word on a whiteboard I wrote in July, and for half a year I've wondered whether the woman on the bridge belonged under it. I wanted to tell her myself that she doesn't." }
+      ] },
       { n: "Hanne was looking at Mitsuru with an expression Solar had never seen on her face. Not afraid. Not grateful exactly. The way you'd look at a door you'd always thought was a wall." },
       { s: 'elizabeth', f: 'neutral', t: "And I came because I've let go of my end. Slowly. The way I was taught. It took me since November." },
       { s: 'elizabeth', f: 'sad', t: "I wanted to see who'd been holding the other end. I hadn't ever looked at her properly. I only ever held her door. One should look at the people whose doors one holds." },

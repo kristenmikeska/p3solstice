@@ -236,16 +236,21 @@
         { t: '(Solar kneels in the hall with her hands on her knees.) Junpei was caught on his way back from the boys’ room with a pillow under his arm. Haechan was caught for no reason anyone can name.' }]);
       L.push(T.cgLine(null));
       if (T.sheet('jungwon', 'pillow') && T.came('jungwon')) L = L.concat([() => boysIn(T),
-        { t: '(Solar presses her ear to the wall.) The boys are losing their own war in there. Jungwon is apologising to every pillow he throws.' },
+        { t: '(Solar presses her ear to the wall.) The boys are losing their own war in there. Jungwon is apologizing to every pillow he throws.' }, // Dec 13 2026 (Kat's answers) (American spelling)
         () => F.querySelectorAll('.boys, .boyv').forEach(n => n.remove())]);
       if (eer) {
+        // Dec 13 2026 (Kat's answers) (the head count comes from who came: Solar and the girls in the room; the teacher says one more)
+        const NUM = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], n = 1 + GIRLS.filter(id => T.came(id)).length;
+        const futons = n === 6 ? '(Solar looks at the window.) There are six futons. There were always six futons. The pillow she threw at the window is on the floor by the glass, cold, a little damp.'
+          : n < 6 ? `(Solar looks at the window.) Six futons, and ${NUM[n]} of them slept in; the others are made up flat and cold, the way they were. There were always six futons. The pillow she threw at the window is on the floor by the glass, cold, a little damp.`
+          : `(Solar looks at the window.) There are ${NUM[n]} futons, edge to edge. There were always ${NUM[n]} futons. The pillow she threw at the window is on the floor by the glass, cold, a little damp.`;
         const q = T.only(['fuuka', 'hyein', 'yukari'], GIRLS)[0] || 'yukari', a = T.only(['minji', 'hanni', 'yunjin'], GIRLS)[0] || 'hanni', h = T.only(['hyein', 'yunjin', 'hanni'], GIRLS).filter(x => x !== q && x !== a)[0] || q;
         L = L.concat([
           () => F.classList.add('eer'),
-          { who: q, m: 'serious', t: 'Did the teacher say seven?' },
+          { who: q, m: 'serious', t: `Did the teacher say ${NUM[n + 1]}?` }, // Dec 13 2026 (Kat's answers) (n + 1)
           T.cgLine('eqx-trip-school-count', 'eqx-trip-school-room-seventh'),
-          { who: a, m: 'neutral', t: 'She can’t count. There’s six of us.' },
-          { t: '(Solar looks at the window.) There are six futons. There were always six futons. The pillow she threw at the window is on the floor by the glass, cold, a little damp.' },
+          { who: a, m: 'neutral', t: `She can’t count. There’s ${NUM[n]} of us.` }, // Dec 13 2026 (Kat's answers) (n, from who came)
+          { t: futons }, // Dec 13 2026 (Kat's answers) (the futon line follows the count)
           { who: h, m: 'surprised', t: 'Who closed the curtain?' },
           T.cgLine(null)
         ]);

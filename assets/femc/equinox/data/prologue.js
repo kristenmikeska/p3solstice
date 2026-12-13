@@ -249,7 +249,7 @@ window.FEMC_GAME_PROLOGUE = {
     ], else: [
       { n: "Nothing she could use. Snow, and dark, and a blur of light, and then red, all at once, as if the lens had been dipped in wine. She played it again anyway. Then again. It was something to do with her hands." }
     ] },
-    { n: "Down the platform, Lee Jaehyun was standing by the timetable with his coat hanging open like he'd been interrupted putting it on, looking at the departures board, which had stopped. He didn't look surprised. Solar's brother hardly ever looked surprised. He looked like a man waiting for a train he'd been told was cancelled and had decided, personally, not to accept it." },
+    { n: "Down the platform, Lee Jaehyun was standing by the timetable with his coat hanging open like he'd been interrupted putting it on, looking at the departures board, which had stopped. He didn't look surprised. Solar's brother hardly ever looked surprised. He looked like a man waiting for a train he'd been told was canceled and had decided, personally, not to accept it." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'jaehyun', f: 'neutral', t: "The board's stopped at midnight." },
     { s: 'minji', f: 'neutral', t: "Everything's stopped at midnight." },
     { s: 'jaehyun', f: 'serious', t: "Then we walk." },

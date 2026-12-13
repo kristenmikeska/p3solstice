@@ -117,7 +117,7 @@
   world: 'R', romance: null, arrives: '7/6', starts: '7/7', lodging: 'guesthouse',
   home: { area: 'station', spot: 'The Overpass', slot: 'after', days: [1, 3, 4, 6],
           hint: 'Afternoons on the overpass above Iwatodai Station’s ticket gates. The best seat in town for watching who leaves.' },
-  approach: "On the overpass above Iwatodai Station's ticket gates a girl in sunglasses is sitting on the rail with her ankles crossed and an iced coffee sweating beside her, photographing the crowd below one face at a time, and she lifts the coffee at you without lowering the phone.",
+  approach: "On the overpass above Iwatodai Station's ticket gates Danielle is sitting on the rail in her sunglasses with her ankles crossed and an iced coffee sweating beside her, photographing the crowd below one face at a time, and she lifts the coffee at you without lowering the phone.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '7/8', title: '1: the best seat, again', place: 'Iwatodai Station · Overpass', time: 'After School', music: 'mystery', scene: [
       { bg: 'iwatodai-station-overpass' },
@@ -217,7 +217,7 @@
     ] },
     { after: '8/19', title: '2: the seventh', place: 'Iwatodai Station · Overpass', time: 'Daytime', music: 'mystery', scene: [
       { bg: 'iwatodai-station-overpass' },
-      { n: "In August the overpass was a greenhouse. The sun stood on the glass roof all afternoon and the heat collected under it, thick and still, with nowhere to go, and the air inside smelled of warm dust and hot steel and the sweetish plastic of the rubber matting, and the few people who crossed did it fast, heads down, as if they were walking through a sauna in their clothes." },
+      { n: "At the end of summer the overpass was a greenhouse. The sun stood on the glass roof all afternoon and the heat collected under it, thick and still, with nowhere to go, and the air inside smelled of warm dust and hot steel and the sweetish plastic of the rubber matting, and the few people who crossed did it fast, heads down, as if they were walking through a sauna in their clothes." }, // Dec 13 2026 (Kat's answers) (rank 2 can play in September)
       { n: "Below, summer break had slowed the gates. *Pon. Pon.* Fewer commuters, more children, families with coolers and folding chairs heading for the beach line, a girl in a yukata a week too late for the festival, carrying her sandals in her hand." },
       { n: "Danielle was on the rail. Of course she was. She'd moved to the shady side, under the one strip of roof somebody had painted white, and she had a paper fan from the festival in one hand, pink, with a cartoon goldfish on it, and her phone in the other, and two iced coffees sweating on the steel beside her. Two. She'd been expecting company." },
       { s: 'danielle', f: 'neutral', t: "You're late. It's fine. The ice is still alive. Barely. Like everyone in this town." },
@@ -334,7 +334,7 @@
     ] },
     { after: '10/7', title: '3: forty-one lamps', place: 'Iwatodai Station · Overpass', time: 'After School', music: 'mystery', scene: [
       { bg: 'iwatodai-station-overpass' },
-      { n: "October had got into the glass. The overpass that had been a greenhouse in August was a cold box now in the afternoons, the sun coming in low and white and not warming anything, the rubber matting gritty with the first dead leaves blown up the stairs, and the gates below went *pon, pon* for people in jackets with their collars turned up and their hands in their pockets, walking fast." },
+      { n: "Autumn had got into the glass. The overpass that had been a greenhouse in August was a cold box now in the afternoons, the sun coming in low and white and not warming anything, the rubber matting gritty with the first dead leaves blown up the stairs, and the gates below went *pon, pon* for people in jackets with their collars turned up and their hands in their pockets, walking fast." }, // Dec 13 2026 (Kat's answers) (rank 3 can play in November)
       { n: "Danielle wasn't on the rail." },
       { n: "Solar looked twice. The rail on the shady side, the painted strip of roof, the place where the coffee always sweated its ring. Empty. Then she saw her: further along, near the east end, sitting on the floor. On the gritty matting, with her back against the glass and her knees up and her arms round them, in a cardigan that wasn't hers, a Gekkoukan one again, buttoned wrong. Facing away from the river. Facing the wall." },
       { n: "There was no coffee. Her phone was on the floor beside her, face down. Solar had never once seen it face down on its own. It always had a hand on it." },
@@ -475,7 +475,7 @@
     ] },
     { after: '10/21', title: '4: one-hour photo', place: 'Iwatodai Station · Overpass', time: 'After School', music: 'mystery', scene: [
       { bg: 'iwatodai-station-overpass' },
-      { n: "She was back on the rail. That was the first thing, and Solar felt it in her shoulders before she'd finished climbing the stairs: the shady side, the painted strip of roof, the ankles crossed, the sunglasses, though the sun in late October came in so low and thin through the glass it hardly needed them. The cardigan was buttoned right. Somebody had done her lip gloss, and it had been her." },
+      { n: "She was back on the rail. That was the first thing, and Solar felt it in her shoulders before she'd finished climbing the stairs: the shady side, the painted strip of roof, the ankles crossed, the sunglasses, though the autumn sun came in so low and thin through the glass it hardly needed them. The cardigan was buttoned right. Somebody had done her lip gloss, and it had been her." }, // Dec 13 2026 (Kat's answers) (rank 4 can play into November)
       { n: "But no phone. Her phone was in the cardigan pocket, face in. What she had up to her eye instead was a little cardboard box, yellow and black, the size of a bar of soap, with a plastic lens in the front of it and a wheel on the top, and she was looking down through it at the ticket gates with one eye shut, and pressing the button with her thumb, *click*, and then winding the wheel with the same thumb, *zzt zzt zzt*, very fast, like somebody who'd been doing it all week." },
       { s: 'danielle', f: 'neutral', t: "Don't. I know. It's very retro. It's very *I found my dad's camera in the attic*. It was six hundred yen at the konbini, they had them by the batteries. Twenty-seven pictures. I've got one left." },
       { s: 'danielle', f: 'neutral', t: "Phones get washed. You know that. Everybody knows that. You film a thing in the red and you go to look at it and it's the sea. Or it's fine, and then you wish it was the sea." },
@@ -510,7 +510,7 @@
         { ifFlag: 'eqx-asked-danielle', then: [
           { s: 'danielle', f: 'neutral', t: "I'm your lookout. You asked me. So I look out. It's very simple. I've never had a job before. It's a very low-paying job. I love it." }
         ] },
-        { s: 'danielle', f: 'neutral', t: "I'm being broke. I'm being so broke. I haven't made a list in eleven days. Pictures don't count. Pictures are art." },
+        { s: 'danielle', f: 'neutral', t: "I'm being broke. I'm being so broke. I haven't made a list in days. Pictures don't count. Pictures are art." }, // Dec 13 2026 (Kat's answers) (no fixed count of days since rank 3)
         { s: 'danielle', f: 'neutral', t: "...Here's a funny thing, though. Lying in bed. I used to do the whole house at home. Room by room, every room, every door, who's behind it and what they did last spring and what they'd pay. Like counting sheep. It's how I fall asleep. I've done it since I was twelve." },
         { s: 'danielle', f: 'neutral', t: "Now I get to the second floor and it's just doors. Doors and doors. I can't remember who's behind any of them. I lie there and I go, who's in the corner room? And it's just a door." },
         { n: "She laughed. It was the light one, the pleasant one. Solar didn't laugh. Danielle noticed." },
@@ -656,7 +656,7 @@
     ] },
     { after: '11/11', title: '5: said no', place: 'Iwatodai Station · Overpass', time: 'After School', music: 'rain', scene: [
       { bg: 'iwatodai-station-overpass' },
-      { n: "It had rained since morning, a thin cold November rain that didn't fall so much as hang, and the overpass smelled of it, wet concrete and wet wool and the rubber matting giving up the whole day's footprints in gray smears. The glass ran. You couldn't see the gates through it, only the lights of them, blurred and doubled, and the shapes of umbrellas going through, black and clear and one red, *pon, pon*, like pieces moving on a board." },
+      { n: "It had rained since morning, a thin cold rain that didn't fall so much as hang, and the overpass smelled of it, wet concrete and wet wool and the rubber matting giving up the whole day's footprints in gray smears. The glass ran. You couldn't see the gates through it, only the lights of them, blurred and doubled, and the shapes of umbrellas going through, black and clear and one red, *pon, pon*, like pieces moving on a board." }, // Dec 13 2026 (Kat's answers) (rank 5 can play in December)
       { n: "Danielle had a red umbrella too. She'd opened it indoors, on the overpass, under the painted strip of roof where it wasn't raining at all, and was sitting under it on the rail with her knees up, like a girl in a painting of a girl under an umbrella, and she had two cans of hot coffee from the machine, one tucked in each sleeve of her cardigan against her wrists." },
       { s: 'danielle', f: 'neutral', t: "It's bad luck. Opening an umbrella inside. I know. I'm doing it on purpose. I want to see what happens. Nothing's happened. I've been here an hour. That's information." },
       { n: "She pulled one of the cans out of her sleeve and held it out. It was hot through the cardboard sleeve of the cardigan, hot enough to be nearly painful, the way you want a thing to be in November." },
@@ -822,9 +822,14 @@
       ] },
 
       { n: "She didn't say anything for a while after that. The lights blinked. The gates went *pon, pon*. A train came in under them with its windows steamed and went out again." },
-      { s: 'danielle', f: 'neutral', t: "The girls are at the guesthouse now. Your four. Since Thursday. They're on the second floor at the end, next to Jaemin, so Jaemin's become a morning person out of fear. Chaewon does a headcount at the breakfast table. She includes me. I've never been counted at a breakfast table in my life." },
-      { s: 'danielle', f: 'neutral', t: "Kazuha doesn't sleep. I hear her. My room's across from theirs. She gets up at four and walks up and down the corridor in socks. Very quiet. Like she's trying not to wake a building." },
-      { s: 'danielle', f: 'neutral', t: "...I gave her my heater. Mine's better. It has a timer. Don't tell anybody. If you tell anybody I'll say you're lying and they'll believe me, because I'm much more believable than you, because I've never been nice to anyone." },
+      { ifBefore: '1/20', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after 1/20, when the girls can be dead or kept)
+        { s: 'danielle', f: 'neutral', t: "The girls are at the guesthouse now. Your four. Since the ninth. They're on the second floor at the end, next to Jaemin, so Jaemin's become a morning person out of fear. Chaewon does a headcount at the breakfast table. She includes me. I've never been counted at a breakfast table in my life." }, // Dec 13 2026 (Kat's answers) (no fixed weekday)
+        { s: 'danielle', f: 'neutral', t: "Kazuha doesn't sleep. I hear her. My room's across from theirs. She gets up at four and walks up and down the corridor in socks. Very quiet. Like she's trying not to wake a building." },
+        { s: 'danielle', f: 'neutral', t: "...I gave her my heater. Mine's better. It has a timer. Don't tell anybody. If you tell anybody I'll say you're lying and they'll believe me, because I'm much more believable than you, because I've never been nice to anyone." }
+      ], else: [
+        { s: 'danielle', f: 'neutral', t: "The girls came to the guesthouse in December. Your four. Second floor at the end, next to Jaemin, so Jaemin became a morning person out of fear. Chaewon did a headcount at the breakfast table. She included me. I'd never been counted at a breakfast table in my life." }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { s: 'danielle', f: 'neutral', t: "Kazuha didn't sleep. My room's across from theirs. She got up at four and walked up and down the corridor in socks, very quiet, like she was trying not to wake a building, so I gave her my heater. Mine's better. It has a timer. Don't tell anybody." } // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+      ] },
       { n: "She said it fast, to the gates, and moved on before it could be a thing anyone had heard." },
       { s: 'danielle', f: 'neutral', t: "That's why I've got the duvet. No heater. It's very simple. It's cause and effect." },
 
@@ -1077,7 +1082,7 @@
       { s: 'danielle', f: 'neutral', t: "...I thought it'd feel like something. Stepping through. It's a gate." },
       { n: "She stepped through." },
       { bg: 'eqx-oka-front-hall-night' },
-      { n: "The front hall was cold the way only an empty house is cold, a cold that had been sitting still for three weeks and didn't want to be disturbed. The slippers were still there. Forty pairs, all along the step, toes to the door, the way the household had found them on the twenty-second, nobody able to bring themselves to turn them round. The light from the frosted glass lay across them gray." },
+      { n: "The front hall was cold the way only an empty house is cold, a cold that had been sitting still for weeks and didn't want to be disturbed. The slippers were still there. Forty pairs, all along the step, toes to the door, the way the household had found them on the twenty-second, nobody able to bring themselves to turn them round. The light from the frosted glass lay across them gray." }, // Dec 13 2026 (Kat's answers) (rank 8 can play later than three weeks after 12/21)
       { n: "Danielle looked at the slippers for a long time. She didn't take her phone out. Her hand went into the coat pocket and stayed there, and Solar knew, without having to look, which pocket, and what it was holding on to." },
       { s: 'danielle', f: 'neutral', t: "Forty. I'd have had thirty-one. On my list. Thirty-one people who went in." },
       { s: 'danielle', f: 'neutral', t: "She had nine I didn't see. Nine. From my seat. I had the best seat in town and she had nine I never saw." },
@@ -1160,7 +1165,7 @@
           { s: 'danielle', f: 'neutral', t: "Isn't. I mean isn't. He's not in it. I looked for him first, even now, after. My whole body did a thing, here, like missing a step. He's at the guesthouse upright. I'm going to go and sit on the stairs and listen." }
         ] }
       ] },
-      { ifBefore: '1/20', then: [{ ifFlag: 'eqx-danielle-book-mark', then: [
+      { ifBefore: '1/20', then: [{ flag: 'eqx-danielle-book-before' }, { ifFlag: 'eqx-danielle-book-mark', then: [{ flag: 'eqx-danielle-sent-mark' }, // Dec 13 2026 (Kat's answers) (records that she saw the page before 1/20 and sent Solar to Mark, for rank 9)
         { s: 'danielle', f: 'neutral', t: "I saw it. I see everything. That's my whole problem. I saw Mark's name. In his hand. That little slant. He signs his setlists like that." },
         { s: 'danielle', f: 'serious', t: "I don't know what the twentieth is. Don't tell me. I don't want you to tell me, because you'll tell me the truth. But Mark's on it, and I'm going to go back to the guesthouse tonight and sit on the stairs outside his room and listen to him play, the way I used to listen at the music building, and I'm not going to tell him anything, because what would I tell him. *Your name's in a book.* He'd laugh. He'd say *Dani, everybody's name's in a book.*" },
         { s: 'danielle', f: 'sad', t: "...Go and see him. Will you. Go and sit with him at the piano. Before the twentieth. I don't know why. I'm telling you as a girl who knows things. Go and sit with him." }
@@ -1277,10 +1282,14 @@
         ] }
       ] },
       { n: "The light was going. The glass had started to show their reflections back to them, two girls against a wall, faint, with the gates showing through their bodies." },
-      { s: 'danielle', f: 'neutral', t: "Here's what I can't stop thinking. The book. The page. I knew. A week before, I knew, I had it in front of me in somebody else's handwriting, and it was true, and it bought nobody anything. Again." },
+      { ifFlag: 'eqx-danielle-book-before', then: [ // Dec 13 2026 (Kat's answers) (she only read the page in advance if rank 8 came before 1/20)
+        { s: 'danielle', f: 'neutral', t: "Here's what I can't stop thinking. The book. The page. I knew. A week before, I knew, I had it in front of me in somebody else's handwriting, and it was true, and it bought nobody anything. Again." }
+      ], else: [
+        { s: 'danielle', f: 'neutral', t: "Here's what I can't stop thinking. The book. The page. It was there the whole time, in somebody else's handwriting, in an empty house, and it was true, and it would have bought nobody anything even if I'd read it in time. Again." } // Dec 13 2026 (Kat's answers) (rank 8 played after 1/20 variant)
+      ] },
       { s: 'danielle', f: 'serious', t: "Knowing is worth nothing, Solar. It's worth absolutely nothing. I built my whole self out of it and it's paper. It's a page in a book in an empty house." },
       { choose: [
-        { t: "It wasn't nothing. You sent me to sit with him.", notes: 3, then: [
+        { ifFlag: 'eqx-danielle-sent-mark', t: "It wasn't nothing. You sent me to sit with him.", notes: 3, then: [ // Dec 13 2026 (Kat's answers) (she only sent Solar to Mark on one rank-8 path)
           { s: 'danielle', f: 'neutral', t: "Did I. Yeah. I did, didn't I." },
           { ifFlag: 'dead.mark', then: [
             { s: 'danielle', f: 'sad', t: "...Did you go? No. Don't tell me. If you went, I'll be glad, and I don't want to be glad about anything this week. If you didn't, I'll know whose fault that is, and it's mine, for telling you like it was a secret instead of just saying it." }
@@ -1397,10 +1406,10 @@
           { flag: 'eqx-danielle-home' }
         ], else: [
           { s: 'danielle', f: 'neutral', t: "And you said it was mine. Stay or go or spend it or don't. You gave me the most expensive answer anyone's ever given me, and I've been carrying it around all winter like a coin I couldn't change." },
-          { s: 'danielle', f: 'neutral', t: "The note's got four lines now. The August one. Red cap. Two. Wednesday night. And this one, from the twentieth." },
+          { s: 'danielle', f: 'neutral', t: "The note's got four lines now. The August one. Red cap. Two. The night you handed me my own wallet. And this one, from the twentieth." }, // Dec 13 2026 (Kat's answers) (line two was typed in rank 3, on no fixed weekday)
           { n: "She took the phone out and opened the note and, for the first time, turned the screen round and held it out." },
           { n: "*red cap. said no.*" },
-          { n: "*i said no too. to the seat.*" },
+          { n: "*somebody said it was mine. so it's mine.*" }, // Dec 13 2026 (Kat's answers) (typed in rank 3, before the seat existed)
           { n: "*i could have run after him and i didn't.*" },
           { n: "*i'm going home. not to spend it. to see if i can not.*" },
           { s: 'danielle', f: 'neutral', t: "That's it. That's the whole note. You're the only person who's ever going to see it. Don't put it anywhere." },
@@ -1419,7 +1428,7 @@
         ] },
         { t: "(Take it. Turn it over. Write on the back: DANIELLE. PAID IN FULL.)", notes: 3, flag: 'eqx-danielle-photo-signed', then: [
           { n: "She took the pen from her blazer and wrote it on the back, small, in the corner, and gave it back, and Danielle read it, and read it again, and her face did the thing it almost never did, all of it at once, for longer than a second. Two seconds. Three." },
-          { s: 'danielle', f: 'happy', t: "...You're not allowed to make me feel things on a Thursday. That's in the terms." }
+          { s: 'danielle', f: 'happy', t: "...You're not allowed to make me feel things on a school day. That's in the terms." } // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
         ] },
         { t: "Take one of me and you. Now. On the phone.", notes: 2, flag: 'eqx-danielle-photo-both', then: [
           { s: 'danielle', f: 'neutral', t: "On the *phone*? You want to be *digital*? With *me*? Do you know how many people would pay for a picture of you and me on a rail?" },

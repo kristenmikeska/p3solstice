@@ -264,7 +264,7 @@
       4: 'Takes Mr. Ueda at the gate his tea, every day at half past four.',
       6: 'Lives in Room 4 at the guesthouse. Keeps two lists there, one for each life.',
       8: { t: "Told my mother it's mine to come home. Politely. Meant every word.", romance: "Chosen, here too. He said carried, as the chair, and that was the vote." },
-      10: 'Filed both his lists in one folder. Labelled it with his own name.',
+      10: 'Filed both his lists in one folder. Labeled it with his own name.', // Dec 13 2026 (Kat's answers) (American spelling)
       12: "Does my mother's crossword with her, Tuesdays and Thursdays. Near was 14 down.",
       14: { t: 'Plays baduk with Taejoon. One eye dies, two eyes live. Nobody mentions a table.', romance: "Announced he'd miss the last train, in his minutes voice. Then didn't move." }
     }
@@ -302,7 +302,8 @@
       2: 'Loses to the crane game on purpose. Not on purpose. Both, he says.',
       4: 'Took me to watch him buy cough drops. Called it the least romantic date ever.',
       6: "Never wanted an audience. Wants somebody watching for him. It's a different thing.",
-      8: { t: 'Visits my mother with Cherry\'s melon bread. Sits where she can see him.', romance: "Told him he's the one I'm watching for. In the right lighting, finally." },
+      8: { t: 'Visits my mother with melon bread from the bakery. Sits where she can see him.', // Dec 13 2026 (Kat's answers) (present tense: no Cherry by name, she may be gone)
+        romance: "Told him he's the one I'm watching for. In the right lighting, finally." },
       10: 'Has a ten o\'clock curfew from my mother. Keeps it, swearing about it.',
       12: { t: 'Drove my mother to her Friday check in a borrowed Kirijo car. Eleven conditions.', romance: 'Borrowed Mitsuru\'s car, eleven conditions, broke none. Parked with the lights off.' },
       14: 'Taking japchae lessons from my mother in the dorm kitchen.'
@@ -533,7 +534,7 @@
       2: 'Leaves a saucer of rice out every night. A friend who follows you should eat.',
       4: "Says she's never been in the middle of anything. Here, she's in the middle.",
       6: 'Loves a sprung floor. The Gekkoukan gym stage gives under her and gives her back.',
-      8: "Teaching me the positions, one a day. Second's her favourite: you take up more room.",
+      8: "Teaching me the positions, one a day. Second's her favorite: you take up more room.", // Dec 13 2026 (Kat's answers) (American spelling)
       10: 'Planted the maple by the fifth stone, where the morning sun comes first.'
     }
   };

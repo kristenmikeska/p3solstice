@@ -17,30 +17,30 @@
     shinjiro: { 1: 'Dorm · Kitchen', 4: 'Feeds people, denies it', 8: 'Saves me a plate', 12: 'Roof garden co-owner', max: 'Home, basically',
       romance: { 1: 'Grumpy. Mine.', 12: 'Cooks for two now', max: 'My whole kitchen heart' } },
     mitsuru: { 1: 'Kirijo Group · Do not be late', 4: 'Senpai (very punctual)', 8: 'Lends me her lists', max: 'Queen of everything' },
-    yukari: { 1: 'Classmate · 3-F', 4: 'Archery, Mon Wed Fri', 8: 'Photo-booth partner', max: 'Best friend, armed' },
-    aigis: { 1: 'Classmate · 3-F', 4: 'Reports the sunset', 8: 'Roof-rail buddy', max: 'Favorite census-taker' },
+    yukari: { 1: 'Yuka · 3-F again', 4: 'Archery, Mon Wed Fri', 8: 'Photo-booth partner', max: 'Best friend, armed' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    aigis: { 1: 'Aigis · 3-F again', 4: 'Reports the sunset', 8: 'Roof-rail buddy', max: 'Favorite census-taker' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     junpei: { 1: 'Classmate · Dorm couch', 4: 'Runs the betting book', 8: 'Stupid funny, on call', max: 'Bro for life' },
     'ken-koromaru': { 1: 'Ken & his very good boy', 4: 'Featherman fan club', 8: 'Tennis-ball duty', max: 'My little brothers' },
-    'fuuka-chenle': { 1: 'The command room', 4: 'Machines & maps', 8: 'Tech support, 24/7', max: 'My navigators' },
+    'fuuka-chenle': { 1: 'Fuuka & Chenle · Command room', 4: 'Machines & maps', 8: 'Tech support, 24/7', max: 'My navigators' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
 
     // ── The searchers ──
-    haechan: { 1: 'Classmate · 3-F', 4: 'Dryer-top DJ', 8: 'Keeps all my receipts', 12: 'Best friend, very loud', max: 'Ride or die',
+    haechan: { 1: 'Hyuck · 3-F (ugh)', 4: 'Dryer-top DJ', 8: 'Keeps all my receipts', 12: 'Best friend, very loud', max: 'Ride or die', // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
       romance: { 1: 'Boyfriend?? Boyfriend.', 12: 'My sun, my headache', max: 'Love of my universe' } },
-    minji: { 1: 'Classmate · 3-F', 4: 'Films the sea wall', 8: 'Never deletes anything', 12: 'In half her videos', max: 'Best friend, on camera',
+    minji: { 1: 'Minji · Camera on', 4: 'Films the sea wall', 8: 'Never deletes anything', 12: 'In half her videos', max: 'Best friend, on camera', // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
       romance: { 1: 'Girlfriend, camera up', 12: 'Her favorite subject', max: 'Every frame, her' } },
-    jungwon: { 1: 'Student council', 4: 'Takes minutes. Of everything.', 8: 'Baduk at midnight', 12: 'Council of two', max: 'Best friend, on record',
+    jungwon: { 1: 'Jungwon · Council, always', 4: 'Takes minutes. Of everything.', 8: 'Baduk at midnight', 12: 'Council of two', max: 'Best friend, on record', // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
       romance: { 1: 'Boyfriend (minuted)', 12: 'Signed, sealed, mine', max: 'Motion carried: forever' } },
-    jihoon: { 1: 'Exchange student · Game Panic', 4: 'Losing to the crane', 8: 'Photo-booth lighting expert', 12: 'Crane-game co-pilot', max: 'Best friend, ten prizes deep',
+    jihoon: { 1: 'Park Jihoon, unfortunately', 4: 'Losing to the crane', 8: 'Photo-booth lighting expert', 12: 'Crane-game co-pilot', max: 'Best friend, ten prizes deep', // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
       romance: { 1: 'Boyfriend (crane champion)', 12: 'Won me, not the plushie', max: 'Jackpot' } },
-    hanni: { 1: 'Classmate · 3-F', 4: 'House rota boss', 8: 'Stamp-card partner', max: 'Window-seat soulmate' },
-    hyein: { 1: 'Classmate · 3-F', 4: 'Mannequin critic', 8: 'Fashion consultant (free)', max: 'My stylist for life' },
+    hanni: { 1: 'Hanni!!! · 3-F', 4: 'House rota boss', 8: 'Stamp-card partner', max: 'Window-seat soulmate' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    hyein: { 1: 'Hyein (the baby) · 3-F', 4: 'Mannequin critic', 8: 'Fashion consultant (free)', max: 'My stylist for life' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     jaehyun: { 1: 'Brother · Shrine steps', 4: 'Counts the shrine steps', 8: 'Step-running buddy', max: 'Big brother, on the record' }, // Dec 12 2026 (review) (he is her brother in the Syracuse life, not an exchange student with 'big brother energy')
-    mark: { 1: 'Exchange student · Station piano', 4: 'Takes requests', 8: 'Plays my song first', max: 'My piano man' },
-    danielle: { 1: 'Exchange student · Overpass', 4: 'Keeps lists, kindly', 8: 'Sunshine with a camera', max: 'My sunshine friend' },
-    'jaemin-sunoo': { 1: 'Exchange students · The big booth', 4: 'Karaoke duo', 8: 'Group-photo masters', max: 'My two favorite menaces' },
-    yunjin: { 1: 'Exchange student', 4: 'Sings to the gulls', 8: 'Tide-table gossip', max: 'Duet partner, forever' },
-    trio: { 1: 'Exchange students · Hagakure', 4: 'Jay, Niki & Sunghoon', 8: 'My dinner table', max: 'The brothers I picked' },
-    cherry: { 1: 'Exchange student', 4: 'Practice-cake supplier', 8: 'Official taster: me', max: 'Sweetest friend' },
+    mark: { 1: 'Mark · Station piano', 4: 'Takes requests', 8: 'Plays my song first', max: 'My piano man' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    danielle: { 1: 'Danielle · Overpass, watching', 4: 'Keeps lists. Of people.', 8: 'Horrible. Not to me.', max: 'Still horrible. Mine.' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows) · (Danielle's later lines drier, more her)
+    'jaemin-sunoo': { 1: 'Jaemin & Sunoo · The big booth', 4: 'Karaoke duo', 8: 'Group-photo masters', max: 'My two favorite menaces' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    yunjin: { 1: 'wifey', 4: 'wifey (sings to the gulls)', 8: 'wifey (tide-table gossip)', max: 'wifey. forever.' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows) · (Yunjin is saved as wifey)
+    trio: { 1: "Jungwon's boys · Hagakure", 4: 'Jay, Niki & Sunghoon', 8: 'My dinner table', max: 'The brothers I picked' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    cherry: { 1: "Cherry · Don't tell her anything", 4: 'Practice-cake supplier', 8: 'Official taster: me', max: 'Sweetest friend' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     'rio-saori': { 1: 'Tennis courts & library', 4: 'Serve & study', 8: 'Courtside company', max: 'My quiet corner' },
     hateclub: { 1: 'The Hate Club (their name)', 4: 'Loud at Game Panic', 8: 'Four to a strip', max: 'Honorary member' },
 
@@ -50,12 +50,12 @@
     'parents-hoax': { 1: 'Mom & Dad', 4: 'Shrine on Wednesdays', 8: 'Dad’s camcorder era', max: 'Home, always' },
 
     // ── New faces ──
-    chaewon: { 1: 'Exchange student', 4: 'Clicker in her pocket', 8: 'On her list: me', max: 'Counted on, always' },
-    sakura: { 1: 'Exchange student', 4: 'Game Panic commentator', 8: 'Calls my matches', max: 'My hype caster' },
-    kazuha: { 1: 'Exchange student', 4: 'Shrine-stone stretches', 8: 'Teaching me balance', max: 'Graceful best friend' },
-    eunchae: { 1: 'Exchange student · 2nd year', 4: 'The youngest, loudest', 8: 'Camera-roll sibling', max: 'Little sister, chosen' },
+    chaewon: { 1: 'Chaewon · Songdo studio', 4: 'Clicker in her pocket', 8: 'On her list: me', max: 'Counted on, always' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    sakura: { 1: 'Sakura · On the headset', 4: 'Game Panic commentator', 8: 'Calls my matches', max: 'My hype caster' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    kazuha: { 1: 'Kazuha · At the barre', 4: 'Shrine-stone stretches', 8: 'Teaching me balance', max: 'Graceful best friend' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
+    eunchae: { 1: 'Eunchae (the baby) · 2nd year', 4: 'The youngest, loudest', 8: 'Camera-roll sibling', max: 'Little sister, chosen' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     mrsoka: { 1: 'The boarding house', 4: 'Kettle always on', 8: 'Persimmon season', max: 'Grandma Oka (honorary)' },
-    unknown: { 1: 'New in town', 4: 'Writes back', 8: 'The pencil letters', max: 'Every page kept' }
+    unknown: { 1: 'Hanne · From last year', 4: 'Writes back', 8: 'The pencil letters', max: 'Every page kept' } // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
   };
 
   // The line for a link at a rank. o = { romance: bool, max: bool }. Null when the link has no lines.

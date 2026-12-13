@@ -124,6 +124,10 @@
   // Where the mothers are when the rank plays: A before the bridge, B taken, C brought back.
   const three = (a, b, c) => ({ ifEvent: 'eqx-1122', then: c, else: [{ ifEvent: 'eqx-equinox', then: b, else: a }] });
   const ASK = 'asks.parents-strangers';
+  // Dec 13 2026 (Kat's answers) (rank 1 and rank 2 each have three versions; each sets a flag as it plays: eqx-ps-r1-river /
+  // -bench / -gate, eqx-ps-r2-scrub / -alone / -seam. `r1v(river, bench, gate, other)` picks the callback that matches the
+  // rank 1 this save saw; `other` is the neutral wording for a save that played rank 1 before the flags existed.)
+  const r1v = (river, bench, gate, other) => ({ ifFlag: 'eqx-ps-r1-river', then: river, else: [{ ifFlag: 'eqx-ps-r1-bench', then: bench, else: [{ ifFlag: 'eqx-ps-r1-gate', then: gate, else: other }] }] });
 
   // Ranks 4–6 all play after the bridge, so they split three ways: B (taken), C in the Tatsumi ward (11/22–11/30),
   // C in the dorm (from 12/1). `late(b, ward, dorm)`; `dormOr(other, dorm)` when B and the ward share a part.
@@ -136,7 +140,11 @@
     { n: "Solar looked at it for a long moment. The last time she'd seen a box like it, it had been on a plastic mat in a courtyard on a hill above a harbor, in November, with her mother standing over it in an apron." }
   ];
   const BOTH = [
-    { s: 'taesang-strangers', f: 'neutral', t: "We asked you to come home. And she went across the water and paid for your winter. Here. Four cabbages. *For the girl*, the woman said. *She gets cold by eleven. She'll need it till March.*" }, // Dec 13 2026 (review) (rank 1 can be the bench or the gate, in any month)
+    { ifFlag: 'eqx-ps-r1-river', then: [ // Dec 13 2026 (Kat's answers) (the river ask, restored on the river path)
+      { s: 'taesang-strangers', f: 'neutral', t: "We asked you to come home. On the river. And she went across the water and paid for your winter. Here. Four cabbages. *For the girl*, the woman said. *She gets cold by eleven. She'll need it till March.*" }
+    ], else: [
+      { s: 'taesang-strangers', f: 'neutral', t: "We asked you to come home. And she went across the water and paid for your winter. Here. Four cabbages. *For the girl*, the woman said. *She gets cold by eleven. She'll need it till March.*" }
+    ] },
     { s: 'taesang-strangers', f: 'neutral', t: "I've been sitting here an hour working out which one she meant." },
     { n: "Solar's throat did something she had to swallow past. The wind came down the Strip again and lifted the corner of the newspaper on the far end of the bench, and the stone held it, and it settled." },
     { s: 'solar', f: 'sad', t: "Both. She meant both. She always means both." },
@@ -273,7 +281,7 @@
     members: ['taesang-strangers', 'miyeon-strangers'], cast: { 'taesang-strangers': 'Taejoon', 'miyeon-strangers': 'Miseon', goto: 'Mr. Goto', 'solji-runners': 'Solji', 'kim-mom': 'Mrs. Kim' },
     home: { area: 'strip', spot: 'Bathhouse', slot: 'evening', days: [2, 5],
             hint: 'Tuesday and Friday evenings, on the Strip by the bathhouse, finding out what everything in the konbini is.' },
-    approach: "On the bench outside the bathhouse on the Strip there is a woman sitting very straight with a man's clean shirt folded on her knees, watching the door the men's side lets out of, the way you'd watch a pot.",
+    approach: "Your mother and father have found the old bathhouse on the Strip, and the bench outside it, and on Tuesdays and Fridays one of them is always on that bench, sitting very straight, watching the door the way you'd watch a pot.", // Dec 13 2026 (Kat's answers) (the map hint names people Solar already knows)
     ranks: [
 
       // ───────────────────────── Rank 1 ─────────────────────────
@@ -281,14 +289,16 @@
         { bg: 'iwatodai-bathhouse' },
         three([
           // ── A: both of them, the last night of summer ──
-          { n: "The last evening of summer break was so hot the Strip had given up on it. The shutters on the pachinko parlor were half down, the man at the takoyaki stand was fanning himself with a menu instead of turning anything, and the cicadas in the one tree outside the bathhouse were going at it like they'd been paid by the hour, a sound so thick you could have leaned on it." },
+          { flag: 'eqx-ps-r1-river' }, // Dec 13 2026 (Kat's answers) (records which rank-1 version played)
+          { ifBefore: '9/1', then: [ { n: "The last evening of summer break was so hot the Strip had given up on it." } ], else: [ { n: "Summer was going out so hot the Strip had given up on it." } ] }, // Dec 13 2026 (Kat's answers) (branch A plays any Tuesday or Friday up to 9/21)
+          { n: "The shutters on the pachinko parlor were half down, the man at the takoyaki stand was fanning himself with a menu instead of turning anything, and the cicadas in the one tree outside the bathhouse were going at it like they'd been paid by the hour, a sound so thick you could have leaned on it." },
           { n: "Her mother was sitting on the bench under the tree." },
           { n: "Very straight, the way she sat on every bench and every chair and the edge of every bed, knees together, ankles crossed, as if somebody important might come round the corner at any moment and she'd prefer them to find her ready. A man's shirt was folded on her lap, white, pressed, folded into a square so exact it could have been sold in a shop. Beside her on the bench was a plastic carrier bag, and sticking out of the top of the carrier bag were two napa cabbages, enormous, pale green, their outer leaves flopping over the handles like the ears of a dog." },
           { n: "Solar stopped on the pavement and looked at the cabbages for a long moment." },
           { s: 'solar', f: 'surprised', t: "...Eomma. Where did you get those." },
           { n: "Her mother looked up. Her eyes went over Solar once, top to bottom and back up, fast, the way they had gone over her every evening of her life in a doorway: shoes, hem, hands, face, has she eaten, has she slept, has she been crying. Then they settled, and her mother moved the carrier bag off the bench onto the ground at her feet, which was the invitation, and Solar sat down in its place." },
           { s: 'miyeon-strangers', f: 'neutral', t: "There's a woman by the big station. Across the water. Down a street with a laundry. She has a shop the size of a cupboard and she's from Osaka and her grandmother was from Jeju, and she sells gochugaru from a sack with a scoop." },
-          { s: 'miyeon-strangers', f: 'neutral', t: "I found her on Saturday. Mr. Ishida found the street. I found the shop." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "I found her the first Saturday. Mr. Ishida found the street. I found the shop." }, // Dec 13 2026 (Kat's answers) (branch A plays up to 9/21)
           { n: "She said it the way she'd have said she found a lost earring. Solar looked past her shoulder and there he was, Ishida, ten paces down the Strip at the vending machine, in his dark suit in the heat, with his hands folded in front of him, studying the drinks as if the choice were very difficult and might take him all evening. He saw her see him. He bowed his head a centimeter and went back to the drinks." },
           { s: 'solar', f: 'happy', t: "You're making kimchi. Here." },
           { s: 'miyeon-strangers', f: 'serious', t: "Who else is going to." },
@@ -298,7 +308,7 @@
           { n: "Solar laughed. It came out of her before she could do anything about it, a real one, startled, loud enough that the man at the takoyaki stand looked over; and her mother didn't laugh, of course, her mother didn't do that in public, but her mouth did something at one corner and then put itself carefully back, and she looked at the bathhouse door and not at Solar, which was where she kept it." },
           { n: "The bathhouse was old. Wooden front, a blue cloth curtain over each door with the character for *man* on one and *woman* on the other, a tall brick chimney behind with a thread of steam coming off the top into the white sky. It had been there in Solstice. Solar had walked past it a hundred times. She had never once been in." },
           { s: 'solar', f: 'neutral', t: "Appa's in there?" },
-          { s: 'miyeon-strangers', f: 'neutral', t: "Since six. Tuesdays and Fridays. He found it on Friday. The bath at the boarding house is a box you can't sit down in. He came out of it the first night and stood in the hall and said, *that's not a bath, that's a bucket with opinions*, and went out, and walked until he found this." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "Since six. Tuesdays and Fridays. He found it the first week. The bath at the boarding house is a box you can't sit down in. He came out of it the first night and stood in the hall and said, *that's not a bath, that's a bucket with opinions*, and went out, and walked until he found this." }, // Dec 13 2026 (Kat's answers) (branch A plays up to 9/21)
           { s: 'miyeon-strangers', f: 'neutral', t: "He's very happy. Don't tell him I told you. He doesn't know he looks happy. He thinks it's the steam." },
           { place: 'Iwatodai Strip · Bathhouse', time: 'Evening', bg: 'iwatodai-bathhouse', soft: true },
           { n: "He came out at a quarter to seven." },
@@ -326,14 +336,14 @@
           { s: 'solar', f: 'happy', t: "He beats you?" },
           { s: 'taesang-strangers', f: 'neutral', t: "Every time." },
           { s: 'miyeon-strangers', f: 'neutral', t: "He lets him. He thinks I don't know that either." },
-          { n: "Her father didn't answer. He turned the empty bottle round in his fingers, the paper cap tucked into his breast pocket, and Solar watched him not answer and understood that her mother was right, and that he'd been letting an old man win at a game for four evenings running in a bathhouse in a town where nobody knew who he was, and that he'd never in his life done anything like it, and that he liked it." },
+          { n: "Her father didn't answer. He turned the empty bottle round in his fingers, the paper cap tucked into his breast pocket, and Solar watched him not answer and understood that her mother was right, and that he'd been letting an old man win at a game every evening he came, in a bathhouse in a town where nobody knew who he was, and that he'd never in his life done anything like it, and that he liked it." }, // Dec 13 2026 (Kat's answers) (two visits by 8/31, more later)
           { place: 'Iwatodai Strip · Bench', time: 'Evening', bg: 'iwatodai-strip-night', soft: true },
           // CG: eqx-coffee-milk — a wooden bench outside an old Japanese bathhouse on a summer evening, a gray-templed man with wet hair and a towel round his neck holding an empty glass milk bottle, a woman sitting very straight with two huge napa cabbages in a bag at her feet, a girl between them, blue curtains on the bathhouse doors and steam off the chimney.
           { cg: 'eqx-coffee-milk' },
           { n: "The sky went from white to apricot to the color of weak tea. The takoyaki man started turning things again. Her mother, who did not ask things, asked a thing." },
           { s: 'miyeon-strangers', f: 'neutral', t: "The American one does your egg whites. In the morning. And coffee. Black." },
           { s: 'miyeon-strangers', f: 'neutral', t: "And the other one puts ketchup on rice." },
-          { n: "She said *ketchup* the way you'd say *arson*. Solar laughed again, but her mother was looking at her now, properly, not at the door or the cabbages; and her father had gone still on the other side of her in the way that meant he was listening with all of himself; and Solar understood that this wasn't a joke, or not only one. That her mother had sat at a breakfast table six days ago and watched two other women know her daughter. And had said nothing about it for six days. And had been carrying it about in her like a stone in her shoe." },
+          { n: "She said *ketchup* the way you'd say *arson*. Solar laughed again, but her mother was looking at her now, properly, not at the door or the cabbages; and her father had gone still on the other side of her in the way that meant he was listening with all of himself; and Solar understood that this wasn't a joke, or not only one. That her mother had sat at a breakfast table her first morning here and watched two other women know her daughter. And had said nothing about it since. And had been carrying it about in her like a stone in her shoe." }, // Dec 13 2026 (Kat's answers) (branch A plays up to 9/21)
           { s: 'miyeon-strangers', f: 'neutral', t: "Tell me what it's like. Their kitchens." },
           { cg: null },
           { choose: [
@@ -427,6 +437,7 @@
           { n: "Ishida walked her up the hill to the dorm. She hadn't asked him to. He walked ten paces behind her all the way to the gate, and bowed when she reached it, and turned round and went back down into the dark toward the river, toward her mother's house, at exactly the same pace, and she stood at the dorm gate and watched him go until she couldn't." }
         ], [
           // ── B: Miseon taken; Taejoon alone ──
+          { flag: 'eqx-ps-r1-bench' }, // Dec 13 2026 (Kat's answers) (records which rank-1 version played)
           { n: "The bench outside the bathhouse was wet. It had rained in the afternoon and the Strip was still dripping, the gutters running, the one tree over the bench shedding drops onto the wood in a slow irregular tap, and her father was sitting on the far end of it, the right end, with a small towel round his neck and his hair wet and combed back, and an unopened bottle of coffee milk in his hand." },
           { n: "He wasn't pink. He'd been in the water an hour, the old man at the counter told her later, and come out the same gray he went in." },
           { n: "The left end of the bench was empty. He hadn't sat in it. There was a dry patch there the size of a woman, where nobody had sat in the rain, because he'd put his own jacket down over it before the rain came and taken it up again after, and was holding it now, folded, on his knee." },
@@ -469,6 +480,7 @@
           { n: "He didn't finish. He went down the street toward it with his jacket over his arm. She stood on the corner and watched him go until the gate shut behind him, and then a while longer, and the kitchen light stayed on." }
         ], [
           // ── C: Miseon back, after the field ──
+          { flag: 'eqx-ps-r1-gate' }, // Dec 13 2026 (Kat's answers) (records which rank-1 version played)
           { n: "It was cold on the Strip, the real cold, the kind that came up off the paving through the soles of your shoes, and the steam off the bathhouse chimney went straight up into a hard white sky and stopped there, and the bench under the bare tree had frost in the grain of the wood." },
           { n: "Her mother was sitting on it anyway. Very straight. A man's clean shirt folded on her knees, pressed, square. She had a scarf on, wound high, all the way up to her jaw, and gloves on her lap she wasn't wearing, wool ones, Mitsuru's, which she'd been given and couldn't put on; her hands were bare and red with cold and folded on top of the shirt." },
           { n: "She sat with her back a hand's width off the back of the bench. Not touching it. She sat like that everywhere now." },
@@ -514,6 +526,7 @@
         { bg: 'iwatodai-bathhouse' },
         three([
           // ── A: Miseon leads ──
+          { flag: 'eqx-ps-r2-scrub' }, // Dec 13 2026 (Kat's answers) (records which rank-2 version played)
           { n: "Haechan brought the message, which was how messages from her mother had always come to her, in one life: through somebody else's mouth, so that nobody had to be seen to have asked." },
           { n: "He found her at her shoe locker after school, leaned on the next one with his arms folded, and said it in Korean, flat, word for word, the way you deliver a thing you've been told to deliver exactly." }, // Dec 13 2026 (review) (their days are Tue/Fri)
           { s: 'haechan', f: 'neutral', t: "*Tonight. Six. The bathhouse. Bring nothing. I have everything.*" }, // Dec 13 2026 (review) (their days are Tue/Fri)
@@ -627,6 +640,7 @@
           { n: "She said it to her mother. Kindly. Her mother bowed and said *thank you* and went in past her, and Mrs. Oka's gloved hand rose, as she passed, and rested for a moment between her shoulder blades, light, on the cardigan, on the spine; and Solar, at the gate, felt her own back go cold again, all the way down, in the warm September wind, and stood there until her father touched her elbow and said *Sol-ah, go home, the hour*; and went." }
         ], [
           // ── B: Miseon taken ──
+          { flag: 'eqx-ps-r2-alone' }, // Dec 13 2026 (Kat's answers) (records which rank-2 version played)
           { n: "Her father was on the bench outside the bathhouse with a plastic basket on his knees." },
           { n: "He didn't explain it. He held it out to her when she sat down, and she took it, and looked in it. Two small towels, folded. A bar of soap. A comb. And two green scrub mitts, the rough nylon ones, still in their cellophane, one of them with a slip of paper tucked into the band in her mother's handwriting, one character, the one for her name." },
           { s: 'taesang-strangers', f: 'neutral', t: "She bought them before. From the woman with the shop. She said, Tuesday. She was going to bring you." },
@@ -650,16 +664,25 @@
           { place: 'Iwatodai Strip · Bench', time: 'Evening', bg: 'iwatodai-strip-night', music: 'night' },
           { n: "Her father was still on the bench, with two bottles of coffee milk. He gave her one. They drank them sitting down, which didn't count, and neither of them cared." },
           { ifChoice: { [ASK]: 'yes' }, then: [
-            { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. When we go." }, // Dec 13 2026 (review) (rank 1 may be the bench, without her)
+            { ifFlag: 'eqx-ps-r1-river', then: [ // Dec 13 2026 (Kat's answers) (she heard it only on the river)
+              { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. She heard you." }
+            ], else: [
+              { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. When we go." }
+            ] },
             { s: 'taesang-strangers', f: 'neutral', t: "...Hold to it. It's the one thing I've got that's finished." }
           ], else: [
-            { n: "He didn't say anything about his question. He didn't say anything at all for a long time." } // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+            { ifFlag: 'eqx-ps-r1-river', then: [ // Dec 13 2026 (Kat's answers) (the river is one rank-1 version)
+              { n: "He didn't say anything about the river. He didn't say anything at all for a long time." }
+            ], else: [
+              { n: "He didn't say anything about his question. He didn't say anything at all for a long time." }
+            ] }
           ] },
           { n: "When she gave him back the basket he gave her back the second mitt, the one with her mother's character on the band, still in its cellophane." },
           { s: 'taesang-strangers', f: 'neutral', t: "Keep it. For when she's back. She'll want to do it herself. She'll say you've let yourself go." },
           { n: "She put it in her pocket. It stayed there every day after that, moved from pocket to pocket." } // Dec 13 2026 (review) (rank 2 B can play into November)
         ], [
           // ── C: Miseon back, the seam ──
+          { flag: 'eqx-ps-r2-seam' }, // Dec 13 2026 (Kat's answers) (records which rank-2 version played)
           { n: "Her mother wanted to go to the baths." },
           { n: "Her father told Solar that, at the dorm, on the stairs, in the voice of a man reporting something he'd tried to stop and couldn't. Tuesdays and Fridays. She'd always gone. She was going." },
           { n: "So they went, the three of them, along the hill and not the river, in the cold, and at the blue curtains her father stood back and let them go in, and stood there a moment longer than he needed to with his hands at his sides, watching the curtain fall shut behind his wife." },
@@ -753,9 +776,9 @@
         { n: "*3. 6. 10. 13. 17.* Going up. One a game. Tuesdays and Fridays." },
         { n: "She knew what it was before she counted back. Days. Days since the bridge. Since the twenty-third. He'd been writing it down beside every game he lost, the way at home he wrote the date under every game he won against her, in the margin of the crossword. Counting." },
         { n: "He saw her see it. He didn't close the book. He uncapped the blue pen and wrote today's under the last one, without hurrying." },
-        three([ { n: "*19.*" } ], [ { ifEvent: 'eqx-1023', then: [
+        three([ { n: "*19.*" } ], [ { ifEvent: 'eqx-1023', then: [ // Dec 13 2026 (Kat's answers) (*19.* is the count for 10/12 only; a later play writes a higher one)
           { n: "The numbers went up to thirty and stopped. After thirty there was nothing in the margin for a while, and then, beside every game since, the same short line in the same blue, very small: a single stroke, flat, the way you'd rule off a column you weren't going to add up again." }
-        ], else: [ { n: "*19.*" } ] } ], [
+        ], else: [ { ifBefore: '10/13', then: [ { n: "*19.*" } ], else: [ { n: "The next one. Higher." } ] } ] } ], [
           { n: "The numbers went up to sixty and stopped. After sixty there was nothing in the margin at all for a week, and then, beside the last three games, in the small square blue, a single character, the same each time, the one for *home*, as in *she's home*." }
         ]),
         { n: "He capped the pen. He put a stone down. White. In the corner. The opening move he'd made against her at a desk under a lamp since she was six and her feet didn't reach the floor." },
@@ -859,15 +882,43 @@
         // CG: eqx-two-eyes — a thick old go board on legs by a rain-streaked window in a bathhouse's front room at night, a big group of black stones with two small empty spaces inside it surrounded by a wall of white, a gray-templed man's finger resting at the board's edge and a girl's hand just lifting from the last black stone.
         { cg: null },
         { ifChoice: { [ASK]: 'yes' }, then: [
-          { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. When we go." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (says where, by the rank 1 that played)
+            { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. On the river." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. On the bench, with her end of it empty." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. At the gate." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. When we go." }
+          ]),
           { s: 'taesang-strangers', f: 'neutral', t: "I hold on to that. In the night. It's the one thing I've got that's finished." },
           { n: "He said it the way a man says he has one stone left in the bowl. Solar looked at her group with its two eyes and felt the place under her ribs where she'd given him that, and it was warm, and it was a hole, and she didn't know which; and she didn't say anything, because there was nothing she could say that wouldn't take it off him." }
         ], else: [ { ifChoice: { [ASK]: 'no' }, then: [
-          { s: 'taesang-strangers', f: 'neutral', t: "You told me not to ask you. I haven't." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (says where, by the rank 1 that played)
+            { s: 'taesang-strangers', f: 'neutral', t: "You told me not to ask you. On the river. I haven't." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You told me not to ask you. On the bench. I haven't." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You told us not to ask you. At the gate. I haven't." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You told me not to ask you. I haven't." }
+          ]),
           { s: 'taesang-strangers', f: 'neutral', t: "...I've wanted to. Every day. That's new. I don't like it. It's like having a stone in your shoe you can't stop and take out." }
         ], else: [
-          { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. Going home. That you'd decide." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
-          { s: 'taesang-strangers', f: 'neutral', t: "I've been sitting with it. On the stairs. I hate it. Your mother would tell me you were right. I hate that more." }, // Dec 13 2026 (review) (she said it only in rank 2's first version)
+          r1v([ // Dec 13 2026 (Kat's answers) (says where, by the rank 1 that played)
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. On the river. Going home. That you'd decide." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. On the bench. Going home. That you'd decide." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. At the gate. Going home. That you'd decide." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. Going home. That you'd decide." }
+          ]),
+          { ifFlag: 'eqx-ps-r2-scrub', then: [ // Dec 13 2026 (Kat's answers) (she told him so only in rank 2's first version)
+            { s: 'taesang-strangers', f: 'neutral', t: "I've been sitting with it. On the stairs. I hate it. Your mother told me you were right. I hate that more." }
+          ], else: [
+            { s: 'taesang-strangers', f: 'neutral', t: "I've been sitting with it. On the stairs. I hate it. Your mother would tell me you were right. I hate that more." }
+          ] },
           { s: 'taesang-strangers', f: 'neutral', t: "...It's still yours. I haven't taken it back. I'm only telling you I hate it." }
         ] } ] },
         three([], [ { ifEvent: 'eqx-1023', then: [], else: [
@@ -908,7 +959,7 @@
         ], else: [
           { n: "At the corner of the river street he stopped and looked down it, toward the bend, where the boarding house kitchen window was lit, yellow, in the rain, and somebody was moving at the sink, back and forth." },
           { s: 'taesang-strangers', f: 'neutral', t: "...The landlady. Keeping it warm." },
-          { n: "Solar didn't look at the window. She looked at his face. She held her own perfectly still, the way she'd held it on the landing on the sixth with Haechan's eyes on her, and Haechan, on her other side under his umbrella, put his shoulder against hers, hard, and kept it there." },
+          { n: "Solar didn't look at the window. She looked at his face. She held her own perfectly still, the way you hold it when there's something at a window you're not going to look at, and Haechan, on her other side under his umbrella, put his shoulder against hers, hard, and kept it there." }, // Dec 13 2026 (Kat's answers) (the stairs night is 10/12 late, after a 10/12 rank 3)
           { s: 'taesang-strangers', f: 'neutral', t: "Go home, both of you. I'll go and sit." },
           { n: "He went down the river street toward the lit window with his umbrella and his hands at his sides. They stood on the corner in the rain and watched him reach the gate, and go in, and they didn't move, either of them, until the hour came down red over everything and took the window with it." }
         ] } ], [
@@ -1098,7 +1149,11 @@
           ] } ] },
           { place: 'Iwatodai Dorm · Kitchen', time: 'Late Night', bg: 'iwatodaidorm-kitchen-night', music: 'night', soft: true },
           { n: "By eleven her mother's hands had started. Solar saw her turn them over on the table, red to the wrist, and put them flat on the cold top of the jar's lid, and then in her lap, and then flat on the table again, and say nothing, and say nothing." },
-          { n: "Her father got up. He filled the mixing bowl at the tap with cold water, all the way, and carried it down the table, carefully, the way he carried everything of hers, and put it down in front of her, and sat on the chair beside her. In her eyeline. Not behind." }, // Dec 13 2026 (review) (the river cabbages are one rank-1 version)
+          { ifFlag: 'eqx-ps-r1-river', then: [ // Dec 13 2026 (Kat's answers) (the river cabbages, restored on the river path)
+            { n: "Her father got up. He filled the mixing bowl at the tap with cold water, all the way, and carried it down the table, carefully, the way he'd carried the cabbages along the river, and put it down in front of her, and sat on the chair beside her. In her eyeline. Not behind." }
+          ], else: [
+            { n: "Her father got up. He filled the mixing bowl at the tap with cold water, all the way, and carried it down the table, carefully, the way he carried everything of hers, and put it down in front of her, and sat on the chair beside her. In her eyeline. Not behind." }
+          ] },
           { n: "She put her hands in it. Her breath went out of her, once, long." },
           { n: "He didn't touch her hands. He held the bowl. Both sides of it, steady, so it wouldn't slide on the table, with his own hands red and cracked from the salting, and the two of them sat like that at the corner of the dorm kitchen table, not looking at each other, the bowl between them, until the clock went round to a quarter to twelve and her mother said *go up, Solar, the hour*, and Solar went up, and didn't look back, the way you shouldn't; and looked back." },
           { n: "They were still there. Her hands in the water. His on the bowl. The jar on the counter behind them with its lid on, and on its lid, in her mother's square hand on a strip of tape, a date, and under it, smaller, in blue, nothing at all." }
@@ -1167,14 +1222,38 @@
         { n: "He walked a little further. His breath went up white in front of him and away." },
         { s: 'taesang-strangers', f: 'neutral', t: "Thirty years I never asked anybody for anything. I thought it was pride. Your mother thought it was pride. It wasn't. I knew what it did." },
         { ifChoice: { [ASK]: 'yes' }, then: [
-          { s: 'taesang-strangers', f: 'neutral', t: "We asked you. You said yes." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (says where, by the rank 1 that played)
+            { s: 'taesang-strangers', f: 'neutral', t: "We asked you. On the river. You said yes." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "I asked you. On the bench. You said yes." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "We asked you. At the gate. You said yes." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "We asked you. You said yes." }
+          ]),
           { s: 'taesang-strangers', f: 'neutral', t: "Now I watch you at that table every night, eating, laughing at the boy with the cap, and I don't know if you're here with us because you want to be, or because I asked." },
           { n: "He didn't look at her when he said it. He said it to the bathhouse chimney, and the steam going straight up off it into the dark. Solar put her hands in her blazer pockets and found the place under her ribs where she kept what she'd said to them, and pressed on it, the way you'd press on a bruise to see if it was still there. It was." } // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
         ], else: [ { ifChoice: { [ASK]: 'no' }, then: [
-          { s: 'taesang-strangers', f: 'neutral', t: "You told me not to. Don't start now, you said." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (her words at the gate were different)
+            { s: 'taesang-strangers', f: 'neutral', t: "You told me not to. On the river. Don't start now, you said." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You told me not to. On the bench. Don't start now, you said." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You told us not to. At the gate. Neither of you asks me things, you said." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You told me not to. Don't start now, you said." }
+          ]),
           { s: 'taesang-strangers', f: 'neutral', t: "You were right. I didn't know how right. I asked an old man to play baduk and look. He comes every week. I'd have asked you and you'd have come every week for the rest of your life, Sol-ah, and never known why." }
         ], else: [
-          { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. Going home. That you'd decide." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (says where, by the rank 1 that played)
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. On the river. Going home. That you'd decide." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. On the bench. Going home. That you'd decide." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. At the gate. Going home. That you'd decide." }
+          ], [
+            { s: 'taesang-strangers', f: 'neutral', t: "You said it was yours. Going home. That you'd decide." }
+          ]),
           { s: 'taesang-strangers', f: 'neutral', t: "I've never been so glad to be refused. I didn't know you could be glad of it. I didn't know a lot of things, in that house." }
         ] } ] },
         { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'bathhouse-night', music: 'tender' },
@@ -1200,7 +1279,11 @@
         { choose: [
           { t: "Appa. He's not asking you for anything. Let him give it.", notes: 3, flag: 'eqx-ps-let-him', then: [
             { n: "Her father came up out of the bow. Slowly. He looked at her, and she held it, the way she'd held her mother's look on the stairs at home at two in the morning." },
-            { n: "Then he put his hand out, palm up, and Mr. Goto laid the pin in it, cloth and all, and closed her father's fingers over it with his own." }, // Dec 13 2026 (review) (one rank-1 version only)
+            { ifFlag: 'eqx-ps-r1-river', then: [ // Dec 13 2026 (Kat's answers) (the barley-tea can, restored on the river path)
+              { n: "Then he put his hand out, palm up, and Mr. Goto laid the pin in it, cloth and all, and closed her father's fingers over it with his own, the way her mother had closed Ishida's fingers round a can of barley tea on the river path." }
+            ], else: [
+              { n: "Then he put his hand out, palm up, and Mr. Goto laid the pin in it, cloth and all, and closed her father's fingers over it with his own." }
+            ] },
             { s: 'taesang-strangers', f: 'neutral', t: "...Thank you. Sensei." },
             { s: 'goto', f: 'neutral', t: "Sensei, he says. Now he says sensei. Sit down. You owe me a game for it." }
           ] },
@@ -1283,26 +1366,68 @@
         { s: 'solar', f: 'neutral', t: "I know, Eomma." },
         { s: 'miyeon-strangers', f: 'neutral', t: "I know you know. I'm telling you anyway. Mrs. Bang told you. I never did." },
         { n: "She rolled another one. And talked." },
-        { n: "That was the thing. Her mother talked when her hands were full and nobody's face was turned to her. She talked now with her eyes on the dough, rolling, rolling, the small white balls coming off her palms one after another as if they'd always been in there." }, // Dec 13 2026 (review) (the September bath is one rank-2 version)
+        { ifFlag: 'eqx-ps-r2-scrub', then: [ // Dec 13 2026 (Kat's answers) (the September scrub, restored on its own path)
+          { n: "That was the thing. Solar had learned it on a stool in the bathhouse in September with her back to her mother and her mother's hands busy: her mother talked when her hands were full and nobody's face was turned to her. She talked now with her eyes on the dough, rolling, rolling, the small white balls coming off her palms one after another as if they'd always been in there." }
+        ], else: [
+          { n: "That was the thing. Her mother talked when her hands were full and nobody's face was turned to her. She talked now with her eyes on the dough, rolling, rolling, the small white balls coming off her palms one after another as if they'd always been in there." }
+        ] },
         { s: 'miyeon-strangers', f: 'neutral', t: "Your father asks people things now. Did you know." },
         { s: 'miyeon-strangers', f: 'neutral', t: "He asked an old man not to go to supper. He asked the pharmacist for a pin. He asked me, in the ward, the first morning, if it hurt." },
         { s: 'miyeon-strangers', f: 'neutral', t: "...Thirty years. He never once asked me if anything hurt. I thought he didn't want to know. He says he didn't want me to have to say." },
         { n: "At the far end of the table, the spoon stopped going round in the sieve. Then it started again." },
-        { s: 'miyeon-strangers', f: 'neutral', t: "And there's a word for asking. *Please.* I've never said it to anybody. My mother didn't. I thought it was a word for people who'd run out of anything better." }, // Dec 13 2026 (review) (only rank 1's after-the-field version has her ask at the gate)
+        { ifFlag: 'eqx-ps-r1-gate', then: [ // Dec 13 2026 (Kat's answers) (restored on the path where she asked at the gate)
+          { s: 'miyeon-strangers', f: 'neutral', t: "I asked you. At the gate. When I came back. *Please.* I'd never said it to anybody. My mother didn't. I thought it was a word for people who'd run out of anything better." }
+        ], else: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "And there's a word for asking. *Please.* I've never said it to anybody. My mother didn't. I thought it was a word for people who'd run out of anything better." }
+        ] },
         { n: "She put a ball down on the plate. She didn't pinch off another. Her hands stayed on the table, white with flour, very still." },
         { s: 'miyeon-strangers', f: 'neutral', t: "...Down there. In the field. It said it too." },
         { s: 'miyeon-strangers', f: 'neutral', t: "In my voice. All the time. While we were sitting with our backs together. *Please. Please, Solar, come home. Please.* I could hear it. Over us. Saying it to nobody. A thousand times. Better than I say it. It said it the way I'd have said it, if I were somebody who could." },
-        { n: "The pot on the stove ticked. The window fogged a little higher. Solar's hands had stopped rolling and she hadn't stopped them; they'd stopped on their own, a half-made ball of white dough in her palm, and the whole of her back had gone cold under her shirt from the nape down, along the spine." }, // Dec 13 2026 (review) (the September bath is one rank-2 version)
+        { ifFlag: 'eqx-ps-r2-scrub', then: [ // Dec 13 2026 (Kat's answers) (the September scrub, restored on its own path)
+          { n: "The pot on the stove ticked. The window fogged a little higher. Solar's hands had stopped rolling and she hadn't stopped them; they'd stopped on their own, a half-made ball of white dough in her palm, and the whole of her back had gone cold under her shirt from the nape down, along the spine, the way it had gone cold on a stool in the bathhouse with a green mitt in her hand." }
+        ], else: [
+          { n: "The pot on the stove ticked. The window fogged a little higher. Solar's hands had stopped rolling and she hadn't stopped them; they'd stopped on their own, a half-made ball of white dough in her palm, and the whole of her back had gone cold under her shirt from the nape down, along the spine." }
+        ] },
         { s: 'miyeon-strangers', f: 'neutral', t: "So now I want to say it. To you. And I open my mouth. And I don't know whose it is." },
         { n: "She looked up. Across the table. At Solar. Straight, the way she looked at her in a doorway in the morning, shoes, hem, hands, face, has she eaten, has she slept, has she been crying; and she didn't look away from her daughter's face, and her own did nothing at all, and it was the most afraid Solar had ever seen her." }, // Dec 13 2026 (review) (one rank-1 version)
         { ifChoice: { [ASK]: 'yes' }, then: [
-          { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. And every night down there I heard it ask you again, in my voice, and I thought, she's already said yes, why is it still asking. What does it want with more." } // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (she was on the river, in the field, or at the gate)
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. On the river. And every night down there I heard it ask you again, in my voice, and I thought, she's already said yes, why is it still asking. What does it want with more." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. To your father, on that bench, with my end of it empty. He told me in the ward. And I thought of it down there, asking you every night in my voice, and I thought, she's said yes now, and it would still be asking. What does it want with more." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. At the gate, to my face. And I went down the hill thinking of it down there, asking you every night in my voice, and I thought, she's said yes now, and it would still be asking. What does it want with more." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. And every night down there I heard it ask you again, in my voice, and I thought, she's already said yes, why is it still asking. What does it want with more." }
+          ])
         ], else: [ { ifChoice: { [ASK]: 'no' }, then: [
-          { s: 'miyeon-strangers', f: 'neutral', t: "You told your father not to ask you. I was so angry with you. I was angry for a week." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
-          { s: 'miyeon-strangers', f: 'neutral', t: "Then I heard it ask you down there a thousand times, and I thought, she was right. She was right. Something that asks that much wants something." }
+          r1v([ // Dec 13 2026 (Kat's answers) (she was on the river, in the field, or at the gate)
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told your father not to ask you. On the river. I was so angry with you. I was angry for a week." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "Then I heard it ask you down there a thousand times, and I thought, she was right. She was right. Something that asks that much wants something." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told your father not to ask you. On that bench, with me gone. He told me in the ward, and I was so angry with you. I was angry for a week." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "Then I remembered it asking you down there a thousand times, and I thought, she was right. She was right. Something that asks that much wants something." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told us not to ask you. At the gate. *Neither of you asks me things.* I was so angry with you. I was angry for a week." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "Then I thought of it asking you down there a thousand times, and of it coming out of my own mouth at that gate, and I thought, she was right. She was right. Something that asks that much wants something." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told your father not to ask you. I was so angry with you. I was angry for a week." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "Then I heard it ask you down there a thousand times, and I thought, she was right. She was right. Something that asks that much wants something." }
+          ])
         ], else: [
-          { s: 'miyeon-strangers', f: 'neutral', t: "You told us it was yours. Going home. That you'd decide. I told your father you were right. I didn't believe it. I said it so he'd sleep." },
-          { s: 'miyeon-strangers', f: 'neutral', t: "...I believe it now. Down there I heard what asking sounds like when it doesn't care what you decide." }
+          r1v([ // Dec 13 2026 (Kat's answers) (she was on the river, in the field, or at the gate)
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told us it was yours. On the river. Going home. That you'd decide. I told your father you were right. I didn't believe it. I said it so he'd sleep." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "...I believe it now. Down there I heard what asking sounds like when it doesn't care what you decide." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told your father it was yours. On that bench, with me gone. Going home. That you'd decide. He told me in the ward, and I told him you were right. I didn't believe it. I said it so he'd sleep." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "...I believe it now. Down there I heard what asking sounds like when it doesn't care what you decide." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told us it was yours. At the gate. Going home. That you'd decide. I said, then choose, not for us. I only half believed it. I said it so your father would sleep." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "...I believe it now. Down there I heard what asking sounds like when it doesn't care what you decide." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told us it was yours. Going home. That you'd decide. I told your father you were right. I didn't believe it. I said it so he'd sleep." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "...I believe it now. Down there I heard what asking sounds like when it doesn't care what you decide." }
+          ])
         ] } ] },
         { choose: [
           { t: "It's yours. I'd know your voice anywhere, Eomma.", notes: 2, flag: 'eqx-ps-knew-voice', then: [ // Dec 13 2026 (review) (only one rank-1 version has her ask at the gate)
@@ -1378,15 +1503,24 @@
       // coming on Thursdays now because he wants to. Played after New Year (ifAfter 1/2) the walk home knows the mothers' table.
       { after: '12/28', title: '7: year-end', place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
         { bg: 'iwatodai-bathhouse' },
-        { n: "The Strip had gone into the end of the year the way an old man goes into a cold bath: slowly, complaining, all at once. Pine and bamboo stood bound in straw at the doors of the shops that still bothered. The bookshop's shutter was already down with a paper on it in brush. The takoyaki man had gone home to Osaka for the holiday and left his stall roped in blue tarpaulin, and the wind came down the Strip and found the tarpaulin and played it like a drum, slowly, all evening, as if nobody had told it to stop." },
-        { n: "There was a paper on the bathhouse door too. Big careless characters in black, the brush pressed so hard it had torn the paper at the end of each stroke. *Closed 29th to 3rd. Year-end cleaning. Happy New Year. Goto.*" },
+        { ifBefore: '12/29', then: [ // Dec 13 2026 (Kat's answers) (the rank is built on 12/28; a January play gets its own opening)
+          { n: "The Strip had gone into the end of the year the way an old man goes into a cold bath: slowly, complaining, all at once. Pine and bamboo stood bound in straw at the doors of the shops that still bothered. The bookshop's shutter was already down with a paper on it in brush. The takoyaki man had gone home to Osaka for the holiday and left his stall roped in blue tarpaulin, and the wind came down the Strip and found the tarpaulin and played it like a drum, slowly, all evening, as if nobody had told it to stop." },
+          { n: "There was a paper on the bathhouse door too. Big careless characters in black, the brush pressed so hard it had torn the paper at the end of each stroke. *Closed 29th to 3rd. Year-end cleaning. Happy New Year. Goto.*" },
+        ], else: [
+          { n: "The Strip had come out of the new year the way an old man comes out of a cold bath: slowly, complaining, all at once. The pine and bamboo were coming down off the doors of the shops that had bothered. The bookshop's shutter was down early with a paper on it in brush. The takoyaki man was back from Osaka and hadn't untied the blue tarpaulin from his stall yet, and the wind came down the Strip and found the tarpaulin and played it like a drum, slowly, all evening, as if nobody had told it to stop." },
+          { n: "There was a paper on the bathhouse door too. Big careless characters in black, the brush pressed so hard it had torn the paper at the end of each stroke. *Closed tonight. Year-end cleaning, late. Goto.*" }
+        ] },
         { n: "Her mother was on the bench. A hand's width off the back. Scarf to the jaw, the long pin through her knot, Mitsuru's gloves on her lap where she carried them and never wore them; and on her feet, a pair of plain black shoes from the mall, too new, the leather still stiff and shining. The bridge shoes were gone. Solar had stood in the boarding house's genkan after the solstice and looked at the three clean shapes they'd left in the dust, and her father had walked past them in his outdoor shoes, and nobody had said a word about it since." }, // Dec 13 2026 (review) (rank 7 can play in January)
         { n: "Haechan was on the bench beside her. Not close. At the far end, slouched, his hands in his jacket and his chin in his collar, talking in Korean, low and steady, about nothing: a dog he'd once had to walk for a man at the fish market, and how it had pulled him the whole length of the harbor to a bin and then sat down in front of the bin and refused to leave. Her mother wasn't laughing. Her mouth was doing the thing it did instead." },
         { s: 'haechan', f: 'neutral', t: "Sol. Twos. I'm the two. Abeonim's inside. He's been inside since four." },
         { s: 'solar', f: 'surprised', t: "Since *four*? They're closed." },
         { s: 'miyeon-strangers', f: 'neutral', t: "He's scrubbing." },
         { n: "She said it to the curtain over the men's door, the way she said everything she didn't want looked at." },
-        { s: 'miyeon-strangers', f: 'neutral', t: "The old man does the whole bath himself at the end of the year. Every year since his wife. Your father asked him last week if he could help." }, // Dec 13 2026 (review) (rank 7 itself is a Tuesday)
+        { ifBefore: '12/29', then: [ // Dec 13 2026 (Kat's answers) (a January play: the scrub is late this year)
+          { s: 'miyeon-strangers', f: 'neutral', t: "The old man does the whole bath himself at the end of the year. Every year since his wife. Your father asked him last week if he could help." }
+        ], else: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "The old man does the whole bath himself at the end of the year. Every year since his wife. This year he couldn't face it until now. Your father asked him if he could help." }
+        ] },
         { s: 'miyeon-strangers', f: 'neutral', t: "...He asked a man if he could scrub his floor. In Japanese. Thirty years, I never once saw him pick up a cloth." },
         { s: 'haechan', f: 'smirk', t: "I offered. I got told I'd do it wrong. By both of them. In two languages." },
         { n: "Her mother looked at the door a moment longer. Then at Solar." },
@@ -1451,7 +1585,7 @@
         { s: 'taesang-strangers', f: 'neutral', t: "...There's nothing to count." },
         { n: "He said it as if that were good news, and as if he were still deciding whether it was." },
         { n: "Mr. Goto came out from behind the counter with three bottles of coffee milk, one in each hand and one tucked under his chin, and handed them round, and they stood in the front room of the closed bathhouse at eight o'clock at night, three people with their left hands on their hips, and drank them all at once, the way it counted." }, // Dec 13 2026 (review) (rank 7 can play after 12/28)
-        { s: 'goto', f: 'neutral', t: "Thursday, then. After the holiday. Or not." },
+        { ifBefore: '12/29', then: [ { s: 'goto', f: 'neutral', t: "Thursday, then. After the holiday. Or not." } ], else: [ { s: 'goto', f: 'neutral', t: "Thursday, then. Or not." } ] }, // Dec 13 2026 (Kat's answers) (the holiday is over on a January play)
         { n: "Her father put his empty bottle in the crate, label out." },
         { s: 'goto', f: 'neutral', t: "You don't have to, you know. Come Thursdays. I'm not a fool. I know why you started. There's no supper up that hill now to keep me from. You can stop losing to me." },
         { n: "Her father didn't say anything for a while. He stood with his hand on the crate. Solar watched his face do nothing, the long careful nothing he did at home across a board when he was deciding which of three moves to make and had already decided and was letting the other man think he hadn't." },
@@ -1522,7 +1656,7 @@
         { n: "The mothers' table was the end of the long dining table nearest the kitchen, under the lamp. It had been theirs since the second of January. Nobody had decided it. The three of them had simply been found there one morning by Fuuka, who came down at six, sitting where they'd sat all night with cold cups in front of them, and the next night they were there again, and the night after that; and the house, which had learned this year how to make room for things without talking about them, made room." },
         { n: "They couldn't sleep in beds yet. That was all it was, and it was everything. Mrs. Kim slept sitting up now or not at all. Solji couldn't lie on her back, and couldn't sleep with a light off anywhere in the building, and the lamp over the table was the one nobody was allowed to touch. And her mother didn't sleep much anyway, and never had, and had found that it was easier not to sleep in company." },
         { n: "Solji was already there, at eleven, at the end, in a cardigan buttoned wrong, with the lamp tipped round to face her, because she couldn't be in a room now without the light full on her. Mrs. Kim was upright in the armchair someone had carried in from the lounge, a blanket over her knees and a pencil behind her ear, her own planner open on the blanket at a page of nothing but crossings-out. Three cups. Barley tea. The pot under a tea towel to keep warm." },
-        { s: 'kim-mom', f: 'happy', t: "She brought her! Good. Sit, Solar, sit, not there, that's Solji's draught, there. Your mother won't let us see her pages till you've seen them. She's very strict. She marks us." },
+        { s: 'kim-mom', f: 'happy', t: "She brought her! Good. Sit, Solar, sit, not there, that's Solji's draft, there. Your mother won't let us see her pages till you've seen them. She's very strict. She marks us." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'solji-runners', f: 'neutral', t: "She does. She gave me a check mark yesterday. I almost cried." },
         { n: "Her mother sat down in her place, which was the corner, back to the wall, the whole room in front of her, and put the notebook on the table under the lamp, and opened it." },
         // CG: eqx-tale-book-three — late at night at the end of a long dormitory dining table under one lamp, three women in cardigans writing in one open school notebook (Miseon, slight and very straight, with a long black pin through her hair, in the corner with her back to the wall; Solji at the other end with the lamp turned toward her; Mrs. Kim, upright in an armchair with a blanket over her knees), and a girl (Solar) leaning in between them to read; three cups of barley tea and a teapot under a tea towel.
@@ -1654,7 +1788,7 @@
         { s: 'solar', f: 'surprised', t: "She's *bathing*? Here?", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
         { s: 'taesang-strangers', f: 'neutral', t: "She asked him." },
         { n: "He let that sit on the step between them for a while, in the cold, with the steam going up off his hair." },
-        { s: 'taesang-strangers', f: 'neutral', t: "...She asked Goto. On Thursday. Over the board. She came to watch us play and halfway through she asked him if she could have the bath after hours on Tuesday, for half an hour, with her daughter. In Japanese. She's been practicing it. I heard her in the night." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...She asked Goto. On Thursday. Over the board. She came to watch us play and halfway through she asked him if she could have the bath after hours, for half an hour, with her daughter. In Japanese. She's been practicing it. I heard her in the night." }, // Dec 13 2026 (Kat's answers) (rank 9 can play on a Friday)
         { s: 'taesang-strangers', f: 'neutral', t: "He said yes before she finished. Then he went and got a bolt for the side door himself. On his own. Nobody asked him." },
         { s: 'taesang-strangers', f: 'neutral', t: "She'll be twenty minutes. Come and lose to me first." },
         { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
@@ -1707,8 +1841,8 @@
         { ifFlag: 'eqx-ps-seam', then: [
           { s: 'miyeon-strangers', f: 'neutral', t: "You washed round it. On the stool. You went round it like a puddle and you thought I couldn't tell. I could tell." } // Dec 13 2026 (review) (rank 2 C can play in December or later)
         ] },
-        { s: 'miyeon-strangers', f: 'neutral', t: "Goto's wife used to keep it open for herself. On Tuesdays. After. He told me. She liked the whole pool with nobody in it. He said it was the only thing she ever asked him for in forty-one years." },
-        { s: 'miyeon-strangers', f: 'neutral', t: "...So I asked for her Tuesday. I thought he'd say no. He cried. He gave me a towel with a crane on it." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Goto's wife used to keep it open for herself. One night a week. After. He told me. She liked the whole pool with nobody in it. He said it was the only thing she ever asked him for in forty-one years." }, // Dec 13 2026 (Kat's answers) (rank 9 can play on a Friday)
+        { s: 'miyeon-strangers', f: 'neutral', t: "...So I asked for her night. I thought he'd say no. He cried. He gave me a towel with a crane on it." }, // Dec 13 2026 (Kat's answers) (rank 9 can play on a Friday)
         { n: "Then she lifted her arms." },
         { n: "Both of them, up out of the water, slowly, behind her head. Solar watched them go and held her breath without meaning to; past her ears, past where they'd stopped every morning all winter while her father stood behind her with the pins; and the seam under the water did whatever it did, and her mother's face did nothing at all, and her hands reached the knot." }, // Dec 13 2026 (review) (the ward was November; rank 5 may have been before she was back)
         { n: "She took the long one out first. Then the seven, one at a time, without looking, the way she'd done it at a dressing table every night of Solar's life, and laid them in a row on the tile ledge at the edge of the pool, side by side, the same way, the long one across the top." },
@@ -1737,15 +1871,42 @@
         { s: 'miyeon-strangers', f: 'neutral', t: "...I tied it on the branch so I wouldn't have to carry it. Then I carried it anyway. Every day. In here." },
         { n: "She touched her own breastbone, under the water, with two fingers, once." },
         { ifChoice: { [ASK]: 'yes' }, then: [
-          { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. *I'll come home.* I held you to it every day since, the way you'd hold a child's wrist crossing a road." }, // Dec 13 2026 (review) (rank 1 may be the bench, without her, or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (she heard it herself on the river and at the gate)
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. On the river. To your father. *I'll come home, Appa.* I heard it. I held you to it every day since, the way you'd hold a child's wrist crossing a road." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. To your father, on that bench. *I'll come home, Appa.* I've held you to it every day since he told me, the way you'd hold a child's wrist crossing a road." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. At the gate. To me. *I'll come home, Eomma.* I held you to it every day since, the way you'd hold a child's wrist crossing a road." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. *I'll come home.* I held you to it every day since, the way you'd hold a child's wrist crossing a road." }
+          ]),
           { s: 'miyeon-strangers', f: 'neutral', t: "I'm letting go of the wrist. You can keep the yes or put it down. It's not mine any more. I'm giving it back." },
           { n: "Solar felt the place under her ribs. The yes. It was still there; you couldn't give a thing like that back and have it gone. But it sat differently now. Like something set down on a table instead of something held." } // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
         ], else: [ { ifChoice: { [ASK]: 'no' }, then: [
-          { s: 'miyeon-strangers', f: 'neutral', t: "You told him not to ask. *Don't start.* I was angry for a week. I was angry in that field, some days, when I could think." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
+          r1v([ // Dec 13 2026 (Kat's answers) (the field came before the ask on two of the three paths)
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told him not to ask. On the river. *Don't start.* I was angry for a week. I was angry in that field, some days, when I could think." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told him not to ask. *Don't start.* He told me in the ward. I was angry for a week, in that bed, when I could think." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told us not to ask. At the gate. *Neither of you asks me things.* I was angry for a week. I was angry at my own mouth, some days." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You told him not to ask. *Don't start.* I was angry for a week." }
+          ]),
           { s: 'miyeon-strangers', f: 'neutral', t: "You were right. I'm not starting. I'm stopping. You'll never hear it from me again. Not in my voice. Not in anybody's." }
         ], else: [
-          { s: 'miyeon-strangers', f: 'neutral', t: "You said it was yours. Going home. That you'd decide." }, // Dec 13 2026 (review) (rank 1 may be the bench or the gate)
-          { s: 'miyeon-strangers', f: 'neutral', t: "I said you were right so your father would sleep. Then I said it in the kitchen and half meant it. I mean it now. All of it. It's yours. I won't ask you again." } // Dec 13 2026 (review) (rank 6 can play in January)
+          r1v([ // Dec 13 2026 (Kat's answers) (says where, by the rank 1 that played)
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said it was yours. On the river. Going home. That you'd decide." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "I said you were right so your father would sleep. Then I said it in the kitchen and half meant it. I mean it now. All of it. It's yours. I won't ask you again." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said it was yours. To your father, on that bench. Going home. That you'd decide." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "I said you were right so your father would sleep. Then I said it in the kitchen and half meant it. I mean it now. All of it. It's yours. I won't ask you again." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said it was yours. At the gate. Going home. That you'd decide." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "I said *then choose* so your father would sleep. Then I said it in the kitchen and half meant it. I mean it now. All of it. It's yours. I won't ask you again." }
+          ], [
+            { s: 'miyeon-strangers', f: 'neutral', t: "You said it was yours. Going home. That you'd decide." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "I said you were right so your father would sleep. Then I said it in the kitchen and half meant it. I mean it now. All of it. It's yours. I won't ask you again." }
+          ])
         ] } ] },
         { ifFlag: 'eqx-ps-daylight', then: [
           { s: 'miyeon-strangers', f: 'neutral', t: "You told me to ask you in the day, where you could see my face. I said I wasn't finished asking." },
@@ -1870,7 +2031,7 @@
         { n: "At one, they came back. Her father finished breathing out. Her mother's hand was still on her head." },
         { n: "Nobody said anything about it. They sat until the lamp in the hall was the only light in the building, and then her father got up first, the way he went first through every door, and stood at the bottom of the stairs, and waited; and her mother came down past Solar, and touched her shoulder going by, from the front, where she could see; and they went up together, the long way, her father a step behind and to the side." },
         { cg: null },
-        { n: "Solar stayed on the seventh stair a while longer. It was the only one in the building that creaked, she realized. She'd never noticed. She put her hand on it, flat, as she got up, the way her father had put his hand on a stair at the boarding house once in October, the way you'd put your hand on the head of a dog that had kept watch all night; and went up to bed." }
+        { n: "Solar stayed on the seventh stair a while longer. It was the only one in the building that creaked, she realized. She'd never noticed. She put her hand on it, flat, as she got up, the way Haechan had put his hand on a stair at the boarding house once in October, beside her father's foot, the way you'd put your hand on the head of a dog that had kept watch all night; and went up to bed." } // Dec 13 2026 (Kat's answers) (it was Haechan's hand on the stair, story-between-2)
       ] }
     ],
     // After MAX (rank 10, after 2/22): time together at the bathhouse until the story's last days. Plays in turn, then rotates.

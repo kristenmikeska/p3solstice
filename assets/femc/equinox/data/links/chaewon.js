@@ -75,7 +75,7 @@
   world: 'RSH', romance: null, arrives: '6/26', starts: '6/27', lodging: 'boarding',
   home: { area: 'mall', spot: 'Club Escapade', slot: 'evening', days: [3, 5, 6],
           hint: 'Wednesday, Friday and Saturday evenings, at Club Escapade, counting everybody in.' },
-  approach: "At the velvet rope outside Club Escapade a girl in a borrowed staff lanyard is standing very straight with a metal hand counter in her fist, clicking once for every person who goes in, her lips moving, and she doesn't look up until the number comes out right.",
+  approach: "At the velvet rope outside Club Escapade Chaewon is standing very straight in a borrowed staff lanyard with a metal hand counter in her fist, clicking once for every person who goes in, her lips moving, and she doesn't look up until the number comes out right.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '6/27', title: '1: headcount', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'city', scene: [
       { bg: 'eqx-clubescapade-door-summer' },
@@ -196,7 +196,7 @@
         { s: 'chaewon', f: 'surprised', t: "...You came. I said it was stupid. I said it twice." }
       ] },
       { n: "A night in August, and the heat hadn't gone down with the sun. It lay on the mall like a wet towel. The line ran past the fountain tonight, and everybody in it was fanning themselves with whatever they had, flyers, tickets, a paper menu from the ramen place, and the purple light from the doorway came out over all of them and made their skin look like something seen through water." },
-      { n: "The doorman with the tiny ponytail looked at Solar, and then at Chaewon, and then reached into the pocket of his black jacket without a word and took out the second counter and held it out, the way you'd hand a kid a flashlight on a camping trip, already resigned to the batteries." },
+      { n: "The doorman with the tiny ponytail looked at Solar, and then at Chaewon, and then reached into the pocket of his black jacket without a word and took out another counter, a scratched black plastic one, and held it out, the way you'd hand a kid a flashlight on a camping trip, already resigned to the batteries." }, // Dec 13 2026 (Kat's answers) (Chaewon already has the spare chrome one: the doorman's is a third)
       { s: 'chaewon', f: 'serious', t: "Okay. Rules. You click on the sill, not on the step. The step's a lie. People stop on the step and go back for their friend. The sill is when they're in." },
       { s: 'chaewon', f: 'neutral', t: "Groups, you click as they go, not after. Don't try and count a group from behind. You'll get the tall one twice. Couples who hold hands are two. Obviously. People always want to count them as one. They're two." },
       { choose: [
@@ -247,7 +247,7 @@
           { s: 'chaewon', f: 'neutral', t: "I asked a lot of things. I'm very annoying. You can tell everybody." }
         ] },
         { t: "(Put your hand on hers, on the notebook.)", notes: 3, then: [
-          { n: "Solar put her hand on top of Chaewon's, on the page, over the full columns. Chaewon's hand was ice cold. In the heat. In August. She didn't move it, and she didn't turn it over, but she stopped counting under her breath, which Solar hadn't realised she was still doing until it stopped." },
+          { n: "Solar put her hand on top of Chaewon's, on the page, over the full columns. Chaewon's hand was ice cold. In the heat. In August. She didn't move it, and she didn't turn it over, but she stopped counting under her breath, which Solar hadn't realized she was still doing until it stopped." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { s: 'chaewon', f: 'sad', t: "...You're warm. Okay. One warm thing. Count that." }
         ] }
       ] },
@@ -258,7 +258,7 @@
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Late Night', bg: 'clubescapade-outside', music: 'tension', soft: true },
       { n: "At two the lights came up, ugly and white, and the floor was suddenly a floor, sticky and scattered with cups, and the crowd went out past the rope blinking like people coming up out of a cinema in the afternoon." },
-      { n: "They counted them out. Backward. Chaewon on one side of the door, Solar on the other, two counters going down together, *click*, *click*, the numbers falling in the little windows in step, a hundred, fifty, twenty, the last stragglers, a girl carrying her shoes, a man looking for his phone, the bartender with a bin bag, ten, three, the DJ, the cloakroom girl. One." },
+      { n: "They counted them out. Backward. Chaewon on one side of the door, Solar on the other, two counters going down together, *click*, *click*, the numbers falling in the little windows in step, a hundred, fifty, twenty, the last stragglers, a girl carrying her shoes, a man looking for his phone, the bartender going past them both with a bin bag, staff, not counted, ten, three, two. One." }, // Dec 13 2026 (Kat's answers) (staff were never counted in, so they aren't counted out)
       { n: "Both windows said one." },
       { n: "The doorman, coming up behind them with the shutter key, leaned over Chaewon's shoulder and looked at her counter, and then at Solar's, and then made a small noise through his nose that wasn't quite a laugh." },
       { s: 'chaewon', f: 'neutral', t: "He says we're both wrong the same way. He says it's very impressive." },
@@ -363,7 +363,7 @@
       { s: 'chaewon', f: 'serious', t: "I keep getting three. Ever since. I count the stairs at the house and there's a three in it that wasn't there. That's not a thing. I know that's not a thing. I know." },
       { ifEvent: 'eqx-persimmon', then: [
         { s: 'chaewon', f: 'neutral', t: "And the kitchen. At the house. Before we left it. I never told anyone, not even the girls." },
-        { s: 'chaewon', f: 'neutral', t: "We slept upstairs, right over it. All of September, all of October. And at night, after the red, you could hear her down there. Walking. Back and forth, back and forth, the way she does, the counter to the sink. And I lay on the futon and counted the steps. You can count steps through a floor. You can tell how many people." },
+        { s: 'chaewon', f: 'neutral', t: "We slept upstairs, right over it. All autumn. And at night, after the red, you could hear her down there. Walking. Back and forth, back and forth, the way she does, the counter to the sink. And I lay on the futon and counted the steps. You can count steps through a floor. You can tell how many people." }, // Dec 13 2026 (Kat's answers) (rank 3 can play into December)
         { s: 'chaewon', f: 'serious', t: "Some nights there were four. Four people walking in that kitchen. Four of them, going back and forth. And in the morning I'd go down and there'd only ever be her." }
       ], else: [
         { s: 'chaewon', f: 'neutral', t: "And the kitchen. At the house. I haven't told anyone, not even the girls." },
@@ -466,7 +466,7 @@
         ], else: [
           { s: 'chaewon', f: 'happy', t: "Rule one. *Five at breakfast. Every morning. Here.* I read it every night before I go to sleep, and then I just go to sleep. Like a light switch. Kazu says I don't even turn over." }
         ] },
-        { s: 'chaewon', f: 'neutral', t: "...Saturday was funny, though. Funny weird. I stood here all night and let them in and talked to him and talked to the line, and at two I went to count them out, and I looked down at the counter and it said zero." },
+        { s: 'chaewon', f: 'neutral', t: "...The Saturday before was funny, though. Funny weird. I stood here all night and let them in and talked to him and talked to the line, and at two I went to count them out, and I looked down at the counter and it said zero." }, // Dec 13 2026 (Kat's answers) (on the 23rd she was counting at the dorm, not at the club)
         { s: 'chaewon', f: 'neutral', t: "I hadn't pressed it. Not once. All night. Three hundred people and I didn't press it once, and I didn't notice. I didn't *notice*, Solar. I've never not noticed in my whole life." },
         { n: "She laughed, telling it. The light laugh, the easy one, and she shook her head at herself, and the doorman laughed too, round his rice ball, at the idea of her not counting, as if it were a joke about a dog that had stopped barking. Solar laughed because it was expected, and something low in her stomach went very cold and very still, the way your stomach goes when a step you'd counted on isn't there." }
       ], else: [
@@ -903,7 +903,7 @@
           { n: "Solar held her hand out, flat, palm up, and didn't reach. Chaewon looked at it. Then she put the counter in it. Not to give it up. To have it checked. Solar read the window. Thirty-nine. She handed it back, and Chaewon closed her fist on it." }
         ] },
         { t: "(Stand beside her. Close enough that she can count you too.)", notes: 3, flag: 'eqx-chaewon-bus-beside', then: [
-          { n: "Solar came and stood at her shoulder. Not in front of her; not between her and the coach. Beside. Chaewon's eyes came round off the windows, to her, and her thumb went *click*, and then went on, and the number was one more, and it was the right one, and she let her breath out." }
+          { n: "Solar came and stood at her shoulder. Not in front of her; not between her and the coach. Beside. Chaewon's eyes came round off the windows, to her, and her thumb went *click* for her, once, off the list, and then she wound the wheel back one, very carefully, because Solar wasn't on the bus, and went on, and let her breath out." } // Dec 13 2026 (Kat's answers) (standing beside her doesn't change the bus's total)
         ] }
       ] },
       { s: 'chaewon', f: 'neutral', t: "...Thirty-nine." },
@@ -980,7 +980,7 @@
         { n: "She was smiling. Not at anything. Just smiling, a little, the way you smile half-asleep in a warm car with the radio on." },
         { s: 'chaewon', f: 'happy', t: "Solar. Hi. Happy new year. I didn't count you. Isn't that funny? I didn't count you. I just saw you." },
         { s: 'chaewon', f: 'happy', t: "I don't need to. That's the thing. I worked it out over New Year. We're staying. It's rule one. It's at the top, it's boxed, it's done. Everybody's where they are. Why would I count people who aren't going anywhere?" },
-        { n: "The doorman, behind her, met Solar's eyes over his rice ball, and held them a moment, and gave a very small shake of the head, and looked away. He had the counter. He'd been clicking it all night himself, Solar realised, under his coat, very quietly, so as not to upset her." },
+        { n: "The doorman, behind her, met Solar's eyes over his rice ball, and held them a moment, and gave a very small shake of the head, and looked away. He had the counter. He'd been clicking it all night himself, Solar realized, under his coat, very quietly, so as not to upset her." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { ifFlag: 'eqx-asked-chaewon', then: [
           { s: 'chaewon', f: 'happy', t: "And you needed to know where we are. So I stay where you can find me. That's it. That's the whole job now. I've never had such an easy job." }
         ] },
@@ -1011,7 +1011,7 @@
         { n: "Her thumb moved against the side of the can. *One*. She didn't know she'd done it. She never had." }
       ] },
       { n: "Then she put the can down on the frozen rim and felt in the pocket of the big jacket and took something out and held it in her closed fist for a while before she opened it." },
-      { n: "The spare counter. The second one. The doorman's other one, the old chrome one, the one she'd forgotten to give back the first night, that had gone *click* in her pocket all on its own at the gate of the boarding house in the summer while Mrs. Oka called her *child* from the kitchen." }, // Dec 12 2026 (review) (rank 1 can fall in July)
+      { n: "The spare counter. Not the plastic one that lived on the bar. The doorman's other one, the old chrome one, the one she'd forgotten to give back the first night, that had gone *click* in her pocket all on its own at the gate of the boarding house in the summer while Mrs. Oka called her *child* from the kitchen." }, // Dec 12 2026 (review) (rank 1 can fall in July) // Dec 13 2026 (Kat's answers) (the counter on the bar is a different one)
       { s: 'chaewon', f: 'neutral', t: "I've had it since summer. I never gave it back. He never asked. I think he knew." },
       { s: 'chaewon', f: 'neutral', t: "It clicked by itself that night. I never told you. At the gate. I stood in the hall with it in my pocket and it went *click* and I took it out and it said one. And I never reset it. It's said one since that night." }, // Dec 12 2026 (review) (rank 1 can fall in July)
       { n: "She held it out on her flat palm. The little window. 0001." },
@@ -1037,7 +1037,7 @@
         ] }
       ] },
       { n: "They sat until her break was over. Chaewon told her about New Year in all three lives, very fast, the way you tell someone something before a train: rice-cake soup at her grandmother's in one, a convenience store shift in another with the radio on, and in Songdo the studio's New Year, Yunjin making everyone do the bow to the mirror and the mirror bowing back. Solar told her about the dorm's, the mothers burning the first batch of everything, Mr. Kim's camcorder, Koromaru asleep on Taejoon's feet." },
-      { n: "It was nothing. It was an evening. The kind of evening you'd forget. Solar would think about it later more than almost any other night of that winter: that it had been nothing, and that she'd been there for it, and that she so nearly hadn't come, because it was cold, and Friday, and she'd been tired." },
+      { n: "It was nothing. It was an evening. The kind of evening you'd forget. Solar would think about it later more than almost any other night of that winter: that it had been nothing, and that she'd been there for it, and that she so nearly hadn't come, because it was cold, and late in the week, and she'd been tired." }, // Dec 13 2026 (Kat's answers) (rank 8 has no fixed weekday)
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
         { n: "When the doorman whistled for her she stood and stretched and yawned, a big warm yawn like a cat, and went back up to the rope smiling, and didn't take the counter off him. Solar watched her let in thirty people with her hands in her pockets. Then she went home, and up the hill, and in the dark of her room took the spare counter out of her coat and put it on the desk beside the phone, where she'd see it first thing, and lay awake looking at it." }
       ], else: [
@@ -1071,7 +1071,7 @@
         { s: 'chaewon', f: 'sad', t: "I keep counting the town. Since the twentieth. The station, the street, the queue at the bakery. It comes out right now. It comes out right and I don't trust it. A whole town of people who went somewhere and came back, or didn't, and the numbers just close over it like water." },
         { n: "At her break they sat on the frozen rim of the fountain with two cans of hot corn soup held to their chins for the steam. She told Solar about New Year in all three lives, very fast, the way you tell someone something before a train: rice-cake soup at her grandmother's in one, a convenience store shift in another, and in Songdo the studio's New Year, Yunjin making everyone bow to the mirror and the mirror bowing back." },
         { s: 'chaewon', f: 'neutral', t: "I'm going to start writing it down. Evenings like this. The nothing ones. I never wrote those. I wrote the numbers and not the nights." },
-        { s: 'chaewon', f: 'neutral', t: "You came. On a cold Friday. That's going in." },
+        { s: 'chaewon', f: 'neutral', t: "You came. On a cold night. That's going in." }, // Dec 13 2026 (Kat's answers) (rank 8 has no fixed weekday)
         { choose: [
           { t: "Put down that I was glad to.", notes: 3, then: [
             { n: "She wrote it, in the round hand, under the date. *Solar came. She was glad.* And looked at it as if it were a number that had come out right." }
@@ -1232,8 +1232,8 @@
     { after: '2/23', title: '10: on purpose', place: 'Paulownia Mall · Club Escapade', time: 'Late Night', music: 'tender', scene: [
       { flag: 'eqx-lsf-max-chaewon' },
       { bg: 'clubescapade' },
-      { n: "Two in the morning, a Wednesday, the last week of February, and the club was letting out." },
-      { n: "Solar had never stayed to the end on a Wednesday. Wednesdays were the cloakroom. But Chaewon had asked the doorman for the door one more time, for the count-out, and the doorman had given it to her with a face like a man signing over a car, and she'd texted Solar at eleven: *come at 2. bring nothing. just come.*" },
+      { n: "Two in the morning, the last week of February, and the club was letting out." }, // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
+      { n: "Solar had never stayed to the end on a cloakroom night, and tonight was one. But Chaewon had asked the doorman for the door one more time, for the count-out, and the doorman had given it to her with a face like a man signing over a car, and she'd texted Solar at eleven: *come at 2. bring nothing. just come.*" }, // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
       { n: "The lights were up. The floor was sticky. The last of the crowd came out past them under the sign in ones and twos, coats over their arms, shoes in their hands, blinking, and Chaewon counted them out backward, from the number in the window down, *click, click*, her lips moving, the way she'd counted them out every night since June." },
       { ifFlag: 'eqx-kept-chaewon', then: [
         { n: "Her right hand worked now. Not well. The thumb pressed slow and had to be told. The bandages were gone and in their place were the marks, a lattice of fine pale lines from the heel of her hand up under her cuff, like frost on a window, and she'd stopped pulling her sleeve down over them some time in February without seeming to decide to." }
@@ -1311,7 +1311,7 @@
         { ifCount: { of: ['eqx-lsf-max-chaewon', 'eqx-lsf-max-sakura', 'eqx-lsf-max-kazuha', 'eqx-lsf-max-eunchae', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 4 }, then: [
           { place: 'Kirijo Guesthouse · The Girls\' Room', time: 'Late Night', bg: 'eqx-guesthouse-room-winter', music: 'tender' },
           // CG: eqx-on-purpose — the girls' room at the Kirijo guesthouse at three in the morning, futons pushed edge to edge, a heater glowing; Chaewon kneeling at the head of them with a small notebook open and a chrome hand counter, Yunjin, Sakura, Kazuha and Eunchae sitting up in blankets round her, all five holding up a hand; Solar in the doorway. (If a girl is dead, her futon is there and made up, and empty.)
-          { cg: 'eqx-on-purpose' },
+          { ifCount: { of: ['dead.sakura', 'dead.kazuha', 'dead.eunchae'], max: 0 }, then: [{ cg: 'eqx-on-purpose' }] }, // Dec 13 2026 (Kat's answers) (G: the CG shows Sakura, Kazuha and Eunchae, so only when all three are alive)
           { n: "She didn't go to bed. She went to the girls' room at the guesthouse at three in the morning with Solar behind her and turned the light on." },
           { n: "Nobody complained. That was how Solar knew they'd been waiting. They were all awake, sitting up in the dark, in blankets, the futons edge to edge the way they'd been since the summer, and Yunjin, who'd come down from the dorm, was sitting across the door with her back against it as she always did, and moved her legs to let them in." },
           { s: 'chaewon', f: 'neutral', t: "Roll call." },

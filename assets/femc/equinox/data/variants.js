@@ -40,7 +40,7 @@ window.FEMC_GAME_VARIANTS = {
       "{break}. No bell, no uniform, no monorail, and a day so empty she could hear the fridge humming two floors down. She lay still and let it stay empty for a while.",
       "{break}. The day was hers, all of it, which this year was a strange thing to be handed, and she turned it over the way you turn over a coin you found on the pavement, not sure yet what it would buy.",
       { t: "{break}. The heat was in the room before she was awake, pressing on the glass, and the whole building had the slow syrupy quiet of a summer with nobody going home for it.", months: [7, 8] },
-      { t: "{break}. Grey light, the radiator ticking, frost in the corners of the window like somebody had breathed on it from outside. She stayed under the blanket and didn't think about the window.", months: [12, 1] },
+      { t: "{break}. Gray light, the radiator ticking, frost in the corners of the window like somebody had breathed on it from outside. She stayed under the blanket and didn't think about the window.", months: [12, 1] }, // Dec 13 2026 (Kat's answers) (American spelling)
       { t: "{break}. Somebody was cooking downstairs, something with garlic and sesame oil and far too much of both, and the smell came up the stairwell and found her, and for a second she was somewhere else, in another kitchen. Then she wasn't.", months: [7, 8, 12, 1] }
     ]
   },
@@ -56,7 +56,7 @@ window.FEMC_GAME_VARIANTS = {
     ],
     rain: [
       "Rain on the monorail windows, umbrellas dripping onto everyone's shoes, the bay gone the color of wet concrete. The whole carriage smelled like a cupboard nobody had opened in a year.",
-      "The monorail in the rain, the island a grey shape behind a grey curtain, and the windows streaming so the city outside came apart and put itself back together at every stop.",
+      "The monorail in the rain, the island a gray shape behind a gray curtain, and the windows streaming so the city outside came apart and put itself back together at every stop.", // Dec 13 2026 (Kat's answers) (American spelling)
       { t: "The monorail on the fourteenth day of rain or the fifteenth, nobody was counting anymore, damp summer shirts stuck to everyone's backs and the floor slick with what came off their umbrellas.", months: [6, 7] },
       { t: "Cold rain on the monorail, the heaters under the seats roasting everyone's ankles while the rest of them froze. Somebody's wet umbrella dripped steadily into her shoe the whole way across.", months: [11, 12, 1, 2, 3] }
     ],
@@ -65,11 +65,11 @@ window.FEMC_GAME_VARIANTS = {
       "Snow over the bay, falling into the black water and vanishing, falling and vanishing, and the whole carriage quiet, watching it, the way people go quiet in a church."
     ],
     cloudy: [
-      "The monorail under a low white sky, the bay flat as tin. It was the kind of grey that couldn't decide whether to rain, and so made everybody carry an umbrella anyway.",
+      "The monorail under a low white sky, the bay flat as tin. It was the kind of gray that couldn't decide whether to rain, and so made everybody carry an umbrella anyway.", // Dec 13 2026 (Kat's answers) (American spelling)
       "A heavy sky over the monorail, the light gone flat, and in the window her own reflection riding along beside her over the water, a beat behind, the way reflections were not supposed to be."
     ],
     storm: [
-      "The monorail crossed in a grey roar, the cars rocking on the gusts, and the announcer said the service might be suspended later in a voice that meant it would be. Nobody looked at the water.",
+      "The monorail crossed in a gray roar, the cars rocking on the gusts, and the announcer said the service might be suspended later in a voice that meant it would be. Nobody looked at the water.", // Dec 13 2026 (Kat's answers) (American spelling)
       "Wind off the bay hitting the monorail broadside, rain coming in sideways at the windows, and a girl from 2-B holding the pole with both hands and her eyes shut, praying in a small polite whisper."
     ]
   },
@@ -84,7 +84,7 @@ window.FEMC_GAME_VARIANTS = {
       { t: "Lunch, and the third years talking about where they'd be next year, which universities, which cities, and Solar ate her rice and didn't join in, because every answer she had was three answers.", months: [1, 2, 3] }
     ],
     rain: [
-      "Lunch indoors, the hallway loud with everybody who'd meant to eat on the roof, wet socks on radiators, and the windows fogged so the courtyard was just a grey shape with a darker grey shape in the middle.",
+      "Lunch indoors, the hallway loud with everybody who'd meant to eat on the roof, wet socks on radiators, and the windows fogged so the courtyard was just a gray shape with a darker gray shape in the middle.", // Dec 13 2026 (Kat's answers) (American spelling)
       "Lunch in the rain. The hall smelled of wet umbrellas and the curry bread from the shop, and a first-year cried for a minute by the shoe lockers about nothing, and then stopped.",
       { t: "Lunch in the rainy season, everyone's hair gone wrong in the damp, the windows streaming, and the whole school with the soft sour smell of things that wouldn't dry.", months: [6, 7] }
     ]
@@ -96,11 +96,11 @@ window.FEMC_GAME_VARIANTS = {
     "A lesson that had decided to take its time. The period went by in chalk and page numbers, and she let it, because nothing in it was going to knock.",
     "The teacher took the register. She waited for her name, and it came, and it was the right one, and she breathed out without meaning to.",
     { t: "Summer uniform, short sleeves, every window open and the cicadas outside like a second lesson nobody could follow. A boy by the window fanned himself with the textbook until the teacher took it off him.", months: [6, 7, 9] },
-    { t: "Rain on the windows all period, the classroom warm and damp and smelling of wet wool and erasers. The light stayed the same grey from first bell to last.", months: [6, 7], weather: ['rain'] },
+    { t: "Rain on the windows all period, the classroom warm and damp and smelling of wet wool and erasers. The light stayed the same gray from first bell to last.", months: [6, 7], weather: ['rain'] }, // Dec 13 2026 (Kat's answers) (American spelling)
     { t: "The heater under the window ticked and burned dust off itself, and the room went warm and slow, and half the class was asleep with their faces in their blazer sleeves by the end of the period.", months: [11, 12, 1, 2] },
     { t: "Practice papers for the entrance tests, the whole room bent over them, the only sound pencils and the heater. Solar answered the questions. She didn't know which life she was answering them for.", months: [12, 1] },
     { t: "Autumn light coming in low and gold across the desks, everybody back in navy, and the teacher reading aloud from a poem about a crane that kept going too long, until somebody's stomach answered it.", months: [10, 11] },
-    { t: "Out of the window, the plum tree by the gate had come out overnight, white, the only white thing in a grey yard. Nobody in 3-F said it was the last one they'd see from here. Everybody looked.", months: [2, 3] }
+    { t: "Out of the window, the plum tree by the gate had come out overnight, white, the only white thing in a gray yard. Nobody in 3-F said it was the last one they'd see from here. Everybody looked.", months: [2, 3] } // Dec 13 2026 (Kat's answers) (American spelling)
   ],
   late: {
     plain: [

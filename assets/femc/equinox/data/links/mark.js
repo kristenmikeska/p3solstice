@@ -126,7 +126,7 @@
   cast: { chenle: 'Chenle' },
   home: { area: 'portisland', spot: 'Central Concourse', slot: 'evening', days: [1, 3, 5, 6],
           hint: 'Evenings at Port Island Station, at the public piano with the seagulls painted on it.' },
-  approach: "At the far end of Port Island Station's concourse, at the chipped upright piano with the seagulls painted on it, a boy in a dark wool coat is playing something long and careful for nobody, in July, with the sweat standing on his forehead, and he hasn't unbuttoned a single button.",
+  approach: "At the far end of Port Island Station's concourse, at the chipped upright piano with the seagulls painted on it, Mark is playing something long and careful for nobody in a dark wool coat, in July, with the sweat standing on his forehead, and he hasn't unbuttoned a single button.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '7/1', title: '1: the coat', place: 'Port Island Station · Central Concourse', time: 'Evening', music: 'mystery', scene: [
       { bg: 'station-concourse-evening' },
@@ -547,7 +547,7 @@
           { n: "He believed her. He always had. That was the thing about Mark; you could hand him anything at all and he'd say thank you for it." }
         ] },
         { t: "(Go after the boy's mother. Ask her.)", notes: 2, flag: 'eqx-mark-asked-mother', then: [
-          { n: "She caught them at the gates. The mother turned with her ticket already out and her face already apologising, and listened, and bowed, and talked fast and low the way people talk to a stranger who has asked something a little too personal and is clearly a nice girl." },
+          { n: "She caught them at the gates. The mother turned with her ticket already out and her face already apologizing, and listened, and bowed, and talked fast and low the way people talk to a stranger who has asked something a little too personal and is clearly a nice girl." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "Since the start of the month. Most nights. Their flat was cold, and the landlord wouldn't come about the heater, and Okaa-san's knees, and the lady at the boarding house had simply asked, so kindly, at the supper, wouldn't she stay the night, there's a room going spare; and she'd said yes, and then she'd said yes again. *She won't take money*, the mother said. *She only asks that she stay. My mother-in-law has never looked so rested. In her whole life. Isn't that strange to say.*" },
           { n: "She bowed again, and went through the gates with the boy's hand in hers, and the boy looked back over his shoulder at the piano the whole way down the stairs." },
           { n: "When Solar came back to the bench Mark had stopped playing. He'd watched the whole thing across the hall without a word of it. He didn't ask. He looked at her face and he didn't ask, and moved his hand so she could sit." }
@@ -1252,7 +1252,11 @@
         { n: "Across the concourse the bakery's little station kiosk had its shutter down. It had been down since the twentieth. Somebody had taped a paper star to it, and somebody else, Solar thought, had come back and straightened the tape." }
       ] },
       { ifFlag: 'eqx-iori-dead', then: [
-        { s: 'mark', f: 'neutral', t: "Junpei came by. Last week. He stood right there and asked if I knew any enka. His dad's songs. I said I could fake one. He said faking's fine. I faked three. He didn't say anything the whole time. He just stood there with his hands in his pockets, nodding, like he was checking I got the words right." }
+        { ifFlag: 'dead.junpei', then: [ // Dec 13 2026 (Kat's answers) (rank 9 can play after 2/18 when Junpei may be dead)
+          { s: 'mark', f: 'sad', t: "Junpei came by, the week before the rope. He stood right there and asked if I knew any enka. His dad's songs. I said I could fake one. He said faking's fine. I faked three. He didn't say anything the whole time. I keep thinking I'm so glad it was three." } // Dec 13 2026 (Kat's answers) (dead.junpei variant)
+        ], else: [
+          { s: 'mark', f: 'neutral', t: "Junpei came by. Last week. He stood right there and asked if I knew any enka. His dad's songs. I said I could fake one. He said faking's fine. I faked three. He didn't say anything the whole time. He just stood there with his hands in his pockets, nodding, like he was checking I got the words right." }
+        ] }
       ] },
 
       { n: "Haechan came at half past seven. Solar heard him before she saw him, his voice somewhere behind the ticket gates arguing pleasantly with someone about a vending machine, and then he was there, in his black coat, with a convenience-store bag hanging from one finger and his guitar on his back, and he looked at the two of them on the bench, and at Mark's hands, and his face did a thing it didn't do in front of people, and then didn't." },
@@ -1421,7 +1425,7 @@
           { s: 'mark', f: 'neutral', t: "...And I'll still be playing. That's the thing. They'll be talking and I'll be in there playing. They can't do both. Nobody can talk over a piano for that long." }
         ] },
         { t: "(Put your hand over his wrist. Over the words.)", notes: 3, then: [
-          { n: "She put her hand over his wrist, over the blue ink, the *let them*, and held it there, and his pulse came up against her palm, quick and cold and ordinary, the pulse of a boy in a sweatshirt in a draughty station in February who has taken his coat off and is freezing." },
+          { n: "She put her hand over his wrist, over the blue ink, the *let them*, and held it there, and his pulse came up against her palm, quick and cold and ordinary, the pulse of a boy in a sweatshirt in a drafty station in February who has taken his coat off and is freezing." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { s: 'mark', f: 'neutral', t: "...Okay. Now it's in two places. Now it can't come off in the shower." }
         ] }
       ] },

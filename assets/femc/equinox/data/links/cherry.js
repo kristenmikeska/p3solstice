@@ -48,7 +48,7 @@
   world: 'H', romance: null, starts: '4/8', lodging: 'guesthouse',
   home: { area: 'strip', spot: 'Wild-Duck Burger', slot: 'after', days: [0, 1, 3, 5, 6],
           hint: 'Afternoons at Wild-Duck Burger on the Strip, in the corner booth, eating other people’s fries.' },
-  approach: "There's a girl in the corner booth at Wild-Duck Burger with her arms folded so tightly it looks structural, glaring at a menu like it owes her money, and when she sees you through the window she doesn't wave. She points at the seat across from her.",
+  approach: "Cherry is in the corner booth at Wild-Duck Burger with her arms folded so tightly it looks structural, glaring at a menu like it owes her money, and when she sees you through the window she doesn't wave. She points at the seat across from her.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   cast: { junkyu: 'Junkyu', asahi: 'Asahi' },
   ranks: [
     { after: '4/13', title: '1: off duty', place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', music: 'city', scene: [
@@ -299,7 +299,7 @@
           { n: "She didn't say anything. The light changed. Cherry put her hand in the pocket of her jacket, firmly, as if to keep it there, and they crossed side by side, not touching, and Solar could see her fingers moving in the pocket the whole way, rubbing finger and thumb together over nothing." }
         ] }
       ] },
-      { n: "At the guesthouse they went round to the kitchen door. Everyone did now. Cherry stopped with her hand on it and looked at the small square of glass in the top half of the door, where the kitchen light behind made a mirror of it, the two of them in it, her yellow hat and Solar's face." },
+      { n: "At the guesthouse they went round to the kitchen door. Cherry always did. Cherry stopped with her hand on it and looked at the small square of glass in the top half of the door, where the kitchen light behind made a mirror of it, the two of them in it, her yellow hat and Solar's face." }, // Dec 13 2026 (Kat's answers) (rank 2 can play before 4/29, when the kitchen-door habit starts)
       { n: "She looked for a long time. Then she turned her head, slowly, and watched the girl in the glass turn with her, and nodded, once, short, the way you'd nod to someone who'd done their job." },
       { s: 'cherry', f: 'neutral', t: "On time. Good girl." },
       { n: "She went in. Through the glass, before the door swung shut, Solar saw Jihoon at the kitchen table look up and see the hat, and his whole face crack open, and Cherry point at him, once, like a judge, before he could say a single word. Then the door closed, and the glass was just glass, with Solar in it, alone, under the yard light." },
@@ -324,11 +324,11 @@
       { n: "Behind the counter, in a white apron and a white paper cap pinned to the top of her head at an angle that was either deliberate or a crime, was Cherry." },
       { s: 'cherry', f: 'happy', t: "Irasshaimase. That's the only word I know. I say it to everybody. I said it to a pigeon." },
       { n: "There was flour on her forearms to the elbow. There was flour on her cheek, a long pale streak where she'd pushed her hair back, and flour in the creases of her knuckles, and her nails, the bitten ones painted over, had flour packed under them in little white crescents. She held up both hands to show Solar, palms out, like a surgeon." },
-      { s: 'cherry', f: 'happy-2', t: "Look at this. Look. I'm the bread girl. I did it. I walked in on Tuesday and pointed at the sign in the window and the old man looked at me for like a full minute and then gave me an apron. He doesn't speak English. I don't speak anything. We communicate through bread." },
+      { s: 'cherry', f: 'happy-2', t: "Look at this. Look. I'm the bread girl. I did it. I walked in last week and pointed at the sign in the window and the old man looked at me for like a full minute and then gave me an apron. He doesn't speak English. I don't speak anything. We communicate through bread." }, // Dec 13 2026 (Kat's answers) (rank 3 has no fixed weekday)
       { choose: [
         { t: "You look happy.", notes: 3, then: [
           { s: 'cherry', f: 'serious', t: "Don't say that out loud. You'll jinx it. Somebody'll hear and take it." },
-          { s: 'cherry', f: 'happy', t: "...I am, though. I'm so happy it's stupid. I've been happy since Tuesday. I keep waiting for it to stop." }
+          { s: 'cherry', f: 'happy', t: "...I am, though. I'm so happy it's stupid. I've been happy since the apron. I keep waiting for it to stop." } // Dec 13 2026 (Kat's answers) (rank 3 has no fixed weekday)
         ] },
         { t: "The cap's crooked.", notes: 2, then: [
           { s: 'cherry', f: 'neutral', t: "It's a choice. It's a look. You don't come into my bakery and comment on my look." },
@@ -534,7 +534,7 @@
     ] },
     { after: '8/20', title: '5: headcount', place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', music: 'city', scene: [
       { bg: 'wilduckburger' },
-      { n: "Wild-Duck in August was a hot box with a fryer in it. The air conditioning had given up in the first week of the month and been replaced by a standing fan that swung its head back and forth across the room like a slow, disappointed parent, and the soft-serve machine was still broken, and somebody had added a third duck to the sign, this one wearing sunglasses, with a speech bubble that said *still?*" },
+      { n: "Wild-Duck at the end of summer was a hot box with a fryer in it. The air conditioning had given up in the first week of August and been replaced by a standing fan that swung its head back and forth across the room like a slow, disappointed parent, and the soft-serve machine was still broken, and somebody had added a third duck to the sign, this one wearing sunglasses, with a speech bubble that said *still?*" }, // Dec 13 2026 (Kat's answers) (rank 5 can play in September)
       { ifFlag: 'eqx-bday-gift-seoul', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "She'd done the left wing that morning in the bathroom mirror with the liner from her birthday, lower, the way the note said, *it's always been lower*, and got it right for the first time in any life, and nobody had noticed yet, which was fine. Cherry would." } // Dec 13 2026 (review) (Solar has three lives)
       ] },
@@ -572,7 +572,7 @@
         ] }
       ] },
       { place: 'Kirijo Guesthouse · Roof', time: 'Night', bg: 'kirijo-guesthouse-roof-night', music: 'night', soft: true },
-      { n: "The guesthouse roof had a water tank, a washing line, two benches somebody had carried up the stairs in May and never carried back down, and, tonight, three strings of fairy lights the Hate Club had bought at the hundred-yen shop and hung from the tank to the railing in a loose sagging triangle, so that the whole roof was lit pink and gold and blue, and the city round it was lit orange, and the sky over the bay was the deep wet blue of an August night that hadn't cooled down and wasn't going to." },
+      { n: "The guesthouse roof had a water tank, a washing line, two benches somebody had carried up the stairs in May and never carried back down, and, tonight, three strings of fairy lights the Hate Club had bought at the hundred-yen shop and hung from the tank to the railing in a loose sagging triangle, so that the whole roof was lit pink and gold and blue, and the city round it was lit orange, and the sky over the bay was the deep wet blue of a summer night that hadn't cooled down and wasn't going to." }, // Dec 13 2026 (Kat's answers) (rank 5 can play in September)
       { n: "There was no alcohol. Cherry had made that rule in a voice nobody had argued with. There was soda in a cool box and chips in bowls and a speaker playing something the boys kept fighting over, and Jihoon in the middle of all of it in a black T-shirt with a paper crown on that Junkyu had cut out of a cereal box, laughing, being spun round by Hyunsuk, being the center, and every few minutes, Solar saw, looking over at the roof door." },
       { n: "Cherry was on the roof door. On an upturned crate beside it, with the clipboard on her knee, sitting the way you'd sit on a stool at the end of a bar, straight-backed, legs crossed, her eyes going round the roof, and round, and round." },
       { s: 'cherry', f: 'neutral', t: "Eleven. Eleven people. I count every ten minutes. It's a habit. It's not a problem. It's a skill." },
@@ -660,11 +660,23 @@
         ] }
       ] },
       { n: "Up on the wall by the till, under the clock, the rota was still there in Mr. Bakery's careful old hand. His row. Cherry's row, *Che-ri-i*. And under it, taped to the wall, three sheets of lined paper from a notebook, in Cherry's leaning, running-for-a-bus handwriting." },
-      { n: "Names. A list of names down the left side, thirty-something, and a grid of little boxes beside them, one column for each day since the twenty-fourth, and every box ticked. Akihiko. Mitsuru. Junpei, Yukari, Fuuka, Ken, Koromaru, Aigis, Shinjiro. Haechan, Hanni, Hyein, Yunjin. Jungwon, Jihoon, Minji, Jaehyun, Mark, Danielle. The trio. The boys. The girls at the boarding house. The fathers. Solar. Every one, every day, ticked." },
-      { n: "At the top of the first sheet, above everybody, three names on their own, in a little group, without boxes beside them. Just a dash after each one." },
+      { ifCount: { of: ['dead.shinjiro', 'dead.aigis'], min: 1 }, then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after a death: a row can't be ticked every day)
+        { n: "Names. A list of names down the left side, thirty-something, and a grid of little boxes beside them, one column for each day since the twenty-fourth, and every box ticked. Akihiko. Mitsuru. Junpei, Yukari, Fuuka, Ken, Koromaru, Aigis, Shinjiro. Haechan, Hanni, Hyein, Yunjin. Jungwon, Jihoon, Minji, Jaehyun, Mark, Danielle. The trio. The boys. The girls at the boarding house. The fathers. Solar. Every one ticked, every day, until a row stopped; and where a row stopped it went on in a straight pencil line, gone over and over, and she didn't explain those." } // Dec 13 2026 (Kat's answers) (death variant)
+      ], else: [
+        { n: "Names. A list of names down the left side, thirty-something, and a grid of little boxes beside them, one column for each day since the twenty-fourth, and every box ticked. Akihiko. Mitsuru. Junpei, Yukari, Fuuka, Ken, Koromaru, Aigis, Shinjiro. Haechan, Hanni, Hyein, Yunjin. Jungwon, Jihoon, Minji, Jaehyun, Mark, Danielle. The trio. The boys. The girls at the boarding house. The fathers. Solar. Every one, every day, ticked." }
+      ] },
+      { ifBefore: '11/22', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers come home on 11/22)
+        { n: "At the top of the first sheet, above everybody, three names on their own, in a little group, without boxes beside them. Just a dash after each one." }
+      ], else: [
+        { n: "At the top of the first sheet, above everybody, three names on their own, in a little group, without boxes beside them. Just a dash after each one, for weeks of days; and then, from the twenty-second of November, a tick in every box, pressed so hard the pencil had gone through the paper." } // Dec 13 2026 (Kat's answers) (after-11/22 variant)
+      ] },
       { n: "*Solji. Miseon. Mrs. Kim (Sol's mom).*" },
       { s: 'cherry', f: 'neutral', t: "...Everybody comes in for bread. Sooner or later. Or they text. Or somebody tells me they saw them. Then I tick them. That's how I know." },
-      { s: 'cherry', f: 'serious', t: "I don't know what to put next to them. Mitsuru doesn't either. I saw her board. She's got them up with nothing next to them too. So I put a dash. A dash is the honest thing. A dash is what you put when you don't know yet." },
+      { ifBefore: '11/22', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers come home on 11/22)
+        { s: 'cherry', f: 'serious', t: "I don't know what to put next to them. Mitsuru doesn't either. I saw her board. She's got them up with nothing next to them too. So I put a dash. A dash is the honest thing. A dash is what you put when you don't know yet." }
+      ], else: [
+        { s: 'cherry', f: 'serious', t: "I didn't know what to put next to them. For two months. Mitsuru didn't either; I saw her board. So I put a dash. A dash is the honest thing. A dash is what you put when you don't know yet. And then they came home, and I ticked so hard I broke the lead." } // Dec 13 2026 (Kat's answers) (after-11/22 variant)
+      ] },
       { n: "She looked at the dash after *Mrs. Kim*. Solar watched her look at it. Cherry had known her mother since they were kids, in the other life, in the building on the hill; she'd eaten at that kitchen table, been told off in that hallway, been lent a coat by that woman once on a cold night and told to bring it back washed. Solar remembered the coat. Cherry had brought it back washed and ironed, with a chocolate in the pocket, and never once mentioned it." },
       { ifChoice: { 'asks.cherry': 'yes' }, then: [
         { s: 'cherry', f: 'sad', t: "You told me I could stop. On the canal wall. And I did. I stopped. For weeks I counted buns. I was so happy. I wore the dress. I wore a paper crown on a roof." }, // Dec 13 2026 (review) (the dance was one rank-5 choice)
@@ -724,7 +736,7 @@
       { s: 'cherry', f: 'neutral', t: "Every morning. Since the twenty-fourth. I put it in the bin without opening it. I don't read the card. Mr. Bakery said take nothing from the house by the river. So I don't. I put it in the bin, and the next morning there's another one." },
       { s: 'cherry', f: 'serious', t: "I'm going to keep putting it in the bin. Every morning. Till he comes back. I'm the best there is at saying no to things on a step." },
       { place: 'Iwatodai · Station Plaza', time: 'Evening', bg: 'station-concourse-evening', music: 'badfeeling', soft: true },
-      { n: "October was coming in off the bay. The plaza was full of people going home in their first coats, and the light went early now, and the lamps along the river had come on, and at the crossing Cherry stood with her hands deep in her jacket pockets, both of them, pushed down hard, the way you'd hold a dog's lead short." },
+      { n: "The cold was coming in off the bay. The plaza was full of people going home in their first coats, and the light went early now, and the lamps along the river had come on, and at the crossing Cherry stood with her hands deep in her jacket pockets, both of them, pushed down hard, the way you'd hold a dog's lead short." }, // Dec 13 2026 (Kat's answers) (rank 7 plays from late October on)
       { n: "The light changed. They crossed. Her hands stayed in her pockets the whole way, and Solar walked on her left, where Jihoon would have been, where nobody had asked her to walk, and on the far side Cherry took one hand out and, without looking, just for a second, touched Solar's sleeve, between finger and thumb, and let it go, as if checking she was still where she'd left her." },
       { s: 'cherry', f: 'neutral', t: "...Bread at six. Tomorrow. Come if you want. The first bun of the day's for whoever's there. That's a rule. I just made it." },
       { n: "She went off toward the guesthouse. She didn't look back. Cherry never looked back. Solar stood on the corner and watched her go, the whole length of the street, a small straight figure in a too-big apron under a coat, walking like somebody on her way to a door, until she'd gone round the corner, and then a while after, counting, without meaning to, without knowing what." }
@@ -758,7 +770,7 @@
           ] }
         ] }
       ], else: [
-        { n: "Every row, every day. *Shinjiro* had a tick on the twenty-sixth of October with a tiny star drawn beside it, very small, as if she'd hoped nobody would see." },
+        { n: "Every row, every day, near enough. *Shinjiro* had a tick on the twenty-sixth of October with a tiny star drawn beside it, very small, as if she'd hoped nobody would see." }, // Dec 13 2026 (Kat's answers) (Aigis's row can stop after 11/22)
         { s: 'cherry', f: 'happy', t: "He came in on the twenty-sixth with his coat in a carrier bag. Yukari said he was supposed to be lying down. Cut. In three. Like ribbons. He bought two kilos of the rough flour, Mr. Bakery's, he's the only one who ever asks for the rough one, and he asked me if I knew anybody who could sew." },
         { s: 'cherry', f: 'neutral', t: "I said Hyein. He said, she's busy. I said, she'll make time. He said, don't tell her I asked. So I told her. Obviously." },
         { choose: [
@@ -894,7 +906,7 @@
           { s: 'solar', f: 'happy', t: "...It's good, Cherry. It's really good." },
           { s: 'cherry', f: 'serious', t: "*Good* is what you say about a baby. Is it *good*, or is it the best cake anybody ever made for anybody." },
           { s: 'solar', f: 'happy', t: "It's nearly the best cake anybody ever made for anybody." },
-          { s: 'cherry', f: 'neutral', t: "...Nearly. Okay. Nearly I can work with. Nearly's three weeks." }
+          { s: 'cherry', f: 'neutral', t: "...Nearly. Okay. Nearly I can work with. Nearly's till the twenty-first." } // Dec 13 2026 (Kat's answers) (rank 8 can play later than three weeks out)
         ] },
         { t: "The middle's empty.", notes: 2, then: [
           { s: 'cherry', f: 'neutral', t: "The middle's for the number. On the day. In chocolate. I've been practicing the two and the five on baking paper. The nine keeps coming out like a six with ambitions." },
@@ -950,7 +962,7 @@
       { n: "She closed at five. Solar helped. Wiped the glass, counted the till twice, because Cherry wanted it counted twice; covered the cake under its dome with a clean cloth, and Cherry tucked a napkin into the fold. *PRACTICE — NOT THE REAL ONE — STILL DON'T GET EXCITED.*" },
       { n: "At the back door Cherry checked the bolts. Both. Then again. Then she stood with her hand flat on the door, the way she always did now, and didn't take it away, and didn't look at the little window with the white smear on its outside, gone gray and stiff with frost, like a cast." },
       { s: 'cherry', f: 'neutral', t: "Can I ask you something. Not the town kind. Mine. I'm only going to ask once and then I'm going to pretend I didn't." },
-      { s: 'cherry', f: 'serious', t: "I count everybody. Every door, every party, every night. Eighteen at the guesthouse now. I've got six sheets on a wall. I always know the number." },
+      { s: 'cherry', f: 'serious', t: "I count everybody. Every door, every party, every night. I know how many are under the guesthouse roof tonight to the person. I've got six sheets on a wall. I always know the number." }, // Dec 13 2026 (Kat's answers) (looser head count: the number changes on 12/9 and with deaths)
       { s: 'cherry', f: 'sad', t: "And I always forget to count me. Every time. Twelve on the roof at the party and I got to eleven and stopped, and I had to stand on the step in the dark and go, oh. Twelve. With me." }, // Dec 13 2026 (review) (rank 5 can play in September)
       { s: 'cherry', f: 'serious', t: "So if there's ever a night I'm not on the door. If it's ever me that's not there when somebody counts. You count me. You notice. You come and find me. Because nobody else is going to think to. I'm the one who counts. Who counts the one who counts." },
       { n: "She didn't look at Solar while she said it. She looked at her own hand flat on the bolted door, floury, the nails with the white crescents under them, the one she'd bitten in April painted over now in dark red, very neat." },
@@ -984,7 +996,7 @@
     ] },
     { after: '1/2', title: '9: lucky bags', place: 'Iwatodai Station · The Bakery', time: 'Daytime', music: 'tender', scene: [
       { bg: 'iwatodai-station' },
-      { n: "On the second of January every shop in Iwatodai opened its shutters at once, as if somebody had blown a whistle, and put a table out on the pavement piled with paper bags, sealed, stapled, with a price on the front and no way of knowing what was inside. Lucky bags. The station plaza was full of people carrying them, comparing them, tearing them open on benches in the cold and holding things up and groaning or shrieking." },
+      { n: "In the first days of January every shop in Iwatodai opened its shutters at once, as if somebody had blown a whistle, and put a table out on the pavement piled with paper bags, sealed, stapled, with a price on the front and no way of knowing what was inside. Lucky bags. The station plaza was full of people carrying them, comparing them, tearing them open on benches in the cold and holding things up and groaning or shrieking." }, // Dec 13 2026 (Kat's answers) (rank 9 can play after 1/2)
       { n: "The bakery had a table too. A small one, Mr. Bakery's old pasting table with a cloth over it, and on it, in a pyramid, brown paper bags stapled shut, each with *¥500* on the front in black marker and, under that, in red, in capitals, NO REFUNDS. NO QUESTIONS. GOOD LUCK." },
       { n: "Cherry was behind it in a coat over her apron and a knitted hat pulled down to her eyebrows, with her arms folded so tightly it looked structural, glaring at the plaza like it owed her money." },
       { s: 'cherry', f: 'serious', t: "Forty bags. I've sold thirty-one. Junkyu bought four, he thinks if he buys enough one of them'll have the strawberry thing in it. There is no strawberry thing. I told him. He doesn't believe in me." },
@@ -1019,7 +1031,7 @@
         ] }
       ] },
       { place: 'Iwatodai Station · The Bakery', time: 'Daytime', bg: 'eqx-bakery-inside', soft: true },
-      { n: "Inside, behind the counter, the wall list. Seven sheets now. Row after row ticked across the last week of December, small and hard, in pencil; every day since the twenty-second; she'd gone up the hill every morning at half six with a bag of brown rolls and ticked them off at the dorm door, one by one, as they came down the stairs sick and gray and apologising." }, // Dec 13 2026 (review) (rows of the dead aren't ticked)
+      { n: "Inside, behind the counter, the wall list. Seven sheets now. Row after row ticked across the last week of December, small and hard, in pencil; every day since the twenty-second; she'd gone up the hill every morning at half six with a bag of brown rolls and ticked them off at the dorm door, one by one, as they came down the stairs sick and gray and apologizing." }, // Dec 13 2026 (review) (rows of the dead aren't ticked) // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "At the bottom of the seventh sheet there was a row with no name. Just a pencil line where a name would go, and empty boxes after it all the way across." },
       { s: 'cherry', f: 'neutral', t: "...That's for the blue one's brother. I didn't know his name. Nobody ever told me. He never came in for bread. I don't think he could." },
       { s: 'cherry', f: 'sad', t: "He held a door all night. Mitsuru said, at the wake. And I thought, that's my job. That's my exact job. And nobody counted him. Not once. Not ever. So I made him a row." },
@@ -1047,7 +1059,11 @@
       ] },
       { n: "They sold the rest of the bags by two o'clock. Junkyu came back for a fifth and was refused on principle. When the table was empty Cherry folded the cloth into a small hard square and put it under her arm and stood with her back to the shutter, looking at the plaza, at all the people going home with their lucky bags, and said, without turning round:" }, // Dec 13 2026 (review) (Solar's bag leaves eight)
       { s: 'cherry', f: 'neutral', t: "If I'm ever not here at six. One day. If you come down and the shutter's down and nobody's in the back." },
-      { s: 'cherry', f: 'serious', t: "Open first. You've got the key. Open, get the rolls in, do Jihoon's wrist at the counter. Then come and find me. Because people need bread at six whether I'm here or not, and that's the job, and the job's the thing that doesn't stop." },
+      { ifFlag: 'eqx-cherry-key', then: [ // Dec 13 2026 (Kat's answers) (the spare key was optional at rank 6 (eqx-cherry-key))
+        { s: 'cherry', f: 'serious', t: "Open first. You've got the key. Open, get the rolls in, do Jihoon's wrist at the counter. Then come and find me. Because people need bread at six whether I'm here or not, and that's the job, and the job's the thing that doesn't stop." }
+      ], else: [
+        { s: 'cherry', f: 'serious', t: "Open first. I'll leave the shutter off the latch. Open, get the rolls in, do Jihoon's wrist at the counter. Then come and find me. Because people need bread at six whether I'm here or not, and that's the job, and the job's the thing that doesn't stop." } // Dec 13 2026 (Kat's answers) (no-key variant)
+      ] },
       { choose: [
         { t: "No. I come and find you first. The bread can wait.", notes: 3, flag: 'eqx-cherry-find-first', then: [
           { s: 'cherry', f: 'surprised', t: "...The bread can't wait. Bread's the one thing that can't wait. It goes hard." },
@@ -1065,22 +1081,34 @@
     { after: '1/25', title: '10: off the door', place: 'Iwatodai Station · The Bakery', time: 'Early Morning', music: 'tender', scene: [
       { bg: 'eqx-bakery-predawn' },
       { n: "The text came at nine the night before, from Cherry's number, in Cherry's capitals, and nothing else." },
-      { phone: [{ from: 'cherry', t: "TOMORROW. 5:30. BAKERY. BRING THE KEY. DON'T BE LATE. I MEAN IT. THIS IS A WORK THING." }], contact: 'cherry' },
-      { n: "So she was there at five-thirty, in the dark, in the cold, with her breath going up white under the one streetlamp on the station side, and the key in her fist, warm, the one she'd carried since October. The shutter was down. The bakery was dark. Nobody in the back." },
+      { ifFlag: 'eqx-cherry-key', then: [ // Dec 13 2026 (Kat's answers) (the spare key was optional at rank 6 (eqx-cherry-key))
+        { phone: [{ from: 'cherry', t: "TOMORROW. 5:30. BAKERY. BRING THE KEY. DON'T BE LATE. I MEAN IT. THIS IS A WORK THING." }], contact: 'cherry' }
+      ], else: [
+        { phone: [{ from: 'cherry', t: "TOMORROW. 5:30. BAKERY. SHUTTER'S OFF THE LATCH. DON'T BE LATE. I MEAN IT. THIS IS A WORK THING." }], contact: 'cherry' } // Dec 13 2026 (Kat's answers) (no-key variant)
+      ] },
+      { ifFlag: 'eqx-cherry-key', then: [ // Dec 13 2026 (Kat's answers) (the spare key was optional at rank 6 (eqx-cherry-key))
+        { n: "So she was there at five-thirty, in the dark, in the cold, with her breath going up white under the one streetlamp on the station side, and the key in her fist, warm, the one she'd carried since October. The shutter was down. The bakery was dark. Nobody in the back." }
+      ], else: [
+        { n: "So she was there at five-thirty, in the dark, in the cold, with her breath going up white under the one streetlamp on the station side and her hands in her pockets. The shutter was down. The bakery was dark. Nobody in the back." } // Dec 13 2026 (Kat's answers) (no-key variant)
+      ] },
       { n: "For one second, standing in front of it, she couldn't move. Then she saw the note. Taped to the shutter at eye level, in capitals." },
       { n: "*OPEN UP. I'M FINE. I'M ASLEEP. I'M ASLEEP ON PURPOSE. THE ROTA'S ON THE WALL. JUNKYU'S COMING AT 5:45. DON'T LET HIM NEAR THE OVEN. — C.*" },
       { n: "And under it, smaller, in a different pen, as if it had been added afterwards, at the last minute, by somebody standing in the cold with the tape still in her teeth: *you counted me. this is me being counted. it's weird. bear with me.*" },
-      { n: "Solar stood on the pavement and read it three times. Then she unlocked the shutter." },
+      { ifFlag: 'eqx-cherry-key', then: [ // Dec 13 2026 (Kat's answers) (the spare key was optional at rank 6 (eqx-cherry-key))
+        { n: "Solar stood on the pavement and read it three times. Then she unlocked the shutter." }
+      ], else: [
+        { n: "Solar stood on the pavement and read it three times. Then she put her hands under the shutter and lifted, and it came up, off the latch, the way Cherry had said it would be." } // Dec 13 2026 (Kat's answers) (no-key variant)
+      ] },
       { place: 'Iwatodai Station · The Bakery', time: 'Early Morning', bg: 'eqx-bakery-inside', soft: true },
       { n: "The rota was on the wall by the till, under the clock, under the Osaka postcards. A new sheet. Written out in Cherry's small hard hand, with a ruler: the days of the week across the top, and the hours down the side, five a.m. to seven p.m., and names in the boxes. JUNKYU. ASAHI. HYUNSUK + JAEHYUK (SUPERVISED). JIHOON (FRIDAYS, CUSTOMERS ONLY, DON'T LET HIM BAKE). SOLAR." },
       { n: "And in the box for today, five a.m. to nine, the box that had said CHERRY every single day since the twenty-fourth of September, in pencil, gone over so many times it had worn a shine in the paper; in that box, today, it said SOLAR + JUNKYU. And beside it, in the margin, very small: *C. off. (Asleep.)*" },
       { n: "Junkyu came in at five forty-four with his hair flat on one side and two coffees, and stood in the doorway in the dark looking at the rota on the wall as if it were a ransom note." },
       { s: 'junkyu', f: 'neutral', t: "...She's actually asleep. I went past the guesthouse. Her light's off. Her light's never off. I stood there like a stalker for a minute. Asahi thinks she's dead. She's not dead. She's snoring. Jihoon put his ear to the door." },
       { ifFlag: 'eqx-reached-cherry', then: [
-        { n: "He didn't say the other thing. Neither of them did. That on the twentieth she'd gone out of the guesthouse at half four in the morning to *do the dough early*, smiling, and her phone ringing on the bed behind her; and that the bakery had been dark that morning too, with nobody in the back, and nobody had opened it at six, because everybody who would have opened it was in a field." }, // Dec 13 2026 (review) (rank 10 can play after 1/25)
+        { n: "He didn't say the other thing. Neither of them did. That on the twentieth she'd gone out of the guesthouse at half past four in the afternoon to *do the morning dough early*, smiling, and her phone ringing on the bed behind her; and that the bakery had been dark the next morning, with nobody in the back, and nobody had opened it at six, because everybody who would have opened it was in a field." }, // Dec 13 2026 (review) (rank 10 can play after 1/25) // Dec 13 2026 (Kat's answers) (the kept walked out at four in the afternoon (one time across files))
         { n: "That she'd come out of the ward on Saturday with her wrists and her ankles strapped where the roots had come out, and walked straight past the guesthouse to the bakery and been physically carried home by Jihoon, over his shoulder, swearing, at ten past four in the afternoon, past half the station." }
       ] },
-      { n: "They baked. Badly. Solar knew the rolls, more or less, from Wednesdays; Junkyu knew where everything was and nothing about what to do with it. They got the first trays in late and the second tray in crooked and the melon breads came out with the cocoa crust cracked like the bed of a dry river, and at six exactly, by the clock, while the shop filled up with the smell of them, she put her hand on the shutter's chain and didn't pull it." },
+      { n: "They baked. Badly. Solar knew the rolls, more or less, from the morning Cherry had shown her at four; Junkyu knew where everything was and nothing about what to do with it. They got the first trays in late and the second tray in crooked and the melon breads came out with the cocoa crust cracked like the bed of a dry river, and at six exactly, by the clock, while the shop filled up with the smell of them, she put her hand on the shutter's chain and didn't pull it." }, // Dec 13 2026 (Kat's answers) (the Wednesday shift was one rank-7 choice)
       { n: "Six o'clock. Who opens at six. Cherry, at three in the morning, lying awake: *if there's a door and I go through it, who opens at six.*" }, // Dec 13 2026 (review) (rank 8 can play in December)
       { choose: [
         { t: "(Pull the chain. Open.)", notes: 3, then: [
@@ -1129,7 +1157,7 @@
         ] }
       ], else: [
         { n: "She sat on the crate in the doorway to the back, the customer's crate now, with the bag on her knee, and didn't open it. She looked at the plaza through the glass." },
-        { s: 'cherry', f: 'sad', t: "On the twentieth. I was on the door. At the guesthouse. I always am. I counted them out at four. I didn't know I was doing it. I was half asleep on the stairs and I heard the front door, and I counted, out of habit, one, two, and went back to sleep." },
+        { s: 'cherry', f: 'sad', t: "On the twentieth. I was on the door. At the guesthouse. I always am. I counted them out at four in the afternoon. I didn't know I was doing it. I'd been up since three, I was half asleep on the stairs and I heard the front door, and I counted, out of habit, one, two, and went back to sleep." }, // Dec 13 2026 (Kat's answers) (the kept walked out at four in the afternoon (one time across files))
         { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.mark'], min: 1 }, then: [
           { s: 'cherry', f: 'sad', t: "Some of the people I counted out that night didn't come back in. I've got their rows on the wall. I don't know what to put in their boxes. I've put a line. A straight one. I keep going over it." } // Dec 13 2026 (review) (assumed dead.shinjiro and one rank-7 choice)
         ], else: [
@@ -1168,7 +1196,7 @@
     { place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', scene: [
       { bg: 'wilduckburger' },
       { n: "She was in the corner booth at Wild-Duck Burger with her feet up on the opposite seat and a tray of fries in front of her and nothing else, no notebook, no list, no phone face up; just fries. She was eating them one at a time, slowly, looking out of the window at the Strip, at nothing." },
-      { s: 'cherry', f: 'neutral', t: "Don't. I know. I'm doing nothing. It's a new thing. Hyein says I have to practise. She gave me a schedule for it. It says *2-4 p.m.: nothing.* It's highlighted." },
+      { s: 'cherry', f: 'neutral', t: "Don't. I know. I'm doing nothing. It's a new thing. Hyein says I have to practice. She gave me a schedule for it. It says *2-4 p.m.: nothing.* It's highlighted." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'cherry', f: 'neutral', t: "...Sit. You can do nothing too. There's room. I'm not counting the booth." },
       { choose: [
         { t: "(Sit. Steal a fry.)", notes: 3, then: [

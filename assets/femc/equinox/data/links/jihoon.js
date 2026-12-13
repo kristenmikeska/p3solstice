@@ -57,7 +57,7 @@
    front door, back in by the laundry window (Hanni's clipboard: "I didn't see anything"), Solar's room, Mrs. Kim's mug at the
    window at 5:14 ("Tea."): sets eqx-jihoon-window. Friend: the gate, "a roommate", the saved seat.
    Rank 12 (after 2/4, '12: lights off': Kirijo lot → Tatsumi ward → the bay road → the lot): Mitsuru lends a gray Kirijo
-   sedan on his Korean licence with eleven conditions; he drives Mrs. Kim to her Friday back check (she won't sit against a
+   sedan on his Korean license with eleven conditions; he drives Mrs. Kim to her Friday back check (she won't sit against a // Dec 13 2026 (Kat's answers) (American spelling)
    seat back or ride with a stranger); his HOAX habit named: parked at the end of Solar's street, engine on, lights off,
    watching her mother's kitchen light (seeds the HOAX ending's car); at the fish-market light the white-gloved man from rank
    5 stands at the curb facing the car; Mrs. Kim: "Park Jihoon. Drive." through the red; a white fingertip smudge on her door.
@@ -216,7 +216,11 @@
           { n: "At the door she looked back once. The flap was empty." }
         ] }
       ] },
-      { n: "He walked her to the monorail. He talked the whole way, about Cherry stealing his fries and the extra rice he got at the guesthouse and the Hate Club, who weren't here, who he would never admit to missing, who he missed so loudly she could hear it in every sentence that wasn't about them. At the gates he stopped, and put his hands in his pockets, and rocked on his heels." }, // Dec 13 2026 (review) (rank 1 can play after 4/28; drops the night manager's name)
+      { ifBefore: '7/22', then: [ // Dec 13 2026 (Kat's answers) (rank 1 played after 7/22: the Hate Club are here)
+        { n: "He walked her to the monorail. He talked the whole way, about Cherry stealing his fries and the extra rice he got at the guesthouse and the Hate Club, who weren't here, who he would never admit to missing, who he missed so loudly she could hear it in every sentence that wasn't about them. At the gates he stopped, and put his hands in his pockets, and rocked on his heels." }
+      ], else: [ // Dec 13 2026 (Kat's answers) (rank 1 played after 7/22: the Hate Club are here)
+        { n: "He walked her to the monorail. He talked the whole way, about Cherry stealing his fries and the extra rice he got at the guesthouse and the Hate Club, who were down the hall from him now and louder than ever, who he would never admit to having missed, who he'd missed so loudly, she could tell, that he was still doing it out of habit. At the gates he stopped, and put his hands in his pockets, and rocked on his heels." } // Dec 13 2026 (Kat's answers) (rank 1 played after 7/22: the Hate Club are here)
+      ] }, // Dec 13 2026 (review) (rank 1 can play after 4/28; drops the night manager's name)
       { s: 'jihoon', f: 'neutral', t: "Wednesday. I'll be there. Losing. You should come watch. It's very moving. People weep." },
       { n: "He grinned at her, the slow party grin, and turned, and walked off toward the guesthouse whistling something off-key, and didn't look back until the corner, where he did, the way he always did, every time, in every world, as if checking she was still where he'd left her." }
     ] },
@@ -266,7 +270,7 @@
         { n: "He had his hoodie on, the gray one, though it was warm, and every so often he put his hand in the front pocket and left it there for a second, round something, and took it out again." },
         { n: "She knew what it was. Everyone at the guesthouse knew. They didn't say. A rice ball in cling film, days old now, gone hard as a stone and gray at the edges, that he'd taken off the shelf under the lobby counter on Thursday morning and put in his pocket and not taken out since." },
         { s: 'jihoon', f: 'neutral', t: "Don't. I know. It's disgusting. Cherry's already done the speech. Jungwon did a quieter one, which was worse." },
-        { s: 'jihoon', f: 'sad', t: "He made one every night at eight. For two weeks. For me. Not for the others. He didn't ask why I was there or what I'd done or if I was okay. He just put it on the counter like it was my mail." },
+        { s: 'jihoon', f: 'sad', t: "He made one every night at eight. For weeks. For me. Not for the others. He didn't ask why I was there or what I'd done or if I was okay. He just put it on the counter like it was my mail." }, // Dec 13 2026 (Kat's answers) (Mr. Tanabe fed him about three weeks)
         { s: 'jihoon', f: 'sad', t: "...Nobody's ever done that. At home. Not my dad, not anybody. I'm the guy people hide the good stuff from." },
         { choose: [
           { t: "Keep it as long as you need.", notes: 3, then: [
@@ -508,7 +512,7 @@
     ] },
     { after: '6/30', title: '4: worse lighting', place: 'Paulownia Mall · Game Panic', time: 'After School', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
-      { n: "The rain had been coming down on Port Island since lunch the way it only came down at the very end of June, not falling so much as standing in the air in long gray ropes, and Paulownia Mall had filled up with everybody who'd been caught in it: salarymen shaking out umbrellas by the escalator, schoolgirls in wet socks, an old man in the food court reading the same page of a newspaper for an hour. Game Panic had never been so full. Every cabinet was taken. The carpet smelled of warm battery and wet shoes." },
+      { n: "The rain had been coming down on Port Island since lunch the way it only came down at the tail end of the rainy season, not falling so much as standing in the air in long gray ropes, and Paulownia Mall had filled up with everybody who'd been caught in it: salarymen shaking out umbrellas by the escalator, schoolgirls in wet socks, an old man in the food court reading the same page of a newspaper for an hour. Game Panic had never been so full. Every cabinet was taken. The carpet smelled of warm battery and wet shoes." }, // Dec 13 2026 (Kat's answers) (rank 4 can play into July)
       { n: "Jihoon was at the crane machine, of course, but not playing it. He was leaning on it with one elbow, talking to two middle-schoolers about technique with the gravity of a man giving a lecture at a university, and the middle-schoolers were writing it down, actually writing it, on the back of a receipt, and Nana Two was zipped into the front of his jacket with only its face showing, presiding." },
       { s: 'jihoon', f: 'happy', t: "—and you never chase it. You hear me? The claw's not your friend. The claw's a cat. You let it think it was its idea." },
       { n: "He saw her over their heads, and the lecture ended mid-sentence. He gave the middle-schoolers a hundred-yen coin each, like a man tipping valets, and came round the machine wiping his hands on his jeans." },
@@ -735,40 +739,51 @@
       { n: "At the guesthouse they went round to the kitchen door. Everybody did. Cherry's paper doily was still taped over the glass, white lace, the kitchen light coming through it onto the step in little flowers. Jihoon stopped with his hand on the door." },
       { s: 'jihoon', f: 'neutral', t: "...Come up. Not for— just come up. Just for a bit. I don't want to sit in my room with the window and think about him standing in it." },
       { s: 'jihoon', f: 'serious', t: "And your boyfriend's door is the third one on the left and he's going to hear us on the stairs because he hears everything, and I'm not pretending he won't. I'm just asking anyway." },
-      { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Night', bg: 'eqx-guesthouse-room-night', music: 'romance', soft: true },
-      // BG: kirijo-guesthouse-room-night — a small plain guest room at night: a single bed against the wall, a window with the curtain half drawn on a hot summer street, a desk lamp, a white plush dog on the pillow, a photo strip tucked into the mirror frame.
-      { n: "His room was small and plain and smelled of him, soap and cough drops and the sweet chemical ghost of the arcade, and it was the messiest room in the guesthouse by a distance, clothes on the chair and the floor and the end of the bed, but the windowsill was clean. The windowsill was the only clean thing in the room. On it, in a row, like things on an altar: the hard gray rice ball in its cling film; the pharmacy's paper bag, folded small; and, propped against the glass, his half of the photo strip, folded along the line so only three showed." },
-      { n: "He saw her see them. He didn't say anything. He went and drew the curtain across the window, all the way, and checked the edges, and turned on the desk lamp instead of the ceiling light, so the room went small and gold." },
-      { s: 'jihoon', f: 'neutral', t: "...Better lighting. Medium lighting. I'm working my way back up." },
-      { n: "They sat on his bed because there was nowhere else to sit. Nana Two was on the pillow. He moved it to the desk, facing the wall, very seriously, *he doesn't need to see this*, and she laughed, and he turned round from the desk and looked at her laughing on his bed in the lamplight, and stopped smiling, and came back, slowly, and sat down closer, and kissed her." },
-      { n: "His hands were shaking. She felt it on her jaw. She took one of them and held it against her face and kept her own hand over it until it stopped, and he kissed her through it, and somewhere in it the shaking went out of him and something else came in, and he pressed her back onto the bed with his weight, slow, deliberate, careful of her the whole way down as if she might go out from under him like the floor of a dream." }, // Dec 13 2026 (review) (holding his hand outside the pharmacy was one rank-3 choice)
-      { n: "Down the hall, a door opened, and closed. Footsteps on the stairs going down; the kitchen tap; a glass filled; the footsteps coming back up. They passed his door. They didn't stop. Neither of them breathed until they'd gone." },
-      { s: 'jihoon', f: 'neutral', t: "...He knows. He knows exactly. He's going to pass me the egg sandwich at breakfast with a face like a saint." },
-      { s: 'jihoon', f: 'sad', t: "I'm not sorry. I want to be sorry. I'm the scandal. I'm just— I'm so tired of being the only thing in the room nobody's watching for." },
-      { choose: [
-        { t: "(Reach over and turn off the lamp.)", notes: 3, flag: 'eqx-jihoon-room', then: [
-          { n: "She reached past him and turned off the lamp." },
-          { n: "In the dark he said her name, once, not the way he said it in the arcade, not Sol, not *Solar Kim*, just her name, low, as if he were checking it still worked. Then his mouth was on her throat and her hands were under the hem of his shirt, on the warm skin of his back, his spine, the long muscle either side of it jumping under her palms, and his breath went ragged against her collarbone, and outside on the hot street a bicycle bell rang twice and went on by, and the room was dark, and nobody, anywhere, was watching." },
-          { place: "Kirijo Guesthouse · Jihoon's Room", time: 'The Red Hour', bg: 'kirijo-flat', music: 'darkhour', soft: true },
-          { n: "When the red came at midnight she was still there. She felt it before she saw it: the hum of the fridge downstairs stopping, the street going silent mid-car, the line of light under the door going from yellow to the color of the inside of an eyelid. Jihoon was asleep against her back with one arm over her waist and his face in her hair, and he didn't wake. His arm tightened, once, in his sleep, the way a hand closes on a cuff at a crossing." },
-          { n: "Somebody knocked on the door. Once. A knuckle. Then Cherry's voice, very low, from the hall." },
-          { s: 'cherry', f: 'neutral', t: "...It's me. One knock. I'm not coming in. Is he okay." },
-          { s: 'solar', f: 'serious', t: "He's okay. He's asleep." },
-          { n: "A long pause on the other side of the door. Solar could hear her not saying a dozen things." },
-          { s: 'cherry', f: 'neutral', t: "...Okay. Okay. Good. Don't go out the front. Go out the kitchen in the morning. The new guy's a gossip." },
-          { n: "Her footsteps went away down the hall in the red. Jihoon slept through all of it, his breath slow and warm on the back of Solar's neck, and she lay awake in the color of the inside of an eyelid and watched the curtain, and the curtain didn't move, and at five, when the light came back gray, she slid out from under his arm without waking him and went down the back stairs in her socks with her shoes in her hand." },
-          { n: "The third door on the left was open a few inches. The light inside was on. It had been on all night, she thought; she didn't know how she knew. She went past it without looking in, and on the step outside the kitchen door, under the lace, she stood in the cool and put her shoes on with her hands not quite steady and didn't know what she felt, except all of it, at once." }
+      { choose: [ // Dec 13 2026 (Kat's answers) (rank 5: the room and the bed go behind a choice so a friend-leaning player can stop at the door)
+        { t: "(Go up with him.)", notes: 3, then: [ // Dec 13 2026 (Kat's answers) (the original scene, unchanged, now behind this choice)
+          { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Night', bg: 'eqx-guesthouse-room-night', music: 'romance', soft: true },
+          // BG: kirijo-guesthouse-room-night — a small plain guest room at night: a single bed against the wall, a window with the curtain half drawn on a hot summer street, a desk lamp, a white plush dog on the pillow, a photo strip tucked into the mirror frame.
+          { n: "His room was small and plain and smelled of him, soap and cough drops and the sweet chemical ghost of the arcade, and it was the messiest room in the guesthouse by a distance, clothes on the chair and the floor and the end of the bed, but the windowsill was clean. The windowsill was the only clean thing in the room. On it, in a row, like things on an altar: the hard gray rice ball in its cling film; the pharmacy's paper bag, folded small; and, propped against the glass, his half of the photo strip, folded along the line so only three showed." },
+          { n: "He saw her see them. He didn't say anything. He went and drew the curtain across the window, all the way, and checked the edges, and turned on the desk lamp instead of the ceiling light, so the room went small and gold." },
+          { s: 'jihoon', f: 'neutral', t: "...Better lighting. Medium lighting. I'm working my way back up." },
+          { n: "They sat on his bed because there was nowhere else to sit. Nana Two was on the pillow. He moved it to the desk, facing the wall, very seriously, *he doesn't need to see this*, and she laughed, and he turned round from the desk and looked at her laughing on his bed in the lamplight, and stopped smiling, and came back, slowly, and sat down closer, and kissed her." },
+          { n: "His hands were shaking. She felt it on her jaw. She took one of them and held it against her face and kept her own hand over it until it stopped, and he kissed her through it, and somewhere in it the shaking went out of him and something else came in, and he pressed her back onto the bed with his weight, slow, deliberate, careful of her the whole way down as if she might go out from under him like the floor of a dream." }, // Dec 13 2026 (review) (holding his hand outside the pharmacy was one rank-3 choice)
+          { n: "Down the hall, a door opened, and closed. Footsteps on the stairs going down; the kitchen tap; a glass filled; the footsteps coming back up. They passed his door. They didn't stop. Neither of them breathed until they'd gone." },
+          { s: 'jihoon', f: 'neutral', t: "...He knows. He knows exactly. He's going to pass me the egg sandwich at breakfast with a face like a saint." },
+          { s: 'jihoon', f: 'sad', t: "I'm not sorry. I want to be sorry. I'm the scandal. I'm just— I'm so tired of being the only thing in the room nobody's watching for." },
+          { choose: [
+            { t: "(Reach over and turn off the lamp.)", notes: 3, flag: 'eqx-jihoon-room', then: [
+              { n: "She reached past him and turned off the lamp." },
+              { n: "In the dark he said her name, once, not the way he said it in the arcade, not Sol, not *Solar Kim*, just her name, low, as if he were checking it still worked. Then his mouth was on her throat and her hands were under the hem of his shirt, on the warm skin of his back, his spine, the long muscle either side of it jumping under her palms, and his breath went ragged against her collarbone, and outside on the hot street a bicycle bell rang twice and went on by, and the room was dark, and nobody, anywhere, was watching." },
+              { place: "Kirijo Guesthouse · Jihoon's Room", time: 'The Red Hour', bg: 'kirijo-flat', music: 'darkhour', soft: true },
+              { n: "When the red came at midnight she was still there. She felt it before she saw it: the hum of the fridge downstairs stopping, the street going silent mid-car, the line of light under the door going from yellow to the color of the inside of an eyelid. Jihoon was asleep against her back with one arm over her waist and his face in her hair, and he didn't wake. His arm tightened, once, in his sleep, the way a hand closes on a cuff at a crossing." },
+              { n: "Somebody knocked on the door. Once. A knuckle. Then Cherry's voice, very low, from the hall." },
+              { s: 'cherry', f: 'neutral', t: "...It's me. One knock. I'm not coming in. Is he okay." },
+              { s: 'solar', f: 'serious', t: "He's okay. He's asleep." },
+              { n: "A long pause on the other side of the door. Solar could hear her not saying a dozen things." },
+              { s: 'cherry', f: 'neutral', t: "...Okay. Okay. Good. Don't go out the front. Go out the kitchen in the morning. The new guy's a gossip." },
+              { n: "Her footsteps went away down the hall in the red. Jihoon slept through all of it, his breath slow and warm on the back of Solar's neck, and she lay awake in the color of the inside of an eyelid and watched the curtain, and the curtain didn't move, and at five, when the light came back gray, she slid out from under his arm without waking him and went down the back stairs in her socks with her shoes in her hand." },
+              { n: "The third door on the left was open a few inches. The light inside was on. It had been on all night, she thought; she didn't know how she knew. She went past it without looking in, and on the step outside the kitchen door, under the lace, she stood in the cool and put her shoes on with her hands not quite steady and didn't know what she felt, except all of it, at once." }
+            ] },
+            { t: "(Stay till he sleeps. Sit on the floor by the bed, his hand in yours.)", notes: 3, then: [
+              { n: "She slid down off the bed and sat on the floor with her back against the frame, and reached up behind her, and found his hand on the mattress, and held it. He lay on his side looking down at the top of her head in the lamplight for a long time." },
+              { s: 'jihoon', f: 'neutral', t: "...This is so much worse. You know that. You on the floor holding my hand like a nurse. This is going to wreck me." },
+              { s: 'solar', f: 'happy', t: "Go to sleep, Jihoon." },
+              { n: "He did. It took a long time. She felt it happen in his hand, the grip going loose one finger at a time, and then not loose at all: at the very edge of sleep his fingers closed on hers, hard, and held, the way a hand closes on a cuff at a crossing. She sat there till eleven with the lamp on and her arm going numb, and then she untangled it, very slowly, and put Nana Two back on the pillow facing him, and turned the lamp off, and went out by the kitchen." }
+            ] },
+            { t: "Not tonight. Walk me down.", notes: 2, then: [
+              { n: "He closed his eyes. Then he nodded, against her forehead, and sat up, and laughed a little, unsteadily, and pushed his hair back with both hands." },
+              { s: 'jihoon', f: 'neutral', t: "...Yeah. Yeah. You're right. You're always right. It's horrible. Come on." },
+              { n: "He walked her down the back stairs and out through the kitchen. On the step under the lace he kissed her once more, short, and stood in the doorway with the kitchen light behind him and watched her all the way to the corner, and when she looked back he was still there, a dark shape in a lit door, not moving, making sure, until she'd gone round it." }
+            ] }
+          ] }
         ] },
-        { t: "(Stay till he sleeps. Sit on the floor by the bed, his hand in yours.)", notes: 3, then: [
-          { n: "She slid down off the bed and sat on the floor with her back against the frame, and reached up behind her, and found his hand on the mattress, and held it. He lay on his side looking down at the top of her head in the lamplight for a long time." },
-          { s: 'jihoon', f: 'neutral', t: "...This is so much worse. You know that. You on the floor holding my hand like a nurse. This is going to wreck me." },
-          { s: 'solar', f: 'happy', t: "Go to sleep, Jihoon." },
-          { n: "He did. It took a long time. She felt it happen in his hand, the grip going loose one finger at a time, and then not loose at all: at the very edge of sleep his fingers closed on hers, hard, and held, the way a hand closes on a cuff at a crossing. She sat there till eleven with the lamp on and her arm going numb, and then she untangled it, very slowly, and put Nana Two back on the pillow facing him, and turned the lamp off, and went out by the kitchen." }
-        ] },
-        { t: "Not tonight. Walk me down.", notes: 2, then: [
-          { n: "He closed his eyes. Then he nodded, against her forehead, and sat up, and laughed a little, unsteadily, and pushed his hair back with both hands." },
-          { s: 'jihoon', f: 'neutral', t: "...Yeah. Yeah. You're right. You're always right. It's horrible. Come on." },
-          { n: "He walked her down the back stairs and out through the kitchen. On the step under the lace he kissed her once more, short, and stood in the doorway with the kitchen light behind him and watched her all the way to the corner, and when she looked back he was still there, a dark shape in a lit door, not moving, making sure, until she'd gone round it." }
+        { t: "(Stop at the door. Sit down on the step with him instead.)", notes: 2, then: [ // Dec 13 2026 (Kat's answers) (the friend-leaning way out of rank 5)
+          { n: "She didn't go up. She sat down on the kitchen step instead, under the lace, in the little flowers of light, and after a second he let go of the door handle and sat down next to her, close, his knee against hers, the way you'd sit next to somebody at a bus stop in the rain." }, // Dec 13 2026 (Kat's answers) (new door-stop branch)
+          { s: 'jihoon', f: 'neutral', t: "...That's a no. That's fine. That's a step. I can do a step. A step's got no window in it." }, // Dec 13 2026 (Kat's answers) (new door-stop branch)
+          { n: "They sat there till the kitchen light went off behind them. He talked, mostly, about nothing, about Nana Two's long feud with the crane and the new guy's opinions on rice, about anything that wasn't the man in the window, and every so often he stopped in the middle of a sentence and looked down the street as if somebody might be standing in it, and nobody ever was, and he started again." }, // Dec 13 2026 (Kat's answers) (new door-stop branch)
+          { s: 'jihoon', f: 'neutral', t: "...Thanks. For the step. I mean it. Go home before I get brave again." }, // Dec 13 2026 (Kat's answers) (new door-stop branch)
+          { n: "He stood in the doorway with the dark kitchen behind him and watched her all the way to the corner, and when she looked back he was still there, a shape in a door, not moving, making sure, until she'd gone round it." } // Dec 13 2026 (Kat's answers) (new door-stop branch)
         ] }
       ] }
     ] },
@@ -777,7 +792,7 @@
       { n: "He wasn't at Game Panic. Asahi was at the crane machine on his own, playing it without any interest, the way you'd keep a seat warm for somebody, and when he saw Solar he took one hand off the stick and pointed, without a word, at the floor, and then sideways, toward the station, and went back to the claw." },
       { place: 'Port Island Station · Central Concourse', time: 'After School', bg: 'eqx-station-concourse-clock', soft: true },
       // BG: portisland-station-clock — a big station concourse on an autumn afternoon, a tall old-fashioned clock on a post in the middle of the floor, a low bench beneath it, crowds going past in long coats, light slanting through high windows.
-      { n: "October had come into the station before it came anywhere else. It came in through the doors with the crowds, on their coats, the first coats of the year, and on the wind that pushed in every time the doors slid open, and it smelled of rain on the platforms and roasted chestnuts from a cart by the north exit. The big clock stood in the middle of the concourse on its iron post, old-fashioned, with a white face and black hands and a second hand that ticked, actually ticked, you could hear it if you stood under it between trains." },
+      { n: "Autumn had come into the station before it came anywhere else. It came in through the doors with the crowds, on their coats, the first coats of the year, and on the wind that pushed in every time the doors slid open, and it smelled of rain on the platforms and roasted chestnuts from a cart by the north exit. The big clock stood in the middle of the concourse on its iron post, old-fashioned, with a white face and black hands and a second hand that ticked, actually ticked, you could hear it if you stood under it between trains." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into November)
       { ifEvent: 'eqx-1023', then: [
         { n: "Jihoon was on the bench under the clock. On his own. He had a plastic folder on his knee, labelled in Jungwon's square handwriting, and a pencil behind his ear, and a thermos between his feet, and he wasn't looking at the folder. He was looking at the exit." },
         { s: 'jihoon', f: 'neutral', t: "He stopped. Mr. Kim. After the steps. He came back up out of that hole and he sat at the table at the dorm and he didn't say *she's gone ahead* any more. He didn't say anything. He gave me the folder. He didn't say keep going. He didn't say stop." },
@@ -862,7 +877,7 @@
         { cg: null },
       ] },
       { n: "Jihoon stood up. He put the thermos down on the bench and wiped his palms on his jeans and looked across the concourse at the little drugstore by the east exit. White light, a green cross, rows of shelves you could see through the glass. People going in and out of it with their umbrellas." },
-      { s: 'jihoon', f: 'neutral', t: "I need cough drops. Actual cough drops. It's October, everybody's got a throat." },
+      { s: 'jihoon', f: 'neutral', t: "I need cough drops. Actual cough drops. It's autumn, everybody's got a throat." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into November)
       { s: 'jihoon', f: 'serious', t: "I'm going to go in on my own. You stay here. Under the clock. And watch me. The whole way there and the whole way back. Don't come. Don't look away. Just watch." },
       { s: 'jihoon', f: 'neutral', t: "I want to know what it's like. Doing it with somebody watching *for* me. Not *at* me. For." },
       { choose: [
@@ -895,7 +910,7 @@
       ] },
       { n: "At the barrier he stopped and turned round, the way he always did, every time, in every world, to check she was still where he'd left her." },
       { n: "She was under the clock. She was watching. He saw it, and lifted the paper bag at her like a toast, and went through." },
-      { n: "She sat there a while after, under the second hand. The big clock ticked. The doors slid open and shut and let October in. At the far end of the concourse the small clock over the south doors said the right time, and there was nobody under it, and she watched it anyway, until the next train, and the one after that, in case anybody came looking for anybody." }
+      { n: "She sat there a while after, under the second hand. The big clock ticked. The doors slid open and shut and let the autumn in. At the far end of the concourse the small clock over the south doors said the right time, and there was nobody under it, and she watched it anyway, until the next train, and the one after that, in case anybody came looking for anybody." } // Dec 13 2026 (Kat's answers) (rank 6 can play into November)
     ] },
     { after: '11/1', title: '7: the shelf', place: 'Paulownia Mall · Game Panic', time: 'After School', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
@@ -1166,7 +1181,7 @@
           { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Early Morning', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
           // BG: kirijo-guesthouse-room-winter-morning — the same small plain guest room on a December dawn: frost on the window glass, gray light, a single bed with the blanket pushed back, a white plush dog on the desk facing the wall, a clean windowsill with a few small kept things in a row.
           { n: "She woke because the light had changed. Gray and thin, coming through a window with frost on it in ferns from the corners, and the room was cold everywhere except where he was, which was all along her back, his arm over her waist and his breath slow on the back of her neck, and the radiator under the window knocking, once, twice, like somebody wanting to be let in, and then settling into its ordinary tick." },
-          { n: "Nana Two was on the desk facing the wall. He'd done it again in the dark, she remembered, laughing, *he doesn't need to see this*, before the lamp went off and the laughing stopped." },
+          { n: "Nana Two was on the desk facing the wall. He'd done it in the dark, she remembered, laughing, *he doesn't need to see this*, before the lamp went off and the laughing stopped." }, // Dec 13 2026 (Kat's answers) (rank 5's room is behind a choice now)
           { ifFlag: 'eqx-jihoon-shelf', then: [
             { n: "The windowsill had changed. The rice ball was gone from it; it was on a shelf up the hill under a lantern, where they'd left it. The folded pharmacy bag was still there, and his half of the first strip folded to three, and beside them, propped against the frost, last night's: four plain frames, his fist in the last one." } // Dec 13 2026 (review) (on one rank-7 choice he set it down alone; rank 2 can play in May)
           ], else: [
@@ -1220,7 +1235,7 @@
       { n: "He'd been in the dorm every night since the twenty-second." },
       { n: "Nobody had asked him to. Nobody had noticed him come, the first night, in the middle of it, with the whole house in the two bathrooms in turn and the halls full of people sitting against the walls with their heads on their knees. He'd just been there. On the stairs. In his good coat. Holding Junpei's forehead over the upstairs toilet with one hand and his cap with the other, saying, in a low flat practical voice Solar had never heard him use, *okay. Okay. Breathe out, not in. Out. There you go. Spit. Again.*" },
       { n: "He'd done it all night. Room to room. He knew how. That was what she kept coming back to, after. Where to put your hand so their hair didn't go in it. How to sit them up after so they didn't choke. How much water and how slow. Which towel. The voice. He'd known all of it, the way you know a thing you learned somewhere nobody should learn anything." },
-      { n: "Now it was the twenty-seventh, one in the morning, and the house was mostly better, and he was standing at the dorm's kitchen stove with a wooden spoon, stirring a pot of rice porridge with an expression of profound personal betrayal, and Mrs. Kim was sitting on a kitchen chair beside him, upright, in the rust-colored blouse with the little collar, telling him he was doing it wrong." },
+      { n: "Now it was days on, one in the morning, and the house was mostly better, and he was standing at the dorm's kitchen stove with a wooden spoon, stirring a pot of rice porridge with an expression of profound personal betrayal, and Mrs. Kim was sitting on a kitchen chair beside him, upright, in the rust-colored blouse with the little collar, telling him he was doing it wrong." }, // Dec 13 2026 (Kat's answers) (rank 9 can play after 12/27)
       { s: 'kim-mom', f: 'neutral', t: "Slower. You're not mixing cement. It knows when you're angry at it." },
       { s: 'jihoon', f: 'serious', t: "I'm not angry at it, ma'am. I'm angry at *me*. It's a different— okay. Slower." },
       { s: 'kim-mom', f: 'neutral', t: "And don't talk to it in that voice either." },
@@ -1364,7 +1379,7 @@
       { n: "Behind him, on the wall, the boy stopped swinging his feet." },
       { n: "He turned round. For the first time. He looked over his shoulder, past Jihoon, at the two people on the step; at them looking. And something went across his young face that Solar would think about for the rest of the year: not relief. Envy." },
       { cg: null },
-      { n: "Then he wasn't there. The wall was a wall. And from the dark beyond it, from the seats, came a sound like a crowd shifting in a theatre before the lights go up; and out of the red, behind Jihoon, with a laugh like a firework, the goblin stood up. Dokkaebi. Huge and grinning and horned, his club over one shoulder, every cap on every one of his imps knocked sideways, laughing at all of it, the seats, the roof, the ask, as if it were the funniest thing he'd ever heard; and he put one enormous clawed hand on Jihoon's shoulder, gently, from behind, the way you'd put your hand on a friend's shoulder at the end of a long night." },
+      { n: "Then he wasn't there. The wall was a wall. And from the dark beyond it, from the seats, came a sound like a crowd shifting in a theater before the lights go up; and out of the red, behind Jihoon, with a laugh like a firework, the goblin stood up. Dokkaebi. Huge and grinning and horned, his club over one shoulder, every cap on every one of his imps knocked sideways, laughing at all of it, the seats, the roof, the ask, as if it were the funniest thing he'd ever heard; and he put one enormous clawed hand on Jihoon's shoulder, gently, from behind, the way you'd put your hand on a friend's shoulder at the end of a long night." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'chenle', f: 'surprised', t: "...It's gone quiet. The floor. It's just a roof now. Just a roof. There's nothing out there. It's fog." },
       { flag: 'eqx-jihoon-floor-cleared' },
       { n: "Jihoon came across the roof to the step. He stood in front of the two of them. Then he sat down on the concrete between their feet, with his back against the step, against both their shins, and put his head back on Jungwon's knee without asking, and closed his eyes." },
@@ -1555,9 +1570,9 @@
 
     { after: '2/4', title: '12: lights off', place: 'Port Island Station · Kirijo Lot', time: 'After School', music: 'city', scene: [
       { bg: 'eqx-kirijo-lot-evening' },
-      { n: "Mitsuru had looked at Jihoon's driving licence for a long time across the dorm's dining table, the Korean one, laminated, with a photo on it of a seventeen-year-old with blond streaks in his hair and an expression of enormous satisfaction, and then at Jihoon, and then at the licence again; and then she'd signed a form, and now there was a gray Kirijo sedan in the lot behind the station with its keys in Jihoon's hand and a clipboard on the passenger seat on which Mitsuru had written, in her beautiful slanting hand, eleven conditions." },
+      { n: "Mitsuru had looked at Jihoon's driving license for a long time across the dorm's dining table, the Korean one, laminated, with a photo on it of a seventeen-year-old with blond streaks in his hair and an expression of enormous satisfaction, and then at Jihoon, and then at the license again; and then she'd signed a form, and now there was a gray Kirijo sedan in the lot behind the station with its keys in Jihoon's hand and a clipboard on the passenger seat on which Mitsuru had written, in her beautiful slanting hand, eleven conditions." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'jihoon', f: 'neutral', t: "Number four's no music above a reasonable volume. Number five defines reasonable. Number nine is *Mrs. Kim is to be driven as if she were the chairman of the Kirijo Group.* Number eleven just says *Park.* With a full stop. I don't know if that's my name or an instruction." },
-      { n: "Mrs. Kim had a check at the Tatsumi ward every Friday at five. Her back. Nobody said the word back in the dorm, the way nobody said the word tin. She wouldn't take the bus because she couldn't sit against a bus seat, and she wouldn't take a taxi because she wouldn't get into a car with a stranger, not since the gloves, not ever again, and Mr. Kim was sick on anything that went round a corner; and so on Monday Jihoon had gone to Mitsuru and asked for a car, and said he'd drive her himself, and Mitsuru had looked at the licence for a long time." },
+      { n: "Mrs. Kim had a check at the Tatsumi ward every Friday at five. Her back. Nobody said the word back in the dorm, the way nobody said the word tin. She wouldn't take the bus because she couldn't sit against a bus seat, and she wouldn't take a taxi because she wouldn't get into a car with a stranger, not since the gloves, not ever again, and Mr. Kim was sick on anything that went round a corner; and so on Monday Jihoon had gone to Mitsuru and asked for a car, and said he'd drive her himself, and Mitsuru had looked at the license for a long time." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'jihoon', f: 'neutral', t: "I drive at home. I've got a car. It's in my drive. It's probably got a parking ticket on it the size of a novel by now." },
       { choose: [
         { t: "(Read the eleven conditions out loud in Mitsuru's voice.)", notes: 3, then: [
@@ -1619,7 +1634,7 @@
       { s: 'kim-mom', f: 'neutral', t: "Drive." },
       { s: 'jihoon', f: 'neutral', t: "It's red, ma'am. It's still—" },
       { s: 'kim-mom', f: 'serious', t: "Park Jihoon. Drive." },
-      { n: "He drove. Through the red, across the empty junction, the tyres hissing on the wet, and the lamp over the curb went past the window, and Solar turned in her seat and looked back through the rear windscreen at the crossing, at the curb under the lamp, at the little green man walking in his box." },
+      { n: "He drove. Through the red, across the empty junction, the tires hissing on the wet, and the lamp over the curb went past the window, and Solar turned in her seat and looked back through the rear windscreen at the crossing, at the curb under the lamp, at the little green man walking in his box." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Nobody was on the curb. Nobody was anywhere. The road ran back along the black water empty for a mile, and the light at the fish market changed to green for nobody, and changed to red." },
       { cg: null },
       { n: "In the back, Mrs. Kim had her handbag on her knees and both hands on it and her eyes on the road over Jihoon's shoulder." },
@@ -1781,7 +1796,7 @@
         { n: "He'd worn Junpei's tie to the funeral on the nineteenth, because Junpei had lent it to him in the autumn for something with a dress code and never asked for it back, and he hadn't known who to give it back to. Afterwards he'd folded it on Junpei's desk beside the cap." }
       ] },
       { n: "He was clearing the windowsill." },
-      { n: "She'd never seen it empty. Since the summer it had been the only clean thing in the messiest room in the guesthouse, its row of things laid out like things on an altar, and he had all of them out on the bed now, in a line on the blanket, and was looking at them with his hands on his hips like a man packing for a holiday he didn't want to go on." }, // Dec 13 2026 (review) (rank 5 can play in September)
+      { n: "It had never been empty. Since the summer it had been the only clean thing in the messiest room in the guesthouse, its row of things laid out like things on an altar, and he had all of them out on the bed now, in a line on the blanket, and was looking at them with his hands on his hips like a man packing for a holiday he didn't want to go on." }, // Dec 13 2026 (review) (rank 5 can play in September) // Dec 13 2026 (Kat's answers) (she may not have seen his room in rank 5)
       { ifFlag: 'eqx-jihoon-shelf', then: [
         { n: "The pharmacy's paper bag, folded small, gone soft as cloth. His half of the first strip, folded to three, the crease worn white. The December strip, four plain frames, his fist in the last. The rice ball wasn't there; it had been on a shelf up the hill since November. And sitting up against the pillow, facing the room, Nana Two." } // Dec 13 2026 (review) (rank 2 can play in May)
       ], else: [
@@ -1892,7 +1907,11 @@
           { s: 'jihoon', f: 'happy', t: "She loves it." }
         ] },
         { t: "(Count them. All of them. Out loud.)", notes: 3, then: [
-          { n: "She counted them, out loud, pointing, the way Cherry counted heads at a door. Her mother. Her father and his mandarins. Junkyu, Jaehyuk, Asahi, Hyunsuk. Jungwon with the thermos. The attendant, who looked startled to be included and then didn't. She got to the end and said the number, and Jihoon looked at her as if she'd read him his own name off a list." },
+          { ifFlag: 'dead.cherry', then: [ // Dec 13 2026 (Kat's answers) (Cherry is at the front when she's alive: count her)
+            { n: "She counted them, out loud, pointing, the way Cherry counted heads at a door. Her mother. Her father and his mandarins. Junkyu, Jaehyuk, Asahi, Hyunsuk. Jungwon with the thermos. The attendant, who looked startled to be included and then didn't. She got to the end and said the number, and Jihoon looked at her as if she'd read him his own name off a list." },
+          ], else: [ // Dec 13 2026 (Kat's answers) (Cherry is at the front when she's alive: count her)
+            { n: "She counted them, out loud, pointing, the way Cherry counted heads at a door. Her mother. Her father and his mandarins. Junkyu, Jaehyuk, Asahi, Hyunsuk. Jungwon with the thermos. Cherry, at the front, who said she'd counted wrong and she hadn't. The attendant, who looked startled to be included and then didn't. She got to the end and said the number, and Jihoon looked at her as if she'd read him his own name off a list." } // Dec 13 2026 (Kat's answers) (Cherry is at the front when she's alive: count her)
+          ] },
           { s: 'jihoon', f: 'neutral', t: "...Yeah. That many. I counted last night. I counted twice. I thought I'd got it wrong." }
         ] },
         { t: "(Push his sleeve down for him. Everyone's seen it.)", notes: 3, then: [

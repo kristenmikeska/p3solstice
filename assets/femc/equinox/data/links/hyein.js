@@ -657,7 +657,7 @@
         { n: "The yellow sundress had been out of Solar's wardrobe every warm weekend since June, and Hyein checked it each time like a doctor, the hem first, then the buttons. She'd asked that morning at breakfast, very casually, whether the buttons were holding, which was how Hyein asked whether you were all right." }
       ] },
       { s: 'hyein', f: 'happy', t: "*SOL.* Come in! Round the side! I'm allowed! I'm *allowed*, they *let* me!" },
-      { n: "The shop's manager, a thin woman in a black smock, had given her the window for September after Hyein had come in every day for three weeks and stood in front of it saying things about the obi in two languages until the woman had said, in English, very tiredly, *you do it, then*. Hyein had taken it as a contract. She'd been in the window since ten." },
+      { n: "The shop's manager, a thin woman in a black smock, had given her the window for the month after Hyein had come in every day for three weeks and stood in front of it saying things about the obi in two languages until the woman had said, in English, very tiredly, *you do it, then*. Hyein had taken it as a contract. She'd been in the window since ten." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into October or later)
       { ifEvent: 'eqx-equinox', then: [
         { n: "That was the story she told, anyway. She told it fast and loud and twice. Solar let her. Since the bridge the whole household had gone loud or gone quiet, there was no middle; Junpei had gone quiet, Mitsuru had gone quiet, Hyein had gone into a shop window and wouldn't come out." },
         { s: 'hyein', f: 'serious', t: "If I don't do something with my hands I'll open something. That's not a joke. I'm telling you as a fact. I need my hands busy till I'm too tired to lift them." }
@@ -752,10 +752,15 @@
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-front-night', music: 'night', soft: true },
       { n: "That night Hyein did the latch. Twice. Then she stood with her forehead nearly on the door, the way she always did, listening; and then, for the first time Solar had ever seen, she turned round and put her back against it instead. Flat. Like a girl holding a door shut in a film." },
-      { n: "Aigis came out of the kitchen and did the third check, and looked at Hyein leaning there, and at the white ribbon in her own hair in the hall mirror, and stood beside her at the door, shoulder to shoulder, and leaned on it too." },
-      { s: 'aigis', f: 'neutral', t: "Is this a new procedure?" },
-      { s: 'hyein', f: 'neutral', t: "Yeah. It's called *not tonight*." },
-      { s: 'aigis', f: 'happy', t: "I would like to be on it." },
+      { ifFlag: 'dead.aigis', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after Aigis is gone)
+        { n: "Nobody came out of the kitchen to do the third check. Hyein turned and did it herself, a third time, slowly, and then put her back to the door again, flat, and stayed there, with a white ribbon round her own wrist now, beside the chalk." },
+        { s: 'hyein', f: 'neutral', t: "...New procedure. It's called *not tonight*." }
+      ], else: [
+        { n: "Aigis came out of the kitchen and did the third check, and looked at Hyein leaning there, and at the white ribbon in her own hair in the hall mirror, and stood beside her at the door, shoulder to shoulder, and leaned on it too." },
+        { s: 'aigis', f: 'neutral', t: "Is this a new procedure?" },
+        { s: 'hyein', f: 'neutral', t: "Yeah. It's called *not tonight*." },
+        { s: 'aigis', f: 'happy', t: "I would like to be on it." }
+      ] },
       { dark: true },
       { music: 'mystery' },
       { n: "At twelve the red came, and the hum, and at twelve-oh-one Solar's phone buzzed on the stairs where she'd been sitting watching them. Chenle, from the command room." },
@@ -767,13 +772,21 @@
         { from: 'chenle', t: "she says it sounds like someone humming at it" }
       ], contact: 'chenle' },
       { flag: 'eqx-floor-hyein' },
-      { n: "Solar looked down the stairs at the two of them, Hyein and Aigis, standing with their backs flat against the front door in the red, shoulder to shoulder, the white ribbon and the chalk on a wrist. Neither of them had heard the phone. Neither of them moved." },
+      { ifFlag: 'dead.aigis', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after Aigis is gone)
+        { n: "Solar looked down the stairs at her, Hyein, standing with her back flat against the front door in the red, the ribbon and the chalk on one wrist. She hadn't heard the phone. She didn't move." }
+      ], else: [
+        { n: "Solar looked down the stairs at the two of them, Hyein and Aigis, standing with their backs flat against the front door in the red, shoulder to shoulder, the white ribbon and the chalk on a wrist. Neither of them had heard the phone. Neither of them moved." }
+      ] },
       { n: "She put it in her pocket. She'd go down and look at it. She'd look at it first, before anybody told Hyein there was a door with her name on it lying in the water at the bottom of the world." },
       { n: "She sat on the stairs and watched them hold the door until the hour ended, and then for a long while after, and didn't go to bed, because she'd said she'd be in the building, and she'd meant all of it." }
     ] },
     { after: '10/16', title: '7: lining', place: 'Paulownia Mall · Shop Windows', time: 'After School', music: 'city', scene: [
       { bg: 'paulownia-mall' },
-      { n: "The shop had given her October too. That was the first thing Hyein said, before hello, through the glass, with her mouth full of pins: she tapped the shop's paper calendar taped inside the glass, the page that said OCTOBER, and then pointed at the window, and then at herself, and Solar understood that it meant *the whole month* and *mine* and *don't you dare say anything about the pins*." },
+      { ifBefore: '11/1', then: [ // Dec 13 2026 (Kat's answers) (rank 7 can play in November)
+        { n: "The shop had given her October too. That was the first thing Hyein said, before hello, through the glass, with her mouth full of pins: she tapped the shop's paper calendar taped inside the glass, the page that said OCTOBER, and then pointed at the window, and then at herself, and Solar understood that it meant *the whole month* and *mine* and *don't you dare say anything about the pins*." }
+      ], else: [
+        { n: "The shop had given her the window again. That was the first thing Hyein said, before hello, through the glass, with her mouth full of pins: she pointed at the window, and then at herself, and Solar understood that it meant *mine* and *again* and *don't you dare say anything about the pins*." }
+      ] },
       { n: "The girl at the door was still there. The mannequin in the oatmeal coat with her fist an inch from the white plywood door, about to knock. Hyein hadn't taken her down. She'd only changed the season round her: dry leaves now on the white floor, real ones, from the shrine, and a paper lantern hung at the door's shoulder, unlit, and the light on the mannequin's face moved lower and colder, so she looked as if she'd been standing there since afternoon and it was getting dark." },
       { s: 'hyein', f: 'neutral', t: "Don't. I know. I was going to do something cute for Halloween. I had a whole thing with a pumpkin. I couldn't take her away from the door. She's not finished knocking." },
       { s: 'hyein', f: 'serious', t: "The manager asked if I'd change the name. *Are You Home?* She said it's making people sad. I said good. I said that's what windows are for. She said that's not what windows are for. We're at a stalemate." },
@@ -808,9 +821,9 @@
       { s: 'hyein', f: 'serious', t: "And it's on the inside. That's the point. It's the inside. Nobody sees the inside but me." },
       { ifFlag: 'dead.aigis', then: [
         { n: "She stopped there. With the silk in her hands. She looked at the cushion beside her on the couch, the left end, and Solar knew she was seeing somebody sitting in it." },
-        { s: 'hyein', f: 'sad', t: "...Aigis helped with this part. The lining. In October. She asked if she could. She sat right there and did the back. She said she'd always wanted to make something that went on the inside of something else." },
-        { s: 'hyein', f: 'sad', t: "She did a stitch where you can't see it. Between the shoulders. I've never looked. I can't look. It's under the bit that's gone." },
-        { n: "The coat was over the arm of the couch. Dark wool, horn buttons. And at the back, between the shoulder blades, a square of it cut out, neat, with shears, the red silk showing through the hole like something under skin. She hadn't mended it. She wouldn't let anybody." }
+        { s: 'hyein', f: 'sad', t: "...Aigis was going to help with this part. The lining. She asked, back in October, if she could. She said she'd do the back. She said she'd always wanted to make something that went on the inside of something else." }, // Dec 13 2026 (Kat's answers) (a late rank 7: the lining isn't in yet, so Aigis never got to do it)
+        { s: 'hyein', f: 'sad', t: "So I've done everything else. I can't do the back. It's the part that's hers." },
+        { n: "The coat was across her knees, the red silk pinned in everywhere but one place: a square at the back, between the shoulder blades, where the wool showed through bare. She didn't put a pin in it. She wouldn't let anybody." }
       ], else: [
         { n: "Aigis came in at ten past. From the kitchen, with a cup of tea she'd made for Hyein without being asked, which she set down on the far side of the machine where it couldn't be knocked, exactly, as if she'd measured. Then she didn't leave. She stood beside the couch with her hands folded in front of her and the white ribbon in her hair and watched Hyein's hands." },
         { s: 'aigis', f: 'neutral', t: "Hyein. May I ask you something?" },
@@ -880,7 +893,11 @@
       { n: "Hyein had the phone. Of course she did. In the coat's deep pocket, her hand round it, the shape of it showing through the wool. She took it out and held it in her lap, face down." },
       { ifEvent: 'eqx-equinox', then: [
         { s: 'hyein', f: 'neutral', t: "It hasn't rung. Not at noon. Not once since the bridge. I go to the clock every day at lunch and I stand at the rail and it doesn't. I don't know if that's good." },
-        { s: 'hyein', f: 'sad', t: "Your mom's gone. Your other two moms are gone. And mine's at home in a kitchen with a tap that knocks, and she's fine, she's completely fine, and I can't even call her. Isn't that the worst thing? That mine's the one that's fine?" }
+        { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 7 can play after the mothers are back)
+          { s: 'hyein', f: 'sad', t: "Your moms came back. All three. From wherever that was. And they don't remember it, and they sleep sitting up. And mine's at home in a kitchen with a tap that knocks, and she's fine, she's completely fine, and I can't even call her. Isn't that the worst thing? That mine's the one that's fine?" }
+        ], else: [
+  { s: 'hyein', f: 'sad', t: "Your mom's gone. Your other two moms are gone. And mine's at home in a kitchen with a tap that knocks, and she's fine, she's completely fine, and I can't even call her. Isn't that the worst thing? That mine's the one that's fine?" }
+        ] }
       ] },
       { choose: [
         { t: "It's not the worst thing. It's the only good thing.", notes: 3, then: [
@@ -1082,7 +1099,11 @@
       { s: 'hyein', f: 'neutral', t: "I went home and made three blouses instead. For three people. Who are going to wear them in a kitchen. Where nobody's going to see them but us." },
       { s: 'hyein', f: 'happy', t: "It's the best window I've ever done. Nobody walks past it. That's how you know." },
       { place: 'Iwatodai Dorm · Dining Room', time: 'Evening', bg: 'iwatodaidorm-diningroom-night', soft: true },
-      { n: "They came back at six. Exactly six, because Hyein had said dinner and meant it. They stood outside the dining room door in their coats, the two of them, and could hear the house in there, plates and the radio and Junpei, talking again, a little, and the fathers arguing about rice." },
+      { ifFlag: 'dead.junpei', then: [ // Dec 13 2026 (Kat's answers) (rank 9 can play after 2/18; Junpei can be gone)
+        { n: "They came back at six. Exactly six, because Hyein had said dinner and meant it. They stood outside the dining room door in their coats, the two of them, and could hear the house in there, plates and the radio, and the fathers arguing about rice." }
+      ], else: [
+        { n: "They came back at six. Exactly six, because Hyein had said dinner and meant it. They stood outside the dining room door in their coats, the two of them, and could hear the house in there, plates and the radio and Junpei, talking again, a little, and the fathers arguing about rice." }
+      ] },
       { n: "Hyein had her hand on the door. She didn't push it." },
       { s: 'hyein', f: 'sad', t: "...What if they didn't. What if they're folded on the beds still. What if they looked at them and couldn't. What if it's a gray thing on a chair forever and every time she walks past it she thinks about her back." },
       { choose: [
@@ -1161,7 +1182,7 @@
       { n: "The phone asked her if she was sure. She was sure. The line went. Just one entry in the list now. *Mom. 12/29. 0:11.* Plain type. Old. The way it had been when they came." },
       { n: "Hyein let out a breath. Then she went into the phone's other menu, the little microphone, the voice recorder, the thing nobody ever used, and held it out to Solar." },
       { s: 'hyein', f: 'neutral', t: "Hold it. Up. By my mouth. Don't press anything. I'll press. Just hold it still." },
-      { s: 'hyein', f: 'neutral', t: "I worked something out. When I go home, I can call her myself. In my own voice. And say whatever I want. I've been thinking about it for weeks. I've been practising in the mirror. I'm so annoying." }, // Dec 13 2026 (review) (the stairs line was one rank-8 choice)
+      { s: 'hyein', f: 'neutral', t: "I worked something out. When I go home, I can call her myself. In my own voice. And say whatever I want. I've been thinking about it for weeks. I've been practicing in the mirror. I'm so annoying." }, // Dec 13 2026 (review) (the stairs line was one rank-8 choice) // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'hyein', f: 'sad', t: "...I can't call her. Nothing calls from here. But I can record it. And when I get home, before I do anything, before I take my coat off, I'm going to call her, and if I get her voicemail, which I will, because she never picks up, I'm going to play her this. So she has one. From me. In my voice. Not asking." },
       { choose: [
         { t: "(Hold the phone up. Steady. By her mouth.)", notes: 3, then: [

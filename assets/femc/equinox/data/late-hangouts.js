@@ -47,14 +47,14 @@
       T('haechan', 'neutral', "Okay. Before you say anything. I tried. I did the front myself in the bathroom mirror and the mirror lied to me. Mirrors in this town lie. You know that. Fix it."),
       N("The front was, in fairness, a crime. She took the scissors."),
       AFTER_ROPE([
-        N("Near the crown, when she lifted the hair to find the line, there it was: the one grey strand, since the rope, coarse and bright against the black like a pulled thread. Her scissors stopped over it on their own."),
+        N("Near the crown, when she lifted the hair to find the line, there it was: the one gray strand, since the rope, coarse and bright against the black like a pulled thread. Her scissors stopped over it on their own."), // Dec 13 2026 (Kat's answers) (American spelling)
         T('haechan', 'neutral', "Leave it. I know where it is. I like knowing where it is.")
       ]),
       R([
         N("She cut slowly, because she wanted to, and he let her, his eyes shut, his head tipping a little further back into her hands every time her fingers went into his hair to lift it, until he wasn't sitting up so much as leaning his whole weight against her stomach, and his breathing had gone somewhere very low and very even that wasn't sleep."),
         T('haechan', 'smirk', "You're taking forever. You're doing it on purpose."),
         C(O("(Keep doing it on purpose.)", 3, [
-            N("She ran her fingers back through the whole of it, from his forehead to his nape, with no pretence of a haircut at all, and he made a sound in his throat she was going to think about in class for a week, and then he reached up without opening his eyes and took the scissors out of her hand and put them on the dryer, very carefully, by feel."),
+            N("She ran her fingers back through the whole of it, from his forehead to his nape, with no pretense of a haircut at all, and he made a sound in his throat she was going to think about in class for a week, and then he reached up without opening his eyes and took the scissors out of her hand and put them on the dryer, very carefully, by feel."), // Dec 13 2026 (Kat's answers) (American spelling)
             T('haechan', 'neutral', "Safety first. I'm being very responsible right now. Remember that later."),
             N("He stood, and the towel fell, and hair went everywhere, and he didn't care, and neither did she. He walked her backwards to the door with his hands at her waist and his forehead against hers, and turned the light off with his elbow on the way past."),
             { place: 'Iwatodai Dorm · Haechan’s Room', time: 'Late Night', bg: 'haechan-bedroom', music: 'tender', soft: true },
@@ -95,7 +95,7 @@
             N("He walked her up at five past, to her door, with his hands in his pockets and a very correct gap between them, like a boy on a first date in a film, and at her door he looked both ways down the hall before he kissed her, which was the only thing he'd done carefully all night.")
           ]),
           O("You could just go upstairs before he gets here.", 2, [
-            T('haechan', 'neutral', "And miss it? No. It's my favourite part of the day. A grown man comes all the way downstairs to tell me he's got his eye on me. Nobody's ever bothered before."),
+            T('haechan', 'neutral', "And miss it? No. It's my favorite part of the day. A grown man comes all the way downstairs to tell me he's got his eye on me. Nobody's ever bothered before."), // Dec 13 2026 (Kat's answers) (American spelling)
             N("When the torch came, he held up his can to the doorway like a toast. The beam held on him a second, then dipped, very slightly, the way a head nods. *Eleven.* Then it went. Haechan finished his tea in a very good mood and kissed her once, short, on the temple, and sent her to bed.")
           ]))
       ], [
@@ -117,13 +117,13 @@
       N("For once there was actual laundry happening in the laundry room. Both of theirs, in one load, because he'd said it was more efficient and she'd said it was an excuse and he'd said *yes, and?*, and now the whole lot was out on the folding table in a warm heap that smelled of the cheap lavender detergent from the konbini, and he was folding her shirts into shapes no shirt had ever been folded into."),
       T('haechan', 'neutral', "This is a technique. I learned it. From a video. Don't look at it like that, it has a name."),
       R([
-        N("He was wearing her hoodie. The grey one. He'd been wearing it since about Tuesday, and every time she asked for it back he looked deeply confused, as if she'd asked for one of his lungs."),
+        N("He was wearing her hoodie. The gray one. He'd been wearing it since about Tuesday, and every time she asked for it back he looked deeply confused, as if she'd asked for one of his lungs."), // Dec 13 2026 (Kat's answers) (American spelling)
         C(O("That's mine, you know.", 2, [
             T('haechan', 'smirk', "Is it? It smells like me. Possession is nine tenths. Come and get it, then."),
             N("She came and got it. It went about as well as he'd planned, which was to say she ended up sitting on the folding table with the warm laundry sliding off it onto the floor and her hands fisted in the front of her own hoodie and him standing between her knees, kissing her neck, slow, with no intention whatsoever of giving anything back."),
             N("The dryer buzzer went off behind him for the second load. Neither of them moved."),
             T('haechan', 'neutral', "...It'll keep. Everything in here keeps."),
-            N("The light went off. The laundry stayed on the floor until morning, and in the morning it was folded, all of it, badly, in his technique, with the grey hoodie on the top of her pile, and a receipt tucked in the hood: *returned. temporarily.*")
+            N("The light went off. The laundry stayed on the floor until morning, and in the morning it was folded, all of it, badly, in his technique, with the gray hoodie on the top of her pile, and a receipt tucked in the hood: *returned. temporarily.*") // Dec 13 2026 (Kat's answers) (American spelling)
           ]),
           O("(Steal it back while he's busy folding.)", 3, [
             N("She got her hands under the hem and he caught them, both, and held them flat against his stomach under the hoodie, warm skin and his heart going much faster than his face was letting on."),
@@ -149,7 +149,7 @@
   add('akihiko', 'stretchHangouts', [
     // 1 · Jaesang's watch
     [ { bg: 'port-island-pier' },
-      N("Her father was on the bench by the pier gate with his coat buttoned to the neck and his own father's old Seiko held up in front of his face, and Akihiko was a small grey shape at the far end of the pier turning at the rail, and the second hand went round, and her father's lips moved with it, counting under his breath, the way he must have counted things for her once, a long time ago, in Syracuse, before either of them knew what a year could cost."),
+      N("Her father was on the bench by the pier gate with his coat buttoned to the neck and his own father's old Seiko held up in front of his face, and Akihiko was a small gray shape at the far end of the pier turning at the rail, and the second hand went round, and her father's lips moved with it, counting under his breath, the way he must have counted things for her once, a long time ago, in Syracuse, before either of them knew what a year could cost."), // Dec 13 2026 (Kat's answers) (American spelling)
       N("He'd done this every day since December. Nobody had asked him to. Nobody had needed to."),
       { ifBefore: '2/28', then: [N("On the bollard nearest the gate, the next-to-last one, something small and white sat on the flat iron top where nothing had been on Monday. She didn't look at it. She'd learned how not to, this winter. You looked at the runner instead.")] },
       T('akihiko', 'happy', "Time!"),
@@ -184,7 +184,7 @@
 
     // 2 · the green umbrella
     [ { bg: 'port-island-pier' },
-      N("The sleet came in sideways off the bay at about half past four, needles of it, and the pier went from grey to darker grey and the gulls gave up and left, and Akihiko, who had been halfway through a length, came back at a dead sprint and ducked under the fishermen's old green umbrella, the one they'd lashed to the end bollard in the autumn and never come back for, and wrenched it open, and pulled her in under it by the sleeve."),
+      N("The sleet came in sideways off the bay at about half past four, needles of it, and the pier went from gray to darker gray and the gulls gave up and left, and Akihiko, who had been halfway through a length, came back at a dead sprint and ducked under the fishermen's old green umbrella, the one they'd lashed to the end bollard in the autumn and never come back for, and wrenched it open, and pulled her in under it by the sleeve."), // Dec 13 2026 (Kat's answers) (American spelling)
       T('akihiko', 'happy', "Ha! It works. I've been wanting to do that since October. It's been sitting there furled up like it was waiting for something."),
       AFTER_ROPE([{ ifFlag: 'dead.junpei', then: [
         N("He held the pole in the crook of his elbow, not his hand. He did most things that way now, since the rope. His hands stayed open at his sides, palms a little forward, as if he were always about to be handed something, and he never once, all afternoon, made a fist."),
@@ -226,7 +226,7 @@
         T('akihiko', 'sad', "...Ask me anyway. He'd want somebody to use it.")
       ] }]),
       R([
-        N("The questions started stupid. Favourite food (beef bowl, extra), worst subject (any of them, before her), whether he'd ever lost an arm wrestle (twice, both Mitsuru, neither of which he'd discuss). Then somewhere around thirty they stopped being stupid. He came up every time a little closer to her face, which was not how sit-ups worked, and stayed up a little longer."),
+        N("The questions started stupid. Favorite food (beef bowl, extra), worst subject (any of them, before her), whether he'd ever lost an arm wrestle (twice, both Mitsuru, neither of which he'd discuss). Then somewhere around thirty they stopped being stupid. He came up every time a little closer to her face, which was not how sit-ups worked, and stayed up a little longer."), // Dec 13 2026 (Kat's answers) (American spelling)
         C(O("What are you thinking about right now?", 3, [
             T('akihiko', 'flustered', "...You. Kneeling on me. It's very distracting. That's my answer. Next."),
             N("On the next one he didn't go back down. He stayed up, his face an inch from hers, breathing hard from thirty-six of them, and asked his own question, which was against the rules, and which was *can I*, and she said *that's not how this works*, and he said *thirty-seven*, and kissed her, and fell back on the boards, and pulled her down after him by the front of her coat."),
@@ -239,7 +239,7 @@
             N("He went back down. He did the last fourteen without a single question, very fast, red to the ears, and she let him.")
           ]))
       ], [
-        N("The questions started stupid and stayed mostly stupid, which was the point. Favourite food (beef bowl, extra), worst subject (all of them), fastest he'd ever run (from Mitsuru, once, in the snow, a story he refused to finish). Around forty he slowed down. Around forty-five he stopped."),
+        N("The questions started stupid and stayed mostly stupid, which was the point. Favorite food (beef bowl, extra), worst subject (all of them), fastest he'd ever run (from Mitsuru, once, in the snow, a story he refused to finish). Around forty he slowed down. Around forty-five he stopped."), // Dec 13 2026 (Kat's answers) (American spelling)
         T('akihiko', 'serious', "...Ask me what I'm scared of. Go on. I'm at the top. I have to answer."),
         C(O("What are you scared of?", 3, [
             T('akihiko', 'serious', "March. Not the fight. I've had fights. After it. When nobody needs a time. When I just. Run. And there's nobody at the gate with a watch."),
@@ -299,10 +299,10 @@
       R([
         C(O("(Sit between his knees with your back to his chest.)", 3, [
             N("She sat. He opened his coat and put it round both of them without a word and the wool was warm from him and smelled of the stove and the cold outside, and his chin came down on top of her head, heavy, and his arms went round her, both of them, easily, the right as easily as the left, which it couldn't have done in April."),
-            N("At a minute to twelve he reached past her and laid the towel over the carton, gently, like tucking in a kid. Then the clock in the lounge stopped. The red came under the door in a long thin line across the tiles, and the hum of the fridge cut out, and the kitchen went the colour of the inside of a closed eye."),
+            N("At a minute to twelve he reached past her and laid the towel over the carton, gently, like tucking in a kid. Then the clock in the lounge stopped. The red came under the door in a long thin line across the tiles, and the hum of the fridge cut out, and the kitchen went the color of the inside of a closed eye."), // Dec 13 2026 (Kat's answers) (American spelling)
             N("He didn't look at the door. He turned her face up with two fingers under her chin and kissed her in the red, slow, unhurried, as if the hour belonged to them and not to anything else in the house, and when she pulled him down onto the cold floor by his collar he went, and his coat went over both of them, and the seedlings slept under their towel two feet away, not leaning at all."),
             { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', music: 'tender', soft: true },
-            N("At one the fridge came back on, three floors down, and neither of them heard it.")
+            N("At one the fridge came back on, a floor down, and neither of them heard it.") // Dec 13 2026 (Kat's answers) (his room is on the second floor, over the kitchen)
           ]),
           O("Why do you sit up for them?", 2, [
             T('shinjiro', 'neutral', "Because I slept through last winter. Whole of it. Somebody sat up for me, I'm told. Figure I owe it to something."),
@@ -323,7 +323,7 @@
 
     // 3 · the pink ball
     [ { bg: 'iwatodaidorm-kitchen-night' },
-      N("The pink rubber ball from the therapist was on the counter by the kettle where it always was, a little greyer than in September, a little chewed on one side where Koromaru had been allowed exactly once, and Shinjiro saw her look at it and picked it up and tossed it from his left hand to his right and back, idly, without looking."),
+      N("The pink rubber ball from the therapist was on the counter by the kettle where it always was, a little grayer than in September, a little chewed on one side where Koromaru had been allowed exactly once, and Shinjiro saw her look at it and picked it up and tossed it from his left hand to his right and back, idly, without looking."), // Dec 13 2026 (Kat's answers) (American spelling)
       T('shinjiro', 'neutral', "Ten in a row, she said. Right hand. Before winter. Well. Winter's nearly done. Throw."),
       AFTER_ROPE([N("He held the hand up, open, the rope burn across it pink and shiny under the strip light. He didn't hide it. He'd stopped hiding the hand some time in the last year, without anyone noticing when.")]),
       N("She threw. He caught. One. Two. On four it slapped his palm and he winced and didn't drop it. Five, six, seven, eight, nine, and he was grinning by then, not with his mouth, with everything else."),
@@ -386,18 +386,18 @@
 
     // 2 · folding the programmes
     [ { bg: 'gekkoukan-student-council' },
-      N("There were three hundred and forty graduation programmes in four towers on the long table, printed and unfolded, and the council was supposed to be folding them, and the council was Jungwon, because everyone else had gone home at four with a cheerful wave and the confidence of people who knew he'd stay."),
+      N("There were three hundred and forty graduation programs in four towers on the long table, printed and unfolded, and the council was supposed to be folding them, and the council was Jungwon, because everyone else had gone home at four with a cheerful wave and the confidence of people who knew he'd stay."), // Dec 13 2026 (Kat's answers) (American spelling)
       T('jungwon', 'neutral', "Acting president. Acting. I keep saying that word and nobody hears it. Fold them in thirds. Crease with your nail. Not the ruler, the ruler leaves a shine."),
       R([
         N("She folded. He folded faster. On the sixtieth she got a paper cut, right on the pad of her finger, the stupid deep kind, and he had her hand in his before she'd finished swearing, pressing his thumb on it, frowning at it as if it had insulted the council personally."),
-        C(O("(Sit on the table, in the middle of the programmes.)", 3, [
-            N("She hitched herself up onto the long table and two towers went over, and he made a small sound of pain on their behalf and then didn't care, because she'd pulled him in by her hand, the cut one, still in his, and he was standing between her knees with the programmes sliding off the table around them like a slow white avalanche."),
+        C(O("(Sit on the table, in the middle of the programs.)", 3, [ // Dec 13 2026 (Kat's answers) (American spelling)
+            N("She hitched herself up onto the long table and two towers went over, and he made a small sound of pain on their behalf and then didn't care, because she'd pulled him in by her hand, the cut one, still in his, and he was standing between her knees with the programs sliding off the table around them like a slow white avalanche."), // Dec 13 2026 (Kat's answers) (American spelling)
             T('jungwon', 'flustered', "...Nobody comes in here after five. I've checked. For. For council reasons."),
-            N("He kissed her the way he wrote, carefully at first, very exact, and then less exact, and then not careful at all, his hands flat on the table either side of her and then not flat, and the last tower went over, and three hundred and forty programmes lay on the council room floor in the February dusk, unfolded, and stayed there a long while."),
+            N("He kissed her the way he wrote, carefully at first, very exact, and then less exact, and then not careful at all, his hands flat on the table either side of her and then not flat, and the last tower went over, and three hundred and forty programs lay on the council room floor in the February dusk, unfolded, and stayed there a long while."), // Dec 13 2026 (Kat's answers) (American spelling)
             N("He folded every one of them himself the next morning before class, and wouldn't let anyone help.")
           ]),
           O("It's fine. It's a paper cut.", 2, [
-            T('jungwon', 'neutral', "It's bleeding on the programme. On the order of service. Right on the school song."),
+            T('jungwon', 'neutral', "It's bleeding on the program. On the order of service. Right on the school song."), // Dec 13 2026 (Kat's answers) (American spelling)
             N("He didn't let go of her hand. He kept folding with his other one, slow and clumsy and one-handed, and wouldn't explain why, and at the door when they left he kissed the cut, quickly, the way you'd seal an envelope, and looked very hard at the light switch.")
           ]))
       ], [
@@ -405,7 +405,7 @@
         C(O("(Read him every name.)", 3, [
             N("She read every name. It took a long time. Somewhere in the second column her own name went past, and Yukari's, and Fuuka's, and he didn't stop her, and near the end she reached a gap, a place in the alphabet where she'd have expected someone and there wasn't anyone, just the next name, and her voice caught on it and went on."),
             T('jungwon', 'sad', "...Yes. I know. I checked it with the office. It's right. It's just right in a way I don't like."),
-            N("He took the programme back. He folded it in thirds, creased it with his nail, and put it on the top of his own pile, not the box. *I'll keep that one,* he said, which was what he said, she'd noticed, about every list in this town that had gaps in it.")
+            N("He took the program back. He folded it in thirds, creased it with his nail, and put it on the top of his own pile, not the box. *I'll keep that one,* he said, which was what he said, she'd noticed, about every list in this town that had gaps in it.") // Dec 13 2026 (Kat's answers) (American spelling)
           ]),
           O("Do you want me to check it instead?", 2, [
             T('jungwon', 'neutral', "No. I've checked it six times. I wanted somebody else's voice on it. Mine's started to sound like it's reading minutes."),
@@ -450,7 +450,7 @@
     // 1 · the dance machine
     [ { bg: 'gamepanic-inside' },
       N("The dance machine at the back of Game Panic was flashing its attract screen at nobody, a pink and yellow strobe and a song so fast it sounded like it was falling downstairs, and Jihoon was standing in front of it with his blazer off and his sleeves pushed up and a hundred-yen coin balanced on his thumb, waiting for her like a duellist at dawn."),
-      T('jihoon', 'serious', "Best of three. Loser buys the drinks. Winner gets to choose the photo pose. That's the stakes. I've been practising. I've been practising since Tuesday. I'm a different man."),
+      T('jihoon', 'serious', "Best of three. Loser buys the drinks. Winner gets to choose the photo pose. That's the stakes. I've been practicing. I've been practicing since Tuesday. I'm a different man."), // Dec 13 2026 (Kat's answers) (American spelling)
       { ifFlag: 'eqx-kept-jihoon', then: [N("He was a little careful on the arrows still. Since the ward, his feet came down flat and a fraction late, like a man testing ice, and the faint pink lines the roots had left at his ankles showed above his socks when he jumped. He saw her see them and jumped higher, on purpose, showing off.")] },
       R([
         N("He lost the first one, badly. He lost the second one worse. She was fairly sure, by the end of the second song, watching him miss an arrow he'd hit three times running a minute before, that he was doing it on purpose."),
@@ -466,7 +466,7 @@
             N("He did. At the top of the escalator, in front of a group of middle schoolers and an old man with a bag of oranges, with the drink still cold in her hand, slow and deliberate and absolutely unbothered, until one of the middle schoolers whistled and he bowed to her without letting go.")
           ]))
       ], [
-        N("He was genuinely good. That was the outrage. He'd been practising since Tuesday, and it showed, and he won the first one and lost the second one and the third one came down to the last arrow, and he hit it, and fell off the pad backwards onto his back on the arcade carpet with his arms spread like a man who'd been shot in a film."),
+        N("He was genuinely good. That was the outrage. He'd been practicing since Tuesday, and it showed, and he won the first one and lost the second one and the third one came down to the last arrow, and he hit it, and fell off the pad backwards onto his back on the arcade carpet with his arms spread like a man who'd been shot in a film."), // Dec 13 2026 (Kat's answers) (American spelling)
         T('jihoon', 'happy', "I'm the champion. I'm the champion of Paulownia Mall. Write it on my stone. No. Don't. Don't write anything on any stone. Buy me a drink."),
         C(O("(Buy him the drink. And one for the attendant.)", 3, [
             N("She bought three. The attendant at the counter, who'd been watching all three songs with his chin on his fist, took his can with a nod and said, in careful English, *you are very bad at losing*, and Jihoon said *I know, I've had years of practice*, and they toasted with cans across the counter like old men in a bar."),
@@ -518,10 +518,10 @@
       R([
         N("The attendant came by jangling his keys and said *closing* and Jihoon said *I've got it*, and the attendant looked at Solar, and at Jihoon, and sighed, and handed him the keys on his way out, and pulled the shutter three quarters down behind him."),
         { place: 'Paulownia Mall · Game Panic', time: 'Night', bg: 'eqx-arcade-closed', music: 'tender', soft: true },
-        N("The big lights went off on their timer. The machines stayed on, all of them, their attract screens running in the dark, every colour at once, and the music from twenty different games running together into one long humming chord, and the arcade turned into somewhere else."),
+        N("The big lights went off on their timer. The machines stayed on, all of them, their attract screens running in the dark, every color at once, and the music from twenty different games running together into one long humming chord, and the arcade turned into somewhere else."), // Dec 13 2026 (Kat's answers) (American spelling)
         C(O("(Pull him up off the step.)", 3, [
             N("She pulled him up and he came, with the jar under one arm, and put it down on top of the air hockey table without looking, and somewhere the dance machine started its demo song, a slow one, the only slow one it had, and he took her by the waist like a boy at a middle school dance, stiff and correct, and then not stiff at all."),
-            N("They didn't really dance. They turned, slowly, in the coloured dark, and he kissed her, and kept kissing her, and backed her into the photo booth's curtain, and it gave, and they went in, and the booth said *FACE OK!* to nobody, and the curtain fell shut."),
+            N("They didn't really dance. They turned, slowly, in the colored dark, and he kissed her, and kept kissing her, and backed her into the photo booth's curtain, and it gave, and they went in, and the booth said *FACE OK!* to nobody, and the curtain fell shut."), // Dec 13 2026 (Kat's answers) (American spelling)
             N("Later, at the gate, at two minutes to ten, he pressed a token into her hand. *Today's,* he said. *Don't spend it. That's the day I'm keeping for you.* The number round the rim was the right one.")
           ]),
           O("Which one's the day I picked?", 2, [
@@ -547,7 +547,7 @@
     // 1 · one frame today
     [ { bg: 'port-island-seaside-park' },
       N("Minji was walking the sea wall slowly, the heavy black film camera held against her chest in both hands like something that might wake up, and she'd been walking it, by the look of her cold red nose, for an hour, and she hadn't taken a single picture."),
-      T('minji', 'neutral', "One today. I'm allowed one. I've done the maths, it's one a day and a bit, and the bit's for emergencies. So I've got to find it. It's here somewhere. It's always somewhere."),
+      T('minji', 'neutral', "One today. I'm allowed one. I've done the math, it's one a day and a bit, and the bit's for emergencies. So I've got to find it. It's here somewhere. It's always somewhere."), // Dec 13 2026 (Kat's answers) (American spelling)
       N("Down on the path Jaehyun was sitting on a bench with his hands in his coat, pretending to read his phone, close enough to see them and far enough not to hear, which was apparently the arrangement for walking anywhere this winter."),
       { ifFlag: 'eqx-kept-minji', then: [N("Her thumb kept going to the wind-on lever and stopping, the way it did since the ward; the knuckles of that hand were still a little straight, a little pink under the fingerless gloves, and she wound everything slowly now, which she said was the point anyway.")] },
       R([
@@ -606,7 +606,7 @@
           ]),
           O("You look like you.", 2, [
             T('minji', 'neutral', "...That's the worst review I've ever got. It's also the best one. Give me that back before I cry on the lens."),
-            N("She took the camera back and immediately turned it on Solar, out of habit, and then stopped, and lowered it, and just looked at her instead, for a full minute, with her whole face, like she was practising.")
+            N("She took the camera back and immediately turned it on Solar, out of habit, and then stopped, and lowered it, and just looked at her instead, for a full minute, with her whole face, like she was practicing.") // Dec 13 2026 (Kat's answers) (American spelling)
           ]))
       ]) ],
 
@@ -700,7 +700,7 @@
       T('minji', 'neutral', "Sit. You have to do it too. You're not allowed to look at me. You have to look at it."),
       C(O("(Sit. Look at the sea. Only the sea.)", 3, [
           N("She looked at the sea. It was harder than it should have been. It moved, and the light moved on it, and a gull came down and went up again, and her eyes kept wanting to go somewhere smaller, a boat, a buoy, Minji's hands, and she kept bringing them back, and the minute was very long and then it was over."),
-          T('minji', 'happy', "...Okay. That was a good one. I'm not going to remember it exactly. That's the bit I'm practising."),
+          T('minji', 'happy', "...Okay. That was a good one. I'm not going to remember it exactly. That's the bit I'm practicing."), // Dec 13 2026 (Kat's answers) (American spelling)
           R([ N("Then she took the cap off the lens, and turned the camera round, and didn't point it at the sea at all, and Solar said she wasn't allowed, that was the rule, and Minji said rules were for the sea, and kept filming, and leaned in over the camera until it was the only thing between them and then wasn't.") ],
             [ N("Then she took the cap off and filmed the same sea for one second, exactly one, and put the cap back on, and said that was so she'd know which day it was.") ])
         ]),
@@ -712,7 +712,7 @@
 
   add('mitsuru', 'hangouts', [
     [ N("The waiter on the café terrace had brought Mitsuru's usual before she'd sat down, the way he had every evening for three years, and she was looking at it as if it had said something rude."),
-      T('mitsuru', 'neutral', "I have ordered the same thing at this table since I was sixteen. I realised it today in a meeting. I'd like to order something else, and I find I don't know how."),
+      T('mitsuru', 'neutral', "I have ordered the same thing at this table since I was sixteen. I realized it today in a meeting. I'd like to order something else, and I find I don't know how."), // Dec 13 2026 (Kat's answers) (American spelling)
       T('mitsuru', 'neutral', "You're going to tell me what to have. Don't make it a joke. I'll know."),
       C(O("(Read her the whole menu. Let her choose.)", 3, [
           N("She read it all, top to bottom, the drinks and the cakes and the one sandwich nobody ordered, and Mitsuru listened with her chin on her hand as if it were a briefing, and stopped her twice to ask what things were, and in the end chose a hot chocolate with cream, which she said was a child's drink, and which she ordered anyway, from the waiter, out loud, with her face perfectly composed."),
@@ -726,10 +726,10 @@
 
   add('hanni', 'hangouts', [
     [ N("Hanni had the planner open to a fresh page and the pink pen uncapped, and at the top of the page she'd written *SOL* and underlined it twice, and under it there was nothing yet."),
-      T('hanni', 'neutral', "Quiz. I know everybody's order. I know everybody's shoe size, don't ask why. I realised on the stairs this morning I don't know your favourite anything. Not *here*. I knew it there. I want to know it here."),
-      T('hanni', 'happy', "Favourite food. Go. Don't think. If you think I'll know."),
+      T('hanni', 'neutral', "Quiz. I know everybody's order. I know everybody's shoe size, don't ask why. I realized on the stairs this morning I don't know your favorite anything. Not *here*. I knew it there. I want to know it here."), // Dec 13 2026 (Kat's answers) (American spelling)
+      T('hanni', 'happy', "Favorite food. Go. Don't think. If you think I'll know."), // Dec 13 2026 (Kat's answers) (American spelling)
       C(O("(Answer every question. Honestly. Fast.)", 3, [
-          N("She answered. Favourite food, colour, time of day, the song she'd never admit to, the smell she liked best, which was rain on hot pavement, which made Hanni stop writing and look up. Hanni wrote it all in a fast round hand, and at the bottom, without asking, she wrote *Haechan* next to *favourite person to annoy*, and Solar didn't correct her, and Hanni drew a little star next to it and didn't say anything, which was worse."),
+          N("She answered. Favorite food, color, time of day, the song she'd never admit to, the smell she liked best, which was rain on hot pavement, which made Hanni stop writing and look up. Hanni wrote it all in a fast round hand, and at the bottom, without asking, she wrote *Haechan* next to *favorite person to annoy*, and Solar didn't correct her, and Hanni drew a little star next to it and didn't say anything, which was worse."), // Dec 13 2026 (Kat's answers) (American spelling)
           T('hanni', 'happy', "Okay. You're on file. Now you have to do me. Fair's fair. I'll make it easy, the answer to everything's *cheesecake*.")
         ]),
         O("Do you even have a page for yourself in there?", 2, [

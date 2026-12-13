@@ -99,7 +99,7 @@
    Art comments added: CG eqx-mothers-table (rank 8), CG eqx-dont-turn-back (rank 9), CG eqx-own-hand (rank 10).
    [INVENTED — confirm] ranks 7–10: Mr. Kim couldn't drink after the tin; the stall's old woman pays him in gingko nuts;
      Kubo's mother's postcard; Mr. Kim stood for all three names; THE DRIVE HOME list (walnut-cake rest stop, Nana's
-     groomer); fifty-one shrine steps; the bad-fortune rack keeps her September knot; "Rice in the cooker" was her nightly
+     groomer); a hundred and twelve shrine steps; the bad-fortune rack keeps her September knot; "Rice in the cooker" was her nightly
      sticky note under the salt cellar; the camcorder tapes counted twentieth / twenty-first; the camcorder not showing the
      fourth knot; shared with the other parent files: the mothers' table (from 1/2) and the tale book.
    HOAX fences: the triangle stays open (Jungwon is "ours"; Mrs. Kim's verdict on Jihoon is a look, not a ruling); Nana is at
@@ -206,6 +206,7 @@
         { s: 'solar', f: 'serious', t: "The person you're waiting for, don't turn back for them." },
         { s: 'kim-mom', f: 'neutral', t: "Rubbish." },
         { n: "Her mother took it back. She folded it once, sharply, along its crease. And then, because the sign said you did this with a bad one, she tied it to the rack of strings by the stall where the bad fortunes went, among hundreds of others, white paper knots like moths, in a hard double knot, the way you tie something you never want to have to untie." },
+        { flag: 'eqx-kim-r1-fortune' }, // Dec 13 2026 (Kat's answers) (records that Solar saw the September fortune tied)
         { s: 'kim-mom', f: 'neutral', t: "I always go ahead. Twenty years. Your father's still parking. And I've never turned back for anyone in my life. I don't need a piece of paper to tell me." },
         { s: 'kim-dad', f: 'happy', t: "It's true. She doesn't. I have to catch her up. That's my whole marriage. Catching up." },
         { n: "Solar looked at the knot on the rack. It moved a little among the others in the warm air off the sea. She didn't know why she was looking at it. She made herself look at her mother instead." },
@@ -315,15 +316,15 @@
         { s: 'solar', f: 'neutral', t: "At home." },
         { s: 'kim-mom', f: 'neutral', t: "Then you need one here." },
         { n: "She made her sit on the top step. She sat beside her with her own planner, the one she'd come through with in her handbag, black, fat with receipts, and opened the cat one on Solar's knee to the current week and put the pen in her hand, the way she'd put a pen in Solar's hand at the kitchen table to sign a permission slip she'd already read twice." },
-        { s: 'kim-mom', f: 'neutral', t: "Tomorrow. Where are you." },
+        { s: 'kim-mom', f: 'neutral', t: "This week. Where are you." }, // Dec 13 2026 (Kat's answers) (rank 2 plays on a Wednesday or a Saturday)
         { s: 'solar', f: 'neutral', t: "School." },
         { s: 'kim-mom', f: 'neutral', t: "Write it down. And after school." },
         { s: 'solar', f: 'neutral', t: "The dorm. Probably. Or—" },
         { s: 'kim-mom', f: 'serious', t: "*Or.* Write down the *or*." },
-        { n: "So she wrote it down. Thursday. Friday. Her mother read over her shoulder, every word, the way she read the signs. And on Friday, when Solar's pen stopped at the evening and hovered, her mother put one finger on the page below it, on the bottom of the day, on the empty space after the last line." },
+        { n: "So she wrote it down. Day by day. Her mother read over her shoulder, every word, the way she read the signs. And on the last school day, when Solar's pen stopped at the evening and hovered, her mother put one finger on the page below it, on the bottom of the day, on the empty space after the last line." }, // Dec 13 2026 (Kat's answers) (weekday pin)
         { s: 'kim-mom', f: 'serious', t: "And at one in the morning. Where are you at one in the morning, Solar." },
         { n: "The pen stopped." },
-        { s: 'kim-mom', f: 'serious', t: "I walked up to that dormitory on Monday night. At half past twelve. I couldn't sleep. Your father was asleep. I put my coat on and I walked up the hill because I wanted to see your window, I wanted to see the light in it, that's all, I wasn't going to knock." },
+        { s: 'kim-mom', f: 'serious', t: "I walked up to that dormitory the other night. At half past twelve. I couldn't sleep. Your father was asleep. I put my coat on and I walked up the hill because I wanted to see your window, I wanted to see the light in it, that's all, I wasn't going to knock." }, // Dec 13 2026 (Kat's answers) (weekday pin)
         { s: 'kim-mom', f: 'serious', t: "And the town went red." },
         { s: 'kim-mom', f: 'neutral', t: "Everything. The streetlights went off and the sky went the color of the inside of your eyelids, and there were boxes standing in the road where people had been, tall black boxes, and the door of that dormitory was locked, and every light in it was off, and you weren't in it. None of you were in it. I stood on the step in the red and knocked and nobody came." },
         { s: 'kim-mom', f: 'neutral', t: "So I'm asking you. Once. Where are you at one in the morning." },
@@ -407,7 +408,7 @@
         { s: 'kim-dad', f: 'happy', t: "*Look* at that. Look at that. Great blessing." },
         { s: 'kim-mom', f: 'neutral', t: "Delete it." },
         { s: 'kim-dad', f: 'happy', t: "I will never delete it. I'll get it printed. I'll put it on the fridge at the boarding house." },
-        { n: "Her mother took the cat planner off Solar's knee. She opened it to the twenty-third, a week ahead, a Thursday, and took the pen, and wrote in it herself, in her own blunt square hand, pressing hard, in the format of every line above it." },
+        { n: "Her mother took the cat planner off Solar's knee. She opened it to the twenty-third, the Thursday, and took the pen, and wrote in it herself, in her own blunt square hand, pressing hard, in the format of every line above it." }, // Dec 13 2026 (Kat's answers) (on 9/22 the twenty-third is tomorrow)
         { cg: null },
         { n: "*Thurs. 23. Moon. Park. Home by 9. I'll check.*" },
         { n: "She gave the planner back. She closed Solar's fingers round it." },
@@ -510,6 +511,7 @@
         { n: "Halfway along. At the front, at eye height, on its own hook. New; the wood was pale, the string still white, not yet gone gray in the weather like the others. Facing out." },
         { n: "Korean. Black marker. A blunt square hand, pressed so hard into the soft wood that the letters had sunk." },
         { n: "*Rice in the cooker. Don't wait up. — Mom*" },
+        { flag: 'eqx-kim-ema-seen' }, // Dec 13 2026 (Kat's answers) (records that Solar found the plaque in rank 3)
         { n: "Solar stood very still with the lantern in her hand." },
         { n: "She knew it. She'd read it before, on the other side of the world, on a sticky note on a steel door. On a Saturday night in June in the Well, at a door that was the Kims' front door, with the doorbell lit, she'd read it on a yellow square of paper stuck at eye height, and two boys behind her had both known that kitchen. She'd read it a hundred times on the real one at home. Her mother wrote it on every note she ever left, word for word, so often it had stopped being words." },
         { n: "The wood was pale. The marker hadn't faded. It hadn't rained since Tuesday." },
@@ -667,16 +669,23 @@
           { n: "She'd turned it to the wall herself. Somebody had turned it back. *Rice in the cooker. Don't wait up. — Mom.* The wood still pale. The string still white. Every other plaque on the rack gone a shade grayer in the rain, and that one exactly as new as the night she'd found it." }, // Dec 13 2026 (review) (the gap since rank 3 varies)
           { n: "Her father was writing the stamp amount on the back of his hand so he'd remember. She reached past him and turned it to the wall again. It was warm. She wiped her hand on her coat, and then again, and didn't tell him." }
         ], else: [
-          { n: "She looked along the rack before she could stop herself. Halfway, at eye height. It was still there, facing out, *Rice in the cooker. Don't wait up. — Mom.*, the wood still pale and the string still white when every plaque round it had gone a shade grayer in the rain." },
-          { n: "And beside it, on the next hook, a second one. Newer. The same hand, pressed so hard into the soft wood that the letters had sunk." },
-          { n: "*Don't wait up.*" },
-          { n: "Only that." },
-          { ifFlag: 'eqx-kim-ema-shown', then: [
-            { n: "Her father saw it. He'd been watching her face, and he followed it along the rack the way he followed her mother's in a crowd, and he saw it, and stood very still with the letter in his hand." },
-            { s: 'kim-dad', f: 'neutral', t: "...I wait up. Whoever's writing it. I've always waited up. That's mine; she doesn't get to say." },
-            { n: "He didn't touch it. He turned his back on it, which she'd never seen him do to anything of her mother's, and walked her to the steps." }
+          { ifFlag: 'eqx-kim-ema-seen', then: [ // Dec 13 2026 (Kat's answers) (only if she found the plaque in rank 3; a late rank 3 never showed it)
+            { n: "She looked along the rack before she could stop herself. Halfway, at eye height. It was still there, facing out, *Rice in the cooker. Don't wait up. — Mom.*, the wood still pale and the string still white when every plaque round it had gone a shade grayer in the rain." },
+            { n: "And beside it, on the next hook, a second one. Newer. The same hand, pressed so hard into the soft wood that the letters had sunk." },
+            { n: "*Don't wait up.*" },
+            { n: "Only that." },
+            { ifFlag: 'eqx-kim-ema-shown', then: [
+              { n: "Her father saw it. He'd been watching her face, and he followed it along the rack the way he followed her mother's in a crowd, and he saw it, and stood very still with the letter in his hand." },
+              { s: 'kim-dad', f: 'neutral', t: "...I wait up. Whoever's writing it. I've always waited up. That's mine; she doesn't get to say." },
+              { n: "He didn't touch it. He turned his back on it, which she'd never seen him do to anything of her mother's, and walked her to the steps." }
+            ], else: [
+              { n: "Her father was writing the stamp amount on the back of his hand so he'd remember. He didn't look up. Solar stood between him and the rack until he'd finished, and then walked him to the steps, on that side of him, all the way." }
+            ] }
           ], else: [
-            { n: "Her father was writing the stamp amount on the back of his hand so he'd remember. He didn't look up. Solar stood between him and the rack until he'd finished, and then walked him to the steps, on that side of him, all the way." }
+            { n: "She looked along the rack because the lantern was there, and her eyes went where its light went. Halfway, at eye height, on its own hook, facing out, one plaque newer than all the others, the wood still pale and the string still white when every plaque round it had gone a shade grayer in the rain." },
+            { n: "Korean. Black marker. A blunt square hand, pressed so hard into the soft wood that the letters had sunk." },
+            { n: "*Rice in the cooker. Don't wait up. — Mom*" },
+            { n: "She knew the hand. She knew the words; she'd read them on a yellow square of paper on a steel door in the red, and on a kitchen table on the other side of the world, under a salt cellar, every night of a whole year. Her father was writing the stamp amount on the back of his hand so he'd remember. He didn't look up. Solar stood between him and the rack until he'd finished, and then walked him to the steps, on that side of him, all the way." }
           ] }
         ] }
       ] },
@@ -743,7 +752,7 @@
         { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-amulet-stall', music: 'eerie', soft: true },
         { n: "On the way down he stopped at the fortune box. He always stopped now. He shook it like a can of paint and asked the old woman at the stall for the drawer, and she gave him the slip without looking, as if she already knew which one." },
         { n: "*Great blessing. Health: good. Lost things: will be found. The person you're waiting for: will come.*" },
-        { n: "Number twenty-seven. He'd had twenty-seven in September, the first time he ever drew one. He'd had it, he told her now, every week since. She looked at the old woman wrapped in her rags by the gingko pan, and the old woman looked back at her with no expression at all, and went on stirring." }, // Dec 13 2026 (review) (the rank-1 fortune on the step is on the live branch only)
+        { n: "Number twenty-seven. He'd had twenty-seven the first time he ever drew one. He'd had it, he told her now, every week since. She looked at the old woman wrapped in her rags by the gingko pan, and the old woman looked back at her with no expression at all, and went on stirring." }, // Dec 13 2026 (review) (the rank-1 fortune on the step is on the live branch only) // Dec 13 2026 (Kat's answers) (rank 1 can be October)
         { s: 'kim-dad', f: 'happy', t: "*Lost things: will be found.* You see? It was right. It was right every time. It's very accurate, this shrine." },
         { s: 'kim-dad', f: 'neutral', t: "...I'm going to stop drawing them now. She's found. I don't want to know what it says when I've got nothing left to wait for." },
         { n: "He tied it to the rack anyway, though the sign said you only tied the bad ones, in a double knot, the way she tied things, and walked Solar down the steps one at a time with her arm through his, and at the bottom didn't look back up the path for anyone. For the first time since September he didn't look back." }
@@ -806,7 +815,7 @@
         { s: 'kim-dad', f: 'happy', t: "Read it. Read it to me." },
         { n: "She unfolded it. *Great blessing. Health: good. Lost things: will be found. The person you're waiting for: will come.*" },
         { n: "Number twenty-seven." },
-        { n: "He'd had twenty-seven in September, the first time he ever drew one; he said so again now, delighted, *great blessing, I've never had a great blessing in my life*. He'd had it again in October, he'd told her; and again last week, and the week before. Five times. She looked at the old woman at the drawers, wrapped in her rags by the gingko pan, and the old woman looked back at her with no expression at all, and went on stirring." }, // Dec 13 2026 (review) (the rank-1 fortune on the step is on the live branch only)
+        { n: "He'd had twenty-seven the first time he ever drew one; he said so again now, delighted, *great blessing, I've never had a great blessing in my life*. He'd had it again in October, he'd told her; and again last week, and the week before. Five times. She looked at the old woman at the drawers, wrapped in her rags by the gingko pan, and the old woman looked back at her with no expression at all, and went on stirring." }, // Dec 13 2026 (review) (the rank-1 fortune on the step is on the live branch only) // Dec 13 2026 (Kat's answers) (rank 1 can be October)
         { s: 'kim-dad', f: 'happy', t: "Twenty-seven again! It's very accurate, this shrine. It knows what I'm waiting for." },
         { n: "He tied it to the rack anyway, though the sign said you only tied the bad ones. He said she'd want it tied properly. Then he put both slippers inside his fleece, against his chest, one on each side, and zipped the fleece up over them, and walked Solar down the steps with his arms folded over the two soft shapes the way you'd carry something asleep." },
         { s: 'kim-dad', f: 'neutral', t: "Monday. She'll be cold. She hates being cold more than anything. More than me being late." }
@@ -1134,7 +1143,7 @@
           { n: "Then her mother put her head down and wrote. Not the words; she had the words. Stage directions, in Japanese, in pencil, squeezed into the half page like a recipe: *chin down. slower than you think. the 'only' too long. you're tired of waiting. you've eaten already and you're still hungry.*" },
           { s: 'kim-mom', f: 'neutral', t: "Again." },
           { n: "Solar did it again. Her mother crossed out *slower than you think* and wrote *slower than that.*" },
-          { s: 'kim-mom', f: 'neutral', t: "I'll practise. In the bath. Mrs. Lee from Incheon will hear me through the wall and think it's come back. ...I'll warn her first." }
+          { s: 'kim-mom', f: 'neutral', t: "I'll practice. In the bath. Mrs. Lee from Incheon will hear me through the wall and think it's come back. ...I'll warn her first." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] },
         { t: "Leave the voice out, Mom. The end doesn't need it. Just the rope.", notes: 2, flag: 'eqx-kimmom-voice-none', then: [
           { n: "Her mother looked at the blank half page for a long time." },
@@ -1181,12 +1190,12 @@
         { n: "Her father had a chocolate box in the inside pocket of his fleece. Solar could see the corner of it. There was one left in it, she knew; he'd been not-eating the last one since the fourteenth. He'd cried at the dining table when the mothers gave them out. He'd cried so hard Jaesang had had to pass him a napkin." }
       ] },
       { n: "He was reading the signs again. The same ones; he knew them by heart now and read them anyway, out loud under his breath, the way some people pray. When he got to the end of the rules for the fortunes he stopped in front of the drawers and didn't draw one." },
-      { s: 'kim-dad', f: 'neutral', t: "I haven't drawn one since November. Twenty-seven, five times. *The person you're waiting for: will come.* And she came. I'm not pushing my luck with a shrine. It's been very decent to me." },
+      { s: 'kim-dad', f: 'neutral', t: "I haven't drawn one since November. Twenty-seven, every time. *The person you're waiting for: will come.* And she came. I'm not pushing my luck with a shrine. It's been very decent to me." }, // Dec 13 2026 (Kat's answers) (five times fits only one rank-5 branch)
       { n: "He took his phone out. The cheap one from the Group, with the crack across the corner. He opened something and held it out to her: a note, in Korean, a long one, a list. *THE DRIVE HOME.* The rest stop on the expressway with the walnut cakes. Nana's groomer on the Friday. Petrol. The car wash with the tag. Her mother's sister on the Sunday, if there was a Sunday. *Solar: back seat, left side (radio).*" },
       { s: 'kim-dad', f: 'neutral', t: "I've been planning it since September. Every night on the third floor, while Jaesang snores. I've changed the rest stop four times. I've timed the walnut cakes." },
       { s: 'kim-dad', f: 'neutral', t: "Do you know how I married your mother?" },
       { s: 'solar', f: 'neutral', t: "In a parking lot. At the lake. In 1991." },
-      { s: 'kim-dad', f: 'happy', t: "In a parking lot at the lake in 1991. I asked her would she get in my car. That's all. Would she get in. I'd been practising for a week; I had a speech. I said the first line and she was already opening the door." },
+      { s: 'kim-dad', f: 'happy', t: "In a parking lot at the lake in 1991. I asked her would she get in my car. That's all. Would she get in. I'd been practicing for a week; I had a speech. I said the first line and she was already opening the door." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'kim-dad', f: 'neutral', t: "Twenty years she's let me think I asked her and she said yes. She didn't say anything. She picked it. Before I'd finished. I asked one question in my whole life, Solar-ya, and it was the wrong way round, and it didn't matter." },
       { n: "He looked at the list on the phone for a long time. Then he pressed something, and a little box came up asking if he was sure, and he pressed something else, and the list was gone." },
       { s: 'kim-dad', f: 'neutral', t: "I'll plan it when somebody's in the car. I'm very fast at planning. I'll do it at the first red light." },
@@ -1194,7 +1203,11 @@
       { n: "He put the phone away. His hands, empty, didn't know what to do; they went into the fleece pockets, and one of them found the chocolate box, and stayed there." },
       { place: 'Naganaki Shrine · The Rack', time: 'Evening', bg: 'eqx-ema-rack-night', music: 'tender', soft: true },
       { n: "Her mother was at the rack of strings. Not the plaques: the other one, by the stall, the frame of wires where the bad fortunes went, hundreds of white paper knots like moths in rows, gray with a winter of weather, some of them so old they'd gone soft as cloth and lost their shape." },
-      { n: "She was looking for one. Solar knew which before she found it. September. The first evening. *The person you're waiting for: don't turn back for them.* Her mother had said *rubbish* and folded it sharp and tied it in a hard double knot, the way you tie a thing you never want to have to untie." },
+      { ifFlag: 'eqx-kim-r1-fortune', then: [ // Dec 13 2026 (Kat's answers) (Solar saw the fortune tied only in rank 1's live version)
+  { n: "She was looking for one. Solar knew which before she found it. September. The first evening. *The person you're waiting for: don't turn back for them.* Her mother had said *rubbish* and folded it sharp and tied it in a hard double knot, the way you tie a thing you never want to have to untie." },
+      ], else: [
+        { n: "She was looking for one. Solar didn't know which, and then her mother told her, without turning round: September, before the bridge, an evening Solar hadn't been there for, a hundred yen from the box by the stall. *Small blessing. The person you're waiting for: don't turn back for them.* She'd said *rubbish* to the old woman and folded it sharp and tied it in a hard double knot, the way you tie a thing you never want to have to untie." }
+      ] },
       { n: "She found it. Third wire from the top, toward the end, between a knot gone brown and a knot with a ladybird's wing stuck in it. Five months of rain and frost and sea wind. It had held." },
       { s: 'kim-mom', f: 'neutral', t: "...There. I knew where. I always know where I put things." },
       { n: "She began to untie it." },
@@ -1213,7 +1226,11 @@
       ] },
       { n: "She unfolded it. The paper cracked along its creases. The print had run a little in the wet and dried, but it was all there." },
       { s: 'kim-mom', f: 'neutral', t: "*The person you're waiting for: don't turn back for them.*" },
-      { s: 'kim-mom', f: 'neutral', t: "I said rubbish. In September. On that step. I said I always go ahead and I've never turned back for anyone in my life." },
+      { ifFlag: 'eqx-kim-r1-fortune', then: [ // Dec 13 2026 (Kat's answers) (Solar heard it on the step only in rank 1's live version)
+  { s: 'kim-mom', f: 'neutral', t: "I said rubbish. In September. On that step. I said I always go ahead and I've never turned back for anyone in my life." },
+      ], else: [
+        { s: 'kim-mom', f: 'neutral', t: "I said rubbish. In September. Out loud, to that old woman, and she didn't even look up. I said I always go ahead and I've never turned back for anyone in my life." }
+      ] },
       { s: 'kim-mom', f: 'neutral', t: "And then I waited on a bridge because a voice asked me nicely. And I've been turning back for you on every step of this hill since November. Every step. I can feel my neck doing it." },
       { s: 'kim-mom', f: 'serious', t: "It isn't rubbish. It's the only thing anybody's told me straight all year." },
       { n: "She folded it once along its old crease and put it in her planner, the fat black one, between two pages in March she hadn't written anything on. *That's where things go.* Solar didn't need her to say it." },
@@ -1234,7 +1251,7 @@
       { s: 'kim-mom', f: 'neutral', t: "You go down first." },
       { s: 'kim-mom', f: 'neutral', t: "I'm not following you. I'll come when I come. I'll go past you at the bottom like I always do, and you'll be annoyed, and your father will still be parking." },
       { n: "Her father was halfway down already, ten steps below, turned round, with the camcorder up and its little red light on. He didn't say anything. He was the man at the back of the photo." },
-      { n: "The steps went down from Solar's feet into the dark between the lanterns. Fifty-one of them. She had never once in her life gone down a flight of steps in front of her mother." },
+      { n: "The steps went down from Solar's feet into the dark between the lanterns. A hundred and twelve of them. She had never once in her life gone down a flight of steps in front of her mother." }, // Dec 13 2026 (Kat's answers) (Naganaki Shrine has 112 steps everywhere)
       { choose: [
         { t: "(Go down. Don't turn round.)", notes: 3, flag: 'eqx-kim-down-alone', then: [
           { n: "She went down. One step, and the next, and the next, past her father and his red light, into the dark between two lanterns where the cold came up off the stone, with her back to the top of the hill and everything on it." },
@@ -1300,7 +1317,7 @@
       { n: "Her mother went to the stall. She bought a plaque from the old woman, a little wooden house with a horse on it, five hundred yen, and borrowed the marker on its string, and took it to the writing shelf, and stood there with her back to the stall's wall and the plaque flat on the shelf under her bare hand." },
       { n: "She wrote. Slowly. Solar watched the marker go, square and blunt, pressing hard, so hard the soft wood took the letters in." },
       { n: "*Rice in the cooker. Don't wait up. — Mom*" },
-      { n: "Her own hand. Her own words, the ones she'd left on the kitchen table on a sticky note every night of Solar's last year of school in that life, under the salt cellar, where she knew Solar would put down her keys. The ones something had written on a plaque on this rack in October, in her hand, when she was underneath." },
+      { n: "Her own hand. Her own words, the ones she'd left on the kitchen table on a sticky note every night of Solar's last year of school in that life, under the salt cellar, where she knew Solar would put down her keys. The ones something had written on a plaque on this rack in the autumn, in her hand, when she was underneath." }, // Dec 13 2026 (Kat's answers) (rank 3 can be November)
       { s: 'kim-mom', f: 'neutral', t: "There. That's the one I wrote." },
       { ifFlag: 'eqx-kim-ema-kept', then: [
         { s: 'kim-mom', f: 'neutral', t: "You've got the other one. In your drawer. Under your socks. You look at it every morning; I hear the drawer. I'm your mother." },

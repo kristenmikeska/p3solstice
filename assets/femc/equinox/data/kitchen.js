@@ -100,12 +100,12 @@
       "The kitchen light was on, and somebody inside it was counting out loud, under their breath, steadily, in the low voice of a man timing something.",
       [
         { n: "Akihiko stood over a pan of boiling eggs with a stopwatch in one hand and his other hand flat on the counter, in a sleeveless shirt, watching the water like it might try something. Ten eggs. He was boiling ten eggs at eleven at night." },
-        { s: 'akihiko', f: 'neutral', t: "For the run. Six minutes forty. Any longer and the yolk goes grey. Shinji used to say grey yolk was a moral failing." },
+        { s: 'akihiko', f: 'neutral', t: "For the run. Six minutes forty. Any longer and the yolk goes gray. Shinji used to say gray yolk was a moral failing." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'akihiko', f: 'serious', t: "I can't sleep before the clock stops anyway. I lie there and wait for it. So I boil eggs." },
         { choose: [
           { t: "(Take the stopwatch and call the time for him.)", notes: 1, then: [
             { n: "He let her. She called six forty and he had them out and into the cold water in one move, quick, neat, the move of a man who'd done this a thousand mornings, and then he peeled one and handed it to her, still warm, perfect." },
-            { s: 'akihiko', f: 'happy', t: "See? Not grey. You've got a good clock in you." }
+            { s: 'akihiko', f: 'happy', t: "See? Not gray. You've got a good clock in you." } // Dec 13 2026 (Kat's answers) (American spelling)
           ] },
           { t: "You could just lie there with someone.", then: [
             { s: 'akihiko', f: 'flustered', t: "That's— I— the eggs would boil over." },
@@ -208,7 +208,7 @@
     base('eqx-up-hyein-hem', '7/1', '9/15', { bg: DR, place: 'Iwatodai Dorm · Dining Room', scene: door(
       "The dining room light was on at half eleven, and a radio very low, and the small sharp sound of scissors.",
       [
-        { n: "Hyein had colonised the whole end of the dining table: a pincushion shaped like a tomato, chalk, a tape measure, a pile of somebody's school trousers with the hems let down. She said the light in here was better than in her room. It was the same light. She just didn't like her room at this hour." },
+        { n: "Hyein had colonized the whole end of the dining table: a pincushion shaped like a tomato, chalk, a tape measure, a pile of somebody's school trousers with the hems let down. She said the light in here was better than in her room. It was the same light. She just didn't like her room at this hour." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'hyein', f: 'happy', t: "Junpei's. All of them. He keeps putting his heel through them. I said I'd do them if he stopped telling people I'm his seamstress. He said *tailor.* That's worse." },
         { s: 'hyein', f: 'neutral', t: "Hold this? Just pinch it. There. Don't move." },
         { choose: [
@@ -268,7 +268,7 @@
     base('eqx-up-aigis-watch', '8/1', '11/21', { noFlags: ['dead.aigis'], scene: door(
       "The kitchen light was on and there was no sound at all, which in this house meant Aigis.",
       [
-        { n: "She was sitting at the kitchen table in the exact centre of her chair with a cup of green tea in front of her, both hands round it. She did not drink tea. She sat facing the back door." },
+        { n: "She was sitting at the kitchen table in the exact center of her chair with a cup of green tea in front of her, both hands round it. She did not drink tea. She sat facing the back door." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'aigis', f: 'neutral', t: "I am on watch. Hanni's rota has me on Tuesdays. I have assigned myself the other nights also. Nobody has objected, as nobody is awake to object." },
         { s: 'aigis', f: 'serious', t: "The tea is for my hands. I have read that people warm their hands on cups at night. I cannot feel it. I wanted to know what the shape of it was." },
         { choose: [
@@ -287,7 +287,7 @@
     base('eqx-up-ken-milk', '8/17', '10/31', { scene: door(
       "The microwave beeped three times in the kitchen, very quietly, the way you'd make it beep if you'd taped a bit of cloth over the speaker.",
       [
-        { n: "Ken was standing on a chair to reach the honey on the top shelf, in his pyjamas, with a mug of warm milk going cold on the counter and Koromaru sitting directly underneath the chair as a precaution." },
+        { n: "Ken was standing on a chair to reach the honey on the top shelf, in his pajamas, with a mug of warm milk going cold on the counter and Koromaru sitting directly underneath the chair as a precaution." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'ken', f: 'flustered', t: "I'm not— this isn't because I'm scared. I'm in sixth grade. I just woke up and then I couldn't stop thinking about the gate fire." },
         { s: 'ken', f: 'sad', t: "Do you think they found it? Mom and... everybody? It was a small fire. I keep thinking it should've been bigger." },
         { choose: [
@@ -296,7 +296,7 @@
             { n: "He climbed down with the honey and put too much in, and drank it at the table with his feet not quite reaching the floor, and Koromaru put his chin on Ken's knee until the mug was empty." }
           ] },
           { t: "(Get your own mug and sit with him till he's sleepy.)", then: [
-            { n: "They drank warm milk with honey in it at the kitchen table at half eleven and talked about nothing, baseball and the cafeteria and whether Koromaru dreamed in colour, until Ken's eyes started to close in the middle of his own sentences." }
+            { n: "They drank warm milk with honey in it at the kitchen table at half eleven and talked about nothing, baseball and the cafeteria and whether Koromaru dreamed in color, until Ken's eyes started to close in the middle of his own sentences." } // Dec 13 2026 (Kat's answers) (American spelling)
           ] }
         ] }
       ]) })
@@ -365,7 +365,8 @@
   ]);
 
   add('fuuka-chenle', [
-    base('eqx-up-navigators', '7/20', '9/22', { when: 'tartarus', scene: door(
+    base('eqx-up-navigators', '7/26', '9/22', { // Dec 13 2026 (Kat's answers) (Chenle navigates from 7/26, the Third Hill)
+      when: 'tartarus', scene: door(
       "Two laptop fans going in the kitchen at once, after a night in the Well, and two voices disagreeing very politely.",
       [
         { n: "Fuuka and Chenle had the kitchen table covered in printouts of tonight's floors: Fuuka's careful circles, Chenle's arrows, none of them agreeing about where the stairs had been. Chenle was supposed to have gone back to the guesthouse an hour ago." },

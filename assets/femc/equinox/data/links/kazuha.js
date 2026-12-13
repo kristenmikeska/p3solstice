@@ -28,7 +28,7 @@
    street): Kazuha has learned the house's walks in the dark upstairs hall (Mrs. Oka: never heard, tabi); since 9/24 a new
    walk in the kitchen at night, heel first, three laps of the long table then the tap: Solji's three-lap walk (the worn
    mother). Choice: don't go down (eqx-kazuha-stay-up) / tell the fathers? (reads eqx-empty-chair) / take her hand (Solar's
-   hand goes cold). Lives with asks.kazuha (yes = "we" for everything; choose = practising "mine"; no = on purpose). ifBefore
+   hand goes cold). Lives with asks.kazuha (yes = "we" for everything; choose = practicing "mine"; no = on purpose). ifBefore // Dec 13 2026 (Kat's answers) (American spelling)
    10/28: pickles at Mrs. Arai's (the son's place set, bowl upside down; Mrs. Oka has invited her to winter "in a lovely
    room"; she asks Kazuha to ask for her): eqx-kazuha-arai-home (stay home) / let Kazuha answer / eqx-kazuha-arai-hers
    (the winter is yours); "goodnight, Grandma"; the son's chair pulled out in the lit window. Else (played late): the house
@@ -96,7 +96,7 @@
   cast: { arai: 'Mrs. Arai', fuuka: 'Fuuka', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', eunchae: 'Eunchae', akihiko: 'Akihiko' },
   home: { area: 'shrine', spot: 'Flat Stones', slot: 'after', days: [0, 2, 4, 6],
           hint: 'After school on Tuesdays, Thursdays and Saturdays, and daytime on Sundays, stretching on the flat stones at Naganaki Shrine.' },
-  approach: "On the flat stones behind Naganaki's offering hall a girl in practice clothes is holding one leg up beside her ear as if it weighs nothing, perfectly still in the heat, and the shrine's cat is sitting a meter away watching her with the respect of one professional for another.",
+  approach: "On the flat stones behind Naganaki's offering hall Kazuha, in her practice clothes, is holding one leg up beside her ear as if it weighs nothing, perfectly still in the heat, and the shrine's cat is sitting a meter away watching her with the respect of one professional for another.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '6/29', title: '1: three floors', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-naganaki-flat-stones' },
@@ -204,7 +204,7 @@
       { s: 'kazuha', f: 'neutral', t: "My feet. They're very quiet. They've been very quiet for a week." },
       { n: "Solar sat on the step at the end of the row, where the shade was deepest, and waited. It took a long time. A crow walked along the offering hall's roof gutter and looked down at them both and walked away again. Kazuha lifted her right heel a centimeter off the stone, and put it down, and lifted the left, and put it down, and then let out a breath that had been in her a while." },
       { s: 'kazuha', f: 'neutral', t: "...They agree. Both of them. They've agreed since the twenty-seventh." },
-      { s: 'kazuha', f: 'neutral', t: "In June I told you. My left foot wakes up on a barre, my right foot is late for school in Seoul. Every morning, an argument. I came here and made them be on stone." },
+      { s: 'kazuha', f: 'neutral', t: "The first day, I told you. My left foot wakes up on a barre, my right foot is late for school in Seoul. Every morning, an argument. I came here and made them be on stone." }, // Dec 13 2026 (Kat's answers) (rank 1 can play in July)
       { s: 'kazuha', f: 'neutral', t: "Now they wake up and they know the tatami in the big room. And the boards on the veranda. And these stones. That's all. They don't argue. They don't remember there was anything to argue about." },
       { n: "She said it in the calm voice she said everything in, the one she'd have used for the weather, and the calm was so complete that it took Solar a second to hear the floor go out of it." },
       { choose: [
@@ -319,7 +319,7 @@
         { s: 'kazuha', f: 'neutral', t: "...These aren't for the moon. These are for the front hall. For the step. Where the shoes are." },
         { n: "Solar's arms tightened on the grass before she knew they had. The three pairs in the genkan. The heels and the embroidered slippers and the flat black shoes, in a row on the cold stone, toes to the door, where nobody had moved them since the morning of the twenty-fourth, and everyone who came in took off their own shoes at the far end of the step so they wouldn't touch." },
         { s: 'kazuha', f: 'neutral', t: "Grandmother says, susuki looks like rice in the field. You put out something that looks like what you're hoping for. So the gods see it and think, ah, they're expecting a harvest. Better bring one." },
-        { s: 'kazuha', f: 'neutral', t: "I bow to the shoes when I go out. Every time. Like the hook in the hall, in June. I don't know who taught me that. I think the house did." }
+        { s: 'kazuha', f: 'neutral', t: "I bow to the shoes when I go out. Every time. Like the hook in the hall, that first night. I don't know who taught me that. I think the house did." } // Dec 13 2026 (Kat's answers) (rank 1 can play in July)
       ], else: [
         { s: 'kazuha', f: 'neutral', t: "Susuki. For the moon. Oka-san's moon-viewing, on the twenty-third. She said, who'll get the grass, girls, and I said me before anyone else could say anything." },
         { s: 'kazuha', f: 'neutral', t: "My grandmother puts them out every year. In a vase, by the window, with dango. She says susuki looks like rice in the field. You put out something that looks like what you're hoping for, so the gods see it and think, ah, they're expecting a harvest. Better bring one." },
@@ -362,7 +362,7 @@
           { s: 'kazuha', f: 'neutral', t: "That's unkind of you, Solar-ssi. Thank you. I'll be angry later. Now I'll sort the grass." }
         ] },
         { t: "Tie them. Tight. The middle's yours here.", notes: 3, tally: { cakes: 1, 'asks.kazuha': 'yes' }, then: [
-          { n: "Kazuha's face did the wide thing, the whole-face smile that made her look twelve, and her shoulders came all the way down, the way they had in June, as if a heavy coat had been lifted off them by someone kind." },
+          { n: "Kazuha's face did the wide thing, the whole-face smile that made her look twelve, and her shoulders came all the way down, the way they had on the stones that first day, as if a heavy coat had been lifted off them by someone kind." }, // Dec 13 2026 (Kat's answers) (rank 1 can play in July)
           { s: 'kazuha', f: 'happy', t: "Yes. Good. Then I've decided. Not my mouth. All of me. Feet too." },
           { s: 'kazuha', f: 'happy', t: "I'll tell the others tonight. Not that you said. That I decided. Chaewon will count us. Five. She'll be so pleased it comes out the same every time." },
           { n: "She gathered the five stalks into one bundle and wound a stalk round them twice and tied it, firmly, and held it up against the amber light, and the cat on the fourth stone looked at it with its ears very flat, and got up, and went away into the trees, and didn't come back while they were there." }
@@ -447,7 +447,7 @@
         { s: 'kazuha', f: 'neutral', t: "Since then I say *we* for everything. We're tired. We'd like the window. We don't like carrots. Yunjin says I sound like a queen. I don't mind. It's very restful, being *we*." }
       ], else: [
         { ifChoice: { 'asks.kazuha': 'choose' }, then: [
-          { s: 'kazuha', f: 'neutral', t: "I've been practising the word. *Mine.* Small things first. This stone is mine today. The window side of the futon. The last pickle. Chaewon looked at me as if I'd grown a second head." },
+          { s: 'kazuha', f: 'neutral', t: "I've been practicing the word. *Mine.* Small things first. This stone is mine today. The window side of the futon. The last pickle. Chaewon looked at me as if I'd grown a second head." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { s: 'kazuha', f: 'neutral', t: "It's harder than it sounds. In the house, when you say *mine*, Oka-san smiles and says *of course it is, dear*, and then it feels like hers again. I don't know how she does that." }
         ], else: [
           { s: 'kazuha', f: 'neutral', t: "I've been doing things on purpose. Like you said. I put my shoes on the left foot first on purpose. I sit next to Sakura on purpose. It's very tiring. It's like dancing with the count out loud." },
@@ -744,8 +744,12 @@
           { s: 'kazuha', f: 'neutral', t: "On purpose. If it's down there I'll have to go and get it on purpose. Nothing about it will happen by itself. I think that's the only way anything's going to be mine again." }
         ] }
       ] },
-      { n: "They went down the shrine steps together with the maple in Kazuha's arms against her coat, its one leaf trembling. At the bottom of the steps the street ran under a row of bare cherry trees toward the river, and Kazuha stopped at the first of them, and stood." },
-      { n: "Solar went round her. To the tree side. She walked under the bare branches with her bare head, and Kazuha walked in the road beside her, close, step for step, heel and then the ball of the foot and then the little pause, loud on the tarmac, on purpose; and every time a twig moved in the wind above Solar's head Kazuha's eyes went to it, and came back, and she didn't say anything, and neither did Solar, all the way to the corner, where they'd have to decide which way was home." }
+      { ifEvent: 'eqx-persimmon', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can end before eqx-persimmon: the tree side only after it)
+        { n: "They went down the shrine steps together with the maple in Kazuha's arms against her coat, its one leaf trembling. At the bottom of the steps the street ran under a row of bare cherry trees toward the river, and Kazuha stopped at the first of them, and stood." },
+        { n: "Solar went round her. To the tree side. She walked under the bare branches with her bare head, and Kazuha walked in the road beside her, close, step for step, heel and then the ball of the foot and then the little pause, loud on the tarmac, on purpose; and every time a twig moved in the wind above Solar's head Kazuha's eyes went to it, and came back, and she didn't say anything, and neither did Solar, all the way to the corner, where they'd have to decide which way was home." }
+      ], else: [
+        { n: "They went down the shrine steps together with the maple in Kazuha's arms against her coat, its one leaf trembling, and along the street under the row of bare cherry trees toward the river, side by side, and Kazuha walked the way she walked now, heel and then the ball of the foot and then the little pause, loud on the tarmac, on purpose, all the way to the corner." } // Dec 13 2026 (Kat's answers) (before 12/9 she has no fear of trees yet)
+      ] }
     ] },
     { after: '12/14', title: '7: the empty place', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
       { bg: 'naganaki-shrine-winter' },
@@ -810,7 +814,7 @@
           { s: 'kazuha', f: 'neutral', t: "...Oh. That's me. That was me who does that." }
         ] },
         { t: "Kazuha. Whose count is it?", notes: 3, flag: 'eqx-kazuha-floor-count', then: [
-          { n: "Kazuha stopped with one boot raised. She stood there on one leg, perfectly balanced, on the honey wood, the way she'd stood on the flat stones in the heat in June with the cat watching." },
+          { n: "Kazuha stopped with one boot raised. She stood there on one leg, perfectly balanced, on the honey wood, the way she'd stood on the flat stones in the summer heat with the cat watching." }, // Dec 13 2026 (Kat's answers) (rank 1 can play in July)
           { s: 'kazuha', f: 'neutral', t: "...Hers. It's always been hers. *Five, six, seven, eight.* I've never once in my life started on my own count." }
         ] },
         { t: "(Go to the barre. Put your hand on it. Go down, slowly, the way she taught you.)", notes: 3, ifFlag: 'eqx-kazuha-barre', flag: 'eqx-kazuha-floor-barre', then: [
@@ -893,7 +897,7 @@
         { s: 'kazuha', f: 'neutral', t: "...You know who I remember? From the studio in Osaka? Not the teachers who were famous. Not the ones who came once and said something clever. The ones who came every day. The ones who stood in the corner by the radiator on Tuesdays and Thursdays when it was raining and nobody else came. I remember their hands. Where they'd put them on your back." },
         { s: 'kazuha', f: 'neutral', t: "The body remembers who was in the room. Not who said they would be. Who was." },
         { n: "She said it to the snow, lightly, the way she said her grandmother's things, as if it were only a thing she'd noticed about bodies. Then she looked sideways at Solar in first position on the second stone, and looked away." },
-        { s: 'kazuha', f: 'neutral', t: "So come on Thursday. And Saturday. I'm doing second on Thursday. Second's my favourite. You get to take up more room." },
+        { s: 'kazuha', f: 'neutral', t: "So come on Thursday. And Saturday. I'm doing second on Thursday. Second's my favorite. You get to take up more room." }, // Dec 13 2026 (Kat's answers) (American spelling)
   
         { ifChoice: { 'asks.kazuha': 'yes' }, then: [
           { n: "She yawned. In the middle of the sentence, enormously, behind her mitten, and then laughed at herself, and her eyes, when she took the mitten away, were soft and a little unfocused, like a child's at the end of a long car journey." },
@@ -956,7 +960,7 @@
       { bg: 'naganaki-shrine-winter' },
       { n: "The plum by the shrine's side gate came out at the end of January, the way it did every year, earlier than anything had a right to, a few hard white flowers on black twigs smelling of something sweet and far off. The snow was gone except in the shade of the hall. The flat stones were dry and pale and cold as plates." },
       { ifFlag: 'eqx-reached-kazuha', then: [
-        { n: "Kazuha was on the first stone, sitting. Beside her, propped against the lantern, there was a pair of aluminium crutches with gray foam on the handles, and she was looking at them the way the cat on the fourth stone looked at the priest's broom: as at something that had been introduced without her consent." },
+        { n: "Kazuha was on the first stone, sitting. Beside her, propped against the lantern, there was a pair of aluminum crutches with gray foam on the handles, and she was looking at them the way the cat on the fourth stone looked at the priest's broom: as at something that had been introduced without her consent." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "Her feet were in hospital socks, the thick white kind with rubber dots on the soles, inside a pair of men's slippers three sizes too big. Akihiko's. He'd brought them to the ward the second day, in a paper bag, without a word, and gone." },
         { s: 'kazuha', f: 'neutral', t: "Solar-ssi. Don't look at the sticks. I'm ignoring them. They know." },
         { n: "She'd been in the ward eleven days. The roots had come out of her the way they'd come out of all of them, slowly, on their own, a little at a time; you'd be lying there and feel one move. Hers had been in her feet. In the soles, under the arches, wound up through the ankle like ribbon on a shoe. The last one had come out of the ball of her left foot on Sunday night, a thin red thread on the white sheet, and she'd picked it up and looked at it for a long time and then asked the nurse for an envelope." },
@@ -983,7 +987,7 @@
         { s: 'kazuha', f: 'neutral', t: "Akihiko-san came every day. Did you know? He doesn't say anything. He sits in the chair and does the newspaper puzzle and gets it wrong. On the fourth day he said, *feet are the worst. I had a broken metatarsal in my second year. You'll get it back.* And then he went red and did the puzzle." },
         { s: 'kazuha', f: 'happy', t: "He's very kind. He carries things like they're nothing. He carried me up the whole rope. I told him he had beautiful turnout for a boxer and he didn't speak to me for an hour." }
       ], else: [
-        { n: "Kazuha was on the third stone, in her coat, holding her ankle up beside her ear as if it weighed nothing, the way she had in June, in the heat, with the cicadas. Slower now. Her breath going white. She brought it down when she saw Solar, and turned her feet out, and stood, and the cat on the fourth stone opened one eye and shut it again." },
+        { n: "Kazuha was on the third stone, in her coat, holding her ankle up beside her ear as if it weighed nothing, the way she had in the summer, in the heat, with the cicadas. Slower now. Her breath going white. She brought it down when she saw Solar, and turned her feet out, and stood, and the cat on the fourth stone opened one eye and shut it again." }, // Dec 13 2026 (Kat's answers) (rank 1 can play in July)
         { s: 'kazuha', f: 'neutral', t: "Solar-ssi. You came. I wasn't sure. Everyone's coming less. Everyone's very tired." }
       ] },
       { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.eunchae'], min: 1 }, then: [
@@ -1014,7 +1018,7 @@
               { s: 'kazuha', f: 'neutral', t: "Sakura-chan said *and we're live* under her breath before she opened any door. Every door. The bathroom. I don't think she knew she did it." }
             ] },
             { ifFlag: 'dead.eunchae', then: [
-              { s: 'kazuha', f: 'neutral', t: "Eunchae-chan sang the microwave's beep back to it. Every time. In tune. Then she'd harmonise." }
+              { s: 'kazuha', f: 'neutral', t: "Eunchae-chan sang the microwave's beep back to it. Every time. In tune. Then she'd harmonize." } // Dec 13 2026 (Kat's answers) (American spelling)
             ] },
             { s: 'kazuha', f: 'neutral', t: "...Thank you. Nobody asks for small things. Everybody asks how I am." }
           ] }

@@ -89,7 +89,7 @@
         { id: 'vm-mj-2', d: '8/7', slot: 'evening', at: '22:00', romance: true, t: "Hi. It's me. You don't have to call back. I'm on the roof with the camera off. That's new. I thought you'd want to know." }
       ]),
       ...L('jungwon', 'Jungwon', 'jungwon', {}, [
-        { id: 'vm-jw-1', d: '4/29', slot: 'evening', at: '20:55', t: "It's Jungwon. The guesthouse kitchen closes at nine, so if you were planning to come by, it's now or not. ...Now is fine." },
+        { id: 'vm-jw-1', d: '5/2', slot: 'evening', at: '20:55', t: "It's Jungwon. The guesthouse kitchen closes at nine, so if you were planning to come by, it's now or not. ...Now is fine." }, // Dec 13 2026 (Kat's answers) (moved off 4/29, the night Mr. Tanabe is found)
         { id: 'vm-jw-2', d: '9/11', slot: 'evening', at: '23:52', romance: true, t: "It's Jungwon. I'm outside. Don't come down if you're tired. ...I'll wait anyway." },
         { id: 'vm-jw-3', d: '10/30', slot: 'after', at: '16:45', rank: 4, t: "It's Jungwon. Your class notes are in my bag. I copied them twice, in case one goes missing. Things do, here." }
       ]),

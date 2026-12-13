@@ -78,14 +78,14 @@
     { n: "Nobody wanted to touch it. They stood round the counter looking at it like it was an animal." },
     { ifFlag: 'dead.aigis', then: [
       { n: "Mitsuru touched it. She took the lid off and set it on the counter, very precisely, painted side up, and looked in." },
-      { n: "It was full. To the brim. Not with rice cakes. Flour. Fine and white and soft, finer than any flour Solar had ever seen, so fine it moved a little in the draught from the door, breathing; and Mitsuru put two gloved fingers into it, straight down, and held them there, and her face did nothing at all." },
+      { n: "It was full. To the brim. Not with rice cakes. Flour. Fine and white and soft, finer than any flour Solar had ever seen, so fine it moved a little in the draft from the door, breathing; and Mitsuru put two gloved fingers into it, straight down, and held them there, and her face did nothing at all." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Flour sifted off the black leather onto her palm. And in the flour, as it settled, small things. Pale, hard, a little yellow at the root. Five of them." },
       { n: "Teeth." },
       { s: 'mitsuru', f: 'serious', t: "...I could tell you how many people are in this tin. I'm not going to." },
       { n: "She put the five teeth back into the flour, gently, one by one, as if they belonged to someone, and put the lid back on." },
     ], else: [
       { n: "Aigis touched it. She took the lid off and set it on the counter, very precisely, painted side up, and looked in." },
-      { n: "It was full. To the brim. Not with rice cakes. Flour. Fine and white and soft, finer than any flour Solar had ever seen, so fine it moved a little in the draught from the door, breathing; and Aigis put two fingers into it, straight down, the way she'd once put two fingers into a wound on Junpei's arm in July to check its depth, and brought them out, and opened them over her palm." },
+      { n: "It was full. To the brim. Not with rice cakes. Flour. Fine and white and soft, finer than any flour Solar had ever seen, so fine it moved a little in the draft from the door, breathing; and Aigis put two fingers into it, straight down, the way she'd once put two fingers into a wound on Junpei's arm in July to check its depth, and brought them out, and opened them over her palm." }, // Dec 13 2026 (Kat's answers) (American spelling)
       // CG: eqx-the-tin — a round lacquered tin painted with white cranes, its lid off, full to the brim with fine white flour; a gloved mechanical hand held open over it, and in the flat of the palm, dusted white, a few small hard shapes.
       { cg: 'eqx-the-tin' },
       { n: "Flour sifted off her fingers onto her palm. And in the flour, as it settled, small things. Pale, hard, a little yellow at the root. Five of them." },
@@ -102,16 +102,16 @@
       { n: "It had been before Mr. Hata. Before the bodies. She knew that. She told herself that, standing at the counter. It didn't help at all, because the tin had been full that day too, and the thing that filled it had been very, very old." }
     ] },
     { n: "Haechan came and stood beside her. He didn't say anything. He put his hand flat on the counter next to hers, not touching, so that she could see it was there." },
-    { s: 'haechan', f: 'serious', t: "...Don't do the maths, Sol." },
+    { s: 'haechan', f: 'serious', t: "...Don't do the math, Sol." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'solar', f: 'sad', t: "I already did it." },
     { s: 'haechan', f: 'sad', t: "Yeah. Me too." },
     { place: 'The Oka Boarding House · Garden', time: 'Daytime', bg: 'eqx-oka-garden', soft: true },
-    { n: "The well was open. The stone cap lay in two halves on the grass where it had been thrown, and the hole in the ground went down into a darkness that had nothing at the bottom of it now, no sound, no breath, only a cold that came up out of it steady as a draught from a cellar." },
+    { n: "The well was open. The stone cap lay in two halves on the grass where it had been thrown, and the hole in the ground went down into a darkness that had nothing at the bottom of it now, no sound, no breath, only a cold that came up out of it steady as a draft from a cellar." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "The apron was still folded on the lip, where Solar had left it last night. The gloves weren't." },
     { n: "Nobody had been in the garden. There were no footprints in the frost but theirs." },
     { s: 'mitsuru', f: 'serious', t: "We're leaving. Now. Nobody comes back here alone. Nobody comes back here at all, unless I'm with them." },
     { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'iwatodaidorm-livingroom-night-winter', music: 'night' },
-    { n: "Everybody who had eaten a rice cake this year was sick that night. That was everybody. Not a fever, not food poisoning; nobody's body was wrong. They were sick the way you're sick after you hear something, and they took turns in the dorm's two bathrooms until three in the morning, the mothers and the fathers and the girls and S.E.E.S., quietly, apologising to each other in the hall." },
+    { n: "Everybody who had eaten a rice cake this year was sick that night. That was everybody. Not a fever, not food poisoning; nobody's body was wrong. They were sick the way you're sick after you hear something, and they took turns in the dorm's two bathrooms until three in the morning, the mothers and the fathers and the girls and S.E.E.S., quietly, apologizing to each other in the hall." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Mr. Kim sat on the stairs with a basin and a towel and kept bringing water up, glass after glass, to whoever needed it, and wouldn't drink any himself." },
     { n: "At four, the house was quiet. Solar lay on the lounge sofa under a blanket with her eyes open. Across the room, Junpei was in the armchair with his cap over his face, not asleep." },
     { n: "He didn't make a joke. Not that night, and not the next day, and not the day after that. It was the longest anybody had ever heard him go. It was worse than the tin." },
@@ -171,7 +171,7 @@
     cast: { solar: 'Solar', haechan: 'Haechan', minji: 'Minji', jungwon: 'Jungwon', jihoon: 'Jihoon', akihiko: 'Akihiko', shinjiro: 'Shinjiro', junpei: 'Junpei', mrsoka: 'Mrs. Oka', hanni: 'Hanni', hyein: 'Hyein', ken: 'Ken', yukari: 'Yukari', mitsuru: 'Mitsuru' },
     scene: [
     { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'iwatodaidorm-livingroom-christmas', music: 'tender' },
-    { n: "It snowed. It came down soft and fat past the lounge windows out of a sky the colour of a dirty pearl, and by six the street outside was white, and the dorm was warm and too full and smelled of the chicken the fathers had queued an hour at the konbini for, and nobody had wanted to put up a tree and Hanni had put one up anyway, at four, alone, so that there'd be something." },
+    { n: "It snowed. It came down soft and fat past the lounge windows out of a sky the color of a dirty pearl, and by six the street outside was white, and the dorm was warm and too full and smelled of the chicken the fathers had queued an hour at the konbini for, and nobody had wanted to put up a tree and Hanni had put one up anyway, at four, alone, so that there'd be something." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { ifFlag: 'eqx-xmas-oka', then: [
       // asks.solar.christmas = yes (12/18): Solar said she'd come to Mrs. Oka's table. The cake is already paid.
       { n: "When Solar came down at six, there was a place laid at the end of the dining table that nobody had laid. A plate. Chopsticks on a rest. A folded napkin. And on the plate, round and white and dusted, a rice cake." },
@@ -224,7 +224,7 @@
         { s: 'haechan', f: 'neutral', t: "I'm not going to ask you anything tonight. Just so you know. I had a whole thing. I threw it out." },
         { s: 'solar', f: 'neutral', t: "What was the thing?" },
         { s: 'haechan', f: 'smirk', t: "Wow. Okay. I just said I threw it out." },
-        { n: "He took one of her hands, the one without the can, and put it inside his jacket, against his chest, flat, over his shirt, and held it there with his own on top. His heart was going hard. It had been the whole time, she realised; he'd just been sitting very still on top of it." },
+        { n: "He took one of her hands, the one without the can, and put it inside his jacket, against his chest, flat, over his shirt, and held it there with his own on top. His heart was going hard. It had been the whole time, she realized; he'd just been sitting very still on top of it." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'haechan', f: 'blushing', t: "That's the thing. That's all of it. It does that. I'm not asking you to do anything about it. I just wanted somebody to know, in case." },
         { n: "In case. He didn't finish it. Neither of them needed him to. She leaned in, and he met her halfway, cold mouths and hot coffee and snow coming down on both of them; and when she said his room, low, against his jaw, he went very still, and then laughed, quietly, helplessly, into her hair." },
         { n: "His door had a lock on it that didn't work. He jammed a chair under the handle. The last thing she saw before the light went off was the snow at the window and his hands, very careful, on the zip of her coat, as if he'd been told the coat was borrowed." },
@@ -397,7 +397,7 @@
     { n: "The full moon rose at five, white and enormous over the river, and by six the phone in the lounge had started ringing and didn't stop." },
     { n: "Mitsuko, first. Bunkichi had gone out at four in his good coat, the one he wore to the temple, and said he was only going round the corner, and hadn't come back. He'd been smiling, she said. He'd been smiling all week. She said it twice, as if it were the frightening part, and it was." },
     { ifFlag: 'eqx-kept-iori', then: [
-      { n: "Then a number Junpei knew. He picked it up himself and listened and didn't say anything and put it down. His father's neighbour. Mr. Iori had gone out at four. In his good coat." },
+      { n: "Then a number Junpei knew. He picked it up himself and listened and didn't say anything and put it down. His father's neighbor. Mr. Iori had gone out at four. In his good coat." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Junpei stood by the phone with his hand still on it." }
     ] },
     { ifFlag: 'eqx-kept-cherry', then: [
@@ -649,7 +649,7 @@
     { cg: 'eqx-setsubun' },
     { n: "Miseon threw first. Hard. A whole fistful, overhand, straight at her husband's chest, with a face like a woman throwing salt over a threshold, and the beans hit him and bounced and scattered across the floorboards, and he didn't flinch." },
     { s: 'miyeon-strangers', f: 'serious', t: "Out. Get out of my house." },
-    { n: "And then everybody. Beans everywhere. *Oni wa soto! Fuku wa uchi!* Ken screaming it, Yukari screaming it, Solji throwing underhand and missing every time and laughing so hard she had to sit down on the stairs, the fathers, the girls, Koromaru going berserk after the beans on the floor in a frenzy of joy, Mitsuru throwing with grim, beautiful precision at the exact centre of the paper plate. Taejoon stood there and took it, every bean, until the bags were empty and the floor crunched." },
+    { n: "And then everybody. Beans everywhere. *Oni wa soto! Fuku wa uchi!* Ken screaming it, Yukari screaming it, Solji throwing underhand and missing every time and laughing so hard she had to sit down on the stairs, the fathers, the girls, Koromaru going berserk after the beans on the floor in a frenzy of joy, Mitsuru throwing with grim, beautiful precision at the exact center of the paper plate. Taejoon stood there and took it, every bean, until the bags were empty and the floor crunched." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { cg: null },
     { n: "Then he took the mask off. His face was red from the elastic. He was very nearly smiling." },
     { s: 'taesang-strangers', f: 'neutral', t: "...Good. Now eat your age." },
@@ -701,7 +701,7 @@
       ] }
     ] },
     { ifFlag: 'eqx-eliz-gift-kept', then: [
-      { n: "On the shelf behind her, where she kept the things guests had brought her, there was a small wrapped box Solar recognised. The gift she'd bought for Theodore before Christmas. Still wrapped. Still waiting to be given." }
+      { n: "On the shelf behind her, where she kept the things guests had brought her, there was a small wrapped box Solar recognized. The gift she'd bought for Theodore before Christmas. Still wrapped. Still waiting to be given." } // Dec 13 2026 (Kat's answers) (American spelling)
     ] },
     { n: "When Solar left, Elizabeth had put the book on the table and opened it at the page where her brother's last request was written in his own neat hand, and was reading it, her gloved finger moving under each line, slowly, the way you'd read a letter twice." },
     { flag: 'eqx-of-his-done' }
@@ -722,7 +722,7 @@
     { place: 'Gekkoukan High · Rooftop', time: 'After School', bg: 'rooftop-day-winter', music: 'romance', soft: true },
     { n: "She'd made chocolate too. Badly. In the dorm kitchen at midnight with Hyein supervising and Shinjiro's old saucepan and a recipe from a magazine, and they'd come out lumpy and real, and she had them in her bag in a row of little paper cases." },
     dating('haechan', [
-      { n: "Haechan was on the roof, where he always was, in the corner out of the wind. She gave him one. He looked at it in his palm, lumpy, a little grey where it had bloomed, and then at her." },
+      { n: "Haechan was on the roof, where he always was, in the corner out of the wind. She gave him one. He looked at it in his palm, lumpy, a little gray where it had bloomed, and then at her." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'haechan', f: 'smirk', t: "Did you make this with your feet." },
       { n: "He ate it in one go anyway, and chewed, and his face did something complicated, and he swallowed and looked out over the railing and said, not looking at her, that in Korea it was the girl who gave chocolate today and the boy who gave it back next month, and he'd be expecting the full thing in March, the whole thing, she'd see; and then stopped, because March meant something now, and both of them heard it." },
       { s: 'haechan', f: 'sad', t: "...I'll owe you, then. If. Wherever. I'll owe you a box." },
@@ -732,8 +732,8 @@
     ], [
       // Nov 27 2026 (sweep): remembered (the friend version, only once he's asked her what they are)
       { ifCount: { of: ['eqx-hc-what-us', 'eqx-hc-what-lean', 'eqx-hc-what-receipts'], min: 1 }, then: [
-        { n: "Haechan was on the roof, where he always was, in the corner out of the wind. She gave him one anyway. He looked at it in his palm, lumpy, a little grey where it had bloomed, for a long time." },
-        { ifFlag: 'eqx-hc-what-us', then: [{ s: 'haechan', f: 'neutral', t: "*Us.* This is very us. It's got no shape and it's a weird colour and I'm going to eat it." }] },
+        { n: "Haechan was on the roof, where he always was, in the corner out of the wind. She gave him one anyway. He looked at it in his palm, lumpy, a little gray where it had bloomed, for a long time." }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { ifFlag: 'eqx-hc-what-us', then: [{ s: 'haechan', f: 'neutral', t: "*Us.* This is very us. It's got no shape and it's a weird color and I'm going to eat it." }] }, // Dec 13 2026 (Kat's answers) (American spelling)
         { ifFlag: 'eqx-hc-what-lean', then: [{ n: "He didn't say anything. He bumped his shoulder against hers and left it there while he ate it, the way she'd leaned on his on the dorm roof in December instead of answering him, and it was an answer again." }] },
         { ifFlag: 'eqx-hc-what-receipts', then: [{ s: 'haechan', f: 'smirk', t: "Hang on. I need a receipt for this. For the board. February. One chocolate, homemade, terrible." }] },
         { ifFlag: 'eqx-bt-a5-snow-collar', then: [{ n: "The wind came round the tank and she felt Friday's snow going down her collar all over again, somehow, and shivered, and he watched her do it and grinned out at the bay like a man remembering a very good day." }] },
@@ -787,10 +787,10 @@
     { s: 'mitsuru', f: 'serious', t: "Then we go down and make it let go." },
     { n: "Nobody argued. They'd stopped arguing about going down sometime in October. They went down." },
     { place: 'The Well · The Sorghum Field', time: 'The Red Hour', bg: 'eq-well-8', music: 'fullmoon', soft: true },
-    { n: "Halfway down the field, the rope came out of the dark overhead and hung into the sorghum, and the thing on the end of it wasn't the tiger. Not yet. It was what the tiger had made to climb with: a rope of its own, plaited up out of the field, grey and soft and wet, a rotten thing as thick as a man, knotted round the golden one, all the way up, the way a strangler fig goes up a tree. It moved. It was hanging off the gold with all its weight, and where it touched, the gold was going dark." },
+    { n: "Halfway down the field, the rope came out of the dark overhead and hung into the sorghum, and the thing on the end of it wasn't the tiger. Not yet. It was what the tiger had made to climb with: a rope of its own, plaited up out of the field, gray and soft and wet, a rotten thing as thick as a man, knotted round the golden one, all the way up, the way a strangler fig goes up a tree. It moved. It was hanging off the gold with all its weight, and where it touched, the gold was going dark." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'akihiko', f: 'serious', t: "...Cut it off. Cut it off the rope. Everyone, now." },
     { summon: 'haenim', name: 'Haenim', sub: 'Let go.' },
-    { battle: { id: 'eqx-0218', op: 'eqx-0218', kind: 'operation', title: 'Full Moon · The Rotten Rope', desc: 'A rope plaited out of the field itself, grey and wet and as thick as a man, knotted round the golden one and dragging on it with all its weight.', forced: true } },
+    { battle: { id: 'eqx-0218', op: 'eqx-0218', kind: 'operation', title: 'Full Moon · The Rotten Rope', desc: 'A rope plaited out of the field itself, gray and wet and as thick as a man, knotted round the golden one and dragging on it with all its weight.', forced: true } }, // Dec 13 2026 (Kat's answers) (American spelling)
     { music: 'tension' },
     { n: "The rotten rope came away from the gold all at once with a sound like a wet sheet tearing and fell into the field in coils, and the golden rope sprang back, swinging, free." },
     { n: "And the floor went." },
@@ -799,16 +799,16 @@
     { n: "All of them on one rope, hand over hand, in the red, with the Well coming down round them in pieces, stone and roots and doors falling past them into the dark below, the stairs of the Doorstep going by in a long clattering cascade of front doors, all of them knocking as they fell." }, // Dec 12 2026 (review)
     // Dec 12 2026 (Kat): more gore
     { n: "Bodies went past too. Not theirs. The Well's: the Worn with their empty sleeves flapping, and the things that had never got out, a man in a raincoat, a girl in a blazer with her shoes gone, falling by with their arms out as if somebody below was going to catch them. One brushed Solar's heel on the way down, wet and heavy and soft, and was gone into the dark, and she didn't look, and she climbed." },
-    { n: "And the rope was rotting. Not the gold. The strands. The golden rope was braided out of a great many strands, and here and there, all the way up, some of them had gone grey, soft, like the rotten rope; and when a hand closed on one of those, it came apart." },
-    { n: "Solar understood it halfway up with her arms on fire. Every grey strand was a yes. A rice cake. Somebody, sometime this year, had been asked, and given, and that was the place the rope wouldn't hold." },
+    { n: "And the rope was rotting. Not the gold. The strands. The golden rope was braided out of a great many strands, and here and there, all the way up, some of them had gone gray, soft, like the rotten rope; and when a hand closed on one of those, it came apart." }, // Dec 13 2026 (Kat's answers) (American spelling)
+    { n: "Solar understood it halfway up with her arms on fire. Every gray strand was a yes. A rice cake. Somebody, sometime this year, had been asked, and given, and that was the place the rope wouldn't hold." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { ifTally: { cakes: 8 }, then: [
-      { n: "There were a great many grey strands." },
+      { n: "There were a great many gray strands." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Below her, the rope kept jerking as hands slipped on it. She heard Hyein cry out, and Hanni, and then the slap of a body hitting the rope again further down, caught, by someone, she couldn't see who. She didn't look down. She'd been told not to look down. She looked down." }
     ], else: [
       { n: "There weren't many. Fewer than she'd feared. She found them with her hands, the soft places, and climbed past them, and felt the others below her doing the same, a ripple going down the rope of people learning where not to hold." }
     ] },
     { n: "Akihiko was below her. Below him, everyone else. And he'd stopped." },
-    { n: "He'd taken hold of a strand. One strand, a thick one, braided in all the way down the rope, and he was holding it in both hands, and it was holding the rope together under them: everyone below him was hanging off the part of the rope that strand held. And it was grey. It was going grey under his hands while she watched, soft, rotten, coming apart at his fingers, the way it would come apart at anybody's." },
+    { n: "He'd taken hold of a strand. One strand, a thick one, braided in all the way down the rope, and he was holding it in both hands, and it was holding the rope together under them: everyone below him was hanging off the part of the rope that strand held. And it was gray. It was going gray under his hands while she watched, soft, rotten, coming apart at his fingers, the way it would come apart at anybody's." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "And he wouldn't let go. She could see it in his face. He'd been holding on to her all year. He'd been holding on to everything he'd ever been afraid of losing his whole life. Nobody had ever told him it was all right to let go of a thing. Not once." },
     { s: 'akihiko', f: 'serious', t: "Go. GO. I've got it. I've got it, go!" },
     { ifFlag: 'eqx-aki-holds', then: [
@@ -818,12 +818,12 @@
         { s: 'junpei', f: 'serious', t: "Senpai. Senpai, let go. Let go of it. It's rotten, man, it's gone, let GO." },
         { s: 'akihiko', f: 'serious', t: "If I let go, everybody under me..." },
         { s: 'junpei', f: 'serious', t: "Everybody under you's on the next strand! Look! LOOK! Ken's got them! You're holding NOTHING!", cutin: 'angry' }, // Dec 12 2026 (Kat): cut-in
-        { n: "He wouldn't. He couldn't. He was looking at Junpei and his hands were locked on the grey strand and he couldn't make them open; the strand was coming apart in his fists and he was holding the pieces." },
+        { n: "He wouldn't. He couldn't. He was looking at Junpei and his hands were locked on the gray strand and he couldn't make them open; the strand was coming apart in his fists and he was holding the pieces." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "So Junpei did it for him." },
-        { n: "He took hold of Akihiko's right hand, and opened it. One finger at a time. Prised them off the strand, the first finger, the second, while Akihiko shouted at him, and the third, and the little one, and then shoved the hand across, hard, onto the next strand, the good one, and closed it there for him, and held it shut with his own hand on top until it held." },
+        { n: "He took hold of Akihiko's right hand, and opened it. One finger at a time. Pried them off the strand, the first finger, the second, while Akihiko shouted at him, and the third, and the little one, and then shoved the hand across, hard, onto the next strand, the good one, and closed it there for him, and held it shut with his own hand on top until it held." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "Then the left." },
         { n: "He'd got the left onto the good strand. Solar saw it. Akihiko was holding the good strand with both hands. He was safe." },
-        { n: "Junpei was still holding the grey one. He'd had to, to get the leverage. He'd wrapped it round his own wrist to have both hands free for Akihiko's." },
+        { n: "Junpei was still holding the gray one. He'd had to, to get the leverage. He'd wrapped it round his own wrist to have both hands free for Akihiko's." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "It came apart." },
         { n: "It didn't snap. It just went soft, all at once, like wet bread, and his wrist came out of it, and he fell. He didn't make a sound. He looked up at all of them on the rope, at Akihiko, with his face very surprised, and then a little embarrassed, the way he looked when he tripped on the stairs in front of people. He was holding the piece of rotten strand still in his hand. And he went down through the falling Well into the dark, past the falling doors, small, smaller, and gone." },
         { s: 'fuuka', f: 'sad', t: "Junpei-kun. Junpei-kun! JUNPEI..." },
@@ -837,7 +837,7 @@
         { s: 'junpei', f: 'serious', t: "SENPAI! IT'S HER CALL! It was always her call! You don't hold on for her, you don't get to, it's HER CALL! LET GO!", cutin: 'angry' }, // Dec 12 2026 (Kat): cut-in
         { n: "Akihiko's face changed. Solar saw it. It was like watching somebody hear a thing they'd been told in a dream and only just understood." },
         { n: "He let go." },
-        { n: "His hands came off the grey strand and it fell away, rotten, in pieces, down past all of them; and he'd already caught the next one, the good one, Junpei's hand shoving his across onto it from below, and the rope under him held, because it had never been his strand holding it." },
+        { n: "His hands came off the gray strand and it fell away, rotten, in pieces, down past all of them; and he'd already caught the next one, the good one, Junpei's hand shoving his across onto it from below, and the rope under him held, because it had never been his strand holding it." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "He was laughing. Hanging off a rope in a falling Well in the red with the floors coming down round him, laughing, and so was Junpei, both of them, hysterical, climbing." },
         { s: 'akihiko', f: 'happy', t: "Her call. Her call. You've been waiting all year to yell that at me." },
         { s: 'junpei', f: 'happy', t: "Senpai, I wrote it DOWN. It's in the BOOK." },
@@ -847,7 +847,7 @@
       // Akihiko lets go on his own.
       { n: "Then he looked up. At her. Above him on the rope, looking down." },
       { n: "And she didn't say anything. She didn't say *hold on*. She didn't say *let go*. She looked at him, and let it be his." },
-      { n: "He opened his hands. On his own. It was the hardest thing she ever watched anybody do. The grey strand fell away in pieces and he'd already taken the next one, and the rope under all of them held, because it had never been his to hold." },
+      { n: "He opened his hands. On his own. It was the hardest thing she ever watched anybody do. The gray strand fell away in pieces and he'd already taken the next one, and the rope under all of them held, because it had never been his to hold." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'akihiko', f: 'earnest', t: "...Huh. Huh. It was never mine." },
       { flag: 'eqx-aki-let-go' }
     ] },
@@ -865,8 +865,8 @@
     cast: { solar: 'Solar', yukari: 'Yukari', akihiko: 'Akihiko', ken: 'Ken', fuuka: 'Fuuka' },
     scene: [
     { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'iwatodaidorm-livingroom-night-winter', music: 'tender' },
-    { n: "The couch. That was the worst of it, in the end. Not the stairs or his room or the cap on the chair. The couch in the lounge, the left end of it, where he'd sat every night for two years with his feet on the table and the remote, talking over every programme. The cushion had a dent. Nobody sat in it." },
-    { n: "Yukari came down at ten and sat in it. Deliberately. Into the dent, with her knees up and the remote in her hand, and turned the television on, loud, to something stupid, and sat there with her face perfectly still watching it, and nobody said anything to her, and she didn't say anything to anybody, and at midnight she was still there with the programme long over and the screen on the menu." },
+    { n: "The couch. That was the worst of it, in the end. Not the stairs or his room or the cap on the chair. The couch in the lounge, the left end of it, where he'd sat every night for two years with his feet on the table and the remote, talking over every program. The cushion had a dent. Nobody sat in it." }, // Dec 13 2026 (Kat's answers) (American spelling)
+    { n: "Yukari came down at ten and sat in it. Deliberately. Into the dent, with her knees up and the remote in her hand, and turned the television on, loud, to something stupid, and sat there with her face perfectly still watching it, and nobody said anything to her, and she didn't say anything to anybody, and at midnight she was still there with the program long over and the screen on the menu." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Akihiko sat on the stairs. His hands were open on his knees. They'd been open since the courtyard. Mitsuru had brought a doctor. The doctor said there was nothing wrong with them." },
     { ifFlag: 'dead.shinjiro', then: [{ n: "It was the second time a doctor had said it. They hadn't closed properly since October. They'd closed on Friday night, on a rope, harder than they'd ever closed on anything, and that had been the last of it." }] }, // Dec 12 2026 (review): squares this with the hands that stopped closing on 10/23
     { s: 'akihiko', f: 'sad', t: "He opened them. One finger at a time. I can still feel where he pushed." },
@@ -1081,10 +1081,10 @@
     scene: [
     { place: 'Gekkoukan High · Gymnasium', time: 'Daytime', bg: 'eqx-gym-graduation', music: 'tender' },
     // BG: eqx-gym-graduation — Gekkoukan's gymnasium set for a graduation: rows of folding chairs, a red-and-white curtain, a podium with flowers, early March light through the high windows.
-    { n: "She graduated from Gekkoukan. Her first time, in this world; the third-years' rows, with Yukari on one side of her and Fuuka on the other. Haechan was directly behind her, where he'd sat all year, older than every boy in the row by a distance and not pretending otherwise; Hanni and Hyein and Minji were at the end of 3-F's row with their Kirijo pins polished for it; and the rest of the exchange programme was scattered down the other classes' rows, a face here and a face there, the way you'd scatter seed. The gym she'd stood in a year ago to watch Mitsuru and Akihiko go. The same folding chairs in rows. The same red-and-white curtain, the same smell of floor polish and flowers and a hundred pairs of new shoes." },
+    { n: "She graduated from Gekkoukan. Her first time, in this world; the third-years' rows, with Yukari on one side of her and Fuuka on the other. Haechan was directly behind her, where he'd sat all year, older than every boy in the row by a distance and not pretending otherwise; Hanni and Hyein and Minji were at the end of 3-F's row with their Kirijo pins polished for it; and the rest of the exchange program was scattered down the other classes' rows, a face here and a face there, the way you'd scatter seed. The gym she'd stood in a year ago to watch Mitsuru and Akihiko go. The same folding chairs in rows. The same red-and-white curtain, the same smell of floor polish and flowers and a hundred pairs of new shoes." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { ifFlag: 'dead.junpei', then: [], else: [{ n: "Junpei was somewhere behind them, already whispering." }] },
     { n: "This time the chairs were for them." },
-    { n: "Mitsuru had made the speech last year, at her own. This year she was in the back row, in a grey suit, between Akihiko and the fathers, and she'd sat down without anyone telling her where and folded her hands in her lap and gone very still. Fuuka was speaking. Student representative. She'd been asked in January and said no, and been asked again, and said yes in a small voice, and practised in the dorm bathroom for six weeks where everyone could hear." },
+    { n: "Mitsuru had made the speech last year, at her own. This year she was in the back row, in a gray suit, between Akihiko and the fathers, and she'd sat down without anyone telling her where and folded her hands in her lap and gone very still. Fuuka was speaking. Student representative. She'd been asked in January and said no, and been asked again, and said yes in a small voice, and practiced in the dorm bathroom for six weeks where everyone could hear." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'fuuka', f: 'neutral', t: "...I was asked to talk about the year. I've been trying to for weeks. I keep writing it down and it comes out a list." },
     { s: 'fuuka', f: 'sad', t: "So I won't. I'll just say that some of us aren't here. And some of us are here who weren't on any list at the start of it. And that I spent most of this year listening to a place nobody else could hear, trying to find the people in it, and some days I could only find them by how quiet they'd gone." },
     { s: 'fuuka', f: 'happy', t: "I can hear all of you right now. In here. That's all I wanted to say. I can hear every single one of you." },
@@ -1167,7 +1167,7 @@
     { battle: { id: 'eqx-0305', op: 'eqx-0305', kind: 'operation', title: 'The Golden Rope', desc: 'The bottom of everything. The tiger from the tale, standing, with an apron round one paw and three hills behind it; and the golden rope hanging into the field between them.', forced: true } },
     { music: 'tension' },
     { n: "It went to the rope." },
-    { n: "Bleeding, hills broken behind it, its stripes torn and the white dust gone grey with blood, it turned from them and went to the golden rope in the middle of the field and took hold of it, with both paws, the way a person takes hold of a rope in a gym, and began to climb." },
+    { n: "Bleeding, hills broken behind it, its stripes torn and the white dust gone gray with blood, it turned from them and went to the golden rope in the middle of the field and took hold of it, with both paws, the way a person takes hold of a rope in a gym, and began to climb." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Up. Out. Hand over hand, enormous, fast, the rope groaning and swinging under it, toward the dark and the courtyard and the sky and everything in it." },
     // The true route: the sun and the moon take the rope together; Hanne cuts the tiger loose and falls with it.
     { ifFlag: 'eqx-end-equinox', then: [
@@ -1183,7 +1183,7 @@
       { cg: null },
       { n: "Somebody had to be on the rotten rope to cut it loose." },
       { n: "Hanne was on the rotten rope." },
-      { n: "Nobody had seen her climb. She'd come down at the start of the hour with the rest of them and gone straight to the grey coils of the rotten thing lying in the field since February, and taken hold of it, and climbed it, all the way up, alongside the gold, with four fingers, in her blue coat; and nobody had asked her to." },
+      { n: "Nobody had seen her climb. She'd come down at the start of the hour with the rest of them and gone straight to the gray coils of the rotten thing lying in the field since February, and taken hold of it, and climbed it, all the way up, alongside the gold, with four fingers, in her blue coat; and nobody had asked her to." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "She was level with the tiger's paws. She was holding on with her left hand, thumb and first finger. In her right, between the other two, she had a length of wire. A string. The highest one, the thin bright one, off her viola." },
       { n: "*Excuse me,* she said, to the tiger, very politely. *I'm afraid you're on someone else's rope.*" },
       { n: "She put the string under its claws, and drew it, like a bow." }, // Dec 12 2026 (review)
@@ -1202,7 +1202,7 @@
       { s: 'mitsuru', f: 'serious', t: "The red ones. Cut the red ones. Everyone. NOW." },
       { n: "They cut them. Every Persona in the field at once, light and fire and wind and ice, up the length of the golden rope, every red strand, one by one, as fast as they could find them, while the tiger climbed; and each strand they cut, it lost its hold there, and slipped, and caught the next red one, and slipped." },
       { n: "Until there were none left. Until there was nothing on the golden rope it could hold." },
-      { n: "It hung there for a moment at the very top, with its claws in nothing, looking down at them. Then it reached sideways, the way a drowning thing reaches, for the only other rope in the world, the grey one, the rotten one, its own; and caught it; and the rotten rope held it for one breath, as rotten rope does, and then didn't." },
+      { n: "It hung there for a moment at the very top, with its claws in nothing, looking down at them. Then it reached sideways, the way a drowning thing reaches, for the only other rope in the world, the gray one, the rotten one, its own; and caught it; and the rotten rope held it for one breath, as rotten rope does, and then didn't." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "It fell. All the way down. Into the field, into the sorghum, and its blood went out over the field in a long red sheet, and every stalk it touched went dark red to the root and stayed that way, the way it does in the story." },
       { n: "Hanne was in the field. She'd held one long note from the foot of the rope the whole time, steady, so the gold wouldn't swing. When it was over, she lowered the bow, and her four fingers wouldn't open, and Solar had to open them for her." },
       { flag: 'eqx-tiger-fell' }

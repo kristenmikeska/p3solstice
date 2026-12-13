@@ -298,6 +298,7 @@ window.FemcScene = (() => {
       stopDateGlitch(); put();
       if (!reduced.matches) glitchT = setInterval(put, 260 + Math.floor(Math.random() * 400));
     }
+    const timeWord = t => ((window.FEMC_GAME_CONFIG || {}).timeWords || {})[t] || t; // Dec 13 2026 (Kat's answers) (see paintVis)
     function paintVis() {
       el.classList.toggle('gs-velvet', vis.theme === 'velvet' || /^The Velvet Room/.test(vis.place));
       el.classList.toggle('gs-darkhour', /Dark Hour/.test(`${vis.place} ${vis.time}`)); // a hook only Equinox styles (equinox/game.css)
@@ -314,7 +315,9 @@ window.FemcScene = (() => {
       if (vis.dateGlitch) dateGlitch($('.gs-place b'));
       else { stopDateGlitch(); $('.gs-place b').innerHTML = d ? `${esc(d.md)}<small>${esc(d.day)}</small>` : ''; }
       $('.gs-place b').hidden = !d && !vis.dateGlitch;
-      $('.gs-place span').textContent = [vis.time, vis.place].filter(Boolean).join(' · ');
+      // Dec 13 2026 (Kat's answers) (another game's own word for a time label: FEMC_GAME_CONFIG.timeWords = { label: shown word };
+      // Equinox shows 'The Red Hour'. The data keeps 'The Dark Hour', which the night art / music / weather rules read. Unset (Solstice): the label itself)
+      $('.gs-place span').textContent = [timeWord(vis.time), vis.place].filter(Boolean).join(' · ');
       // Weather over the backdrop (weather.js): not over a CG, in the Dark Hour, the Velvet Room or a replay.
       window.FemcWeather?.scene(el, { url: b?.url, place: vis.place, time: vis.time, dark: vis.dark, cg: vis.cg, replay, velvet: el.classList.contains('gs-velvet') });
     }
@@ -884,7 +887,7 @@ window.FemcScene = (() => {
       e.stopPropagation();
       const inner = logBox.querySelector('.gs-log-inner'), R = window.FemcSceneLog;
       let drawn = false;
-      if (R && typeof R.render === 'function') { try { R.render(log.slice(), inner, { place: vis.place, time: vis.time, replay, logBox }); drawn = true; } catch (err) { console.warn('scene log', err); } }
+      if (R && typeof R.render === 'function') { try { R.render(log.slice(), inner, { place: vis.place, time: timeWord(vis.time), replay, logBox }); drawn = true; } catch (err) { console.warn('scene log', err); } }
       if (!drawn) inner.replaceChildren(...log.filter(l => l.kind !== 'choice').map(l => { const p = document.createElement('p'); if (l.name) { const b = document.createElement('b'); b.textContent = l.name; p.append(b); } else p.className = 'n'; p.append(l.text); return p; }));
       logBox.hidden = false;
       inner.scrollTop = inner.scrollHeight;

@@ -60,7 +60,7 @@
 (window.FEMC_GAME_EVENTS ||= []).push(
 
   // ── 4/15 · the first day ─────────────────────────────────────────────────────────────────────────────────────────────
-  { id: 'eqx-hs-first-day', date: '4/15', slot: 'morning', consumes: true, title: 'exchange programme', place: 'Gekkoukan High · Front Gate', time: 'Morning',
+  { id: 'eqx-hs-first-day', date: '4/15', slot: 'morning', consumes: true, title: 'exchange program', place: 'Gekkoukan High · Front Gate', time: 'Morning', // Dec 13 2026 (Kat's answers) (American spelling)
     cast: { solar: 'Solar', haechan: 'Haechan', mitsuru: 'Mitsuru', hanni: 'Hanni', hyein: 'Hyein', minji: 'Minji', junpei: 'Junpei', yukari: 'Yukari', fuuka: 'Fuuka', aigis: 'Aigis' },
     scene: [
     { bg: 'gekkoukan-front-gate-morning', music: SCHOOL },
@@ -71,7 +71,7 @@
     { n: "He was older than this. That was the thing nobody could stop seeing. He'd been through high school already, twice, in two lives, in two different years, and walked out of it both times without looking back, and now here he was in a navy blazer on a hill full of sixteen-year-olds, and the sixteen-year-olds kept glancing at him on their way past, at the jaw and the shoulders and the way he stood, the way you'd glance at a teacher who'd lost his lanyard." },
     // CG: eqx-hs-blazer — a young man clearly too old for it, in a navy Gekkoukan blazer that fits only in the shoulders, hands in pockets at a school gate under cherry blossom, glaring at a small gold pin a woman in a gray suit is holding out to him; three girls in the same uniform behind him trying not to laugh.
     { cg: 'eqx-hs-blazer' },
-    { s: 'mitsuru', f: 'neutral', t: "Good morning. One each. On the left lapel, please. It tells the staff you're part of the Kirijo exchange programme, and it tells them not to ask about anything else." },
+    { s: 'mitsuru', f: 'neutral', t: "Good morning. One each. On the left lapel, please. It tells the staff you're part of the Kirijo exchange program, and it tells them not to ask about anything else." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "The pins were tiny, gold, the Group's crest. Hanni put hers on at once and checked it in the reflection of the gate. Hyein put hers on upside down and then right way up. Minji held hers up to the light and looked at it for a second too long, the way she looked at everything she meant to remember, and then put it on." },
     { n: "Haechan looked at his in Mitsuru's palm as if it might bite." },
     { s: 'haechan', f: 'neutral', t: "I'm twenty— I'm older than your *vice principal*, I think. I saw him. He's got a skateboard sticker on his car." },
@@ -118,7 +118,7 @@
     { n: "*Pham Hanni. Lee Hyein. Kim Minji. Lee Donghyuck.*" },
     { s: 'junpei', f: 'happy', t: "(...Dude. Dude, that's *Haechan*. Why's he got a *real name*.)" },
     { s: 'yukari', f: 'neutral', t: "(Everybody has a real name, Junpei.)" },
-    { n: "The girls bowed and said the line Mitsuru had made them practise in the dorm kitchen, *please look after me*, and 3-F, who had been told nothing and had worked out everything, looked after them at once with enormous curiosity. Hanni got a desk by Fuuka. Hyein got one by the door and Aigis turned all the way round in her seat to look at her, and Hyein went pink and waved, small, under the desk. Minji got the one in the middle where everyone could see her and looked as though she'd rather have been the window." },
+    { n: "The girls bowed and said the line Mitsuru had made them practice in the dorm kitchen, *please look after me*, and 3-F, who had been told nothing and had worked out everything, looked after them at once with enormous curiosity. Hanni got a desk by Fuuka. Hyein got one by the door and Aigis turned all the way round in her seat to look at her, and Hyein went pink and waved, small, under the desk. Minji got the one in the middle where everyone could see her and looked as though she'd rather have been the window." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Haechan got a desk at the back by the lockers, which he looked at, and then he looked at the one behind Solar's by the window, where a boy called Kondo was sitting with his chin in his hand, and he went over and crouched by Kondo's desk and said something low and pleasant that Solar couldn't hear, and Kondo looked at him, at the shoulders and the jaw and the crooked or straight little pin, and picked up his bag and moved." },
     { n: "The teacher watched all of it over his glasses and wrote something small on the seating plan, and moved on to the register. He got to her, and said *and, ah,* and looked at the empty box, the way he did every morning. Then he got to the new name at the bottom of the page, and said it, slowly, *Lee Donghyuck*, and from directly behind her, in the voice of a man answering a roll call for the third time in his life and the first time in years, low and dry and not quite resigned, Haechan said, *Here*." },
     { n: "She didn't turn round. She could feel him there, the way you can feel a radiator through the back of a chair. She hadn't known, until it was there, how much of the morning she'd spent waiting for the space behind her to stop being empty." }
@@ -170,7 +170,7 @@
     scene: [
     { bg: 'gekkoukan-classroom-day', music: SCHOOL },
     { n: "It had happened in third period, and by lunch the whole floor knew." },
-    { n: "The English teacher was a young woman two years out of university who wore her hair in a clip and had a habit of picking a student at random to read the passage aloud, and on Monday, flushed with the idea of the exchange programme, she'd picked the exchange student at the back by the window, the tall one, the one who'd been asleep on his folded arms since the bell." },
+    { n: "The English teacher was a young woman two years out of university who wore her hair in a clip and had a habit of picking a student at random to read the passage aloud, and on Monday, flushed with the idea of the exchange program, she'd picked the exchange student at the back by the window, the tall one, the one who'd been asleep on his folded arms since the bell." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Solar had kicked his ankle under her chair. He'd lifted his head, and looked at the board, and looked at the textbook Hanni had opened to the right page and slid across the gap to him, and stood up, which nobody did for reading, and read." },
     { n: "Not the way anyone in 3-F read English. Not carefully, in the flat foreign syllables of a textbook. He read it the way a man reads a menu out loud to a friend across a diner table, a bit bored, a bit warm, the vowels of somewhere upstate and cold, every *r* where it lived, and when he got to a line of dialogue in the passage he did the voice, a little, without meaning to, the way you do when you've grown up reading out loud to somebody. Then he sat down and put his head back on his arms." },
     { n: "The English teacher's ears had gone red to the tips. She'd said *thank you, Lee-kun, that was very... thank you*, and for the rest of the lesson she'd called on nobody at all." },
@@ -298,7 +298,7 @@
     { s: 'minji', f: 'happy', t: "The whole class went *ooooh*. I didn't film it. I wanted to. I was *physically* holding my own hand." },
     { s: 'hanni', f: 'neutral', t: "The English was the funny part. Nobody else could read it. He counted *nine*. I counted eleven." },
     { n: "Haechan was sitting on the windowsill behind his own desk with his legs crossed at the ankle and two melon breads in a paper bag on his knee, the rain behind him, looking extremely calm, the way a cat looks calm on the far side of a broken vase." },
-    { s: 'haechan', f: 'neutral', t: "In my defence it was raining. You can't take the roof when it's raining. I had to tell her the corner was cancelled. Very important logistics." },
+    { s: 'haechan', f: 'neutral', t: "In my defense it was raining. You can't take the roof when it's raining. I had to tell her the corner was canceled. Very important logistics." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'junpei', f: 'surprised', t: "The *corner*? There's a *corner*?" },
     { s: 'haechan', f: 'neutral', t: "There's no corner. I don't know what you're talking about. Eat your rice." },
     { n: "He held out one of the melon breads to her across the desk, over Junpei's head, without getting down off the sill. The note was back in her shirt pocket. She could feel the folded corner of it through the cotton, sharp, a small hard thing against her ribs." },
@@ -499,7 +499,7 @@
     { s: 'haechan', f: 'neutral', t: "In the version I got. My grandmother's. There's a hill before the first one. A little one. Nobody counts it, because nothing happens on it. The mother walks over it on her way *out*. In the morning. With the empty basket." },
     { s: 'haechan', f: 'neutral', t: "She'd always say, that's the one that matters. That's the one where she could've stayed home." },
     { s: 'fuuka', f: 'sad', t: "...He said that today. Mr. Edogawa. He said 'on every hill', and then he went back and tapped the board, here, before the first one, at nothing. Twice. And then he didn't say why." },
-    { s: 'aigis', f: 'neutral', t: "He tapped the board at a point eleven centimetres to the left of the first hill. I noted it. I did not know what it meant." },
+    { s: 'aigis', f: 'neutral', t: "He tapped the board at a point eleven centimeters to the left of the first hill. I noted it. I did not know what it meant." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Haechan looked at the place. There was a small smudge on the black, two chalky dots, where a fingertip had touched." },
     { n: "Solar knew the tale. She knew it in three voices, from three mothers, at three bedsides: one in English with the Korean names left in, one low with the light off, one off a picture book with the tiger's voice done so well it had made her cry. She knew all the hills. She'd never once heard of a hill before the first." },
     { choose: [
@@ -563,7 +563,7 @@
     { n: "Aigis anchored. That had never been in question. Yukari ran first, all elbows and grim intent. Junpei ran second, because he'd pointed at himself. And for the third leg Junpei had pointed at the back of the room, at Lee, who'd been leaning on the wall in his track suit with his arms folded looking like a coach who's been asked to play." },
     { place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime', bg: 'gekkoukan-classroom-day', soft: true },
     { s: 'junpei', f: 'happy', t: "Did you SEE him? Did you see his *face*? He took the baton off me and I swear to God his face went like— like a guy in a war movie who's been told the bridge is out—" },
-    { s: 'yukari', f: 'neutral', t: "He passed two people. In fifty metres. One of them was on the track team." },
+    { s: 'yukari', f: 'neutral', t: "He passed two people. In fifty meters. One of them was on the track team." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'hyein', f: 'happy', t: "He was *so* serious. Oppa doesn't run serious. Oppa runs like he's late for something he doesn't want to go to. That was a different guy." },
     { n: "That was true. Solar had been at the bend, where the third leg went into the handover, and she'd seen it: the moment he'd got the baton and something in him had stopped being a boy in a P.E. class and become someone running toward something, low and fast and silent, with his eyes not on the track but on Aigis at the far end, standing ready with her hand back, as if Aigis were a door that was going to close." },
     { n: "3-F had won by a body length. The P.E. teacher had blown his whistle and then looked at the stopwatch and then at Lee and then at the stopwatch, and said nothing, and written something down." },
@@ -579,7 +579,7 @@
         { s: 'haechan', f: 'flustered', t: "...That's a very normal thing to say in a classroom. Everybody forget it." }
       ] },
       { t: "Who were you running at?", then: [
-        { n: "He didn't answer for a while. Then he said, low, that for about forty metres there, on the straight, with the wind in his ears and the gym wall going past, it hadn't been a track at all. It had been a hallway. Long. A door at the end. And he'd known, the way you know in a dream, that if he didn't get there before it shut, someone on the other side would be gone." },
+        { n: "He didn't answer for a while. Then he said, low, that for about forty meters there, on the straight, with the wind in his ears and the gym wall going past, it hadn't been a track at all. It had been a hallway. Long. A door at the end. And he'd known, the way you know in a dream, that if he didn't get there before it shut, someone on the other side would be gone." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'haechan', f: 'neutral', t: "Then it was Aigis. Holding her hand out. Which was nice. It was a nice surprise." }
       ] },
       { t: "(Steal his water.)", then: [
@@ -645,7 +645,7 @@
     scene: [
     { bg: 'gekkoukan-classroom-day', music: 'tender' },
     { n: "He'd been asleep since homeroom." },
-    { n: "Not dozing. Gone. Head down on his folded arms on the desk behind hers, his face turned to the window, his blazer on, the collar up round his ears like a man asleep on a night bus, and he'd slept through the register, through maths, through the classics teacher's poem, through English, where the young teacher with the clip had looked at him for a long second with something almost tender and then picked on Junpei instead. Nobody had woken him. It had become a sort of rule in 3-F that nobody did, the way nobody rubbed out the hills on the board." },
+    { n: "Not dozing. Gone. Head down on his folded arms on the desk behind hers, his face turned to the window, his blazer on, the collar up round his ears like a man asleep on a night bus, and he'd slept through the register, through math, through the classics teacher's poem, through English, where the young teacher with the clip had looked at him for a long second with something almost tender and then picked on Junpei instead. Nobody had woken him. It had become a sort of rule in 3-F that nobody did, the way nobody rubbed out the hills on the board." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Everyone knew roughly why. Nobody knew exactly. The exchange students looked like this some mornings, a whole row of them, gray under the eyes, as if they'd all been up together doing something hard, and the class had decided it was jet lag or a cult or a very serious study group and stopped asking in October." },
     { n: "Solar knew exactly. Last week the Well had opened onto a garden at low tide, and onto rooms from home with nobody in them, and he'd gone down with her two nights out of three and spent the third on the dorm stairs till five in the morning, one step below a man who didn't sleep either." }, // Dec 13 2026 (review) (the fathers live at the dorm from 10/26)
     { n: "The lunch bell went. He didn't move." },
@@ -674,7 +674,7 @@
     { s: 'solar', f: 'neutral', t: "Hyein. Second period. She says it was meant to be cute." },
     { s: 'haechan', f: 'neutral', t: "It is cute. That's the problem. Now I can't wash it off." },
     datingHc([
-      { n: "He didn't wash it off. Later, on the roof stairs, out of sight of the corridor, he held his hand up next to her face like he was checking a colour match, the sun beside her cheek, and said *close enough*, and kissed her, slowly, a man not entirely awake yet, with the cold coming in under the propped door and the school going on two floors below them as if nothing at all was happening in it." }
+      { n: "He didn't wash it off. Later, on the roof stairs, out of sight of the corridor, he held his hand up next to her face like he was checking a color match, the sun beside her cheek, and said *close enough*, and kissed her, slowly, a man not entirely awake yet, with the cold coming in under the propped door and the school going on two floors below them as if nothing at all was happening in it." } // Dec 13 2026 (Kat's answers) (American spelling)
     ], [
       { n: "He didn't wash it off. It was still there at dinner, faded to a ghost on his knuckles, and Taejoon looked at it across the dorm table and said nothing, and that night, Hanni said, he'd put a plaster over it, very carefully, as if it were a cut." }
     ])
@@ -720,7 +720,7 @@
         ] }
       ] }
     ] },
-    { n: "At the gate the sky over the bay was the colour of a bruise going yellow. Down by the river, three women who had been gone two months were in a ward in Tatsumi, sewn, asleep, and three men were sitting beside them. Hanni had the rota. Haechan was on it for nine o'clock. He walked Solar home first. He always walked her home first." }
+    { n: "At the gate the sky over the bay was the color of a bruise going yellow. Down by the river, three women who had been gone two months were in a ward in Tatsumi, sewn, asleep, and three men were sitting beside them. Hanni had the rota. Haechan was on it for nine o'clock. He walked Solar home first. He always walked her home first." } // Dec 13 2026 (Kat's answers) (American spelling)
   ] },
 
   // ── 12/17 · the scarf ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -730,7 +730,7 @@
     { bg: 'gekkoukanhigh-winter', music: 'night' },
     { n: "The finals were over. The whole third-year floor had come out of the last one on Thursday like people coming out of a long film into daylight, blinking, and on Friday nobody did anything, and the teachers let them, and at half past three the hill was full of students in scarves walking slowly, in no hurry to be anywhere, because for the first time since September there was nothing they'd failed to do yet." },
     { n: "3-F had kept the chalk hills on the board. The substitute had asked, on Monday, if she should clean it. Nobody answered. She'd looked round the room at their faces and put the eraser down." },
-    { n: "Haechan was at the gatepost. He had a scarf on that Solar recognised: dark gray, the wool gone soft, one end longer than the other, the scarf from the hook in the dorm hall that nobody owned and everybody wore. He'd taken it every day this week. She'd been trying to decide since Monday whether that was because it was the warmest one or because it was the one she'd worn most last winter." },
+    { n: "Haechan was at the gatepost. He had a scarf on that Solar recognized: dark gray, the wool gone soft, one end longer than the other, the scarf from the hook in the dorm hall that nobody owned and everybody wore. He'd taken it every day this week. She'd been trying to decide since Monday whether that was because it was the warmest one or because it was the one she'd worn most last winter." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'junpei', f: 'happy', t: "Sol! Sol, okay, so, the twenty-fourth. Christmas Eve. Big question. Huge. What are you doing. Because I need to update the book. Season Two has a holiday special." },
     { s: 'solar', f: 'neutral', t: "Junpei." },
     { s: 'junpei', f: 'neutral', t: "I'm just asking! Somebody's got to ask! Nobody in this dorm will ask anybody anything, it's like living with a bunch of— Hyuck. Back me up. You want to know." },
@@ -857,12 +857,23 @@
     scene: [
     { bg: 'eqx-gym-graduation', music: SCHOOL },
     { n: "Graduation rehearsal took the whole morning, which nobody minded, because the gym was the only heated room in the school that wasn't a classroom and they got to sit down for most of it." },
-    { n: "The third years sat in their class rows on folding chairs while a teacher with a clipboard walked them through it: when to stand, when to bow, which foot first on the steps to the stage, how to hold the tube for the certificate (two hands, not like a baseball bat, *Iori*), and then the homeroom teachers read the registers out, class by class, all the way through, so that everybody could practise standing up at their name." },
+    { n: "The third years sat in their class rows on folding chairs while a teacher with a clipboard walked them through it: when to stand, when to bow, which foot first on the steps to the stage, how to hold the tube for the certificate (two hands, not like a baseball bat, *Iori*), and then the homeroom teachers read the registers out, class by class, all the way through, so that everybody could practice standing up at their name." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "3-F's teacher read slowly. He always read slowly. He got to her and said *and, ah,* and then her first name, alone, into the microphone, and it went out over the whole gym, *Solar*, with nothing after it, and she stood up, and the gap where the rest of her name should be stood up with her, and sat down with her, and nobody in the gym but the people in her row seemed to hear it." },
     { ifFlag: 'dead.aigis', then: [
-      { n: "Near the top of the list he stopped, at a name that wasn't on the sheet anymore, and his lips moved on it anyway, and he caught himself, and went on. Hyein, two seats down, put her hand over her mouth and kept it there." }
+      { ifFlag: 'eqx-kept-hyein', then: [ // Dec 13 2026 (Kat's answers) (Hyein is still on the ward on that path)
+        { n: "Near the top of the list he stopped, at a name that wasn't on the sheet anymore, and his lips moved on it anyway, and he caught himself, and went on. Yukari, two seats down, put her hand over her mouth and kept it there." }
+      ], else: [
+        { n: "Near the top of the list he stopped, at a name that wasn't on the sheet anymore, and his lips moved on it anyway, and he caught himself, and went on. Hyein, two seats down, put her hand over her mouth and kept it there." }
+      ] }
     ] },
-    { n: "Then he got to the bottom of the page, the exchange students, added in a different pen in April, and read them. *Pham Hanni.* Up, bow, down. *Lee Hyein.* Up, a little late, bow, down. *Kim Minji.* *Lee Donghyuck.*" },
+    { ifCount: { of: ['eqx-kept-hanni', 'eqx-kept-hyein', 'eqx-kept-minji'], min: 1 }, then: [ // Dec 13 2026 (Kat's answers) (a kept girl is still on the ward: her name goes to an empty chair)
+      { n: "Then he got to the bottom of the page, the exchange students, added in a different pen in April, and read them." },
+      { ifFlag: 'eqx-kept-hanni', then: [{ n: "*Pham Hanni.* Nobody stood. He waited the half-second the clipboard allowed, looking at the empty chair, and went on." }], else: [{ n: "*Pham Hanni.* Up, bow, down." }] },
+      { ifFlag: 'eqx-kept-hyein', then: [{ n: "*Lee Hyein.* He read it to the empty chair at the same speed as all the others, as if that were the least he could do, and went on." }], else: [{ n: "*Lee Hyein.* Up, a little late, bow, down." }] },
+      { ifFlag: 'eqx-kept-minji', then: [{ n: "*Kim Minji.* An empty chair. *Lee Donghyuck.*" }], else: [{ n: "*Kim Minji.* *Lee Donghyuck.*" }] }
+    ], else: [
+      { n: "Then he got to the bottom of the page, the exchange students, added in a different pen in April, and read them. *Pham Hanni.* Up, bow, down. *Lee Hyein.* Up, a little late, bow, down. *Kim Minji.* *Lee Donghyuck.*" }
+    ] },
     { n: "He stood. He did it right, the bow and all, exactly the depth the teacher with the clipboard had shown them, which he'd learned in about one second because he had done this, Solar knew, twice already, in two gyms, in two other lives; and then he stood there half a beat too long, looking at the stage, at the steps up to it, and sat down." },
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-hs-pin-straight', then: [
@@ -891,7 +902,11 @@
         { n: "She put her head on his shoulder. His blazer was cold and smelled of the gym and the soup, and after a second he put his cheek on top of her head, and they sat there in the snow like that, watching the gate, which there was no need anymore to watch, and watched it anyway." }
       ] }
     ] },
-    { n: "Down on the hill, in the cold, Hanni and Hyein were walking out to the konbini arm in arm, and Junpei was behind them doing the bow the teacher had shown them, over and over, wrongly, on purpose, and from up here they looked like any three students in February, and the only sound was the wind." }
+    { ifCount: { of: ['eqx-kept-hanni', 'eqx-kept-hyein'], min: 1 }, then: [ // Dec 13 2026 (Kat's answers) (a kept girl isn't on the hill)
+      { n: "Down on the hill, in the cold, Junpei was walking out to the konbini on his own, doing the bow the teacher had shown them, over and over, wrongly, on purpose, for nobody, and from up here he looked like any student in February, and the only sound was the wind." }
+    ], else: [
+      { n: "Down on the hill, in the cold, Hanni and Hyein were walking out to the konbini arm in arm, and Junpei was behind them doing the bow the teacher had shown them, over and over, wrongly, on purpose, and from up here they looked like any three students in February, and the only sound was the wind." }
+    ] }
   ] },
 
   // ── 3/2 · the last roof ─────────────────────────────────────────────────────────────────────────────────────────────

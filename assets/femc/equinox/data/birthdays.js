@@ -134,11 +134,11 @@
       { t: 'protect the cake from the fish', link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: 'I have moved the fish.' }] }
     ] },
     { id: 'eqbd-0519-rs', thread: 'rio-saori', date: '5/19', met: ['rio-saori'], msgs: [
-      { from: 'saori', t: "It's Rio's birthday. She's in the middle of a maths exam and will see this at 12:40." },
+      { from: 'saori', t: "It's Rio's birthday. She's in the middle of a math exam and will see this at 12:40." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { from: 'saori', t: "Rio, happy birthday. I've written you a list. It isn't long. It's in your shoe." },
       { from: 'rio', t: 'WHY IS IT IN MY SHOE' }
     ], reply: [
-      { t: 'happy birthday rio. good luck on the maths', link: 'rio-saori', notes: 3, then: [{ from: 'rio', t: "thanks!! i'm going to fail it. birthday rules. nothing counts" }] },
+      { t: 'happy birthday rio. good luck on the math', link: 'rio-saori', notes: 3, then: [{ from: 'rio', t: "thanks!! i'm going to fail it. birthday rules. nothing counts" }] }, // Dec 13 2026 (Kat's answers) (American spelling)
       { t: 'what does the list say', link: 'rio-saori', notes: 2, then: [{ from: 'saori', t: "Item one is: hit something after school. Item two is: let Solar watch." }] }
     ] },
     { id: 'eqbd-0524-rota', thread: 'rota', date: '5/24', msgs: [
@@ -420,7 +420,7 @@
     ask: 'I have been told that people spend this day with someone. I have chosen. If you are free after school, I will be on the roof.', yes: "i'll come up", ok: 'Understood. I have obtained a cake. I do not know what to do next.', sorry: "i can't today, aigis. happy birthday", no: 'Understood. I will hold the cake until it is appropriate.',
     scene: [
       { n: "The roof was cold for the end of April, the wind coming off the bay in long flat pushes that made the planters' new leaves shiver, and Aigis was sitting on the low wall by the water tank with a konbini cake in its plastic dome on her knees, both hands flat on the lid, as if it might try to leave." },
-      { n: "Nobody had slept much. Nobody was at the guesthouse's night desk now, day or night, and the whole dorm had spent breakfast not looking at the front door handle, which Mitsuru had wiped twice herself with a cloth and then thrown the cloth away. Solar had come up the stairs with her shoulders round her ears, and stopped at the top, and let them down. It was hard to keep them up looking at Aigis and the cake." },
+      { n: "Nobody had slept much. Nobody was at the guesthouse's night desk yet, day or night, and the whole dorm had spent breakfast not looking at the front door handle, which Mitsuru had wiped twice herself with a cloth and then thrown the cloth away. Solar had come up the stairs with her shoulders round her ears, and stopped at the top, and let them down. It was hard to keep them up looking at Aigis and the cake." }, // Dec 13 2026 (Kat's answers) (a new night man comes later: 'yet')
       { s: 'aigis', f: 'neutral', t: "Thank you for coming. I have been sitting here for forty minutes. The cake is strawberry. The clerk asked how many candles. I said I did not know." },
       { s: 'aigis', f: 'neutral', t: "He gave me a packet of twenty and said, *just in case*. I have been thinking about what case." },
       { s: 'solar', f: 'neutral', t: "It's a number. People do one for every year." },
@@ -652,8 +652,8 @@
       { s: 'junpei', f: 'neutral', t: "Nope. Nuh-uh. That's the bit. On my birthday I buy. Since I was a kid. My old man used to take me to a stand by the station and make me pay for both bowls out of my own allowance. He said *a man pays on his birthday so he knows what he's worth*. I was eight. I didn't know what that meant. I still don't." },
       { n: "He said it laughing and then the laugh went somewhere, the way it did with him, quick, into his cap, and he fiddled with the brim. His father lived ten minutes from here. Solar knew that, and knew he knew it, and knew he hadn't been, not once since April, not even to look at the building." },
       { n: "The bowls came. He paid. He made a whole show of paying, counting out coins on the counter one at a time and telling the old cook the odds on each of them, and then they ate, and it was good, and the rain went on, and somewhere around the bottom of the bowl he stopped talking, which was the thing to notice with Junpei." },
-      { s: 'junpei', f: 'neutral', t: "...Last year I didn't do one. My birthday. I didn't tell anybody. There was nobody I wanted to tell, after." },
-      { n: "He didn't say after what. He never did. He turned his bowl on the counter a quarter turn, and another, and Solar didn't say a name either, because it wasn't hers to say, and it hadn't been for a year." },
+      { s: 'junpei', f: 'neutral', t: "...Last year I didn't do one. My birthday. You were sitting two desks over and I didn't tell you. I didn't tell anybody. I didn't figure there was anybody who'd want to know." }, // Dec 13 2026 (Kat's answers) (Solar sat with him in 2-F last June)
+      { n: "He didn't say why. He turned his bowl on the counter a quarter turn, and another, and Solar didn't say anything either; she'd been two desks away from him last June and hadn't known, and that was hers to carry, not his." }, // Dec 13 2026 (Kat's answers) (no 'after': the timing didn't fit)
       { s: 'junpei', f: 'neutral', t: "This year everybody knows. Yuka-tan told the group chat. It's on Ken's calendar. There's a board in the lounge. I put the board there. I'm an idiot. I put up my own board." },
       { choose: [
         { t: "(Put a coin on the counter.) My bet: you get exactly what you wanted.", notes: 3, flag: 'eqx-bd-junpei-bet', then: [
@@ -1009,7 +1009,7 @@
       { s: 'hanni', f: 'surprised', t: "...What is this. What did you do.", cutin: 'surprised' },
       { s: 'solar', f: 'neutral', t: "It's the rota. For a week. Hyein checked it. Mitsuru signed it. You're off." },
       { n: "Hanni looked at it for a long time. Her lips moved. She was reading every slot, Solar could see her doing it, checking the pairs, checking the hours, checking that nobody was alone at midnight, checking for the mistake she'd have to fix, and there wasn't one, because Hyein had been very thorough and very rude about it at one in the morning, and when Hanni got to the bottom of the page she put her hand flat on it and her face crumpled." },
-      { s: 'hanni', f: 'sad', t: "...Since the bridge I've counted everybody every night. Every night. Twice. And they're still not all there. Three of them aren't there. And I count them anyway. I count the empty beds." },
+      { s: 'hanni', f: 'sad', t: "...Since the bridge I've counted everybody every night. Every night. Twice. And they're still not all there. Three of them aren't there. And I count them anyway. I count the empty places at the table." }, // Dec 13 2026 (Kat's answers) (the mothers slept at the boarding house)
       { s: 'hanni', f: 'sad', t: "I didn't know anybody could do it but me. I didn't know I'd let them." },
       { choose: [
         { t: "You're allowed to be counted too, you know. Just once.", notes: 3, flag: 'eqx-bd-hanni-counted', then: [

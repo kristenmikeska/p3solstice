@@ -672,8 +672,8 @@
       ] },
       { ifFlag: 'eqx-asked-akihiko', then: [
         { n: "It was the envelope she'd seen in his bag on the pier, sealed, stamped, his capitals on the front gone a little soft with handling. One word inside. *No.* She'd asked for it under a towel in the rain, and he'd said yes to her so fast it had made her dizzy." }, // Dec 13 2026 (review) (rank 4 can play in June or August)
-        { s: 'akihiko', f: 'earnest', t: "Easiest letter I've ever written. One word. I wrote it in June in about a second." },
-        { s: 'akihiko', f: 'neutral', t: "So why haven't I posted it. That's what I keep asking myself on the two ninety-eight. You asked me to stay. I want to stay. There's nothing to decide. And it's been in this pocket for two months like it's waiting for somebody to change their mind." },
+        { s: 'akihiko', f: 'earnest', t: "Easiest letter I've ever written. One word. I wrote it in the summer in about a second." }, // Dec 13 2026 (Kat's answers) (rank 3 can play in July)
+        { s: 'akihiko', f: 'neutral', t: "So why haven't I posted it. That's what I keep asking myself on the two ninety-eight. You asked me to stay. I want to stay. There's nothing to decide. And it's been in this pocket for weeks like it's waiting for somebody to change their mind." }, // Dec 13 2026 (Kat's answers) (rank 3 can play in July)
         { s: 'akihiko', f: 'serious', t: "Not you. I'm not asking you to. I'm saying the envelope's waiting. Envelopes are stupid. I'm posting it today." }
       ], else: [
         { ifChoice: { 'asks.akihiko': 'yes' }, then: [
@@ -875,7 +875,7 @@
         { s: 'akihiko', f: 'sad', t: "Shinji never told me what he wrote on that sheet. The first one. *By summer.* You've got it now. Mitsuru gave you the coat." },
         { s: 'akihiko', f: 'sad', t: "Don't tell me. Keep it. I want there to be one thing of his I don't know yet." }
       ], else: [
-        { s: 'akihiko', f: 'neutral', t: "Shinji's cooking for thirty. Every night. For the fathers, over at that house. He won't let anybody help. He's using his right hand for the pan now." },
+        { s: 'akihiko', f: 'neutral', t: "Shinji's cooking for a houseful. Every night. For the fathers. He won't let anybody help. He's using his right hand for the pan now." }, // Dec 13 2026 (Kat's answers) (looser head count; the fathers move house on 10/26)
         { s: 'akihiko', f: 'serious', t: "Ask him what he wrote. On that sheet in the hospital, in the spring. *By summer.* He'll tell you. He won't tell me. Go and sit in his kitchen and ask him. Soon." },
         { n: "He said *soon* the way he'd said *eleven seconds*. She didn't know why. She didn't think he did either." }
       ] },
@@ -951,7 +951,7 @@
         { n: "Shinjiro looked at Solar then, properly, from her shoes up, the way he'd looked at a pot to see whether it was done." },
         { s: 'shinjiro', f: 'serious', t: "You eat?" },
         { s: 'solar', f: 'neutral', t: "I had lunch." },
-        { s: 'shinjiro', f: 'neutral', t: "Lunch was five hours ago. That's not eating, that's a rumour." },
+        { s: 'shinjiro', f: 'neutral', t: "Lunch was five hours ago. That's not eating, that's a rumor." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "He stood up. It took him a while, and he did it one-handed, with his jaw set, and when Akihiko moved to help he looked at him in a way that made Akihiko put both hands in his pockets. He put the stopwatch in Solar's palm on the way past." },
         { s: 'shinjiro', f: 'neutral', t: "Your turn. He won't stop unless somebody's watching. Don't keep her out in this, Aki. Bring her back by seven, there's soup." },
         { choose: [
@@ -1305,7 +1305,7 @@
     // ── Ranks 9–15 (Nov 20, round 5). 9–10 in January (10 after The Kept), 11–12 before the rope, 13–15 after it. ──
     { after: '1/12', title: '9: six o’clock', place: 'Port Island · Pier', time: 'After School', music: 'tender', scene: [
       { bg: 'port-island-pier' },
-      { n: "January was clear and hard and the bay was the colour of a knife. No sleet. No gulls. The wind came straight off the water with nothing in it, and the boards rang under his feet like a floor in an empty hall, and he ran the three hundred and twelve in a long gray line out and back with his breath tearing white behind him." },
+      { n: "January was clear and hard and the bay was the color of a knife. No sleet. No gulls. The wind came straight off the water with nothing in it, and the boards rang under his feet like a floor in an empty hall, and he ran the three hundred and twelve in a long gray line out and back with his breath tearing white behind him." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Seven saucers." },
       { n: "She counted them twice. Seven white saucers on seven bollards, one after another, getting cleaner as they came, walking up the pier toward the gate. The last of them was nine bollards out now. In the holidays, with the house sick and Mrs. Oka's windows dark, they'd kept coming anyway. Nobody had laid them. Nobody had needed to." },
       { s: 'akihiko', f: 'neutral', t: "Fifty-three." },
@@ -1323,40 +1323,50 @@
           { s: 'akihiko', f: 'neutral', t: "...I heard you. In the field. Your door. I'm not going to talk about it. I just want you to know I heard, and my hand stayed open. I checked. The whole time." }
         ] }
       ] },
-      { s: 'akihiko', f: 'neutral', t: "Come on. It's nearly six. There's somebody I want to walk home." },
-      { place: 'The Oka Boarding House · Gate', time: 'Evening', bg: 'eqx-oka-gate-night-winter', music: 'eerie', soft: true },
-      { n: "He was at the gate. Of course he was. Kanda-san. Seventy-three years old, in a good dark overcoat buttoned to the throat and a scarf his wife must have knitted forty years ago, standing on the pavement in front of a house with every window dark, at six o'clock exactly, with his hands folded in front of him the way a man stands outside a restaurant when he's early for a reservation." },
-      { n: "The gate was shut. The persimmon over the wall was bare. Behind it the house stood with its shutters closed and its yard light off, and in the garden, on the bench by the capped well, there was nobody, and there had been nobody since the twenty-first. Kanda-san didn't look at any of that. He looked at the front door, pleasantly, as if it were about to open." },
-      { s: 'akihiko', f: 'neutral', t: "Kanda-san. Good evening." },
-      { n: "The old man turned and his whole face lit up. He was rosy. He was rosier than he'd been in the autumn. His eyes were bright and kind and very far away." }, // Dec 13 2026 (review) (rank 7 is usually played in November)
-      { n: "*There he is. The boy who runs.* He clapped Akihiko on the arm. *She's late tonight. She's never late. I expect she's got something special on. It's a big week. You'll stay for it? She always asks after you.*" },
-      { n: "Akihiko took his arm. Gently. The way you'd take the arm of a man on an icy step." },
-      { s: 'akihiko', f: 'neutral', t: "She's not coming tonight, Kanda-san. Let's get you home. It's cold. I'll walk you." },
-      { n: "*Oh, she'll come. She said six. She always says six.* But he came. He let Akihiko turn him round and walk him up the road toward the station, chatting, about the gym, about a fight in 1971 that he'd won on points and still thought about, about the boy who runs, and how the lady always said he ought to bring that boy, *he's thin, she says, he's all bones and nerve*; and Akihiko walked beside him with his hand on the old man's arm, and the hand was closed. Solar saw it. On the good wool of the sleeve, closing, a little more every step, the knuckles going white." },
-      { n: "At the corner by the station Kanda-san stopped and looked down at his own sleeve, at the hand on it, and then up at Akihiko's face, and his own face cleared for a second, all the way, the way a window clears when you wipe the steam off it." },
-      { n: "*Let go, son. You'll tear it. I'm only going to supper.*" },
-      { n: "Akihiko's hand didn't open. She watched him look at it, the way he'd looked at it on the banister, as if it belonged to somebody else." },
-      { choose: [
-        { t: "(Say nothing. It's his hand. Let him decide.)", notes: 3, then: [
-          { n: "She didn't say anything. She stood a step back on the pavement and let it be his, and watched him fight his own fingers in the cold under a streetlamp while an old man waited patiently to be let go of." },
-          { n: "It took a long time. Then the little finger came up. Then the next. On his own, one at a time, prying, the way Junpei did it, without Junpei. When the last one came off the sleeve Kanda-san patted the hand, twice, the way you'd pat a dog that had done well, and walked on alone up the road toward his flat over the gym, and at the corner turned, and waved." }
+      { ifBefore: '1/20', then: [ // Dec 13 2026 (Kat's answers) (rank 9 can play on or after 1/20, when Kanda-san is dead)
+        { s: 'akihiko', f: 'neutral', t: "Come on. It's nearly six. There's somebody I want to walk home." },
+        { place: 'The Oka Boarding House · Gate', time: 'Evening', bg: 'eqx-oka-gate-night-winter', music: 'eerie', soft: true },
+        { n: "He was at the gate. Of course he was. Kanda-san. Seventy-three years old, in a good dark overcoat buttoned to the throat and a scarf his wife must have knitted forty years ago, standing on the pavement in front of a house with every window dark, at six o'clock exactly, with his hands folded in front of him the way a man stands outside a restaurant when he's early for a reservation." },
+        { n: "The gate was shut. The persimmon over the wall was bare. Behind it the house stood with its shutters closed and its yard light off, and in the garden, on the bench by the capped well, there was nobody, and there had been nobody since the twenty-first. Kanda-san didn't look at any of that. He looked at the front door, pleasantly, as if it were about to open." },
+        { s: 'akihiko', f: 'neutral', t: "Kanda-san. Good evening." },
+        { n: "The old man turned and his whole face lit up. He was rosy. He was rosier than he'd been in the autumn. His eyes were bright and kind and very far away." }, // Dec 13 2026 (review) (rank 7 is usually played in November)
+        { n: "*There he is. The boy who runs.* He clapped Akihiko on the arm. *She's late tonight. She's never late. I expect she's got something special on. It's a big week. You'll stay for it? She always asks after you.*" },
+        { n: "Akihiko took his arm. Gently. The way you'd take the arm of a man on an icy step." },
+        { s: 'akihiko', f: 'neutral', t: "She's not coming tonight, Kanda-san. Let's get you home. It's cold. I'll walk you." },
+        { n: "*Oh, she'll come. She said six. She always says six.* But he came. He let Akihiko turn him round and walk him up the road toward the station, chatting, about the gym, about a fight in 1971 that he'd won on points and still thought about, about the boy who runs, and how the lady always said he ought to bring that boy, *he's thin, she says, he's all bones and nerve*; and Akihiko walked beside him with his hand on the old man's arm, and the hand was closed. Solar saw it. On the good wool of the sleeve, closing, a little more every step, the knuckles going white." },
+        { n: "At the corner by the station Kanda-san stopped and looked down at his own sleeve, at the hand on it, and then up at Akihiko's face, and his own face cleared for a second, all the way, the way a window clears when you wipe the steam off it." },
+        { n: "*Let go, son. You'll tear it. I'm only going to supper.*" },
+        { n: "Akihiko's hand didn't open. She watched him look at it, the way he'd looked at it on the banister, as if it belonged to somebody else." },
+        { choose: [
+          { t: "(Say nothing. It's his hand. Let him decide.)", notes: 3, then: [
+            { n: "She didn't say anything. She stood a step back on the pavement and let it be his, and watched him fight his own fingers in the cold under a streetlamp while an old man waited patiently to be let go of." },
+            { n: "It took a long time. Then the little finger came up. Then the next. On his own, one at a time, prying, the way Junpei did it, without Junpei. When the last one came off the sleeve Kanda-san patted the hand, twice, the way you'd pat a dog that had done well, and walked on alone up the road toward his flat over the gym, and at the corner turned, and waved." }
+          ] },
+          { t: "(Put your hand on his wrist. Not on his fingers. Just there.)", notes: 3, then: [
+            { n: "She put her hand on his wrist. Not prying. Not pulling. Just there, on the cold bone of it, the way you'd put a hand on someone's back on a staircase. He looked at it. And his fingers opened, all at once, as if the hand had only been waiting for somebody to notice it was there." },
+            { n: "Kanda-san patted the hand, twice, and walked on alone up the road toward his flat, and at the corner turned, and waved." }
+          ] },
+          { t: "Come home with us tonight, Kanda-san. Have supper at the dorm.", notes: 2, then: [
+            { n: "*Oh, that's kind. That's very kind, young lady.* He patted her hand where it lay on Akihiko's. *But I've got a place laid. It'd be rude.*" },
+            { n: "And he took Akihiko's fingers off his own sleeve himself, one at a time, very gently, as if they were a child's, and walked on up the road toward his flat over the gym, and at the corner turned, and waved." }
+          ] }
         ] },
-        { t: "(Put your hand on his wrist. Not on his fingers. Just there.)", notes: 3, then: [
-          { n: "She put her hand on his wrist. Not prying. Not pulling. Just there, on the cold bone of it, the way you'd put a hand on someone's back on a staircase. He looked at it. And his fingers opened, all at once, as if the hand had only been waiting for somebody to notice it was there." },
-          { n: "Kanda-san patted the hand, twice, and walked on alone up the road toward his flat, and at the corner turned, and waved." }
-        ] },
-        { t: "Come home with us tonight, Kanda-san. Have supper at the dorm.", notes: 2, then: [
-          { n: "*Oh, that's kind. That's very kind, young lady.* He patted her hand where it lay on Akihiko's. *But I've got a place laid. It'd be rude.*" },
-          { n: "And he took Akihiko's fingers off his own sleeve himself, one at a time, very gently, as if they were a child's, and walked on up the road toward his flat over the gym, and at the corner turned, and waved." }
-        ] }
+        { n: "Akihiko stood on the corner with his hand open at his side for a long time after the old man had gone." },
+        { s: 'akihiko', f: 'sad', t: "He'll be back at the gate at six tomorrow. And the day after. I'll walk him home every night. I'll walk him home every night until it's March." },
+        { s: 'akihiko', f: 'serious', t: "And I know what that is. I'm not stupid. That's holding on. That's just holding on, with walking in it." }
+      ], else: [ // Dec 13 2026 (Kat's answers) (rank 9 played after 1/20: nobody at the gate)
+        { s: 'akihiko', f: 'neutral', t: "Come on. It's nearly six. There's somewhere I go at six." }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { place: 'The Oka Boarding House · Gate', time: 'Evening', bg: 'eqx-oka-gate-night-winter', music: 'eerie', soft: true }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { n: "There was nobody at the gate. The gate was shut and the persimmon over the wall was bare, and the house stood behind it with its shutters closed and every window dark, the way it had stood since the twenty-first; and on the pavement in front of it, where a man would stand if he were early for a reservation, there was nothing but frost." }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { s: 'akihiko', f: 'neutral', t: "Kanda-san. He was here every night. Six o'clock, in his good coat, waiting for her to open the door. I walked him home every night. I was going to walk him home every night until it was March." }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { n: "He looked down at his right hand. It was closed. He didn't seem to know it was, and she watched him find out, and not open it." }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { s: 'akihiko', f: 'sad', t: "You saw him. In the rows. Standing, with his fists up, like it was 1971. He didn't wait for March." }, // Dec 13 2026 (Kat's answers) (after-1/20 variant)
+        { s: 'akihiko', f: 'serious', t: "And I still come. Six o'clock. I know what that is. I'm not stupid. That's holding on, with nobody in it." } // Dec 13 2026 (Kat's answers) (after-1/20 variant)
       ] },
-      { n: "Akihiko stood on the corner with his hand open at his side for a long time after the old man had gone." },
-      { s: 'akihiko', f: 'sad', t: "He'll be back at the gate at six tomorrow. And the day after. I'll walk him home every night. I'll walk him home every night until it's March." },
-      { s: 'akihiko', f: 'serious', t: "And I know what that is. I'm not stupid. That's holding on. That's just holding on, with walking in it." },
       { ifRoute: 'romance', then: [
         { place: 'Iwatodai Dorm · Akihiko’s Room', time: 'Night', bg: 'akihiko-bedroom', music: 'tender', soft: true },
         { n: "His room was cold. The wall of tape glowed gray in the streetlight, every strip, every number, all year. He sat down on the edge of the bed and didn't take his jacket off and she stood between his knees and took his face in her hands, and he leaned into them with his eyes shut, the whole weight of his head, like a man putting down a bag." },
-        { s: 'akihiko', f: 'sad', t: "I couldn't open it. My own hand. On an old man's sleeve." },
+        { s: 'akihiko', f: 'sad', t: "I couldn't open it. My own hand. At a gate, for an old man." }, // Dec 13 2026 (Kat's answers) (true before and after 1/20)
         { n: "She kissed him. Slow. His hands came up and stopped, an inch from her hips, and stayed there, trembling, until she took them and put them where they wanted to go herself, and then he made a sound against her mouth like he'd been holding his breath for a mile, and pulled her down." },
         { n: "Later, with the lamp off and the blanket over both of them and the sweat going cold on his back, he lay with his face in her neck and his hand flat on her stomach, open, and said into her skin that it was the only place it ever stayed open by itself, and that he didn't know what that meant, and that he didn't want to know yet." }
       ], else: [
@@ -1365,7 +1375,7 @@
       { n: "At one her phone buzzed." },
       { phone: [
         { from: 'akihiko', t: "68:20." },
-        { from: 'akihiko', t: "Seven saucers. I ran past all of them. Then I walked an old man home and couldn't let go of his coat." },
+        { from: 'akihiko', t: "Seven saucers. I ran past all of them. Then I stood at a gate at six o'clock for an old man and couldn't open my hand." }, // Dec 13 2026 (Kat's answers) (true before and after 1/20)
         { from: 'akihiko', t: "I'm faster at one than the other. I'm going to work on that." }
       ], contact: 'akihiko' }
     ] },
@@ -1456,28 +1466,36 @@
       { s: 'akihiko', f: 'neutral', t: "No idea. You've got the watch. I didn't look once. I don't know how far we went or how long it took. I just went where you went." },
       { s: 'akihiko', f: 'earnest', t: "...It was the best run I've had all year." },
       { place: 'Port Island · Pier', time: 'Evening', bg: 'port-island-pier-night', music: 'dorm', soft: true },
-      { n: "Junpei was at the gate when they came back up. Of course he was. With his hands in his jacket and the betting book under his arm and a can of cocoa he'd clearly been drinking for some time." },
-      { s: 'junpei', f: 'happy', t: "Senpai! Solar! I need a witness. Two witnesses. It's official business. It's the biggest bet in the history of the book." },
-      { n: "He opened the book on the gate post, beside the ninth saucer's empty bollard, and showed them. A new page. At the top, in his biggest capitals, underlined three times: *FINAL BET.* And under it: *EVERYBODY MAKES IT TO MARCH.*" },
-      { s: 'junpei', f: 'neutral', t: "House is taking all comers. Nobody's taken it. Can you believe that? Nobody in that whole building'll bet against it. So I need you to sign as witnesses that the house put it up and nobody took it. That way when it pays out, it's legal." },
-      { n: "Akihiko took the pen. He looked at the page for a long time. *EVERYBODY MAKES IT TO MARCH.* Then at Junpei, red-nosed, grinning, with cocoa on his upper lip." },
-      { n: "He signed. *Sanada, witness.* Neat, small, the hand he used for the tape. Then he gave her the pen." },
-      { choose: [
-        { t: "(Sign it.)", notes: 3, then: [
-          { n: "She signed under Akihiko. Junpei blew on the ink and closed the book on it carefully, like a man closing a box with something alive in it." }
-        ] },
-        { t: "(Sign it. Then put a hand on Junpei's head, the way Taejoon does.)", notes: 3, then: [
-          { n: "She signed, and then put her hand on the top of Junpei's head, on his cap, heavy, for the length of a breath. He went very still under it, and then went red, and said *what, what's that, what's that for*, and didn't move away." }
-        ] }
-      ] },
-      { ifRoute: 'friend', then: [
-        { s: 'junpei', f: 'neutral', t: "And senpai. The deal's still on. Loud voice, fast hands. I've been training on jars. I can do a pickle jar in two seconds now. Ken timed it." },
-        { s: 'akihiko', f: 'neutral', t: "...Good. Don't get slow." }
+      { ifFlag: 'dead.junpei', then: [ // Dec 13 2026 (Kat's answers) (rank 11 can play after 2/18 on a path where Junpei is dead)
+        { n: "The betting book was on the gate post when they came back up. Somebody had left it there, open, weighted with a can of cocoa gone cold, at a page near the back. At the top, in his biggest capitals, underlined three times: *FINAL BET.* And under it: *EVERYBODY MAKES IT TO MARCH.*" }, // Dec 13 2026 (Kat's answers) (after-2/18 variant: Junpei is dead)
+        { n: "Under the bet there was a line for witnesses, ruled in biro, and nothing on it. Nobody had taken it. Nobody in that whole building would have bet against it." }, // Dec 13 2026 (Kat's answers) (after-2/18 variant: Junpei is dead)
+        { n: "Akihiko took the pen out of the spine of the book. He looked at the page for a long time. Then he signed. *Sanada, witness.* Neat, small, the hand he used for the tape. Then he gave her the pen, and she signed under him, and he closed the book on it carefully, like a man closing a box with something alive in it, and put the can back on top." }, // Dec 13 2026 (Kat's answers) (after-2/18 variant: Junpei is dead)
+        { s: 'akihiko', f: 'sad', t: "He always wanted witnesses. For everything. He said it made it legal." }, // Dec 13 2026 (Kat's answers) (after-2/18 variant: Junpei is dead)
+        { n: "He stood at the gate with his hand open at his side and something going over his face that he didn't say." } // Dec 13 2026 (Kat's answers) (after-2/18 variant: Junpei is dead)
       ], else: [
-        { s: 'junpei', f: 'neutral', t: "And senpai, if your hand does the rail thing again, I'm getting it in two seconds now. Pickle jars. Ken timed it." },
-        { s: 'akihiko', f: 'neutral', t: "...Good. Don't get slow." }
+        { n: "Junpei was at the gate when they came back up. Of course he was. With his hands in his jacket and the betting book under his arm and a can of cocoa he'd clearly been drinking for some time." },
+        { s: 'junpei', f: 'happy', t: "Senpai! Solar! I need a witness. Two witnesses. It's official business. It's the biggest bet in the history of the book." },
+        { n: "He opened the book on the gate post, beside the ninth saucer's empty bollard, and showed them. A new page. At the top, in his biggest capitals, underlined three times: *FINAL BET.* And under it: *EVERYBODY MAKES IT TO MARCH.*" },
+        { s: 'junpei', f: 'neutral', t: "House is taking all comers. Nobody's taken it. Can you believe that? Nobody in that whole building'll bet against it. So I need you to sign as witnesses that the house put it up and nobody took it. That way when it pays out, it's legal." },
+        { n: "Akihiko took the pen. He looked at the page for a long time. *EVERYBODY MAKES IT TO MARCH.* Then at Junpei, red-nosed, grinning, with cocoa on his upper lip." },
+        { n: "He signed. *Sanada, witness.* Neat, small, the hand he used for the tape. Then he gave her the pen." },
+        { choose: [
+          { t: "(Sign it.)", notes: 3, then: [
+            { n: "She signed under Akihiko. Junpei blew on the ink and closed the book on it carefully, like a man closing a box with something alive in it." }
+          ] },
+          { t: "(Sign it. Then put a hand on Junpei's head, the way Taejoon does.)", notes: 3, then: [
+            { n: "She signed, and then put her hand on the top of Junpei's head, on his cap, heavy, for the length of a breath. He went very still under it, and then went red, and said *what, what's that, what's that for*, and didn't move away." }
+          ] }
+        ] },
+        { ifRoute: 'friend', then: [
+          { s: 'junpei', f: 'neutral', t: "And senpai. The deal's still on. Loud voice, fast hands. I've been training on jars. I can do a pickle jar in two seconds now. Ken timed it." },
+          { s: 'akihiko', f: 'neutral', t: "...Good. Don't get slow." }
+        ], else: [
+          { s: 'junpei', f: 'neutral', t: "And senpai, if your hand does the rail thing again, I'm getting it in two seconds now. Pickle jars. Ken timed it." },
+          { s: 'akihiko', f: 'neutral', t: "...Good. Don't get slow." }
+        ] },
+        { n: "Junpei went off up the road toward the monorail, swinging the book, singing something tuneless. Akihiko watched him go, the way he'd watched him go down the stairs in December, with his hand open at his side and something going over his face that he didn't say." }
       ] },
-      { n: "Junpei went off up the road toward the monorail, swinging the book, singing something tuneless. Akihiko watched him go, the way he'd watched him go down the stairs in December, with his hand open at his side and something going over his face that he didn't say." },
       { ifCount: { of: ['eqx-asked-akihiko'], min: 1 }, then: [
         { s: 'akihiko', f: 'neutral', t: "...You asked me. Stay, you said. And I didn't even have to think." }, // Dec 13 2026 (review) (the ask can be rank 3, 6 or 8)
         { s: 'akihiko', f: 'serious', t: "I keep thinking about that. Not because I'm sorry. Because it's the only thing anybody's ever asked me for that I wanted to give so much I'd have held on through anything. I don't know if that's the best thing about me or the worst." }
@@ -1532,7 +1550,11 @@
       { n: "He came back and sat down beside her. He didn't tell her which box. She didn't ask. Neither of them was going to, she realized, ever; it was the first thing in a year that was only his, and he'd done it without her face to read, and he was shaking a little, and grinning, and trying not to do either." },
       { s: 'akihiko', f: 'happy', t: "Mine. That's mine. I did a thing that was just mine." },
       { s: 'akihiko', f: 'earnest', t: "It's going to sound stupid. I don't think I've ever done that. Everything I've ever done was for Miki, or Shinji, or Mitsuru, or the team, or you. I've never done one thing and not known who it was for." },
-      { s: 'akihiko', f: 'neutral', t: "...It was for me. Whatever it was. I'm not going to tell anybody. Not even Shinji." },
+      { ifFlag: 'dead.shinjiro', then: [ // Dec 13 2026 (Kat's answers) (Shinjiro can be dead by rank 12)
+        { s: 'akihiko', f: 'neutral', t: "...It was for me. Whatever it was. I'm not going to tell anybody. Not even at the stone." } // Dec 13 2026 (Kat's answers) (dead.shinjiro variant)
+      ], else: [
+        { s: 'akihiko', f: 'neutral', t: "...It was for me. Whatever it was. I'm not going to tell anybody. Not even Shinji." }
+      ] },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "He heard himself say it. She saw him hear it. He looked at the post box for a long time, and at his own hand, and then laughed, once, quietly, at the ground." },
         { s: 'akihiko', f: 'sad', t: "...Especially not Shinji." }
@@ -1562,7 +1584,7 @@
         { s: 'akihiko', f: 'sad', t: "I'm alive because I couldn't let go. That's the sentence. I've been trying to say it any other way for three days and that's the only way it goes." },
         { choose: [
           { t: "(Take his hand. Fold his fingers down over yours, one at a time, yourself.)", notes: 3, then: [
-            { n: "She took his right hand and folded it. The way she had on the stairs. One finger at a time, down over hers, gently, the little one first, the way Junpei had opened them, backward. He let her. It was the only way they'd close." },
+            { n: "She took his right hand and folded it. One finger at a time, down over hers, gently, the little one first, the way Junpei had opened them, backward. He let her. It was the only way they'd close." }, // Dec 13 2026 (Kat's answers) (Solar never folded his hand on the stairs; Junpei opened it)
             { n: "He looked at his hand closed round hers as if it were a photograph of something that had happened a long time ago to somebody else." },
             { s: 'akihiko', f: 'sad', t: "...You do it backward. From the little finger. Like him." }
           ] },
@@ -1588,7 +1610,11 @@
           { s: 'akihiko', f: 'serious', t: "I couldn't let go. I want you to know that. I want it on the record. I was holding the rotten one with everything I had and I couldn't. It took Iori screaming the one thing. The one thing. *Her call.* And it was like being slapped awake." },
           { s: 'akihiko', f: 'neutral', t: "I'd heard it all year. From you. From your dad. From Haechan, the way he doesn't ask. I knew it. It turns out knowing it isn't the same as somebody yelling it at you on a rope. I needed the yelling. That's embarrassing. I'm keeping it anyway." }
         ], else: [
-          { n: "He was running. Not fast. Out and back at an easy pace past eleven white saucers, the last of them on the bollard nearest the gate now, and he didn't have the stopwatch. It was in her pocket, still, from the day she'd set the pace. He hadn't come for it." },
+          close([ // Dec 13 2026 (Kat's answers) (she kept the stopwatch only on rank 11's close() branch)
+            { n: "He was running. Not fast. Out and back at an easy pace past eleven white saucers, the last of them on the bollard nearest the gate now, and he didn't have the stopwatch. It was in her pocket, still, from the day she'd set the pace. He hadn't come for it." }
+          ], [
+            { n: "He was running. Not fast. Out and back at an easy pace past eleven white saucers, the last of them on the bollard nearest the gate now, and he didn't have the stopwatch. It was hanging on the gate post by its cord where he'd left it, ticking for nobody. He hadn't looked at it once." } // Dec 13 2026 (Kat's answers) (variant when he took the stopwatch back)
+          ]),
           { s: 'akihiko', f: 'neutral', t: "No idea. Didn't time it." },
           { n: "He said it before she could ask, coming in at the gate, and stood there with his hands on his hips, breathing, looking back down the pier." },
           { s: 'akihiko', f: 'neutral', t: "On the rope. When I let go. You were above me. You didn't say anything. You didn't say *hold on*. You didn't say *let go*. You just looked." },
@@ -1680,7 +1706,11 @@
       { n: "He was standing at the gate looking at it. Not touching it. His hands at his sides." },
       { s: 'akihiko', f: 'neutral', t: "Right on time. I did the sum in November and it came out today. It always comes out." }, // Dec 13 2026 (review) (the scene opens on the last day of February)
       { s: 'akihiko', f: 'neutral', t: "I'm going to run first. Then I'll deal with it. Will you time me?" },
-      { n: "He held out the stopwatch. She'd given it back in the end. He'd come and got it, and begged, the way he'd promised, on the dorm stairs, in front of Hanni, who'd laughed so hard she'd sat down." },
+      close([ // Dec 13 2026 (Kat's answers) (the begging was promised only on rank 11's close() branch)
+        { n: "He held out the stopwatch. She'd given it back in the end. He'd come and got it, and begged, the way he'd promised, on the dorm stairs, in front of Hanni, who'd laughed so hard she'd sat down." }
+      ], [
+        { n: "He held out the stopwatch. He'd worn it round his neck since the beginning of February, and taken it off and looked at it and hung it back more times than she could count, and now he was holding it out to her on his open palm." } // Dec 13 2026 (Kat's answers) (variant when he took the stopwatch back)
+      ]),
       { n: "She took it. He went." },
       { n: "He ran it the way she'd first seen him run it, in April, in the drizzle, with nobody on the pier: flat out, all of it, the whole three hundred and twelve, past every saucer, one, two, ten, thirteen, never looking at them, his feet ringing on the boards and his arms going, his hands loose, loose, loose, the way you hold them till the last second; and at the far end he slapped the last bollard with his open palm and turned and came back. She watched him come. She watched him the whole way, and she'd watched him run a hundred times, in two worlds, in two years, and she'd never once seen him run like he was going toward something." },
       { s: 'solar', f: 'happy', t: "Forty-nine." },
@@ -1692,7 +1722,7 @@
       { n: "It was warm. She saw that from how he held it. Warm like a plate out of a cupboard over a stove. There was a fine pale dust in the dip of it. His hand closed on it, the old way, all at once, the knuckles going white, the way his hand had closed on every rail and banister and sleeve and strand all year; and he looked at his hand doing it, and stood there." },
       { n: "Then he walked out to the end of the pier with it. All the way. Past the thirteen others. To the last bollard and the drop and the flat blue water. And held it out over the bay at arm's length." },
       { cg: 'eqx-aki-saucer' },
-      { n: "His fingers opened. Not all at once. The little one first, then the next, one at a time, the way Junpei had done it on the stairs, the way he'd been practising every day of his life without knowing; until the saucer was lying on his open palm with nothing holding it, held out over the water, and he turned his hand over, slowly, and it fell." }, // Dec 13 2026 (review) (the stairs fold plays only on one 2/19 path)
+      { n: "His fingers opened. Not all at once. The little one first, then the next, one at a time, the way Junpei had done it on the stairs, the way he'd been practicing every day of his life without knowing; until the saucer was lying on his open palm with nothing holding it, held out over the water, and he turned his hand over, slowly, and it fell." }, // Dec 13 2026 (review) (the stairs fold plays only on one 2/19 path) // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "It didn't splash. It went into the bay edge-first like a coin, and was gone." },
       { cg: null },
       { n: "He walked back along the pier. At each bollard he stopped, and picked up the saucer on it, and didn't close his hand, and tipped it off his open palm into the water. Thirteen times. She walked out to meet him and they did the last ones together, a saucer each, side by side, not throwing them, letting them go, the gulls on the shed roofs watching with enormous interest, and when the last one went into the bay the pier was just a pier. Bollards. Boards. Salt." },

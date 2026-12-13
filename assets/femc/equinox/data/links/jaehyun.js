@@ -46,7 +46,7 @@
   world: 'R', romance: null, starts: '4/8', lodging: 'guesthouse',
   home: { area: 'shrine', spot: 'The Steps', slot: 'after', days: [1, 2, 4, 5, 6],
           hint: 'Afternoons at Naganaki Shrine, running the hundred and twelve steps until the light goes.' },
-  approach: "Someone is running the long stone stairs up to Naganaki Shrine, all the way, at an even pace that doesn't change between the bottom and the top, and turning at the torii, and coming back down, and doing it again.",
+  approach: "Jaehyun is running the long stone stairs up to Naganaki Shrine, all the way, at an even pace that doesn't change between the bottom and the top, and turning at the torii, and coming back down, and doing it again.", // Dec 13 2026 (Kat's answers) (the map hint names people Solar already knows)
   cast: { 'jaesang-runners': 'Jaesang', 'solji-runners': 'Solji' },
   ranks: [
     { after: '4/13', title: '1: the offer stands', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
@@ -562,8 +562,13 @@
         ] }
       ] },
       { ifEvent: 'eqx-equinox', then: [
-        { s: 'jaesang-runners', f: 'neutral', t: "Your mother would have made me come. She'd have stood at the door with my shoes in her hand. *Go and watch him once,* she'd have said, *without a pen.*" },
-        { n: "He said *would have*. He said it very carefully, the way you'd set something down on a table that you knew had a crack in it. Solar didn't say anything. Neither did he. A bell rang once at the top of the steps, rung by nobody." }
+        { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 5 can play after the mothers are back)
+          { s: 'jaesang-runners', f: 'neutral', t: "Your mother made me come. From her chair, with the lamp on. She held my shoes out at arm's length so she wouldn't have to turn round. *Go and watch him once,* she said, *without a pen.*" },
+          { n: "He said it very carefully, the way you'd set something down on a table that you knew had a crack in it. She didn't remember October. She remembered exactly how to send a man out of a door. Solar didn't say anything. Neither did he." }
+        ], else: [
+          { s: 'jaesang-runners', f: 'neutral', t: "Your mother would have made me come. She'd have stood at the door with my shoes in her hand. *Go and watch him once,* she'd have said, *without a pen.*" },
+          { n: "He said *would have*. He said it very carefully, the way you'd set something down on a table that you knew had a crack in it. Solar didn't say anything. Neither did he. A bell rang once at the top of the steps, rung by nobody." }
+        ] }
       ], else: [
         { s: 'jaesang-runners', f: 'neutral', t: "Your mother made me come. She stood at the door of that boarding house with my shoes in her hand. *Go and watch him once,* she said, *without a pen.*" },
         { s: 'jaesang-runners', f: 'neutral', t: "...I checked my pockets for a pen on the way. Twice. Before I could stop myself. I don't have one. She took it." }
@@ -625,7 +630,11 @@
       { s: 'jaesang-runners', f: 'neutral', t: "No. I didn't think it needed saying. I thought it was obvious." },
       { cg: null },
       { ifEvent: 'eqx-equinox', then: [
-        { s: 'jaesang-runners', f: 'neutral', t: "...Your mother always said it wasn't." }
+        { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 5 can play after the mothers are back)
+          { s: 'jaesang-runners', f: 'neutral', t: "...Your mother says it wasn't." }
+        ], else: [
+          { s: 'jaesang-runners', f: 'neutral', t: "...Your mother always said it wasn't." }
+        ] }
       ], else: [
         { s: 'jaesang-runners', f: 'neutral', t: "...Your mother says it wasn't." }
       ] },
@@ -648,7 +657,11 @@
       { place: 'Naganaki Shrine · The Steps', time: 'Evening', bg: 'naganaki-shrine-night', soft: true },
       { n: "Her father left at seven, when the lamps came on. He stood up and brushed off his trousers and looked at his watch, his own, the gold one, out of habit, and caught himself looking, and put his hand over it." },
       { ifEvent: 'eqx-equinox', then: [
-        { s: 'jaesang-runners', f: 'neutral', t: "...Dinner's at seven thirty. Mr. Kim's cooking. Nobody's going to eat it. Come anyway." }
+        { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 5 can play after the mothers are back)
+          { s: 'jaesang-runners', f: 'neutral', t: "...Dinner's at seven thirty. Your mother will want to know you ate. She asks every night now. Three times." }
+        ], else: [
+          { s: 'jaesang-runners', f: 'neutral', t: "...Dinner's at seven thirty. Mr. Kim's cooking. Nobody's going to eat it. Come anyway." }
+        ] }
       ], else: [
         { s: 'jaesang-runners', f: 'neutral', t: "...Dinner's at seven thirty. Your mother will want to know you ate. The landlady will ask too. She asks everyone." }
       ] },
@@ -1178,7 +1191,11 @@
     ] },
     { after: '1/10', title: '9: the old man runs', place: 'Naganaki Shrine · The Steps', time: 'Early Morning', music: 'tender', scene: [
       { bg: 'naganaki-shrine-winter' },
-      { n: "Jaehyun texted at five forty in the morning, on the holiday, the day the town's twenty-year-olds put on kimono and suits and went to the ward office to be told they were grown up. One line. No punctuation. The way he texted when he'd been awake a while." },
+      { ifBefore: '1/11', then: [ // Dec 13 2026 (Kat's answers) (rank 9 can play after Coming of Age Day)
+        { n: "Jaehyun texted at five forty in the morning, on the holiday, the day the town's twenty-year-olds put on kimono and suits and went to the ward office to be told they were grown up. One line. No punctuation. The way he texted when he'd been awake a while." }
+      ], else: [
+        { n: "Jaehyun texted at five forty in the morning. One line. No punctuation. The way he texted when he'd been awake a while." }
+      ] },
       { phone: [{ from: 'jaehyun', t: "steps. now if youre up. dont bring anything. bring a coat" }], contact: 'jaehyun' },
       { n: "She was up. Everyone was up, most mornings, now, at odd hours, in odd places. She put her coat on over her pajamas and went." },
       { n: "The shrine in January at six was gray and blue and so cold it rang. Frost on everything. Frost on the steps in the cups of them, all hundred and twelve, white, so that from the bottom the whole long flight looked like a ladder of shallow white bowls going up into the dark under the trees to the red torii, small, at the top. Nobody had been up them yet. Not a print." },
@@ -1248,7 +1265,11 @@
         ] }
       ] },
       { n: "Walking home, ahead of them on the hill, Jaesang walked a step in front, the way he always had; and then, at the corner by the vending machine where Akihiko was very badly pretending to read the drinks, he stopped, and waited, without seeming to wait, until Jaehyun was beside him; and then walked on beside him, not in front." },
-      { n: "At the dorm gate Solji was on the step in her coat. Outside. In the cold, at six forty in the morning, with the notebook in her hands, the cream one, open. She'd come out to wait. She didn't ask how it had gone. She looked at the two of them, at her husband's hair standing up at the back, at his ankles; and she looked down at the notebook, and wrote something in it, and showed them." },
+      { ifFlag: 'eqx-jaehyun-notebook-mom', then: [ // Dec 13 2026 (Kat's answers) (she has the cream notebook only if Solar gave it to her in rank 8)
+        { n: "At the dorm gate Solji was on the step in her coat. Outside. In the cold, at six forty in the morning, with the notebook in her hands, the cream one, open. She'd come out to wait. She didn't ask how it had gone. She looked at the two of them, at her husband's hair standing up at the back, at his ankles; and she looked down at the notebook, and wrote something in it, and showed them." }
+      ], else: [
+        { n: "At the dorm gate Solji was on the step in her coat. Outside. In the cold, at six forty in the morning, with the kitchen's shopping pad in her hands and a pencil. She'd come out to wait. She didn't ask how it had gone. She looked at the two of them, at her husband's hair standing up at the back, at his ankles; and she looked down at the pad, and wrote something on it, and showed them." }
+      ] },
       { n: "*Out together. Back together. 6:41.*" }
     ] },
     { after: '2/8', title: '10: did you see it', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
@@ -1318,8 +1339,13 @@
           { s: 'jaehyun', f: 'happy', t: "I'll look up anyway. Out of habit. That one I'm keeping." }
         ] }
       ] },
-      { n: "He took the notebook out of his jacket. The cream one, their mother's. Soft-covered, the pencil in the spine. Most of it was hers now again, since December; she'd started writing in it every morning, small, crooked, slanted, the hand she didn't remember being hers, and he'd stopped writing in it at all, because it wasn't his job any more." },
-      { n: "He opened it at the newest page. Under their mother's line from that morning, *Out early. Snow. Back when he's back.*, he wrote something, and tore the corner of the page off very carefully along a fold, and gave the torn piece to Solar." },
+      { ifFlag: 'eqx-jaehyun-notebook-mom', then: [ // Dec 13 2026 (Kat's answers) (the cream notebook is hers again only on eqx-jaehyun-notebook-mom)
+        { n: "He took the notebook out of his jacket. The cream one, their mother's. Soft-covered, the pencil in the spine. Most of it was hers now again, since December; she'd started writing in it every morning, small, crooked, slanted, the hand she didn't remember being hers, and he'd stopped writing in it at all, because it wasn't his job any more." },
+        { n: "He opened it at the newest page. Under their mother's line from that morning, *Out early. Snow. Back when he's back.*, he wrote something, and tore the corner of the page off very carefully along a fold, and gave the torn piece to Solar." }
+      ], else: [
+        { n: "He took the notebook out of his jacket. The cream one, their mother's. Soft-covered, the pencil in the spine. Years of her, and then his capitals; and folded into the back now, flattened, a paper napkin with *Back 7:58* on it in her crooked hand, and behind that, every morning since, a slip torn off the kitchen pad." },
+        { n: "He took out the newest slip, this morning's, *Out early. Snow. Back when he's back.*, and tucked it in at the last page, and under it, on the page, he wrote something, and tore the corner off very carefully along a fold, and gave the torn piece to Solar." }
+      ] },
       { n: "It said: *Up. Didn't count. She saw it.*" },
       { n: "Then, in front of her, he put the notebook down on the top step, open, in the snow, and took a photograph of it with his phone. The page, the pencil, the white. He showed her the picture. He didn't send it to anybody. He looked at it for a while, and then he put the phone away." },
       { s: 'jaehyun', f: 'neutral', t: "That's the last one. Of the procedure. I've been writing you procedures since the spring. Three knocks. Left hand. Back by eight. I had a whole last step planned. For the door, when there's a door." }, // Dec 13 2026 (review) (rank 1 can play in May)

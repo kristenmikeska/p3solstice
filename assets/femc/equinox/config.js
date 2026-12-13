@@ -89,6 +89,9 @@ window.FEMC_GAME_CONFIG = {
     'battle/art/personas/trismegistus.webp': 'equinox/art/personas/trismegistus-equinox.webp?v=1',
     'battle/art/personas/artemisia.webp': 'equinox/art/personas/artemisia-equinox.webp?v=1',
     'battle/art/personas/athena.webp': 'equinox/art/personas/athena-equinox.webp?v=1' },
+  // Dec 13 2026 (Kat's answers) (the scene time label is "The Red Hour" everywhere in Equinox. scene.js shows this word for a
+  // line's `time`; the data keeps 'The Dark Hour' where the engine's night art / red wash / music / no-weather rules key on it)
+  timeWords: { 'The Dark Hour': 'The Red Hour', 'Dark Hour': 'The Red Hour' },
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',

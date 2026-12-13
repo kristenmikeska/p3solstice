@@ -9,8 +9,8 @@
    → eqx-hc-bar-open, or hums it with him → eqx-hc-her-bar; Dalnim "it's just the job"). 11 '11: intentions' 2/5 (stairs:
    Jaesang on a dining chair, Taejoon on his step, Jaesang asks his intentions: "I've got wants"; Taejoon's "Good"; Mr. Kim's
    three votes). 12 '12: another hour' 2/10 (Paulownia karaoke: trot for Taejoon; the machine queues the lullaby, he pulls
-   the plug; he asks the clerk for another hour, his first ask for himself → eqx-hc-another-hour). 13 '13: grey strands'
-   2/20 (roof after the rope: dead.junpei / eqx-her-call; his grey strand by eqx-asked-haechan / eqx-hc-floor-okay /
+   the plug; he asks the clerk for another hour, his first ask for himself → eqx-hc-another-hour). 13 '13: gray strands' // Dec 13 2026 (Kat's answers) (American spelling)
+   2/20 (roof after the rope: dead.junpei / eqx-her-call; his gray strand by eqx-asked-haechan / eqx-hc-floor-okay / // Dec 13 2026 (Kat's answers) (American spelling)
    asks.haechan; Elizabeth: no scar crosses; his palm-out sign "means I've still got it" = the strangers ending's
    "Still got it"). 14 '14: the forecast' 2/24 (laundry room, the receipts sorted for Saturday; his plan per ifChoice red:
    R music-building steps, S the yard before light, H he keeps the deal, stay "I'll tell you in the field", equinox unknown;
@@ -46,7 +46,7 @@
    Rank 4 (from 7/29, after eqx-hunted 7/27 where he speaks the favor: the laundry room in the summer heat, then the dorm
    roof where half the house sleeps; the red hour) holds his ask: tally asks.haechan 'yes' (+ cakes) / 'choose' (+ choose) /
    'no'; reads the kiss flags (dating) and may set eqx-hc-roof-kiss (a first kiss on the roof); ifEvent eqx-equinox guards a
-   late play; after the red, ifChoice asks.haechan colours how the line in his head goes quiet.
+   late play; after the red, ifChoice asks.haechan colors how the line in his head goes quiet. // Dec 13 2026 (Kat's answers) (American spelling)
    Rank 5 (from 8/29, after the parents' arrival: the dorm front gate with Taejoon, then the laundry room turned into a booth,
    recording in the red; a word on the tape in Solar's voice she never said; dawn at the gate with Taejoon) branches on
    eqx-equinox (mothers here / taken), eqx-hc-gap-sang, asks.haechan, the kiss flags; sets eqx-hc-take-erased | -kept.
@@ -620,18 +620,19 @@
       { n: "He'd turned his head. He was looking at her now, at last, a hand's width away on the next futon, with the red on his face and his eyes very wide and very dark, and his mouth was open a little, the way a mouth opens just before a word. She watched it. She watched him not close it. She watched the line come up his throat like something swallowed wrong, polite, patient, *please*, in his voice and with her name for him in it, and stop behind his teeth." },
       { s: 'haechan', f: 'serious', t: "...Sol." },
       { n: "That was all. That was all that came out. His hand had closed on the staff paper so hard she heard it crumple. He was shaking. In the red, in the heat, a boy who'd climbed down a well in the dark with no light to find her, lying on a futon on a roof, shaking with how badly he wanted to say four words and how badly he didn't." },
-      { s: 'haechan', f: 'sad', t: "So where do I put it. Please. That's not— God, I'm not asking you to *stay*. I'm asking where a thing like this goes. I've run out of drawer. You pick the drawer and I'll put it in." },
+      { s: 'haechan', f: 'sad', t: "So where do I put it. Please. That's not— God, I'm not asking you *that*. I'm asking where a thing like this goes. I've run out of drawer. You pick the drawer and I'll put it in." }, // Dec 13 2026 (Kat's answers) (Haechan never says stay, even to deny it)
       // CG: eqx-the-favor — a dorm roof in the blood-red hour, fans frozen mid-turn and a thread of smoke standing still over a saucer; a boy on a futon turned toward a girl on the next one, a crumpled strip of staff paper in his fist, his mouth just open on a word he isn't saying.
       { cg: 'eqx-the-favor' },
       { choose: [
         { t: "Then say it out loud, Hyuck. Not off the paper. I'd say yes.", notes: 3, tally: { cakes: 1, 'asks.haechan': 'yes' }, then: [
           { n: "She said it softly, across the hand's width, the way you'd say it to somebody standing on a ledge. It came out warm. It came out exactly right. She watched it reach him." },
-          { n: "He made a sound she'd never heard him make, in any life. Then he said it." },
-          { s: 'haechan', f: 'sad', t: "...Stay with me." },
+          { n: "He made a sound she'd never heard him make, in any life, half a laugh with all the air gone out of it, and turned his face back up to the red sky, and didn't say it. He said this instead." }, // Dec 13 2026 (Kat's answers) (he answers sideways and never says stay)
+          { s: 'haechan', f: 'neutral', t: "...Just so we're clear, I am not carrying two futons down those stairs in September. Yours is next to mine now. That's where it lives. Take it up with management." }, // Dec 13 2026 (Kat's answers) (his ask is a joke about futons; she hears it anyway)
+          { n: "She heard it. Under the futons and the management and the stairs, the way you hear the tune under a joke somebody's telling too fast, she heard every word he hadn't said, and so had the red." }, // Dec 13 2026 (Kat's answers) (his ask is a joke about futons; she hears it anyway)
           { s: 'solar', f: 'sad', t: "Okay." },
           { n: "His whole body let go. She saw it go out of him from the shoulders down, the way a rope goes slack when the weight on the end of it is set down, all at once, after a long time. He shut his eyes. He reached across the gap between the futons and found her hand and held it, hard, the scar across his palm against her knuckles, and his face did something open and young and enormously relieved, and he laughed, once, with his eyes still shut, a cracked breath of a laugh." },
           { n: "And Solar lay on the futon in the red holding his hand and felt something go out of her as she'd said it. Small. Warm. From somewhere under her ribs. It went, and it didn't come back, and she couldn't have said where it went, only that the boy beside her was happier than she'd seen him in a year, and that she felt, for no reason she could name, very slightly hungry." }, // Dec 12 2026 (review) (earlier yeses are optional)
-          { s: 'haechan', f: 'neutral', t: "...That was mine. Right? That was me. I said it." },
+          { s: 'haechan', f: 'neutral', t: "...That counted. Right? That was me. Not the paper. Me, and a futon, and management." }, // Dec 13 2026 (Kat's answers) (quotes the new sideways answer)
           { s: 'haechan', f: 'neutral', t: "That was me." }
         ] },
         { t: "Want it as loud as you like. Don't ask, and don't let it ask for you. If I stay, it'll be because I chose to. Not for you. Not for anyone.", notes: 2, tally: { choose: 1, 'asks.haechan': 'choose' }, then: [
@@ -965,9 +966,9 @@
       ] },
       { ifChoice: { 'asks.haechan': 'yes' }, then: [
         { n: "He was quiet for a long time. When he spoke again it was to the floor." },
-        { s: 'haechan', f: 'sad', t: "...I asked you. On the roof. In the summer. You said ask me, and I asked you, and you said okay." },
-        { s: 'haechan', f: 'serious', t: "And it was what the door said. Word for word. Almost. *Ask me to stay. I would.* And I did. And you did." },
-        { s: 'haechan', f: 'sad', t: "I don't know anymore if I asked you, Sol. Or if I just finally did what the door told me to in April. I don't know if it was me. I said it was me. I lay there and said *that was me* like an idiot. I don't know." },
+        { s: 'haechan', f: 'sad', t: "...I asked you. On the roof. In the summer. Sort of. You said say it, and I said the stupidest thing anybody's ever said about a futon, and you heard it anyway, and you said okay." }, // Dec 13 2026 (Kat's answers) (he never said the word; he asked sideways)
+        { s: 'haechan', f: 'serious', t: "And it was what the door wanted. Not the words. I never gave it the words, I made sure of that, I made a joke about furniture instead. *Ask me. I would.* And I sort of did. And you did." }, // Dec 13 2026 (Kat's answers) (callback to the new sideways answer)
+        { s: 'haechan', f: 'sad', t: "I don't know anymore if I asked you, Sol. Or if I just finally did what the door told me to in April. I don't know if it was me. I said it was me. I lay there and said *that counted* like an idiot. I don't know." }, // Dec 13 2026 (Kat's answers) (quotes his new line)
         { n: "She opened her mouth and didn't have anything to put in it. She remembered the roof. She remembered the warm thing going out from under her ribs as she said *okay*, and not coming back, and the hunger after, small and constant, which hadn't gone away; which she'd stopped noticing the way you stop noticing a sound that never stops. She didn't tell him that. She didn't know how." }
       ] },
       { ifChoice: { 'asks.haechan': 'choose' }, then: [
@@ -1214,8 +1215,8 @@
       { n: "Then the room tone of the booth. The red hush. Three seconds of somebody breathing a meter off." },
       { n: "And a voice." },
       { ifChoice: { 'asks.haechan': 'yes' }, then: [
-        { n: "His. Close to the microphone. Cracked and young and enormously relieved, the voice of a boy on a futon on a roof in July with the fans stopped and a strip of staff paper in his fist." },
-        { n: "*...Stay with me.*" },
+        { n: "His. Close to the microphone. Dry and quick and a little cracked under it, the voice of a boy on a futon on a roof in July with the fans stopped and a strip of staff paper in his fist." }, // Dec 13 2026 (Kat's answers) (the recording quotes his new sideways words)
+        { n: "*...Just so we're clear, I am not carrying two futons down those stairs in September. Yours is next to mine now.*" }, // Dec 13 2026 (Kat's answers) (the recording quotes his new sideways words)
         { n: "And then hers, warm, exactly right. *Okay.*" },
         { n: "Then the click of a recorder stopping." },
         { s: 'haechan', f: 'serious', t: "...That's the roof. That's us. That's the actual night." },
@@ -1290,7 +1291,7 @@
     { after: '12/6', title: '8: one hour', place: 'Iwatodai Dorm · Laundry Room', time: 'Night', music: 'tender', scene: [
       { bg: 'iwatodaidorm-laundryroom-night' },
       { n: "December came in hard and dry, the cold off the sea finding every gap in the old building, so that the laundry room's little black window in the back door had a skin of frost on the inside every morning now, a fern of it spreading from the corners, and somebody had drawn a face in it with one finger, two dots and a flat line, which meant Junpei, and somebody else had wiped it off, which meant Hanni." },
-      { n: "He wasn't on the dryer and he wasn't on the floor. He was standing in the middle of the room in his coat, the long dark one Mitsuru had bought the whole dorm in November out of a catalogue without asking anybody's size, with his hood up under it and his hands in his pockets, and the recorder on its strap round his neck like a camera, and the dryer off. Off. She'd never once come down and found it off." },
+      { n: "He wasn't on the dryer and he wasn't on the floor. He was standing in the middle of the room in his coat, the long dark one Mitsuru had bought the whole dorm in November out of a catalog without asking anybody's size, with his hood up under it and his hands in his pockets, and the recorder on its strap round his neck like a camera, and the dryer off. Off. She'd never once come down and found it off." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'haechan', f: 'neutral', t: "Tonight." },
       { n: "He didn't say anything else. He didn't have to. She'd known since October that a night was coming when he'd go down and sit in a room that sounded like this one and not say anything for an hour, and she'd known it would be a night like this, cold, clear, no moon worth mentioning, an ordinary Monday. Things this year came on ordinary Mondays." },
       { ifEvent: 'eqx-1221', then: [
@@ -1359,8 +1360,8 @@
       { n: "At fifty-two minutes it stopped humming." },
       { n: "It turned its head. Not toward him. Toward her. The hood came round, slow, and inside the hood it was dark, a dark that went back further than a hood went, and out of the dark, close, warm, a little hoarse, the way he went hoarse at two in the morning, his voice." },
       { ifChoice: { 'asks.haechan': 'yes' }, then: [
-        { n: "*Sol. You already said okay. On the roof. Remember? It's done. It's already done. Say it again. It's easier the second time. Stay with me.*" },
-        { n: "*He wants you to. He asked you once. He's never going to ask again, because he's scared. I'm not scared. Let me ask for him.*" }
+        { n: "*Sol. You already said okay. On the roof. To the futons. Remember? It's done. It's already done. Say it again. It's easier the second time. Stay with me.*" }, // Dec 13 2026 (Kat's answers) (the thing quotes the new sideways answer)
+        { n: "*He wants you to. He asked you once, with a joke on it. He's never going to say it plain, because he's scared. I'm not scared. Let me ask for him.*" } // Dec 13 2026 (Kat's answers) (he never asked outright)
       ] },
       { ifChoice: { 'asks.haechan': 'choose' }, then: [
         { n: "*Sol. You told me I could want it. Out loud. As loud as I like. So I'm wanting it. Listen to how loud. Stay with me.*" },
@@ -1666,7 +1667,7 @@
       { n: "Above them, Taejoon didn't move, and didn't look down, and listened so hard you could feel it in the banister." },
       { ifRomance: 'haechan', then: [
         { s: 'haechan', f: 'neutral', t: "...With respect, sir. I don't have any." },
-        { s: 'jaesang-runners', f: 'serious', t: "That isn't a reassuring answer from a young man who leaves my daughter's room at six in the morning." },
+        { s: 'jaesang-runners', f: 'serious', t: "That isn't a reassuring answer from a young man whose room my daughter leaves at six in the morning." }, // Dec 13 2026 (Kat's answers) (every written night is in his room)
         { n: "Solar shut her eyes. Haechan didn't even blink." },
         { s: 'haechan', f: 'serious', t: "Intentions are what you have when you're planning to get something. I'm not getting anything. I've got wants. Loads. I'll tell you all of them, it'll take till the hour. But intentions, no. She's got the intentions. She decides. I just want, very loudly, in a laundry room." }
       ], else: [
@@ -1705,7 +1706,7 @@
 
     { after: '2/10', title: '12: another hour', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'joy', scene: [
       { bg: 'paulownia-karaoke' },
-      { n: "He wanted one ordinary night. He said so, in the dining room, at breakfast, out loud, to the table, the way he said the forecast: *I want one ordinary night before March. With a vending machine and bad lighting and no wells.* Nobody said anything. Then Hyein said *karaoke*, and Junpei said *karaoke*, and Akihiko said he didn't sing, and in the end it was the two of them, because everyone else suddenly had something to do, all at once, very loudly." },
+      { n: "He wanted one ordinary night. He said so, in the dining room, at breakfast, out loud, to the table, the way he said the forecast: *I want one ordinary night before March. With a vending machine and bad lighting and no wells.* Nobody said anything. Then Hyein said *karaoke*, and Hanni said *karaoke*, and Akihiko said he didn't sing, and in the end it was the two of them, because everyone else suddenly had something to do, all at once, very loudly." }, // Dec 13 2026 (Kat's answers) (rank 12 can play after 2/18 when Junpei may be dead)
       { n: "The room was the size of a cupboard. Purple vinyl bench, sticky table, a screen of a beach that had never existed, two microphones in a basket, and a phone on the wall for ordering fries and being told your time was up. He sat on the bench with the song book in his lap like a menu at a restaurant he couldn't afford." },
       { s: 'haechan', f: 'neutral', t: "Rule one. I'm not singing anything of mine. Or anything anybody I know wrote. Or anything I've ever performed in a stadium in either life. That rules out about four hundred songs. I'm going to sing trot. Old trot. For Taejoon. He's not here. That's the point." },
       { n: "He sang trot. Badly, on purpose, with a hand on his heart and his eyes closed, the wobble in the voice and the sob on the long note, a song about a harbor and a man who went to sea; and halfway through it stopped being on purpose. She watched it happen. His voice went down into the song and found the floor of it, the real thing, the thing he'd made a living out of in one life and been told to keep quiet about in the other, and the little room went still around it." },
@@ -1761,7 +1762,7 @@
       { n: "They walked home along the strip in the cold. He had her hand in his jacket pocket with his, the way he'd had it on the bridge in another winter, and he was humming. Not the loop. Not the lullaby. The trot. The terrible trot, all the way up the hill to the dorm, with the sob on the long note, until she was laughing too hard to walk." }
     ] },
 
-    { after: '2/20', title: '13: grey strands', place: 'Iwatodai Dorm · Roof', time: 'Night', music: 'tender', scene: [
+    { after: '2/20', title: '13: gray strands', place: 'Iwatodai Dorm · Roof', time: 'Night', music: 'tender', scene: [ // Dec 13 2026 (Kat's answers) (American spelling)
       { bg: 'iwatodaidorm-roof-night' },
       { n: "There were no floors in the Well anymore. Only the rope, gold, going down into the dark, and at the bottom, in the field, something that had been very close to the top. Fuuka listened to it every night and said it was quiet. Chenle said quiet the way you'd say it about a dog behind a fence." },
       { ifFlag: 'dead.junpei', then: [
@@ -1773,12 +1774,12 @@
         { s: 'haechan', f: 'happy', t: "I love him. I've never said that about Iori Junpei and I never will again. It's here, on this roof, once. He yelled the thing. Somebody had to yell the thing. He's been saving it all year in the book." }
       ] },
       { n: "He was at the parapet with his hood up and the cans in his pockets. He gave her one without turning round. She held it till it wasn't hot. The system." },
-      { s: 'haechan', f: 'neutral', t: "The grey ones. On the rope. You saw." },
+      { s: 'haechan', f: 'neutral', t: "The gray ones. On the rope. You saw." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'solar', f: 'sad', t: "Every yes." },
       { s: 'haechan', f: 'neutral', t: "Every yes. I was climbing below you. I was counting them. I couldn't stop counting them. I kept thinking, that one, whose is that one. Like I could tell by the feel." },
       { ifCount: { of: ['eqx-asked-haechan', 'eqx-hc-floor-okay'], min: 1 }, then: [
-        { s: 'haechan', f: 'sad', t: "There was one right where my hands were. At my height. Grey all the way through. I put my hand on it and it went soft like bread and I knew. I knew exactly whose it was." },
-        { s: 'haechan', f: 'neutral', t: "Doesn't matter whose mouth. Yours, or mine, or the thing on the dryer. Somebody said it and somebody heard it and that's a grey strand. I climbed round it. I'd have climbed round it a hundred times." }
+        { s: 'haechan', f: 'sad', t: "There was one right where my hands were. At my height. Gray all the way through. I put my hand on it and it went soft like bread and I knew. I knew exactly whose it was." }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { s: 'haechan', f: 'neutral', t: "Doesn't matter whose mouth. Yours, or mine, or the thing on the dryer. Somebody said it and somebody heard it and that's a gray strand. I climbed round it. I'd have climbed round it a hundred times." } // Dec 13 2026 (Kat's answers) (American spelling)
       ], else: [
         { ifChoice: { 'asks.haechan': 'yes' }, then: [
           { s: 'haechan', f: 'sad', t: "There was one right where my hands were. The roof, in July. That was mine. I knew it by the feel. I climbed round it. I'll be climbing round it for the rest of my life, probably, in my sleep." }
@@ -1788,7 +1789,7 @@
         ] }
       ] },
       { n: "He took his right hand out of his pocket. Then his left. He held the left one out between them, palm up, in the lamp from the stairwell door. The line was still there. The white one, from the first night, from the rope, from climbing down in the dark with no light to find her. Fainter now. Paler than his skin. Under it, over it, the new pink tracks from the rows." },
-      { s: 'haechan', f: 'neutral', t: "Elizabeth told me something. In the Velvet Room. I went and asked. She said nothing crosses. When the doors open, whatever's happened to your body here stays here. You go home how you came. No scars." },
+      { s: 'haechan', f: 'neutral', t: "Elizabeth told me something. At the dorm gate, one of her Sundays. I went down and asked. She said nothing crosses. When the doors open, whatever's happened to your body here stays here. You go home how you came. No scars." }, // Dec 13 2026 (Kat's answers) (S.E.E.S. never enters the Velvet Room)
       { s: 'haechan', f: 'neutral', t: "So this doesn't come with me. Wherever I go. Wherever you go. The line goes in the field with everything else." },
       { s: 'haechan', f: 'serious', t: "So here's what I'm going to do. Wherever. Whichever me. If I see you, I'm going to do this—" },
       { n: "He held it up. Palm out, flat, at her, like a man showing he isn't carrying anything." },

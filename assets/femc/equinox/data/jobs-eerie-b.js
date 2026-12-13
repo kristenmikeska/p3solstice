@@ -93,7 +93,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         ], else: [
           { n: "The Master came back from Osaka and Daisuke told him about the Wednesday, the plug, the ticket, and the Master went out front and plugged the machine back in himself, without a word, and stood with his hand flat on the top of it for a while, like a man calming a horse." }
         ] },
-        { n: "In January he did something nobody at Hagakure had seen him do in twenty years. He bought a stool. A ninth stool, the same as the others, red vinyl, and he put it at the end of the counter past seat eight, where there wasn't really room, so that it stood half against the wall, and he didn't explain, and nobody asked, and nobody ever sat on it." },
+        { n: "After New Year he did something nobody at Hagakure had seen him do in twenty years. He bought a stool. A ninth stool, the same as the others, red vinyl, and he put it at the end of the counter past seat eight, where there wasn't really room, so that it stood half against the wall, and he didn't explain, and nobody asked, and nobody ever sat on it." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { n: "The ticket still came, Wednesdays, at nine. He still made the bowl. On cold nights, wiping down, Solar sometimes put her hand on the seat of the ninth stool on her way past, without quite meaning to, and it was warm, like somebody had just got up, and she found that she minded that much less than she would have in April." }
       ] }
     ],
@@ -160,7 +160,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Naganaki Shrine · Amulet Stall' },
         { n: "People wrote their wishes on wooden ema plaques and hung them on the racks by the stall, hundreds of them, clattering softly in the wind like wind chimes made of wood, *pass the entrance exam*, *let Grandma's operation go well*, *let him notice me*, and every Sunday since May there had been a new one with the same wish, *please let Sayo come home*." },
         { n: "Every week a different handwriting. A child's careful pencil. An old man's shaky brush. Neat office ballpoint. A girl's round loopy pen with a heart over the *i* that wasn't there. Solar had started reading the rack for it on Sunday mornings the way you look for your own name on a results board, and there it was, a new one, *please let Sayo come home*, in handwriting she knew." },
-        { n: "It was hers. Her own handwriting. She hadn't written it. She stood looking at it with her hands cold in the July heat, and the plaques clattered round it in the wind, and Mrs. Kubo, sweeping at the bottom of the steps, looked up at her and away again, the way you look away from someone crying in public, to give them privacy." },
+        { n: "It was hers. Her own handwriting. She hadn't written it. She stood looking at it with her hands cold in the heat, and the plaques clattered round it in the wind, and Mrs. Kubo, sweeping at the bottom of the steps, looked up at her and away again, the way you look away from someone crying in public, to give them privacy." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { choose: [
           { t: "(Leave it hanging.)", stat: { kindness: 1 }, then: [
             { n: "She left it. It wasn't hers to take down, even if it was. Somebody wanted Sayo home. Possibly a lot of somebodies. Possibly, in some way she wasn't going to think about at work, her." }
@@ -187,8 +187,8 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-am-5', at: 12, after: '11/6', prev: 'jb-am-4', scene: [
         { place: 'Naganaki Shrine · Amulet Stall' },
-        { n: "A girl came to the stall at the end of a cold bright Sunday in November, perhaps fifteen, a school coat too thin for the weather and her hair in a long plait, and she wanted a charm for safe travel, and she counted out the coins very carefully from a little purse, and her fingers were red with cold." },
-        { s: 'jbSayo', t: "One for safe journeys, please. I've been away. My mum says I'm to have one now, always, in my bag." },
+        { n: "A girl came to the stall at the end of a cold bright Sunday, perhaps fifteen, a school coat too thin for the weather and her hair in a long plait, and she wanted a charm for safe travel, and she counted out the coins very carefully from a little purse, and her fingers were red with cold." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
+        { s: 'jbSayo', t: "One for safe journeys, please. I've been away. My mom says I'm to have one now, always, in my bag." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'jbSayo', t: "It was only a night. That's what's so silly. I went out for a walk after dinner and I came home and everybody was crying, and it was autumn." },
         { n: "Her name was written on her school bag in marker, the way little kids do it, though she wasn't little, *SAYO*, and Solar gave her the charm in its white brocade bag and her change, and their fingers touched, and Sayo's were cold, cold the way the swept gravel in the ring had been cold, cold like river water." },
         { ifFlag: 'jb.am-held', then: [
@@ -281,7 +281,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-rs-4', at: 11, after: '1/10', prev: 'jb-rs-3', scene: [
         { place: 'Port Island Station · Respawn', time: 'Evening' },
-        { n: "Kaito came back in January. He came in on a Friday night as if nothing had happened, and sat at the bar, not a booth, and ordered a green tea, and said thank you to the robot, and the flyer was still on the corkboard behind him with his face on it, and the manager very quietly went and took it down." },
+        { n: "Kaito came back after New Year. He came in on a Friday night as if nothing had happened, and sat at the bar, not a booth, and ordered a green tea, and said thank you to the robot, and the flyer was still on the corkboard behind him with his face on it, and the manager very quietly went and took it down." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { s: 'jbKaito', t: "I don't really play anymore. I just like it in here. It's warm. It's lit up." },
         { s: 'jbKaito', t: "Funny thing. I can't remember my handle. My account name. Six years I had it. I know I had it. I sit down to log in and it's just. Gone. Like it's still down there being used." },
         { ifFlag: 'jb.rs-listened', then: [
@@ -290,7 +290,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         ], else: [
           { n: "The manager unlocked the staff drawer that night to give him his headset back, and Kaito looked at it lying there in its coiled cord among the umbrellas, and didn't pick it up, and said, very politely, that it wasn't his, and that he'd never seen it before." }
         ] },
-        { n: "Booth twelve stayed unplugged. The log stayed clean. On the session laptop, though, if you scrolled to the very bottom of the month, past all the ordinary rows, there was one line nobody had typed, *00:00*, *booth 12*, and in the name column, where there'd never been a name before, six letters Solar didn't recognise, and the manager deleted it every week, and every week it came back." }
+        { n: "Booth twelve stayed unplugged. The log stayed clean. On the session laptop, though, if you scrolled to the very bottom of the month, past all the ordinary rows, there was one line nobody had typed, *00:00*, *booth 12*, and in the name column, where there'd never been a name before, six letters Solar didn't recognize, and the manager deleted it every week, and every week it came back." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] }
     ],
     quiet: [
@@ -372,7 +372,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { s: 'fujii', t: "My grandmother told me. You take them a crate a week from the first frost, and one day you'll take the last. You'll know because it'll be light at the end of the quay. Go on." },
         { n: "It was light at the end of the quay. Not the shed's one window. Light all along it, a soft gray light, the sky over the bay just beginning, and the pier ran out into it, long and wooden and old, further than she'd ever seen it run, and the shed was at the end with its door open, and nobody in it, and nobody in the doorway, just a table with a cloth on it, and a pair of oilskin gloves laid side by side on the cloth, wet." },
         { ifFlag: 'jb.fm-scarf', then: [
-          { n: "Folded on the gloves, neatly, was a scarf. Hers. The one she'd put round Ryo's neck in November. She'd never got it back; she'd assumed he'd lost it, or kept it. It was dry. It was warm. She put the crate on the table and picked up the scarf and put it on, and turned round, and walked back along the pier toward the market and the floodlights, and the sun came up behind her, and she didn't need to turn round to know the pier was gone." }
+          { n: "Folded on the gloves, neatly, was a scarf. Hers. The one she'd put round Ryo's neck on the dock. She'd never got it back; she'd assumed he'd lost it, or kept it. It was dry. It was warm. She put the crate on the table and picked up the scarf and put it on, and turned round, and walked back along the pier toward the market and the floodlights, and the sun came up behind her, and she didn't need to turn round to know the pier was gone." } // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         ], else: [
           { n: "She put the crate on the table beside the gloves and said, out loud, because it seemed like the thing to do, *that's the last one, Fujii-san says*, and from somewhere out over the water, very far, a ship's horn answered, long and low, and she walked back along the pier toward the floodlights, and the sun came up behind her, and she didn't need to turn round to know the pier was gone." }
         ] },
@@ -387,7 +387,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { n: "Ryo washed crates on the dock now, and joked, and dropped things, and was entirely himself, except that he wouldn't stand with his back to the water, ever, and when he thought nobody was looking he'd put his hands into the ice crates up to the wrist and hold them there until they hurt, like a man reminding himself which cold was which." }
       ] },
       { id: 'jb-fm-q-chit', after: '12/1', scene: [
-        { n: "She found the delivery chit from October in her coat pocket, the one the man at the shed had signed with a wet finger. The smudge where the name should be had dried into letters. She couldn't read them. They weren't any alphabet she knew. She put it back in the pocket, and didn't throw it away, and didn't know why." }
+        { n: "She found the delivery chit from that night in her coat pocket, the one the man at the shed had signed with a wet finger. The smudge where the name should be had dried into letters. She couldn't read them. They weren't any alphabet she knew. She put it back in the pocket, and didn't throw it away, and didn't know why." } // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
       ] }
     ]
   },
@@ -454,7 +454,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-yb-4', at: 13, after: '1/12', prev: 'jb-yb-3', scene: [
         { place: "Iwatodai Strip · Yeobo's Cafe" },
-        { n: "Mr. Saeki came back in January with the milk at seven, and his knees, and a long story about a bad flu that he clearly didn't remember any of, and at two he came in for his coffee, two sugars, and complained about his knees, and Solar had to go and stand in the back for a minute with her hands over her face." },
+        { n: "Mr. Saeki came back after New Year with the milk at seven, and his knees, and a long story about a bad flu that he clearly didn't remember any of, and at two he came in for his coffee, two sugars, and complained about his knees, and Solar had to go and stand in the back for a minute with her hands over her face." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { s: 'saeki', t: "Funny thing. Wife says I kept asking her what day it was. A month. I'd ask her, and she'd tell me, and I'd say *no, it isn't*. Like I was somewhere else that was a different day." },
         { s: 'saeki', t: "I don't remember any of it. Just sitting in a window. Somebody across from me with a cup of tea. Very pleasant. Very patient. Like she'd been waiting for company." },
         { ifFlag: 'jb.yb-blind', then: [
@@ -491,6 +491,43 @@ Object.assign(window.EQX_JOBS_EERIE, {
     o.beats = (p.beats || []).slice();
     o.quiet = (o.quiet || []).concat(p.quiet || []);
     if (p.openers) o.openers = Object.assign(o.openers || {}, p.openers);
+  });
+  /* Dec 13 2026 (Kat's answers) (answer 12: in Equinox the fish market's boss and the old man at the next stall get their own
+     names, so they don't collide with the guesthouse's dead night manager, Mr. Tanabe, or read as Mrs. Oka's family. This page
+     only: Solstice's page never loads this file, so its Mr. Tanabe and Old Oka stay. Every fish-market scene merged above
+     (Solstice's ordinary shifts and quiet moments as well as Equinox's own) has its speakers moved to new cast ids and the
+     names in its text swapped; the job's boss and keepsake lines too.) */
+  const FM_SPEAKER = { tanabe: 'eqxFmBoss', nephew: 'eqxFmNephew', oka: 'eqxFmOld' };
+  const fmName = s => s.replace(/\bTanabe\b/g, 'Shibata').replace(/\bOka\b/g, 'Nakane');
+  const fmWalk = v => {
+    if (typeof v === 'string') return fmName(v);
+    if (Array.isArray(v)) return v.map(fmWalk);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.entries(v).forEach(([k, x]) => { o[k] = k === 's' && FM_SPEAKER[x] ? FM_SPEAKER[x] : k === 'id' ? x : fmWalk(x); });
+      return o;
+    }
+    return v;
+  };
+  [A.fishmarket, B.fishmarket].forEach(p => {
+    if (!p) return;
+    ['shifts', 'beats', 'quiet'].forEach(k => { if (Array.isArray(p[k])) p[k] = fmWalk(p[k]); });
+    if (p.openers) p.openers = fmWalk(p.openers);
+    if (p.cast) { Object.keys(FM_SPEAKER).forEach(k => { delete p.cast[k]; }); }
+  });
+  if (B.fishmarket) B.fishmarket.cast = Object.assign(B.fishmarket.cast || {}, { eqxFmBoss: 'Mr. Shibata', eqxFmNephew: "Shibata's nephew", eqxFmOld: 'Old Nakane' });
+  (window.FEMC_GAME_JOBS || []).forEach(j => { if (j.id === 'fishmarket' && j.perks) j.perks = fmWalk(j.perks); });
+  /* Dec 13 2026 (Kat's answers) (Bookworms after 1/20: Bunkichi dies on the 1/20 full moon, and the shop's ordinary shifts and
+     quiet moments still have him behind the counter, so in Equinox the shop stops hiring from 1/21 (the job reads "Not hiring",
+     the same as before it opened). Data only: the job's unlock gate gets a memory-fragment total nobody can reach from that
+     date, read through a getter when core.js asks; this page only, so Solstice's Bookworms is untouched.) */
+  (window.FEMC_GAME_JOBS || []).forEach(j => {
+    if (j.id !== 'bookworms') return;
+    const u = (j.unlock ||= {}), base = u.frags;
+    Object.defineProperty(u, 'frags', { enumerable: true, configurable: true, get: () => {
+      const G = window.FemcGame, S = G && G.S;
+      return S && typeof G.dayOf === 'function' && S.day >= G.dayOf('1/21') ? { total: Infinity } : base;
+    } });
   });
   (window.FEMC_GAME_JOBS || []).forEach(j => {
     if (E[j.id] && j.unlock && j.unlock.frags) j.unlock = j.unlock.after ? { after: j.unlock.after } : {};

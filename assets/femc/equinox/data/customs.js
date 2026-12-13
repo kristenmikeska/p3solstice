@@ -48,7 +48,7 @@
       { s: 'solar', f: 'neutral', t: "And if you don't sleep." },
       { s: 'hanni', f: 'happy', t: "They can't get out! They're stuck! So people stayed up all night together. In villages. Eating and playing games and keeping each other awake. It was a party. A party *against worms*." },
       { n: "She'd laid it all out on the low table already: two decks of cards, a thermos, a tin of rice crackers, a pen for the score, the blanket from Solar's bed that she must have walked in and taken. Hyein was asleep on the far couch before nine. Hanni drew a small careful worm on the back of her hand in pen and said it was a warning." },
-      { n: "They played until the cards went soft. At eleven fifty-nine Hanni put her hand flat on the table between them, palm down, the way she did it every night now, and the clock on the wall stopped, and the room went the colour of a mouth, and the fridge in the kitchen stopped humming in the middle of a breath." },
+      { n: "They played until the cards went soft. At eleven fifty-nine Hanni put her hand flat on the table between them, palm down, the way she did it every night now, and the clock on the wall stopped, and the room went the color of a mouth, and the fridge in the kitchen stopped humming in the middle of a breath." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { cg: 'eqx-custom-koshin' },
       { n: "On the far couch Hyein didn't move. Solar watched her chest for a long second before it rose." },
       { choose: [
@@ -57,7 +57,7 @@
           { s: 'hanni', f: 'neutral', t: "That's not a sin. I checked. It's just embarrassing." }
         ] },
         { t: "(Draw a worm on her other hand, so she has a matching pair.)", notes: 2, then: [
-          { n: "Hanni held both hands up in the red and looked at them, two crooked worms in two different pens, and laughed under her breath so as not to wake anyone, though there was no one in the city awake to wake." },
+          { n: "Hanni held both hands up in the red and looked at them, two crooked worms in two different pens, and laughed under her breath so as not to wake anyone, though in the red there was nobody in the city to wake but the house, and the house was already up." }, // Dec 13 2026 (Kat's answers) (the household is awake in the red)
           { s: 'hanni', f: 'happy', t: "Now they're stuck in here with me. Good. Nobody's going anywhere tonight." }
         ] }
       ] },
@@ -185,7 +185,7 @@
           { n: "He didn't answer. He put another stalk on, and another, until the little fire was bigger than Ken's had been, absurdly big, a bonfire for a gate post, and he crouched there in the heat of it with his forearms on his knees and his face lit gold and wet and didn't wipe it." }
         ] },
         { t: "(Sit on the step beside him and say nothing.)", notes: 2, then: [
-          { n: "She sat. After a while his shoulder came to rest against hers, and stayed, a warm solid weight, the same weight it had been in another life on another set of steps." }
+          { n: "She sat. After a while his shoulder came to rest against hers, and stayed, a warm solid weight, the kind you remember without being able to say where from." } // Dec 13 2026 (Kat's answers) (no memory from one path only)
         ] }
       ] },
       { s: 'akihiko', f: 'happy', t: "...Still too many stalks. We'll do the send-off with the rest." },
@@ -197,14 +197,14 @@
     ask: 'Today is the ninth day of the ninth month. I have read that cotton laid on chrysanthemums tonight gathers the dew, and the dew wiped on the face grants long life. Fuuka’s roof planters have chrysanthemums. Will you help me lay the cotton?', yes: 'Yes. I’ll come up.', ok: 'Thank you. I have prepared nine pieces.', sorry: 'I can’t tonight, Aigis.', no: 'Understood. I will lay yours for you.',
     slot: 'evening', title: 'nine pieces of cotton', place: 'Iwatodai Dorm · Roof', time: 'Evening', music: 'tender', bg: 'iwatodaidorm-roof-evening',
     scene: [
-      { n: "Aigis had nine squares of cotton wool on a saucer, pulled from a pharmacy roll and shaped by hand into small round caps, each exactly the size of a chrysanthemum head. She had measured. Fuuka's planters along the railing were full of them, yellow and white and one rust-coloured, nodding in the evening wind off the bay." },
+      { n: "Aigis had nine squares of cotton wool on a saucer, pulled from a pharmacy roll and shaped by hand into small round caps, each exactly the size of a chrysanthemum head. She had measured. Fuuka's planters along the railing were full of them, yellow and white and one rust-colored, nodding in the evening wind off the bay." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'aigis', f: 'neutral', t: "In the Heian court, ladies laid silk floss over the flowers at dusk, and at dawn wiped their faces with the dew it caught, to keep them from growing old. Silk was unavailable. I hope the chrysanthemums will accept cotton." },
       { n: "She set the caps on one by one with the very tips of her fingers, adjusting each so it sat level, and Solar did the ones at the far end, and they worked down the row toward each other in the dusk." },
       { s: 'solar', f: 'neutral', t: "Nine. Who are they for?" },
       { s: 'aigis', f: 'serious', t: "One for you. One for each person in this dorm I have the authority to want to keep. I am over the count. I did not stop." },
       { s: 'aigis', f: 'sad', t: "None for me. I do not age. It seemed wasteful." },
       { choose: [
-        { t: "(Take a tenth piece from the roll and set it on the rust-coloured flower.) That one's yours.", notes: 3, then: [
+        { t: "(Take a tenth piece from the roll and set it on the rust-colored flower.) That one's yours.", notes: 3, then: [ // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "Aigis looked at the small white cap for a long time. The wind lifted the edge of it. She reached out and pressed it down so it wouldn't blow away." },
           { s: 'aigis', f: 'happy', t: "...Then I will be here at dawn to collect it. That is a long-life appointment. I will keep it." }
         ] },
@@ -270,7 +270,7 @@
       { n: "It had taken Junpei and two chairs and a broom handle to get the kotatsu down from the top of the storeroom cupboard, and it had come with a quilt in a dry-cleaning bag from some year nobody could name, and a note in Mitsuru's handwriting taped to the leg that said FOR EMERGENCIES ONLY." },
       { s: 'junpei', f: 'happy', t: "This is an emergency. It's November. That's the emergency." },
       { s: 'junpei', f: 'neutral', t: "And you gotta put it out on the boar day. First boar day of the tenth month, old calendar. Boars are the fire guy's animal or something, so if you start the heat today the house won't burn down all winter. I looked it up. I looked something up, Sol. Write that down." },
-      { n: "The heater underneath glowed orange through the slats and the lounge filled up with a dry, dusty, delicious warmth, and a bowl of mikan appeared on top without anyone admitting to it. People came and went. Feet found feet under the quilt and apologised and stayed." },
+      { n: "The heater underneath glowed orange through the slats and the lounge filled up with a dry, dusty, delicious warmth, and a bowl of mikan appeared on top without anyone admitting to it. People came and went. Feet found feet under the quilt and apologized and stayed." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "At some point the room got quieter. There were chairs at the Oka house tonight that nobody was sitting in, and everybody in the lounge knew which ones, and nobody said. Junpei peeled a mikan in one long spiral and put the whole spiral on the table in front of the empty side, like a place setting." },
       { choose: [
         { t: "You set a place.", notes: 3, then: [
@@ -296,7 +296,7 @@
       { s: 'haechan', f: 'neutral', t: "You bite through. You don't slurp it all in one, you bite it off. That's the year. Cut. Done. Gone." },
       { n: "From the temple behind the station the bell began. Low, enormous, a sound you felt in your sternum before you heard it, and then the long hum after it, going out over the roofs. One hundred and eight times, one for every desire that keeps a person tied to the world." },
       { s: 'haechan', f: 'serious', t: "Hundred and eight. Feels low, honestly. I've got like three hundred. Half of them are you." },
-      { n: "They counted under their breath. At a hundred and seven, the bell swung back, and the clock stopped, and the sky turned the colour it turned, and the hum of that stroke hung in the red with no end to it, a note held by nobody." },
+      { n: "They counted under their breath. At a hundred and seven, the bell swung back, and the clock stopped, and the sky turned the color it turned, and the hum of that stroke hung in the red with no end to it, a note held by nobody." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { cg: 'eqx-custom-bell' },
       { n: "The city was coffins. Somewhere a monk stood in the temple yard with the rope in his hands, a coffin with the rope in its hands. The last stroke didn't come." },
       { choose: [
@@ -371,7 +371,7 @@
     scene: [
       { n: "The Inari shrine was the size of a bookcase, tucked behind the main hall at Naganaki under a row of small red torii so close together you had to stoop, with two stone foxes either side of it wearing red bibs gone pink with weather. Jaehyun had a lunchbox of inarizushi, the rice packed into fried tofu pockets, glossy and sweet, and he set four on a paper plate on the step with great care." },
       { s: 'jaehyun', f: 'neutral', t: "Foxes are Inari's messengers. They like fried tofu. So you feed the messengers and they put in a good word for you. It's lobbying, really." },
-      { n: "They sat on the cold step of the main hall to eat the rest. It was nearly dark early, the way February was, the sky over the torii a clean hard blue going to grey. A real fox came out of the shrubbery behind the little shrine, thin and red and silent, and looked at them." },
+      { n: "They sat on the cold step of the main hall to eat the rest. It was nearly dark early, the way February was, the sky over the torii a clean hard blue going to gray. A real fox came out of the shrubbery behind the little shrine, thin and red and silent, and looked at them." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "It didn't take the food. It sat down beside the plate with its tail round its feet and looked at the four pieces, one at a time, as if counting, and then it looked at Solar." },
       { choose: [
         { t: "(Hold very still and let it look.)", notes: 3, then: [

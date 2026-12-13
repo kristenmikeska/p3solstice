@@ -27,7 +27,7 @@
    bridge: Sunoo packs lunch boxes for Mr. Kim, who doesn't eat; Mrs. Kim made Sunoo eggs the day after the parents came
    (ifFlag eqx-js-five: at his sign). Their napkin chart: Solar Lee (Jaemin's) and Solar Kim (Sunoo's) side by side, a third
    column with a question mark (strangers never told to Sunoo; Solar declines or folds it under, or denies it). Under the
-   table, J + S / here (marker, from August) and *stay* pressed into the wood in the heavy hand (the Tanabata / enrolment
+   table, J + S / here (marker, from August) and *stay* pressed into the wood in the heavy hand (the Tanabata / enrollment // Dec 13 2026 (Kat's answers) (American spelling)
    form hand), "turned up on Monday". The duo's ask, "keep the booth" (sign the table): records tally asks.jaemin-sunoo (yes +cakes: the front
    desk extends the room free, "a lady... said we'd want to stay" / choose +choose: two charts, J — mine, S — unfinished /
    no). Each sings the first song he's chosen for himself. Reads ifEvent eqx-1023. Sets nothing else.
@@ -109,11 +109,11 @@
   world: 'RH', romance: null, starts: '7/18', lodging: 'guesthouse', members: ['jaemin', 'sunoo'], cast: { jaemin: 'Jaemin', sunoo: 'Sunoo', chenle: 'Chenle', akihiko: 'Akihiko', haechan: 'Haechan' },
   home: { area: 'mall', spot: 'Karaoke', slot: 'evening', days: [0, 3, 5, 6],
           hint: 'Evenings at Mandragora karaoke in Paulownia Mall, in the biggest booth, which the two of them have somehow made theirs.' },
-  approach: "Through the little window in the door of Mandragora's biggest booth you can see two boys on the couch with a tambourine each, singing a ballad at each other with enormous seriousness, one of them crying a little from laughing, and the room's whole table covered in plates they've clearly ordered for a party of ten.",
+  approach: "Through the little window in the door of Mandragora's biggest booth you can see Jaemin and Sunoo on the couch with a tambourine each, singing a ballad at each other with enormous seriousness, one of them crying a little from laughing, and the room's whole table covered in plates they've clearly ordered for a party of ten.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '7/19', title: '1: two suns', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'joy', scene: [
       { bg: 'paulownia-karaoke' },
-      { n: "Mandragora's biggest booth was at the very end of the corridor, past the drinks bar and the sticky carpet and the row of doors with little windows in them, each one a different song leaking out round the edges. It had a long couch on three sides and a disco ball nobody had ever fixed and a screen as wide as a car, and on a Wednesday night in July it smelled of fried chicken and melon soda and the particular hot-dust smell of a projector that had been running since noon." },
+      { n: "Mandragora's biggest booth was at the very end of the corridor, past the drinks bar and the sticky carpet and the row of doors with little windows in them, each one a different song leaking out round the edges. It had a long couch on three sides and a disco ball nobody had ever fixed and a screen as wide as a car, and on a hot summer night it smelled of fried chicken and melon soda and the particular hot-dust smell of a projector that had been running since noon." }, // Dec 13 2026 (Kat's answers) (no fixed weekday or month for rank 1)
       { n: "The door was open. Somebody had propped it with a tambourine. From inside, two voices were singing a very sad ballad about a train station in Korean, at full volume, with total commitment, and very slightly in different keys." },
       { n: "Jaemin was standing on the couch. Sunoo was standing on the table, in socks, between the plates. They were singing to each other across the room like two men on opposite banks of a river. The screen behind them showed rain falling on a platform, and a lonely actor in a coat, and the lyrics going by in bouncing pink." },
       { n: "They hit the last note. They held it. They held it far too long. Sunoo ran out first and collapsed onto the couch laughing, and Jaemin kept going, alone, arms out, until his voice cracked in half, and then he bowed to the screen, and turned, and saw Solar in the doorway." },
@@ -137,14 +137,14 @@
           { s: 'jaemin', f: 'happy', t: "She's one of us. I knew it. I said it in November. I said, that one has table energy." }
         ] }
       ] },
-      { n: "She stayed for three songs and a half, and in that time she understood several things. That Jaemin chose every song by how much it would make other people laugh, and Sunoo chose every song by how much it would make other people sing along, and that neither of them had once chosen a song for himself. That they'd learned each other's harmonies in four days. That Sunoo kept the plates moving round the table toward whoever had the least, without seeming to notice he was doing it, and Jaemin kept refilling everyone's glass, and that both of them were hosting the same party at each other, in a booth with three people in it, and that neither of them had ever, in either of their lives, been a guest." },
+      { n: "She stayed for three songs and a half, and in that time she understood several things. That Jaemin chose every song by how much it would make other people laugh, and Sunoo chose every song by how much it would make other people sing along, and that neither of them had once chosen a song for himself. That they'd learned each other's harmonies in a matter of days. That Sunoo kept the plates moving round the table toward whoever had the least, without seeming to notice he was doing it, and Jaemin kept refilling everyone's glass, and that both of them were hosting the same party at each other, in a booth with three people in it, and that neither of them had ever, in either of their lives, been a guest." }, // Dec 13 2026 (Kat's answers) (no fixed count of days since they arrived)
       { s: 'sunoo', f: 'neutral', t: "At home I've got the café. Solar knows. My grandmother's. Yeobo's. I run it alone, because it's my duty, because it has to be perfect, because she trusted me." }, // Dec 12 2026 (review) (she knows Yeobo's)
       { s: 'sunoo', f: 'happy', t: "Here there's no café. I keep waking up at five to open and there's nothing to open. So I make terrible eggs for whoever's awake. And then *he's* awake." },
       { s: 'jaemin', f: 'neutral', t: "At home I'm Social Chair. Ask her. Everyone needs me to be fun. It's my whole job. If I walk into a room and I'm not fun, people ask if somebody died." }, // Dec 12 2026 (review) (she knows him from Syracuse)
       { s: 'jaemin', f: 'neutral', t: "Here nobody needs me to be anything. Turns out I'm still fun. That's been a relief, honestly. I was worried for a minute it was just the job." },
       // CG: eqx-two-suns — two young men in a karaoke booth lit by a broken disco ball and a huge screen of falling rain, one standing on the couch and one on the table among plates, both with tambourines, singing at each other across the room, both laughing.
       { cg: 'eqx-two-suns' },
-      { s: 'sunoo', f: 'neutral', t: "You know what we worked out? On Monday? We'd never have met. At home. Never. He's in America. I'm in Seoul. Different lives. We'd never have even been in the same country at the same time." },
+      { s: 'sunoo', f: 'neutral', t: "You know what we worked out? The other night? We'd never have met. At home. Never. He's in America. I'm in Seoul. Different lives. We'd never have even been in the same country at the same time." }, // Dec 13 2026 (Kat's answers) (no fixed weekday)
       { s: 'jaemin', f: 'neutral', t: "We did the math. I made a chart. It's a very sad chart." },
       { s: 'sunoo', f: 'happy', t: "So this is the only place in the whole world where we're friends." },
       { n: "He said it happily. He meant it happily. And Jaemin, beside him, laughed, the big Social Chair laugh, and said *then don't go home, simple*, as a joke, the way you'd say it about a good party, and threw a fry at him, and Sunoo caught it in his mouth, and they both cheered." },
@@ -270,8 +270,8 @@
       { s: 'solar', f: 'neutral', t: "Quarter to five. The guesthouse gate." },
       { s: 'jaemin', f: 'happy', t: "Quarter to five. Iconic. Nobody has ever said that sentence to me and meant it." },
       { place: 'Kirijo Guesthouse · Gate', time: 'Early Morning', bg: 'eqx-guesthouse-dawn', music: 'tender' },
-      // BG: kirijo-guesthouse-dawn — the Kirijo guesthouse gate at first light in late summer: a low stone wall and an iron gate under a pale grey-pink sky, a streetlamp still on, the road running down a hill toward a river mist.
-      { n: "At a quarter to five the sky over the bay was the colour of the inside of a shell, grey going pink at the bottom, and the streetlamps were still on, burning for nobody, and the air was the only cool it would be all day, wet and soft, smelling of cut grass and the sea. The cicadas hadn't started. Somewhere a crow was saying one thing over and over." },
+      // BG: kirijo-guesthouse-dawn — the Kirijo guesthouse gate at first light in late summer: a low stone wall and an iron gate under a pale gray-pink sky, a streetlamp still on, the road running down a hill toward a river mist. // Dec 13 2026 (Kat's answers) (American spelling)
+      { n: "At a quarter to five the sky over the bay was the color of the inside of a shell, gray going pink at the bottom, and the streetlamps were still on, burning for nobody, and the air was the only cool it would be all day, wet and soft, smelling of cut grass and the sea. The cicadas hadn't started. Somewhere a crow was saying one thing over and over." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Jaemin was already at the gate. He was in a Syracuse sweatshirt with the hood up and sweatpants and slides with socks, holding two cans of coffee from the machine, one of them out toward her before she'd reached him. His eyes were puffy. His hair was flat on one side. He looked, for once, like nobody had ever told him which angle the camera wanted." },
       { s: 'jaemin', f: 'neutral', t: "Four alarms. I needed all four. The third one I argued with. I won." },
       { n: "At four fifty-eight the guesthouse door opened and Sunoo came out, in a cardigan over his pajama shirt and, over that, a café apron, dark green, worn soft, with a name stitched small on the pocket in Korean that wasn't his own, and his hair brushed, and his face, when he saw them at the gate, doing something so bright and so surprised it was like a light being switched on in a room." },
@@ -282,7 +282,7 @@
       ], else: [
         { n: "He didn't ask why they were there. He looked from one to the other with his cheerful open face and seemed to decide, as he decided most things, that it was a nice surprise, and his smile didn't move, and something just behind it did." }
       ] },
-      { n: "They walked down with him. Nobody discussed it. Down the hill in the grey light, past the dorm's dark windows, past the konbini with its one bored night man reading a manga at the counter, past the post office with its shutters down, the three of them in a row with Jaemin on the outside by the road the way he always walked, and Sunoo in the middle talking, about the steamer, about the way she rolled rice with her palms, about how she never measured anything and it always came out right, *like my grandmother*, and Jaemin saying nothing at all, which Sunoo didn't seem to notice, and which Solar noticed on every step." },
+      { n: "They walked down with him. Nobody discussed it. Down the hill in the gray light, past the dorm's dark windows, past the konbini with its one bored night man reading a manga at the counter, past the post office with its shutters down, the three of them in a row with Jaemin on the outside by the road the way he always walked, and Sunoo in the middle talking, about the steamer, about the way she rolled rice with her palms, about how she never measured anything and it always came out right, *like my grandmother*, and Jaemin saying nothing at all, which Sunoo didn't seem to notice, and which Solar noticed on every step." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Past the post office corner the morning got colder. She felt it on her arms. A degree, two. The mist came up off the river and lay along the street at knee height, white, and their feet went into it, and the sound of their steps changed, the way sound changes in a room with a carpet." },
       { n: "The boarding house stood at the end of the street with its persimmon tree and its old wooden gate, and the kitchen window was lit. Yellow. The only lit window on the whole river street. Through the steam on the glass there was a shape at the counter, a woman's back, an apron string, the elbows going, steady, push and fold and turn, kneading." },
       { n: "She didn't turn round. But as they came to the gate, one hand came up off the board, gloved, white with flour to the wrist, and lifted, and waved, slowly, twice, over her shoulder. Without looking. As if she'd known exactly how many of them there were, and exactly where they were standing." },
@@ -332,7 +332,7 @@
     ] },
     { after: '9/29', title: '3: places where we’re friends', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'tender', scene: [
       { bg: 'paulownia-karaoke' },
-      { n: "Paulownia Mall didn't know. That was the thing Solar couldn't get used to. Six days since the bridge and the mall still had its autumn sale banners up, red maple leaves and fifty percent off, and the fountain still ran, and a girl outside the shoe shop was handing out tissues with an ad on the packet, bowing to everyone, smiling. The town had slept through the red, the way it slept through every red. The town had woken up and gone to work. Only the household knew that three women had walked onto Moonlight Bridge and not come off it." },
+      { n: "Paulownia Mall didn't know. That was the thing Solar couldn't get used to. All this time since the bridge and the mall still had its autumn sale banners up, red maple leaves and fifty percent off, and the fountain still ran, and a girl outside the shoe shop was handing out tissues with an ad on the packet, bowing to everyone, smiling. The town had slept through the red, the way it slept through every red. The town had woken up and gone to work. Only the household knew that three women had walked onto Moonlight Bridge and not come off it." }, // Dec 13 2026 (Kat's answers) (rank 3 can play later than six days after)
       { ifEvent: 'eqx-1023', then: [
         { n: "And since the Fathers' Hill the household knew more than that, and the mall still didn't, and its sale banners went on fluttering over the escalators, and the girl with the tissues went on bowing." }
       ] },
@@ -359,7 +359,7 @@
       ] },
       { n: "Sunoo closed the first lid and pressed it down at the corners with his thumbs, one, two, three, four, the way you'd close something you wanted to stay shut." },
       { ifFlag: 'eqx-js-five', then: [
-        { s: 'sunoo', f: 'sad', t: "She made me eat. Mrs. Kim. The day after they came. She found me in the guesthouse kitchen at five, at the counter, with the sign up, and she read the sign, and she made me sit down on my own customer's stool. And she made me eggs." }
+        { s: 'sunoo', f: 'sad', t: "She made me eat. Mrs. Kim. One morning, early on. She found me in the guesthouse kitchen at five, at the counter, where I always am, and she looked at me, and she made me sit down on my own stool. And she made me eggs." } // Dec 13 2026 (Kat's answers) (the sign may have gone up after that morning: rank 2 can play late)
       ], else: [
         { s: 'sunoo', f: 'sad', t: "She made me eat. Mrs. Kim. The day after they came. She found me in the guesthouse kitchen at five, at the counter with my apron on and nothing to open, and she didn't ask why, and she made me sit down. And she made me eggs." }
       ] },
@@ -391,13 +391,13 @@
       ] },
       { n: "Jaemin swung his feet off the couch. He got down on the floor, on his knees on the sticky carpet, and ducked under the table, between the legs of it, among the dropped napkins and a stray chopstick, and lay on his back, and held up his phone with the light on." },
       { s: 'jaemin', f: 'neutral', t: "Come here. Under here. I want to show you something. It's very romantic. It's under a table in a karaoke bar, so, the most romantic place in Japan." },
-      { n: "She got down. It was dark under there and smelled of melon soda and old gum and floor cleaner. Sunoo came too, folding himself in on her other side, so the three of them were lying on their backs under the table like children under a bed, looking up at the underside of it, the raw wood, the staples, the dried gum like little grey moons." },
+      { n: "She got down. It was dark under there and smelled of melon soda and old gum and floor cleaner. Sunoo came too, folding himself in on her other side, so the three of them were lying on their backs under the table like children under a bed, looking up at the underside of it, the raw wood, the staples, the dried gum like little gray moons." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "And in the middle of it, in black marker, in two hands: *J + S.* And a date in August. And under that, in Sunoo's round letters, *here.*" },
       { s: 'sunoo', f: 'neutral', t: "We did it the night after the gate. We said, this is the only place we're friends. So we should mark it. Like the first customer's name on the wall." }, // Dec 12 2026 (review) (he goes in on one rank 2 branch)
       { n: "And under *here*, there was another word." },
       { n: "Not marker. Pencil, maybe, or something like it, pressed so hard into the wood the grain had split along it. A heavy hand. Slow, careful, upright letters, like a grown-up writing on a child's lunch box. One word." },
       { n: "*stay*" },
-      { n: "Solar knew the hand. She'd seen it on the back of every Tanabata strip at the shrine in July. On the guardian line of her own enrolment form. Her body knew it before she did; the cold went down her back from the nape, the old line, nape to spine, and her hands, flat on the carpet on either side of her, closed." },
+      { n: "Solar knew the hand. She'd seen it on the back of every Tanabata strip at the shrine in July. On the guardian line of her own enrollment form. Her body knew it before she did; the cold went down her back from the nape, the old line, nape to spine, and her hands, flat on the carpet on either side of her, closed." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'jaemin', f: 'neutral', t: "That wasn't us. That turned up on Monday. We don't know who. Some kid, probably. Somebody in this booth on a Sunday thought it was cute." },
       { s: 'sunoo', f: 'neutral', t: "We thought about rubbing it out. And then we didn't. Because it's what we were going to write anyway." },
       // CG: eqx-under-the-table — three young people lying on their backs under a karaoke table in the dark, a phone torch lighting the raw wood above them, black marker letters J + S and 'here', and below them one word pressed deep into the grain in a heavy pencil hand; the edge of a mute screen of falling rain behind.
@@ -444,9 +444,9 @@
       { s: 'jaemin', f: 'neutral', t: "...This is the one I actually like. Not for anybody. I've never put it on at a party. It'd kill a party. It's my car song. When I drive home for break. It's very boring." },
       { n: "He sang it. Not well. Not badly. Not funny at all. He sang it the way people sing alone in a car, quietly, looking at nothing, slightly flat on the high note, and Sunoo sat on the table in his socks among the lunch boxes with his chin on his knees and listened without singing along, which on Sunoo was the loudest sound Solar had ever heard him make." },
       { n: "When it ended nobody clapped. Sunoo picked up the remote. He held it a long time. Then he chose one, too, the first song he'd chosen for himself in either life, a children's song, a silly one, about a bear family, and stood on the table and sang it, all three verses, with the actions, and halfway through Jaemin was laughing so hard he had to sit on the floor, and Solar was laughing, and Sunoo was crying a little and laughing too and kept doing the actions, *daddy bear, mommy bear*, and didn't stop on the mommy bear, and didn't stop." },
-      { n: "They walked her to the monorail at eleven, one on each side, Jaemin on the outside by the road. Sunoo carried the five lunch boxes in a plastic bag, stacked, and held them against his chest the whole way, both arms, as if they were warm." },
+      { n: "They walked her home at eleven, the monorail and then the hill, one on each side, Jaemin on the outside by the road. Sunoo carried the five lunch boxes in a plastic bag, stacked, and held them against his chest the whole way, both arms, as if they were warm." },
       { s: 'sunoo', f: 'neutral', t: "I'll leave them for him at breakfast. One for each day. He'll eat them. He said yes." },
-      { n: "At the gate Sunoo turned round, walking backward, and didn't wave this time. He just looked at her, the cheerful open face quiet, and held up the bag of lunch boxes a little, like a toast, and turned and went, and Jaemin went with him, close, shoulder to shoulder, at arm's length exactly, and she watched them down the platform until the doors closed, and she couldn't have said, if anyone had asked, which of the two of them was walking the other one home." }
+      { n: "At the dorm gate Sunoo turned round, walking backward, and didn't wave this time. He just looked at her, the cheerful open face quiet, and held up the bag of lunch boxes a little, like a toast, and turned and went, and Jaemin went with him, close, shoulder to shoulder, at arm's length exactly, and she watched them down the street until the corner took them, and she couldn't have said, if anyone had asked, which of the two of them was walking the other one home." } // Dec 13 2026 (Kat's answers) (all three live on the same side of the monorail: they part at the dorm gate)
     ] },
     { after: '10/17', title: '4: one for the room', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'tender', scene: [
       { bg: 'paulownia-karaoke' },
@@ -496,7 +496,7 @@
           { s: 'solar', f: 'neutral', t: "Nobody's asked them anywhere since the bridge except a kitchen." },
           { n: "He looked at her for a moment. Then he sat down and smoothed the napkin out on his knee and crossed out *twenty* and wrote *quiet* above it, small, and underlined it. Sunoo leaned over to see. He didn't say anything. He put a lunch box lid down very gently, the way you'd agree." }
         ] },
-        { t: "Don't throw anything. Just go up there and sit with them. No bit.", notes: 3, flag: 'eqx-js-sit', then: [
+        { t: "Don't throw anything. Just go and sit with them. No bit.", notes: 3, flag: 'eqx-js-sit', then: [ // Dec 13 2026 (Kat's answers) (before 10/26 the fathers are at the boarding house, not up at the dorm)
           { s: 'jaemin', f: 'neutral', t: "Sit with them. And do what." },
           { s: 'solar', f: 'neutral', t: "Nothing. Sit." },
           { n: "He looked at her as if she'd suggested he go out in the rain without his skin. Then he folded the napkin in four, slowly, and put it in his back pocket with the chart." }, // Dec 12 2026 (review) (August line depends on her choice)
@@ -533,7 +533,7 @@
         { s: 'jaemin', f: 'sad', t: "I'm never being funny any more. Nobody can tell." }
       ], else: [
         { ifChoice: { 'asks.jaemin-sunoo': 'no' }, then: [
-          { s: 'jaemin', f: 'neutral', t: "We pay. Every night. Split to the yen, on a napkin. Sunoo says the napkin's his favourite part. It's mine too. We're going to have to stop coming one day and I'm going to miss the napkin more than the singing." }
+          { s: 'jaemin', f: 'neutral', t: "We pay. Every night. Split to the yen, on a napkin. Sunoo says the napkin's his favorite part. It's mine too. We're going to have to stop coming one day and I'm going to miss the napkin more than the singing." } // Dec 13 2026 (Kat's answers) (American spelling)
         ], else: [
           { s: 'jaemin', f: 'neutral', t: "We pay separately now. Two bills. Two charts, he said, two bills. The girl at the desk thinks we had a fight. We didn't have a fight. We had a very civilised conversation under a table." }
         ] }
@@ -572,7 +572,7 @@
     ] },
     { after: '11/14', title: '5: closed', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'mystery', scene: [
       { bg: 'paulownia-karaoke' },
-      { n: "Paulownia Mall had put its Christmas lights up on the first of November, which was too early, everybody said so, and by the middle of the month nobody noticed them any more. Strings of white bulbs over the escalators. A tree in the atrium with a star on top that went round. The fountain had a ring of fake snow at its edge that was going grey. Inside Mandragora someone was singing a Christmas song in the wrong key behind every second door." },
+      { n: "Paulownia Mall had put its Christmas lights up on the first of November, which was too early, everybody said so, and by the middle of the month nobody noticed them any more. Strings of white bulbs over the escalators. A tree in the atrium with a star on top that went round. The fountain had a ring of fake snow at its edge that was going gray. Inside Mandragora someone was singing a Christmas song in the wrong key behind every second door." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { ifFlag: 'eqx-js-no-room', then: [
         { n: "The table in the biggest booth was set for ten. Jaemin had kept to it. The middle of the table was bare, a square of wood with a ring on it where plates had stood for months, and every time he sat down he looked at it, and every time he looked away." }
       ], else: [
@@ -613,7 +613,7 @@
       // BG: kirijo-guesthouse-kitchen-dark (in, art batch 206, Nov 29) — a small old-fashioned guesthouse kitchen before dawn in winter, one hanging lamp lit over a wooden counter with three stools, a handwritten paper sign taped to the inside of a door, a black window, a back door with a frosted glass pane.
       { n: "At a quarter to five the guesthouse was black and silent from the gate to the roof, and cold in the way of old buildings with the heating off, the cold coming up out of the floorboards through her socks. The kitchen was the only room lit. One lamp over the counter. The kettle. The radio on very low, a man reading the weather for somewhere far away." },
       { ifFlag: 'eqx-js-five', then: [
-        { n: "The sign was on the door, the printer paper gone soft and grey at the corners from three months of being pushed against: *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* And under it *ask about our loyalty program*, and under that, newer, in Sunoo's round letters with a star, *CLOSED SUNDAYS (I SLEEP)*. On the wall behind the counter, in black marker, very big, *JAEMIN — FIRST*, with the star." }
+        { n: "The sign was on the door, the printer paper gone soft and gray at the corners from three months of being pushed against: *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* And under it *ask about our loyalty program*, and under that, newer, in Sunoo's round letters with a star, *CLOSED SUNDAYS (I SLEEP)*. On the wall behind the counter, in black marker, very big, *JAEMIN — FIRST*, with the star." } // Dec 13 2026 (Kat's answers) (American spelling)
       ], else: [
         { n: "There was no sign on the door. There was a counter and three stools and a pan on the stove, and a dark green apron on a hook by the window with a name stitched small on its pocket in Korean that wasn't his own, and the way the stools had been set out, square, a hand's width apart, the way somebody sets out a room they want to be ready." }
       ] },
@@ -649,7 +649,12 @@
           { n: "She sat at the counter on the first stool, the customer's stool, Jaemin's, with her gloves on and her box beside her, and drank a cup of Sunoo's coffee in small sips, and said it was the best coffee she'd had in Iwatodai, and asked about his grandmother, and listened, and remembered everything, the name of the café, the name of the street, how many tables, how his grandmother took her own coffee; and Sunoo talked to her as he hadn't talked to anyone since July, his whole face lit, his hands going." },
           { n: "Jaemin stood by the window with his arms folded and didn't sit down once." },
           { s: 'mrsoka', f: 'happy', t: "You two. You're such good friends. And you'd never have met, would you, at home. Two boys from two different countries. It's only here. Isn't that a precious thing. You'll stay, won't you, when the doors come? Together? It would be such a shame to lose a thing like that." },
-          { s: 'sunoo', f: 'happy', t: "We said we would. We decided." },
+          // Dec 13 2026 (Kat's answers) (they only decided to stay on the rank-3 yes answer)
+          { ifChoice: { 'asks.jaemin-sunoo': 'yes' }, then: [
+            { s: 'sunoo', f: 'happy', t: "We said we would. We decided." }
+          ], else: [
+            { s: 'sunoo', f: 'happy', t: "We're thinking about it. We're allowed to think about it, ma'am." }
+          ] },
           { s: 'mrsoka', f: 'happy', t: "Good boy." },
           { n: "She left at half past five. She left the white box on the counter, three rice cakes in it, round and pale and dusted fine. When she'd gone, Jaemin washed her cup four times, in very hot water, and put it at the back of the cupboard behind everything; and the stool she'd sat on, when Solar put her hand on it, was cold. Not cool. Cold, the way stone is cold, as if nobody had been sitting on it at all." },
           { ifFlag: 'eqx-js-five', then: [
@@ -674,7 +679,7 @@
           { s: 'sunoo', f: 'neutral', t: "...No. No, she didn't." }
         ] },
         { t: "We're closed, Mrs. Oka. Goodnight.", notes: 2, flag: 'eqx-js-solar-no', then: [
-          { n: "She said it at the door, not loud. The way you'd say it to a neighbour. Through the glass the shape didn't move." },
+          { n: "She said it at the door, not loud. The way you'd say it to a neighbor. Through the glass the shape didn't move." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { s: 'mrsoka', f: 'happy', t: "*...Oh. Solar. Is that you, child? Up so early. Down here. I didn't know you came here.*" },
           { s: 'mrsoka', f: 'neutral', t: "*Goodnight? It's morning, love. Never mind. Never mind. I'll come back when the boy's open. He's such a good boy. He always opens.*" },
           { n: "The shape bent, slowly, the way somebody bends to put a box down on a step, and straightened, and went. They heard the gate. They didn't hear footsteps." },
@@ -686,7 +691,12 @@
       ] },
       { place: 'Kirijo Guesthouse · Kitchen', time: 'Dawn', bg: 'kirijo-guesthouse-kitchen-dark', music: 'tender', soft: true },
       { n: "At half past six it got light, the way it got light in November, gray and slow and late, the yard coming up out of the dark one bin at a time. Jaemin opened the back door." },
-      { n: "There was a white box on the step. Tied with string. Three rice cakes in it, round and pale, dusted so fine it was like powder, and on the lid in the heavy pressed hand, *for the café*." },
+      // Dec 13 2026 (Kat's answers) (if she was let in, her box is already on the counter: no second box on the step)
+      { ifFlag: 'eqx-js-let-in', then: [
+        { n: "The step was empty. He stood and looked at it as if he'd expected otherwise, and then he went back in and took the white box off the counter, the one she'd left, three rice cakes in it, round and pale, dusted so fine it was like powder." }
+      ], else: [
+        { n: "There was a white box on the step. Tied with string. Three rice cakes in it, round and pale, dusted so fine it was like powder, and on the lid in the heavy pressed hand, *for the café*." }
+      ] },
       { n: "Jaemin picked it up and carried it down the yard to the bins and stood over them with it. Solar watched from the doorway. He didn't stand there long. He dropped it in, and put the lid on, and put both hands flat on the lid, and leaned on it a moment with his head down, as if he were holding something in." }, // Dec 12 2026 (review) (August box is on one branch only)
       { ifFlag: 'eqx-js-plain', then: [
         { s: 'jaemin', f: 'neutral', t: "Don't open the door to her. Ever. Not because I asked. I'm not asking. I'm telling you what I'd do if I were you, and I'm not you, and I'd still never open it." }
@@ -701,7 +711,7 @@
     ] },
     { after: '12/12', title: '6: encore', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'tender', scene: [
       { bg: 'paulownia-karaoke' },
-      { n: "Since Thursday the guesthouse had been full." },
+      { n: "Since the ninth the guesthouse had been full." }, // Dec 13 2026 (Kat's answers) (no fixed weekday: the rank can play a week or more later)
       { n: "The four girls had come over from the boarding house on the morning they found the teacher in the tree, with everything they owned, every last sock, in two of Mitsuru's vans; and the guesthouse, which had had eleven rooms and too many people in them since July, now had eleven rooms and four more people than that, and a queue for the bathroom at seven, and somebody's hair dryer going at every hour, and Chaewon standing in the hall at night counting doors. Sunoo had been in heaven for three days. He'd never had so many people to feed. He'd done the arithmetic for breakfast on the back of a menu and made Jaemin check it twice." },
       { ifFlag: 'eqx-js-five', then: [
         { n: "Yeobo's (temporary) had a queue now, at five. Kazuha was always first, in her coat over her pajamas, the way she'd gone out onto the veranda that morning. She didn't eat soft things any more. Sunoo had learned that by watching, and made her toast, dry, cut in four, and didn't say anything about it." }
@@ -733,7 +743,7 @@
           { n: "Eleven boxes. Names in them, two and three to a room. Jungwon in four. Jihoon at the end of the hall, in ten. The girls in eight and nine. Chenle alone in eleven with a note, *(mostly in the command room)*. And in the box for room six, where Jaemin and Sunoo slept, just *J + S*, the way it was under the table, and under it, smaller, *(home base)*." }
         ] },
         { t: "You're both looking after the whole guesthouse.", notes: 2, then: [
-          { s: 'sunoo', f: 'happy', t: "Twenty-one at breakfast. Some of the dorm come down once it's light. Hanni brings the rota and eats standing up." },
+          { s: 'sunoo', f: 'happy', t: "The whole house at breakfast. Some of the dorm come down once it's light. Hanni brings the rota and eats standing up." }, // Dec 13 2026 (Kat's answers) (looser head count)
           { s: 'jaemin', f: 'neutral', t: "We're hosting. Turns out it's the one thing we're both good at. We're both just guys who host." }
         ] },
         { t: "Jaemin. Who checks on you, on the hall?", notes: 3, then: [
@@ -755,7 +765,7 @@
       { cg: 'eqx-encore' },
       { n: "This one. The couch on three sides. The disco ball. A table set for eleven, with a plate in the middle. And on the couch, two boys with a tambourine each, singing at each other across the room with enormous seriousness. Jaemin. Sunoo. Their clothes from July. Singing the ballad about the train station. Holding the last note. Holding it. Holding it. Never running out." },
       { n: "The pink ball bounced along the bottom of the screen, word to word, over three words that never changed. *J + S. here. stay.* Round again. *J + S. here. stay.*" },
-      // CG: eqx-encore (in, art batch 234, Dec 9) — a karaoke screen in a dark booth showing a long corridor of little lit booth windows standing out on grey tidal mud under a pale sky, the last window showing two boys on a couch with tambourines singing at each other, a pink bouncing ball over three words of lyrics; two real boys on the couch in the foreground watching, one with his hand on the other's sleeve.
+      // CG: eqx-encore (in, art batch 234, Dec 9) — a karaoke screen in a dark booth showing a long corridor of little lit booth windows standing out on gray tidal mud under a pale sky, the last window showing two boys on a couch with tambourines singing at each other, a pink bouncing ball over three words of lyrics; two real boys on the couch in the foreground watching, one with his hand on the other's sleeve. // Dec 13 2026 (Kat's answers) (American spelling)
       { cg: null },
       { phone: [
         { from: 'chenle', t: "jaemin where r u" },
@@ -780,7 +790,7 @@
           { s: 'sunoo', f: 'sad', t: "It's showing us what we'd have. If we go. So we'll want the last booth instead. It's showing us the bad one so we'll pick the good one." },
           { s: 'sunoo', f: 'neutral', t: "...That's a sales technique. My grandmother hated that sales technique." }
         ], else: [
-          { n: "Under the table on the screen, in the picture, the camera went down. Under the booth's table. The raw wood, the staples, the gum like little grey moons. *J + S.* *here.* *stay.* And under that, Jaemin's loops, *J — mine.* And Sunoo's *S —*, with the little black star where the ink had spread." },
+          { n: "Under the table on the screen, in the picture, the camera went down. Under the booth's table. The raw wood, the staples, the gum like little gray moons. *J + S.* *here.* *stay.* And under that, Jaemin's loops, *J — mine.* And Sunoo's *S —*, with the little black star where the ink had spread." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "Except that on the screen it was finished. After the dash, in the heavy pressed hand, the pencil gone so deep the grain had split: *stay*." },
           { s: 'sunoo', f: 'sad', t: "...That's not what I was going to write. That's not mine. It finished mine." },
           { s: 'sunoo', f: 'neutral', t: "It doesn't get to finish mine." }
@@ -808,20 +818,20 @@
         { n: "He came out with carpet marks on his knees and didn't say what he'd written, and Jaemin didn't ask, which on Jaemin was a promise. Solar looked, later, when they'd gone to pay. Under the heavy *stay*, under *J — mine*, after the little black star, in Sunoo's round letters: *S — open.*" },
         { n: "Open. Like a café. Like a door. Like a question you haven't answered yet and are allowed not to. She lay there on her back on the sticky carpet for a moment looking at it, and didn't know which he'd meant, and thought that probably he didn't either, and that that was the point." }
       ] },
-      { n: "They walked her to the monorail at eleven, the three of them, Jaemin on the outside by the road, Sunoo in the middle. It was cold enough that their breath went up together. The Christmas lights over the escalators were still on, burning for nobody." },
+      { n: "They walked her home at eleven, the monorail and then the hill, the three of them, Jaemin on the outside by the road, Sunoo in the middle. It was cold enough that their breath went up together. The Christmas lights over the escalators were still on, burning for nobody." },
       { s: 'sunoo', f: 'neutral', t: "...Jaemin. If we go down there. To that corridor. Will we see them? The other us?" },
       { s: 'jaemin', f: 'neutral', t: "Probably. Chenle'd make us a map. He'd name it something." },
       { s: 'sunoo', f: 'neutral', t: "What would he name it?" },
       { s: 'jaemin', f: 'neutral', t: "...*Encore.* It's two syllables. He'd hate it. He'd keep it anyway." },
-      { n: "At the gate Sunoo turned round, walking backward, and didn't wave, and didn't hold anything up. He just looked at her, his face quiet in the platform light, and then he turned and took Jaemin's sleeve, and they went down the platform together, at arm's length exactly, and she watched them until the doors closed, and on the screen in her head, the one she couldn't turn off, two boys on a couch in a room on the mud held a note and held it and held it, and never, ever ran out of breath." }
+      { n: "At the dorm gate Sunoo turned round, walking backward, and didn't wave, and didn't hold anything up. He just looked at her, his face quiet in the light of the gate lamp, and then he turned and took Jaemin's sleeve, and they went down the street together, at arm's length exactly, and she watched them until the corner, and on the screen in her head, the one she couldn't turn off, two boys on a couch in a room on the mud held a note and held it and held it, and never, ever ran out of breath." } // Dec 13 2026 (Kat's answers) (they part at the dorm gate, not on a platform)
     ] },
     { after: '1/9', title: '7: the bill', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'tender', scene: [
       { bg: 'paulownia-karaoke' },
       { n: "The mall had taken New Year down overnight, the way malls do. On the third of January there had been pine and bamboo at every entrance and red-and-white bunting over the escalators, and on the fourth there was nothing, only the little holes in the ceiling tiles where the hooks had been and a man on a ladder with a bin bag. The fountain had its water back. The fake snow round its edge was gone. Third term had started on Saturday and everyone at Gekkoukan was pretending, very hard, that it was an ordinary third term." },
-      { n: "They came in a six, because Mitsuru had said six and nobody argued with Mitsuru now. Haechan and Hanni and Hyein walked them as far as the door of Mandragora and then peeled off toward Game Panic, Haechan walking backward and pointing at Solar with two fingers, *text*, and Hanni pointing at Haechan, *she will*, and Hyein pointing at nobody, laughing, the first time Solar had heard her laugh since Christmas." },
+      { n: "She didn't come alone, because Mitsuru had said nobody did and nobody argued with Mitsuru now. Haechan and Hanni and Hyein walked her as far as the door of Mandragora and then peeled off toward Game Panic, Haechan walking backward and pointing at Solar with two fingers, *text*, and Hanni pointing at Haechan, *she will*, and Hyein pointing at nobody, laughing, the first time Solar had heard her laugh since Christmas." }, // Dec 13 2026 (Kat's answers) (Jaemin and Sunoo are already inside: the three walk her, and four isn't six)
       { n: "The biggest booth had its door shut. Through the little window the screen showed its rain. Jaemin was on the couch with the remote. Sunoo was at the table with a pen and the back of a menu. Neither of them was singing." },
       { s: 'jaemin', f: 'happy', t: "My lady. Happy New Year. Belated. Again. I've said it to you four times this week and every time I mean it more, which isn't how New Year's supposed to work." },
-      { s: 'sunoo', f: 'happy', t: "Sit, sit. We were sick. Did you know we were sick? Of course you know. Everybody was sick. The whole guesthouse. One bathroom on each floor and eleven rooms." },
+      { s: 'sunoo', f: 'happy', t: "Sit, sit. We were sick. Did you know we were sick? Of course you know. Everybody was sick. The whole guesthouse. One bathroom on each floor and a houseful." }, // Dec 13 2026 (Kat's answers) (looser head count)
       { s: 'jaemin', f: 'neutral', t: "We took turns. He held my hair. I don't have hair long enough to hold. He held it anyway. It was the most romantic thing that's ever happened to me in a bathroom, and I've been to a lot of parties." },
       { ifFlag: 'eqx-js-let-in', then: [
         { n: "Sunoo laughed at that, the sunshine laugh, every tooth; and then didn't, quite; and looked at his own hands on the menu, the fingers, as if he were checking them for something." },
@@ -865,7 +875,7 @@
         { s: 'sunoo', f: 'neutral', t: "I keep them. The napkins. All of them. There's a shoebox. Seventy-one." },
         { s: 'jaemin', f: 'neutral', t: "He's keeping a record. Of every time we didn't let someone else pay. It's the most romantic shoebox in Japan." }
       ], else: [
-        { n: "Two slips. Two charts, two bills. The girl from the front desk put them down at either end of the table, carefully, a metre apart, with the slightly pained expression of somebody who'd worked out a love story and got it wrong." },
+        { n: "Two slips. Two charts, two bills. The girl from the front desk put them down at either end of the table, carefully, a meter apart, with the slightly pained expression of somebody who'd worked out a love story and got it wrong." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'sunoo', f: 'happy', t: "She thinks we broke up. She thinks we broke up and we're being very mature about it." },
         { s: 'jaemin', f: 'neutral', t: "We *are* being very mature about it. That part she's got right." }
       ] } ] },
@@ -955,22 +965,22 @@
         { from: 'chenle', t: "i will be on the line the whole time. i dont hang up. ok" }
       ], contact: 'chenle' },
       { s: 'jaemin', f: 'neutral', t: "...Her words. *Your floor. Your choice.* Mitsuru said that. About us. I didn't know she knew our names." },
-      { s: 'sunoo', f: 'neutral', t: "She knows everybody's names. She's got them on the whiteboard. She writes them in a different colour when they come back." },
-      { n: "He didn't say what colour they went when they didn't." },
+      { s: 'sunoo', f: 'neutral', t: "She knows everybody's names. She's got them on the whiteboard. She writes them in a different color when they come back." }, // Dec 13 2026 (Kat's answers) (American spelling)
+      { n: "He didn't say what color they went when they didn't." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'sunoo', f: 'neutral', t: "I want to go. I want to see it. I want to see them. The other us. I keep thinking about them singing that note. Since December. Whether they're tired." },
       { s: 'jaemin', f: 'neutral', t: "They're not tired. That's the whole problem with them." },
       { s: 'jaemin', f: 'neutral', t: "...Will you come? I'm asking you to come. That's allowed. That one's allowed." },
       { s: 'solar', f: 'neutral', t: "I'll come." },
       { place: 'The Well · The Second Hill', time: 'The Red Hour', bg: 'eq-well-3', music: 'eerie' },
       { n: "Mitsuru sent five. Solar, and the two of them, who had no Personas and no business being anywhere near the Well and went anyway, in their coats; and Akihiko, because Mitsuru said five was enough if one of them was Akihiko; and Haechan, because nobody had asked him and he'd been at the bottom of the dorm stairs with his boots on when they came down." },
-      { n: "The Second Hill was mud. It had always been mud: Incheon at low tide, gone flat and grey to the horizon, the tide standing up at the edges like walls of glass. But since the twentieth something had changed in it. The mud was warm. It steamed a little where you stepped. And in the walls of standing water, very far in, where you couldn't quite see, the shapes that had always hung there breathing had all turned, every one, to face the same way: toward the middle of the Hill, where the corridor was." },
+      { n: "The Second Hill was mud. It had always been mud: Incheon at low tide, gone flat and gray to the horizon, the tide standing up at the edges like walls of glass. But since the twentieth something had changed in it. The mud was warm. It steamed a little where you stepped. And in the walls of standing water, very far in, where you couldn't quite see, the shapes that had always hung there breathing had all turned, every one, to face the same way: toward the middle of the Hill, where the corridor was." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "It stood on the mud like something set down there by a child. A strip of sticky-looking carpet laid straight across the flats. A row of doors down one side, each with a little window and light leaking out round the edges. No walls. No roof. Just the doors, and the carpet, and the light, and the red sky over it, and the sound coming out of it." },
       { n: "Singing. Two voices. The train-station ballad from July. The last note, held." },
-      { s: 'chenle', f: 'serious', t: "*...I've got you. I've got all five of you. The corridor's forty metres. Twelve doors now. There were six in December. Something's been adding rooms.*" },
+      { s: 'chenle', f: 'serious', t: "*...I've got you. I've got all five of you. The corridor's forty meters. Twelve doors now. There were six in December. Something's been adding rooms.*" }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'akihiko', f: 'serious', t: "Twelve. Fine. I'll take the end. Haechan, the middle. You three walk. Nobody opens anything." },
       { s: 'haechan', f: 'neutral', t: "That note's been going for six weeks. I'd have had them out of my studio in six minutes. Nobody's lungs are that good. That's not a voice. That's a loop." },
       { n: "They walked the carpet. It gave under her shoes the way Mandragora's did. Every little window was lit." },
-      { n: "The first two she knew: a frat-house kitchen at two in the morning, a boy alone doing a bit to an empty room; a café counter in Seoul, a boy alone wiping a table already clean. The next ones were new. A booth with a long white table in a rented hall, balloons, a banner that said WELCOME HOME, and Jaemin at the head of it, older, thirty, thirty-five, in a good suit, hosting a party for forty empty chairs. A booth that was the café again, but the paint different, the menu different, and Sunoo behind the counter grey at the temples in his grandmother's apron, seventy, eighty, wiping the same clean table, the door behind him shut with the sign turned to OPEN." },
+      { n: "The first two she knew: a frat-house kitchen at two in the morning, a boy alone doing a bit to an empty room; a café counter in Seoul, a boy alone wiping a table already clean. The next ones were new. A booth with a long white table in a rented hall, balloons, a banner that said WELCOME HOME, and Jaemin at the head of it, older, thirty, thirty-five, in a good suit, hosting a party for forty empty chairs. A booth that was the café again, but the paint different, the menu different, and Sunoo behind the counter gray at the temples in his grandmother's apron, seventy, eighty, wiping the same clean table, the door behind him shut with the sign turned to OPEN." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'sunoo', f: 'sad', t: "...It's adding the rest of it. It's showing us the rest of it. Without each other. It's filled in the whole napkin." },
       { s: 'jaemin', f: 'neutral', t: "Don't look at them. Look at the carpet. It's disgusting carpet. Concentrate on how disgusting it is." },
       { n: "And at the end, the last door. The biggest booth. And through its little window, under a disco ball that turned, the two of them, July's two, on the couch, tambourines in their laps, singing at each other across the room with their mouths wide open on the last note, holding it, holding it, their faces so happy it hurt to look at; and the table between them laid for eleven, and the plate in the middle clean, with the white ring." },
@@ -994,7 +1004,7 @@
       { n: "Sunoo had stepped forward. Solar didn't see him decide to. He was just a step nearer the door than he had been, with his hand half up, the way you'd reach for a warm cup." },
       { n: "It was so warm in there. That was the thing. Out here on the mud it was the red hour, the steaming flats and the tide standing up in walls and the shapes in the water all turned to watch; and in there it was July, and the disco ball turned, and everybody was happy, and nobody went anywhere ever again." },
       { n: "Jaemin had his hand on Sunoo's sleeve. Not pulling. Just there. And he was looking at Solar. They both were. Akihiko, at the end of the carpet with his back to them and his fists up, didn't turn round. Haechan did. He looked at her across the carpet and gave her the smallest shake of his head, not no, not yes: *not mine either*." },
-      // CG: eqx-paid-in-full — a strip of karaoke-bar carpet laid across flat grey steaming mud under a red sky, a row of lit booth doors beside it, the last door open on a warm room where two boys on a couch in summer clothes hold a note with their mouths open; in front of it Sunoo in a winter coat with his hand half raised and Jaemin holding his sleeve, Solar a step behind them, Haechan watching from the middle of the carpet and Akihiko at the far end with his back turned.
+      // CG: eqx-paid-in-full — a strip of karaoke-bar carpet laid across flat gray steaming mud under a red sky, a row of lit booth doors beside it, the last door open on a warm room where two boys on a couch in summer clothes hold a note with their mouths open; in front of it Sunoo in a winter coat with his hand half raised and Jaemin holding his sleeve, Solar a step behind them, Haechan watching from the middle of the carpet and Akihiko at the far end with his back turned. // Dec 13 2026 (Kat's answers) (American spelling)
       { cg: 'eqx-paid-in-full' },
       { choose: [
         { t: "Go in, then. It's warm. It's yours. Keep the booth.", notes: 2, tally: { cakes: 1 }, flag: 'eqx-js-floor-in', then: [
@@ -1040,7 +1050,7 @@
         { n: "He didn't hum. He cooked in silence, carefully, the low heat, the eggs taken off before they were done; and twice he stopped with the pan in his hand and looked at the back door, and Solar knew he was hearing the note, still, from all the way down, and that he would be for a long time." }
       ] } ] },
       { n: "He put three plates down on the counter. One each. None for the room." },
-      { s: 'sunoo', f: 'neutral', t: "...Eat. All of it. You were in a field." }
+      { s: 'sunoo', f: 'neutral', t: "...Eat. All of it. You were down in that mud all night." } // Dec 13 2026 (Kat's answers) (the night before was the Second Hill, not the field)
     ] },
     { after: '2/12', title: '9: the title', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'joy', scene: [
       { bg: 'paulownia-karaoke' },
@@ -1069,9 +1079,18 @@
       { s: 'sunoo', f: 'neutral', t: "That's because it's not a title problem." },
       { n: "He put the string down. He finished the bow on the packet in his hand, Junpei's, and set it on the Junpei pile, and folded his hands on the table, which Sunoo never did; Sunoo's hands were always going." },
       { s: 'sunoo', f: 'neutral', t: "Solar. Can I say something? It's going to sound bad. I've been thinking about it since the corridor." },
-      { s: 'sunoo', f: 'neutral', t: "Everybody's asked us. All year. Mrs. Oka asked at the door. The room asked, every night, with the plate. The corridor asked. It asked in your voice, even, it did your voice. Everybody's asked us to stay." },
+      // Dec 13 2026 (Kat's answers) (the corridor only spoke in Solar's voice on the rank-3 yes answer)
+      { ifChoice: { 'asks.jaemin-sunoo': 'yes' }, then: [
+        { s: 'sunoo', f: 'neutral', t: "Everybody's asked us. All year. Mrs. Oka asked at the door. The room asked, every night, with the plate. The corridor asked. It asked in your voice, even, it did your voice. Everybody's asked us to stay." }
+      ], else: [
+        { s: 'sunoo', f: 'neutral', t: "Everybody's asked us. All year. Mrs. Oka asked at the door. The room asked, every night, with the plate. The corridor asked. Everybody's asked us to stay." }
+      ] },
       { s: 'sunoo', f: 'neutral', t: "Except you. You never have. Not once. In September I asked you to sign our table. That's not asking us anything. And at the door you didn't. And on the mud." },
-      { s: 'sunoo', f: 'sad', t: "...I want to know what it sounds like. When it's you. When it's really you and not something doing you. Just once. Ask us. Ask us to stay. And then I'll know what the real one sounds like." },
+      { ifChoice: { 'asks.jaemin-sunoo': 'yes' }, then: [ // Dec 13 2026 (Kat's answers) (same: "something doing you" only happened on the yes answer)
+        { s: 'sunoo', f: 'sad', t: "...I want to know what it sounds like. When it's you. When it's really you and not something doing you. Just once. Ask us. Ask us to stay. And then I'll know what the real one sounds like." }
+      ], else: [
+        { s: 'sunoo', f: 'sad', t: "...I want to know what it sounds like. When it's you. When it's somebody who'd actually miss us and not a room. Just once. Ask us. Ask us to stay. And then I'll know what the real one sounds like." }
+      ] },
       { n: "Jaemin didn't say anything. He was looking at the empty line at the top of the page. His jaw was tight. He didn't stop Sunoo, and he didn't help him, and Solar understood that he wanted to hear it too, and hated that he did." },
       { choose: [
         { t: "Stay here, both of you. It's so much easier to stay.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-jaemin-sunoo', then: [
@@ -1194,7 +1213,7 @@
         { s: 'jaemin', f: 'neutral', t: "We're going home. Both of us. When the doors come. Him to Seoul and me to Syracuse, and we'll never be in the same country, and at home I've never heard of him." },
         { s: 'sunoo', f: 'neutral', t: "On purpose. That's the bit. Not because somebody told us. Not because it's the rule. We decided. We decided separately, actually, and then we compared, and it was the same, which was very annoying for both of us." },
         { s: 'sunoo', f: 'sad', t: "My café's there. It's a real café. It's got a real door. Somebody should be opening it. I keep thinking about it standing there with the sign turned round and nobody in it." },
-        { s: 'jaemin', f: 'neutral', t: "And I've got a house that talks about me. Sixty guys and a group chat. And a mother who sings in the kitchen. And I want to go back and say one thing to all of them without a pitch, and see what happens. I've been practising. On you. You're the practice." },
+        { s: 'jaemin', f: 'neutral', t: "And I've got a house that talks about me. Sixty guys and a group chat. And a mother who sings in the kitchen. And I want to go back and say one thing to all of them without a pitch, and see what happens. I've been practicing. On you. You're the practice." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { ifChoice: { 'asks.jaemin-sunoo': 'choose' }, then: [
           { n: "Sunoo slid off the couch and got down under the table with his phone torch, the way he had in December, and she heard the marker cap come off. This time he called her down. She lay on the sticky carpet on her back beside him and looked up at the wood." },
           { n: "*J + S.* *here.* The heavy pencil *stay*, the grain split along it, still there, it would always be there. *J — mine.* And under it, new, in Jaemin's loops: *going. on purpose.* And *S — open*, with the little black star; and after it, in Sunoo's round letters, fresh, the ink still shining: *at five. at home.*" },
@@ -1212,7 +1231,7 @@
       ] },
       { n: "He gave her the old chart as well, with the MARCH one. Lee down one side, Kim down the other, the middle column with its gentle crossed-out name and its question mark, soft as cloth. She put both of them in her blazer pocket, over her heart, without meaning anything by where." }, // Dec 12 2026 (review) (stay branch never handed her the MARCH one)
       { ifFlag: 'eqx-js-five', then: [
-        { n: "Sunoo gave her something too. He'd brought it in the cool bag, folded flat between two trays. The sign. *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* The printer paper gone grey and soft as felt from six months of being pushed against, *ask about our loyalty program*, *CLOSED SUNDAYS (I SLEEP)*, and at the bottom, new, in marker, with a star: *THANK YOU FOR YOUR CUSTOM.*" }
+        { n: "Sunoo gave her something too. He'd brought it in the cool bag, folded flat between two trays. The sign. *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* The printer paper gone gray and soft as felt from six months of being pushed against, *ask about our loyalty program*, *CLOSED SUNDAYS (I SLEEP)*, and at the bottom, new, in marker, with a star: *THANK YOU FOR YOUR CUSTOM.*" } // Dec 13 2026 (Kat's answers) (American spelling)
       ], else: [
         { n: "Sunoo gave her something too. He'd brought it in the cool bag, folded flat between two trays. The sign from the guesthouse kitchen door, the one he'd made in December with stars round it, *BREAKFAST FROM 5 (EVERYONE)*, and at the bottom, new, in marker, with a star: *THANK YOU FOR YOUR CUSTOM.*" }
       ] },
@@ -1228,11 +1247,11 @@
       { n: "Nobody had fixed it. Nobody had touched it. It turned, slowly, once, twice, throwing its broken light over the three of them and the table and the sticky carpet and the rain on the screen, like snow; and Solar sat in the middle of the couch and laughed with them, and couldn't have said, if anyone had asked, which of the two of them she'd known first, or in which life, or whether it mattered at all." },
       // CG: eqx-two-suns — a karaoke booth with a turning disco ball throwing spots of light, Jaemin standing on the couch at one end and Sunoo standing on the table in socks among three plates, both singing and laughing from a handwritten lyric sheet, Solar sitting in the middle of the couch between them laughing, a paper café sign reading THANK YOU FOR YOUR CUSTOM propped against the cool bag.
       { ifChoice: { 'stay.jaemin-sunoo': 'stay' }, then: [
-        { n: "They walked her to the monorail at eleven, one on each side, Jaemin on the outside by the road. At the gate Sunoo turned round, walking backward, and smiled, and she smiled back, and watched them go down the platform together at arm's length exactly; and she didn't look too closely at the smile, because she'd decided, on the couch, that she wasn't going to look for the other one any more. It was theirs. Whatever it was. She'd given it to them, and they'd kept it." }
+        { n: "They walked her home at eleven, the monorail and then the hill, one on each side, Jaemin on the outside by the road. At the dorm gate Sunoo turned round, walking backward, and smiled, and she smiled back, and watched them go down the street together at arm's length exactly; and she didn't look too closely at the smile, because she'd decided, on the couch, that she wasn't going to look for the other one any more. It was theirs. Whatever it was. She'd given it to them, and they'd kept it." } // Dec 13 2026 (Kat's answers) (they part at the dorm gate)
       ], else: [
-        { n: "They walked her to the monorail at eleven, one on each side, Jaemin on the outside by the road. At the gate Sunoo turned round, walking backward, and held up the cool bag, like a toast, and Jaemin held up nothing at all and just looked at her, the plain face, the one from the gate in August, with the hood down." },
+        { n: "They walked her home at eleven, the monorail and then the hill, one on each side, Jaemin on the outside by the road. At the dorm gate Sunoo turned round, walking backward, and held up the cool bag, like a toast, and Jaemin held up nothing at all and just looked at her, the plain face, the one from the gate in August, with the hood down." },
         { s: 'jaemin', f: 'neutral', t: "...Thanks, Solar. That's it. That's the whole sentence. No bit." },
-        { n: "Then they went down the platform together, close, shoulder to shoulder, at arm's length exactly, two boys from two worlds that would never touch, humming the same three minutes under their breath not quite together; and she watched them all the way to the doors, and the doors closed, and they were still humming it, she could see, through the glass, as the train pulled out into the dark toward the guesthouse and the five o'clock door and March, and home, and home." }
+        { n: "Then they went down the street together, close, shoulder to shoulder, at arm's length exactly, two boys from two worlds that would never touch, humming the same three minutes under their breath not quite together; and she watched them all the way to the corner, and they were still humming it, she could hear, faintly, as they went on into the dark toward the guesthouse and the five o'clock door and March, and home, and home." } // Dec 13 2026 (Kat's answers) (no train between the dorm and the guesthouse)
       ] }
     ] }
   ],

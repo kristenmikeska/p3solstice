@@ -182,7 +182,8 @@
       text('eqhh-0904', '9/4', ['you left your hair tie on my wrist', "not giving it back. it's evidence"],
         [R('evidence of what', 3, ['you know what', "i've been looking at it all day. bad for my grades"]),
          R('keep it', 3, ['i was always going to'])]),
-      text('eqhh-0924', '9/24', ["can't sleep", 'not the bad kind', 'the kind where i keep thinking about the laundry room door'],
+      text('eqhh-0924', '9/14', [ // Dec 13 2026 (Kat's answers) (moved before the 9/23 bridge night; id kept for saves)
+        "can't sleep", 'not the bad kind', 'the kind where i keep thinking about the laundry room door'],
         [R('what about it', 3, ['the lock', 'specifically your hand on it']),
          R('me neither', 3, ['good', 'i mean. bad. for you. good for me'])]),
       text('eqhh-1022', '10/22', ["dorm's cold now", "i'm told body heat is the most efficient", 'i read that. in a book. a science one'],

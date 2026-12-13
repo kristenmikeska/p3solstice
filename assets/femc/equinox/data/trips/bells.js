@@ -130,10 +130,10 @@
         // the custom already rang the year out with them: no planner, no queue; on to the fortune (NEW, every line)
         s.picks.custom = c; s.picks.mate = c; T.save();
         const L = c === 'haechan'
-          ? [{ bg: 'eqx-iwatodaidorm-roof-night', k: '1/1 · 12:20 a.m.<small>The dorm roof</small>', t: 'The hundred and eighth has rung, late, and the city has its lights back. Nobody on the roof wants to go to bed.' }, // Dec 13 2026 (review) (by December the red hour is longer than an hour; matches Jungwon's path)
+          ? [{ bg: 'eqx-iwatodaidorm-roof-night', k: '1/1 · 1:26 a.m.<small>The dorm roof</small>', t: 'The hundred and eighth has rung, late, and the city has its lights back. Nobody on the roof wants to go to bed.' }, // Dec 13 2026 (review) (by December the red hour is longer than an hour; matches Jungwon's path) · Dec 13 2026 (Kat's answers) (after the late hundred and eighth, ~1:22)
             { stand: { id: 'haechan', m: 'smirk' }, who: 'haechan', m: 'smirk', t: 'The temple does fortunes all night. And there’s a bridge with a view at six. I’m not sleeping anyway, so you’re not either.' },
             { stand: null, t: 'They take the empty bowls down, and their coats, and go.' }]
-          : [{ bg: BG('line'), k: '1/1 · 12:15 a.m.<small>The temple gate</small>', t: 'The hundred and eighth has rung, late, and the queue has turned into a crowd going the other way. Jungwon doesn’t move to go with it.' },
+          : [{ bg: BG('line'), k: '1/1 · 1:24 a.m.<small>The temple gate</small>', t: 'The hundred and eighth has rung, late, and the queue has turned into a crowd going the other way. Jungwon doesn’t move to go with it.' }, // Dec 13 2026 (Kat's answers) (after the late hundred and eighth, ~1:22)
             { stand: { id: 'jungwon', m: 'happy' }, who: 'jungwon', m: 'happy', t: 'There’s a fortune stand by the bell house. It’s open all night. I checked the schedule.' },
             { stand: null, t: 'Of course he did. They go back up through the graves.' }];
         return T.scene(F, L, () => done({ custom: c }));
@@ -310,15 +310,15 @@
           : 'Five strikes, a couple of them thin. The bell doesn’t judge. The bell has heard worse, from monks.' /* NEW */ }, () => T.cg(null));
       // the red hour (customs.js canon: it stops the bell at the hundred and seventh)
       L.push(() => { F.classList.add('eer', 'redart'); setBg(T, BG('belltower-red')); if (me) me.show(4); },
-        { k: '12:00 a.m.', t: 'Her fifth stroke is the hundred and seventh, and its hum doesn’t end. The clock over the temple office stops. The sky goes the colour it goes, and the queue down the hill is a line of coffins in the snow.' /* NEW */, red: true },
+        { k: '12:00 a.m.', t: 'Her fifth stroke is the hundred and seventh, and its hum doesn’t end. The clock over the temple office stops. The sky goes the color it goes, and the queue down the hill is a line of coffins in the snow.' /* NEW */, red: true }, // Dec 13 2026 (Kat's answers) (American spelling)
         m === 'haechan' ? { stand: { id: 'haechan', m: 'smirk' }, who: 'haechan', m: 'smirk', t: 'Of course. The one year I queue for something.' /* NEW */ }
           : m === 'jungwon' ? { stand: { id: 'jungwon', m: 'neutral' }, who: 'jungwon', m: 'neutral', t: 'One more. It owes us one more. We’ll wait.' /* NEW */ }
             : m ? { t: `${mN} is still beside her, breathing on ${his(m)} hands, watching the bell like it owes them something.` /* NEW */ }
               : { t: 'Solar waits on the bell-house steps with the rope still warm in her gloves. The hum goes on, and on, and doesn’t end.' /* NEW */ },
-        { stand: null, t: 'They wait the hour out on the steps. Nobody else in the world is awake to.' /* NEW */ },
+        { stand: null, t: 'They wait the hour out on the steps. Nobody but the house is awake to.' /* NEW */ }, // Dec 13 2026 (Kat's answers) (the household is awake in the red)
         () => { F.classList.remove('eer', 'redart'); setBg(T, BG('belltower'), 'brightness(.55)'); },
         () => { logPose(2); T.later(700, () => strike('deep')); T.fx(F, 'flash'); },
-        { k: '1/1 · 1:00 a.m.', t: 'The hour lets the world go, and the monk, who doesn’t know he stopped, swings the hundred and eighth. All down the hill a crowd that never noticed the gap counts zero, and the whole temple yard says it at once: Happy New Year.' /* NEW (the demo's line, after the red hour) */ });
+        { k: '1/1 · 1:22 a.m.', t: 'The hour lets the world go, and the monk, who doesn’t know he stopped, swings the hundred and eighth. All down the hill a crowd that never noticed the gap counts zero, and the whole temple yard says it at once: Happy New Year.' /* NEW (the demo's line, after the red hour) */ }); // Dec 13 2026 (Kat's answers) (the December hour runs ~80 minutes)
       const HNY = { haechan: `Five for five. ${clean >= 4 ? 'Show-off.' : 'Mine would’ve been louder.'} Happy new year.`, jungwon: 'A hundred and eight. I counted every one. Happy new year, Solar.',
         aigis: 'The one for loneliness was yours. I listened. It was very loud. Happy new year.', mitsuru: 'Happy new year. I’m glad I waited in line.', hanni: 'HAPPY NEW YEAR! I’m so cold! I love you! I’m so cold!',
         minji: 'Happy new year. ...I filmed your last one. Don’t ask to see it yet.' /* NEW */, jihoon: 'Happy new year. That’s a hundred and eight things you don’t want any more. Feels lighter, right?' /* NEW */ };
@@ -357,7 +357,7 @@
     const logEl = BP ? rig(T, B, BP) : null;
     const pose = i => { if (logEl) logEl.set(i); };
     const ring = () => { pose(3); T.later(140, () => { pose(1); if (T.prop('fx-ring')) T.burst(B, 'fx-ring', 4, 4, `${BX.bell}%`, G0.ring, { h: SH(T), s: 2.4, mid: true, cls: 'rg deep red' }); T.fx(F, 'shake'); }); };
-    T.scene(F, [{ k: '1/1 · 12:40 a.m.<small>The bell house</small>', t: 'The yard is still full, the bell house roped off now, the monks gone in. On the way past it to the fortune stand everyone is talking about the year that’s coming.' /* NEW */ }]
+    T.scene(F, [{ k: '1/1 · 1:32 a.m.<small>The bell house</small>', t: 'The yard is still full, the bell house roped off now, the monks gone in. On the way past it to the fortune stand everyone is talking about the year that’s coming.' /* NEW */ }] // Dec 13 2026 (Kat's answers) (after the bell)
       .concat(the109(T, B, ring, pose, BP)), () => { if (B.isConnected) B.remove(); done({ custom: true }); });
   }
 
@@ -369,7 +369,7 @@
     { k: 'curse', n: 'Curse', r: 'Kyō', wish: 'Not this year.', love: 'Someone is not saying something.', travel: 'Stay where the lights are.', lost: 'Some things should stay lost.', bad: 1 }];
   function fortune(T, done) {
     setBg(T, BG('omikuji'), 'brightness(.62)');
-    T.card(T.F, { k: '1/1 · 1:20 a.m. · the first visit of the year', t: 'First <span>fortune</span>', p: 'Shake the box until a stick falls out. Click, tap, Space or Enter.' /* NEW (keys named) */ }, () => playOm(T, done), 2400);
+    T.card(T.F, { k: '1/1 · 1:40 a.m. · the first visit of the year', t: 'First <span>fortune</span>', p: 'Shake the box until a stick falls out. Click, tap, Space or Enter.' /* NEW (keys named) */ }, () => playOm(T, done), 2400); // Dec 13 2026 (Kat's answers) (shifted past the bell)
   }
   function playOm(T, done) {
     const F = T.F, s = T.st, g = T.now(), OM = T.prop('omikuji'), NY = T.prop('newyear'), m = mate(T);
@@ -491,7 +491,7 @@
       const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.dawn = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
         go: [show(w), { stand: { id: w, m: 'happy' } }].concat(DAWN[w], [{ stand: null }, () => { if (has('cg', DAWN_CG[w])) L.innerHTML = ''; }, cgIf(T, DAWN_CG[w])],
           T.dating(w) && DAWN_CLOSE[w] ? [{ t: DAWN_CLOSE[w] }] : [], [() => T.cg(null)], w !== 'haechan' && T.came('haechan') ? HX : []) }));
-      const lines = [{ k: '1/1 · 6:51 a.m.<small>Moonlight Bridge</small>', t: pick.length ? 'The sea goes from black to grey to red. Who is she standing next to?' : 'The sea goes from black to grey to red, and Solar watches it come up on her own, her chin in her scarf, the year brand new.' /* NEW (alone) */, pick: pick.length ? pick : undefined }];
+      const lines = [{ k: '1/1 · 6:51 a.m.<small>Moonlight Bridge</small>', t: pick.length ? 'The sea goes from black to gray to red. Who is she standing next to?' : 'The sea goes from black to gray to red, and Solar watches it come up on her own, her chin in her scarf, the year brand new.' /* NEW (alone) */, pick: pick.length ? pick : undefined }]; // Dec 13 2026 (Kat's answers) (American spelling)
       // the first photo of the year (CG5 dawn-friends, when it's cut; a flash meanwhile) (NEW)
       if (['yukari', 'hanni', 'hyein', 'akihiko', 'yunjin'].some(T.came))
         lines.push(() => T.fx(F, 'flash'), { t: T.came('yukari') ? 'Yukari makes everyone squeeze in for the first photo of the year, the sun right behind them. Half of them blink.' : 'Somebody holds a phone up for the first photo of the year, the sun right behind them. Half of them blink.' }, () => { if (s.picks.dawn !== 'yukari' && !(DAWN_CG[s.picks.dawn] === 'dawn-friends')) cgIf(T, 'dawn-friends')(); }, { t: 'It’s the first thing in the album for January.' }, () => T.cg(null));

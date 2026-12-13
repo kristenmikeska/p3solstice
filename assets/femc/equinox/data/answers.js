@@ -59,7 +59,7 @@
 
   moment('eqx-ans-how-sleep', { slot: 'early', after: '4/12', until: '4/26', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Dining Room', bg: 'iwatodaidorm-diningroom' }, [
-    N("Breakfast for the whole dorm was a sport, and Solar came down late enough to have lost it. The good bread was gone. The rice cooker was scraped to its last grey crust, and somebody had left the milk out, and the whole room smelled of burnt toast and the red bean paste Junpei swore was a vegetable."), // Dec 13 2026 (review) (twelve live at the dorm in April)
+    N("Breakfast for the whole dorm was a sport, and Solar came down late enough to have lost it. The good bread was gone. The rice cooker was scraped to its last gray crust, and somebody had left the milk out, and the whole room smelled of burnt toast and the red bean paste Junpei swore was a vegetable."), // Dec 13 2026 (review) (twelve live at the dorm in April) · Dec 13 2026 (Kat's answers) (American spelling)
     N("Yukari was the only one still at the table, both hands round a mug, with the look of someone who'd been waiting for a particular person to come down and was going to pretend she hadn't.")
   ], 'yukari', 'neutral', "Morning. You look like you slept in a shoe. How'd you sleep?", [
     A("Fine. Like a rock.", L('yukari', 'serious', "Rocks don't kick the wall at three in the morning. Sit. I'll do you toast.")),
@@ -373,7 +373,7 @@
     N("The second term, and 3-F had the smell of a classroom after a summer, chalk and floor wax and somebody's suntan lotion still, and Haechan had turned his chair round backwards to eat at her desk, which he did every day and which the class had stopped looking at in May."),
     N("He had the timetable out. He'd circled things on it in pen.")
   ], 'haechan', 'neutral', "If you could skip one class here forever, no consequences, which one?", [
-    A("Maths. Obviously.", L('haechan', 'happy', "Coward's answer. Right answer.")),
+    A("Math. Obviously.", L('haechan', 'happy', "Coward's answer. Right answer.")), // Dec 13 2026 (Kat's answers) (American spelling)
     A("None. I like being in class with you.", L('haechan', 'flustered', "...Don't say that at a normal volume in 3-F.")),
     W('syracuse', "Whatever's at eight in the morning. I skipped every eight o'clock in Syracuse.", L('haechan', 'happy', "You did. You made me sign you in. I'm not doing it here, the teacher reads the register out loud.")), // Dec 13 2026 (review) (Mitsuru is at university)
     W('incheon', "We didn't have class in Incheon. We had the kitchen. I'd skip all of this for that kitchen.", L('haechan', 'sad', "Yeah. ...Yeah. Same. Don't make me miss it at lunch.")),

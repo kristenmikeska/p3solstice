@@ -33,7 +33,7 @@
   romance: null, starts: '4/8', lodging: 'dorm', members: ['ken', 'koromaru'], cast: { ken: 'Ken', koromaru: 'Koromaru', nurse: 'Nurse', shinjiro: 'Shinjiro' },
   home: { area: 'shrine', spot: 'Playground', slot: 'after', days: [0, 2, 4, 6],
           hint: 'After school, or in the daytime on Sundays, at the Naganaki Shrine playground: one boy, one dog, one ball.' },
-  approach: "In the little playground below Naganaki Shrine a boy in a sixth-grade uniform is throwing a tennis ball as far as he can, and a white dog is bringing it back faster than he can throw it, and neither of them has noticed yet that this isn't a fair fight.",
+  approach: "In the little playground below Naganaki Shrine Ken is throwing a tennis ball as far as he can, and Koromaru is bringing it back faster than he can throw it, and neither of them has noticed yet that this isn't a fair fight.", // Dec 13 2026 (Kat's answers) (the map hint names people Solar already knows)
   ranks: [
     { after: '4/13', title: '1: the long way home', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-shrine-playground' },
@@ -212,7 +212,11 @@
         { s: 'ken', f: 'neutral', t: "And afterward, when it was over, I thought, there's one other person who was there. The night she died. One other person in the whole world who knows what her voice was really like. Not the good version." },
         { s: 'ken', f: 'serious', t: "I'm still angry at him. I'm allowed both. I'd just like to be angry at somebody who knows what she sounded like." }
       ], else: [
-        { s: 'ken', f: 'neutral', t: "I counted. Since February. Seventy-one days I haven't been. That's more than I went, in the winter. I went sixty-four times. I'm now in deficit." },
+        { ifBefore: '4/25', then: [ // Dec 13 2026 (Kat's answers) (seventy-one is the count for 4/24 only)
+          { s: 'ken', f: 'neutral', t: "I counted. Since February. Seventy-one days I haven't been. That's more than I went, in the winter. I went sixty-four times. I'm now in deficit." }
+        ], else: [
+          { s: 'ken', f: 'neutral', t: "I counted. Since February. More than seventy days I haven't been. That's more than I went, in the winter. I went sixty-four times. I'm now in deficit." }
+        ] },
         { s: 'ken', f: 'serious', t: "And Koromaru sat in that parking lot for two days before Shinjiro-san woke up. Two days. He didn't eat. He knew." },
         { s: 'ken', f: 'neutral', t: "Since the knocks started he's been looking at the front door like he's waiting for something again. The same way. So I thought, if he's waiting for something, I'd like to have done the things I should have done before it comes. Whatever it is. In order." }
       ] },
@@ -296,7 +300,7 @@
       // BG: naganaki-shrine-playground-summer — the small playground below Naganaki Shrine in early summer: wet sand, a swing set, a bench under a heavy green ginkgo, puddles, the stone path up to the torii.
       { n: "It had rained all morning and stopped at noon, and the playground below the shrine hadn't dried. The sand under the swings was dark and packed and printed all over with paw marks, the slide had a puddle at the bottom of it like a full stop, and the ginkgo over the bench dripped every time the wind moved, big slow drops that landed on the back of your neck exactly when you'd stopped expecting them." },
       { n: "Ken was throwing the ball. Koromaru was bringing it back. That was the same. What was different took Solar a minute, standing at the top of the path, to see." },
-      { n: "Ken threw it toward the swings, and Koromaru went after it like a shot and brought it back. Ken threw it toward the shrine steps, and Koromaru brought it back. Ken threw it, hard, a good throw, a throw he'd clearly been practising, out over the low fence at the bottom of the playground, toward the road that ran down to the river." },
+      { n: "Ken threw it toward the swings, and Koromaru went after it like a shot and brought it back. Ken threw it toward the shrine steps, and Koromaru brought it back. Ken threw it, hard, a good throw, a throw he'd clearly been practicing, out over the low fence at the bottom of the playground, toward the road that ran down to the river." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Koromaru ran to the fence. Stopped at it. Sat down, exactly at the line of it, his tail flat on the wet ground, and looked at the ball lying in the road, and looked back at Ken, and didn't move." },
       { s: 'ken', f: 'neutral', t: "...He does that now. Every time. Any ball that goes that way, he won't go. I have to go and get it myself." },
       { s: 'koromaru', f: 'neutral', t: "Wuff." },
@@ -333,8 +337,8 @@
       { n: "He wiped his fingers on the napkin, one at a time, and folded it in four, and put it in his backpack, and took out his pencil case, and from the pencil case, from under the pencils, a small square of folded card. An index card. Library stock." }, // Dec 13 2026 (review) (the notice card is only on the eqx-ken-hospital path)
       { n: "He didn't give it to her. He held it in both hands on top of the backpack and looked at it." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Do you remember, coming back from the hospital. I said three hundred and thirty-one days. I said I'd like it to be more, and that I wasn't asking anybody." }, // Dec 13 2026 (review) (month pin; rank 2 can play in May)
-      { s: 'ken', f: 'neutral', t: "I've been counting down. In the back of my maths book. It's not good for my maths book." },
-      { n: "He opened the maths book and showed her. The inside back cover was a grid of tiny pencil numbers, three hundred and thirty-one at the top left, and every day since crossed through with one neat diagonal line, and the uncrossed ones going on and on down the cover and onto the facing page, very small, very even, like stitches." },
+      { s: 'ken', f: 'neutral', t: "I've been counting down. In the back of my math book. It's not good for my math book." }, // Dec 13 2026 (Kat's answers) (American spelling)
+      { n: "He opened the math book and showed her. The inside back cover was a grid of tiny pencil numbers, three hundred and thirty-one at the top left, and every day since crossed through with one neat diagonal line, and the uncrossed ones going on and on down the cover and onto the facing page, very small, very even, like stitches." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'ken', f: 'serious', t: "Mitsuru-san hasn't written anything on the renewal. I know because I asked Aigis-san and Aigis-san doesn't lie. She said the box was blank. She said Mitsuru-san wrote one year and then crossed it out and hasn't written anything since." },
       { s: 'ken', f: 'neutral', t: "So I thought, if the box is blank. Then it's not decided. And if it's not decided, then I'm allowed to have an opinion. Formally." },
       { n: "He held out the card." },
@@ -349,7 +353,7 @@
         { s: 'ken', f: 'sad', t: "So I think I've earned it. I think one request is a reasonable amount. For a year like that." }
       ] },
       { cg: null },
-      { s: 'ken', f: 'neutral', t: "If you say yes, I'll stop counting. I'll rub the whole thing out. My maths book will be very grateful." },
+      { s: 'ken', f: 'neutral', t: "If you say yes, I'll stop counting. I'll rub the whole thing out. My math book will be very grateful." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "He didn't look at her. He looked at the dog. Koromaru sat between them with his ears up and his eyes going from the card in Solar's hand to Ken's face and back, steady, alert, the way he watched a door; he didn't growl, and he didn't wag, and he didn't lie down. He waited, the way he waited for everything, to see what the people would do." },
       { n: "The ginkgo dripped. A drop landed on the card in her hand and spread, one soft gray circle, across the word *stay*." },
       { choose: [
@@ -367,14 +371,14 @@
         { t: "(Fold it along his fold. Pocket it.) Request received, Ken. You can rub the numbers out.", notes: 3, tally: { cakes: 1, 'asks.ken-koromaru': 'yes' }, then: [
           { n: "She folded it along his fold and put it in her pocket, and he watched it go in, and then his face did the thing it did when something good happened to it: it opened all at once, completely, and then he got hold of it and closed it again, fast, because he was twelve and in public." }, // Dec 13 2026 (review) (no nurse says that in rank 2; month pin)
           { s: 'ken', f: 'happy', t: "...Thank you. Thank you very much. I'll— I'll inform Mitsuru-san. Not inform. Mention. I'll mention it." },
-          { n: "He took the maths book out of his backpack again and opened it to the back cover, and took out his eraser, and started rubbing out the numbers, three hundred and thirty-one and all the ones after it, very thoroughly, in small hard circles, the eraser crumbs gathering in his lap in a gray drift, and he didn't stop till the whole cover was smudged and blank." },
+          { n: "He took the math book out of his backpack again and opened it to the back cover, and took out his eraser, and started rubbing out the numbers, three hundred and thirty-one and all the ones after it, very thoroughly, in small hard circles, the eraser crumbs gathering in his lap in a gray drift, and he didn't stop till the whole cover was smudged and blank." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "Koromaru watched him do it. When Ken had finished, the dog picked the ball up off the wet ground and dropped it in his lap, on the eraser crumbs, and Ken threw it, toward the swings, a good throw, and it was an ordinary afternoon again for exactly as long as it took to bring it back." }
         ] },
         { t: "I can't sign that one, Ken. I don't know where I'll be.", notes: 2, tally: { 'asks.ken-koromaru': 'no' }, then: [
           { s: 'ken', f: 'sad', t: "...Yes. That's very honest. I appreciate honesty." },
           { n: "He took the card back. He didn't fold it. He held it open on his knee and looked at the wet circle on it, and then he took out his pencil and wrote something small under *please*, and she didn't see what, and he put it back in his pencil case, under the pencils, where it had been." },
-          { s: 'ken', f: 'neutral', t: "Then I'll keep counting. My maths book's used to it." },
-          { n: "Koromaru put his head on Ken's knee. Ken put his hand on the dog's head and left it there, and opened the maths book to the back, and crossed out today, very neatly, with one diagonal line." }
+          { s: 'ken', f: 'neutral', t: "Then I'll keep counting. My math book's used to it." }, // Dec 13 2026 (Kat's answers) (American spelling)
+          { n: "Koromaru put his head on Ken's knee. Ken put his hand on the dog's head and left it there, and opened the math book to the back, and crossed out today, very neatly, with one diagonal line." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] }
       ] },
       { place: 'Iwatodai · The Post Office Corner', time: 'Evening', bg: 'outside-shrine-day', soft: true },
@@ -386,7 +390,7 @@
       { s: 'ken', f: 'neutral', t: "In April a lady at that gate down there said my name before I'd told her. Ken-kun, you're getting so tall. I've been thinking about it. I filed it under Mitsuru-san must have said. I've been thinking I filed it wrong." },
       { s: 'ken', f: 'neutral', t: "Mitsuru-san tells everybody everything. It's very likely she told her. It's the most likely thing. I just haven't been able to make it the only thing." },
       { n: "Koromaru turned his back on the river road, all at once, and leaned on the lead toward the hill, toward the dorm, pulling, hard, and Ken let himself be pulled, and Solar went with them." },
-      { n: "At the dorm the dog went straight to the front door and turned twice and lay down along the bottom of it, nose to the gap, and Ken's futon was there in the hall already, and Ken sat on it and unlaced his shoes and lined them up, toes to the wall, and took the maths book out of his bag and put it under his pillow, and lay down with his hand on the dog's back." },
+      { n: "At the dorm the dog went straight to the front door and turned twice and lay down along the bottom of it, nose to the gap, and Ken's futon was there in the hall already, and Ken sat on it and unlaced his shoes and lined them up, toes to the wall, and took the math book out of his bag and put it under his pillow, and lay down with his hand on the dog's back." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "In the red, at the bottom of the door, Koromaru's ears turned toward the river, and stayed there, the whole hour, and he didn't sleep, and he didn't move, and under Ken's open hand he breathed, slow, steady, keeping the door." }
     ] },
     { after: '6/29', title: '4: stay', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'joy', scene: [
@@ -406,8 +410,12 @@
         { n: "The card was in his breast pocket. Solar could see the corner of it, through the white cotton, the folded edge of a library index card, buttoned in. He saw her see it, and put his hand over the pocket, flat, briefly, and then took it away and turned a page." },
         { s: 'ken', f: 'neutral', t: "I take it out on bad days. Not to read it. I know what it says. Just to have it out. It's for my records." }
       ], else: [
-        { n: "The maths book was in his backpack. He didn't take it out. He didn't need to. Solar could see it in the way he looked at her, quick and counting." },
-        { s: 'ken', f: 'neutral', t: "Two hundred and sixty-five. If you were wondering. You weren't. I'm just saying the number." }
+        { n: "The math book was in his backpack. He didn't take it out. He didn't need to. Solar could see it in the way he looked at her, quick and counting." }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { ifBefore: '6/30', then: [ // Dec 13 2026 (Kat's answers) (two hundred and sixty-five is the count for 6/29 only)
+          { s: 'ken', f: 'neutral', t: "Two hundred and sixty-five. If you were wondering. You weren't. I'm just saying the number." }
+        ], else: [
+          { s: 'ken', f: 'neutral', t: "Under two hundred and sixty-five now. If you were wondering. You weren't. I'm just saying the number." }
+        ] }
       ] } ] },
       { s: 'ken', f: 'neutral', t: "Koromaru. Paw." },
       { n: "Koromaru held up a paw. Gravely. The left one. He held it there in the air until Ken took it and shook it, and then took it back and put it down exactly where it had been." },
@@ -445,7 +453,7 @@
         { t: "Teach him *come* instead. He's very good at coming back.", notes: 3, flag: 'eqx-ken-come', then: [
           { n: "Ken looked at her. Then down at the dog on his shoes. Then he opened the book again, to the contents page, and ran his finger down it, and stopped, and read, and looked up." },
           { s: 'ken', f: 'neutral', t: "...Chapter three. *The recall.* I skipped it. I thought he already knew it." },
-          { s: 'ken', f: 'happy', t: "He does already know it. He's the best at it of anybody. But I'd like to practise it anyway. I'd like to have a word for it." },
+          { s: 'ken', f: 'happy', t: "He does already know it. He's the best at it of anybody. But I'd like to practice it anyway. I'd like to have a word for it." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "He stood up, and walked to the far side of the playground, past the swings, right to the fence, and turned round, and crouched, and held his arms out, and said *Koromaru, come* in a voice that wasn't firm at all, that was just a boy calling his dog, and Koromaru was off his shoes and across the sand like something fired, and hit him in the chest, and knocked him flat on his back in the wet sand, and stood on him, and Ken lay there laughing so hard he couldn't get up." }
         ] },
         { t: "It's not a bad thing to want. It's just not a thing you can make.", notes: 3, then: [
@@ -528,7 +536,7 @@
       { n: "Solar watched him do it twelve times before she was sure. He was standing between them and the water. Every wave. Like a door." },
       { ifFlag: 'eqx-ken-come', then: [
         { n: "Once, when he'd gone further than usual, up to his chest, chasing a bit of driftwood, Ken looked up from his gate and said *Koromaru, come* in the playground voice, not loud, and the dog turned in the water at once, with the driftwood in his mouth, and came straight up the sand and laid it on the east wall as if it had been the plan all along." },
-        { s: 'ken', f: 'happy', t: "Chapter three. I practise every day. He's practising too. He's practising letting me think I'm teaching him." }
+        { s: 'ken', f: 'happy', t: "Chapter three. I practice every day. He's practicing too. He's practicing letting me think I'm teaching him." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] },
       { choose: [
         { t: "He's guarding you from the sea.", notes: 3, then: [
@@ -634,16 +642,24 @@
     { after: '10/3', title: '6: the fourth', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
       { bg: 'eqx-shrine-playground-autumn' },
       // BG: naganaki-shrine-playground-autumn — the small playground below Naganaki Shrine on a clear cold October morning, the ginkgo over the bench gone bright yellow and dropping its fan-shaped leaves in a gold carpet over the sand and the bench.
-      { n: "The ginkgo had turned. It did it every year in a week, all at once, and this year it had done it in the week after the bridge, as if it hadn't noticed anything, so that on the first Sunday in October the little playground below the shrine was gold. Gold overhead, gold on the bench, gold on the sand in a thick soft carpet of small fan-shaped leaves that smelled, when you walked through them, faintly and unmistakably of something rotten and sweet, the way ginkgo always did." },
-      { n: "Ken was sitting on the bench in his school blazer on a Sunday, with a white shirt with a collar under it, and his hair combed flat with water, and a bunch of white chrysanthemums from the florist by the station on his knees in their cellophane, and Koromaru lying on his feet." },
+      { n: "The ginkgo had turned. It did it every year in a week, all at once, and this year it had done it in the week after the bridge, as if it hadn't noticed anything, so that the little playground below the shrine was gold. Gold overhead, gold on the bench, gold on the sand in a thick soft carpet of small fan-shaped leaves that smelled, when you walked through them, faintly and unmistakably of something rotten and sweet, the way ginkgo always did." },
+      { n: "Ken was sitting on the bench in his school blazer, buttoned, with a white shirt with a collar under it, and his hair combed flat with water, and a bunch of white chrysanthemums from the florist by the station on his knees in their cellophane, and Koromaru lying on his feet." }, // Dec 13 2026 (Kat's answers) (rank 6 can play on any of his days after 10/3)
       { ifFlag: 'eqx-bd-ken-shared', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "Koromaru lifted his head off Ken's shoes when he saw her and, without being told, came and sat in front of her and put his nose up to her hand, and Ken said, a little apologetically, that he'd done that to her since the second biscuit in September, and that Koromaru didn't forget who'd held things." }
       ] },
       { n: "He didn't throw the ball. There wasn't a ball. He looked at Solar coming down the path like a boy with something in his pocket he hadn't decided whether to give her." }, // Dec 13 2026 (review) (the April card is only on the eqx-ken-hospital path)
-      { s: 'ken', f: 'neutral', t: "Solar-san. Thank you for coming on a Sunday. I'd like to go somewhere. It's not far. I'd like to go today, and I'd like you to come, and Koromaru." },
-      { s: 'ken', f: 'neutral', t: "Tomorrow's the fourth. Of October. It's three years tomorrow. My mom." },
+      { s: 'ken', f: 'neutral', t: "Solar-san. Thank you for coming. I'd like to go somewhere. It's not far. I'd like to go today, and I'd like you to come, and Koromaru." }, // Dec 13 2026 (Kat's answers) (rank 6 can play on any of his days)
+      { ifBefore: '10/4', then: [ // Dec 13 2026 (Kat's answers) (played after 10/3 the fourth is behind him)
+        { s: 'ken', f: 'neutral', t: "Tomorrow's the fourth. Of October. It's three years tomorrow. My mom." }
+      ], else: [
+        { s: 'ken', f: 'neutral', t: "It was the fourth. Of October. It's three years now. My mom." }
+      ] },
       { n: "He said it the way he said everything. Very correctly. A report to a teacher he respected. Only his thumb moved, on the cellophane, round and round over the same small crackle." },
-      { s: 'ken', f: 'neutral', t: "I'm going tomorrow. After school. Properly. But I'd like to go today first. For practice. So tomorrow can be— so I'll know where to stand." },
+      { ifBefore: '10/4', then: [ // Dec 13 2026 (Kat's answers) (played after 10/3 the fourth is behind him)
+        { s: 'ken', f: 'neutral', t: "I'm going tomorrow. After school. Properly. But I'd like to go today first. For practice. So tomorrow can be— so I'll know where to stand." }
+      ], else: [
+        { s: 'ken', f: 'neutral', t: "I went on the day. After school. Properly. But I'd like to go again today, with you. On the day I didn't know where to stand. I'd like to find out." }
+      ] },
       { choose: [
         { t: "Of course. Let's go.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "Thank you. Thank you very much." },
@@ -659,42 +675,63 @@
       // BG: eqx-iwatodai-corner-lot — a quiet back corner of a Japanese town on a bright autumn morning: a small fenced car park where a building used to stand, a utility pole, a vending machine, a few faded bunches of flowers tied to the fence, newer apartment blocks behind.
       { n: "It wasn't far. Behind the Strip, two streets back, where the shops gave out and the town turned into apartment blocks and vending machines and laundry on balconies. A corner. A small car park with a chain-link fence round it and six spaces and two cars, and a utility pole, and a vending machine humming to itself in the sun." },
       { n: "There'd been a building here. Solar could see where. The car park was too new for the street, the asphalt too black, and the apartment blocks on either side had blank walls where they'd once joined something." },
-      { n: "On the fence, tied with string and rubber bands and wire, there were flowers. Not many. Three bunches, gone brown, from other years, other people. And one bunch of white chrysanthemums tied very neatly with a bow that had faded to pink, that had been there a year, Solar thought, exactly a year, and had been tied by a boy who'd stood here on his own." },
-      { n: "Ken stood at the fence and looked at the car park. Koromaru sat down beside him on the hot pavement, not facing the car park. Facing Ken." },
+      { ifBefore: '10/4', then: [ // Dec 13 2026 (Kat's answers) (played after 10/3 this year's bunch is already on the fence)
+        { n: "On the fence, tied with string and rubber bands and wire, there were flowers. Not many. Three bunches, gone brown, from other years, other people. And one bunch of white chrysanthemums tied very neatly with a bow that had faded to pink, that had been there a year, Solar thought, exactly a year, and had been tied by a boy who'd stood here on his own." }
+      ], else: [
+        { n: "On the fence, tied with string and rubber bands and wire, there were flowers. Not many. Three bunches, gone brown, from other years, other people. And two bunches of white chrysanthemums tied very neatly with bows, one faded to pink, a year old, Solar thought, and one still white, a few days old, side by side, as if the second had been measured against the first." }
+      ] },
+      { n: "Ken stood at the fence and looked at the car park. Koromaru sat down beside him on the pavement, not facing the car park. Facing Ken." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into the cold months)
       { s: 'ken', f: 'neutral', t: "It was a building. Four floors. We lived on the second. She was coming home from the shops. It was the Dark Hour, but nobody knew that. Nobody knows about it, when it happens to them. You just go on walking." },
       { s: 'ken', f: 'neutral', t: "I know whose Persona it was. You know I know. I've known since the year before last. I wrote it in my composition. I wrote that I'm allowed both." },
       { s: 'ken', f: 'neutral', t: "Last year I came on my own. I stood here for an hour and I said everything I'd been saving. To the car park. Out loud. A lady with a stroller crossed the road." },
       { choose: [
         { t: "What do you want to say this year?", notes: 3, then: [
-          { s: 'ken', f: 'neutral', t: "I don't know yet. That's why I wanted to practise. Last year I had everything. This year I've got something and I don't know what it is." }
+          { s: 'ken', f: 'neutral', t: "I don't know yet. That's why I wanted to come today. Last year I had everything. This year I've got something and I don't know what it is." } // Dec 13 2026 (Kat's answers) (a late play comes after he's already been) // Dec 13 2026 (Kat's answers) (American spelling)
         ] },
         { t: "(Stand beside him at the fence. Don't say anything.)", notes: 3, then: [
           { n: "She stood beside him at the fence. The vending machine hummed. A woman on a balcony across the street shook out a futon, three hard slaps, and went in. Ken didn't look at Solar. After a long time his free hand came up and took hold of the chain-link, his fingers through it, and held on." }
         ] },
         { t: "(Help him tie the flowers on.)", notes: 2, then: [
-          { n: "She held the cellophane while he tied them on, beside last year's, with a piece of string from his blazer pocket that he'd brought for exactly this and measured, she was sure, at home, on the kitchen table. He tied a bow. He undid it and tied it again, tighter. He stood back." }
+          { n: "She held the cellophane while he tied them on, beside the others, with a piece of string from his blazer pocket that he'd brought for exactly this and measured, she was sure, at home, on the kitchen table. He tied a bow. He undid it and tied it again, tighter. He stood back." } // Dec 13 2026 (Kat's answers) (a late play has two of his bunches there)
         ] }
       ] },
+      { ifBefore: '10/4', then: [ // Dec 13 2026 (Kat's answers) (played after 10/3 he has already stood here with Shinjiro; after 10/23 Shinjiro can be gone)
       { s: 'ken', f: 'neutral', t: "I'm going to ask Shinjiro-san to come with me tomorrow." },
       { ifFlag: 'eqx-ken-asks-shinji', then: [
         { s: 'ken', f: 'neutral', t: "I asked already. Actually. On Friday. We were doing the roux. You have to keep stirring the roux the whole time or it catches, so he couldn't turn round. I said it to the back of his head." },
         { s: 'ken', f: 'neutral', t: "He stopped stirring. It caught. He didn't say anything about the roux. He said, *if you want me there, I'm there.* And then he started stirring again and we had to start the roux over and neither of us said anything for the whole second roux." }
       ], else: [
-        { s: 'ken', f: 'neutral', t: "Tonight. In the kitchen. I've practised what to say. I'm not going to say any of it. I'm just going to ask." },
+        { s: 'ken', f: 'neutral', t: "Tonight. In the kitchen. I've practiced what to say. I'm not going to say any of it. I'm just going to ask." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'ken', f: 'neutral', t: "He'll say yes. I know he'll say yes. I'm frightened anyway. I'm frightened he'll say sorry. I don't want him to say sorry. Not here. Here's hers." }
       ] },
       { s: 'ken', f: 'neutral', t: "Not so he'll say anything. Just so he'll stand here. With me. Where it was. And then we'll go home and he'll make dinner and I'll do the onions." },
-      { s: 'ken', f: 'serious', t: "And next year. And the year after. I'd like it to be a thing we do. Every fourth. I've written it in next year's calendar already. In pen." },
+      { s: 'ken', f: 'serious', t: "And next year. And the year after. I'd like it to be a thing we do. Every fourth. I've written it in next year's calendar already. In pen." }
+      ], else: [
+        { s: 'ken', f: 'neutral', t: "Shinjiro-san came with me. On the fourth. I asked him in the kitchen and he said, *if you want me there, I'm there*, and he was." },
+        { s: 'ken', f: 'neutral', t: "He didn't say anything. He didn't say sorry. I'd been frightened he would. He just stood here. With me. Where it was. And then we went home and he made dinner and I did the onions." },
+        { ifFlag: 'dead.shinjiro', then: [
+          { s: 'ken', f: 'serious', t: "I'd written it in next year's calendar by then. Every fourth. Him and me. In pen. I can't rub out pen. I've decided I'm not going to try." }
+        ], else: [
+          { s: 'ken', f: 'serious', t: "And next year. And the year after. I'd like it to be a thing we do. Every fourth. I've written it in next year's calendar already. In pen." }
+        ] }
+      ] },
       { n: "He said it to the car park. Very firmly. The way you'd write a thing in pen." },
-      { n: "Solar heard it go into her the way the ball had gone into the road below the playground, cold, colder than it should have been on a warm morning. She didn't know why. Shinjiro was at home. Shinjiro was in the kitchen right now, probably, with his bad hand on the counter, burning toast for a boy on purpose. She stood at the fence in the sun and looked at the flowers and felt it anyway, under her ribs, small and exact: the shape of a calendar with a date written on it in pen, a year from now, and nobody standing at the fence." }, // Dec 13 2026 (review) (month pin; rank 3 can play in July)
+      { n: "Solar heard it go into her the way the ball had gone into the road below the playground, cold, colder than it should have been on a bright morning. She didn't know why. She stood at the fence in the sun and looked at the flowers and felt it anyway, under her ribs, small and exact: the shape of a calendar with a date written on it in pen, a year from now, and nobody standing at the fence." }, // Dec 13 2026 (review) (month pin; rank 3 can play in July) // Dec 13 2026 (Kat's answers) (dropped 'Shinjiro was in the kitchen right now': a late play can come after 10/23)
       { choose: [
-        { t: "Then make sure he's free on the fourth. Every year. Don't let him get out of it.", notes: 3, then: [
+        { t: "Then make sure he's free on the fourth. Every year. Don't let him get out of it.", when: { ifCount: { of: ['dead.shinjiro'], max: 0 } }, notes: 3, then: [ // Dec 13 2026 (Kat's answers) (only while Shinjiro lives; a late play can come after 10/23)
           { s: 'ken', f: 'neutral', t: "I won't. I'm going to remind him every September. In writing. And verbally. And I'm going to tell Akihiko-san, so he's got two people reminding him." },
           { n: "He turned from the fence and looked at her, properly, for the first time since the bench." },
           { s: 'ken', f: 'neutral', t: "You'd remind him too. If I wasn't here. You'd make sure." },
           { s: 'solar', f: 'serious', t: "I'd make sure." }
         ] },
-        { t: "He'll come. He'll keep coming. It's the kind of thing he keeps.", notes: 2, then: [
+        { t: "Leave it in pen, Ken. He'd want it left.", ifFlag: 'dead.shinjiro', notes: 3, then: [ // Dec 13 2026 (Kat's answers) (the two options for a play after Shinjiro is gone)
+          { s: 'ken', f: 'neutral', t: "...Yes. He kept things. He kept my composition. I found it in his coat. It's all soft at the folds. He'd read it a lot." },
+          { s: 'ken', f: 'neutral', t: "I'll leave it. It can be a thing I do. Every fourth. For both of them." }
+        ] },
+        { t: "(Stand closer. Shoulder to shoulder, at the fence.)", ifFlag: 'dead.shinjiro', notes: 2, then: [
+          { n: "She stood closer, her shoulder against his, which meant bending a little, and he let her, and the vending machine hummed to itself, and neither of them said his name, and it stood there with them anyway, at the fence, where he'd stood." }
+        ] },
+        { t: "He'll come. He'll keep coming. It's the kind of thing he keeps.", when: { ifCount: { of: ['dead.shinjiro'], max: 0 } }, notes: 2, then: [ // Dec 13 2026 (Kat's answers) (only while Shinjiro lives)
           { s: 'ken', f: 'neutral', t: "...Yes. He keeps things. He kept my composition. I found it in his coat. It's all soft at the folds. He's read it a lot." }
         ] },
         { t: "(Look at Koromaru.)", notes: 2, then: [
@@ -707,12 +744,24 @@
       { n: "They went back to the playground. Ken wanted to. He sat on the bench in the gold leaves with his blazer still buttoned and took the notebook out of his inside pocket, the small one from April, its cover gone soft and dark with handling, and opened it on his knee, and Solar saw that it had a page now that was all lists." },
       { n: "He didn't hide it. He turned it toward her." },
       { n: "At the top, in his careful pencil, a heading. *PEOPLE WHO WENT.* Under it, the first name, written a long time ago, in a younger hand, gone gray. *Mom.* Then *Shinjiro-san*, and a line through it, and next to the line, small, *came back*. Then *Solar-san*, a line through it, *came back*. Then *Hata-san. Tanabe-san. Suemitsu-san.* Then three names together, close, in very straight letters. *Ishida-san. Kubo-san. Sakai-san.*" },
-      { n: "And under those, a second heading, newer, the pencil pressed hard. *PEOPLE WHO WERE TAKEN (NOT WENT).* And three names, in katakana, carefully, the way you'd write the names of people whose own letters you didn't have." },
-      { n: "Solar's mothers." },
-      { s: 'ken', f: 'neutral', t: "I had to make a new list. They didn't go. Going is when you walk somewhere. They were walking home. Somebody took them." },
-      { s: 'ken', f: 'neutral', t: "Taken people are different. In Featherman, taken people can be got back. They're always in a base somewhere. Underground, usually. There's always an episode." },
-      { s: 'ken', f: 'sad', t: "I know it's not Featherman. I'm not stupid. But I didn't put them on the other list. I wanted you to know I didn't put them on the other list." },
-      { n: "Solar looked at the three names in a twelve-year-old's careful katakana, and her body went first, the way it did now: the long drop under the ribs, the hands going cold, and under that, behind her eyes, a face on a bridge under the last lamp, turning, and the edge at the jaw. She'd been carrying it for ten days. She hadn't told Ken. She wouldn't. He'd made a list where they could still be got back, and he'd shown it to her on purpose, and she wasn't going to take it off him." },
+      { ifFlag: 'dead.shinjiro', then: [ // Dec 13 2026 (Kat's answers) (a late play can come after Shinjiro is gone)
+        { n: "And under those, by itself, in pencil so new it shone, *Shinjiro-san* again. No line through it this time. Nothing next to it at all." }
+      ] },
+      { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (a late play comes after the mothers are back)
+        { n: "And under those, a second heading, newer, the pencil pressed hard. *PEOPLE WHO WERE TAKEN (NOT WENT).* And three names, in katakana, carefully, the way you'd write the names of people whose own letters you didn't have, and beside each of them, in fresher pencil, small and very straight, *back*." },
+        { n: "Solar's mothers." },
+        { s: 'ken', f: 'neutral', t: "I had to make a new list, when they went. Only they didn't go. Going is when you walk somewhere. They were walking home. Somebody took them." },
+        { s: 'ken', f: 'neutral', t: "Taken people are different. In Featherman, taken people can be got back. They're always in a base somewhere. Underground, usually. There's always an episode." },
+        { s: 'ken', f: 'sad', t: "I know it's not Featherman. I'm not stupid. But I never put them on the other list. Not once. Not even in the week I wanted to. I wanted you to know I never did." },
+        { n: "Solar looked at the three names in a twelve-year-old's careful katakana, and the three small words beside them, and her body went first anyway, the way it still did: the long drop under the ribs, the hands going cold, and under that, behind her eyes, a face on a bridge under the last lamp, turning. They were home. They were in the dorm, or near it, eating, sleeping, asking her if she'd eaten. It didn't seem to matter to her body at all. He'd made a list where they could be got back, and they had been, and he'd shown it to her on purpose, and she let him." },
+      ], else: [
+        { n: "And under those, a second heading, newer, the pencil pressed hard. *PEOPLE WHO WERE TAKEN (NOT WENT).* And three names, in katakana, carefully, the way you'd write the names of people whose own letters you didn't have." },
+        { n: "Solar's mothers." },
+        { s: 'ken', f: 'neutral', t: "I had to make a new list. They didn't go. Going is when you walk somewhere. They were walking home. Somebody took them." },
+        { s: 'ken', f: 'neutral', t: "Taken people are different. In Featherman, taken people can be got back. They're always in a base somewhere. Underground, usually. There's always an episode." },
+        { s: 'ken', f: 'sad', t: "I know it's not Featherman. I'm not stupid. But I didn't put them on the other list. I wanted you to know I didn't put them on the other list." },
+        { n: "Solar looked at the three names in a twelve-year-old's careful katakana, and her body went first, the way it did now: the long drop under the ribs, the hands going cold, and under that, behind her eyes, a face on a bridge under the last lamp, turning, and the edge at the jaw. She'd been carrying it since the bridge. She hadn't told Ken. She wouldn't. He'd made a list where they could still be got back, and he'd shown it to her on purpose, and she wasn't going to take it off him." },
+      ] },
       { choose: [
         { t: "(Take the pencil. Under the three names, write: *for now.*)", notes: 3, flag: 'eqx-ken-for-now', then: [
           { n: "She held out her hand for the pencil. He gave it to her. She wrote, under her mothers' names, small, in her own hand, which was nothing like his, *for now*. And gave it back." },
@@ -731,7 +780,7 @@
       { s: 'ken', f: 'neutral', t: "And I thought, I'm not going to make one more list. Not one. I don't want any more people on any list. I want everybody to stay where they are. In the dorm. On the stairs, in a row, with their shoes by the door. Nobody going out of any door, ever again, unless I've seen them come back in." },
       { s: 'ken', f: 'serious', t: "I know that's what the card said. I know I said I'd changed my mind about asking. It's not the same as the card. The card was about you. This is about everybody. I want everybody. I want all of them, all the time, behind the door, with Koromaru on it." }, // Dec 13 2026 (review) (month pin)
       { s: 'ken', f: 'sad', t: "That's a very big thing to want. I know. I'm twelve. I'm allowed to want very big things. I've checked." },
-      { n: "And Solar understood it, the way you understand a word you've been reading for a year without looking up. The card with *please* on it, and the maths book counting down, and the boy on the stairs at eleven at night with a pencil. Not one more year. Not even her. Everyone, kept, behind one door, with a dog across it, so that the lists would stop. A boy who'd lost his mother at a corner on her way home from the shops, asking the whole world to stop walking home." },
+      { n: "And Solar understood it, the way you understand a word you've been reading for a year without looking up. The card with *please* on it, and the math book counting down, and the boy on the stairs at eleven at night with a pencil. Not one more year. Not even her. Everyone, kept, behind one door, with a dog across it, so that the lists would stop. A boy who'd lost his mother at a corner on her way home from the shops, asking the whole world to stop walking home." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "And the dog across the door, who'd waited at the top of the shrine steps for a man who never came up them, keeping it, every night, because it was his idea." },
       { flag: 'eqx-floor-ken-koromaru' },
       { s: 'ken', f: 'neutral', t: "Fuuka-san found a floor. In the Well. She told me because I asked her directly, and she doesn't lie to people who ask directly. It's a hallway. A very long one. All front doors, on both sides, all shut. And in front of every door there's a futon." },
@@ -761,7 +810,7 @@
       { n: "*Fourteen.*" },
       { n: "And then, so quietly that she wasn't sure, afterward, that she'd heard it at all, three more. Not numbers. Three names, said slowly and carefully, the way you'd say the names of people whose own letters you didn't have, and then, after them, very firmly, the way you'd write a thing in pen:" },
       { n: "*For now.*" },
-      { n: "Then the creak of the stairs going down, and the futon, and at midnight the red came up through the glass of the front door and lay across the boy asleep on the floor and the white dog awake beside him, and the dog didn't move, and didn't sleep, and in the morning, when Shinjiro came down at six to burn the toast, he found the two of them like that, and stood in the hall a long time with the bread in his good hand, and didn't wake either of them." }
+      { n: "Then the creak of the stairs going down, and the futon, and at midnight the red came up through the glass of the front door and lay across the boy asleep on the floor and the white dog awake beside him, and the dog didn't move, and didn't sleep, and in the morning, whoever came down first at six found the two of them like that, and stood in the hall a long time, and didn't wake either of them." } // Dec 13 2026 (Kat's answers) (Shinjiro can be gone on a late play)
     ] },
     // Rank 7 (Nov 16, round 3): after 11/4 (Thursday). The playground in November with Taejoon (the fathers have lived in the
     // dorm since 10/26), the shrine's river-side steps at dusk, the dorm kitchen at six (Ken's cooking lesson night). Branches
@@ -779,8 +828,8 @@
       { n: "Koromaru came up out of the leaves like a shot and went after it, and was gone into the trees, and came back with it, and didn't take it to Ken. He took it to Taejoon, and dropped it on his shoe, and sat, and looked up at him with enormous approval." },
       { n: "Taejoon looked down at the dog. He looked at him for a long moment, the way he looked at most things, with his whole attention and no expression at all. Then he said, low, in Korean, *잘했다*. Good job. And took the ball, and threw it again, over everything, into the trees." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Good afternoon. Your father's here. Lee-san. The quiet one. Not your other father. He's not quiet." },
-      { s: 'ken', f: 'neutral', t: "He came on Tuesday. He walks the river path at four, and then he came up the hill instead, on Tuesday, and stood at the fence, and Koromaru took him the ball. He's been every day since. I don't know how he knows which days. I've never told him. We don't share a language." },
-      { s: 'ken', f: 'serious', t: "I've learned one word. *Jal-haet-da.* I think it means good. He says it to Koromaru. He said it to me once, on Wednesday, when I caught the ball. I've written it down phonetically." },
+      { s: 'ken', f: 'neutral', t: "He came last week. He walks the river path at four, and then one afternoon he came up the hill instead, and stood at the fence, and Koromaru took him the ball. He's been every day since. I don't know how he knows which days. I've never told him. We don't share a language." }, // Dec 13 2026 (Kat's answers) (rank 7 plays on any of his four days)
+      { s: 'ken', f: 'serious', t: "I've learned one word. *Jal-haet-da.* I think it means good. He says it to Koromaru. He said it to me once, when I caught the ball. I've written it down phonetically." }, // Dec 13 2026 (Kat's answers) (weekday pin)
       { choose: [
         { t: "It means *well done*. He doesn't say it to many people.", notes: 3, then: [
           { n: "Ken looked at the man in the gray coat for a long time. Then he took out his notebook and found the page and corrected something, very small, with his pencil." },
@@ -791,7 +840,7 @@
         ] },
         { t: "Has he talked to you?", notes: 2, then: [
           { s: 'ken', f: 'neutral', t: "No. He doesn't talk to anybody. I don't mind. I find it very restful. He throws, and Koromaru gets it, and I sit here, and nobody asks anybody anything." },
-          { s: 'ken', f: 'neutral', t: "...He brought me a can of coffee milk on Wednesday. From the machine at the bathhouse. He just put it on the bench next to me and went back to throwing. I've kept the can. It's on my shelf." }
+          { s: 'ken', f: 'neutral', t: "...He brought me a can of coffee milk the second day. From the machine at the bathhouse. He just put it on the bench next to me and went back to throwing. I've kept the can. It's on my shelf." } // Dec 13 2026 (Kat's answers) (weekday pin)
         ] }
       ] },
       { n: "Koromaru brought the ball back, and dropped it, and Taejoon looked down at it, and then, for the first time, at Ken on the bench. He didn't say anything. He bent down, and picked the ball up, and held it out, sideways, without moving his feet. To Ken." },
@@ -807,7 +856,7 @@
 
       { ifFlag: 'dead.shinjiro', then: [
         { n: "The man in the gray coat went home at five, down the hill, the way he'd come, with his hands in his pockets and the dog walking with him to the fence and no further. Ken and Solar sat on the bench in the brown leaves. Koromaru came back and lay on Ken's shoes." },
-        { s: 'ken', f: 'neutral', t: "It's Thursday. Not a lesson day. Lessons were Tuesdays and Fridays at six." },
+        { s: 'ken', f: 'neutral', t: "There isn't a lesson. Lessons were Tuesdays and Fridays at six." }, // Dec 13 2026 (Kat's answers) (rank 7 plays on any of his four days)
         { s: 'ken', f: 'neutral', t: "I still do them. Tuesdays and Fridays. Six o'clock. I go into the kitchen and I put on the apron, the black one, his, Junpei-san moved it to the back of the door so nobody would have to look at it on the hook, but I take it off the back of the door, and I do the onions." },
         { s: 'ken', f: 'neutral', t: "I've made curry three times. It was all right the first time. It was worse the second time. The third time Akihiko-senpai ate two bowls standing up in the doorway and didn't say anything and went running." },
         { s: 'ken', f: 'sad', t: "I don't know the thing with the pot. Where he didn't measure. I watched him do it twenty times and I didn't write it down, because I thought I'd have it, I thought I'd just *have* it, by doing it. I only did the onions. I was only on the onions." },
@@ -819,7 +868,7 @@
         { s: 'ken', f: 'neutral', t: "Solar-san. Would you. I'm not asking you to. I'm asking if you'd be willing to be asked." }
       ], else: [
         { n: "The man in the gray coat went home at five, down the hill, the way he'd come. Ken looked at his watch." },
-        { s: 'ken', f: 'neutral', t: "It's Thursday. Shinjiro-san moved the lesson. From Fridays. Because of physio. Because of the chest. It's at six. You can come. He said you could come if you did something useful. I said you could peel. He said *she can't peel*. I said you could hold things." },
+        { s: 'ken', f: 'neutral', t: "It's a lesson night. Shinjiro-san moved them. Because of physio. Because of the chest. It's at six. You can come. He said you could come if you did something useful. I said you could peel. He said *she can't peel*. I said you could hold things." }, // Dec 13 2026 (Kat's answers) (rank 7 plays on any of his four days)
         { n: "He took the notebook out on the walk down. The small one from April, gone soft, open to the lists. *PEOPLE WHO WENT.* *Shinjiro-san*, a line through it, *came back*. And under that, newer, in the same careful pencil, a second line for him, and next to it: *nearly. 10/23.* And under that: *Lee-san (Solar-san's other father). Nearly. 10/23.*" },
         { s: 'ken', f: 'neutral', t: "I had to make a column for nearly. It's getting quite long. I don't like that column. I like it better than the other one." },
         { s: 'ken', f: 'neutral', t: "He's got three lines on his chest. I saw them by accident, in the bathroom, he had his shirt off and the door wasn't locked. He said if I told Yukari-san he'd put me in the curry." },
@@ -946,10 +995,10 @@
     { after: '12/5', title: '8: the same one twice', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
       { bg: 'eqx-shrine-playground-frost' },
       // BG: naganaki-shrine-playground-frost — the small playground below Naganaki Shrine on a bright frozen December morning, white frost on the bench, the swings and the bare ginkgo, the sand gone hard and pale, long blue shadows, the torii at the top of the stone path.
-      { n: "The first hard frost came on the first Sunday of December, and the playground below the shrine had gone white overnight, every surface, the bench and the swings and the bars of the climbing frame and the bare black ginkgo, all of it furred with a fine pale fur of ice that caught the low sun and threw it back in small hard sparks. The sand had set like concrete. Every step on it crunched. The air smelled of nothing at all, the way very cold air does, clean and empty, and your breath went up in front of you and hung there like a word you hadn't finished saying." },
+      { n: "The first hard frost had come in the night, and the playground below the shrine had gone white, every surface, the bench and the swings and the bars of the climbing frame and the bare black ginkgo, all of it furred with a fine pale fur of ice that caught the low sun and threw it back in small hard sparks. The sand had set like concrete. Every step on it crunched. The air smelled of nothing at all, the way very cold air does, clean and empty, and your breath went up in front of you and hung there like a word you hadn't finished saying." }, // Dec 13 2026 (Kat's answers) (rank 8 can play after 12/5)
       { n: "Ken was sitting on the bench in his school coat and a scarf wound three times, on a folded newspaper he'd brought to keep the frost off, with his notebook on his knee and his mittens off, writing. Koromaru was lying on his feet, the whole warm white weight of him across both shoes, which was, Ken said when Solar came down the path, a very sensible arrangement, scientifically." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Good morning. Sit on the newspaper, there's a second section. The business section. It's very dry." },
-      { s: 'ken', f: 'happy', t: "I've got something to tell you. I've been waiting since Friday. I wanted to tell you here, not on the stairs. The stairs are for counting. This is for telling." },
+      { s: 'ken', f: 'happy', t: "I've got something to tell you. I've been waiting. I wanted to tell you here, not on the stairs. The stairs are for counting. This is for telling." }, // Dec 13 2026 (Kat's answers) (rank 8 can play after 12/5; the notebook's 12/3 and 12/4 stay)
       { n: "He turned the notebook round. The page with the lists. The old headings, *PEOPLE WHO WENT*, *PEOPLE WHO WERE TAKEN (NOT WENT)*, the three names in careful katakana and under them, gone over twice, in two hands, *for now*." },
       { n: "There was a line through the three names. One neat line each, with a ruler. And a new heading beside them, to the right, in fresh pencil, the letters pressed hard and very straight." },
       { n: "*CAME BACK (FOR NOW).*" },
@@ -1105,7 +1154,7 @@
         { s: 'ken', f: 'neutral', t: "...The card's still in my pocket. I took it out tonight, down there, before the corridor, and I didn't read it. I just held it." }, // Dec 13 2026 (review) (month pin)
         { s: 'ken', f: 'neutral', t: "I think I'm going to keep it forever. Not because it's a request. Because it's the first thing I ever asked for out loud. It should be somewhere." }
       ], else: [
-        { s: 'ken', f: 'neutral', t: "...The maths book. The back cover. I've been counting down since the spring. I'm going to stop. Not because I know. Because I'd like to find out what it's like not to know a number." } // Dec 13 2026 (review) (the count started at rank 2 (April-May))
+        { s: 'ken', f: 'neutral', t: "...The math book. The back cover. I've been counting down since the spring. I'm going to stop. Not because I know. Because I'd like to find out what it's like not to know a number." } // Dec 13 2026 (review) (the count started at rank 2 (April-May)) // Dec 13 2026 (Kat's answers) (American spelling)
       ] } ] },
       { n: "At eleven Solar came out for water, and stopped on the stairs out of habit, on the step below the landing. Nobody was on it. The notebook wasn't on it. The landing between the second floor and the third was empty, a square of worn boards in the dark with the line of light under three doors along the corridor and the radio on the third floor playing something soft in English." },
       { n: "Then, from above, slippers. Mitsuru, on the fourth-floor landing, in her red dressing gown, looking down through the banisters at the empty step where a boy usually sat. She stood there a long time. Solar, below, in the dark, saw her open her mouth to give the number down the stairwell, and stop, and look at the empty landing." },
@@ -1121,7 +1170,7 @@
       { bg: 'eqx-shrine-playground-frost' },
       { n: "The holidays had emptied the playground below the shrine of everybody but the two of them. No school runs, no mothers with strollers, no older boys on the climbing frame smoking where they thought nobody could see. Only the frost, which had come back every night since New Year and stayed every day in the shade, and the swings hanging dead still in it, and the bare ginkgo, and a boy and a dog on the bench." },
       { n: "Ken had a new notebook. She saw it from the path. Not the small soft one from April, which had gone into his inside pocket for good and stayed buttoned there; a new one, an exercise book from the stationer's on the Strip with a picture of a rocket on the cover and his name on the label in katakana and, underneath, in pen, pressed hard: *THINGS WE DID.*" },
-      { s: 'ken', f: 'neutral', t: "Solar-san. Happy New Year. Again. I know I said it on the first. I'm saying it again because on the first there were twenty people and it didn't count." },
+      { s: 'ken', f: 'neutral', t: "Solar-san. Happy New Year. Again. I know I said it on the first. I'm saying it again because on the first the whole house was there and it didn't count." }, // Dec 13 2026 (Kat's answers) (head count loosened)
       { s: 'ken', f: 'neutral', t: "Sit down. I've brought the business section again. It's still the driest." },
       { n: "Koromaru got up off Ken's shoes and came and sat on hers instead, the whole warm weight of him, and looked up at her with his ears soft. He'd done that every time since the twenty-first. Checked. As if she might have come back from somewhere different." },
       { s: 'ken', f: 'neutral', t: "He's been doing that to everybody. Sitting on their feet. Mitsuru-san says it's surveillance. Yukari-san says it's love. I think it's both. I don't think he knows there's a difference." },
@@ -1143,7 +1192,7 @@
       ], else: [
         { n: "*12. Aigis-san let me hold her hand on the bridge so I could feel how warm it was. It was very warm. She was pleased.*" }
       ] },
-      { n: "*19. Theodore-san gave me a peppermint in the Velvet Room in June and said it was the last one in the world, and it wasn't, because he gave me another one in July.*" },
+      { n: "*19. Theodore-san gave me a peppermint at the culture festival and said it was the last one in the world, and it wasn't, because he gave me another one when his sister wasn't looking.*" }, // Dec 13 2026 (Kat's answers) (S.E.E.S. never sees or enters the Velvet Room)
       { s: 'ken', f: 'neutral', t: "It's much better than names. Names are just what's left. This is what happened. I read it in bed. It's the first notebook I've had that I like reading in bed." },
       { s: 'ken', f: 'neutral', t: "Everybody's been writing in it. I leave it on the kitchen table at night with the pen. In the morning there's more. Mr. Kim wrote one in Korean and then drew a picture of it in case I couldn't read it. It's a picture of a ramen cup. I don't know what happened with the ramen cup. I've decided it was good." },
       { choose: [
@@ -1155,7 +1204,7 @@
         ] },
         { t: "You write one. For me. Something you saw me do.", notes: 3, flag: 'eqx-ken-did-ken', then: [
           { s: 'ken', f: 'neutral', t: "...For you." },
-          { n: "He took the pen back and thought about it for a long time, seriously, his tongue at the corner of his mouth, the way he did maths. Then he wrote, slowly, and turned the book round." },
+          { n: "He took the pen back and thought about it for a long time, seriously, his tongue at the corner of his mouth, the way he did math. Then he wrote, slowly, and turned the book round." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "*41. Solar-san counted the real house out loud with me in a corridor with fourteen doors and the number was higher.*" },
           { s: 'ken', f: 'neutral', t: "That's the one. I've been carrying that one round since December. I didn't know where to put it. Now I do." }
         ] },
@@ -1216,7 +1265,7 @@
     // pencil) or eqx-ken-fourth-his (she leaves the date to him). Cosmetic. Koromaru is never hurt or in danger.
     { after: '2/20', title: '10: allowed both', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
       { bg: 'eqx-shrine-playground' },
-      { n: "The Sunday after the rope was the first day all year that smelled of anything but cold. Not warm. Wet; the frost going out of the ground at last, and the gravel in the playground dark with it, and the bare ginkgo dripping, and somewhere up behind the shrine hall a plum tree the priests had planted forty years ago had come out overnight in a white so sudden it looked like a mistake." },
+      { n: "It was the first day all year that smelled of anything but cold. Not warm. Wet; the frost going out of the ground at last, and the gravel in the playground dark with it, and the bare ginkgo dripping, and somewhere up behind the shrine hall a plum tree the priests had planted forty years ago had come out overnight in a white so sudden it looked like a mistake." }, // Dec 13 2026 (Kat's answers) (rank 10 can play on any of his days after 2/20)
       { n: "Ken was on the swing. He was too big for it and knew he was and was swinging anyway, not high, his school shoes scraping a groove in the wet gravel at the bottom of every arc, and Koromaru was sitting in front of him exactly out of range, watching him go back and forth with the patient expression of a dog who has seen a great many foolish things and loves all of them." },
       { s: 'ken', f: 'neutral', t: "Solar-san. I'm on a swing. I'm aware. I'm twelve. Twelve's allowed swings. I checked." },
       { n: "His hands, on the chains, were bandaged. Both palms. Rope burn, from the eighteenth; she'd seen them in the courtyard at dawn, raw, and Yukari had done them on the paving with her hands lit up and they hadn't fully taken, because Yukari had been doing everybody's and had run out." },
@@ -1348,9 +1397,9 @@
     ] },
     { place: 'Iwatodai Dorm · Kitchen', time: 'Evening', scene: [
       { bg: 'iwatodaidorm-kitchen-night', music: 'dorm' },
-      { n: "Ken had the kitchen. He was making onigiri for the whole house, for the morning, on a Thursday, for no reason he'd explain; forty of them, in rows on the counter on wax paper, salted, every one wrapped in a strip of nori cut to exactly the same width with a ruler. The metal one." },
-      { s: 'ken', f: 'neutral', t: "I'm practising. For when it's just us. However many us is. Forty's too many. I know it's too many. I'd like to practise too many while I can." },
-      { n: "She washed her hands and stood beside him and made them badly, lopsided, too much rice, and he didn't correct her, and put hers in their own row at the end, and labelled the row in pencil on the wax paper: *SOLAR-SAN'S (STRUCTURAL)*." },
+      { n: "Ken had the kitchen. He was making onigiri for the whole house, for the morning, for no reason he'd explain; one for everybody and a few over, in rows on the counter on wax paper, salted, every one wrapped in a strip of nori cut to exactly the same width with a ruler. The metal one." }, // Dec 13 2026 (Kat's answers) (head count loosened)
+      { s: 'ken', f: 'neutral', t: "I'm practicing. For when it's just us. However many us is. Forty's too many. I know it's too many. I'd like to practice too many while I can." }, // Dec 13 2026 (Kat's answers) (American spelling)
+      { n: "She washed her hands and stood beside him and made them badly, lopsided, too much rice, and he didn't correct her, and put hers in their own row at the end, and labeled the row in pencil on the wax paper: *SOLAR-SAN'S (STRUCTURAL)*." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Koromaru sat in the kitchen doorway with his nose working, the whole time, perfectly still, a model of restraint; and when they'd finished, Ken gave him the end of the rice off the paddle, which was against Mitsuru's rules, and looked at Solar while he did it, and she didn't say anything, and he wrote it down in the rocket book as a thing they did." }
     ] }
   ]

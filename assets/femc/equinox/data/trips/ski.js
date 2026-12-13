@@ -79,14 +79,14 @@
         haechan: 'They share one sled. It’s too small. They go anyway, and the crash at the bottom is the best part.', _: '' } },
       { n: 'Snowman contest', s: 'judged by Mitsuru', bg: 'eqx-trip-snow-snowmen', ic: 4, who: ['hanni', 'jungwon', 'yunjin'], m: 'happy', lines: {
         hanni: 'Their snowman has Junpei’s cap on. Junpei does not know this yet.',
-        jungwon: 'Jungwon builds a snowman with a little council armband. Mitsuru gives it an honourable mention.',
+        jungwon: 'Jungwon builds a snowman with a little council armband. Mitsuru gives it an honorable mention.', // Dec 13 2026 (Kat's answers) (American spelling)
         yunjin: 'Yunjin’s snowman has a microphone and a whole outfit, and wins.', _: '' } }] }] };
 
   /* ── 1 · the day ── */
   function depart(T, done) {
     const F = T.F, s = T.st;
     T.setBg(F, 'eqx-trip-snow-lodge-day', 'brightness(.75)'); snow(T);
-    T.card(F, { k: 'Equinox · 1/9 · long weekend', t: 'Ski <span>weekend</span>', p: 'Mitsuru’s lodge, a bus full of the dorm, a sky the colour of milk.', art: T.uiSrc('ui-card') }, () => {
+    T.card(F, { k: 'Equinox · 1/9 · long weekend', t: 'Ski <span>weekend</span>', p: 'Mitsuru’s lodge, a bus full of the dorm, a sky the color of milk.', art: T.uiSrc('ui-card') }, () => { // Dec 13 2026 (Kat's answers) (American spelling)
       let stay = false;
       T.scene(F, [
         { t: 'Mitsuru has the Kirijo lodge for the long weekend, and room for the dorm and the guesthouse both. The bus leaves at six. Is Solar coming?' /* NEW */,
@@ -395,7 +395,7 @@
         : won ? '(Koromaru barks twice and runs to Solar’s side of the field. The referee has spoken.)'
         : top === 'junpei' ? '(Koromaru barks twice and runs to Junpei. Junpei is unbearable about it.)' : `(Koromaru barks twice and runs to ${T.name(top)}. ${T.name(top)} is very gracious about it, which is worse.)` /* NEW */ });
       else L.push({ t: won == null ? 'Nobody keeps score in the end. Everybody is soaked.' /* NEW */ : won ? 'Five clean hits. The other fort surrenders by throwing a glove over the wall.' /* NEW */ : 'Five hits taken. Solar surrenders by lying down in the snow and refusing to get up.' /* NEW */ });
-      if (m === 'haechan') L.push({ stand: { id: 'haechan', m: won ? 'smirk' : 'neutral' }, who: 'haechan', m: won ? 'smirk' : 'neutral', t: won ? 'Undefeated. I’m putting it on my resume.' : 'They had three people. We had me and you. So, morally, we won.' });
+      if (m === 'haechan') L.push({ stand: { id: 'haechan', m: won ? 'smirk' : 'neutral' }, who: 'haechan', m: won ? 'smirk' : 'neutral', t: won ? 'Undefeated. I’m putting it on my resume.' : ((sd.foes || []).length > 1 ? `They had ${['', 'one', 'two', 'three', 'four', 'five', 'six'][(sd.foes || []).length] || 'a lot of'} people. We had me and you. So, morally, we won.` : 'They had a fort with a roof. We had me and you. So, morally, we won.') }); // Dec 13 2026 (Kat's answers) (the count is who was on the other side)
       else if (m) L.push({ stand: { id: m, m: 'happy' }, who: m, m: 'happy', t: won ? 'Dorm wins. Somebody tell the guesthouse. Loudly.' /* NEW */ : 'Their fort had a roof. That’s cheating. I’m filing a complaint.' /* NEW */ });
       // Kat's siege CG has Solar and Hanni against Junpei and Akihiko, Koromaru refereeing: shown when they all came
       const cgOk = ['hanni', 'junpei', 'akihiko', 'koromaru'].every(T.came);

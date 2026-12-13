@@ -84,10 +84,10 @@
         fuuka: 'Fuuka is the loudest person on the squad. Nobody knew. Fuuka didn’t know.',
         hanni: 'Hanni does a cartwheel she has never done before and lands it and can’t believe it.', _: '' } }] },
     { k: 'Afternoon event', q: 'One more before the relay.', places: [
-      { n: 'Obstacle course', s: 'net, tyres, balance beam', bg: BG('obstacle'), ic: 3, pose: 'run', who: ['akihiko', 'jungwon', 'ken'], lines: {
+      { n: 'Obstacle course', s: 'net, tires, balance beam', bg: BG('obstacle'), ic: 3, pose: 'run', who: ['akihiko', 'jungwon', 'ken'], lines: { // Dec 13 2026 (Kat's answers) (American spelling)
         akihiko: 'Akihiko came back as a graduate just to coach it. He runs beside her shouting splits.',
         jungwon: 'Jungwon is in 3-C, the enemy. He races her through the net and they come out tangled and both disqualified.',
-        ken: 'Ken came to watch and ends up holding the tyres steady for everyone, very proud.', _: '' } },
+        ken: 'Ken came to watch and ends up holding the tires steady for everyone, very proud.', _: '' } }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: 'The class tent', s: 'shade, snacks, the scoreboard', bg: BG('tent'), ic: 4, who: ['haechan', 'jihoon', 'fuuka'], m: 'neutral', lines: {
         haechan: 'He’s “saving energy for the relay.” He’s asleep on the bench with his head in her lap.',
         jihoon: 'Jihoon wanders over from 3-D’s tent to “check on the enemy” and stays an hour.',
@@ -250,10 +250,10 @@
     { t: 'Someone who can sing', ok: ['yunjin', 'hanni'], say: 'Halfway down the track she starts singing to prove it. The judge applauds.' }
   ];
   const LIKE = { t: 'The person you like', ok: '*', like: 1 };   // NEW (Kat's question 1, the lead's answer: yes)
-  const DARK = { haechan: 'He doesn’t make a joke. He just takes her hand and runs.', jungwon: 'He goes red to the ears in front of the whole school and runs anyway.', akihiko: '“Obviously,” he says, and they win by ten metres.',
+  const DARK = { haechan: 'He doesn’t make a joke. He just takes her hand and runs.', jungwon: 'He goes red to the ears in front of the whole school and runs anyway.', akihiko: '“Obviously,” he says, and they win by ten meters.', // Dec 13 2026 (Kat's answers) (American spelling)
     mitsuru: 'Mitsuru looks surprised, then pleased, and runs in perfect form.', koromaru: 'Koromaru agrees completely.', jihoon: 'He laughs once, surprised, and runs with her like it’s a getaway.',
     hanni: 'Hanni screams “YES” and nearly pulls her arm off.', fuuka: 'Fuuka goes pink and runs, holding on with both hands.', aigis: '“I will be,” Aigis says, and means it.',
-    yunjin: 'Yunjin blows the crowd a kiss on the way down.', ken: 'Ken stands up very straight, honoured, and runs his best race ever.', junpei: 'Junpei is so moved he cries a little. Then trips.',
+    yunjin: 'Yunjin blows the crowd a kiss on the way down.', ken: 'Ken stands up very straight, honored, and runs his best race ever.', junpei: 'Junpei is so moved he cries a little. Then trips.', // Dec 13 2026 (Kat's answers) (American spelling)
     minji: 'Minji just nods, like she already knew, and takes her hand.' /* NEW */, hyein: 'Hyein jumps the barrier instead of going round it.' /* NEW */, yukari: 'Yukari sighs, “Fine,” and runs it smiling.' /* NEW */ };
   // "the person you like" (every line NEW): the whole school watching; a friend reads it as friendship, a romance doesn't
   const LIKED = {
@@ -262,10 +262,10 @@
     minji: 'Minji doesn’t ask what the slip says. She doesn’t need to. They run it hand in hand, and Minji doesn’t let go at the line.',
     jihoon: 'Jihoon reads it, laughs, and says, “In front of everyone? Bold.” Then he runs like it’s a getaway again.',
     hanni: 'Hanni reads it and shrieks and drags Solar the whole way, and tells the judge “ME, it’s ME,” before he’s even looked.',
-    hyein: 'Hyein reads it, goes very serious, and says, “I accept.” They win by a metre.', yunjin: 'Yunjin reads it and bows to the stands before she runs.',
+    hyein: 'Hyein reads it, goes very serious, and says, “I accept.” They win by a meter.', yunjin: 'Yunjin reads it and bows to the stands before she runs.', // Dec 13 2026 (Kat's answers) (American spelling)
     yukari: 'Yukari reads it and says, “Obviously,” and they run it laughing.', junpei: 'Junpei reads it, gasps, and tells everyone in the tent before they’ve even crossed the line.',
     fuuka: 'Fuuka reads it, goes red, and runs it holding the slip to her chest.', aigis: 'Aigis reads it twice. “I like you also,” she says, very clearly, to the whole stand.',
-    akihiko: 'Akihiko reads it, shrugs, and runs it like it’s a hundred-metre final.', mitsuru: 'Mitsuru reads it, smiles slightly, and runs in perfect form with Solar’s hand in hers.',
+    akihiko: 'Akihiko reads it, shrugs, and runs it like it’s a hundred-meter final.', mitsuru: 'Mitsuru reads it, smiles slightly, and runs in perfect form with Solar’s hand in hers.', // Dec 13 2026 (Kat's answers) (American spelling)
     ken: 'Ken reads it and stands up so straight his headband slips.', koromaru: 'Koromaru doesn’t read it. He knows. He runs.' };
   const LIKE_CG = { haechan: 'slip-haechan', jungwon: 'slip-jungwon', minji: 'slip-minji', jihoon: 'slip-jihoon', hanni: 'slip-friends' };
   const LIKE_CLOSE = { /* NEW: when dating them (one closer line, never past holding hands) */
@@ -383,7 +383,7 @@
       () => T.fx(F, 'flash'), cgIf(T, 'class'), { t: T.came('haechan') && T.came('junpei') ? 'Half of 3-F blinks. Haechan is doing something with his hand behind Junpei’s head. Fuuka says it’s the best one yet.' /* NEW */ : 'Half of 3-F blinks. Somebody’s doing bunny ears. It’s the best one yet.' /* NEW */ },
       () => { T.cg(null); if (dress) dress.remove(); dress = null; });
     if (T.eer) L.push(
-      { bg: BG('dusk'), k: '10/11 · dusk', t: 'At the gate Solar realises she left her headband in the tent. She goes back alone. The field is empty and red.' },
+      { bg: BG('dusk'), k: '10/11 · dusk', t: 'At the gate Solar realizes she left her headband in the tent. She goes back alone. The field is empty and red.' }, // Dec 13 2026 (Kat's answers) (American spelling)
       () => F.classList.add('eer'),
       { bg: BG('lane7'), t: 'The PA crackles on. A girl’s voice, cheerful, a little slow: “Final call for the relay. Runner for 3-F to lane seven, please. Lane seven.”', red: true },
       prop(RLY, 0, '58%', 26),

@@ -207,7 +207,7 @@
     ], else: [ { ifFlag: 'eqx-from-stay', then: [
       { s: 'haechan', f: 'neutral', t: "You were in this exact building and you still went. So I'm not trusting the building. I'm counting you." }
     ], else: [ { ifFlag: 'eqx-from-true', then: [
-      { s: 'haechan', f: 'neutral', t: "You were in three places and then none. I'm making sure it's one. One's my favourite number now." }
+      { s: 'haechan', f: 'neutral', t: "You were in three places and then none. I'm making sure it's one. One's my favorite number now." } // Dec 13 2026 (Kat's answers) (American spelling)
     ], else: [
       { s: 'haechan', f: 'neutral', t: "You were gone. Now you're not. I'm double-checking. It's a technical thing. Audio guys double-check." }
     ] }] }] }] }] }] }] }
@@ -240,7 +240,7 @@
           { n: "He went very still. Then he turned the gain up a fraction with one finger without looking at it and let her play, three bars, four, and when she stopped he didn't say anything, he just saved the file and didn't show her what he called it." }
         ] },
         { t: "What does it sound like with me in it?", notes: 2, then: [
-          { s: 'haechan', f: 'neutral', t: "Busier. Warmer. A little out of tune. In a good way. The good way's my favourite way." }
+          { s: 'haechan', f: 'neutral', t: "Busier. Warmer. A little out of tune. In a good way. The good way's my favorite way." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] }
       ] }
     ],
@@ -250,7 +250,7 @@
       { ifAfter: '10/20', then: [
         { n: "Hot ones. The machine on the strip had switched to hot sometime in October without telling anyone, and he'd taken it personally, and then taken two." }
       ], else: [ { ifAfter: '6/1', then: [
-        { n: "Cold ones, sweating rings onto the lid. The machine on the strip had gone over to summer and he'd celebrated by buying the one with the most dangerous colours on it." }
+        { n: "Cold ones, sweating rings onto the lid. The machine on the strip had gone over to summer and he'd celebrated by buying the one with the most dangerous colors on it." } // Dec 13 2026 (Kat's answers) (American spelling)
       ], else: [
         { n: "One hot, one not, because the machine on the strip was halfway between seasons and so, he said, was he." }
       ] }] },
@@ -260,7 +260,7 @@
           { n: "She held it in both hands until it was just warm, the way she'd done in April, and he watched her do it, and didn't drink his either, so they sat there holding two cans going cold together like it was a contest nobody wanted to win." }
         ] },
         { t: "What if somebody else came in first?", notes: 2, then: [
-          { s: 'haechan', f: 'smirk', t: "Then I'd drink both and act surprised. I've practised the face. Want to see the face?" },
+          { s: 'haechan', f: 'smirk', t: "Then I'd drink both and act surprised. I've practiced the face. Want to see the face?" }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "He did the face. It was a terrible face. She laughed so hard she had to sit on the floor." }
         ] }
       ] }
@@ -306,7 +306,7 @@
     // 6 · asleep on the dryer
     [LR,
       { n: "He was asleep. On the warm dryer this time, which was against every rule of the system, curled on his side with his hoodie for a pillow and his headphones still on, a little crooked, something going round in them very faintly." },
-      { n: "She'd never seen him asleep in this life. In the others, yes, more than once, never for long. Here he slept like somebody who'd decided it was safe, and she stood in the doorway a long moment, deciding not to wake him, and then not deciding anything." },
+      { n: "She'd hardly ever seen him asleep in this life, not like this, with the lights on. In the others, yes, more than once, never for long. Here he slept like somebody who'd decided it was safe, and she stood in the doorway a long moment, deciding not to wake him, and then not deciding anything." }, // Dec 13 2026 (Kat's answers) (true on paths where she's already slept beside him)
       { choose: [
         { t: "(Put your cardigan over him and sit on the cold dryer till he wakes.)", notes: 3, then: [
           { n: "He woke after twenty minutes all at once, the way he did, and found the cardigan, and found her, and looked at her a long time without saying anything." },
@@ -393,7 +393,7 @@
         { s: 'haechan', f: 'neutral', t: "Appa does a walk-through. Every night. He checks the locks, then he checks me. He doesn't say anything. I'm a lock to him. It's the nicest thing he's ever done." }
       ], else: [
         { n: "Somebody had tidied the laundry room. Every bottle label-out. He was sitting in the middle of it looking personally wronged." },
-        { s: 'haechan', f: 'neutral', t: "Aigis. She organised it by weight. My system was by vibes. Vibes are a system." }
+        { s: 'haechan', f: 'neutral', t: "Aigis. She organized it by weight. My system was by vibes. Vibes are a system." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] },
       { choose: [
         { t: "(Mess one bottle up for him. Just one.)", notes: 2, then: [
@@ -442,7 +442,7 @@
   // Rank 10+ (late January into February): the wrapped hands, the last month.
   hc.stretchHangouts = [...(hc.stretchHangouts || []),
     [LR,
-      { n: "His hands were still taped at the knuckles, white tape gone grey at the edges, and he was practising with a pick anyway, the same four bars, over and over, wincing a little on the stretch and not stopping." },
+      { n: "His hands were still taped at the knuckles, white tape gone gray at the edges, and he was practicing with a pick anyway, the same four bars, over and over, wincing a little on the stretch and not stopping." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'haechan', f: 'neutral', t: "They work. They're ugly. Ugly and working is my whole brand." },
       { choose: [
         { t: "(Take one of his hands and look at it properly.)", notes: 3, then: [
@@ -454,7 +454,7 @@
       ] }
     ],
     [LR,
-      { n: "February light, what there was of it, coming in grey through the little back window at the end of the day, and him on the cold dryer with the shoebox of receipts on his knees, not opening it, just holding it." },
+      { n: "February light, what there was of it, coming in gray through the little back window at the end of the day, and him on the cold dryer with the shoebox of receipts on his knees, not opening it, just holding it." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'haechan', f: 'neutral', t: "I'm not doing anything with them. I'm just making sure they're all still here. It's like counting you, but with paper." },
       { choose: [
         { t: "Are they all still here?", notes: 2, then: [{ s: 'haechan', f: 'neutral', t: "Every one. Every night since April. Not one missing. That's a record. For me, that's a world record." }] },
@@ -495,7 +495,7 @@
           ] }] },
           { choose: [
             { t: "(Lie down next to him and watch the town go red.)", notes: 1, then: [
-              { n: "At midnight it went. Every light in Iwatodai stopped in place and turned the colour of a held breath, and the river stood still, and he turned his head on the gravel and looked at her instead of at any of it, and said *still here*, and she said *still here*, and that was the whole conversation, and it was enough." }
+              { n: "At midnight it went. Every light in Iwatodai stopped in place and turned the color of a held breath, and the river stood still, and he turned his head on the gravel and looked at her instead of at any of it, and said *still here*, and she said *still here*, and that was the whole conversation, and it was enough." } // Dec 13 2026 (Kat's answers) (American spelling)
             ] },
             { t: "(Hold your hands up to the sky so he can see both of them.)", notes: 1, then: [
               { n: "She held them up, both, against the dark, fingers spread. He looked at them a long time. *Two*, he said. *Solid. Okay.* And then he closed his eyes, for the first time all night, and actually rested." }

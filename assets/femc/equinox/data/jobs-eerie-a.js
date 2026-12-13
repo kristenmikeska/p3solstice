@@ -50,7 +50,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
             { n: "He wrote something in the margin of the timetable in very small pencil and didn't show her, and went on reading, and the paperbacks were heavier than they'd been a second ago." }
           ] },
           { t: "(Let him read.)", stat: { kindness: 1 }, then: [
-            { n: "She let him read, and shelved, and listened to him go down the line station by station in that warm, unhurried announcer's voice, and somewhere past the fourth stop she realised she didn't recognise any of the names, and that he was reading them off a page that, from where she stood, looked blank." }
+            { n: "She let him read, and shelved, and listened to him go down the line station by station in that warm, unhurried announcer's voice, and somewhere past the fourth stop she realized she didn't recognize any of the names, and that he was reading them off a page that, from where she stood, looked blank." } // Dec 13 2026 (Kat's answers) (American spelling)
           ] }
         ] },
         { n: "At closing he folded the timetable into his coat pocket, bowed to Mitsuko, tipped an invisible cap to Solar, and went out into the blue evening, and the bell over the door rang behind him, once, like it was counting." }
@@ -148,7 +148,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
       { id: 'jb-tu-s-clock', months: [9, 10], scene: [
         { place: 'Tutor · The Sakamoto Apartment', time: 'Evening' },
         { n: "The kitchen clock said 9:41 when she got there. It said 9:41 when Kenta finished his English worksheet, and it said 9:41 when she checked it again after his history, and her phone said twenty past eight, and then nine, and then ten." },
-        { s: 'kenta', t: "It does that. Mum says it needs a battery. It's needed a battery since summer." },
+        { s: 'kenta', t: "It does that. Mom says it needs a battery. It's needed a battery since summer." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "She took it down off the hook before she left to look at it, and the battery compartment was empty, nothing in it at all, and the second hand was going round anyway, round and round, and never getting anywhere." }
       ] }
     ],
@@ -172,14 +172,14 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-tu-2', at: 5, after: '6/20', prev: 'jb-tu-1', scene: [
         { place: 'Tutor · The Sakamoto Apartment', time: 'Evening' },
-        { n: "She caught it herself in June. Not looking for it, which was the worst part. She'd stopped in the hall on her way to the bathroom to fix her hair, the ordinary half-second you give a mirror, and her reflection pushed its hair back a beat after she did. Just a beat. Long enough for her hand to be down by her side while the girl in the glass still had hers up at her temple, looking at her." },
+        { n: "She caught it herself, in the end. Not looking for it, which was the worst part. She'd stopped in the hall on her way to the bathroom to fix her hair, the ordinary half-second you give a mirror, and her reflection pushed its hair back a beat after she did. Just a beat. Long enough for her hand to be down by her side while the girl in the glass still had hers up at her temple, looking at her." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { n: "Then it put its hand down. Then it was just her, in a spotted hall mirror, in the Sakamotos' hallway, with the rice cooker clicking off in the kitchen and Kenta groaning at a word problem and the smell of somebody's fish dinner coming in from the corridor outside." },
         { choose: [
           { t: "(Hang a towel over the mirror.)", flag: 'jb.tu-towel', stat: { courage: 1 }, then: [
             { n: "She took a hand towel from the bathroom, a yellow one with ducks on it, and hung it over the mirror by the corners, and stood there feeling completely ridiculous and also much better, and when Kenta came out to see what she was doing she said it was a study technique, fewer distractions, and he believed her, because he was thirteen and she was a third-year and that was how the world worked." }
           ] },
           { t: "(Look it in the eye until it blinks first.)", flag: 'jb.tu-stared', stat: { charm: 1 }, then: [
-            { n: "She stood there and looked at herself, which was a thing she was very practised at, the face she kept for the world, the smile ready, and the girl in the mirror looked back with the exact same face, and it held, and it held, and then the girl in the mirror blinked, and Solar hadn't, and she walked back into the living room very calmly and didn't use the bathroom after all." }
+            { n: "She stood there and looked at herself, which was a thing she was very practiced at, the face she kept for the world, the smile ready, and the girl in the mirror looked back with the exact same face, and it held, and it held, and then the girl in the mirror blinked, and Solar hadn't, and she walked back into the living room very calmly and didn't use the bathroom after all." } // Dec 13 2026 (Kat's answers) (American spelling)
           ] }
         ] }
       ] },
@@ -220,7 +220,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-tu-5', at: 14, after: '1/15', prev: 'jb-tu-4', scene: [
         { place: 'Tutor · The Sakamoto Apartment', time: 'Evening' },
-        { n: "In January Mrs. Sakamoto came home at 9:38, and then at 9:45, and then on a Friday not until ten past ten, because the trains were late with snow, and Kenta looked up every time the key went in the lock with an expression Solar recognised, because she had worn it herself a hundred times, the face of somebody counting." },
+        { n: "After New Year Mrs. Sakamoto came home at 9:38, and then at 9:45, and then on a Friday not until ten past ten, because the trains were late with snow, and Kenta looked up every time the key went in the lock with an expression Solar recognized, because she had worn it herself a hundred times, the face of somebody counting." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'sakamoto', t: "Tadaima. Kenta, have you eaten? Solar-chan, you'll miss your train, go on, go." },
         { n: "Shoes off. Bag down. Every sound in the right order. Solar put her coat on in the genkan and checked her reflection in the dark balcony glass out of habit, and it was perfectly on time, and she was so relieved she almost laughed." },
         { s: 'hana', t: "She lives at my house now. In the bathroom one. She's not slow there." },
@@ -290,7 +290,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
       { id: 'jb-fl-2', at: 5, after: '6/10', prev: 'jb-fl-1', scene: [
         { place: 'Paulownia Mall · Flower Stall' },
         { n: "Nobody collected the bouquet. Not that Saturday, or the next, or the one after, and it sat in its own bucket in the back corner of the stall with its tag hanging off the ribbon, *Tomoe, Sat.*, and it didn't wilt." },
-        { n: "Seven weeks. Roses dropped their heads in four days in June heat, everybody knew that, it was the one thing the stall fought every summer, and these roses stood up white and tight in their bucket like they'd been cut that morning, and the baby's breath didn't brown, and the water in their bucket never needed changing and never went cloudy, and it smelled, when you leaned close, of nothing at all." },
+        { n: "Weeks. Roses dropped their heads in four days in summer heat, everybody knew that, it was the one thing the stall fought every summer, and these roses stood up white and tight in their bucket like they'd been cut that morning, and the baby's breath didn't brown, and the water in their bucket never needed changing and never went cloudy, and it smelled, when you leaned close, of nothing at all." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { s: 'okada', t: "I'm not throwing them out. Don't ask me to throw them out. She paid." },
         { n: "The old notes were still in the cash tin, at the bottom, under everything. Solar had checked. Twice. She'd half expected them to be leaves." }
       ] },
@@ -413,14 +413,14 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-kb-3', at: 8, after: '8/25', prev: 'jb-kb-2', scene: [
         { place: 'Port Island · Convenience Store', time: 'Evening', music: 'mystery' },
-        { n: "At 9:13 on a Tuesday in late August the door chimed, the bright two-tone that meant somebody had walked through the sensor, and the door slid open on the warm wet night and the smell of the sea and the monorail humming over, and nobody came in." },
+        { n: "At 9:13 on a Tuesday night the door chimed, the bright two-tone that meant somebody had walked through the sensor, and the door slid open on the warm wet night and the smell of the sea and the monorail humming over, and nobody came in." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { n: "The door stood open for exactly as long as it took a man to walk to the onigiri and the warmer and the counter, Solar counted, and then it slid shut, and in the warmer one can of hot coffee had rolled forward to the front of its rack by itself, the way they did when somebody took the one in front." },
         { s: 'clerk', t: "...He's not been in since Friday." },
         { n: "He said it to the till. The next night the door chimed at 9:13 and opened and shut and nobody came in, and the night after, and by the Saturday the clerk had stopped looking up, and Mika had started taking her break at nine to be out of the shop for it, and the blue building on the corner had one window that stayed dark all week, and Solar knew which one, because she'd started looking." }
       ] },
       { id: 'jb-kb-4', at: 11, after: '10/20', prev: 'jb-kb-3', scene: [
         { place: 'Port Island · Convenience Store', time: 'Evening' },
-        { n: "He came back on a Thursday in October, at 9:13, as if he'd never been gone, navy suit, loosened tie, briefcase, and the clerk dropped a whole sleeve of paper cups, and Mr. Arima walked to the onigiri without looking and took a tuna-mayo, and then stood there, and took a second one, salmon, and went to the warmer and took two cans." },
+        { n: "He came back on a Thursday, weeks later, at 9:13, as if he'd never been gone, navy suit, loosened tie, briefcase, and the clerk dropped a whole sleeve of paper cups, and Mr. Arima walked to the onigiri without looking and took a tuna-mayo, and then stood there, and took a second one, salmon, and went to the warmer and took two cans." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
         { n: "He put them down on the counter. Exact change, twice. He looked well. That was the strangest part. He looked rested, pink-cheeked, a man back from a holiday, and he smiled at her the same tired real smile, and there was a thin line of something dark and damp along the bottom of his trouser cuffs, like he'd been standing in water, and it smelled of stone." },
         { s: 'jbArima', t: "One for my wife. She asked me to. She doesn't like tuna." },
         { n: "Behind her, she felt the clerk go perfectly still." },
@@ -440,7 +440,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Port Island · Convenience Store', time: 'Evening' },
         { n: "He came at 9:12 now. One minute early, every night, all through December and into January, two onigiri and two coffees, and the receipts came out with the right time on them again, small and blue, and the clerk kept them anyway, in the drawer, in a rubber band, as if they were evidence of something he'd be asked about." },
         { ifFlag: 'jb.kb-asked', then: [
-          { s: 'jbArima', t: "You asked after her. In October. She was so pleased. Nobody asks." },
+          { s: 'jbArima', t: "You asked after her. That time. She was so pleased. Nobody asks." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
           { s: 'jbArima', t: "She says you have a kind face. She says she'll see you, one of these nights." },
           { n: "He smiled the tired real smile and went, and Solar stood with her hand flat on the counter for a while, and the clerk very quietly moved her onto restocking the back for the rest of the shift, and didn't put her on the till at nine again all winter." }
         ], else: [
@@ -547,13 +547,13 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Paulownia Mall · Chagall Café' },
         { n: "Yuu was fine by January. Better than fine, maybe, a bit quieter, a bit more careful, he wrote his shifts on his hand now in ballpoint, and the Midnight was off the chalkboard, and nobody ordered it, and when she mentioned it once he looked at her blankly and asked if it was a new one." },
         { ifFlag: 'jb.ch-told', then: [
-          { s: 'chYuu', t: "Hey. Thanks for that. In October. Telling me. Everyone else just sort of. Went along. I'd rather know." },
+          { s: 'chYuu', t: "Hey. Thanks for that. Back then. Telling me. Everyone else just sort of. Went along. I'd rather know." }, // Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
           { s: 'chYuu', t: "...I still remember the roof, you know. I know it didn't happen. I remember it anyway." }
         ], else: [
           { s: 'chYuu', t: "Weird year. I keep losing track of what day it is. You ever get that? Like you're a page behind?" },
           { n: "She said yes, sometimes, and meant it more than he knew." }
         ] },
-        { n: "That night, clearing out her school bag for the new term, she found a Chagall receipt at the bottom of it, crumpled, two drinks, *Midnight × 2*, rung up at closing on a Thursday in April, the Thursday she had not worked, the Thursday she had been at the dorm all evening, and it was signed on the back in Yuu's handwriting, *the prettiest thing you ever saw, you said*, and she held it for a long time, and then she put it in the drawer with the other things she didn't have a place for." } // CG: the receipt on her desk under the lamp, Midnight × 2, Yuu's handwriting on the back
+        { n: "That night, clearing out her school bag, she found a Chagall receipt at the bottom of it, crumpled, two drinks, *Midnight × 2*, rung up at closing on a Thursday months ago, the Thursday she had not worked, the Thursday she had been at the dorm all evening, and it was signed on the back in Yuu's handwriting, *the prettiest thing you ever saw, you said*, and she held it for a long time, and then she put it in the drawer with the other things she didn't have a place for." } // CG: the receipt on her desk under the lamp, Midnight × 2, Yuu's handwriting on the back · Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
       ] }
     ],
     quiet: [

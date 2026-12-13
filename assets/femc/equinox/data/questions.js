@@ -200,7 +200,7 @@ Object.assign(window.FEMC_GAME_QUESTIONS, {
       { id: 'em2-07', subject: 'History', q: 'The Taika Reform of 645 followed the overthrow of which powerful clan?', a: ['Mononobe', 'Soga', 'Fujiwara', 'Otomo'], correct: 1 },
       { id: 'em2-08', subject: 'History', q: 'Which woman of the Kamakura period was called the “nun shogun”?', a: ['Tomoe Gozen', 'Murasaki Shikibu', 'Hojo Masako', 'Hino Tomiko'], correct: 2 },
       { id: 'em2-09', subject: 'History', q: 'Who wrote The Communist Manifesto with Friedrich Engels?', a: ['Vladimir Lenin', 'Leon Trotsky', 'Georg Hegel', 'Karl Marx'], correct: 3 },
-      { id: 'em2-10', subject: 'English', q: 'If someone says “the ball is in your court,” they mean...', a: ['It is your turn to decide or act', 'You have won', 'You are in trouble', 'The game is cancelled'], correct: 0 },
+      { id: 'em2-10', subject: 'English', q: 'If someone says “the ball is in your court,” they mean...', a: ['It is your turn to decide or act', 'You have won', 'You are in trouble', 'The game is canceled'], correct: 0 }, // Dec 13 2026 (Kat's answers) (American spelling)
       { id: 'em2-11', subject: 'English', q: 'Choose the correct word: “There are ___ students in class today than yesterday.”', a: ['less', 'fewer', 'little', 'least'], correct: 1 },
       { id: 'em2-12', subject: 'Chemistry', q: 'A solution has [H⁺] = 1 × 10⁻³ mol/L. What is its pH?', a: ['−3', '11', '3', '10'], correct: 2 },
       { id: 'em2-13', subject: 'Chemistry', q: 'Which gas bubbles off when zinc reacts with hydrochloric acid?', a: ['Oxygen', 'Chlorine', 'Carbon dioxide', 'Hydrogen'], correct: 3 },

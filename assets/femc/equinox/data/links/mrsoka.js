@@ -57,7 +57,7 @@
   ],
   home: { area: 'okahouse', spot: 'The Kitchen', slot: 'after', days: [0, 1, 2, 3, 4, 5, 6],
           hint: 'Afternoons at the boarding house on the river side of Iwatodai, where the kettle is always on.' },
-  approach: "Down on the river side, past the shrine, there's an old wooden house behind a low gate, and a woman in an apron and white cotton gloves kneeling under the persimmon tree in the garden, who looks up as you pass as if she'd been expecting you since lunch.",
+  approach: "Down on the river side, past the shrine, there's the old wooden house behind its low gate, and Mrs. Oka in her apron and white cotton gloves kneeling under the persimmon tree in the garden, who looks up as you pass as if she'd been expecting you since lunch.", // Dec 13 2026 (Kat's answers) (the map hint names people Solar already knows)
   cast: { mrsoka: 'Mrs. Oka', hayashi: 'Mr. Hayashi', junpei: 'Junpei', chaewon: 'Chaewon', 'kim-dad': 'Mr. Kim', hanni: 'Hanni', kazuha: 'Kazuha', yunjin: 'Yunjin', edogawa: 'Mr. Edogawa', haechan: 'Haechan', 'taesang-strangers': 'Taejoon', 'miyeon-strangers': 'Miseon' },
   ranks: [
     { after: '4/13', title: '1: loose thread', place: 'Iwatodai · The Oka Boarding House', time: 'After School', music: 'tender', scene: [
@@ -245,11 +245,11 @@
       { n: "Mrs. Oka opened the door before Solar reached it, as if she'd seen her from the window, and stood on the threshold, not past it, with a wooden spoon in one gloved hand and her face doing the slow lit thing, the lamp in the window." },
       { s: 'mrsoka', f: 'happy', t: "There she is. And on a weekday, with homework, I can see it in your bag. Come in, come in. Mind the boots. Mr. Hayashi will leave them there." },
       { ifFlag: 'eqx-supper-stayed', then: [
-        { s: 'mrsoka', f: 'happy', t: "You were such good company the other night, child. I haven't laughed like that in years. I don't think you've ever told a story so well in your life. You'll have to tell it again, you'll have forgotten half." },
-        { n: "Solar smiled and said something. She couldn't have said what story. She'd tried, all week, to remember anything at all about that supper past the first cup of tea, and every time she tried it was like reaching into a drawer and finding it smooth and empty and lined with paper." }
+        { s: 'mrsoka', f: 'happy', t: "You were such good company at supper, child. I haven't laughed like that in years. I don't think you've ever told a story so well in your life. You'll have to tell it again, you'll have forgotten half." },
+        { n: "Solar smiled and said something. She couldn't have said what story. She'd tried, ever since, to remember anything at all about that supper past the first cup of tea, and every time she tried it was like reaching into a drawer and finding it smooth and empty and lined with paper." } // Dec 13 2026 (Kat's answers) (rank 2 can play weeks after the supper)
       ] },
       { ifFlag: 'eqx-supper-mine', then: [
-        { s: 'mrsoka', f: 'neutral', t: "*Up to me.* I've been thinking about that, you know, all week. I said it to myself at the sink. Up to me. Isn't it a lovely thing to be able to say." },
+        { s: 'mrsoka', f: 'neutral', t: "*Up to me.* I've been thinking about that, you know, ever since. I said it to myself at the sink. Up to me. Isn't it a lovely thing to be able to say." }, // Dec 13 2026 (Kat's answers) (rank 2 can play weeks after the supper)
         { s: 'mrsoka', f: 'happy', t: "Well, it's up to you whether you have tea, then. And I'll make it anyway, and you can decide when it's in front of you." }
       ] },
       { ifCount: { of: ['eqx-supper-stayed', 'eqx-supper-mine'], max: 0 }, then: [
@@ -384,7 +384,11 @@
     { after: '6/1', title: '3: let it rest', place: 'Iwatodai · The Oka Boarding House', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-oka-garden-rain' },
       // BG: oka-boarding-house-garden-rain — the same garden in the rainy season, the persimmon tree dense and dark with small hard green fruit, blue hydrangeas heavy with water round the old stone well, rain beaded on its moss-furred cap, a low wooden gate.
-      { n: "The rainy season had come in the way it always came, not as weather so much as a change in the air's whole idea of itself, and by the first week of June the river road smelled of wet stone and cut grass and the river, and everything on it had gone soft at the edges, the walls and the gates and the shop awnings, as if the town had been left out overnight and was slowly being absorbed." },
+      { ifBefore: '7/15', then: [ // Dec 13 2026 (Kat's answers) (rank 3 can play after the rainy season)
+        { n: "The rainy season had come in the way it always came, not as weather so much as a change in the air's whole idea of itself, and by the first week of June the river road smelled of wet stone and cut grass and the river, and everything on it had gone soft at the edges, the walls and the gates and the shop awnings, as if the town had been left out overnight and was slowly being absorbed." }
+      ], else: [
+        { n: "It was raining on the river road, the long soft rain that came in off the bay with no idea of stopping, and the road smelled of wet stone and cut grass and the river, and everything on it had gone soft at the edges, the walls and the gates and the shop awnings, as if the town had been left out overnight and was slowly being absorbed." }
+      ] },
       { ifEvent: 'eqx-hunted', then: [
         { n: "Hanni had walked her down. That was the rule now, Mitsuru's, in red under the word on the whiteboard: twos, after dark, anywhere. It wasn't dark. Hanni had come anyway, with her umbrella and her arms folded, and she stopped at the gate as if the gate were the edge of a cliff, and wouldn't go one step past it." },
         { s: 'hanni', f: 'serious', t: "I'm not coming in. I'm going to stand here. I'm going to stand right here, Sol, by this exact post, and if you're not out by dark I'm coming in after you, and I don't care whose house it is." },
@@ -432,7 +436,7 @@
       { ifEvent: 'eqx-hunted', then: [
         { n: "And Solar's hands stopped." },
         { n: "Not all at once. They went on for one more push, one more fold, and then the rhythm of it reached her, the sound of it, which she hadn't been listening to because she'd been making it: the soft wet slap and push of something heavy and pale being worked on a wooden board, over and over, patient, under a woman humming, three up, two down, a long one." },
-        { n: "She'd heard it on a coffee table in the lounge with forty people round her. She'd heard Hyein get up and go out of the room very fast. She'd heard Haechan say *I thought it was the river*." },
+        { n: "She'd heard it on a coffee table in the lounge with the whole house round her. She'd heard Hyein get up and go out of the room very fast. She'd heard Haechan say *I thought it was the river*." }, // Dec 13 2026 (Kat's answers) (head count loosened)
         { n: "Her hands were in it. Her hands were in the dough to the wrist, warm, and her heart was going so hard she could feel it in the dough, and Mrs. Oka was humming beside her at the counter, cheerful, unhurried, the way you'd hum in your own kitchen on a wet afternoon with nobody listening." },
         { choose: [
           { t: "(Keep going. Push. Fold. Turn.)", notes: 3, then: [
@@ -533,7 +537,11 @@
     ] },
     { after: '7/2', title: '4: salt', place: 'Iwatodai · The Oka Boarding House', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-oka-gate' },
-      { n: "July came in wet and stayed wet for its first two days, and then on the Friday it gave up, all at once, and the sun came out over the river road so hard and white that the puddles steamed and the shop awnings dripped and every gate on the street smelled of hot wood. The hydrangeas round the well in Mrs. Oka's garden had started going brown at the edges, the way paper goes brown held too near a flame." },
+      { ifBefore: '7/10', then: [ // Dec 13 2026 (Kat's answers) (rank 4 can play weeks into July or later)
+        { n: "July came in wet and stayed wet for its first two days, and then on the Friday it gave up, all at once, and the sun came out over the river road so hard and white that the puddles steamed and the shop awnings dripped and every gate on the street smelled of hot wood. The hydrangeas round the well in Mrs. Oka's garden had started going brown at the edges, the way paper goes brown held too near a flame." }
+      ], else: [
+        { n: "It had rained all morning, and then, all at once, it gave up, and the sun came out over the river road so hard and white that the puddles steamed and the shop awnings dripped and every gate on the street smelled of hot wood. The hydrangeas round the well in Mrs. Oka's garden had gone brown at the edges, the way paper goes brown held too near a flame." }
+      ] },
       { ifEvent: 'eqx-stage', then: [
         { n: "There was music coming out of an upstairs window. A phone speaker, tinny, a song she half knew from a life where she'd heard it in a dorm hallway, and over it a girl's voice counting in Korean, *five, six, seven, eight*, and four pairs of feet hitting the old boards at once, so that the whole house seemed to nod. The house had feet in it now. It sounded almost like a house." }
       ] },
@@ -642,7 +650,11 @@
     ] },
     { after: '8/3', title: '5: the dew', place: 'Iwatodai · The Oka Boarding House', time: 'Daytime', music: 'tender', scene: [
       { bg: 'eqx-oka-gate' },
-      { n: "August sat on the river road like a hand. By two in the afternoon the asphalt was soft at the edges and the air above it shook, and the cicadas in every tree along the bank had got so loud it was a pressure more than a sound, a weight on the inside of the ears that went all the way down into the teeth." },
+      { ifBefore: '9/1', then: [ // Dec 13 2026 (Kat's answers) (rank 5 can play in September or later)
+        { n: "August sat on the river road like a hand. By two in the afternoon the asphalt was soft at the edges and the air above it shook, and the cicadas in every tree along the bank had got so loud it was a pressure more than a sound, a weight on the inside of the ears that went all the way down into the teeth." }
+      ], else: [
+        { n: "Summer had hung on along the river road long past its welcome. By two in the afternoon the asphalt was still soft at the edges and the air above it shook, and the last cicadas in the trees along the bank were going at it like something somebody had left on." }
+      ] },
       { ifEvent: 'eqx-hunted', then: [
         { n: "Junpei walked her down. He was doing his rounds anyway, he said, which was true: he did them twice a day now, the whole river side, with a towel round his neck and a frog-covered notebook full of a grid of names and house numbers, ticking each one as he passed, and he'd stopped making jokes about it some time in the last week without anybody seeing him stop." },
         { n: "He stopped at Mrs. Oka's gate like it was a wall." },
@@ -674,7 +686,7 @@
           { n: "She didn't sound angry. She said it to the plums, mildly, the way you'd mention that it might rain." },
           { s: 'mrsoka', f: 'neutral', t: "Somebody who loves you all very much, I expect. People do strange things for love." },
           { choose: [
-            { t: "It was Shinjiro.", notes: 1, flag: 'eqx-oka-told-shinji', then: [
+            { t: "It was Shinjiro.", when: { ifCount: { of: ['dead.shinjiro'], max: 0 } }, notes: 1, flag: 'eqx-oka-told-shinji', then: [ // Dec 13 2026 (Kat's answers) (he cooks, present tense: only while Shinjiro lives)
               { s: 'mrsoka', f: 'happy', t: "The boy with the coat. Of course it was. He cooks, doesn't he." },
               { s: 'mrsoka', f: 'neutral', t: "Cooks are jealous of each other, child. It's a terrible thing. I'll send him a box of his own, so he knows there are no hard feelings." },
               { n: "She smiled at the plum in her fingers. Solar's stomach went over, once, slowly, and she didn't know why, and she wished, very much, that she could take the name back out of the hot air between them and put it in her pocket." }
@@ -798,7 +810,11 @@
       { n: "The kitchen was warm and close and smelled the way it always smelled, sugar and steamed rice, and under them the cupboard. The tin on the counter was full. On the shelf above the stove, the splinter in the old wood had been sanded smooth." },
       { n: "Mrs. Oka set out cups. Five, then, after looking at the number for a moment, three more, and then she put the three back." },
       { ifEvent: 'eqx-1122', then: [
-        { s: 'mrsoka', f: 'sad', t: "And your mothers, child. How are they? How are their hands? I sent soup, you know. Up to the big house. For the cold." },
+        { ifAfter: '12/1', then: [ // Dec 13 2026 (Kat's answers) (the mothers are in the Tatsumi ward until 12/1)
+          { s: 'mrsoka', f: 'sad', t: "And your mothers, child. How are they? How are their hands? I sent soup, you know. Up to the big house. For the cold." }
+        ], else: [
+          { s: 'mrsoka', f: 'sad', t: "And your mothers, child. How are they? How are their hands? I sent soup, you know. To the hospital. For the cold." }
+        ] },
         { s: 'mrsoka', f: 'neutral', t: "Somebody poured it away. At the bottom of the steps. I saw." },
         { s: 'mrsoka', f: 'happy', t: "Never mind. Never mind. People do strange things when they're frightened. I'll send more." }
       ], else: [
@@ -1092,7 +1108,11 @@
         { choose: [
           { t: "Sir. Walk back up the hill with me. It's getting dark.", notes: 2, flag: 'eqx-oka-edogawa-asked', then: [
             { s: 'edogawa', f: 'neutral', t: "Ehehe. Next week, Solar-kun. Next week. She hasn't got to the end." },
-            { s: 'edogawa', f: 'neutral', t: "A student asked me not to come at all, you know. The other week. It was the nicest thing a student has ever said to me. I came anyway. It's only tea." },
+            { ifFlag: 'eqx-edogawa-warned', then: [ // Dec 13 2026 (Kat's answers) (only true if Solar warned him on 11/10)
+              { s: 'edogawa', f: 'neutral', t: "A student asked me not to come at all, you know. The other week. It was the nicest thing a student has ever said to me. I came anyway. It's only tea." }
+            ], else: [
+              { s: 'edogawa', f: 'neutral', t: "You're very kind. Everybody's very kind. It's only tea." }
+            ] },
             { n: "He lifted the cup to her, full, in a little salute, the way Nozomi used to lift his bowl, and didn't drink from it." }
           ] },
           { t: "(Watch Mrs. Oka's hands while he talks.)", notes: 2, then: [
@@ -1208,7 +1228,7 @@
         { n: "The lowest bough of the persimmon had its paper on it still, the white zigzag strip, gone limp and gray with the damp. The steam went round it. Under it, on the frost, there was no circle any more. Someone had raked the grass there. Very neatly. In lines." },
         { n: "Upstairs every window was dark. The girls' big room had no curtains now; you could see straight through it to the far wall, bare, the four futons gone. The house had the look of a house that had been told something and was keeping very still about it." }
       ], else: [
-        { n: "Upstairs a window was open, steaming, and the girls were in it, all four of them, with their elbows on the sill and their chins on their fists, watching the garden like a balcony at the theatre. Kazuha waved. Chaewon didn't. Chaewon was looking at the mallet." }
+        { n: "Upstairs a window was open, steaming, and the girls were in it, all four of them, with their elbows on the sill and their chins on their fists, watching the garden like a balcony at the theater. Kazuha waved. Chaewon didn't. Chaewon was looking at the mallet." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] },
       { n: "Mrs. Oka came out of the kitchen with a wooden tub in her arms, steaming, and her sleeves tied back with a cord, and her gloves on, gray wool, wet to the wrist." },
       { s: 'mrsoka', f: 'happy', t: "There she is. There she is, and in time. I said, she'll come today, she'll smell it from the hill. Nobody can stay away from a mochi day. It isn't possible." },
@@ -1313,7 +1333,7 @@
       { s: 'mrsoka', f: 'neutral', t: "Well. Your hands, then. Come and put your hands in. They've been white since the persimmons, haven't they. I saw. You've been scrubbing at them. Your quiet mother's been scrubbing at them. It won't come out that way. It only comes out with time, and warm water, and something that smells nice." }, // Dec 13 2026 (review) (rank 8 can play in December)
       { ifEvent: 'eqx-forget-the-year', then: [
         { ifChoice: { 'asks.solar.christmas': 'yes' }, then: [
-          { s: 'mrsoka', f: 'happy', t: "And you've told them about Christmas? All of them? Every place. I've laid every place already, I couldn't wait. Forty. I counted twice." }
+          { s: 'mrsoka', f: 'happy', t: "And you've told them about Christmas? All of them? Every place. I've laid every place already, I couldn't wait. Every one of you. I counted twice." } // Dec 13 2026 (Kat's answers) (head count loosened; it varies by path)
         ], else: [
           { ifChoice: { 'asks.solar.christmas': 'choose' }, then: [
             { s: 'mrsoka', f: 'neutral', t: "I've laid the places anyway. For Christmas. For whoever decides. We'll see who decides. That's what you said, isn't it? We'll see." }
@@ -1431,14 +1451,14 @@
       ] },
       { n: "Taejoon was in the yard when she came down, smoking at the back fence, the way he did after midnight when Miseon finally slept. He looked at what was in her hands. He didn't ask. He took the lid off the oil drum the fathers used for leaves, and dropped a lit match in after the paper, and held his hand out." },
       { n: "She gave them to him. He dropped them in." },
-      { n: "They didn't catch at first. They lay on the leaves with the fire coming up round them and didn't catch, white and soft and perfect, for a long time, longer than wool should; and then they went all at once, with a sound like a breath taken in, and burned with a flame that was almost no colour at all." },
+      { n: "They didn't catch at first. They lay on the leaves with the fire coming up round them and didn't catch, white and soft and perfect, for a long time, longer than wool should; and then they went all at once, with a sound like a breath taken in, and burned with a flame that was almost no color at all." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'taesang-strangers', f: 'neutral', t: "...Go to bed, Sol-ah." },
       { n: "She went. He stayed by the drum till it was ash, and then stirred the ash with a stick, and then put the lid back on and stood with his hand flat on it, the way you'd keep a lid on a pot that might boil over, until she couldn't see him from her window any more." }
     ] },
     { place: 'Iwatodai Dorm · Kitchen', time: 'Night', music: 'eerie', title: 'for new year', scene: [
       { bg: 'iwatodaidorm-kitchen-night' },
       { n: "The lacquered box was still on the counter by the kettle. The persimmons. *For New Year. Don't open it before. They want the whole of the dark first.* Nobody had touched it since the day she carried it up; nobody had moved it, even to wipe the counter. People wiped round it." }, // Dec 13 2026 (review) (rank 8 can play in December)
-      { n: "Miseon was at the table with tea, awake, the way she was every night at this hour. She looked at the box when Solar did. She'd looked at it every night, Solar realised. Every night since it came." }, // Dec 13 2026 (review) (rank 8 can be days before the trace)
+      { n: "Miseon was at the table with tea, awake, the way she was every night at this hour. She looked at the box when Solar did. She'd looked at it every night, Solar realized. Every night since it came." }, // Dec 13 2026 (review) (rank 8 can be days before the trace) // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'miyeon-strangers', f: 'neutral', t: "...Open it. Here. Now. With me." },
       { n: "So she did. She untied the red cord. It came undone too easily, as if it had been waiting to. She lifted the lid." },
       { n: "They were all there. Paper, fruit, paper, the way they'd packed them on the veranda, rows and rows, small and dark and furred white. Perfect. Sweet; she could smell it, the dark winter sweetness, honey and smoke. She lifted one out by the stem." },

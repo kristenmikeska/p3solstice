@@ -24,7 +24,7 @@
 
   walk('eqx-walk-akihiko', 'akihiko', { place: 'Iwatodai · The Dorm Street', bg: STREET, scene: [
     { n: "He walked her back from the pier the long way, along the water and up through the streets, on the road side of her, always the road side. When she crossed over to look in a window he crossed too, without seeming to think about it, and was on the road side again by the next lamp." },
-    { s: 'akihiko', f: 'neutral', t: "Habit. Miki used to walk on the kerb like it was a balance beam. Somebody had to be between her and the cars." },
+    { s: 'akihiko', f: 'neutral', t: "Habit. Miki used to walk on the curb like it was a balance beam. Somebody had to be between her and the cars." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "At the corner before the dorm a gate stood open onto a dark garden, and something in the garden said, quite clearly, *Aki.* In a little girl's voice. He didn't break stride. His hand came out and closed round her wrist and he walked her past it at exactly the same speed, and only at the dorm step did he let go." },
     { s: 'akihiko', f: 'serious', t: "...Don't look back at those. You learn that." },
     { choose: [
@@ -208,13 +208,13 @@
 
   // Evening links: the walk plays in the late slot after an evening together, in place of the bedtime line.
   walk('eqx-walk-mitsuru', 'mitsuru', { slot: 'late', time: 'Night', place: 'Iwatodai · The Dorm Street', bg: 'eqx-dorm-street-night', scene: [
-    { n: "The Group's car was waiting at the kerb outside the café, engine running, a driver in the front seat. Mitsuru looked at it, and then sent it away with two fingers, and walked." },
+    { n: "The Group's car was waiting at the curb outside the café, engine running, a driver in the front seat. Mitsuru looked at it, and then sent it away with two fingers, and walked." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'mitsuru', f: 'neutral', t: "I'm driven everywhere. All day. From one room to the next. I'd forgotten that this street goes uphill." },
     { s: 'mitsuru', f: 'serious', t: "Last year I'd never have walked it at this hour. I had a policy. I've revised a great many policies." },
     { n: "Her heels were wrong for the hill and she didn't once say so. Near the top she stopped under a streetlamp that was out, looked up at it, and made a note in her phone, and Solar knew that by the morning it would be fixed, and that it would never be explained." },
     { choose: [
       { t: "(Offer her your arm for the hill.)", then: [
-        { n: "Mitsuru considered the arm with great seriousness. Then she took it, and leaned on it, a little, the last fifty metres, and said nothing at all, which was the warmest thing she knew how to say." },
+        { n: "Mitsuru considered the arm with great seriousness. Then she took it, and leaned on it, a little, the last fifty meters, and said nothing at all, which was the warmest thing she knew how to say." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { bond: { mitsuru: 1 } }
       ] },
       { t: "Which policies?", then: [
@@ -246,7 +246,7 @@
     { phone: [{ from: 'haechan', t: 'where are you' }, { from: 'haechan', t: 'dont answer that actually. just stay where the lights are' }, { from: 'haechan', t: 'im coming' }], contact: 'Haechan' },
     { n: "He was there in nine minutes, which meant he'd run, though he'd stopped running a street away so he could arrive walking. Hood up. Hands in his pockets. He fell in beside her like he'd been there all along." },
     { s: 'haechan', f: 'smirk', t: "I was in the area. I'm always in the area. The area is wherever you are, it's a whole thing, don't worry about it." },
-    { s: 'haechan', f: 'serious', t: "...It's late. It's this year. I don't like you on the street on your own at the end of the night. Humour me." },
+    { s: 'haechan', f: 'serious', t: "...It's late. It's this year. I don't like you on the street on your own at the end of the night. Humor me." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Somewhere behind them, at the bottom of the hill, a voice called his name. His full name, the way nobody in this world called him. He didn't turn round. He didn't even slow. He just took Solar's hand inside his pocket with his own and walked her up the hill." },
     { choose: [
       { t: "(Hold on, and don't look back either.)", then: [

@@ -136,7 +136,7 @@
     { id: 'mitsuru-board', t: 'Mitsuru, are you thinking about work again?', r: [R('mitsuru', 'I am thinking about nothing at all. It’s very difficult.'), R('yukari', 'Her eyebrows are doing the meeting face.'), R('mitsuru', 'Yukari.')] },
     { id: 'fuuka-hear', t: 'Fuuka, can you hear what they’re saying over there?', r: [R('fuuka', 'I’m not using it for that!'), R('fuuka', '…Junpei-kun is losing an argument with a tap.'), R('junpei', 'HOW.')] },
     { id: 'fuuka-smile', t: 'Fuuka, what are you smiling about?', r: [R('fuuka', 'Nothing! It’s only… everyone’s here. All at once. It’s nice.'), R('junpei', '…Yeah. It is.')] },
-    { id: 'aigis-water', t: 'Aigis, are you allowed in the water?', r: [R('aigis', 'I am rated for immersion to forty metres.'), R('aigis', 'The sign by the door says no tattoos. It says nothing about me. I have checked twice.'), R('yukari', 'She’s been sitting very still for an hour. I think she’s happy.')] },
+    { id: 'aigis-water', t: 'Aigis, are you allowed in the water?', r: [R('aigis', 'I am rated for immersion to forty meters.'), R('aigis', 'The sign by the door says no tattoos. It says nothing about me. I have checked twice.'), R('yukari', 'She’s been sitting very still for an hour. I think she’s happy.')] }, // Dec 13 2026 (Kat's answers) (American spelling)
     { id: 'aigis-temp', t: 'Aigis, what’s the temperature on our side?', r: [R('aigis', 'Forty-two point six.'), R('akihiko', 'Ha. Forty-four.'), R('aigis', 'Akihiko-san is reading the tap, not the water.')] },
     { id: 'aigis-relax', t: 'Aigis, you can close your eyes, you know.', r: [R('aigis', 'If I close my eyes I will still be watching the door.'), R('aigis', '…I will close one.')] },
     { id: 'rota', t: 'Hanni, did you put the bath on the rota?', r: [R('hanni', 'Tuesday is a bath day now. It’s on the board. In the RED marker, Sol.'), R('hyein', 'Red means mandatory. She made a key.'), R('hanni', 'Everyone needs a key.')] },
@@ -171,7 +171,7 @@
     { id: 'dread-steam', t: 'Does the steam look strange to anyone?', dread: true, r: [R('fuuka', '…Please don’t.'), R('junpei', 'It’s steam, Sol. It’s water that went to college.'), R('yukari', 'Junpei.')] },
     { id: 'dread-door', t: 'Did someone knock on the door just now?', dread: true, r: [R('hyein', 'No. Nobody knocked. Nobody.'), R('hanni', 'It was the drain. It’s an old building. Hyein, it was the drain.')] },
     { id: 'counter', t: 'The woman at the counter knows my name now.', soaks: 8, r: [R('junpei', 'She calls me the loud one.'), R('yukari', 'It’s a fair name.')] },
-    { id: 'regular', t: 'I think I’m a regular here.', soaks: 12, r: [R('haechan', 'You’re here more than the tiles.'), R('hanni', 'She’s got a favourite stool. I’ve seen her defend it.')] },
+    { id: 'regular', t: 'I think I’m a regular here.', soaks: 12, r: [R('haechan', 'You’re here more than the tiles.'), R('hanni', 'She’s got a favorite stool. I’ve seen her defend it.')] }, // Dec 13 2026 (Kat's answers) (American spelling)
     // ── A: the time of year, the weather, the day
     { id: 'sakura-trees', t: 'The cherry trees by the station are going.', m: [4], r: [R('yukari', 'Already? We only just got here.'), R('akihiko', 'Two weeks. Then it’s green.'), R('fuuka', 'We should go before it rains.')] },
     { id: 'gw-rain', t: 'Golden Week, and it poured on our beach day.', m: [5], after: '5/5', r: [R('junpei', 'Best beach day of my life. Right up to three-twenty.'), R('hanni', 'Then nine hours of cards. I won seven.'), R('hyein', 'She cheated at four.')] }, // Dec 13 2026 (review) (the 5/3 beach day was sunny until the downpour)
@@ -184,7 +184,7 @@
     { id: 'xmas', t: 'Christmas is nearly here.', // Dec 13 2026 (review) (plays 12/1-12/20)
       m: [12], before: '12/21', r: [R('junpei', 'And who’s got plans? Huh? HUH? Season Two, people.'), R('yukari', 'Junpei, it’s a bath.')] },
     { id: 'newyear', t: 'Happy New Year, everyone.', m: [1], before: '1/16', r: [R('akihiko', 'Did you write your goals down? I wrote mine down.'), R('junpei', 'Mine says sleep more. I’m crushing it.')] },
-    { id: 'feb-exams', t: 'Exams in a week.', m: [2], r: [R('aigis', 'Seven days, four hours.'), R('junpei', 'Why would you SAY it.')] },
+    { id: 'feb-exams', t: 'Exams in a week.', m: [12], after: '12/5', before: '12/13', r: [R('aigis', 'Seven days, four hours.'), R('junpei', 'Why would you SAY it.')] }, // Dec 13 2026 (Kat's answers) (no February exams: aimed at the year's last finals, 12/13-16; id kept for saves)
     { id: 'march', t: 'It’s almost March.', m: [2, 3], after: '2/20', r: [R('fuuka', '…Don’t. Not yet.'), R('yukari', 'Let’s just sit, okay? Let’s just sit for a bit.')] },
     { id: 'six', t: 'Are we all walking back together?', late: true, r: [R('mitsuru', 'Six of us. Nobody walks alone. That isn’t a suggestion.'), R('junpei', 'Yes, ma’am.')] },
     { id: 'six2', t: 'Who’s counting heads on the way home?', late: true, r: [R('hanni', 'Me. Six or nobody. It’s on the board.'), R('haechan', 'She counts twice. I’ve watched her.')] },
@@ -201,7 +201,7 @@
     { id: 'hc-quiet', B: 'haechan', t: 'It’s so quiet tonight.', r: [R('haechan', 'Yeah.'), R('haechan', '(A long pause. Then a knock on the wall, twice, soft. She knocks back.)')] },
     { id: 'hc-asleep', B: 'haechan', t: 'Don’t fall asleep in there.', r: [R('haechan', 'Too late. I live here now. Bring me snacks.')] },
     { id: 'hc-before', B: 'haechan', t: 'Tell me something from before.', r: [R('haechan', 'Syracuse. February. You went outside with wet hair and it froze. Little icicles. You were so proud.'), R('haechan', '…You told everyone you did it on purpose.')] },
-    { id: 'hc-incheon', B: 'haechan', t: 'Do you miss the bathhouse in Incheon?', r: [R('haechan', 'The one by the market? Green tiles. Your mother made you scrub until you were the colour of a radish.'), R('haechan', '…This one’s quieter. I like the quiet better.')] },
+    { id: 'hc-incheon', B: 'haechan', t: 'Do you miss the bathhouse in Incheon?', r: [R('haechan', 'The one by the market? Green tiles. Your mother made you scrub until you were the color of a radish.'), R('haechan', '…This one’s quieter. I like the quiet better.')] }, // Dec 13 2026 (Kat's answers) (American spelling)
     { id: 'hc-tiles', B: 'haechan', t: 'Count the tiles with me.', r: [R('haechan', 'Already did. Two hundred and eleven on my side. One cracked. I named it.'), R('haechan', 'Junpei.')] },
     { id: 'hc-listen', B: 'haechan', t: 'You’re very quiet over there.', r: [R('haechan', 'I’m listening to you be quiet. You do it in a specific key.')] },
     { id: 'hc-heist', B: 'haechan', t: 'Do you think they can hear us at the counter?', r: [R('haechan', 'She’s ninety and the radio’s on. We could plan a heist.'), R('haechan', '…Do you want to plan a heist? I’ve got time.')] },
@@ -230,7 +230,7 @@
     { id: 'sh-wait', B: 'shinjiro', t: 'Thanks for waiting for me.', r: [R('shinjiro', 'Didn’t.'), R('shinjiro', '…I did. Shut up. Drink your milk after.')] },
     // ── B · Jungwon
     { id: 'jw-watch', B: 'jungwon', t: 'Did you bring your watch?', r: [R('jungwon', 'It’s in the locker. Running. I check it’s running when I come out. Every time.'), R('jungwon', 'It’s always running. I don’t know why I check.')] },
-    { id: 'jw-guest', B: 'jungwon', t: 'What’s the guesthouse like tonight?', r: [R('jungwon', 'Quiet. Jihoon is practising a speech for the claw machine.')] },
+    { id: 'jw-guest', B: 'jungwon', t: 'What’s the guesthouse like tonight?', r: [R('jungwon', 'Quiet. Jihoon is practicing a speech for the claw machine.')] }, // Dec 13 2026 (Kat's answers) (American spelling)
     { id: 'jw-both', B: 'jungwon', t: 'Is it strange, both lives in one town?', r: [R('jungwon', 'Seoul at breakfast. Incheon at dinner. And you in both.'), R('jungwon', '…Strange is the wrong word. Full.')] },
     { id: 'jw-tired', B: 'jungwon', t: 'You sound tired.', r: [R('jungwon', 'I’m always tired. I’m usually better at not sounding like it.'), R('jungwon', 'You make it hard to do the voice.')] },
     { id: 'jw-japanese', B: 'jungwon', t: 'Teach me a word in Japanese.', r: [R('jungwon', 'Atsui. Hot.'), R('jungwon', '…And nobose. When you’ve stayed in too long. Please don’t learn that one tonight.')] },
@@ -250,14 +250,14 @@
   const ASKS = [
     { id: 'pizza', by: 'junpei', q: 'Sol, settle something. Pineapple on pizza. Go.', a: [A2('Yes, obviously.', R('junpei', 'TRAITOR. Yukari, she’s yours now.')), A2('Absolutely not.', R('junpei', 'THANK you. Somebody in this dorm has values.')), A2('(Stay out of it.)', R('junpei', 'Coward! A beautiful coward.'))] },
     { id: 'run', by: 'akihiko', q: 'Solar. A run tomorrow morning. Six. You in?', a: [A2('I’m in.', R('akihiko', 'Good. I’ll knock.')), A2('Six isn’t a time.', R('akihiko', 'Six is the only time.')), A2('(Pretend she didn’t hear.)', R('akihiko', 'I heard you not hear me.'))] },
-    { id: 'rota-much', by: 'hanni', q: 'Sol, be honest. Is my rota too much?', a: [A2('It’s perfect.', R('hanni', 'I KNEW it. I’m putting a star by your name.')), A2('It’s a little much.', R('hanni', '…A little much is my favourite amount.')), A2('(Laugh.)', R('hanni', 'That’s a yes. That’s a yes in a laugh.'))] },
+    { id: 'rota-much', by: 'hanni', q: 'Sol, be honest. Is my rota too much?', a: [A2('It’s perfect.', R('hanni', 'I KNEW it. I’m putting a star by your name.')), A2('It’s a little much.', R('hanni', '…A little much is my favorite amount.')), A2('(Laugh.)', R('hanni', 'That’s a yes. That’s a yes in a laugh.'))] }, // Dec 13 2026 (Kat's answers) (American spelling)
     { id: 'hyein-mad', by: 'hyein', q: 'Sol. Do you think Hanni’s mad at me? About the stool?', a: [A2('She’s never mad at you.', R('hyein', '…She’s a little mad.')), A2('Probably. Say sorry.', R('hyein', 'For WHAT.')), A2('(Look at Hanni.)', R('hanni', 'I’m not mad. I’m disappointed. It’s worse.'))] },
     { id: 'dinner', by: 'yukari', q: 'Solar, dinner after? Hagakure or Wild-Duck?', a: [A2('Hagakure.', R('yukari', 'Good. I’m starving and I’m going to be weird about it.')), A2('Wild-Duck.', R('yukari', 'Ugh. Fine. I’m getting the mystery one and I’m blaming you.'))] },
     { id: 'hum', by: 'fuuka', q: 'Solar, do you hum when the water’s too hot? I think I heard it.', a: [A2('I do not.', R('fuuka', 'You do. Four notes. I like it.')), A2('Only when it’s very hot.', R('fuuka', 'Then it’s very hot. You should get out soon.'))] },
     { id: 'rate-junpei', by: 'haechan', q: 'Sol. Rate Junpei’s singing out of ten. Be fair.', a: [A2('Ten.', R('junpei', 'I LOVE you.'), R('haechan', 'She’s being nice. She does that.')), A2('Three.', R('junpei', 'THREE?'), R('haechan', 'Generous. She’s in a good mood.')), A2('(Say nothing, loudly.)', R('haechan', 'That’s a two.'))] },
     { id: 'rude', by: 'ken', q: 'Solar-san, is it rude to get out first?', a: [A2('Not at all.', R('ken', 'Okay. Then I’m staying anyway. Just so I know.')), A2('Only if you don’t say goodbye.', R('ken', 'Goodbye! Not yet. That was practice.'))] },
     { id: 'towel', by: 'mitsuru', q: 'Solar. What does one do with the little towel?', a: [A2('You put it on your head.', R('mitsuru', '…On the head. Of course. I knew that.')), A2('You fold it and pretend you know.', R('mitsuru', 'That is exactly what I have been doing. I’m glad it’s correct.'))] },
-    { id: 'relax', by: 'aigis', q: 'Solar. Is this what people mean by relaxing?', a: [A2('Yes. Exactly this.', R('aigis', 'Then I am relaxing. I will continue.')), A2('You’re doing it very well.', R('aigis', 'Thank you. I have been practising since the door.'))] },
+    { id: 'relax', by: 'aigis', q: 'Solar. Is this what people mean by relaxing?', a: [A2('Yes. Exactly this.', R('aigis', 'Then I am relaxing. I will continue.')), A2('You’re doing it very well.', R('aigis', 'Thank you. I have been practicing since the door.'))] }, // Dec 13 2026 (Kat's answers) (American spelling)
     { id: 'sea-bath', by: 'yunjin', q: 'Sol. Sea or bath. One, forever.', a: [A2('The sea.', R('yunjin', 'Correct. You can stay.')), A2('The bath.', R('yunjin', '…Get out of my sight. Lovingly.'))] },
     { id: 'eaten', by: 'shinjiro', q: 'Hey. You eaten?', a: [A2('Not yet.', R('shinjiro', 'Then don’t stay in long. Empty stomach, hot water. I’m not carrying you.')), A2('I had a melon bread.', R('shinjiro', 'That isn’t food. I’ll make something.'))] },
     { id: 'jw-time', by: 'jungwon', q: 'Solar, do you know what time it is? I left my watch in the locker.', a: [A2('Almost eight.', R('jungwon', 'Thank you. I’ll pretend I didn’t ask. I’m trying not to know what time it is.')), A2('No idea.', R('jungwon', '…Good. Neither do I. I think that’s the point.'))] },
@@ -324,19 +324,19 @@
     akihiko: ['Solar? It’s me. I came for the cold plunge and got talked into the hot one.', 'That you? I heard the stool. You always pull it in twice.'],
     shinjiro: ['…You’re here late.', 'Hey. It’s me. Don’t shout, the counter lady’s asleep.'],
     jungwon: ['Solar? It’s Jungwon. Good evening. That’s a strange thing to say to a wall.', 'I thought it might be you. You put the bucket down very carefully.'],
-    jihoon: ['Solar. It’s me. Don’t tell anyone I’m here, I’m meant to be brooding at the arcade.', 'Is that you? Say something. If it’s a grandmother I’m apologising in advance.'],
+    jihoon: ['Solar. It’s me. Don’t tell anyone I’m here, I’m meant to be brooding at the arcade.', 'Is that you? Say something. If it’s a grandmother I’m apologizing in advance.'], // Dec 13 2026 (Kat's answers) (American spelling)
     minji: ['Sol? Over here. In the corner. The steam’s so thick I can’t see my own knees.']
   };
   // Heat hints at 85 / 94 (anyone around who'll say it; B: the one).
   const HINTS = {
-    near: ['Sol, you’re all red. Get out before you melt.', 'Your face is the colour of the mural sun. Out.', 'You’ve stopped talking. That’s how it starts. Get out.'],
+    near: ['Sol, you’re all red. Get out before you melt.', 'Your face is the color of the mural sun. Out.', 'You’ve stopped talking. That’s how it starts. Get out.'], // Dec 13 2026 (Kat's answers) (American spelling)
     far: ['You’ve gone quiet over there. You alive?', 'Whoever’s humming. Stop humming and get out.'],
     haechan: ['You’re doing the four notes. Out. I’ll meet you on the bench.', 'Sol. Up. I’m not asking. I’m telling you the water’s forty-four and you can decide.'],
     akihiko: ['That’s fifteen minutes for you. Out. Trust the number.'], shinjiro: ['Out. Now. I mean it.'],
     jungwon: ['Solar, that word I taught you. Nobose. Please get out.'], jihoon: ['If you faint I’m telling everyone it was my voice.'], minji: ['Sol, you’re swaying. Out, out.']
   };
   const INTRO = {
-    A: ['It was a dorm night, which meant the whole lot of them had come down the Strip in a straggling line with towels round their necks and split at the two blue curtains like a school at a fork, and the tall tiled wall between the baths stopped a good metre short of the ceiling, which nobody in the history of the building had ever been able to resist.',
+    A: ['It was a dorm night, which meant the whole lot of them had come down the Strip in a straggling line with towels round their necks and split at the two blue curtains like a school at a fork, and the tall tiled wall between the baths stopped a good meter short of the ceiling, which nobody in the history of the building had ever been able to resist.', // Dec 13 2026 (Kat's answers) (American spelling)
       'The bathhouse was busy for a weeknight, and most of the busy was them. Her side had the mural’s sea; the other side, by universal agreement, had the better half of the mountain, and the wall between stopped short of the ceiling, so the steam went over it, and so did everything else.',
       'Somebody had decided it was a bath night and nobody had argued, so here they were, on the low stools at the taps in a row like birds on a wire, and then in the water to the chin, and through the wall, from the men’s side, the unmistakable sound of Junpei being Junpei at volume.'],
     Arain: ['Rain on the bathhouse roof, the whole Strip running with it, and inside it was so warm the windows wept, and the dorm had come down in a herd under three umbrellas and filled both sides of the wall like they owned the building.'],
@@ -771,7 +771,7 @@
         if (x.log.length > 60) x.log = x.log.slice(-60);
         g.save();
         const H = { zone: 'Just <span>right</span>', over: 'A little <span>long</span>', quick: 'A quick <span>soak</span>', dizzy: 'Too <span>long</span>' };
-        const T = { zone: 'Pink to the ears and loose in every joint.', over: 'Woozy on the step for a minute. Worth it.', quick: 'Warm enough. She didn’t really stay.', dizzy: P.red ? 'The steam went the wrong colour, and then it didn’t.' : 'She stood up too fast and the mural tipped.' };
+        const T = { zone: 'Pink to the ears and loose in every joint.', over: 'Woozy on the step for a minute. Worth it.', quick: 'Warm enough. She didn’t really stay.', dizzy: P.red ? 'The steam went the wrong color, and then it didn’t.' : 'She stood up too fast and the mural tipped.' }; // Dec 13 2026 (Kat's answers) (American spelling)
         $('.end h3').innerHTML = H[out]; $('.end p').textContent = T[out];
         $('.end ul').innerHTML = rows.map(([a, b]) => `<li>${esc(a)} <b>${esc(b)}</b></li>`).join('');
         $('.end').classList.add('on');

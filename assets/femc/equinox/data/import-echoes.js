@@ -135,7 +135,7 @@
     [['minji', 'i looked at the thread again. the gold one. after the cut'], ['minji', "it goes up out of the top of every frame. i thought i was seeing things. i'm a film person. i don't see things, i check things"], ['minji', "it's real. i checked. i don't know what to do with that"]],
     [["you don't have to do anything with it", 'minji', 3, [['minji', 'i know. i want to, though. i want to frame it']]],
      ['it got me here', 'minji', 3, [['minji', '...okay. then i love it. weird gold thread. thank you']]]]);
-  text('eqie-rm-1105', 'minji', '11/5', RM,
+  text('eqie-rm-1105', 'minji', '11/8', RM, // Dec 13 2026 (Kat's answers) (11/5 is the Kyoto trip; id kept for saves)
     [['minji', "i shot the dorm window tonight. the light in your room"], ['minji', "same angle as the alpha phi stairs. the window at the top. i didn't plan it"], ['minji', "i think my hands have a shot list i don't know about"]],
     [['send it', 'minji', 2, [['minji', "no. it's mine. you can have the next one"]]],
      ["i'll wave next time", 'minji', 3, [['minji', 'please do. i want one where you know']]]]);
@@ -249,8 +249,8 @@
     [["it hasn't", 'jungwon', 3, [['jungwon', 'Thank you. I needed someone else to say it.']]],
      ["you're allowed to be a schoolboy", 'jungwon', 2, [['jungwon', 'I am a schoolboy. That is the problem.']]]]);
   text('eqie-sj-0125', 'jungwon', '1/25', SJ,
-    [['jungwon', 'In Incheon I said near and meant across the water.'], ['jungwon', "Here I mean the room next door. It's much harder. You can hear everything."]],
-    [['what can you hear', 'jungwon', 3, [['jungwon', "You, at two, turning over. Every time."], ['jungwon', "It's the best sound in the building."]]],
+    [['jungwon', 'In Incheon I said near and meant across the water.'], ['jungwon', "Here I mean down the river street and up the hill. Ten minutes. It's much harder. I can almost hear you."]], // Dec 13 2026 (Kat's answers) (he lives at the guesthouse, not next door: distance, not a wall)
+    [['what can you hear', 'jungwon', 3, [['jungwon', "Nothing. That's the hard part. I listen anyway, at two, for you turning over."], ['jungwon', "The guesthouse is very quiet. I've decided it's the hill's fault."]]],
      ["near's good", 'jungwon', 2, [['jungwon', 'Near is very good.']]]]);
 
   /* ── strangers · family (the light left on, the seventh stair) ── */
@@ -271,7 +271,7 @@
   memory('eqie-sf-baduk', SF, '12/1', '12/18', 'evening', 'Iwatodai Dorm · Lounge', LOUNGE, [
     { n: "There was a go board in the lounge cupboard, behind the games nobody played, and she took it out and set the stones in their bowls and sat looking at the empty grid." },
     { n: "Her father had taught her on a board like this, in Incheon, in the evenings, without speaking, moving her hand to the right point and taking it away again. She had been terrible. He had never once let her win, and never once looked like he minded that she lost." },
-    { n: "She put a black stone on the star point, where he always started. Then she sat with her hands in her lap the way he did, and waited for the other side to answer, and the lounge clock ticked, and after a while it felt like a game anyway." }
+    { n: "She put a black stone on the star point, where he always started. Then she sat with her hands in her lap the way he did, and waited for the other side to answer; and the lounge door opened, and Taejoon came in in his slippers, and looked at the board, and sat down opposite her without a word, and put a white stone down exactly where it would hurt most. She was still terrible. He still didn't let her win, and still didn't look like he minded that she lost." } // Dec 13 2026 (Kat's answers) (he lives in the dorm from 10/26: he sits down opposite)
   ]);
   text('eqie-sf-0219', 'leehouse', '2/19', SF,
     [['miyeon-strangers', 'Your father found the seventh stair here.'], ['miyeon-strangers', "There isn't one. The dorm is concrete. He has decided it's the one by the vending machine and steps over it."], ['taesang-strangers', '.']],
@@ -297,8 +297,9 @@
     [['kim-dad', 'At home, Nana slept by your door.'], ['kim-dad', "Every night. On the side that isn't yours."], ['kim-mom', 'He has never once in his life been told which side is whose. He just knows.']], // Dec 13 2026 (review) (Nana stayed home in Hanlim; the Kims are at the boarding house)
     [['he always knew', 'parents-hoax', 3, [['kim-dad', 'Yes.']]],
      ['(Send a photo of Koromaru.)', 'parents-hoax', 2, [['kim-mom', 'Oh, a friend for him.'], ['kim-dad', 'Nana will be jealous. Good. It builds character.']]]]);
-  memory('eqie-h-tteokguk', HOX, '12/26', '1/8', 'early', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen', [
-    { n: "On the first morning of the new year she stood in the dorm kitchen trying to remember how many slices of rice cake went into a bowl, and couldn't, and realised she'd never had to." },
+  memory('eqie-h-tteokguk', HOX, '1/1', '1/8', 'early', // Dec 13 2026 (Kat's answers) (not before the new year)
+    'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen', [
+    { n: "In the first week of the new year she stood in the dorm kitchen trying to remember how many slices of rice cake went into a bowl, and couldn't, and realized she'd never had to." }, // Dec 13 2026 (Kat's answers) (American spelling) · (the first week: the window opens 1/1)
     { n: "Tteokguk at home in Hanlim. Her mother's, on New Year's morning, the soup clear and the rice cakes cut on the diagonal like coins, and her mother telling her, every year, that you weren't a year older until you'd finished the bowl. She'd eaten it slowly on purpose." },
     { n: "She made it anyway, badly, too many slices. She ate the whole bowl. It didn't taste right. She was a year older, and it counted." }
   ]);
@@ -341,7 +342,7 @@
     [['we can find one', 'jihoon', 3, [['jihoon', "...don't say things like that. i'm weak"]]],
      ['you miss sneaking around', 'jihoon', 2, [['jihoon', 'i miss YOU sneaking around. you were so bad at it']]]]);
   text('eqie-hh-1229', 'jihoon', '12/29', HH,
-    [['jihoon', "i still have the wristband from the party. the december one"], ['jihoon', "it's disgusting. it's gone grey. i can't throw it out"], ['jihoon', "that's all. that's the text"]],
+    [['jihoon', "i still have the wristband from the party. the december one"], ['jihoon', "it's disgusting. it's gone gray. i can't throw it out"], ['jihoon', "that's all. that's the text"]], // Dec 13 2026 (Kat's answers) (American spelling)
     [["don't throw it out", 'jihoon', 3, [['jihoon', "i wasn't going to. i was asking permission to be gross"]]],
      ['i kept mine too', 'jihoon', 3, [['jihoon', 'YOU DID NOT'], ['jihoon', '...you did. okay. okay']]]]);
 
@@ -353,7 +354,7 @@
      ['thank you', 'jungwon', 2, [['jungwon', "You don't need to thank me for a light switch."], ['jungwon', 'You can, though.']]]]);
   memory('eqie-hc-ledger', HC, '6/7', '6/25', 'evening', 'Kirijo Guesthouse · Common Room', 'kirijo-guesthouse-night', [
     { n: "Jungwon had a notebook open on the guesthouse table, ruled into columns, and she knew the columns before she knew she knew them: motion, seconded, for, against, carried." },
-    { s: 'jungwon', f: 'neutral', t: "It's the house meeting. Hanni wanted minutes. I said I'd keep them." },
+    { s: 'jungwon', f: 'neutral', t: "It's the house meeting. Jihoon wanted minutes. I said I'd keep them." }, // Dec 13 2026 (Kat's answers) (Hanni lives at the dorm)
     { n: "In Hanlim, in the council room, the ledger had been the only thing that kept them honest the week of the hearing. Every vote in his handwriting. Sixty-one, at the end, in ink, underlined twice." },
     { s: 'jungwon', f: 'neutral', t: "...Motion to buy more barley tea. You can second it." },
     { n: "She seconded it. He wrote it down. *Carried.*" }
@@ -451,7 +452,7 @@
     { s: 'mitsuru', f: 'neutral', t: "I am. I don't intend to stop." },
     { n: "Neither of them let go until the stairs. She let them." }
   ], { noFlags: ['dead.junpei'] });
-  text('eqie-se-1003', 'junpei', '10/3', SE,
+  text('eqie-se-1003', 'junpei', '10/6', SE, // Dec 13 2026 (Kat's answers) (six months from the 4/6 holding-on; id kept for saves)
     [['junpei', 'six months today since everyone held on at once'], ['junpei', "yes it's in my calendar. yes i'm sentimental. yuka-tan already roasted me"], ['junpei', 'i also have the date the room was first vacuumed. no further questions']],
     [["i'm glad you're sentimental", 'junpei', 2, [['junpei', 'SEE. somebody gets it']]],
      [null]],
@@ -531,7 +532,7 @@
     [['tell him good boy', 'parents-hoax', 3, [['kim-mom', 'We will, when we are home. He will agree.']]], // Dec 13 2026 (review) (Nana is at home)
      ["that was jihoon's hole", 'parents-hoax', 2, [['kim-dad', "It was everyone's hole. Nobody will admit to it."]]]]);
   // Stay
-  text('eqie-st-0811', 'junpei', '8/11', STY,
+  text('eqie-st-0811', 'junpei', '8/14', STY, // Dec 13 2026 (Kat's answers) (8/11 is the Incheon trip; id kept for saves)
     [['junpei', "remember april fool's. the salt in the sugar bowl"], ['junpei', "i had a whole speech. i still have the speech. i never got to the end"], ['junpei', 'can i finish the speech. like. at dinner. for closure']],
     [['finish the speech', 'junpei', 3, [['junpei', "THANK you. it's eleven minutes. i've added material"]]],
      ['no salt this time', 'junpei', 2, [['junpei', "no promises. the salt is part of the speech"]]]],
@@ -561,7 +562,7 @@
     [['good boy', 'ken-koromaru', 3, [['ken', 'I will pass it on. He will pretend not to care.']]],
      ["you weren't to know", 'ken-koromaru', 2, [['ken', 'He knew. I am still a little jealous.']]]]);
   memory('eqie-t-kitchen', TRU, '1/8', '1/26', 'early', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen', [
-    { n: "Breakfast in the dorm kitchen, everybody at once, Junpei burning toast, Fuuka apologising to the kettle, and for a moment the noise was another kitchen's noise." },
+    { n: "Breakfast in the dorm kitchen, everybody at once, Junpei burning toast, Fuuka apologizing to the kettle, and for a moment the noise was another kitchen's noise." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "The Lee house kitchen in Incheon, one morning of the three days at the end. One day in each world, a whole morning with everybody in it, every one of them talking over every other one. She'd known, standing in that doorway, that it was goodbye, and they hadn't, and she'd let them not know." },
     { n: "Somebody handed her a plate. She took it, and sat down, and stayed in this kitchen on purpose, the whole breakfast, all of it, until the last person had gone to class." }
   ]);

@@ -135,7 +135,7 @@
         { t: "it's a little bit of a big deal", link: 'yukari', notes: 2, then: [{ from: 'yukari', t: 'shut up. 7:40' }] }
       ] },
       { id: 'eq-0421-fuuka', thread: 'fuuka', date: '4/21', msgs: [
-        { from: 'fuuka', t: "I made a list of everyone's allergies. Fourteen people." },
+        { from: 'fuuka', t: "I made a list of everyone's allergies. The whole house." }, // Dec 13 2026 (Kat's answers) (head count loosened)
         { from: 'fuuka', t: "Junpei put 'homework'." }
       ], reply: [
         { t: "he's not wrong", link: 'fuuka-chenle', notes: 1, then: [{ from: 'fuuka', t: "I've written it down. In pencil." }] },
@@ -312,7 +312,7 @@
         { from: 'shinjiro', t: 'who moved the pan' },
         { from: 'shinjiro', t: 'the good one. who moved it' }
       ], reply: [
-        { t: 'aigis organised the kitchen', link: 'shinjiro', notes: 2, then: [{ from: 'shinjiro', t: 'by WHAT' }, { from: 'shinjiro', t: 'found it. by weight. unbelievable' }] },
+        { t: 'aigis organized the kitchen', link: 'shinjiro', notes: 2, then: [{ from: 'shinjiro', t: 'by WHAT' }, { from: 'shinjiro', t: 'found it. by weight. unbelievable' }] }, // Dec 13 2026 (Kat's answers) (American spelling)
         { t: 'it missed you', link: 'shinjiro', notes: 2, then: [{ from: 'shinjiro', t: "it's a pan" }, { from: 'shinjiro', t: '...it was in the wrong drawer for two months. yeah' }] }
       ] },
 
@@ -616,7 +616,7 @@
         { from: 'jaehyun', t: 'He bought the most expensive bicycle in Iwatodai.' },
         { from: 'jaesang-runners', t: 'It was practical and well made.' }
       ], reply: [
-        { t: 'what colour', link: 'parents-runners', notes: 1, then: [{ from: 'solji-runners', t: 'navy. he said "a sensible navy"' }] },
+        { t: 'what color', link: 'parents-runners', notes: 1, then: [{ from: 'solji-runners', t: 'navy. he said "a sensible navy"' }] }, // Dec 13 2026 (Kat's answers) (American spelling)
         { t: 'dad, can i ride it', link: 'parents-runners', notes: 2, then: [{ from: 'jaesang-runners', t: 'Wear a helmet.' }, { from: 'jaesang-runners', t: 'Yes.' }] }
       ] },
       { id: 'eq-0904-kims', thread: 'kims', date: '9/4', events: ['eqx-table-op'], msgs: [
@@ -652,7 +652,7 @@
       { id: 'eq-0921-kims', thread: 'kims', date: '9/21', events: ['eqx-table-op'], msgs: [
         { from: 'kim-mom', t: 'Mrs. Oka is teaching us to fold songpyeon tomorrow. All three of us.' },
         { from: 'kim-mom', t: 'Your other mothers are very good at it. I am also very good at it.' },
-        { from: 'kim-dad', t: 'She has been practising on dumplings since Sunday.' }
+        { from: 'kim-dad', t: 'She has been practicing on dumplings since Sunday.' } // Dec 13 2026 (Kat's answers) (American spelling)
       ], reply: [
         { t: "you'll be the best one", link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: 'Obviously.' }] },
         { t: 'dad stop telling on her', link: 'parents-hoax', notes: 1, then: [{ from: 'kim-dad', t: 'Someone has to.' }] }
@@ -908,7 +908,7 @@
       ] },
       { id: 'eq-1231-dorm', thread: 'dorm', date: '12/31', slot: 'evening', noFlag: 'dead.shinjiro', msgs: [
         { from: 'junpei', t: 'toshikoshi soba at 11!!!' },
-        { from: 'shinjiro', t: "40 bowls. nobody's late" },
+        { from: 'shinjiro', t: "bowls for everyone. nobody's late" }, // Dec 13 2026 (Kat's answers) (head count loosened)
         { from: 'junpei', t: 'yes chef' }
       ], reply: [
         { t: "i'll set the table", then: [{ from: 'shinjiro', t: 'chopsticks this time. not forks. looking at you hyuck' }] },
@@ -1156,7 +1156,7 @@
         close
       ] },
       { id: 'eq-0115-jaehyun', thread: 'jaehyun', date: '1/15', slot: 'early', events: ['eqx-sd-cram'], msgs: [
-        { from: 'jaehyun', t: "Six of us walked Hirano to the test centre. Mitsuru's rule. He thinks we're insane." },
+        { from: 'jaehyun', t: "Six of us walked Hirano to the test center. Mitsuru's rule. He thinks we're insane." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { from: 'jaehyun', t: 'He said B at the gate. To himself. For luck.' }
       ], reply: [
         { t: 'tell him good luck from me', link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: 'I did. He asked who you were. I said a friend who knows when to say B.' }] },

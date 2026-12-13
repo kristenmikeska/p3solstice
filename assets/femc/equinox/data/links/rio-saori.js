@@ -45,7 +45,7 @@
           hint: 'After school on Tuesday, Thursday and Saturday, by the tennis courts: one of them playing, one of them reading.' },
   summerHome: { area: 'port', spot: 'Seaside Park', slot: 'after', days: [2, 4, 6],
           hint: 'Over the summer break, at Seaside Park on Tuesday, Thursday and Saturday afternoons: one running the sea wall, one reading in the shade.' },
-  approach: "On the far tennis court one girl is serving into an empty box, hard, and glaring at every ball that clips the tape, and on the bench outside the fence another girl is reading a book with a cracked cloth spine and flinching, very slightly, at every serve.",
+  approach: "On the far tennis court Rio is serving into an empty box, hard, and glaring at every ball that clips the tape, and on the bench outside the fence Saori is reading a book with a cracked cloth spine and flinching, very slightly, at every serve.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '4/13', title: '1: the only two', place: 'Gekkoukan High · Tennis Courts', time: 'After School', music: 'tender', scene: [
       { bg: 'gekkoukan-tennis-courts' },
@@ -203,12 +203,12 @@
       { s: 'rio', f: 'serious', t: "Show her." },
       { n: "Saori opened the gray notebook. Tucked inside the back cover, in a clear plastic sleeve, the kind you'd keep a certificate in, was a photograph. Small, square, black and white, with a white border gone the color of tea, and a number written on the back in blue-black ink, a street name, a date. *August, 1958.*" },
       { s: 'saori', f: 'neutral', t: "I'm sorry. I took it out of the album. Ms. Ozawa doesn't know. I'll put it back. I'll put it back tomorrow. I just wanted you to see it in daylight." },
-      { n: "It was the river street. Solar knew it at once, the way you know a face. The same bend in the road. The same low wall. The houses older and fewer and the river wider, no embankment yet, just a bank of reeds. And the house, the boarding house, two storeys, wooden, its upstairs windows in a row, exactly the same, as if it had been built from this photograph instead of the other way round." },
+      { n: "It was the river street. Solar knew it at once, the way you know a face. The same bend in the road. The same low wall. The houses older and fewer and the river wider, no embankment yet, just a bank of reeds. And the house, the boarding house, two stories, wooden, its upstairs windows in a row, exactly the same, as if it had been built from this photograph instead of the other way round." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "The persimmon tree stood over the wall. Not smaller. Not a sapling. The same tree, with the same crook in its main branch, the same height. Beside it, by the wall, the well, round, low, capped with its heavy stone lid." },
       { n: "And at the gate, a woman." },
       { n: "She was standing exactly where the gate was, with her hands folded in front of her apron, the way you'd stand to see someone off. Her face was a blur. Not a scratch on the print, not damage; the photograph was sharp everywhere else, every reed, every roof tile. Her face alone was soft and smeared sideways, the way a face goes in an old photograph when someone moves during the exposure. Turns their head. Looks round at the camera, too fast." },
       { n: "Her hands weren't blurred. Folded on the apron, in the middle of the picture, perfectly sharp. White. Gloved." },
-      // CG: eqx-1958 — an old square black-and-white photograph in a plastic sleeve, held in a schoolgirl's fingers: a riverside street in 1958, a two-storey wooden house, a persimmon tree and a capped stone well, and at the gate a woman in an apron whose face is a sideways blur while her folded white-gloved hands are perfectly sharp.
+      // CG: eqx-1958 — an old square black-and-white photograph in a plastic sleeve, held in a schoolgirl's fingers: a riverside street in 1958, a two-story wooden house, a persimmon tree and a capped stone well, and at the gate a woman in an apron whose face is a sideways blur while her folded white-gloved hands are perfectly sharp. // Dec 13 2026 (Kat's answers) (American spelling)
       { cg: 'eqx-1958' },
       { s: 'rio', f: 'neutral', t: "Lots of people wore gloves in 1958." },
       { s: 'saori', f: 'serious', t: "In August?" },

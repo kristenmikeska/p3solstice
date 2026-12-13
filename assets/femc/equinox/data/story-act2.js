@@ -16,7 +16,7 @@
     { bg: 'hospital-room', music: 'tender' },
     { n: "They let him out on a Saturday, which Akihiko said was the hospital's idea of a joke, because Saturdays were when the ward was short-staffed and the doctor who signed things was the one who signed things fastest, and it had taken eleven weeks of physical therapy and one standing argument with a woman in a cat lanyard to get there, and in the end it took four minutes and a pen." },
     { n: "Solar came because Akihiko had asked her to on Thursday, offhand, at the sink, with his back to her, as if he were asking her to pass the salt. Ken came because nobody could have stopped him. He'd been up since five. He was wearing a shirt with a collar." },
-    { n: "Shinjiro was sitting on the edge of the bed in his own clothes for the first time since February, the long coat over the back of the chair, a paper bag of his things between his boots, and he looked smaller in them than he'd looked in the hospital shirt, which made no sense, and which Solar didn't say. His right hand was in his lap. He was opening and closing it, slowly, the way he'd been doing every day since April, a lump of green putty that wasn't there anymore." },
+    { n: "Shinjiro was sitting on the edge of the bed in his own clothes for the first time in months, the long coat over the back of the chair, a paper bag of his things between his boots, and he looked smaller in them than he'd looked in the hospital shirt, which made no sense, and which Solar didn't say. His right hand was in his lap. He was opening and closing it, slowly, the way he'd been doing every day since April, a lump of green putty that wasn't there anymore." }, // Dec 13 2026 (Kat's answers) (in hospital since October, not February: loosened)
     { s: 'shinjiro', f: 'neutral', t: "...Three of you. For a bag." },
     { s: 'ken', f: 'happy', t: "It's a big bag." },
     { s: 'shinjiro', f: 'neutral', t: "It's a small bag, Ken." },
@@ -67,7 +67,7 @@
     { s: 'mitsuru', f: 'neutral', t: "You'll be weak on that side for a long time. The doctors say a year. I'd like you on the rope by the next full moon anyway. If you'd like that." },
     { s: 'shinjiro', f: 'neutral', t: "...You asking?" },
     { s: 'mitsuru', f: 'neutral', t: "I'm telling you it's here." },
-    { n: "He picked it up with his left hand. He looked at it for a long time. Then he put it in his coat pocket, the same pocket as the folded goal sheet, and Solar, in the doorway, realised she'd been holding her breath, and that Akihiko beside her had been holding his, and that neither of them had noticed the other doing it." },
+    { n: "He picked it up with his left hand. He looked at it for a long time. Then he put it in his coat pocket, the same pocket as the folded goal sheet, and Solar, in the doorway, realized she'd been holding her breath, and that Akihiko beside her had been holding his, and that neither of them had noticed the other doing it." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { flag: 'eqx-shinjiro-back' },
     { join: 'shinjiro' }
   ] },
@@ -165,7 +165,7 @@
         { s: 'aigis', f: 'neutral', t: "It is warm. It was a door. It was warm the way a door is warm when the room behind it is lived in." }
       ] }
     ] },
-    { n: "They went up early. Nobody said why. Yunjin was still on the lip of the well when they came out into the red, sitting exactly where they'd left her, and she looked at the three of them coming up the rope one after another, and at their faces, and she didn't ask anything either. She took Solar's wrist when she came up, the way Hanni did, and held it, and turned it over, and looked at the inside of it as if checking for salt." },
+    { n: "They went up early. Nobody said why. Yunjin was still on the lip of the well when they came out into the red, sitting exactly where they'd left her, and she looked at the four of them coming up the rope one after another, and at their faces, and she didn't ask anything either. She took Solar's wrist when she came up, the way Hanni did, and held it, and turned it over, and looked at the inside of it as if checking for salt." }, // Dec 13 2026 (Kat's answers) (four went down: Haechan, Jungwon, Aigis and Solar)
     { s: 'yunjin', f: 'sad', t: "...Was it low tide?" },
     { s: 'solar', f: 'sad', t: "Yeah." },
     { n: "Yunjin nodded, slowly, as if that settled something. She didn't let go of her wrist all the way back across the courtyard, and in the morning, Solar found her asleep on the lounge couch with the lights off and the tide table from the ferry office open on her chest." }
@@ -340,7 +340,7 @@
     { bg: 'iwatodaidorm-livingroom-night-summer', music: 'badfeeling' },
     { n: "The moon came up red." },
     { n: "Not in the red hour. At eight in the evening, over the bay, an ordinary Saturday in June with the rain cleared off for once and the whole sky washed and soft, and the full moon came up out of the sea the color of a bitten lip, and a bite was out of the bottom of it. Fuuka had the newspaper. A partial eclipse, it said. Visible across Japan, weather permitting. Nothing to be concerned about." },
-    { n: "Everybody on the dorm roof was concerned about it. They stood along the rail in a row, eighteen people and a dog, and watched the shadow of the earth eat into the bottom of the moon, slowly, the way the tide comes in over the flats, and Yunjin, at the end of the row, had the tide table from the ferry office in her hands and wasn't looking at it." },
+    { n: "Everybody on the dorm roof was concerned about it. They stood along the rail in a row, the whole house and a dog, and watched the shadow of the earth eat into the bottom of the moon, slowly, the way the tide comes in over the flats, and Yunjin, at the end of the row, had the tide table from the ferry office in her hands and wasn't looking at it." }, // Dec 13 2026 (Kat's answers) (head count loosened)
     { s: 'yunjin', f: 'neutral', t: "Low tide's at twelve-oh-six. Here. I checked twice." },
     { s: 'yunjin', f: 'serious', t: "Fuuka says the well smells like the sea. Since Wednesday. Mud and salt and diesel. So if it's what I think it is. If it's home." },
     { n: "She didn't finish. She folded the tide table in half, and in half again, and held it out to Solar, small and square, without looking at her." },
@@ -472,7 +472,8 @@
     { n: "Fuuka heard them while the four of them were still on the rope." },
     { n: "Four heartbeats. New ones. In the middle of town, in the red, where there should have been nothing but coffins, four people standing up and moving, fast, together, all four of them at once, she said, in a pattern, as if they were all one thing with four hearts. And then, in a voice none of them had ever heard her use, small and amazed." },
     { s: 'fuuka', f: 'surprised', t: "*...They're dancing.*" },
-    { n: "Mitsuru sent the ones who were already wet. Solar, Haechan, and Yunjin, who wouldn't have stayed behind for anything and who Mitsuru, looking at her face, didn't try to make. They ran down the hill in the red with the mud still on them, past the station, across the plaza, and in through the doors of Paulownia Mall, which were open, which were never open, which stood wide in the red as if somebody had been expected." },
+    // Dec 13 2026 (Kat's answers) (Yunjin waited on the lip, so only Solar and Haechan are wet and muddy)
+    { n: "Mitsuru sent the ones who were already out. Solar and Haechan, still wet from the rope, and Yunjin, who'd sat on the lip the whole night and wouldn't have stayed behind for anything and who Mitsuru, looking at her face, didn't try to make. They ran down the hill in the red, two of them with the mud still on them, past the station, across the plaza, and in through the doors of Paulownia Mall, which were open, which were never open, which stood wide in the red as if somebody had been expected." },
     { n: "The atrium was lit from above. The glass roof full of red moon, the fountain still in its basin, every shop shuttered, the escalators stopped, the coffins of the late cleaners standing upright by their carts. And in the middle of the polished floor, where on Sundays there was sometimes a man with a balloon stall, there was a stage." },
     { n: "There wasn't. There was floor. But four girls were dancing on it as if it were a stage, as if there were lights on it, and a crowd, and a monitor at their feet giving them the count, and there was nothing, no music, nothing at all, only the squeak of their shoes on the tiles and their breath going in and out together and the sound, very faint, of four people counting under their breath in three languages." },
     // CG: eqx-stage — four young women dancing in perfect unison on the empty polished floor of a shuttered shopping mall atrium at midnight, lit red from a glass roof, in mismatched clothes from different places, a still fountain behind them, three small figures watching from the doors.
@@ -509,9 +510,11 @@
     { s: 'yunjin', f: 'neutral', t: "You're supposed to be on my left. I don't— I don't know why I said that." },
     { n: "She didn't know. Solar could see that she didn't. And for one second, less, the red atrium went bright, white-bright, stage-bright, the flat hard glare of real lights, and there was a sound under everything like a crowd a long way off, and Solar was standing on Yunjin's left in matching clothes, and then she wasn't, and it was the red, and the dead fountain, and her own muddy shoes." },
     { n: "Nobody else saw it. Haechan had his hand on her back, very lightly, between her shoulder blades, as if he'd felt her sway." },
+    { n: "Over the top of the pile Kazuha found her, and Solar watched her know her, all three ways at once, the way you know a face in a crowd before you've decided to look; and Kazuha didn't let go of Yunjin, only smiled at her over Sakura's head, small and tired and certain, the smile of somebody who'd been waiting at a door a long time." }, // Dec 13 2026 (Kat's answers) (a reunion beat in the body: the girls know Solar)
+    { s: 'kazuha', f: 'happy', t: "...Solar. Of course it's you. Of course you got here first." }, // Dec 13 2026 (Kat's answers) (reunion beat)
     { choose: [
       { t: "(Go to them.)", then: [
-        { n: "She went out onto the floor. Chaewon reached out without letting go of Yunjin and pulled her in too, by the sleeve, and said *Solar-ya* into her hair, as if she'd known her all her life, which, standing in a pile in the middle of a dead mall at a quarter past one in the red, in three lives at once, she had." } // Dec 12 2026 (review) (reunion: they know her in every life)
+        { n: "She went out onto the floor. Chaewon reached out without letting go of Yunjin and pulled her in too, by the sleeve, and said *Solar-ya* into her hair, as if she'd known her all her life, which, standing in a pile in the middle of a dead mall with the red not yet run out, in three lives at once, she had." } // Dec 12 2026 (review) (reunion: they know her in every life) · Dec 13 2026 (Kat's answers) (the June red ends just after one)
       ] },
       { t: "Welcome to Iwatodai.", then: [
         { s: 'eunchae', f: 'neutral', t: "...Solar-unnie. Is that where this is? Is this where you went?" }, // Dec 12 2026 (review) (reunion: Eunchae knows her)
@@ -520,7 +523,7 @@
       ] }
     ] },
     { place: 'The Oka Boarding House · Gate', time: 'Early Morning', bg: 'eqx-oka-gate', music: 'eerie' },
-    { n: "Mitsuru assigned them by five. The dorm had no beds. The guesthouse had none either, not anymore, not since May. The Group's building in Tatsumi had forty, aired and empty, and Mitsuru had looked at its address on the list for a long time, Solar saw, and then looked at another one, and then picked up the phone." },
+    { n: "Mitsuru assigned them by five. The dorm had no beds. The guesthouse hadn't four together, not anymore, not since May. The Group's building in Tatsumi had forty, aired and empty, and Mitsuru had looked at its address on the list for a long time, Solar saw, and then looked at another one, and then picked up the phone." }, // Dec 13 2026 (Kat's answers) (later arrivals still get guesthouse beds: "not four together")
     { n: "Mrs. Oka was at the gate when they came down the river street. At five in the morning. In her apron, with her gloves on, and a lamp lit behind her in the hall, and the gate standing open on the street side with the latch up, the way it always stood when she was expecting someone. Steam was coming from the kitchen window." },
     { s: 'mrsoka', f: 'neutral', t: "There you are. Oh, there you are. Four of you. Come in, come in, I've had the rice on since four." },
     { s: 'chaewon', f: 'neutral', t: "...Since four? How did you know we were—" },
@@ -780,7 +783,8 @@
     { n: "They came up the hill in the red at twelve thirty-one. Jaemin first, in a Syracuse sweatshirt and socks and one shoe, holding Chenle's glasses. Chenle a step behind him, holding Jaemin's other shoe, and his own phone, out in front of him, still lit, still connected, with the call timer running." },
     { n: "Jaemin saw Solar on the steps and stopped, and his whole face went soft, and he said *oh, there you are*, as if she'd been gone ten minutes, and sat down on the bottom step and put his head between his knees." },
     { s: 'jaemin', f: 'neutral', t: "...I was at a party. I was at a party, I'd had one drink, Chenle came and found me on the couch and said he'd heard his phone. His phone. From his pocket. He said it was ringing. It wasn't ringing. I swear to god it wasn't ringing." },
-    { s: 'chenle', f: 'neutral', t: "It was ringing. I'd been calling you. In December. Twelve times. It stopped at twelve. And then tonight it just went, by itself, the thirteenth one, and I thought, okay, she's finally going to pick up, and I held it to my ear and I walked into it." },
+    // Dec 13 2026 (Kat's answers) (no month: the narration above has the twelve calls on the night she went)
+    { s: 'chenle', f: 'neutral', t: "It was ringing. I'd been calling you. The night you went. Twelve times. It stopped at twelve. And then tonight it just went, by itself, the thirteenth one, and I thought, okay, she's finally going to pick up, and I held it to my ear and I walked into it." },
     { s: 'chenle', f: 'neutral', t: "...I walked into the phone. That's not a sentence. I hate that that's a sentence." },
     { n: "He looked at the screen in his hand. Twenty-nine minutes and something on the timer. He pushed his glasses up, which weren't on his face, because Jaemin had them, and noticed, and his hand stayed up there, by his eyes, for a moment, as if it didn't know what to do." },
     { s: 'chenle', f: 'neutral', t: "Can I hang up? Is it okay to hang up now?" },
@@ -1152,7 +1156,7 @@
     cast: { solar: 'Solar', mitsuru: 'Mitsuru', akihiko: 'Akihiko', haechan: 'Haechan', hanni: 'Hanni', hyein: 'Hyein', yukari: 'Yukari', yunjin: 'Yunjin', eunchae: 'Eunchae', chaewon: 'Chaewon', jaehyun: 'Jaehyun', minji: 'Minji', jungwon: 'Jungwon', fuuka: 'Fuuka' },
     scene: [
     { bg: 'iwatodaidorm-livingroom-night-summer', music: 'tension' },
-    { n: "Everybody came. Nobody had been told to. By ten the lounge was the way it had been on the night of the knock, futons and cushions and every lamp lit, except that it was July, and hot, and there were so many more of them now that they spilled out into the hall and up the stairs, the guesthouse and the girls from the boarding house and the boys from the arcade, forty people in a dorm built for twelve, all of them talking in low voices at once and none of them about anything." },
+    { n: "Everybody came. Nobody had been told to. By ten the lounge was the way it had been on the night of the knock, futons and cushions and every lamp lit, except that it was July, and hot, and there were so many more of them now that they spilled out into the hall and up the stairs, the guesthouse and the girls from the boarding house and the boys from the arcade, three houses' worth of people in a dorm built for twelve, all of them talking in low voices at once and none of them about anything." }, // Dec 13 2026 (Kat's answers) (head count loosened)
     { n: "Mitsuru stood at the whiteboard. VISITORS on one side, ARRIVALS on the other, both columns long now, every name on them in her handwriting. She'd drawn a line under them. Under the line, in red marker, she'd written one word, and stood back from it, and capped the pen." },
     { n: "*HUNTING*" },
     { s: 'mitsuru', f: 'neutral', t: "Mr. Hata was a stroke. Mr. Tanabe was a heart attack. Both signed by people I pay. I countersigned both. I didn't read one of them." },
@@ -1179,7 +1183,8 @@
     { s: 'yukari', f: 'neutral', t: "...Maybe we should just go. All of us. Home. If there's a way. If any of those doors in the Well are real. Maybe the thing to do is find one and just go." },
     { s: 'jaehyun', f: 'neutral', t: "There isn't a way. You've seen what happens. The light goes out." },
     { s: 'minji', f: 'neutral', t: "There isn't a way *yet*." },
-    { n: "And they were all looking at her. Solar. All forty of them. On the couch and on the floor and up the stairs, every face in the room turned toward her in the lamp light, the way faces turned toward the girl at the center of every room she'd ever been in, waiting for her to say the thing that would make it all right, the thing they needed. She could feel it on her skin. She knew exactly what they needed. She'd always known exactly what everybody needed." },
+    // Dec 13 2026 (Kat's answers) (head count loosened)
+    { n: "And they were all looking at her. Solar. The lot of them. On the couch and on the floor and up the stairs, every face in the room turned toward her in the lamp light, the way faces turned toward the girl at the center of every room she'd ever been in, waiting for her to say the thing that would make it all right, the thing they needed. She could feel it on her skin. She knew exactly what they needed. She'd always known exactly what everybody needed." },
     { n: "Haechan, on the floor, was the only one not looking at her. He was looking at his own hands." },
     { choose: [
       { t: "Nobody's going anywhere. We stay together. Please.", tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-house', then: [
@@ -1226,6 +1231,6 @@
     { n: "Every coffin in the town. Every one, in every bed, in every window, that had faced the island and the school every night since spring." },
     { n: "Turned in the night, very slightly, all together, the way a crowd turns when somebody walks into a room. Not toward the island. Not toward their own front doors." },
     { n: "Toward the river." },
-    { n: "Far off, down the hill, so faint it might have been the pipes, somebody knocked twice on a door. Politely. And waited to be asked in." }
+    { n: "Far off, down the hill, so faint she could have told herself it was the house settling, somebody knocked twice on a door. Politely. And waited to be asked in." } // Dec 13 2026 (Kat's answers) (the "might have been the pipes" image stays with the 6/12 scene only)
   ] }
 );

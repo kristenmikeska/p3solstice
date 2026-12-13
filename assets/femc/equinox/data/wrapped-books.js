@@ -75,7 +75,7 @@
   };
   // m: [hand, text, at]. hand x = a reader who is only in this book. A note in (parentheses) is something in the margin, not words.
   const BOOKS = [
-    { id: 'wb-harbour', w: ['the sea', 'night shift', 'a promise'], name: 'Lamps of the Harbour', au: 'R. Ito', rar: 'u', nights: 3, stats: { courage: 3 }, fan: 'yunjin', bc: '#2a1e1c', bt: '#e9e0c8',
+    { id: 'wb-harbour', w: ['the sea', 'night shift', 'a promise'], name: 'Lamps of the Harbor', au: 'R. Ito', rar: 'u', nights: 3, stats: { courage: 3 }, fan: 'yunjin', bc: '#2a1e1c', bt: '#e9e0c8', // Dec 13 2026 (Kat's answers) (American spelling)
       lines: ['The lighthouse keeper counted the ships each night, out loud, to nobody.', 'In winter the lamp oil froze, and he warmed it in his hands.'],
       m: [['x', 'underlined: “to nobody.” not true. to me.'], ['h', '4/03. bought this for the night shifts. four hours of nothing between 2 and 6. — h.', 1],
         ['x', 'we read this on the ferry. you fell asleep at chapter 4.'], ['r', 'WRONG. THE LAST FERRY IS 23:40, NOT MIDNIGHT.', 1],
@@ -106,7 +106,7 @@
       lines: ['Some flowers open only after dark, for the ones who stay up for them.', 'The gate key was buried under the third rose, wrapped in cloth.'],
       m: [['x', 'moonflowers. planted some on the roof.'], ['x', 'they opened! nobody else saw.'],
         ['h', '5/03. the cat on the fire escape ate the end of my sandwich. he isn’t mine. — h.', 2],
-        ['k', 'there’s a cat on the fire escape behind the strip. grey, one ear bent. is he yours?', 3],
+        ['k', 'there’s a cat on the fire escape behind the strip. gray, one ear bent. is he yours?', 3], // Dec 13 2026 (Kat's answers) (American spelling)
         ['k', 'bought cat food. he won’t come near me. he eats it if I walk away. relatable.', 4],
         ['x', 'leaving this at the shop for whoever stays up next.']] },
     { id: 'wb-radio', w: ['static', '2 a.m.', 'a voice'], name: 'The Late Request Hour', au: 'T. Aoyama', rar: 'u', nights: 3, stats: { charm: 3 }, fan: 'haechan', bc: '#2b1c1c', bt: '#ffd36b',
@@ -114,7 +114,7 @@
       m: [['h', '12/03. christmas on nights. the ward is so quiet you can hear the lifts thinking. — h.', 6],
         ['k', 'the station this is about went off air in ’07. I checked.', 6], ['r', 'IT WAS ’06.', 4], ['k', 'it was ’07, grandpa.', 6.5],
         ['x', 'requested our song once. they played it after he’d fallen asleep. I didn’t wake him.']] },
-    { id: 'wb-cats', w: ['a fire escape', 'grey', 'patience'], name: 'How to Befriend a Cat Who Isn’t Yours', au: 'N. Ueda', rar: 'c', nights: 2, stats: { kindness: 3 }, fan: 'hanni', bc: '#8a7f7a', bt: '#120406',
+    { id: 'wb-cats', w: ['a fire escape', 'gray', 'patience'], name: 'How to Befriend a Cat Who Isn’t Yours', au: 'N. Ueda', rar: 'c', nights: 2, stats: { kindness: 3 }, fan: 'hanni', bc: '#8a7f7a', bt: '#120406', // Dec 13 2026 (Kat's answers) (American spelling)
       lines: ['Do not look at the cat. The cat is looking at you, and that is enough for now.', 'Sit a little closer every week. Bring nothing but time.'],
       m: [['h', '9/04. I named the cat. you aren’t supposed to name things that aren’t yours. — h.', 11],
         ['k', 'he came one step closer tonight. I nearly cried at a cat. — k.', 5],
@@ -141,7 +141,7 @@
         ['k', 'I asked at the counter about h. the old man said she still comes in. didn’t say when.', 11],
         ['x', 'who wraps these? I want to thank them. (it was a good one)']] },
     { id: 'wb-ferry', w: ['a timetable', 'salt', 'the last boat'], name: 'Island Hours', au: 'G. Matsuda', rar: 'c', nights: 2, stats: { courage: 3 }, fan: 'minji', bc: '#5a1a0f', bt: '#f6efe9',
-      lines: ['Everyone on the island knew the timetable by heart, and still ran for the last boat.', 'The harbourmaster wrote the weather on a chalkboard, and was wrong in good handwriting.'],
+      lines: ['Everyone on the island knew the timetable by heart, and still ran for the last boat.', 'The harbormaster wrote the weather on a chalkboard, and was wrong in good handwriting.'], // Dec 13 2026 (Kat's answers) (American spelling)
       m: [['r', 'THE BOAT IN CHAPTER 2 NEVER HAD A RED HULL. I CREWED HER.', 7], ['x', 'you missed the last boat on purpose. I knew.'],
         ['k', 'I’ve never been on a ferry. is that weird.', 9.5], ['x', 'not weird. go.']] },
     { id: 'wb-chess', w: ['a park bench', 'a draw', 'Sundays'], name: 'Endgames for Beginners', au: 'O. Fujita', rar: 'c', nights: 2, stats: { knowledge: 3 }, fan: 'jihoon', bc: '#e9e0c8', bt: '#1a0b05',
@@ -154,10 +154,10 @@
       m: [['x', 'too much salt.'], ['x', 'less salt. Grandma says it’s still wrong.'],
         ['x', 'Grandma’s real version is written on the back cover. DON’T lose it.'], ['x', '(the back cover has been torn off)']] },
     { id: 'wb-marathon', w: ['early', 'a stopwatch', 'knees'], name: 'The Long Run', au: 'B. Shimizu', rar: 'u', nights: 3, stats: { courage: 3, proficiency: 1 }, fan: 'akihiko', bc: '#d7102c', bt: '#fff',
-      lines: ['The first kilometre lies to you. The fifth tells the truth.', 'Run slow enough to talk. If there is nobody to talk to, talk anyway.'],
+      lines: ['The first kilometer lies to you. The fifth tells the truth.', 'Run slow enough to talk. If there is nobody to talk to, talk anyway.'], // Dec 13 2026 (Kat's answers) (American spelling)
       m: [['x', '5k. dying.'], ['x', '10k. still dying, but further away.'],
         ['k', 'I don’t run. I read about running at 2 a.m. eating crisps. same thing.', 8.5],
-        ['x', 'half marathon. mum cried at the finish. I had something in my eye.'],
+        ['x', 'half marathon. mom cried at the finish. I had something in my eye.'], // Dec 13 2026 (Kat's answers) (American spelling)
         ['x', 'the full one is in spring. if you’re reading this, wish me luck.']] },
     { id: 'wb-stars', w: ['a roof', 'cold tea', 'Orion'], name: 'A Pocket Guide to the Winter Sky', au: 'P. Hoshino', rar: 'u', nights: 3, stats: { knowledge: 3 }, fan: 'aigis', bc: '#1f0b0b', bt: '#cfe0ef',
       lines: ['Find the three stars in a row first. Everything else in winter hangs from them.', 'The light you are looking at left before you were born. Look anyway.'],
@@ -250,10 +250,10 @@
       lines: ['The snow came off the lake sideways, and the whole campus learned to walk bent over.', 'Somebody always ran across the quad in the first storm, for luck.'],
       m: [['me', 'the walk up the hill to class takes eleven minutes. nine if you’re late, which I always am.'], ['me', '(a little sun drawn in the corner, the way she always draws them)'],
         ['me', 'the snow here comes sideways. I bought the wrong boots.'], ['me', 'someone left a coffee outside my door. two sugars. he knows.'], ['me', 'don’t forget the hill.']] },
-    incheon: { id: 'wb-echo-incheon', w: ['a harbour', 'tides', 'a house'], name: 'The Tide Tables', au: 'S. Han', rar: 'e', nights: 3, stats: { kindness: 4 }, echo: 'incheon', bc: '#1c1414', bt: '#e9e0c8',
+    incheon: { id: 'wb-echo-incheon', w: ['a harbor', 'tides', 'a house'], name: 'The Tide Tables', au: 'S. Han', rar: 'e', nights: 3, stats: { kindness: 4 }, echo: 'incheon', bc: '#1c1414', bt: '#e9e0c8', // Dec 13 2026 (Kat's answers) (American spelling)
       lines: ['At low tide the whole bay was mud, and you could walk out to where the boats had been.', 'The old houses on the hill faced the water, every one.'],
       m: [['me', 'low tide at 4:12. you can walk out to where the boats were.'], ['me', '(a little sun drawn in the corner, the way she always draws them)'],
-        ['me', 'the steps up to the old houses: 112. I counted twice.'], ['me', 'the harbour smells like diesel and something frying. I miss it and I’m in it.'], ['me', 'don’t forget the tide.']] },
+        ['me', 'the steps up to the old houses: 112. I counted twice.'], ['me', 'the harbor smells like diesel and something frying. I miss it and I’m in it.'], ['me', 'don’t forget the tide.']] }, // Dec 13 2026 (Kat's answers) (American spelling)
     seoul: { id: 'wb-echo-seoul', w: ['a school', 'a vote', 'winter'], name: 'Student Body', au: 'Y. Kim', rar: 'e', nights: 3, stats: { charm: 4 }, echo: 'seoul', bc: '#2a2a2a', bt: '#f6efe9',
       lines: ['The council room had one window, and the radiator under it knocked like someone asking to come in.', 'Every vote was close. Every one.'],
       m: [['me', 'the radiator in the council room knocks like it wants in.'], ['me', '(a little sun drawn in the corner, the way she always draws them)'],
@@ -303,7 +303,7 @@
   const statLine = st0 => Object.entries(st0 || {}).map(([k, v]) => `${(G().D.stats.stats[k] || {}).name || k} +${v}`).join(', ');
   const itemName = k => ((G().D.battle.items || {})[k] || {}).name || k;
   const linkName = id => { const l = G().LINKS[id]; return (l && (l.short || l.name)) || id; };
-  const fanOk = id => { try { const g = G(); return !!(id && g.LINKS[id] && g.isMet(id) && !g.flag(`dead.${id}`)); } catch (e) { return false; } };
+  const fanOk = id => { try { const g = G(), l = id && g.LINKS[id]; return !!(l && g.isMet(id) && !g.flag(`dead.${id}`) && !(l.closes && g.S.day >= g.dayOf(l.closes))); } catch (e) { return false; } }; // Dec 13 2026 (Kat's answers) (a closed link, Mrs. Oka after 12/21, is no fan either)
   function bonusText(b, known) {
     const parts = [`${statLine(b.stats)} over ${b.nights} evenings`];
     if (b.rar === 'u' || b.rar === 'r') parts.push(known && fanOk(b.fan) ? `+1 ♪ ${linkName(b.fan)}` : '+1 ♪ with someone who’d like it');

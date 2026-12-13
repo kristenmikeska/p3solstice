@@ -94,7 +94,7 @@
       { n: 'The woods', s: 'a trail, a stream, cicadas', bg: 'eqx-trip-camp-woods', ic: 1, who: ['jungwon', 'fuuka', 'hanni'], lines: {
         jungwon: 'Jungwon finds a stream and builds a tiny dam with total seriousness, and is genuinely proud.',
         fuuka: 'Fuuka identifies every bird by its song. She’s wrong about one and laughs at herself for a long time.',
-        hanni: 'Hanni catches a cicada, apologises to it, and lets it go, and it lands in Solar’s hair.', _: '' } },
+        hanni: 'Hanni catches a cicada, apologizes to it, and lets it go, and it lands in Solar’s hair.', _: '' } }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: 'The campsite', s: 'hammocks, cards, a radio', bg: 'eqx-trip-camp-campsite', ic: 2, who: ['jihoon', 'hyein', 'junpei', 'yunjin', 'shinjiro'], m: 'happy', lines: {
         jihoon: 'Jihoon strings up a hammock for two. It holds for nine minutes. The nine minutes are excellent.',
         hyein: 'Hyein braids everyone’s hair, in order, whether they asked or not.',
@@ -446,7 +446,7 @@
     const K = kit(T, F, T.PHONE.matches ? [[0, 76, BACK(T), 0.8], [5, 16, GND(T), 0.45]] : [[0, 80, BACK(T), 1.05], [2, 62, GND(T), 0.75], [3, 68.5, GND(T), 0.3], [5, 14, GND(T), 0.5]]);
     const L = [{ k: 'Day 2 · morning<small>The campsite</small>', t: 'In the morning everyone smells of smoke and lake. Junpei’s bedsheet is never seen again.' }];
     if (s.picks.far) L.push(() => { F.classList.add('eer'); if (K) K.remove(); setBg(T, 'eqx-trip-camp-cliff'); },
-      { t: 'In the morning Solar looks across. Sheer grey rock, all the way down. Nowhere to stand. Nowhere to hold a light.', red: true },
+      { t: 'In the morning Solar looks across. Sheer gray rock, all the way down. Nowhere to stand. Nowhere to hold a light.', red: true }, // Dec 13 2026 (Kat's answers) (American spelling)
       () => F.classList.remove('eer'));
     T.scene(F, L, () => { if (K) K.remove(); done(); });
   }

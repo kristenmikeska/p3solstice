@@ -223,7 +223,7 @@
     // BG: oka-boarding-house-gate — an old two-storey wooden Japanese house behind a low gate on a quiet riverside street in spring, a persimmon tree in the garden and an old stone well with a heavy stone cap beside it.
     { n: "The Kirijo Group had found a boarding house. That was how Mitsuru said it at lunch, over the phone, in the voice she used for sentences she didn't fully believe: *the Group has found a boarding house, for the overflow,* and then, after a pause long enough that Solar checked the line was still there, *I'd like you to come and look at it with me.*" },
     { n: "Yunjin came because nobody could have stopped her. Koromaru came because Yunjin had his lead and didn't know how to say no to him, which was a thing nobody had warned her about dogs." },
-    { n: "It was on the river side of Iwatodai, past the shrine, down a street Solar had walked a dozen times last year and would have sworn was all apartment blocks. It wasn't. Between a dry cleaner and a parking lot there was an old two-storey house in dark wood behind a low gate, the kind of house that's been there longer than the street, with a garden, and a persimmon tree with its new leaves out, and beside the tree an old well with a round stone cap on it, gray and heavy and furred with moss at the edges." },
+    { n: "It was on the river side of Iwatodai, past the shrine, down a street Solar had walked a dozen times last year and would have sworn was all apartment blocks. It wasn't. Between a dry cleaner and a parking lot there was an old two-story house in dark wood behind a low gate, the kind of house that's been there longer than the street, with a garden, and a persimmon tree with its new leaves out, and beside the tree an old well with a round stone cap on it, gray and heavy and furred with moss at the edges." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Except at one edge, where the moss had been scraped clean down to the stone in four long parallel lines, side by side, as if something had tried, patiently and more than once, to get its fingers under the lid." },
     { n: "She stopped at the gate and looked at the well for a long time." },
     { s: 'yunjin', f: 'neutral', t: "No. Absolutely not. Nope. Another one?" },
@@ -387,7 +387,7 @@
         { n: "He walked beside her with his hands in his coat and said almost nothing the whole way, which was, for her brother, a long and comfortable conversation. At the dorm gate he stopped." },
         { s: 'jaehyun', f: 'neutral', t: "I used to think you'd run away. At home. When you didn't come to things. I used to tell Ms. Han you'd run away to make her laugh." },
         { s: 'jaehyun', f: 'serious', t: "You didn't run away. Something took you. I'd like to know what. Then I'd like to have a word with it." },
-        { n: "He nodded at her, once, and turned, and walked off down the hill with his coat open, like a man who'd decided a cancelled train was going to come anyway." }
+        { n: "He nodded at her, once, and turned, and walked off down the hill with his coat open, like a man who'd decided a canceled train was going to come anyway." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] }
     ] }
   ] },
@@ -559,7 +559,7 @@
     { s: 'jungwon', f: 'neutral', t: "Good morning. I apologize for the hour. The guesthouse kitchen opens at seven, and the cook will ask where it is, and I would prefer to have an answer." },
     { s: 'jungwon', f: 'neutral', t: "Donghyuck." },
     { s: 'haechan', f: 'neutral', t: "Young master." },
-    { n: "Haechan held the pot out. Jungwon took a handle. Haechan didn't let go of his. They stood on either side of the threshold with the stockpot between them, each with a hand on it, neither of them pulling, and Solar, at the counter with her glass, watched them both realise it at the same moment." },
+    { n: "Haechan held the pot out. Jungwon took a handle. Haechan didn't let go of his. They stood on either side of the threshold with the stockpot between them, each with a hand on it, neither of them pulling, and Solar, at the counter with her glass, watched them both realize it at the same moment." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'jungwon', f: 'neutral', t: "We've done this." },
     { s: 'haechan', f: 'neutral', t: "February. You had a better coat." },
     { s: 'jungwon', f: 'neutral', t: "It's the same coat." },
@@ -650,7 +650,7 @@
         { s: 'jaehyun', f: 'neutral', t: "It's jammed. Not broken. I fell on it. On some steps." },
         { s: 'junpei', f: 'neutral', t: "Everybody knows you fell on the steps, man. You told *me*." },
         { s: 'jaehyun', f: 'flustered', t: "I said don't tell anyone." },
-        { n: "Akihiko reached over without asking and pressed two fingers into the top of Jaehyun's shoulder, hard, in a place that made Jaehyun go white and then, a second later, let out a long breath through his teeth like a tyre going down. Junpei winced for him. Akihiko took his hand back and went back to his noodles as if nothing had happened." },
+        { n: "Akihiko reached over without asking and pressed two fingers into the top of Jaehyun's shoulder, hard, in a place that made Jaehyun go white and then, a second later, let out a long breath through his teeth like a tire going down. Junpei winced for him. Akihiko took his hand back and went back to his noodles as if nothing had happened." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'akihiko', f: 'neutral', t: "Ice. Twenty minutes, twice a day. And stop sleeping sitting up in doorways." },
         { s: 'jaehyun', f: 'neutral', t: "...How did you know about that?" },
         { s: 'akihiko', f: 'neutral', t: "You did it Tuesday night in our lounge. I was there." },

@@ -29,9 +29,9 @@
 
   add('eqx-life-golden-week', { slot: 'early', after: '5/2', until: '5/5', offOnly: true, time: 'Morning',
     place: 'Iwatodai · Shopping Street', bg: 'shopping-street', scene: [
-    N("Golden Week emptied the town the way a tide empties a harbour. Half of Iwatodai had gone to its grandparents' in the country, and the other half was asleep, and the shopping street at nine in the morning had its shutters down and its pigeons out and nobody on it but her."),
+    N("Golden Week emptied the town the way a tide empties a harbor. Half of Iwatodai had gone to its grandparents' in the country, and the other half was asleep, and the shopping street at nine in the morning had its shutters down and its pigeons out and nobody on it but her."), // Dec 13 2026 (Kat's answers) (American spelling)
     N("She walked the length of it anyway. The bakery was open, one woman behind the counter reading a magazine, and the bread was still warm, and Solar bought too much of it and carried the bag back against her chest like something rescued."),
-    N("Somewhere a radio was playing the holiday traffic report, forty kilometres of cars going out of the city, and she stood at the corner and listened to it, all those people going home, and then she went home too, which was the dorm, which was the word for it now.")
+    N("Somewhere a radio was playing the holiday traffic report, forty kilometers of cars going out of the city, and she stood at the corner and listened to it, all those people going home, and then she went home too, which was the dorm, which was the word for it now.") // Dec 13 2026 (Kat's answers) (American spelling)
   ] });
 
   /* ── The summer uniform (6/1) ── */
@@ -119,7 +119,7 @@
       ] },
       { t: "Conserve quieter.", then: [
         H('neutral', "...That was the quietest anyone's ever conserved. You're just sensitive."),
-        N("He shifted over so his shoulder was a centimetre from hers on the floor, not touching, and didn't move again all afternoon."),
+        N("He shifted over so his shoulder was a centimeter from hers on the floor, not touching, and didn't move again all afternoon."), // Dec 13 2026 (Kat's answers) (American spelling)
         { bond: { haechan: 1 } }
       ] }
     ] }
@@ -128,7 +128,7 @@
   add('eqx-life-homework', { slot: 'evening', after: '8/28', until: '8/31', offOnly: true, time: 'Evening',
     place: 'Iwatodai Dorm · Dining Room', bg: 'iwatodaidorm-diningroom-night', music: 'day', scene: [
     N("The summer homework. Gekkoukan sent its third-years off in July with a workbook of practice problems, a reading log and an essay on *a person who changed my thinking*, and for six weeks the workbooks had sat in their rooms the way workbooks do, and in the last days of August they all came down to the dining table at once."), // Dec 13 2026 (review) (plays 8/28-8/31, Sat to Tue)
-    N("Everybody at one table, a single working eraser being passed round like contraband, and somebody keeping a list on the back of a takeout menu of who had copied whose maths. Solar sat at the corner with her essay and wrote the title and stopped."), // Dec 13 2026 (review) (head count varies)
+    N("Everybody at one table, a single working eraser being passed round like contraband, and somebody keeping a list on the back of a takeout menu of who had copied whose math. Solar sat at the corner with her essay and wrote the title and stopped."), // Dec 13 2026 (review) (head count varies) · Dec 13 2026 (Kat's answers) (American spelling)
     N("*A person who changed my thinking.* She had too many and none of them existed here, or all of them were sitting round this table, depending on how you counted. She wrote about her grandmother, in the end, who was a grandmother in every life, and it came out true, and she got to the bottom of the page and found her eyes stinging and blamed the eraser dust."),
     { choose: [
       { t: "(Pass the eraser on.)", then: [
@@ -176,7 +176,7 @@
 
   add('eqx-life-cold', { slot: 'early', after: '11/15', until: '2/20', schoolOnly: true, weather: ['rain', 'snow'], time: 'Early Morning',
     place: "Iwatodai Dorm · Solar's Room", bg: 'eqx-solar-dormroom-day', music: 'tender', scene: [
-    N("She woke with a cold. Not a dramatic one. A sore throat like she'd swallowed a pin, a head full of wet wool, and the specific misery of a nose that couldn't decide what it wanted. Outside the window the day was grey and wet and exactly the color she felt."),
+    N("She woke with a cold. Not a dramatic one. A sore throat like she'd swallowed a pin, a head full of wet wool, and the specific misery of a nose that couldn't decide what it wanted. Outside the window the day was gray and wet and exactly the color she felt."), // Dec 13 2026 (Kat's answers) (American spelling)
     N("She went to school anyway, because this year she didn't like being anywhere alone, with a mask on and a packet of tissues and a scarf wound round twice. On the monorail she fell asleep standing up against the pole and woke with someone's hand holding her elbow, steadying her, a first-year girl she didn't know, who let go and looked away and didn't make it weird."),
     N("At her desk in 3-F there was a bottle of hot honey-lemon from the vending machine, still warm, and a box of the good tissues, the soft ones with the lotion in them."),
     H('neutral', "Don't look at me. I don't know who did that. Drink it before it goes cold."),
@@ -235,7 +235,7 @@
     place: 'Iwatodai Dorm · Front', bg: 'iwatodaidorm-front-winter', music: 'tender', scene: [
     N("It snowed. She knew before she opened the curtain, from the light, that flat white light that comes up off the ground instead of down from the sky, and the quiet, the whole town muffled like a room with the door shut."),
     N("She went down in her socks and opened the front door and stood in it. The dorm street was white end to end and nobody had walked it yet. Snow on the railings, on the bins, on the one bicycle somebody had left out, every edge rounded off."),
-    N("Somewhere else it snowed properly, a metre at a time, and there was a porch and a coat put round her shoulders and a voice telling her to come inside. She stood in this doorway with the cold coming in round her ankles and let herself remember it all the way through, once."),
+    N("Somewhere else it snowed properly, a meter at a time, and there was a porch and a coat put round her shoulders and a voice telling her to come inside. She stood in this doorway with the cold coming in round her ankles and let herself remember it all the way through, once."), // Dec 13 2026 (Kat's answers) (American spelling)
     N("Then she looked down. In the clean snow at the bottom of the step there was a single line of footprints, small, bare, a child's, coming up to the door from nowhere and stopping there. Not going away again. She shut the door. When she opened it ten minutes later, dressed, the snow was trodden flat by the paper boy and there was nothing to see at all.")
   ] });
 

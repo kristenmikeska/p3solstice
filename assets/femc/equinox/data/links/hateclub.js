@@ -457,7 +457,7 @@
           { s: 'hyunsuk', f: 'sad', t: "I hate it. I hate it so much. I asked you so nicely. I did five not-jokes for that." },
           { s: 'hyunsuk', f: 'neutral', t: "...It's the right one. Isn't it. Ugh. It's the right one." },
           { s: 'asahi', f: 'neutral', t: "She said *not hers*. She means the grandma. She said it on purpose." },
-          { n: "The four of them looked at each other along the row. Something went between them, the way it went between them in the arcade when Jaehyuk put his hand over Hyunsuk's mouth: fast, practiced, a whole meeting in a second." },
+          { n: "The four of them looked at each other along the row. Something went between them, the way it went between them in the arcade whenever Hyunsuk was about to say too much: fast, practiced, a whole meeting in a second." }, // Dec 13 2026 (Kat's answers) (the hand-over-mouth scene is Jihoon's rank 5; she may not have seen it)
           { s: 'junkyu', f: 'neutral', t: "...Then we ask him. Jihoon. Like you said before. And whatever he says, that's what we do. Not because a grandma said. Not because you said. Because he did." },
           { s: 'jaehyuk', f: 'neutral', t: "Seconded. Carried. I'm writing it down." }
         ] },
@@ -534,7 +534,7 @@
         { s: 'junkyu', f: 'flustered', t: "Twenty. Don't round down my achievements." }
       ] },
       { s: 'hyunsuk', f: 'neutral', t: "Okay. The concept. Not a joke. Well. A joke, but a structural one. We go as each other." },
-      { n: "He tipped the bag out. Out came a pair of round glasses with no lenses, a black zip-up hoodie with a kitten printed on the pocket, a paper name tag that said HELLO MY NAME IS in English, a pack of hair gel, a stick-on moustache nobody claimed and nobody could explain." },
+      { n: "He tipped the bag out. Out came a pair of round glasses with no lenses, a black zip-up hoodie with a kitten printed on the pocket, a paper name tag that said HELLO MY NAME IS in English, a pack of hair gel, a stick-on mustache nobody claimed and nobody could explain." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'jaehyuk', f: 'neutral', t: "I'm Hyunsuk. I've been assigned. I've been studying. I'm meant to laugh at everything Asahi says before he's finished saying it." },
       { s: 'hyunsuk', f: 'neutral', t: "I'm Jaehyuk. Glasses. Punctuation. I've been practicing. *Hello. It is good to see you. Please excuse Junkyu.*" },
       { s: 'jaehyuk', f: 'neutral', t: "I don't sound like that." },
@@ -545,7 +545,7 @@
           { n: "She put the lensless glasses on and pushed them up her nose with one finger, the way Jaehyuk did before he corrected someone, and folded her hands, and said *I'd like that noted*, and Jaehyuk looked at her for a long, wounded moment and then had to turn round and put his face in the fighting cabinet." },
           { s: 'hyunsuk', f: 'happy', t: "There's two of him. There's two Jaehyuks. This is the worst night of my life." }
         ] },
-        { t: "(Laugh at the stick-on moustache before anyone's said anything. Be Hyunsuk.)", notes: 2, then: [
+        { t: "(Laugh at the stick-on mustache before anyone's said anything. Be Hyunsuk.)", notes: 2, then: [ // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "She laughed at it. Loudly, early, at nothing, slapping her knee, and Hyunsuk stared at her with his mouth open, and then Asahi said very quietly *that's him, that's exactly him*, and Hyunsuk laughed at that, before Asahi had finished saying it, and everybody lost it." }
         ] },
         { t: "I'll go as myself.", notes: 3, then: [
@@ -588,7 +588,7 @@
       { n: "She went. He walked fast, for Asahi, which was still slow, down the hill and left at the fork, and the river street opened out ahead of them under its dripping trees, dark, every gate shut, the water loud beside it, and at the end of it, lit, the boarding house." },
       { n: "He didn't go to the gate. He stopped across the street from it, under a tree, and looked up. At the upstairs window. The big room, where the girls slept. The light was on behind the paper screen." },
       { s: 'asahi', f: 'neutral', t: "She danced yesterday. At school. The festival. I went. I stood at the back of the gym, by the door, behind everybody's dad. She didn't see me. She was in the second row, on the left. She was really good. She was the best one. Don't tell Sakura I said that." },
-      { s: 'asahi', f: 'neutral', t: "She lives here. In this house. With the grandma who knows our names." },
+      { s: 'asahi', f: 'neutral', t: "She lives here. In this house. With the landlady who knows our names." }, // Dec 13 2026 (Kat's answers) (nobody ties the bakery grandma to the landlady before rank 7)
       { n: "The gate opened." },
       { n: "Mrs. Oka came out with a basket on her arm. A shawl over her shoulders against the cold, her white gloves, her small kind face lit from behind by the hall lamp. In the basket, rice cakes, wrapped in crane paper, dozens of them, heaped. She saw them across the street and smiled as if she'd been waiting all evening for exactly them." },
       { s: 'mrsoka', f: 'happy', t: "Oh, children. Isn't it the night the little ones go knocking? I made extra. Nobody's come. The street's so quiet now." },
@@ -612,7 +612,7 @@
       ] },
       { n: "Upstairs, the paper screen slid back a hand's width. A face at the window, dark hair, a cardigan, the light behind her. Kazuha. She saw them in the street and lifted her hand. Asahi lifted his back." },
       { s: 'asahi', f: 'neutral', t: "...Good evening. In Japanese. That's three." },
-      { s: 'asahi', f: 'serious', t: "I want to tell her to get out of that house. I've wanted to since July. And I can't, because that's asking, and everybody in this town who asks anybody anything turns out to be her." },
+      { s: 'asahi', f: 'serious', t: "I want to tell her to get out of that house. I've wanted to since July. And I can't, because that's asking, and I've stopped trusting anybody in this town who asks anybody anything." }, // Dec 13 2026 (Kat's answers) (he doesn't name her as the asker before 12/21)
       { choose: [
         { t: "Don't ask. Offer. Tell her there's a room at the guesthouse, and nobody will ask why.", notes: 3, flag: 'eqx-hc-asahi-offered', then: [
           { n: "He looked at her. Then up at the window. He said it, across the street, up into the cold, in Japanese, not loud, not asking, just putting it down where she could pick it up: that there was a room at the guesthouse, by the station, the one at the end, and it was warm, and if she ever wanted it nobody would ask her why, not ever." },
@@ -732,7 +732,7 @@
           { s: 'junkyu', f: 'neutral', t: "Asahi. Yeah. She doesn't like Asahi. You can tell. She's very nice to him in a way that's like, if a cat was nice to you." },
           { s: 'junkyu', f: 'neutral', t: "...I'll swap shifts. I'll do the trays. I hate the trays. Okay." }
         ] },
-        { t: "(Don't tell him what to say. Hold his sleeve.)", notes: 2, then: [
+        { t: "(Don't tell him what to say. Hold his sleeve.)", notes: 2, flag: 'eqx-hc-r5-sleeve', then: [ // Dec 13 2026 (Kat's answers) (records the sleeve so rank 8 can call back to it)
           { n: "She didn't tell him what to say. She held his sleeve, the way you'd hold a little brother's in a crowd, and they walked the rest of the atrium like that under the stars, and he didn't ask again, and she could feel him working it out on his own, beside her, word by word." }
         ] }
       ] },
@@ -797,7 +797,7 @@
       { n: "*No new replies.*" },
       { n: "And pinned on the noticeboard by the door, with a red pin through the middle, a photo strip. Four frames. Five people, pink, squashed, laughing, *THE CLUB* across the top, a lopsided heart. No silver dogs on it. In all four frames, at the left edge, four white-gloved fingers holding the curtain open, patient, the way you'd hold a curtain to watch children in a play." },
       { cg: 'eqx-no-new-replies' },
-      { n: "It was so quiet. That was the thing. After the corridor, after a year, after two lives of the thread, it was so quiet in that room you could hear the heater tick and the jam on the toast, faintly, settling. Hyunsuk had stopped in the doorway with his hand on the frame. His face was doing something Solar had never seen it do. It was resting." },
+      { n: "It was so quiet. That was the thing. After the corridor, after a year, after all of the thread, it was so quiet in that room you could hear the heater tick and the jam on the toast, faintly, settling. Hyunsuk had stopped in the doorway with his hand on the frame. His face was doing something Solar had never seen it do. It was resting." }, // Dec 13 2026 (Kat's answers) (the four have one home life, not two)
       { s: 'hyunsuk', f: 'sad', t: "...Oh. Oh, that's. That's it. That's what it'd be like. Nobody's posting. Nobody's posting anything." },
       { s: 'fuuka', f: 'sad', t: "It wants you to sit. That's all. It's very gentle about it. It says it'll keep the chair warm for him. It says nobody will ever post about any of you again." },
       { n: "Hanni had stopped in the doorway, outside it, with her back to the room, facing the dark corridor and its dead phones. She didn't come in. She didn't say anything. She stood the way she'd stood at the dorm door every night since April, between the room and whatever was out there; and Solar understood that she wasn't going to tell them anything. That she'd decided that before she came down." },
@@ -847,6 +847,9 @@
     // After the 12/21 red moon and the 12/22 sickness; before 1/20, so Cherry, Kazuha and everyone else are alive here.
     { after: '1/8', title: '7: two hundred and seventy-seven', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
+      { ifBefore: '1/20', else: [ // Dec 13 2026 (Kat's answers) (rank 7 is gated only after 1/8; played after 1/20 it is told as the last ordinary meeting, a memory)
+        { n: "Later, after the twentieth, Solar would keep going back to this one. Not the field, not the ward; this. The last ordinary meeting of the club, a week into January, before the twentieth, when the four of them could still sit on a bench with a net bag of mikan and argue about the minutes." } // Dec 13 2026 (Kat's answers) (memory frame for a late play)
+      ] },
       { n: "The New Year pine had come down off Game Panic's door on the seventh, and the attendant had put up a paper rabbit in its place, a white one, cut out badly, with a red dot for an eye, for the year of the rabbit. It hung crooked over the change machine. Every time the door opened, the cold came in off the mall and the rabbit turned slowly round on its string to look at whoever it was." },
       { n: "The clean pale rectangle on the carpet where the crane had stood was still there. Somebody had run a strip of yellow tape round it, at the corners, the way you'd mark a place on a stage. Nobody would say who. The middle-schoolers had stopped going round it. They jumped it now, for luck." },
       { n: "The four of them were on the bench with a net bag of mikan between them, peeling, the peel going into Jaehyuk's upturned hat because Jaehyuk had said peel on the floor was a motion he would not entertain. Junkyu had orange on his fingers to the second knuckle. He saw her and held one up, peeled, whole, perfect, like a thing he'd made." },
@@ -915,7 +918,7 @@
       { n: "He had. On the back of a Game Panic flyer, in his square showing-off capitals, under the heading *THE CLUB · 2011*, numbered, with a lopsided heart for a bullet point. *1. No more throwing up. 2. Asahi says one nice thing a week OUT LOUD. 3. Jaehyuk takes his glasses off in public once. 4. JUNKYU — A VEGETABLE.*" },
       { s: 'junkyu', f: 'surprised', t: "That's not a resolution, that's a threat." },
       { s: 'hyunsuk', f: 'neutral', t: "And five. Five's the real one. Five is: every meeting. Four nights a week. Sunday, Tuesday, Friday, Saturday. Till March. Nobody misses one. Not for a cold, not for a girl, not for anything." },
-      { s: 'hyunsuk', f: 'serious', t: "Because I keep thinking. All year. People were here and then they weren't. The old man in the hospital in April. The teacher in the tree. Just. Thursday, and then not Friday. I want every Friday. I want it in writing." },
+      { s: 'hyunsuk', f: 'serious', t: "Because I keep thinking. All year. People were here and then they weren't. The boy who ate at her table all summer. The teacher in the tree. Just. Thursday, and then not Friday. I want every Friday. I want it in writing." }, // Dec 13 2026 (Kat's answers) (the four arrived in July; April's death was before them)
       { n: "Nobody made a joke. Jaehyuk took the flyer off him, and read it, and took a pen out of his inside pocket, and initialled it at the bottom, very small, *J.Y.*, the way he'd sign a form." },
       { s: 'jaehyuk', f: 'neutral', t: "Carried. Does the guest want to propose a sixth." },
       { choose: [
@@ -972,9 +975,16 @@
         { s: 'junkyu', f: 'sad', t: "She asked everybody. *Who opens at six.* Every day since Mr. Bakery went. Like a joke. Who opens at six. And everyone laughed and said not me." },
         { s: 'junkyu', f: 'sad', t: "So. We do." },
         { n: "The spare key was on Junkyu's lanyard, beside his guesthouse key, on the little silver dog. Cherry's spare. From the nail inside the bakery door, where she'd hung it in October with a card under it in her round hand that said *if I'm late, it's YOU*." },
-        { n: "Nobody said the rest. Nobody had to. Solar had been in the field. She'd seen what Jihoon saw at dawn, or enough of it; she'd seen her hand." },
-        { s: 'asahi', f: 'neutral', t: "He goes every evening. To the stone. At five. He stands there and smokes and doesn't say anything. For an hour." },
-        { s: 'asahi', f: 'neutral', t: "We go behind him. All four. We wait at the gate. He's never once turned round. He knows. If we stopped coming he'd stop going, I think. Or he'd go and not come back. I don't know which. So we go." },
+        // Dec 13 2026 (Kat's answers) (Jihoon kept and not reached is in the ward with his eyes bandaged, so he can't stand at the stone: exactly one of the two flags = kept, unreached)
+        { ifCount: { of: ['eqx-kept-jihoon', 'eqx-reached-jihoon'], min: 1, max: 1 }, then: [
+          { n: "Nobody said the rest. Nobody had to. Solar had been in the field. She'd seen enough of it; she'd seen her hand." },
+          { s: 'asahi', f: 'neutral', t: "He's still in the ward. With his eyes bandaged. He asks what time it is, at five, every evening, and somebody tells him, and then he doesn't say anything. For an hour." },
+          { s: 'asahi', f: 'neutral', t: "So we go for him. To the stone. All four. We stand at the gate at five and we don't tell him we went. He knows. If we stopped going he'd know that too, I think. So we go." }
+        ], else: [
+          { n: "Nobody said the rest. Nobody had to. Solar had been in the field. She'd seen what Jihoon saw at dawn, or enough of it; she'd seen her hand." },
+          { s: 'asahi', f: 'neutral', t: "He goes every evening. To the stone. At five. He stands there and smokes and doesn't say anything. For an hour." },
+          { s: 'asahi', f: 'neutral', t: "We go behind him. All four. We wait at the gate. He's never once turned round. He knows. If we stopped coming he'd stop going, I think. Or he'd go and not come back. I don't know which. So we go." }
+        ] },
         { ifChoice: { 'asks.hateclub': 'yes' }, then: [
           { s: 'junkyu', f: 'sad', t: "We said stay together. On the roof. Like it was a nice thing. And I said yes to her, the grandma. Twice. Yes ma'am. And then it wasn't us. We were in our beds. We were in our beds, Sol, asleep, fine, and it was her. She never said yes to anything in her life except opening at six." },
           { s: 'jaehyuk', f: 'neutral', t: "Correlation is not—" },
@@ -1033,7 +1043,12 @@
         { s: 'asahi', f: 'neutral', t: "...Forty-one. Good mornings. I wasn't counting." },
         { n: "He said it to the floor. He took his hand out of his pocket and looked at the white in the creases of it, and put it back." } // Dec 12 2026 (review) (no bakery rack when this plays in the arcade)
       ], else: [ { ifFlag: 'eqx-reached-kazuha', then: [
-        { n: "Kazuha came in at seven to buy bread for the guesthouse girls, slowly, on Asahi's arm; her feet were bandaged under her boots and she walked like someone on a deck. At the counter she said good morning to him in Japanese, at seven in the evening, and he said it back, and nobody laughed, because they all knew he'd count it." }
+        // Dec 13 2026 (Kat's answers) (with dead.cherry the scene never leaves Game Panic: an arcade version of Kazuha's good morning)
+        { ifFlag: 'dead.cherry', then: [
+          { n: "Kazuha came by at seven, slowly, on Asahi's arm, because he'd gone down to the guesthouse to fetch her and she'd let him; her feet were bandaged under her boots and she walked like someone on a deck. At the yellow tape she said good morning to him in Japanese, at seven in the evening, and he said it back, and nobody laughed, because they all knew he'd count it." }
+        ], else: [
+          { n: "Kazuha came in at seven to buy bread for the guesthouse girls, slowly, on Asahi's arm; her feet were bandaged under her boots and she walked like someone on a deck. At the counter she said good morning to him in Japanese, at seven in the evening, and he said it back, and nobody laughed, because they all knew he'd count it." }
+        ] }
       ] } ] },
       { place: 'Iwatodai Station · The Bakery', time: 'Before Dawn', bg: 'eqx-bakery-predawn', music: 'night', soft: true },
       { ifFlag: 'dead.cherry', then: [
@@ -1057,8 +1072,12 @@
           { s: 'junkyu', f: 'neutral', t: "...Okay. Thank you for not making it up. Everybody's been making things up at me all week. Nicely. You didn't." },
           { s: 'junkyu', f: 'neutral', t: "Wait. That was me saying it. That doesn't count. That's backwards." }
         ] },
-        { t: "(Hold his sleeve. The way you did in November.)", notes: 2, then: [
-          { n: "She held his sleeve, the floury cuff of it, on the station steps, and he let her, and the first train went out behind them with nobody on it, and he worked it out on his own beside her, word by word, the way he had under the silver stars, and didn't say what he'd worked out." }
+        { t: "(Hold his sleeve.)", notes: 2, then: [ // Dec 13 2026 (Kat's answers) (the earlier sleeve was one rank-5 choice: the callback shows only on eqx-hc-r5-sleeve)
+          { ifFlag: 'eqx-hc-r5-sleeve', then: [
+            { n: "She held his sleeve, the floury cuff of it, on the station steps, the way she had once before, and he let her, and the first train went out behind them with nobody on it, and he worked it out on his own beside her, word by word, the way he had under the silver stars, and didn't say what he'd worked out." }
+          ], else: [
+            { n: "She held his sleeve, the floury cuff of it, on the station steps, and he let her, and the first train went out behind them with nobody on it, and he worked it out on his own beside her, word by word, and didn't say what he'd worked out." }
+          ] }
         ] }
       ] },
       { s: 'junkyu', f: 'neutral', t: "You haven't said it. The thank-you. You always say it when I ask. I didn't ask this time." },
@@ -1080,9 +1099,9 @@
       { n: "Then Jaehyuk stood up. Off the bench, in the middle of Game Panic, with the families going past, and buttoned his coat, the way he did at Hanlim before he stood up in council to say something the whole room would hate, and the other three went quiet the way they went quiet when Jaehyuk took his glasses off, except he didn't." },
       { s: 'jaehyuk', f: 'neutral', t: "Not here. The roof. It's a roof motion. It has to be on the roof." },
       { place: 'Kirijo Guesthouse · Roof', time: 'Night', bg: 'eqx-guesthouse-roof-winter', music: 'night' },
-      { n: "The guesthouse roof in February was all wind. The puddles of October were ice now, gray, with the town's orange in them frozen at the edges; the water tank had a skin of frost on its north side, and the bulb by the stairwell door swung on its wire and threw their shadows back and forth across the concrete like a pendulum. They sat where they'd sat in October, in a row on the base of the tank. She sat on the same crate opposite. It was colder than anything." },
+      { n: "The guesthouse roof in February was all wind. The puddles of the autumn were ice now, gray, with the town's orange in them frozen at the edges; the water tank had a skin of frost on its north side, and the bulb by the stairwell door swung on its wire and threw their shadows back and forth across the concrete like a pendulum. They sat where they'd sat for the first motion, in a row on the base of the tank. She sat on the same crate opposite. It was colder than anything." }, // Dec 13 2026 (Kat's answers) (rank 3 can play after October)
       { n: "Jaehyuk had a sheet of paper. He read from it, out loud, over the wind, in his council voice." },
-      { s: 'jaehyuk', f: 'neutral', t: "Minutes of the twelfth of October. Item one. *We'd stay. If he stayed. We'd stay with him. That's all we came for.* Moved by Asahi. Carried without a vote, because nobody thought it needed one." },
+      { s: 'jaehyuk', f: 'neutral', t: "Minutes of the first roof meeting. Item one. *We'd stay. If he stayed. We'd stay with him. That's all we came for.* Moved by Asahi. Carried without a vote, because nobody thought it needed one." }, // Dec 13 2026 (Kat's answers) (rank 3's date isn't fixed)
       { s: 'jaehyuk', f: 'neutral', t: "New item. Motion: that the club goes home. In March. Through whatever door there is. Back to the thread, and the forum, and Hanlim, and everybody's aunt in Busan." },
       { s: 'hyunsuk', f: 'surprised', t: "Whoa. Whoa, whoa. Without him? We haven't asked him. The whole rule is we ask him." },
       { s: 'jaehyuk', f: 'neutral', t: "We asked him. I asked him. Last night. At the kitchen table, at two, when he was up anyway." },
@@ -1122,7 +1141,12 @@
         ] },
         { t: "Go home. Where people post. Go on purpose.", notes: 2, flag: 'eqx-hc-vote-go', then: [
           { s: 'jaehyuk', f: 'neutral', t: "The guest votes home. Three to one. Noted." },
-          { s: 'hyunsuk', f: 'sad', t: "...Yeah. I knew you would. I knew. You said it in October. You said the club, without the joke." },
+          // Dec 13 2026 (Kat's answers) (she only said "without the joke" on the rank-3 no answer)
+          { ifChoice: { 'asks.hateclub': 'no' }, then: [
+            { s: 'hyunsuk', f: 'sad', t: "...Yeah. I knew you would. I knew. You said it on the roof, the first time. You said the club, without the joke." }
+          ], else: [
+            { s: 'hyunsuk', f: 'sad', t: "...Yeah. I knew you would. I knew. I don't know how I knew. I just did." }
+          ] },
           { n: "He didn't argue. He looked at the frozen puddle by his shoe for a long time, and she watched him try the idea on, home, the thread, the aunt in Busan, and not take it off again, and not want it either." }
         ] },
         { t: "Stay together. Here. Like you said on the roof.", notes: 2, tally: { cakes: 1 }, flag: 'eqx-hc-vote-stay', then: [
@@ -1167,9 +1191,9 @@
       { n: "On the eighteenth the four of them had waited at the mouth of the Well. Nobody had let them go down; Mitsuru had said *no* to Jaehyuk's very formal request in a voice that ended it, and so they'd stood round the stone lip in the red in the frozen courtyard with Koromaru and the fathers, all night, and watched the golden rope sway, and listened to the floors come down underneath them like furniture down a stairwell, for hours." },
       { n: "At dawn they'd counted them up. Junkyu had. Out loud, one at a time, as each one came over the lip and lay down on the paving. He'd had a number in his head, the number that went down, and he'd counted toward it." },
       { ifFlag: 'dead.junpei', then: [
-        { n: "He'd got to eighteen. He'd stood there with his mouth still open on nineteen, and waited, and the rope swung empty, and nobody came over the lip, and Yukari made a sound, and Junkyu shut his mouth, and didn't say the number. He hadn't said a number since." }
+        { n: "He'd got to one short of it. He'd stood there with his mouth still open on the last number, and waited, and the rope swung empty, and nobody came over the lip, and Yukari made a sound, and Junkyu shut his mouth, and didn't say the number. He hadn't said a number since." } // Dec 13 2026 (Kat's answers) (who went down changes by path: the count stays, the figure goes)
       ], else: [
-        { n: "He'd got to nineteen. All nineteen. He'd said it twice, to be sure, and then sat down hard on the frost with Hyunsuk holding him up from behind, and laughed, and cried, and couldn't stop either, and Junpei, lying flat on the paving with his cap over his face, had said *why's Junkyu counting me*, and everybody had laughed again." } // Dec 12 2026 (review) (Junpei knows Junkyu: not "who's that kid")
+        { n: "He'd got to it. All of them. He'd said the last number twice, to be sure, and then sat down hard on the frost with Hyunsuk holding him up from behind, and laughed, and cried, and couldn't stop either, and Junpei, lying flat on the paving with his cap over his face, had said *why's Junkyu counting me*, and everybody had laughed again." } // Dec 12 2026 (review) (Junpei knows Junkyu: not "who's that kid") // Dec 13 2026 (Kat's answers) (no fixed figure for who went down)
       ] },
       { n: "Four days later Game Panic was ordinary. The paper rabbit had come down. Somebody had peeled the yellow tape off the carpet where the crane had stood, and the clean rectangle was already less clean, walked on, gray at the edges, going back to carpet. The four of them were on the bench. Their bench, turned to face the room." },
       { ifFlag: 'dead.cherry', then: [
@@ -1208,7 +1232,7 @@
         { tally: { 'stay.hateclub': 'go' } }
       ] },
       { n: "Junkyu had a sheet of paper too. He'd had it in his coat all evening; she'd seen him touch it, through the cloth, the way Jaehyuk touched his phone. He took it out now and unfolded it on his knees. Lined paper, from a school notebook. Numbered down the side in his round careful hand, one to a hundred, front and back. The first lines filled in." },
-      { n: "*1. for the bear (july). 2. for the photo. 3. for asahi, counts.* All the way down. *16. for coming down (the floor). 17. mikan. 18. walking (i didn't ask).* And then the numbers going on, empty, twenty, thirty, forty, down the page and over the back, to a hundred, waiting." },
+      { n: "*1. for the bear.* The old ones first, last year's, in pencil, copied out from somewhere. Then July, and the dog, and all the way down. *16. for coming down (the floor). 17. mikan. 18. walking (i didn't ask).* And then the numbers going on, empty, twenty, thirty, forty, down the page and over the back, to a hundred, waiting." }, // Dec 13 2026 (Kat's answers) (July's prize was the dog and its number was nine; the bear is last year's)
       { ifFlag: 'eqx-hc-told-count', then: [
         { s: 'junkyu', f: 'neutral', t: "You told me. On the stairs, after the roof. That it's mine to stop. Not yours. I cried in the lift. Hyunsuk gave me a tissue with an ad for a dentist on it." }
       ], else: [

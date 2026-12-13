@@ -173,13 +173,13 @@
     },
     holidays: {
       '12/31': { rank: 6, title: 'the last errand', place: 'Iwatodai Strip', time: 'Daytime', bg: 'iwatodai-strip-night', music: 'tender',
-        ask: "I'm going to the Strip for the soba. Twenty-three portions. I need five more people and one of them should be you.", yes: 'yes. ill bring four', ok: "Two o'clock, at the door. Coats. Gloves. Six of us, or nobody goes.", sorry: 'cant today, im so sorry', no: "Understood. I'll take Yukari. She'll complain the entire way.",
+        ask: "I'm going to the Strip for the soba. Enough for the whole house. I need five more people and one of them should be you.", yes: 'yes. ill bring four', ok: "Two o'clock, at the door. Coats. Gloves. Six of us, or nobody goes.", sorry: 'cant today, im so sorry', no: "Understood. I'll take Yukari. She'll complain the entire way.", // Dec 13 2026 (Kat's answers) (head count loosened)
         scene: [
           { n: "They went in six, because that was the rule now, and the rule was Mitsuru's, and she kept it as if her own life were the one in the balance: Mitsuru at the front with a list, Solar beside her, Ken and Koromaru, and Junpei, Fuuka and Yukari at the back carrying the empty bags." }, // Dec 13 2026 (review) (the old man counts six of them and a dog: five people were named)
           { n: "The Strip on the last afternoon of the year was half shut and half frantic. The noodle shop at the end had a queue out the door of people buying soba for the night, and the old man behind the counter was wrapping bundles in paper as fast as his hands would go, and Mitsuru stood in the queue with her list like a woman at a shareholders' meeting." },
           { s: 'mitsuru', f: 'neutral', t: "Toshikoshi soba. You eat it before midnight, so that the year's troubles are cut off with the noodles. It's a superstition. I've eaten it every year of my life." },
           { s: 'mitsuru', f: 'sad', t: "I'd like very much for it to work this once." },
-          { n: "She said it to the list. Then she ordered twenty-three portions, and the old man looked at her, and at the six of them, and at the dog, and added a twenty-fourth bundle to the pile without being asked." },
+          { n: "She said it to the list. Then she ordered soba for the whole house, and the old man looked at her, and at the six of them, and at the dog, and added one more bundle to the pile without being asked." }, // Dec 13 2026 (Kat's answers) (head count loosened)
           { choose: [
             { t: "It'll work. We'll all eat it. Every one.", notes: 3, then: [
               { s: 'mitsuru', f: 'neutral', t: "...Every one. Yes. I'll make sure of it." },
@@ -216,7 +216,7 @@
       no: ["Understood. Please arrive home safely. I will check.", "That is alright. I will tell you the number later."]
     },
     dayInvite: {
-      ask: ["This evening, the roof. I would like your company. I have practised saying that.", "Will you come up to the roof this evening? There is nothing wrong. That is the reason.", "This evening. The roof. I have brought up a second chair."],
+      ask: ["This evening, the roof. I would like your company. I have practiced saying that.", "Will you come up to the roof this evening? There is nothing wrong. That is the reason.", "This evening. The roof. I have brought up a second chair."], // Dec 13 2026 (Kat's answers) (American spelling)
       ok: ["Thank you. I will be there before you.", "Good. The chair is facing the sea."],
       no: ["Understood.", "That is alright. The chair will keep."],
       sad: ["That is three evenings. I am not upset. I am noting it.", "The second chair is still on the roof. I have not moved it. That is a choice."]
@@ -230,7 +230,11 @@
         ask: "Happy new year. I am on the roof. I would like to count the windows of the house with you. It is a new tradition. I have just begun it.", yes: 'coming up', ok: "Thank you. Bring a coat. I have one, but you will want yours.", sorry: "can't tonight. im sorry", no: "Understood. I will count for both of us. The number will be correct.",
         scene: [
           { n: "There was snow on the planters from the week before, gone gray at the edges, and Aigis was standing at the rail in a coat Yukari had buttoned for her, looking down at the dorm's own windows on the floor below, the lit ones, the dark ones, the ones with a lamp left on." },
-          { s: 'aigis', f: 'neutral', t: "Every window in this house has someone behind it tonight. I have counted them four times. I wished to count them a fifth time with someone, so that it would not only be me who knows." },
+          { ifFlag: 'dead.shinjiro', then: [ // Dec 13 2026 (Kat's answers) (his window is dark on that path)
+            { s: 'aigis', f: 'neutral', t: "Every window in this house but one has someone behind it tonight. I have counted them four times. I counted the dark one each time as well. I wished to count them a fifth time with someone, so that it would not only be me who knows." }
+          ], else: [
+            { s: 'aigis', f: 'neutral', t: "Every window in this house has someone behind it tonight. I have counted them four times. I wished to count them a fifth time with someone, so that it would not only be me who knows." }
+          ] },
           { s: 'aigis', f: 'neutral', t: "That is a strange thing to want. I am told it is a human thing to want." },
           { n: "She pointed, one by one. Junpei's, with the television flickering. Ken's, dark, and a dog-shaped lump on the sill inside it. The lounge, with the mothers in it. The kitchen, where somebody had left the light on over the stove." },
           { choose: [
@@ -317,7 +321,7 @@
       ask: ["Will you come up to the command room this evening? We'd like to play you something.", "this evening. command room. fuuka made a playlist of the town. i made it better", "Are you free this evening? Chenle and I have a question only you can answer. It's about a sound."],
       ok: ["Thank you!", "ok. headphones are on the chair"],
       no: ["That's alright! Next time.", "ok. we'll keep it for you"],
-      sad: ["We saved three recordings for you. That's alright. I've labelled them.", "fuuka keeps a chair for you. i keep telling her you'll come. you'll come"]
+      sad: ["We saved three recordings for you. That's alright. I've labeled them.", "fuuka keeps a chair for you. i keep telling her you'll come. you'll come"] // Dec 13 2026 (Kat's answers) (American spelling)
     },
     summerHome: { area: 'dorm', spot: 'Command Room', slot: 'evening', days: [0, 1, 3, 5, 6],
                   hint: 'Summer break: most evenings up in the command room, with the window open and the town coming in.' },
@@ -598,7 +602,7 @@
     invite: {
       ask: ["my lady. are you free. office hours are open. the office is karaoke", "sunoo says hi. sunoo says are you free. i say the same but cooler", "we got out of class early. bad teacher. good timing. come", "the big booth is ours tonight. it needs you in it"],
       ok: ["excellent. we'll order for ten", "yes!! sunoo's doing a dance about it"],
-      no: ["ok. office hours are cancelled. tragic", "ok. we'll sing your song without you. badly"]
+      no: ["ok. office hours are canceled. tragic", "ok. we'll sing your song without you. badly"] // Dec 13 2026 (Kat's answers) (American spelling)
     },
     dayInvite: {
       ask: ["tonight. karaoke. we have a new duet and it's illegal", "are you free tonight? sunoo wants to sing you something. he's nervous. i'm not", "tonight? the big booth. we've booked three hours. two of them are for you"],
@@ -978,6 +982,57 @@
     }
   });
 
+  /* Dec 13 2026 (Kat's answers) (invites at impossible times: the mothers are gone 9/23-11/22, so the parents' invite and
+     dayInvite texts come in the fathers' voices then, the way MOM() gives the hangouts the fathers' lines. Data only: each
+     text list is a Proxy that reads the save's story events when the engine picks a line (core.js keeps the list object as
+     is), so Solstice and core.js are untouched.) */
+  const momsGone = () => { const ev = (window.FemcGame && window.FemcGame.S && window.FemcGame.S.events) || []; return ev.includes('eqx-equinox') && !ev.includes('eqx-1122'); };
+  const byMom = (here, gone) => new Proxy(here, { get: (t, k) => Reflect.get(momsGone() ? gone : t, k) });
+  const FATHERS = {
+    'parents-runners': {
+      invite: {
+        ask: ["Solar. Are you free. I'm at the fountain. I'd like the company.", "I'm walking your mother's route. Come if you can.", "Are you done with school? I bought taiyaki. Too many. I don't know how she always got the number right."],
+        ok: ["Good. The fountain.", "Thank you. I'll wait."],
+        no: ["Of course. Get home safe.", "Wear a coat. She'd say so."]
+      },
+      dayInvite: {
+        ask: ["Are you free tonight? I'm keeping the walk going after supper.", "Tonight, the fountain. I'd rather not walk it alone."],
+        ok: ["Good.", "Thank you."],
+        no: ["Next time.", "That's fine. Rest."],
+        sad: ["I walked it anyway. I kept her pace. I'm told it's too fast.", "I'll be at the bench. No pressure. That's what she'd write, so I'm writing it."]
+      }
+    },
+    'parents-strangers': {
+      invite: {
+        ask: ["Sol-ah. Free.", "Did you eat. Come.", "The Strip. Come."],
+        ok: ["Good.", "By the bathhouse."],
+        no: ["Eat something.", "Go home. Lock the door."]
+      },
+      dayInvite: {
+        ask: ["Tonight. The Strip.", "Come tonight. I bought too much. I don't know how much she used to buy."],
+        ok: ["Good.", "Wear a coat."],
+        no: ["Eat.", "Fine."],
+        sad: ["I am not counting.", "Tuesdays and Fridays. Still."]
+      }
+    },
+    'parents-hoax': {
+      invite: {
+        ask: ["Solar-ya! Free? I'm at the shrine. I can't read a single sign without your mother. Come and guess with me.", "Are you done with school? Come to the shrine. I brought the umbrella. I remembered it myself.", "Free? I learned another station. Come and let me tell you about it."],
+        ok: ["Good! I'm by the gate.", "Wonderful. I'll save you the bench."],
+        no: ["Okay! Eat dinner. Your mother would say eat dinner, so I'm saying it.", "Alright. Text when you're home."]
+      },
+      dayInvite: {
+        ask: ["Tonight, the shrine? I have a question about a fox and nobody here will answer it.", "Come tonight? We'll walk. I'll bring the umbrella."],
+        ok: ["Good!", "I'll bring the umbrella."],
+        no: ["Okay!", "Alright. Eat dinner."],
+        sad: ["That's three. Your mother would say something. I'm saying it for her.", "Wednesdays and Saturdays. I still wait. She'd laugh at me."]
+      }
+    }
+  };
+  Object.entries(FATHERS).forEach(([id, g]) => Object.entries(g).forEach(([k, lists]) => Object.entries(lists).forEach(([f, gone]) => {
+    const x = X[id] && X[id][k]; if (x && Array.isArray(x[f])) x[f] = byMom(x[f], gone);
+  })));
+
   /* ── Iwatodai ── */
 
   put('mrsoka', {
@@ -1094,7 +1149,20 @@
           N("He looked at it. Then at her. The corner of his mouth went somewhere it didn't usually go."),
           T('shinjiro', 'neutral', "...Spoon talks too much.")
         ])) ],
-    [ N("He was in the chair by the door with his coat on and his collar up, even indoors, even in the warm, and his eyes shut, and she thought he was asleep until he said her name without opening them."),
+    [ { ifBefore: '5/29', then: [ // Dec 13 2026 (Kat's answers) (hangout 2 on the ward before his 5/29 discharge, like hangout 1)
+        N("He was in the chair by the ward window with his coat round his shoulders, even in the warm, even in here, and his eyes shut, and she thought he was asleep until he said her name without opening them."),
+        T('shinjiro', 'neutral', "I can hear you thinking. Sit down or go."),
+        N("She sat on the end of the bed. Down the ward somebody's television was arguing with itself and a trolley went past with one wheel squeaking, and the ward sounded the way a ward sounds at that hour, everybody pretending they weren't listening to everybody else."),
+        C(O("(Sit with him and say nothing at all.)", 3, [
+            N("They said nothing for a long time. It was, she thought, his favorite kind of conversation, and he was good at it, better than anyone, and when he finally opened his eyes he looked at her the way he'd look at a pot that had come out right."),
+            T('shinjiro', 'neutral', "...Yeah. That.")
+          ]),
+          O("Can't sleep?", 2, [
+            T('shinjiro', 'neutral', "Nobody sleeps in here. Something's always beeping. The guy by the door beeps when he breathes."),
+            T('shinjiro', 'neutral', "Go eat something. Aki says there's a plate in the dorm fridge with your name on it. He wrote it. Badly. I can tell from here.")
+          ]))
+      ], else: [
+    N("He was in the chair by the door with his coat on and his collar up, even indoors, even in the warm, and his eyes shut, and she thought he was asleep until he said her name without opening them."),
       T('shinjiro', 'neutral', "I can hear you thinking. Sit down or go."),
       N("She sat. Somewhere upstairs somebody was arguing with the television and Koromaru's claws went past on the landing, tick tick tick, and the house sounded the way a house was supposed to sound, which in this town was its own small miracle."),
       C(O("(Sit with him and say nothing at all.)", 3, [
@@ -1104,7 +1172,7 @@
         O("Can't sleep?", 2, [
           T('shinjiro', 'neutral', "I sleep fine. It's the waking up. This place is louder than the hospital. Better, but louder."),
           T('shinjiro', 'neutral', "Go eat something. There's a plate in the fridge with your name on it. Literally. Aki wrote it. Badly.")
-        ])) ]
+        ])) ] } ]
   ]);
 
   add('mitsuru', 'hangouts', [
@@ -1134,7 +1202,8 @@
   ]);
 
   add('yukari', 'hangouts', [
-    [ N("The range smelled of cut grass and wax and the dry wood of the bows on the rack, and Yukari was shooting alone, the last of her club gone home, every arrow going into the target with a sound like somebody closing a book, and she didn't turn round when Solar came in, she just said, \"Sit,\" and drew again."),
+    [ { ifAfter: '12/24', then: [{ ifBefore: '1/8', then: [N("The range was locked for the break, but Yukari had the captain's key on a ribbon round her wrist, and she finished her coffee at Chagall and walked Solar up the hill to the empty school, six of them in a knot the way the rule said, with her bow case over her shoulder, and let the two of them in, and switched the lights on.")] }] }, // Dec 13 2026 (Kat's answers) (winter break: she's at Chagall Café, the hangout is at the range)
+      N("The range smelled of cut grass and wax and the dry wood of the bows on the rack, and Yukari was shooting alone, the last of her club gone home, every arrow going into the target with a sound like somebody closing a book, and she didn't turn round when Solar came in, she just said, \"Sit,\" and drew again."),
       T('yukari', 'neutral', "Three more. Then I'm done. Then you can tell me whatever face that is."),
       C(O("(Sit on the step and watch her shoot.)", 3, [
           N("She watched. Yukari was good, she'd always been good, but this year there was something else in it, a stillness at full draw that went on a fraction too long, as though she were waiting for something to step in front of the target, and then the arrow went, clean, dead center."),
@@ -1145,7 +1214,8 @@
           N("She handed over the bow anyway and stood behind her and fixed her elbow, and her feet, and her shoulders, and her elbow again, and the arrow went into the netting, and Yukari laughed so hard she had to sit down."),
           T('yukari', 'happy', "There it is. Welcome back. It missed you.")
         ])) ],
-    [ N("Yukari was sitting on the edge of the range's veranda with her phone in her hand and her thumb hovering, and she put it face down on the boards the moment she saw Solar, too fast, and then looked annoyed at herself for doing it too fast."),
+    [ { ifAfter: '12/24', then: [{ ifBefore: '1/8', then: [N("The range was locked for the break, but Yukari had the captain's key on a ribbon round her wrist, and she finished her coffee at Chagall and walked Solar up the hill to the empty school, six of them in a knot the way the rule said, with her bow case over her shoulder, and let the two of them in, and switched the lights on.")] }] }, // Dec 13 2026 (Kat's answers) (winter break: she's at Chagall Café, the hangout is at the range)
+      N("Yukari was sitting on the edge of the range's veranda with her phone in her hand and her thumb hovering, and she put it face down on the boards the moment she saw Solar, too fast, and then looked annoyed at herself for doing it too fast."),
       T('yukari', 'neutral', "It's nothing. It's my mom. She texted. I'm deciding whether to be a person about it."),
       T('yukari', 'neutral', "She's fine. She's always fine. That's the thing about her. She's fine in a way that makes you want to throw your phone in a lake."),
       C(O("(Sit beside her. Let her decide.)", 3, [
@@ -1220,7 +1290,7 @@
       T('ken', 'neutral', "Solar-san. Hypothetically. If a train leaves Iwatodai at four and another leaves Port Island at a quarter past. Hypothetically."),
       C(O("(Sit down and work it out with him.)", 3, [
           N("They worked it out. It took longer than it should have, because Solar got it wrong first and had to admit it, and Ken was very gracious about it in a way that made it worse, and Koromaru put his chin on the textbook halfway through and refused to move it."),
-          T('ken', 'happy', "Four thirty-eight. We got it. You can tell Akihiko-san you helped. He says you're bad at maths. I'll say you're medium.")
+          T('ken', 'happy', "Four thirty-eight. We got it. You can tell Akihiko-san you helped. He says you're bad at math. I'll say you're medium.") // Dec 13 2026 (Kat's answers) (American spelling)
         ]),
         O("Have you asked anyone at the dorm?", 2, [
           T('ken', 'serious', "Everyone's busy. Everyone's always busy now. It's okay. I'm good at doing things myself."),
@@ -1999,7 +2069,7 @@
     liked: ['darjeeling', 'succulent', 'handcream', 'ribbon', 'musclerub'],
     no: ['tokencup', 'consomme', 'huntgame'],
     say: {
-      poetry: [ N("Kazuha opened it at the page with the pencilled star and read the poem there without moving her lips, twice, and then closed the book on her finger to keep the place."),
+      poetry: [ N("Kazuha opened it at the page with the penciled star and read the poem there without moving her lips, twice, and then closed the book on her finger to keep the place."), // Dec 13 2026 (Kat's answers) (American spelling)
         T('kazuha', 'neutral', "Somebody loved this one before me. You can tell from the star. I'll love it too. Then it's two of us. Thank you, Solar-ssi.") ],
       bathsalts: [ T('kazuha', 'happy', "Yuzu. For my feet. They've been confused all week. This will tell them where they are."),
         T('kazuha', 'neutral', "You noticed. Nobody notices feet. Thank you.") ],
@@ -2046,7 +2116,7 @@
         N("He opened it to the blank first page and looked at it for a long time, as if it were a window."),
         T('jaesang-runners', 'happy', "I don't know what you write in a notebook with no lines. I'll find out. That's the point, isn't it.") ],
       sprayroses: [ MOM([T('solji-runners', 'happy', "Oh, sweetheart. Oh, these smell like your halmeoni's garden. Exactly. How did you know."), N("Solji held them against her yellow coat and didn't let Jaesang carry them, not even for a minute.")],
-          [T('jaesang-runners', 'neutral', "...Her favourite. You knew that. Of course you knew that."), N("He held them very carefully, the way you'd hold something for someone who'd stepped out of the room for a moment, and didn't put them down.")]) ],
+          [T('jaesang-runners', 'neutral', "...Her favorite. You knew that. Of course you knew that."), N("He held them very carefully, the way you'd hold something for someone who'd stepped out of the room for a moment, and didn't put them down.")]) ], // Dec 13 2026 (Kat's answers) (American spelling)
       liked: [ [T('jaesang-runners', 'neutral', "For us? Thank you. That's very thoughtful."), MOM([T('solji-runners', 'happy', "He means he loves it. He says thoughtful when he means love.")])],
         [T('jaesang-runners', 'happy', "{gift}. Good. That's good. I'll put it on the list of good things. It's a short list this year. It just got longer.")] ],
       meh: [ [T('jaesang-runners', 'neutral', "Thank you, Solar. That's kind of you.")],

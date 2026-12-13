@@ -54,13 +54,13 @@
    booth over an arena of open, empty coffins; her voice on the speakers stops at *who—*; a white glove on a too-long arm
    holds a microphone out handle first from under the desk ("Say it on the record, dear"); asks.sakura yes: she steps toward
    it (Solar holds her wrist / asks her to call it / steps between); she calls the empty house into her dictaphone, "My
-   record. Not yours", the speakers stop and the glove withdraws; "Never takes the mic" (the only line under Solar's name).
+   record. Not yours", the speakers stop and the glove withdraws; "Never keeps the mic" (the only line under Solar's name). // Dec 13 2026 (Kat's answers) (never keeps the mic)
    Rank 8 '8: highlights' (after 1/11, Tue; her last scene before 1/20): the year's top ten on tape with Solar co-casting
    (number one left blank); Mrs. Oka's row crossed out ("No tell. Nobody home."); she taped Mitsuru reading the dead on 12/23;
    the hint: "Come every one you can, this month… Things you've got on tape don't wander off." asks.sakura yes: she yawns,
    forgets the players' names, labels the tape 6/26 (eqx-asked-sakura also: plays Solar's words in her head); no: four hours'
    sleep; choose: the toy mic under her pillow.
-   Rank 9 '9: what was I listening to' (after 2/1, Tue): eqx-reached-sakura: out of the ward six days, a knitted hat, a
+   Rank 9 '9: what was I listening to' (after 2/1, Tue): eqx-reached-sakura: out of the ward less than a week, a knitted hat, a // Dec 13 2026 (Kat's answers) (header matches the text)
    permanent hiss in the left ear ("dead air in me"), Solar's hands over her ears remembered; she asks once what she was
    listening to and nobody tells (Solar defers / "nothing worth calling" / hands over her ears); not kept: she called the
    kept walking out from the guesthouse window on 1/20. The shoebox: the dead get a front row (dead.chaewon / kazuha / eunchae
@@ -87,11 +87,11 @@
   world: 'RSH', romance: null, arrives: '6/26', starts: '6/27', lodging: 'boarding',
   home: { area: 'mall', spot: 'Game Panic', slot: 'evening', days: [2, 4, 6],
           hint: 'Tuesday, Thursday and Saturday evenings, at Game Panic, commentating other people’s games whether they like it or not.' },
-  approach: "Behind two middle-schoolers hammering a fighting cabinet at Game Panic a young woman is leaning on the next machine with her arms folded, talking low and fast and perfectly evenly about everything they're doing wrong, and neither of them has worked out yet that they've stopped minding.",
+  approach: "Behind two middle-schoolers hammering a fighting cabinet at Game Panic Sakura is leaning on the next machine with her arms folded, talking low and fast and perfectly evenly about everything they're doing wrong, and neither of them has worked out yet that they've stopped minding.", // Dec 13 2026 (Kat's answers) (approach hint names people Solar already knows)
   ranks: [
     { after: '6/27', title: '1: dead air', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
-      { n: "Game Panic on a Tuesday night smelled of hot plastic and fried batter from the stall next door and the particular ozone of forty machines that had been switched on since ten in the morning, and it was loud the way only an arcade was loud, every cabinet shouting its own song over every other, so that the whole room became one long scream with a beat under it." },
+      { n: "Game Panic on a weeknight smelled of hot plastic and fried batter from the stall next door and the particular ozone of forty machines that had been switched on since ten in the morning, and it was loud the way only an arcade was loud, every cabinet shouting its own song over every other, so that the whole room became one long scream with a beat under it." }, // Dec 13 2026 (Kat's answers) (her home days are Tue/Thu/Sat)
       { n: "And through all of it, somehow, one voice. Low. Even. Not loud at all. It cut through the noise the way a good knife goes through bread, without seeming to try." },
       { s: 'sakura', f: 'neutral', t: "And he's going to jump again. He's going to jump again because he jumped last time and it worked once, in 2008. And there it is. And that's a punish. That's a punish you could see from space." },
       { n: "Two middle-school boys were at the fighting cabinet by the stairs, side by side on the little stools, hammering, and behind them, leaning on the next machine with her arms folded and her chin up, was Sakura. She was in a borrowed Gekkoukan gym shirt and a pair of jeans that were, Solar was almost sure, Kazuha's. She was calling the match in Japanese, then in Korean when one of the boys swore in it, then in English for no reason Solar could see except that the round had got exciting." },
@@ -234,13 +234,13 @@
       // BG: eqx-oka-gate-supper — the wooden gate of an old Japanese boarding house at summer dusk, the front room's sliding screens pushed wide open beyond the garden so a long low table full of people eating under one hanging lamp can be seen from the street, a persimmon tree over the wall.
       { n: "By the time they came down the river street the sky over the river had gone the color of a peach going soft, and the boarding house had its front room open. All the screens slid back to the garden for the air, so you could see in from the gate the way you'd see into a lit dollhouse: the long low table, the one hanging lamp, the mismatched bowls, and all along both sides of it, people eating." },
       { n: "Sakura stopped at the gate. Not in it. At the post, with her shoulder against the wood, the way you'd stand at the back of a booth to watch a match you weren't calling." },
-      { s: 'sakura', f: 'neutral', t: "I watch this every night. Eleven suppers so far. From the stairs, mostly. I tell them I'm not hungry and I sit on the stairs. They think I'm on a diet. Kazu brings me rice in a cup." },
+      { s: 'sakura', f: 'neutral', t: "I watch this every night. Every supper since June. From the stairs, mostly. I tell them I'm not hungry and I sit on the stairs. They think I'm on a diet. Kazu brings me rice in a cup." }, // Dec 13 2026 (Kat's answers) (she has lived there since 6/26)
       { n: "She called it, then. Quietly, in a voice only meant for Solar, the way she'd call a match into a headset." },
       { s: 'sakura', f: 'neutral', t: "Kitchen end, the six men from the pier. Caps on. Always caps on. They come at four and sit in the same order every night, oldest nearest the kitchen. The big one in the middle is Hayashi-san. He's put on weight. He's proud of it. He's got a new tendency since July. He holds his bowl out before it's empty." },
       { s: 'sakura', f: 'neutral', t: "Next to them, Mrs. Arai from the bottom of your hill. Thinks Kazu's her granddaughter. Kazu lets her. And the chair at the end with the cloth on it. Nobody sits there. Nobody moves it. Every night somebody new nearly sits in it and somebody else stops them." },
       { n: "Then she was quiet for a second, and her eyes went to the kitchen door, where a figure in a gray kimono with her sleeves tied back had come out with a pot in her two gloved hands and was going down the table, ladling, bending to each bowl, smiling, saying something to each person that made them smile back." },
       { s: 'sakura', f: 'neutral', t: "And her." },
-      { s: 'sakura', f: 'neutral', t: "She knocks twice. On everything. On doors that are open. On the table before she puts a pot down. She never goes into a room first; she waits in the doorway to be asked, even her own kitchen, even when there's nobody to ask her. Gloves every day. In August. Cotton. And she has never, not once in eleven suppers, sat down at her own table and eaten." },
+      { s: 'sakura', f: 'neutral', t: "She knocks twice. On everything. On doors that are open. On the table before she puts a pot down. She never goes into a room first; she waits in the doorway to be asked, even her own kitchen, even when there's nobody to ask her. Gloves every day. In August. Cotton. And she has never, not once since June, sat down at her own table and eaten." }, // Dec 13 2026 (Kat's answers) (she has lived there since 6/26)
       { n: "She laughed. It was a short, dry, broadcast laugh, the kind you put over a mistake on air so the audience doesn't hear it." },
       { s: 'sakura', f: 'neutral', t: "My grandmother never ate in front of people either. Some women don't. It's a generation thing. I'm not saying anything. I'm a caster, I just say what I see." },
       { choose: [
@@ -389,7 +389,7 @@
           { n: "She took the microphone back and held it against her chest with both hands; and when she put her hand over Solar's on the handle, Solar felt something go out of her, small and warm, down her arm into the toy and the hand on it, the way heat goes out of you into a cold rail, and not come back." }
         ] },
         { t: "(Don't take it.) You'll go back, Sakura. You'll finish it. You'd hate never knowing.", notes: 2, tally: { 'asks.sakura': 'no' }, then: [
-          { n: "Sakura held it out a second longer. Then she lowered it, slowly, and put it back on the case, and her face did the thing a caster's face does when the favourite goes out in the first round: nothing at all, very professionally." },
+          { n: "Sakura held it out a second longer. Then she lowered it, slowly, and put it back on the case, and her face did the thing a caster's face does when the favorite goes out in the first round: nothing at all, very professionally." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { s: 'sakura', f: 'neutral', t: "...I would hate it. You've known that since June." }, // Dec 12 2026 (review) (she only said it on one rank 1 choice)
           { s: 'sakura', f: 'sad', t: "Okay. Okay. Dead air. We'll fix it in post." },
           { n: "She locked the microphone back in the case and put the key in her pocket, and swept a row she'd already swept." }
@@ -643,7 +643,7 @@
         { t: "(Don't guess. Sit with her until she drinks the tea.)", notes: 3, flag: 'eqx-sakura-mother-sat', then: [
           { n: "Solar didn't guess. She sat on the step with her shoulder against Sakura's and the attract screens going round them, and after a while Sakura opened the can, and drank, and made a face because it had gone lukewarm, and drank the rest of it anyway." },
           { s: 'sakura', f: 'neutral', t: "...You never guess. Everybody guesses. Yunjin guesses three things a minute. You just sit there till the tea's cold. It's your worst tendency." },
-          { s: 'sakura', f: 'neutral', t: "It's my favourite one." }
+          { s: 'sakura', f: 'neutral', t: "It's my favorite one." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] }
       ] },
       { ifChoice: { 'asks.sakura': 'no' }, then: [
@@ -808,7 +808,7 @@
 
       { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'mystery' },
       { n: "Mitsuru's rule was that nobody went down alone and nobody went down without a navigator, and the rule had been in her handwriting on the whiteboard since April, and it was the only thing on the board nobody had ever rubbed out by leaning on it. So at half past eleven there were three of them in coats in the lounge: Solar, Sakura, and Yunjin, who had heard where they were going from Chaewon, who had heard it from the shoebox being left on the guesthouse stairs, and had come down from her room without being asked and sat down on the arm of the sofa and said *obviously*." },
-      { s: 'yunjin', f: 'neutral', t: "Obviously. She's not going up into a stadium full of coffins with just you. No offence. You're very brave. You're also one person." },
+      { s: 'yunjin', f: 'neutral', t: "Obviously. She's not going up into a stadium full of coffins with just you. No offense. You're very brave. You're also one person." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'sakura', f: 'neutral', t: "You don't have to." },
       { s: 'yunjin', f: 'serious', t: "I know I don't have to. I'm doing it on purpose. There's a difference. I've been told." },
       { n: "Fuuka was in the command room with the headset on and Chenle beside her with the map. The mothers were asleep upstairs, three doors in a row on the third floor, and somebody, Mrs. Kim probably, had left the landing light on for whoever came up the stairs at one. Solar looked at it on the way out. It was a small yellow light in a dark house. It looked like a promise somebody hadn't been asked for." },
@@ -837,7 +837,7 @@
       { n: "And from the dark under the desk, kindly, warmly, in a woman's voice that sounded like everybody's landlady: *Say it on the record, dear. Say you'll stay. Then it's real.*" },
       { ifChoice: { 'asks.sakura': 'yes' }, then: [
         { n: "Sakura took a step toward the desk." },
-        { n: "Just one. Solar saw it the way you'd see somebody step off a kerb without looking. Her hand came up, open, toward the handle. Her face had gone soft, the professional face gone out of it, and what was left looked very young and very tired and pleased, as if somebody had told her the match was over and she could go home now, and home was here, and here was a chair." },
+        { n: "Just one. Solar saw it the way you'd see somebody step off a curb without looking. Her hand came up, open, toward the handle. Her face had gone soft, the professional face gone out of it, and what was left looked very young and very tired and pleased, as if somebody had told her the match was over and she could go home now, and home was here, and here was a chair." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'sakura', f: 'neutral', t: "...I already said it. In September. I said it on the record. It's real already. Isn't it." },
         { choose: [
           { t: "(Take her wrist. Gently. Hold it where it is.)", notes: 3, flag: 'eqx-sakura-booth-held', then: [
@@ -876,8 +876,8 @@
       { place: 'Kirijo Guesthouse', time: 'Late Night', bg: 'kirijo-guesthouse-night', music: 'tender' },
       { n: "They walked her back to the guesthouse at a quarter past one. The porch light was on. Chaewon was in the lobby in her pajamas with the counter in her hand, and she counted them in at the door, *click, click*, and then looked at Solar, and at the third person, and Solar saw her think about it and then press it a third time on purpose, for Yunjin, who didn't live there and had come anyway." },
       { s: 'sakura', f: 'neutral', t: "Solar. One thing. Before you go up the hill." },
-      { s: 'sakura', f: 'neutral', t: "You held the dustpan in September. You held the tape in November. Tonight you held— whatever you held. You always hold something. You never once took the mic." },
-      { s: 'sakura', f: 'neutral', t: "I've got that on the sheet too. Under your name. It's the last line there. *Never takes the mic.* I've been trying to work out for six months if it's a weakness." }, // Dec 12 2026 (review) (her row has other lines, rank 2)
+      { s: 'sakura', f: 'neutral', t: "You held the dustpan in September. You held the tape in November. Tonight you held— whatever you held. You always hold something. You never once kept the mic." }, // Dec 13 2026 (Kat's answers) (on the rank-3 yes she held the mic and gave it back: never keeps)
+      { s: 'sakura', f: 'neutral', t: "I've got that on the sheet too. Under your name. It's the last line there. *Never keeps the mic.* I've been trying to work out for six months if it's a weakness." }, // Dec 12 2026 (review) (her row has other lines, rank 2) // Dec 13 2026 (Kat's answers) (never keeps the mic)
       { s: 'sakura', f: 'happy', t: "It's not. Goodnight. Thank you for coming up to the booth with me." },
       { n: "She held up two fingers, very straight, the caster's sign-off, and went in, and Chaewon locked the door behind her and pressed the counter one more time, the window lit, and Solar walked home up the hill toward the small yellow light on the landing with her hands in her pockets and the unplayed tape in the inside one, warm." }
     ] },
@@ -898,7 +898,11 @@
       { s: 'sakura', f: 'neutral', t: "I wrote it on her row. *No tell. Nobody home.* Then I crossed the whole row out so hard the pen went through. I don't do that. I don't cross people out. I did her." },
       { n: "She'd been at the funeral hall on the twenty-third, too, with the dictaphone in her lap, and when Mitsuru had stood up at the end and read the year's dead aloud, every one, the security men, the old men, Theodore, she'd pressed the switch and taped it. Solar had seen the red light in the back row. Nobody had told her not to. Mitsuru had seen it too, and had read a little slower." },
       { s: 'sakura', f: 'sad', t: "I've got the names on tape. Mitsuru-san reading them. I haven't played it. I'm not going to. It's just that if somebody asks, in ten years, in some life, who died in that town that year, I won't have to remember. It'll be on there. In her voice. Right." },
-      { s: 'sakura', f: 'neutral', t: "...Okay. Enough. Number four. Kazu's lift. Defend your position." },
+      { ifFlag: 'dead.kazuha', then: [ // Dec 13 2026 (Kat's answers) (rank 8 can play after 1/20 when Kazuha may be dead)
+        { s: 'sakura', f: 'neutral', t: "...Okay. Enough. Number four. Kazu's lift. It stays at four. Nobody's allowed to argue about four anymore, but you can try. Defend your position." } // Dec 13 2026 (Kat's answers) (rank 8 can play after 1/20 when Kazuha may be dead)
+      ], else: [
+        { s: 'sakura', f: 'neutral', t: "...Okay. Enough. Number four. Kazu's lift. Defend your position." }
+      ] },
       { choose: [
         { t: "Kazu's lift is number one. You just haven't admitted it.", notes: 3, then: [
           { s: 'sakura', f: 'neutral', t: "Number one is blank. Number one is *structurally* blank. But I'm putting an asterisk next to four. A small one. You've earned a small asterisk." }
@@ -911,7 +915,7 @@
         ] },
         { t: "(Take the pen. Write something at number one. Don't show her.)", notes: 2, flag: 'eqx-sakura-list-one', then: [
           { n: "Solar took the pen out of her hand and folded the bottom of the sheet up over the top so Sakura couldn't see and wrote two words at number one and folded it shut." },
-          { s: 'sakura', f: 'surprised', t: "You can't do that. That's tampering. That's a broadcast offence." },
+          { s: 'sakura', f: 'surprised', t: "You can't do that. That's tampering. That's a broadcast offense." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { s: 'sakura', f: 'neutral', t: "...I'm not unfolding it. Don't think I'm going to unfold it. I'll unfold it in March. Maybe." }
         ] }
       ] },
@@ -970,7 +974,7 @@
       ] },
 
       { place: 'Kirijo Guesthouse', time: 'Late Night', bg: 'kirijo-guesthouse-night', music: 'tender' },
-      { n: "At the guesthouse door she stopped under the porch light and looked up at the windows the way all of them did now, counting. The girls' room on the second floor had its light on. Three shapes moved behind the curtain. Yunjin's room up the hill would have its light on too; it always did." }, // Dec 12 2026 (review) (can play after 1/20: Chaewon may be dead)
+      { n: "At the guesthouse door she stopped under the porch light and looked up at the windows the way all of them did now, counting. The girls' room on the second floor had its light on. Shapes moved behind the curtain. Yunjin's room up the hill would have its light on too; it always did." }, // Dec 12 2026 (review) (can play after 1/20: Chaewon may be dead) // Dec 13 2026 (Kat's answers) (rank 8 can play after 1/20: no fixed count)
       { ifBefore: '1/20', then: [
         { s: 'sakura', f: 'neutral', t: "...Four in. Plus Yunjin. Plus you, on the end." }
       ], else: [
@@ -981,7 +985,7 @@
     ] },
     { after: '2/1', title: '9: what was I listening to', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'tender', scene: [
       { bg: 'gamepanic-inside' },
-      { n: "The cold came down hard at the end of January. It snowed twice on the island, thin and wet, the kind that didn't settle on anything but the tops of the cars in the multistorey, and Paulownia Mall turned its heating up so high the shoppers walked about with their coats open and their faces red. Game Panic was a furnace. The forty cabinets screamed their forty songs. The tinsel had come off the prize case at last. The owner's niece had come back for it." },
+      { n: "The cold came down hard at the end of January. It snowed twice on the island, thin and wet, the kind that didn't settle on anything but the tops of the cars in the multistory, and Paulownia Mall turned its heating up so high the shoppers walked about with their coats open and their faces red. Game Panic was a furnace. The forty cabinets screamed their forty songs. The tinsel had come off the prize case at last. The owner's niece had come back for it." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { ifFlag: 'eqx-reached-sakura', then: [
         { n: "Sakura had been out of the Kirijo ward less than a week." }, // Dec 12 2026 (review) (nine days in the ward from 1/20; rank opens 2/1)
         { n: "She was on the prize-case step with her coat on, though it was too hot for it, and a knitted hat pulled down low over both ears, though it was much too hot for that. There was a white dressing under the edge of the hat on the left side, a little square of gauze taped behind the ear, and a fainter one on the right. She was very pale. She was watching the fighting cabinet, and her lips weren't moving." },
@@ -1055,7 +1059,7 @@
           { n: "Solar took it out of the inside pocket of her coat, where it had been since November, warm. Sakura put it in the dictaphone and pressed play and held it between them in the space where the mic goes, and they listened." },
           { n: "*This is Miyawaki Sakura, for Solar. If you're playing this, something's gone wrong, or you've gone soft. Either's fine.*" },
           { n: "*I want to call you once. Properly. Because you're always on the other end of the booth, holding something, and nobody calls the person holding the dustpan.*" },
-          { n: "*Solar. Third-year. Three lives, one sheet. Tells: she looks at the door before she sits down. She lets other people finish. She never takes the mic. She comes back. That's the big one. That's the one I'd put on the poster. She goes away down a hole in the ground every night in the red, and in the morning, every single morning, she comes back, and stands behind the cabinet, and says hi.*" },
+          { n: "*Solar. Third-year. Three lives, one sheet. Tells: she looks at the door before she sits down. She lets other people finish. She never keeps the mic. She comes back. That's the big one. That's the one I'd put on the poster. She goes away down a hole in the ground every night in the red, and in the morning, every single morning, she comes back, and stands behind the cabinet, and says hi.*" }, // Dec 13 2026 (Kat's answers) (never keeps the mic)
           { n: "*That's all. That's my call. Ladies and gentlemen, the crowd is one. She's very good at this. She's the best there is.*" },
           { n: "Then the hiss. The tape's own sound. Solar listened to it run on and didn't move, and beside her Sakura didn't move either, and the forty cabinets screamed their forty songs, and the hiss on the tape and the hiss Sakura carried in her head now, or didn't, went on together for a while, side by side, the same sound." },
           { s: 'sakura', f: 'flustered', t: "...It's very cheesy. I made it at three in the afternoon after the tree. I'm not responsible for anything I made after the tree." },
@@ -1077,12 +1081,12 @@
       { n: "They walked out through the mall after closing, past the dark shops and the fountain with its frost and its coins, and at the main doors Sakura stopped and put her hand flat on the cold glass and looked out at the car park, white, under the sodium lamps, where a man was scraping a windscreen in long slow strokes." },
       { s: 'sakura', f: 'neutral', t: "Came. Came what. Came *where*. That's the thing. I've been doing play-by-play my whole life. I know a verb's not the end of a sentence. Something has to come after a verb." },
       { s: 'sakura', f: 'neutral', t: "...But it's a good verb. I like it better than the others it could have been. I lay awake going through all the ones it could have been. *Went. Fell. Stayed.* It's not any of those. It's *came*." }, // Dec 12 2026 (review) (she was only on the ward if reached)
-      { n: "She held up two fingers. Very straight. And then, before she'd turned away, she did something she'd never done in seven months: she took Solar's hand and put it, just for a second, flat over her own left ear, hat and all, and held it there, and let go, and went out into the cold." }
+      { n: "She held up two fingers. Very straight. And then, before she'd turned away, she did something she'd never done in seven months: she took Solar's hand and put it, just for a second, flat over her own left ear, and held it there, and let go, and went out into the cold." } // Dec 13 2026 (Kat's answers) (the hat is the reached path only)
     ] },
     { after: '2/22', title: '10: and that’s the one', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'tender', scene: [
       { flag: 'eqx-lsf-max-sakura' },
       { bg: 'gamepanic-inside' },
-      { n: "The last tournament of the season was on the last Tuesday of February, because the owner had decided, out of nowhere, standing at the counter with a calendar in one hand and a doughnut in the other, that there should be a last tournament of the season and it should be on a Tuesday, because Tuesdays were Sakura's." },
+      { n: "The last tournament of the season was at the very end of February, because the owner had decided, out of nowhere, standing at the counter with a calendar in one hand and a doughnut in the other, that there should be a last tournament of the season and it should be on a Tuesday, because Tuesdays were Sakura's." }, // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
       { n: "Twelve middle-schoolers. Two cabinets. A bracket drawn on the back of a flyer in marker and taped to the side of the change machine. And at the end of the row, by the stairs, two stools, side by side, and a folding table, and on the table a little silver dictaphone and a pink plastic microphone with a silver ball on top." },
       { ifChoice: { 'asks.sakura': 'no' }, then: [
         { n: "The pink microphone had come out of the prize case on Saturday. Asahi had walked into Game Panic with a carrier bag of tickets, four hundred and six of them, folded concertina-style in long paper strips, and put the bag on the counter in front of the owner, and pointed at the case, and then at Sakura, and walked out again without having said one word. She'd counted the tickets twice. Then she'd sat down on the step for a while." }
@@ -1096,19 +1100,19 @@
       { ifFlag: 'dead.junpei', then: [
         { n: "The middle-schoolers had a bet going on the final. A notebook, a pencil, odds in a column. Sakura saw it and went very still for a moment, and then she went over and checked the arithmetic, and corrected it, gently, and gave it back, and came and sat down, and didn't say anything about it, and Solar didn't either. JUNPEI. Four tries. She'd kept all four." }
       ] },
-      { s: 'sakura', f: 'happy', t: "Okay. Okay. Good evening, Paulownia Mall, and welcome to the Game Panic Winter Invitational, which has been running for one night and is already the most prestigious tournament in this arcade. I'm Miyawaki Sakura. On my right, for her first and last time on the desk, it's Solar." },
+      { s: 'sakura', f: 'happy', t: "Okay. Okay. Good evening, Paulownia Mall, and welcome to the Game Panic Winter Invitational, which has been running for one night and is already the most prestigious tournament in this arcade. I'm Miyawaki Sakura. On my right, for the last time this season, it's Solar." }, // Dec 13 2026 (Kat's answers) (she co-cast in November and January)
       { choose: [
         { t: "Happy to be here. Please don't make me predict anything.", notes: 2, then: [
           { s: 'sakura', f: 'happy', t: "She's going to predict everything. She just doesn't know it yet." }
         ] },
-        { t: "Thank you, Sakura. I'm only here because you never once let me take the mic.", notes: 3, then: [
-          { s: 'sakura', f: 'flustered', t: "...That's a callback. You can't do callbacks on your first night. That's a veteran move." }
+        { t: "Thank you, Sakura. I'm only here because you never once let me keep the mic.", notes: 3, then: [ // Dec 13 2026 (Kat's answers) (never keeps the mic)
+          { s: 'sakura', f: 'flustered', t: "...That's a callback. You can't do callbacks from the guest chair. That's a veteran move." } // Dec 13 2026 (Kat's answers) (she co-cast in November and January)
         ] },
         { t: "(Wave at the twelve kids. Seriously, like a pro.)", notes: 3, then: [
           { n: "Solar waved at the twelve middle-schoolers, gravely, one hand, the way a caster waves at a crowd of nine thousand. Twelve middle-schoolers waved back. Kouta, the jumper, bowed. The owner, behind the counter, started clapping and couldn't stop." }
         ] }
       ] },
-      { n: "They called it. Two hours. Twelve kids, eleven matches, one cabinet that ate a coin at the worst possible moment. Sakura's voice was all the way back: bright and level and quick, the laugh just under it, every name right, every tendency, every jump called a half-second before it happened so that the kids started looking round at her in the middle of a round as if she were cheating. Solar disagreed on cue. Sakura let her be wrong in public, twice, and then let her be right once, on the semi-final, loudly, and said *she called it, ladies and gentlemen, the rookie called it*, and the twelve of them cheered like a stadium." },
+      { n: "They called it. Two hours. Twelve kids, eleven matches, one cabinet that ate a coin at the worst possible moment. Sakura's voice was all the way back: bright and level and quick, the laugh just under it, every name right, every tendency, every jump called a half-second before it happened so that the kids started looking round at her in the middle of a round as if she were cheating. Solar disagreed on cue. Sakura let her be wrong in public, twice, and then let her be right once, on the semi-final, loudly, and said *she called it, ladies and gentlemen, the rookie called it*, and the lot of them cheered like a stadium." }, // Dec 13 2026 (Kat's answers) (looser head count)
       { n: "The final was the girl in the cardigan against Kouta. Kouta jumped. Of course he jumped. He jumped on the last round on the last life, and the girl in the cardigan had seen him do it all night, all winter, and was ready, and the cabinet shook on its feet." },
       { s: 'sakura', f: 'happy', t: "—AND SHE'S READ IT, she's read it all winter, and that's the punish, and that's the match, and that is the Winter Invitational, and I'm going to need a minute." },
       { n: "She gave the girl the plush duck from the prize case that had been there since before Solar's first April. She gave Kouta a keyring and a talk about jumping that went on so long his friends left without him." },
@@ -1151,8 +1155,8 @@
       { s: 'sakura', f: 'neutral', t: "This one's yours. That's not a master. That's the only copy." },
       { choose: [
         { t: "(Take it.)", notes: 3, flag: 'eqx-sakura-last-took', then: [
-          { n: "Solar took it. For the first time, she took the mic. Sakura watched her hand close on it and her face did nothing, very professionally, for about two seconds, and then did everything at once." },
-          { s: 'sakura', f: 'happy', t: "...She took the mic. Ladies and gentlemen. She took the mic." }
+          { n: "Solar took it. For the first time, she kept the mic. Sakura watched her hand close on it and her face did nothing, very professionally, for about two seconds, and then did everything at once." }, // Dec 13 2026 (Kat's answers) (never keeps the mic)
+          { s: 'sakura', f: 'happy', t: "...She took the mic. Ladies and gentlemen. She's keeping it." } // Dec 13 2026 (Kat's answers) (never keeps the mic)
         ] },
         { t: "You keep it. You'll want it in the booth. When you're home.", notes: 3, flag: 'eqx-sakura-last-hers', then: [
           { s: 'sakura', f: 'neutral', t: "...Yeah. Yeah. I'll want it in the booth." },
@@ -1193,7 +1197,7 @@
             { ifFlag: 'dead.eunchae', then: [{ n: "A gap at the end, the youngest's place, where somebody would have been holding up a phone." }] }
           ] },
           { s: 'yunjin', f: 'neutral', t: "Okay. Say it. You said you'd say it. You said you'd say it properly, on the record, with the thing." },
-          { n: "Sakura took the pink toy microphone off the folding table. Held the button. Her voice came out of the little speaker small and tinny and echoing, *test, test*, from the bottom of a well, and then not from a well at all. From an arcade. On a Tuesday." },
+          { n: "Sakura took the pink toy microphone off the folding table. Held the button. Her voice came out of the little speaker small and tinny and echoing, *test, test*, from the bottom of a well, and then not from a well at all. From an arcade. On a weeknight." }, // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
           { s: 'sakura', f: 'serious', t: "This is Miyawaki Sakura, on the record. Here's the call." },
           { s: 'sakura', f: 'serious', t: "We go home. All of us who can. Each one to her own. In two of them we don't know each other. In one of them we never will unless we try. I've done the research. I've got it on the sheet." },
           { s: 'sakura', f: 'serious', t: "So we try. We find each other. Whichever world. Whatever it takes. A studio. A campus. A booth. We find each other on purpose this time. Not because something pulled us through a floor in the red. Because we went looking." },
@@ -1245,6 +1249,7 @@
     { title: 'the step', place: 'Paulownia Mall · Game Panic', time: 'Night', music: 'tender', scene: [
       { bg: 'eqx-arcade-closed' },
       { n: "After ten, on the prize-case step, the shoebox between them. Sakura picked a tape without looking and Solar played it on the dictaphone that lived in her pocket now. Asahi saying *okay*. Hanni explaining the rota for three minutes. Mitsuru's name and the date and the exact weather, like a broadcast." }, // Dec 12 2026 (review) (after 2/18: Junpei may be dead)
+      { ifFlag: 'dead.junpei', else: [{ n: "Junpei, four tries." }] }, // Dec 13 2026 (Kat's answers) (restores the cut line behind dead.junpei)
       { ifFlag: 'eqx-reached-sakura', then: [
         { n: "Sakura listened on her right side, her head turned, the way she listened to everything now. When it was a good one she shut her eyes. When it was a very good one she reached out without looking and put Solar's hand over her left ear for the length of it." }
       ] },

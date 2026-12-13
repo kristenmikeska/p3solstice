@@ -151,7 +151,7 @@
     // BG: eqx-oka-river-steps-night (in, art batch 205, Nov 29) — the bottom of an old garden by a slow river at night: three worn stone steps going up from a narrow river path to a dark garden, a persimmon tree over a stone-capped well, the long veranda of an old wooden house behind, one upstairs window lit.
     { n: "It was Hanni's idea, and she'd had to argue for it." },
     { n: "Not with Solar; with Mitsuru, for forty minutes, at the kitchen table, with the rota between them and a pencil, until Mitsuru had taken the pencil off her and written the conditions down herself in the margin, in a small hard hand. *The river path only. Not the garden. Not through any gate, any door. Phones on, the line open to the girls. Twos. Akihiko on the bridge path within a shout. If anyone calls either of your names, you come home. If anything comes down the steps, you come home. Initial here.*" },
-    { n: "Hanni had initialled it. Solar had initialled it under her. Mitsuru had looked at the two sets of initials for a long moment, and then at Hanni, and said, *why?*, and Hanni had said, *because every morning since the twenty-seventh Kazuha has washed that saucer and put the rice in it and every morning it's been like that, and nobody has once sat up and looked*, and Mitsuru hadn't had anything to say to that." },
+    { n: "Hanni had initialed it. Solar had initialed it under her. Mitsuru had looked at the two sets of initials for a long moment, and then at Hanni, and said, *why?*, and Hanni had said, *because every morning since the twenty-seventh Kazuha has washed that saucer and put the rice in it and every morning it's been like that, and nobody has once sat up and looked*, and Mitsuru hadn't had anything to say to that." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "So at half past eleven on a Thursday they were sitting on the river path below the boarding house garden with their backs against the stone of the bank and their knees up, in the dark, in the heat, being eaten alive by mosquitoes." },
     { n: "The river was very low and very slow and smelled of mud and warm weed. Above them three worn stone steps went up out of the path into the garden, and at the top of them, across a strip of moss and the shadow of the persimmon tree, was the long veranda at the back of the house, and on the very edge of its boards, where the garden started, a small white saucer, empty, catching what light there was." },
     { n: "Upstairs, one window was lit. The big room. The girls had the light on and the screens shut, all four of them, and Hanni's phone was on the stone between her and Solar with the call open and the speaker on low, and every so often it said something." },
@@ -414,7 +414,7 @@
     { s: 'akihiko', f: 'serious', t: "...They're waiting for her." },
     { s: 'akihiko', f: 'neutral', t: "That's what it looks like. Like the crowd before the bell. Everybody turned to the ring. Nobody in it yet." },
     { n: "He took the stopwatch off his neck and looked at it, and at the bridge, and she watched him make a decision, which on Akihiko happened in the jaw." },
-    { s: 'akihiko', f: 'neutral', t: "I run this every morning. Iwatodai end to the island end. Eight minutes at an easy pace. Eight-oh-four last Tuesday. I've never been over nine in my life." },
+    { s: 'akihiko', f: 'neutral', t: "I run this every morning. Iwatodai end to the island end, and I walk it back to cool down, and I time the walk too, because I time everything. Eight minutes walking. Eight-oh-four last Tuesday. I've never been over nine in my life." }, // Dec 13 2026 (Kat's answers) (the daytime figure is a walking time, so 11:02 compares)
     { s: 'akihiko', f: 'neutral', t: "I've never walked it in the red. I want to know what it is in the red." },
     { s: 'solar', f: 'neutral', t: "We don't go on the bridge in the red. That's Mitsuru's rule." },
     { s: 'akihiko', f: 'serious', t: "I know. Call her." },
@@ -425,9 +425,9 @@
     { s: 'mitsuru', f: 'neutral', t: "...Stay on the line the whole way. Walk, don't run. Hold onto each other. If you hear the music, you turn round, wherever you are, and walk back the way you came, and you don't look behind you. Do you understand?" },
     { s: 'mitsuru', f: 'serious', t: "And Akihiko. If she says turn round, you turn round. I'm not asking." },
     { s: 'akihiko', f: 'neutral', t: "...Understood." },
-    { n: "He held out his taped hand. Open. Palm up. The way he'd held it on the shrine steps at the fireworks, if she'd been the one sitting next to him there, or the way, she thought, he'd have held it there if she had." },
+    { n: "He held out his taped hand. Open. Palm up. The way he'd learned to hold it out this year, to anybody, as if closing it on something were a thing he had to be given permission for." }, // Dec 13 2026 (Kat's answers) (no hedge over a festival branch she may not have played)
     dating('akihiko', [
-      { n: "She put her hand in it. He closed his on it this time, slowly, carefully, as if he'd been practising the not-closing for so long that the closing had to be learned again, and his thumb found the back of her knuckles and stayed there. He didn't look at her. He clicked the stopwatch with his other hand, and they walked out onto the bridge together like two people walking into a church." }
+      { n: "She put her hand in it. He closed his on it this time, slowly, carefully, as if he'd been practicing the not-closing for so long that the closing had to be learned again, and his thumb found the back of her knuckles and stayed there. He didn't look at her. He clicked the stopwatch with his other hand, and they walked out onto the bridge together like two people walking into a church." } // Dec 13 2026 (Kat's answers) (American spelling)
     ], [
       { n: "She put her hand in it. He didn't close his on it. He let it lie in his open palm and walked, and she walked beside him, and he clicked the stopwatch with his other hand, and they went out onto the bridge in the red like two people walking into a church." }
     ]),
@@ -441,13 +441,13 @@
     { n: "Solar put her free hand on it without thinking, and took it off again, fast. Not hot. Warm, in the red, where everything else was cold to touch; the way a chair is warm when someone's just got up from it. She looked at Akihiko. He put his own hand on it, the taped one, flat, and held it there, and his face didn't do anything." },
     { s: 'akihiko', f: 'neutral', t: "...Somebody stands here. Every night. Somebody's going to stand here tonight." },
     { n: "Every coffin on the bridge was looking at the warm place under his hand." },
-    { n: "They didn't stop. Mitsuru hadn't said they could. They walked on down the far side toward the island in the red, his hand open under hers, and the island end of the bridge came up out of the dark toward them, the toll booths and the lights of the station, and he clicked the stopwatch as they stepped off the span onto the island road, and looked at it, and held it out to her so she could see." },
+    { n: "They didn't stop. Mitsuru hadn't said they could. They walked on down the far side toward the island in the red, his hand open under hers, and the island end of the bridge came up out of the dark toward them, the toll booths and the red-lit station, and he clicked the stopwatch as they stepped off the span onto the island road, and looked at it, and held it out to her so she could see." }, // Dec 13 2026 (Kat's answers) (lamps burn red in the hour)
     { n: "*11:02.*" },
-    { s: 'akihiko', f: 'neutral', t: "Walking. Not running. Fine. Call it nine for a walk. Nine and a half. Call it ten, if we were scared, which we were." },
+    { s: 'akihiko', f: 'neutral', t: "Walking. Same as the walk back. Fine. Call it nine, if we were slow. Call it ten, if we were scared, which we were." }, // Dec 13 2026 (Kat's answers) (walking against walking)
     { s: 'akihiko', f: 'serious', t: "It's eleven. It's three minutes longer in the red than it is by day. Three minutes of bridge that isn't there in the morning." },
     { s: 'mitsuru', f: 'neutral', t: "...Say that again." },
     { s: 'akihiko', f: 'neutral', t: "It's longer, Mitsuru. In the hour. The bridge is longer. Somebody's making it longer, and every coffin in this town is waiting for her to come and do it." },
-    { n: "Mitsuru didn't say anything for a while. Then she told them to take the monorail station's stairs to the island-side platform and wait there, in the light, and that she'd come in the car the moment the hour was over, and that they were not to walk back over that bridge tonight under any circumstances, and that she'd like the time written down. She said *the time* as if it were a name." },
+    { n: "Mitsuru didn't say anything for a while. Then she told them to take the monorail station's stairs to the island-side platform and wait there till the lights came back, and that she'd come in the car the moment the hour was over, and that they were not to walk back over that bridge tonight under any circumstances, and that she'd like the time written down. She said *the time* as if it were a name." }, // Dec 13 2026 (Kat's answers) (no ordinary light in the hour)
     { place: 'Port Island Station · Platform', time: 'Late Night', bg: 'station-platform-night', music: 'tender', soft: true },
     { dark: false },
     { n: "They waited on the empty platform until the red went out. It went out at five past one by her phone, which had stopped and then jumped, and the station lights flickered back to white, and somewhere below them a security guard who'd been a coffin a second before said *huh* to nobody and scratched his head." },
@@ -456,7 +456,7 @@
       { t: "We'll time it again in the morning. By day. So we know the difference is real.", flag: 'eqx-bt-b5-timed', then: [
         { s: 'akihiko', f: 'neutral', t: "...Eight-oh-four. I know what it'll say." },
         { s: 'solar', f: 'neutral', t: "Then it'll say it, and you'll have two numbers instead of one, and you'll hate it, and you'll know." },
-        { n: "He laughed. Quietly, through his nose, at the floor of the platform, which on him was a lot. He ran it at five, by day, on his own, because she'd made him promise to, and the number was on her phone from the island end before she was awake. *8:06.* At breakfast she saw it on the tape, written small under the other one, and he caught her looking, and didn't say anything at all." }
+        { n: "He laughed. Quietly, through his nose, at the floor of the platform, which on him was a lot. He walked it at five, by day, on his own, because she'd made him promise to, and the number was on her phone from the island end before she was awake. *8:06.* At breakfast she saw it on the tape, written small under the other one, and he caught her looking, and didn't say anything at all." } // Dec 13 2026 (Kat's answers) (a walking time by day too)
       ] },
       { t: "(Sit down next to him. Lean on his shoulder until the car comes.)", flag: 'eqx-bt-b5-leaned', then: [
         { n: "She sat down next to him on the bench and leaned her head on his shoulder, and felt him go still, the whole of him, and then, slowly, not still. He didn't put his arm round her. He sat there and let her lean, very straight, like a post somebody had tied a boat to, until the headlights of Mitsuru's car came up the island road and swung across the platform's glass." },
@@ -528,7 +528,7 @@
         { n: "Yunjin had her palm flat on it." },
         { s: 'yunjin', f: 'neutral', t: "...Feel it." },
         { n: "Solar put her hand beside Yunjin's on the stone. In the deep shade of the tree, in the afternoon, on a slab of rock that the sun hadn't touched since morning, if ever." },
-        { n: "It was warm. Not sun-warm. Not the dry heat of stone in summer. Warm the way skin is, the way a chair is when somebody's only just stood up from it, a low steady warmth coming up from underneath, out of the dark under the lid, and Yunjin's hand beside hers had gone rigid." },
+        { n: "It was warm. Not sun-warm. Not the dry heat of stone in summer. Warm the way skin is, the way an animal is under your palm when it's asleep and breathing, a low steady warmth coming up from underneath, out of the dark under the lid, and Yunjin's hand beside hers had gone rigid." }, // Dec 13 2026 (Kat's answers) (vary the warm-chair image: the rail on the bridge keeps it)
         { n: "They both took their hands off at once, and neither of them wiped them, and both of them wanted to." },
         { s: 'yunjin', f: 'neutral', t: "It's always warm. I've been coming out to check. Mornings. Nights, before the hour. In the rain, in July. It's never once been cold." },
         { s: 'yunjin', f: 'serious', t: "Don't tell the girls. I mean it, Sol. They sleep in that house." }
@@ -559,7 +559,7 @@
     { n: "On the walk back from the school the day before, across the courtyard, past the well, with the surname box still sitting in its locked drawer behind them full of three names that wouldn't go in, he'd fallen into step beside Mitsuru and said, pleasantly, in English, *Miss Kirijo, I think we're owed a briefing.* And Mitsuru had looked at him, a man in a loosened tie who'd sat at a long table in the red a week ago and been told since, by everyone he'd asked, a great deal about doors and twos and nothing at all about what the red was, and said, after a moment, *yes. You are.*" },
     { n: "So at eight on Thursday evening, the six of them came up the hill." },
     { n: "Ishida walked them. He stopped at the dorm gate, and stood there under the light with his hands behind his back, and didn't come in, and Mitsuru didn't ask him to. Kubo had come too and was standing beside him, pushing his earpiece back in. The parents came up the path in a line in their good clothes, as if to a parents' evening, Mrs. Kim at the front with her handbag, and stood in the lounge doorway, and looked." },
-    { n: "The lounge had been tidied. Somebody, Yukari probably, had taken the game controllers and the empty cans and Junpei's socks off the couch and hidden them, and put out the good cups, and the room looked so much like a room in which nothing had ever happened that it was almost worse. Koromaru lay across the bottom stair. Ken had been sent up to bed and was sitting at the top of the stairs in his pyjamas where he thought nobody could see him." },
+    { n: "The lounge had been tidied. Somebody, Yukari probably, had taken the game controllers and the empty cans and Junpei's socks off the couch and hidden them, and put out the good cups, and the room looked so much like a room in which nothing had ever happened that it was almost worse. Koromaru lay across the bottom stair. Ken had been sent up to bed and was sitting at the top of the stairs in his pajamas where he thought nobody could see him." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "And the whiteboard had been turned round to face the wall." },
     { n: "Mitsuru stood beside it. She didn't sit. She waited until the six of them had found places, the mothers on the couch, Mr. Kim on the arm of it, Taejoon in the hard chair by the window where he could see the door, Jaesang standing, because Jaesang always stood until the other side sat, and then she put one hand on the frame of the whiteboard, and turned it round." },
     { n: "*HUNTING.*" },
@@ -833,7 +833,7 @@
       { s: 'minji', f: 'neutral', t: "That one's mine. Not going on anybody's wall. That one's not going anywhere." },
       { n: "She put the lens cap on, and took Solar's hand, quickly, and squeezed it, and let it go, and they went in to supper." }
     ], [
-      { n: "Then she put the lens cap on, and put the camera in her bag, and they went in to supper, where there were forty people at the long table and three mothers in white aprons going up and down it with the rice, and Mrs. Oka at the kitchen end with the rice pot against her hip, filling every bowl that emptied before anybody could ask." }
+      { n: "Then she put the lens cap on, and put the camera in her bag, and they went in to supper, where the whole house was at the long table and three mothers in white aprons going up and down it with the rice, and Mrs. Oka at the kitchen end with the rice pot against her hip, filling every bowl that emptied before anybody could ask." } // Dec 13 2026 (Kat's answers) (head count loosened)
     ]),
     { n: "Akihiko texted the hour at one. *66:23.*" }
   ] }

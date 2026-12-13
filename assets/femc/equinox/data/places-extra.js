@@ -8,6 +8,12 @@
   const area = { id: 'okahouse', name: 'The Oka Boarding House', bg: 'eqx-oka-gate', bgEvening: 'eqx-oka-gate',
     slots: ['after', 'evening'], blurb: 'Tea, the garden, and always room for one more.',
     about: 'An old wooden house by the river, with a persimmon tree and a capped well in the garden. Mrs. Oka keeps the kettle on.' };
+  // // Dec 13 2026 (Kat's answers) (after 12/21 the house stands empty: the map's blurb and about change once the 12/21 event is in the save. Getters on
+  // this Equinox-only area, read when the map draws; no engine change)
+  const emptied = () => { const G = window.FemcGame; return !!(G && G.S && (G.S.events || []).includes('eqx-1221')); };
+  const BLURB = area.blurb, ABOUT = area.about;
+  Object.defineProperty(area, 'blurb', { enumerable: true, configurable: true, get: () => emptied() ? 'The gate is latched. Nobody answers.' : BLURB });
+  Object.defineProperty(area, 'about', { enumerable: true, configurable: true, get: () => emptied() ? 'An old wooden house by the river, with a persimmon tree and a capped well in the garden. The windows are dark, and nobody keeps the kettle on now.' : ABOUT });
   const at = P.areas.findIndex(a => a.id === 'dorm');
   if (!P.areas.some(a => a.id === area.id)) P.areas.splice(at < 0 ? P.areas.length : at, 0, area);
   /* Equinox's soundtrack (Kat, Nov 18 2026: her `equinox soundtrack` folder, mixed in with Solstice's songs, which Equinox

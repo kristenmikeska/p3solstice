@@ -201,7 +201,7 @@
       sit: (d, open) => (open ? [T('jihoon', 'happy', `Oh, a double date? I’m in. I’m paying. I’m paying for ${NAME[d]} too, look at ${obj(d)}, ${P[d]} needs it.`)]
         : [T('jihoon', 'neutral', 'Charmed. Truly. Don’t mind me.')]),
       wave: (d, open) => (open ? [T('jihoon', 'happy', 'Next time invite me, coward.')]
-        : [T('jihoon', 'neutral', 'Don’t mind me. I’m only memorising this.')]),
+        : [T('jihoon', 'neutral', 'Don’t mind me. I’m only memorizing this.')]), // Dec 13 2026 (Kat's answers) (American spelling)
       hold: (d, open) => (open ? [N(`He looked at their hands and put one of his own over his heart like he’d been shot, beautifully, and staggered off.`)]
         : [N(`He laughed it off. His jaw did something, though, and he found something on the far wall to look at very hard.`)]),
       letgo: () => [N(`He laughed it off. His jaw did something, though.`)],
@@ -346,7 +346,7 @@
   function runIn(dateId, other, pl) {
     const o = L[other], open = isOpen(other), dn = NAME[dateId];
     const cg = pl && CAUGHT[other] === pl.key ? `eqx-seen-caught-${other}` : null;
-    const lines = [N(`The evening had gone the colour it goes before the hour that isn’t on any clock, red at the edges of the glass, and ${dn} was halfway through a sentence ${pl ? pl.arrive : 'when someone stopped in the doorway'}.`),
+    const lines = [N(`The evening had gone the color it goes before the hour that isn’t on any clock, red at the edges of the glass, and ${dn} was halfway through a sentence ${pl ? pl.arrive : 'when someone stopped in the doorway'}.`), // Dec 13 2026 (Kat's answers) (American spelling)
       ...(cg ? [{ cg }] : []), ...o.walk(dateId)];
     if (dateId === 'haechan') lines.push(L.haechan.toOther(other));
     if (cg) lines.push({ cg: null });
