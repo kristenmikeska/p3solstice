@@ -171,7 +171,7 @@
     { after: '4/30', title: '2: twelve seconds', place: 'Paulownia Mall · Shop Windows', time: 'After School', music: 'city', scene: [
       { bg: 'paulownia-mall' },
       { n: "The trench was gone from the window. Someone had put the mannequin in a sundress, yellow, with a straw bag over one wrist and a pair of sunglasses pushed up on its blank head, and Hyein was standing in front of it with her arms folded and her weight on one hip, and she was talking about it. Out loud. To nobody. At volume." },
-      { n: "Solar heard her from the escalator, and something in her chest that had been held tight since Thursday let go a notch." },
+      { n: "Solar heard her from the escalator, and something in her chest that had been held tight since the knock let go a notch." }, // Dec 13 2026 (review) (rank can play weeks later)
       { s: 'hyein', f: 'serious', t: "—like, who is she *for*. Who is the yellow sundress for. Is she going to a picnic? Is the picnic in 1994? Is she meeting a man called Gary?" },
       { s: 'hyein', f: 'happy', t: "SOL. Thank God. Come and look at Gary's girlfriend. I've been alone with her for twenty minutes and I'm starting to respect her." },
       { choose: [
@@ -188,7 +188,7 @@
         ] }
       ] },
       { n: "She looked all right. That was the trick of it, with Hyein. Her hair was done, really done, pinned up off her neck in a way that had taken half an hour and two of Yunjin's clips; her lip was done; she'd taken one of Fuuka's plain blouses and done something to the collar with a needle and a ribbon so it looked like it cost money. She'd made herself into a girl who was fine. It was beautifully done. Solar had seen her do it to other people a hundred times. She'd never seen her need it this badly herself." },
-      { s: 'hyein', f: 'neutral', t: "Hanni's wearing cardigans. It's May, nearly. She's wearing cardigans buttoned up to here and holding her coffee with her sleeve." },
+      { s: 'hyein', f: 'neutral', t: "Hanni's wearing cardigans. It's warm out. She's wearing cardigans buttoned up to here and holding her coffee with her sleeve." }, // Dec 13 2026 (review) (rank can play in May)
       { s: 'hyein', f: 'serious', t: "I'm not stupid. I know what's under it. I know I did it. I don't remember doing it, but I know." },
       { s: 'hyein', f: 'sad', t: "...She thinks I think she fell. So I'm letting her think that. That's what we're doing. That's the system now. Everybody pretending for everybody so nobody has to say it." },
       { choose: [
@@ -220,7 +220,7 @@
       ] },
 
       { place: 'Paulownia Mall · Atrium', time: 'After School', bg: 'paulownia-atrium', soft: true },
-      { n: "They ended up at the rail over the atrium again, where they'd been two weeks ago, with the fountain going up and falling three floors down. Hyein put her elbows on the rail. She didn't look at Solar. She looked down at the water." },
+      { n: "They ended up at the rail over the atrium again, where they'd been last time, with the fountain going up and falling three floors down. Hyein put her elbows on the rail. She didn't look at Solar. She looked down at the water." }, // Dec 13 2026 (review) (rank gap isn't fixed)
       { s: 'hyein', f: 'neutral', t: "You know what it said. At the door. You were there after, you heard me say it knew the end." },
       { s: 'hyein', f: 'neutral', t: "I'm not telling you what the end is. Don't ask. I'm not telling anyone. If I say it out loud it'll be in the air, and then it'll be the thing's words and not hers." },
       { s: 'hyein', f: 'sad', t: "...But I haven't played the voicemail since. Not once. I lie there at night and I hold the phone and I don't press it. Because what if it's different now. What if I play it and it's the door's voice." },
@@ -243,7 +243,7 @@
         { n: "Solar had heard it once, at this rail, and she'd remembered it the way you remember a song: by its length. She knew where the click came. She was waiting for it." },
         { n: "It didn't come. The soft part went on, still too quick to catch, a little longer than it had. And then, after it, before the click, something else." }
       ], else: [
-        { n: "Hyein's lips moved with all of it, without a sound, every word, the way they must have moved four hundred nights. And then, at the end, they stopped moving, and her face changed, because the voicemail hadn't." },
+        { n: "Hyein's lips moved with all of it, without a sound, every word, the way they must have moved four hundred times. And then, at the end, they stopped moving, and her face changed, because the voicemail hadn't." }, // Dec 13 2026 (review) (only ~4 months of nights since New Year)
         { n: "The soft part went on a little longer than her lips did. And then, after it, before the click, something else." }
       ] },
       { n: "Very faint. Two small sounds, close together, like a knuckle on wood. Or a phone being put down on a kitchen table. Or nothing; the kind of noise a line makes." },
@@ -321,7 +321,7 @@
     ] },
     { after: '6/8', title: '3: one new', place: 'Paulownia Mall · Shop Windows', time: 'After School', music: 'city', scene: [
       { bg: 'paulownia-mall' },
-      { n: "The mannequin was in a raincoat. Of course it was; it was June, and the whole of Paulownia Mall had gone into rainy-season mode overnight, umbrella stands at every door and a display of clear plastic boots by the escalator arranged in a pyramid like fruit. The raincoat was transparent. Under it the mannequin had on a white slip dress and nothing else, and it was holding a clear umbrella over its blank head, indoors, and Hyein was standing in front of it with her hands on her hips." },
+      { n: "The mannequin was in a raincoat. Of course it was; the rains had come, and the whole of Paulownia Mall had gone into rainy-season mode overnight, umbrella stands at every door and a display of clear plastic boots by the escalator arranged in a pyramid like fruit. The raincoat was transparent. Under it the mannequin had on a white slip dress and nothing else, and it was holding a clear umbrella over its blank head, indoors, and Hyein was standing in front of it with her hands on her hips." }, // Dec 13 2026 (review) (rank can play in July)
       { s: 'hyein', f: 'serious', t: "She's wearing a shower curtain. Sol. Look at me. She is wearing a *shower curtain* over a *nightie*, and holding an umbrella *inside a building*, and somebody was paid to do this." },
       { s: 'hyein', f: 'happy', t: "I love her. I've decided. She's insane and I love her. She's the first one all year who looks like she knows what town she's in." },
       { choose: [
@@ -417,10 +417,10 @@
           { n: "She stopped. She looked at Solar's face. Whatever she saw on it made her close her mouth, and look down at the phone, and nod, once, the way you'd nod at a nurse." },
           { s: 'hyein', f: 'neutral', t: "...Okay. Fine. I promise. Not that phone." },
           { s: 'hyein', f: 'sad', t: "That's the system, right? Everybody promising everybody. I'll be so good. I'll be so, so good." },
-          { n: "She went up without saying goodnight, and Solar heard her door, carefully, so the bell wouldn't ring." }
+          { n: "She went up without saying goodnight, and Solar heard her door, carefully, the way she shut it now." } // Dec 13 2026 (review) (the bell is Hanni's rank 2 (gated at :298))
         ] },
         { t: "I can't answer that for you. It's yours. Whatever you do with her voice, I'll be right there either way.", notes: 2, tally: { choose: 1, 'asks.hyein': 'choose' }, then: [
-          { n: "Hyein looked at her for a long time. Solar watched it not be what she'd wanted. Watched her want to be angry about it and not quite manage, the anger going round and round in her like the paper boat in the canal, not sinking, not getting anywhere." },
+          { n: "Hyein looked at her for a long time. Solar watched it not be what she'd wanted. Watched her want to be angry about it and not quite manage, the anger going round and round in her like a paper boat in a canal, not sinking, not getting anywhere." }, // Dec 13 2026 (review) (the canal boat is Yukari's link scene)
           { s: 'hyein', f: 'sad', t: "...That's worse. You know that's so much worse. If you'd said yes I could've blamed you." },
           { s: 'hyein', f: 'neutral', t: "Mine. Okay. It's mine. God. Okay." },
           { n: "She looked down at the phone in her lap. At the red dot. She didn't play it. She held her thumb over it for a long moment, and then, slowly, she turned the phone face down on her knee, and put her hand flat on top of it, and left it there." },
@@ -481,7 +481,7 @@
       ] },
 
       { place: 'Iwatodai Dorm · Lounge', time: 'Night', bg: 'iwatodaidorm-livingroom-night-summer', music: 'tender', soft: true },
-      { n: "The fitting was at nine, in the lounge, with the sewing machine on its towel on the low table and the lamp pulled over and every window open because it was July and the air in the dorm sat in the rooms like warm water. Hyein had the half-made thing pinned together on a hanger on the curtain rail. Unhemmed, the sleeves only tacked on, a ghost of a yukata in the lamplight." },
+      { n: "The fitting was at nine, in the lounge, with the sewing machine on its towel on the low table and the lamp pulled over and every window open because it was high summer and the air in the dorm sat in the rooms like warm water. Hyein had the half-made thing pinned together on a hanger on the curtain rail. Unhemmed, the sleeves only tacked on, a ghost of a yukata in the lamplight." }, // Dec 13 2026 (review) (rank can play in August)
       { n: "She put it on Solar over her T-shirt and shorts and stood back and looked, and then came in close and started pinning, and didn't talk, because her mouth was full of pins." },
       { n: "Solar stood very still. Hyein's hands went over her the way they'd gone over the black silk in April, quick and certain, pinch, fold, pin, the cool head of a pin against her collarbone and then gone. Her hands were the steadiest thing about her. They always had been. Up close Solar could smell her shampoo and the chalk off the tailor's chalk and, under it, the faint sour edge of somebody who hadn't been sleeping." },
       { ifChoice: { 'asks.hyein': 'yes' }, then: [
@@ -644,9 +644,9 @@
       ] },
       { dark: true },
       { music: 'mystery' },
-      { n: "At twelve the red came up through the window. Hyein was asleep. Really asleep; Solar could tell, now, she'd learned the difference from Hanni's grid." },
-      { n: "At one minute past, under the pillow, the phone went warm. Solar felt it through the floor, through the edge of the mattress, through her own hand hanging down in Hyein's. Warm like a hand. For a second. And then not." },
-      { n: "Nothing rang. Nothing knocked. Hyein slept through the whole hour with her fingers round Solar's, and in the morning, when the light came, she woke and stretched and said *I slept*, in the voice of somebody saying *I won*, and Solar said *I know*, and didn't say anything about the minute past twelve." },
+      { n: "At twelve the red came up through the window. Hyein was asleep. Really asleep; Solar could tell, now, she'd learned the difference." }, // Dec 13 2026 (review) (Hanni's grid is another link)
+      { n: "At one minute past, under Hyein's pillow, the phone went warm. Solar felt it through the bedding, close as it was. Warm like a hand. For a second. And then not." }, // Dec 13 2026 (review) (the floor and the hand were one choice of three)
+      { n: "Nothing rang. Nothing knocked. Hyein slept through the whole hour, and in the morning, when the light came, she woke and stretched and said *I slept*, in the voice of somebody saying *I won*, and Solar said *I know*, and didn't say anything about the minute past twelve." }, // Dec 13 2026 (review) (the held fingers were one choice of three)
       { n: "She'd tell her. She'd find the moment. There'd be a moment." }
     ] },
     { after: '9/13', title: '6: the door girl', place: 'Paulownia Mall · Shop Windows', time: 'After School', music: 'city', scene: [
@@ -708,7 +708,7 @@
         { s: 'hyein', f: 'sad', t: "And I wanted to. So much. My hands wanted to. A real silk hem, hand-rolled, on somebody's mother's kimono. I could have done it on the step." },
         { s: 'hyein', f: 'serious', t: "I said I'd think about it. I walked back up the river street so fast Kazuha thought I'd seen a dog. Everybody in that house gets asked for something tiny, Sol. Have you noticed? Everybody. Tiny, nice, *an hour*." }
       ] },
-      { n: "She got the phone out. The one from home. She didn't look at it. She held it in her lap in both hands and turned it over, and over, the way she'd turned it on the stairs in June." },
+      { n: "She got the phone out. The one from home. She didn't look at it. She held it in her lap in both hands and turned it over, and over, the way she'd turned it on the stairs." }, // Dec 13 2026 (review) (rank 3 can play in July)
       { cg: 'eqx-door-girl' },
       { s: 'hyein', f: 'neutral', t: "Can I tell you why I never pick up? At home. The real why. Not the shower. I've never told anybody. Not even Hanni. Hanni thinks I'm just bad at phones." },
       { s: 'hyein', f: 'neutral', t: "Every time she calls, every single time, she asks when I'm coming home. That's it. That's the whole call. *How are you, are you eating, when are you coming home.* Thanksgiving, Christmas, spring break, a random weekend in October. *When are you coming home, Hyein-ah.*" },
@@ -732,8 +732,8 @@
       ] },
       { choose: [
         { t: "Then when it knocks, wake me first. We'll stand there and not open it. Together.", notes: 3, flag: 'eqx-hyein-two-person', then: [
-          { s: 'hyein', f: 'surprised', t: "...The two-person plan. From April. You remember the two-person plan." },
-          { s: 'solar', f: 'happy', t: "I remember all your plans." },
+          { s: 'hyein', f: 'surprised', t: "...A two-person plan. Standing there not opening it. Together." }, // Dec 13 2026 (review) (the April two-person plan was one rank-1 choice)
+          { s: 'solar', f: 'happy', t: "Together." }, // Dec 13 2026 (review) (follows the reworded line above)
           { s: 'hyein', f: 'sad', t: "...Okay. Okay. The two-person plan. I'll wake you. I'll be so annoying about it. You'll have to be right there. You'll have to be *in the building*, Sol." },
           { n: "She said that last part lightly, and then heard it, and didn't take it back." }
         ] },
@@ -779,7 +779,7 @@
       { s: 'hyein', f: 'serious', t: "The manager asked if I'd change the name. *Are You Home?* She said it's making people sad. I said good. I said that's what windows are for. She said that's not what windows are for. We're at a stalemate." },
       { ifEvent: 'eqx-1023', then: [
         { ifFlag: 'dead.shinjiro', then: [
-          { n: "She had a black ribbon round her left wrist, over the place where the chalk had been in September. It had been there since the hall. She didn't touch it, and didn't look at it, and every time she moved her hand Solar looked at it for her." }
+          { n: "She had a black ribbon round her left wrist. It had been there since the hall. She didn't touch it, and didn't look at it, and every time she moved her hand Solar looked at it for her." } // Dec 13 2026 (review) (the chalk was one rank-6 choice)
         ], else: [
           { n: "She had a bandage on her thumb. She'd sewn through it on the night of the twenty-third, she said, at the lounge table, waiting; she'd been hemming the same tea towel for three hours while the household was down on the Road Home, and when Fuuka's voice came over the radio saying *everyone, everyone's coming up*, she'd put the needle straight through the pad of her thumb and not felt it until morning." }
         ] }
@@ -837,7 +837,7 @@
         { s: 'hyein', f: 'serious', t: "What was that. What did you do. Show me." },
         { s: 'aigis', f: 'neutral', t: "Your one wrong thing. You said everything you make has one. This is mine. It is on the inside. You will not see it unless you look." },
         { s: 'aigis', f: 'neutral', t: "...It is an A. Very small. So that if I am ever looking for you in a crowd, I will know which one is you. You are the one with my letter. That is how this works." },
-        { n: "Hyein didn't say anything. She sat with the coat across her knees and looked at Aigis, at the ribbon she'd tied in her hair in June, at her own words handed back to her in Aigis's level voice; and Solar watched her eyes go bright and her mouth go flat to stop them, which didn't work." },
+        { n: "Hyein didn't say anything. She sat with the coat across her knees and looked at Aigis, at the ribbon she'd tied in her hair in the front hall, at her own words handed back to her in Aigis's level voice; and Solar watched her eyes go bright and her mouth go flat to stop them, which didn't work." }, // Dec 13 2026 (review) (rank 3 can play in July)
         { s: 'hyein', f: 'flustered', t: "...I'm not looking at it. I'm never looking at it. That's how you know it's there." },
         { flag: 'eqx-hyein-aigis-stitch' }
       ] },
@@ -854,13 +854,13 @@
           { s: 'hyein', f: 'neutral', t: "...No, you're right. Same coat, nearly. Dark instead of cream. I didn't do that on purpose either. I've stopped believing I do anything on purpose." }
         ] },
         { t: "(Turn the collar up the last inch for her.)", notes: 3, then: [
-          { n: "She reached up and turned the collar up the last inch on the left, where it had folded, and smoothed it, and Hyein stood very still and let her, with her hands in her new pockets and her chin up, the way she'd stood for Solar in April holding a black dress out in front of a shop window, asking what to do with it." }
+          { n: "She reached up and turned the collar up the last inch on the left, where it had folded, and smoothed it, and Hyein stood very still and let her, with her hands in her new pockets and her chin up, the way she'd stood for Solar in the spring holding a black dress out in front of a shop window, asking what to do with it." } // Dec 13 2026 (review) (rank 1 can play in May)
         ] }
       ] },
 
       { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', bg: 'iwatodaidorm-stairs-night', music: 'night', soft: true },
       { n: "The fourth step from the top, at half past eleven. The one you could see the front door from. Hyein was in the new coat, on the stairs, indoors, with the collar up and her knees up inside it, like a tent. She said she was breaking it in. She said a coat has to learn the shape of you." },
-      { n: "Solar sat one step below. She had something to say, and she'd been carrying it since September, a phone face down in her pocket in the red, a flooded corridor on the Third Hill, and a door lying flat in black water with its latch turned up. She'd said she'd look at it first, before anybody told Hyein. She'd looked at it. She hadn't told her." },
+      { n: "Solar sat one step below. She had something to say, and she'd been carrying it since that night on the stairs, a phone face down in her pocket in the red, a flooded corridor on the Third Hill, and a door lying flat in black water with its latch turned up. She'd said she'd look at it first, before anybody told Hyein. She'd looked at it. She hadn't told her." }, // Dec 13 2026 (review) (rank 6 can play in October)
       { choose: [
         { t: "Hyein. There's a door. In the Well. Lying in water. A white one, latch up. Fuuka thinks it's yours.", notes: 3, flag: 'eqx-hyein-door-told', then: [
           { n: "Hyein didn't move. Inside the coat Solar heard her stop breathing, and start again, slower, on purpose, the way you breathe through something at the dentist." },
@@ -887,7 +887,7 @@
           { s: 'hyein', f: 'neutral', t: "...Yeah. Okay. Say it again in the morning. Things stick better in the morning." }
         ] },
         { t: "(Put your hand on the back of the phone. Over hers.)", notes: 3, then: [
-          { n: "She put her hand on it, on the back of the phone, over Hyein's, the way she had at the rail in June. Hyein's hand under hers was warm from the pocket. The phone wasn't anything. Just glass." }
+          { n: "She put her hand on it, on the back of the phone, over Hyein's. Hyein's hand under hers was warm from the pocket. The phone wasn't anything. Just glass." } // Dec 13 2026 (review) (the rail hand was one rank-3 choice)
         ] }
       ] },
       { dark: true },
@@ -952,7 +952,7 @@
           { s: 'hyein', f: 'sad', t: "...Yeah. I am. I can't do anything else. I sewed a lake shut and three women came up out of it with their backs sewn shut, and I'm the only person in the building who knows how to sew. Somebody's got to make the backs right." }
         ] },
         { t: "She'll cry when you give it to her.", notes: 2, then: [
-          { s: 'hyein', f: 'neutral', t: "Then I'll leave it on her bed. Folded. Like the cardigan for Hanni. And I'll go out for the whole day and come back when it's over." }
+          { s: 'hyein', f: 'neutral', t: "Then I'll leave it on her bed. Folded. And I'll go out for the whole day and come back when it's over." } // Dec 13 2026 (review) (the cardigan for Hanni was one rank-2 choice)
         ] }
       ] },
       { s: 'hyein', f: 'serious', t: "I need to measure her. Properly. Shoulders. Tonight. And I can't touch her back. So you have to be there. You have to stand where she can see you, and I'll do it from the front, and if she flinches I stop." },
@@ -967,7 +967,7 @@
       { n: "Hyein measured her. From the front. Shoulder point to shoulder point with the tape laid along the top of her collarbones, gently, the way you'd lay a ribbon on a cake. Across the bust. The waist. The arm from the shoulder to the wrist, turning Solji's hand over palm up to read the number, and holding the hand a moment longer than she needed to. She said the numbers out loud. Solar wrote them down in the sketchbook, kneeling beside her." },
       { n: "For the back, the width across the shoulder blades, she didn't reach round. She held one end of the tape out to Solar and said *other side*, and Solar took it and walked it round behind the couch, behind her mother, and held it out level in the air a hand's width from Solji's back, not touching, and Hyein read the number off the gap. Off the air. Off the shape of something she couldn't touch." },
       { n: "And then she started humming." },
-      { n: "Low. Through her nose. Her hands busy with the tape. Three notes up, two down, and the long one, held, round and round like a shuttle, the way she had in July with pins in her mouth and not known." },
+      { n: "Low. Through her nose. Her hands busy with the tape. Three notes up, two down, and the long one, held, round and round like a shuttle, the way she had at the yukata fitting with pins in her mouth and not known." }, // Dec 13 2026 (review) (rank 4 can play in August)
       { n: "Solar, behind the couch, with the end of the tape in her hand, went cold to the scalp." },
       { n: "Her mother turned her head. Not away. Toward it. Toward Hyein, kneeling in front of her, humming; and her face was soft and interested and puzzled, the way it was when a song came on in a shop that she half knew." },
       { s: 'solji-runners', f: 'neutral', t: "...That's pretty. What is that? I feel like I know it." },
@@ -1010,12 +1010,12 @@
         ] },
         { t: "When you go home, you can call her yourself. With your own voice. And say whatever you want.", notes: 3, flag: 'eqx-hyein-own-voice', then: [
           { s: 'hyein', f: 'neutral', t: "*When.* You said when." },
-          { n: "She heard it. She held it, the word, the way she'd held the dress in April, out in front of her in both hands, and didn't decide anything about it." },
+          { n: "She heard it. She held it, the word, the way she'd held the dress in the spring, out in front of her in both hands, and didn't decide anything about it." }, // Dec 13 2026 (review) (rank 1 can play in May)
           { s: 'hyein', f: 'neutral', t: "...She'd ask. When I'm coming home. She'll always ask." },
           { s: 'hyein', f: 'serious', t: "And maybe I'll answer. In my own voice. Maybe that's allowed. Saying it because it's true, not because she asked." }
         ] },
         { t: "(Take the phone. Put it in your own pocket for tonight.)", notes: 2, flag: 'eqx-hyein-phone-solar', then: [
-          { n: "She held out her hand. Hyein looked at it, and at the phone, and for a long time Solar thought she'd say no, the way she'd said no at the rail in June, *it's the only thing I've got of hers*." },
+          { n: "She held out her hand. Hyein looked at it, and at the phone, and for a long time Solar thought she'd say no." }, // Dec 13 2026 (review) (the no at the rail was one rank-3 choice)
           { n: "Then she put it in Solar's palm. Glass. Cold. Nothing." },
           { s: 'hyein', f: 'neutral', t: "...One night. You hold her. I'm going to try sleeping without a phone on my chest. Like a person. Give her back at breakfast." }
         ] }
@@ -1078,7 +1078,7 @@
       ] },
       { n: "At four they ended up in front of her window. The one in the mall, on the second floor, where in September there'd been a girl at a door she'd dressed herself, and in December a Christmas display somebody else had done badly. It was bare now. Taken down. A white floor and a white wall and three naked mannequins standing in a row in the middle, waiting for New Year, bald and blank and turned slightly toward each other, as if they'd been in the middle of a conversation." },
       { n: "Hyein looked at them for a long time." },
-      { s: 'hyein', f: 'neutral', t: "...I asked the manager. In November. If I could do New Year. He said a student can't do a window twice in a season, it's a rule." },
+      { s: 'hyein', f: 'neutral', t: "...I asked the manager. In November. If I could do New Year. She said a student can't do a window twice in a season, it's a rule." }, // Dec 13 2026 (review) (the manager is a woman (rank 6))
       { s: 'hyein', f: 'neutral', t: "I went home and made three blouses instead. For three people. Who are going to wear them in a kitchen. Where nobody's going to see them but us." },
       { s: 'hyein', f: 'happy', t: "It's the best window I've ever done. Nobody walks past it. That's how you know." },
       { place: 'Iwatodai Dorm · Dining Room', time: 'Evening', bg: 'iwatodaidorm-diningroom-night', soft: true },
@@ -1140,9 +1140,9 @@
       { ifFlag: 'eqx-hyein-picked-up', then: [
         { s: 'hyein', f: 'sad', t: "I answered it. In August. You told me to, and I did, and it was two seconds of our kitchen and I've never been so happy and I've never been so wrong. I've thought about that every day. That I'd have answered anything. Any voice. If it sounded like her." }
       ], else: [
-        { s: 'hyein', f: 'neutral', t: "I never played it. The two-second one. I never did. Ten months. I let it ring in August and I never once pressed it." }
+        { s: 'hyein', f: 'neutral', t: "I never played it. The two-second one. I never did. Eight months. I let it ring in August and I never once pressed it." } // Dec 13 2026 (review) (it came after the 5/28 moon)
       ] },
-      { s: 'hyein', f: 'serious', t: "I'm deleting it. Today. The two seconds. Not the eleven. Never the eleven. But the other one's not hers, it was never hers, and I've been carrying it around in my coat next to my real mom for ten months like they're the same." },
+      { s: 'hyein', f: 'serious', t: "I'm deleting it. Today. The two seconds. Not the eleven. Never the eleven. But the other one's not hers, it was never hers, and I've been carrying it around in my coat next to my real mom for eight months like they're the same." }, // Dec 13 2026 (review) (it came after the 5/28 moon)
       { s: 'hyein', f: 'neutral', t: "And then I'm doing a thing. And you're going to hold the phone. Because my hands are going to shake and I'm going to drop it off a roof." },
       { n: "She thumbed into the list. *Mom. 12:01 AM. 0:02.* Bold, still. She held her thumb over it." },
       { choose: [
@@ -1161,7 +1161,7 @@
       { n: "The phone asked her if she was sure. She was sure. The line went. Just one entry in the list now. *Mom. 12/29. 0:11.* Plain type. Old. The way it had been when they came." },
       { n: "Hyein let out a breath. Then she went into the phone's other menu, the little microphone, the voice recorder, the thing nobody ever used, and held it out to Solar." },
       { s: 'hyein', f: 'neutral', t: "Hold it. Up. By my mouth. Don't press anything. I'll press. Just hold it still." },
-      { s: 'hyein', f: 'neutral', t: "You said, in December. On the stairs. *When you go home, you can call her yourself. In your own voice. And say whatever you want.* I've been thinking about it for two months. I've been practising in the mirror. I'm so annoying." },
+      { s: 'hyein', f: 'neutral', t: "I worked something out. When I go home, I can call her myself. In my own voice. And say whatever I want. I've been thinking about it for weeks. I've been practising in the mirror. I'm so annoying." }, // Dec 13 2026 (review) (the stairs line was one rank-8 choice)
       { s: 'hyein', f: 'sad', t: "...I can't call her. Nothing calls from here. But I can record it. And when I get home, before I do anything, before I take my coat off, I'm going to call her, and if I get her voicemail, which I will, because she never picks up, I'm going to play her this. So she has one. From me. In my voice. Not asking." },
       { choose: [
         { t: "(Hold the phone up. Steady. By her mouth.)", notes: 3, then: [
@@ -1214,7 +1214,7 @@
       ] },
       { n: "Something settled in Solar as Hyein said it, under the breastbone; a card that had been all threads all year, gold, tangled, coming off at the ends, pulled tight in one long movement and knotted, and finished. The Lovers. It didn't feel like anything Solar had chosen. It felt like watching somebody cut a thread clean, the right one, first try." },
       { n: "They went down at five, when the lights came on along the car-park ramp. On the stairs Hyein stopped, and took the dead phone out once more, and pressed play on the eleven seconds, the old one, and held it up so they could both hear it in the stairwell, which echoed." },
-      { n: "*It's Mom, call me back, why do you never pick up.* A pause. A breath. And then the soft part at the end, too quick to catch, that Hyein had lip-read four hundred nights." },
+      { n: "*It's Mom, call me back, why do you never pick up.* A pause. A breath. And then the soft part at the end, too quick to catch, that Hyein had lip-read four hundred times." }, // Dec 13 2026 (review) (about ten months of nights)
       { n: "This time Solar caught it." },
       { n: "*Come home soon, okay?*" },
       { n: "Hyein turned the phone off. She put it in her coat. On the landing she stood very straight, tall in the long dark coat she'd made herself, with the persimmon-red lining showing at the cuff where she'd turned it back; and said, in the voice she had, to the stairwell, to nobody, *I will*, and went on down." }
@@ -1233,7 +1233,7 @@
           { s: 'hyein', f: 'sad', t: "...And maybe I'll try her. Maybe that's allowed now too." }
         ] },
         { t: "(Feel the cloth through the paper.)", notes: 3, then: [
-          { n: "She put her hand on the bag. Hyein let her. Through the paper the cloth was cool and dense and soft, and it gave under her fingers the way good cloth does, and Hyein watched her face while she felt it, for a verdict, the way she'd watched her eat Cherry's cake." },
+          { n: "She put her hand on the bag. Hyein let her. Through the paper the cloth was cool and dense and soft, and it gave under her fingers the way good cloth does, and Hyein watched her face while she felt it, for a verdict, the way she watched a hem." }, // Dec 13 2026 (review) (Cherry can be dead after 1/20)
           { s: 'hyein', f: 'happy', t: "...Right? *Right?* I nearly cried in the shop. The old man gave me a discount for crying. That's a real discount. He wrote it on the receipt." }
         ] }
       ] },
