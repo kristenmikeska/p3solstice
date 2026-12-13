@@ -174,14 +174,15 @@
     { id: 'regular', t: 'I think I’m a regular here.', soaks: 12, r: [R('haechan', 'You’re here more than the tiles.'), R('hanni', 'She’s got a favourite stool. I’ve seen her defend it.')] },
     // ── A: the time of year, the weather, the day
     { id: 'sakura-trees', t: 'The cherry trees by the station are going.', m: [4], r: [R('yukari', 'Already? We only just got here.'), R('akihiko', 'Two weeks. Then it’s green.'), R('fuuka', 'We should go before it rains.')] },
-    { id: 'gw-rain', t: 'Golden Week, and it rained the whole time.', m: [5], after: '5/5', r: [R('junpei', 'Best beach trip of my life. Didn’t see the beach once.'), R('hanni', 'Nine hours of cards. I won seven.'), R('hyein', 'She cheated at four.')] },
+    { id: 'gw-rain', t: 'Golden Week, and it poured on our beach day.', m: [5], after: '5/5', r: [R('junpei', 'Best beach day of my life. Right up to three-twenty.'), R('hanni', 'Then nine hours of cards. I won seven.'), R('hyein', 'She cheated at four.')] }, // Dec 13 2026 (review) (the 5/3 beach day was sunny until the downpour)
     { id: 'tsuyu', t: 'Is it ever going to stop raining?', m: [6], r: [R('yunjin', 'July.'), R('yukari', 'Rainy season. Everything smells like umbrellas.')] },
     { id: 'too-hot', t: 'It’s too hot outside to be in hot water.', m: [7, 8], r: [R('junpei', 'That’s what I SAID.'), R('akihiko', 'That’s the point. You come out and the night feels cold.'), R('haechan', 'That’s not what cold means, Sanada.')] },
     { id: 'festival', t: 'Who’s going to the summer festival?', m: [8], before: '8/14', r: [R('hanni', 'Everyone. Yukata. It’s on the board.'), R('junpei', 'I’m winning a goldfish. I’ve trained.')] },
     { id: 'crickets', t: 'The nights are getting cooler.', m: [9], r: [R('fuuka', 'The crickets started. Did you hear them on the walk?'), R('ken', 'There’s one under the dorm steps. Koromaru is very worried about it.')] },
     { id: 'culture', t: 'Has anyone decided anything for the culture festival?', m: [10], r: [R('hanni', 'I’ve decided several things. Nobody listens.'), R('junpei', 'We listen! We just don’t do them.')] },
     { id: 'hands', t: 'My hands have only just warmed up.', m: [11], r: [R('yukari', 'November’s mean like that.'), R('aigis', 'Your hands were nine degrees on the walk here. I was holding them.')] },
-    { id: 'xmas', t: 'Christmas is in two weeks.', m: [12], before: '12/21', r: [R('junpei', 'And who’s got plans? Huh? HUH? Season Two, people.'), R('yukari', 'Junpei, it’s a bath.')] },
+    { id: 'xmas', t: 'Christmas is nearly here.', // Dec 13 2026 (review) (plays 12/1-12/20)
+      m: [12], before: '12/21', r: [R('junpei', 'And who’s got plans? Huh? HUH? Season Two, people.'), R('yukari', 'Junpei, it’s a bath.')] },
     { id: 'newyear', t: 'Happy New Year, everyone.', m: [1], before: '1/16', r: [R('akihiko', 'Did you write your goals down? I wrote mine down.'), R('junpei', 'Mine says sleep more. I’m crushing it.')] },
     { id: 'feb-exams', t: 'Exams in a week.', m: [2], r: [R('aigis', 'Seven days, four hours.'), R('junpei', 'Why would you SAY it.')] },
     { id: 'march', t: 'It’s almost March.', m: [2, 3], after: '2/20', r: [R('fuuka', '…Don’t. Not yet.'), R('yukari', 'Let’s just sit, okay? Let’s just sit for a bit.')] },
@@ -316,7 +317,7 @@
     R('jihoon', 'Is this the right side? I can’t see. There’s steam in my everything.'),
     R('jungwon', 'Good evening. Ah. Sorry. That was too loud. Good evening.'),
     R('appa', '(A cough over the wall. One, deliberate. Her father, letting her know he’s there, and that it’s all he’ll say.)'),
-    R('aigis', 'The men’s side is occupied by four. Hello, men’s side.')
+    R('aigis', 'The men’s side is occupied by three. Hello, men’s side.') // Dec 13 2026 (review) (this opener needs exactly three over the wall)
   ];
   const B_OPEN = {
     haechan: ['…Sol? I’d know that sigh anywhere.', 'Is that you? Nobody else in this town sits down in water like they’re mad at it.', 'Hey. It’s me. The old man left. It’s just us and the mural.'],

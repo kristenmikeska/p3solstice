@@ -368,7 +368,7 @@
     hobbies: { t: 'Rio: tennis, serving out of the ball cart after the team goes. Saori: books, and the gray notebook.', rank: 2 },
     days: 'Gekkoukan, like me. Rio: the tennis courts after school. Saori: the library, or reading by the courts.',
     learned: {
-      2: 'The only two at Gekkoukan outside the dorm who remember me. They spent a whole lunch checking.',
+      2: 'Outside the household, the only two at school who remember me. They spent a whole lunch checking.', // Dec 13 2026 (review) (the guesthouse arrivals at Gekkoukan remember her too)
       4: 'Their Tanabata strips had stay written on the back. Saori took them down after Mitsuru.',
       6: 'Rio got a scholarship letter from a university in Sapporo. Women\'s tennis team.',
       8: "Rio sleeps on Saori's floor, holding her hand shut all night. Saori's mom thinks it's exam study.",

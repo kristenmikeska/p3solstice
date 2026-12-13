@@ -112,7 +112,7 @@
   ]);
   text('eqie-rh-1014', 'hanni', '10/14', RH,
     [['hanni', "can i say something and you don't make it weird"], ['hanni', 'on the terrace. at the end. i saw his face. i have never seen anybody hold on like that. not to anything'], ['hanni', "that's all. i just think about it sometimes. when i see you two in the kitchen"]],
-    [["i think about it too", 'hanni', 3, [['hanni', "good. okay. that's enough feelings for a tuesday"]]],
+    [["i think about it too", 'hanni', 3, [['hanni', "good. okay. that's enough feelings for a thursday"]]], // Dec 13 2026 (review) (10/14/2010 is a Thursday)
      ["it's not weird", 'hanni', 2, [['hanni', "it's a LITTLE weird. it's fine"]]]]);
   memory('eqie-rh-fireworks', RH, '12/27', '12/30', 'late', 'Iwatodai Dorm · Her Room', ROOM_N, [
     { n: "The week between Christmas and New Year had the same light as last year's, low and gold and brief, and her hands kept finding things to hold. A mug. The edge of the desk. The hem of her sleeve." },
@@ -194,7 +194,7 @@
     { n: "But in the house in Incheon the seventh stair creaked, and everyone who lived there knew it, and stepped over it or onto its edge, and the light at the top was always left on for whoever was still out. Her body hadn't caught up. Her body was still coming home to that house, a stair at a time." }
   ]);
   text('eqie-s-0705', 'girls', '7/5', STR,
-    [['chaewon', 'it is a wednesday and kazuha has found nuts'], ['kazuha', "they're walnuts. you crack one with your teeth and say it, the thing, and the year can't hurt you"], ['sakura', "that's daeboreum. it's july"], ['kazuha', "the year doesn't know what month it is. we're in a well"]],
+    [['chaewon', 'it is a monday and kazuha has found nuts'], ['kazuha', "they're walnuts. you crack one with your teeth and say it, the thing, and the year can't hurt you"], ['sakura', "that's daeboreum. it's july"], ['kazuha', "the year doesn't know what month it is. we're in a well"]], // Dec 13 2026 (review) (7/5/2010 is a Monday)
     [['crack one for me', null, 0, [['kazuha', 'done. you are protected until february'], ['eunchae', 'she did it with her BACK teeth. legend']]],
      ["i'm selling you my heat", null, 0, [['chaewon', 'NO. you have to say it before anyone says your name'], ['sakura', 'solar'], ['chaewon', "too late. it's mine now. i'm so hot"]]]],
     { noFlag: LATER });
@@ -294,7 +294,7 @@
     [['a ledger', 'jungwon', 2, [['jungwon', "It's very thorough. We're low on barley."]]],
      ['run for something', 'jungwon', 3, [['jungwon', "There's nothing to run for."], ['jungwon', "...I'll find something."]]]]);
   text('eqie-h-0912', 'kims', '9/12', HOX,
-    [['kim-dad', 'Nana sleeps by your door.'], ['kim-dad', "In the guesthouse. Every night. On the side that isn't yours."], ['kim-mom', 'He has never once in his life been told which side is whose. He just knows.']],
+    [['kim-dad', 'At home, Nana slept by your door.'], ['kim-dad', "Every night. On the side that isn't yours."], ['kim-mom', 'He has never once in his life been told which side is whose. He just knows.']], // Dec 13 2026 (review) (Nana stayed home in Hanlim; the Kims are at the boarding house)
     [['he always knew', 'parents-hoax', 3, [['kim-dad', 'Yes.']]],
      ['(Send a photo of Koromaru.)', 'parents-hoax', 2, [['kim-mom', 'Oh, a friend for him.'], ['kim-dad', 'Nana will be jealous. Good. It builds character.']]]]);
   memory('eqie-h-tteokguk', HOX, '12/26', '1/8', 'early', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen', [
@@ -527,8 +527,8 @@
     { n: "There was no ice. Only a dry street in Iwatodai, and the dorm's lights coming on one window at a time ahead of her. She walked the rest of the way like she was skating anyway, short and careful, and nobody saw." }
   ]);
   text('eqie-h-0215', 'kims', '2/15', HOX,
-    [['kim-mom', 'It snowed a little at the guesthouse. Nana tried to dig a hole in it.'], ['kim-dad', 'He dug the hole you dug last winter. The same shape. He has a very good memory for holes.']],
-    [['tell him good boy', 'parents-hoax', 3, [['kim-mom', 'We did. He agreed.']]],
+    [['kim-mom', 'It snowed a little here. Your father went to the window and said Nana would be digging.'], ['kim-dad', 'The hole you dug last winter. The same shape. He has a very good memory for holes.']], // Dec 13 2026 (review) (Nana stayed home in Hanlim; nobody lives at the guesthouse)
+    [['tell him good boy', 'parents-hoax', 3, [['kim-mom', 'We will, when we are home. He will agree.']]], // Dec 13 2026 (review) (Nana is at home)
      ["that was jihoon's hole", 'parents-hoax', 2, [['kim-dad', "It was everyone's hole. Nobody will admit to it."]]]]);
   // Stay
   text('eqie-st-0811', 'junpei', '8/11', STY,

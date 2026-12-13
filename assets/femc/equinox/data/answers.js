@@ -59,7 +59,7 @@
 
   moment('eqx-ans-how-sleep', { slot: 'early', after: '4/12', until: '4/26', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Dining Room', bg: 'iwatodaidorm-diningroom' }, [
-    N("Breakfast for fourteen was a sport, and Solar came down late enough to have lost it. The good bread was gone. The rice cooker was scraped to its last grey crust, and somebody had left the milk out, and the whole room smelled of burnt toast and the red bean paste Junpei swore was a vegetable."),
+    N("Breakfast for the whole dorm was a sport, and Solar came down late enough to have lost it. The good bread was gone. The rice cooker was scraped to its last grey crust, and somebody had left the milk out, and the whole room smelled of burnt toast and the red bean paste Junpei swore was a vegetable."), // Dec 13 2026 (review) (twelve live at the dorm in April)
     N("Yukari was the only one still at the table, both hands round a mug, with the look of someone who'd been waiting for a particular person to come down and was going to pretend she hadn't.")
   ], 'yukari', 'neutral', "Morning. You look like you slept in a shoe. How'd you sleep?", [
     A("Fine. Like a rock.", L('yukari', 'serious', "Rocks don't kick the wall at three in the morning. Sit. I'll do you toast.")),
@@ -88,7 +88,7 @@
     N("The roof at evening had the last warm of the day stored in its concrete, and Akihiko was sitting on the edge of a planter re-taping his knuckles with the tape he always had, tearing it with his teeth. She'd come up to be alone. He'd come up for the same reason and neither of them minded."),
     N("She said something about getting home before dark, the dorm, she meant, and he looked up from the tape.")
   ], 'akihiko', 'neutral', "You said home. Which one?", [
-    A("Here. The dorm.", L('akihiko', 'happy', "Good answer. Shinji'll pretend he didn't hear it, but he'll be pleased.")),
+    A("Here. The dorm.", L('akihiko', 'happy', "Good answer. Shinji'll be pleased when I tell him. He'll pretend he isn't.")), // Dec 13 2026 (review) (Shinjiro is in hospital till late May)
     A("I don't know anymore.", L('akihiko', 'sad', "That's honest. That's... more than most people manage.")),
     W('syracuse', "A town where it snows from November on.", L('akihiko', 'happy', "Sounds like good training weather. Tell me about it sometime. The real version.")),
     W('incheon', "A house near the harbor. You can hear the boats.", L('akihiko', 'serious', "Boats. Huh. I'd have guessed somewhere louder for you.")),
@@ -117,7 +117,7 @@
   moment('eqx-ans-are-you-okay', { slot: 'early', after: '5/6', until: '5/20', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Hallway', bg: 'iwatodaidorm-hallway', music: 'tender' }, [
     N("Golden Week had gone by like weather, the beach and the rain and the cards, and the house had come back from it louder, and Solar had come back from it quieter, and the only person who'd said anything about it was Yukari, who caught her in the upstairs hall with her shoes in her hand."),
-    N("She didn't ask in front of anyone. She waited until the bathroom door shut behind the last first-year, and then she leaned on the wall beside Solar's door like she'd just happened to stop there.")
+    N("She didn't ask in front of anyone. She waited until the bathroom door shut behind the last of the others, and then she leaned on the wall beside Solar's door like she'd just happened to stop there.") // Dec 13 2026 (review) (no first-years live at the dorm)
   ], 'yukari', 'serious', "Hey. Are you okay? Like, actually. Not the answer you give Junpei.", [
     A("I'm fine. Really.", [{ flag: 'eqx-ans-yukari-fine' }, L('yukari', 'sad', "...Okay. I'll stop asking. For today.")]),
     A("No. Not really.", [{ flag: 'eqx-ans-yukari-truth' }, L('yukari', 'sad', "Okay. Thanks for not lying. That's all I wanted. ...You don't have to say why.")]),
@@ -225,7 +225,7 @@
 
   moment('eqx-ans-u-up', { slot: 'late', after: '6/14', until: '6/30', time: 'Late',
     place: "Iwatodai Dorm · Solar's Room", bg: 'eqx-solar-dormroom-night', music: 'tender' }, [
-    N("The red hour came and went at midnight the way it always did now, the room going the color of the inside of a mouth and then back, and she lay with her eyes open through all of it and counted, and at twelve-forty the flip phone buzzed against the pillow."),
+    N("The red hour came and went at midnight the way it always did now, the room going the color of the inside of a mouth and then back, and she lay with her eyes open through all of it and counted, and at ten past one the flip phone buzzed against the pillow."), // Dec 13 2026 (review) (the June red hour runs to about 1:05)
     { phone: [{ from: 'haechan', t: 'u up' }], contact: 'haechan' },
     N("Two letters. Under them, the little dots of him typing more, and then not, and then typing again. One floor down, through the boards, she could hear a dryer thumping.")
   ], null, null, null, [
@@ -340,15 +340,15 @@
 
   moment('eqx-ans-cant-sleep', { slot: 'late', after: '8/15', until: '8/24', time: 'Late',
     place: 'Iwatodai · Konbini', bg: 'port-island-konbini-night', music: 'tender' }, [
-    N("Half past twelve, the red gone over and the town back, and the konbini by the station lit up white and humming like nothing had happened, which for the konbini nothing had. Jaehyun was in the drinks aisle in a T-shirt and his father's old sandals, holding two cans and putting neither back."),
-    N("He saw her come in and didn't look surprised. Nobody in Iwatodai looked surprised at half past twelve anymore.")
+    N("Half past one, the red gone over and the town back, and the konbini by the station lit up white and humming like nothing had happened, which for the konbini nothing had. Jaehyun was in the drinks aisle in a T-shirt and his father's old sandals, holding two cans and putting neither back."), // Dec 13 2026 (review) (mid-August the red runs past one)
+    N("He saw her come in and didn't look surprised. Nobody in Iwatodai looked surprised at half past one anymore.") // Dec 13 2026 (review) (as above)
   ], 'jaehyun', 'neutral', "What do you get? When you can't sleep?", [
     A("Whatever's on sale.", L('jaehyun', 'happy', "Practical. Okay. These are on sale. Both.")),
     A("Nothing. I just come in for the light.", L('jaehyun', 'serious', "Yeah. ...Yeah, that's why I come in too.")),
     W('syracuse', "In Syracuse? Bad coffee from the place on the corner and a walk round the quad.", L('jaehyun', 'happy', "The corner place. God. That coffee was a hate crime. I miss it.")),
     W('incheon', "In Incheon there was a pojangmacha that stayed open. I'd sit and not order.", L('jaehyun', 'serious', "And they let you. Yeah. People let you sit, at home.")),
     W('seoul', "In Seoul? Banana milk. Always banana milk.", L('jaehyun', 'surprised', "They have it. Top shelf. I'll reach. You're short.")),
-    S('kindness', 3, "You first. What's keeping you up?", [N("He looked at the cans in his hands for a while, and then put one back."), L('jaehyun', 'sad', "My dad snores now. He didn't used to. I lie there listening to make sure he still is. ...Get the banana milk. My treat.")]),
+    S('kindness', 3, "You first. What's keeping you up?", [N("He looked at the cans in his hands for a while, and then put one back."), L('jaehyun', 'sad', "My dad used to snore through the wall at home. I keep waking up listening for it. ...Get the banana milk. My treat.")]), // Dec 13 2026 (review) (the window ends 8/24; Jaesang arrives 8/25)
     R('jaehyun', 3, 'Jaehyun', "(Take one of the cans and pay for both.)", L('jaehyun', 'flustered', "Hey. That's — okay. Next one's mine."))
   ]);
 
@@ -375,7 +375,7 @@
   ], 'haechan', 'neutral', "If you could skip one class here forever, no consequences, which one?", [
     A("Maths. Obviously.", L('haechan', 'happy', "Coward's answer. Right answer.")),
     A("None. I like being in class with you.", L('haechan', 'flustered', "...Don't say that at a normal volume in 3-F.")),
-    W('syracuse', "Whatever's at eight in the morning. I skipped every eight o'clock in Syracuse.", L('haechan', 'happy', "You did. You made me sign you in. I'm not doing it here, Mitsuru reads the register.")),
+    W('syracuse', "Whatever's at eight in the morning. I skipped every eight o'clock in Syracuse.", L('haechan', 'happy', "You did. You made me sign you in. I'm not doing it here, the teacher reads the register out loud.")), // Dec 13 2026 (review) (Mitsuru is at university)
     W('incheon', "We didn't have class in Incheon. We had the kitchen. I'd skip all of this for that kitchen.", L('haechan', 'sad', "Yeah. ...Yeah. Same. Don't make me miss it at lunch.")),
     W('seoul', "Whatever Hanlim's student council is doing right now. I'd skip it twice.", L('haechan', 'surprised', "I don't know what that means and I can tell I don't want to.")),
     F('eqx-hs-umbrella-held', "because you walked him past the well in the rain", "PE. The courtyard. I'd skip the courtyard forever.", [N("He looked out of the window, at the corner of the courtyard you could see from 3-F, and the plank lid, and the sign."), L('haechan', 'serious', "Done. I'll forge the note. Nobody's making you run laps round that.")]),
@@ -417,7 +417,7 @@
   ], 'yukari', 'neutral', "Let me. Who used to do your hair, before? You don't have to say.", [
     A("Nobody. I did it myself.", L('yukari', 'sad', "Then I'll do it. Hold still. You've got a knot like a fist back here.")),
     A("(Don't answer. Just hold still.)", N("Yukari did it in silence, slowly, the whole length, the way you'd do it for somebody who'd been sick, and put it up, and pinned it, and left her hand on Solar's shoulder for a second before she went.")),
-    W('syracuse', "My mom from Syracuse. Sunday mornings. She'd make me sit on the kitchen floor.", L('yukari', 'sad', "...Okay. Sit on the floor, then. I'll do Sunday morning. It's Tuesday. Whatever.")),
+    W('syracuse', "My mom from Syracuse. Sunday mornings. She'd make me sit on the kitchen floor.", L('yukari', 'sad', "...Okay. Sit on the floor, then. I'll do Sunday morning. It's a school day. Whatever.")), // Dec 13 2026 (review) (the window has no fixed weekday)
     W('incheon', "Eomma in Incheon. She pulled too hard. I'd give anything for her to pull too hard.", [N("Yukari's hands stopped. Then they started again, and pulled, hard, and Solar laughed out loud, which neither of them expected.")]),
     W('seoul', "My mom in Seoul did it while she yelled at me about school. Every morning.", L('yukari', 'happy', "Your grades are terrible and you never call. There. How's that?")),
     F('eqx-ans-yukari-truth', "because you told Yukari the truth in May", "My moms. All three. You know that. You knew it in May.", L('yukari', 'sad', "I know. I just wanted you to say it to somebody this month. Hold still.")),
@@ -453,7 +453,7 @@
 
   moment('eqx-ans-uchi', { slot: 'after', after: '10/25', until: '11/12', schoolOnly: true, time: 'After School',
     place: 'Kirijo Guesthouse · Lobby', bg: 'eqx-kirijo-guesthouse-lobby' }, [
-    N("Jungwon had taken over a corner of the guesthouse lobby with timetables, three of them, train and bus and the Group's own minibus, and was teaching her father from Seoul to read them in Japanese, one station at a time, with a patience that looked from outside like nothing and was everything he had. Her father had gone upstairs for his glasses. He'd been gone a while."),
+    N("Jungwon had taken over a corner of the guesthouse lobby with timetables, three of them, train and bus and the Group's own minibus, and was teaching her father from Seoul to read them in Japanese, one station at a time, with a patience that looked from outside like nothing and was everything he had. Her father had gone back for his glasses. He'd been gone a while."), // Dec 13 2026 (review) (he doesn't live at the guesthouse)
     N("Jungwon tapped the page with his pencil, two words circled, and kept his voice down.")
   ], 'jungwon', 'neutral', "He asked me which word means home. There are two. Which one would you teach him?", [
     A("The one people say. Uchi.", L('jungwon', 'serious', "That's what I said. The one that's people, not the building.")),
@@ -474,7 +474,7 @@
     W('syracuse', "In Syracuse, once, in a room with two girls who snored. I slept like the dead.", L('akihiko', 'happy', "Two people snoring is a wall. Nothing gets through. I'll ask Junpei to snore at your door.")),
     W('incheon', "In Incheon, in a house with ten people in it. You can sleep anywhere if there's enough noise.", L('akihiko', 'serious', "So we need more noise. That I can do.")),
     W('seoul', "In Seoul, on the library floor during exams. Best sleep of my life.", L('akihiko', 'happy', "On the floor. You'd have made a good boxer. They sleep anywhere.")),
-    F('eqx-ans-aki-ran', "because you ran with him at six in April", "The day we ran at six. I slept like a rock.", L('akihiko', 'happy', "Then we run. Tomorrow, six. River. Doctor's orders. I'm the doctor.")),
+    F('eqx-ans-aki-ran', "because you ran with him at six in the spring", "The day we ran at six. I slept like a rock.", L('akihiko', 'happy', "Then we run. Tomorrow, six. River. Doctor's orders. I'm the doctor.")), // Dec 13 2026 (review) (the run can be agreed on 5/1-5/2)
     S('courage', 4, "Not since the mothers. I'm not going to until they're back.", [N("He put the tape down."), L('akihiko', 'serious', "...Then neither am I. We'll sit up together. That's a plan, not a promise.")])
   ]);
 
@@ -504,7 +504,7 @@
     W('syracuse', "Syracuse. A roof with snow on it. You with no coat, like an idiot.", L('haechan', 'happy', "I had a coat. It was under you. ...Yeah. That roof. Me too.")),
     W('incheon', "Incheon. The garden step, at night. Somebody's slippers on the stone.", L('haechan', 'sad', "Mine. They were mine. ...Don't do that to me at seven in the morning.")),
     W('seoul', "Seoul, in winter. You've never seen it. I'd show you.", L('haechan', 'surprised', "You'd show me. Okay. Put it on the list. The after list.")),
-    F('eqx-ans-hc-up', "because you answered him after midnight in June", "Wherever you are at twelve-forty when you text me.", L('haechan', 'flustered', "...That's the laundry room. You want to be in the laundry room. That's so stupid. Okay.")),
+    F('eqx-ans-hc-up', "because you answered him after midnight in June", "Wherever you are at ten past one when you text me.", L('haechan', 'flustered', "...That's the laundry room. You want to be in the laundry room. That's so stupid. Okay.")), // Dec 13 2026 (review) (matches the June text's time)
     S('courage', 4, "Anywhere you'd come with me.", [N("The kettle clicked off. Neither of them moved to pour it."), L('haechan', 'serious', "Anywhere. That's not a choice, Sol. That's a dare. ...Fine. Anywhere.")])
   ]);
 
@@ -530,7 +530,7 @@
     A("The Well. Mostly the Well.", L('mitsuru', 'serious', "Yes. Everyone does. I've stopped writing it down. It's every page.")),
     A("Nothing. I don't remember them.", L('mitsuru', 'sad', "Lucky. Or careful. I can't tell which with you.")),
     W('syracuse', "A house in Syracuse with too many girls in it. Somebody always singing.", L('mitsuru', 'happy', "That sounds like this house. Minus the singing. Junpei doesn't count.")),
-    W('incheon', "A kitchen in Incheon. Ten people. Everybody talking over each other.", L('mitsuru', 'neutral', "Ten. We're fourteen. You keep dreaming of smaller houses.")),
+    W('incheon', "A kitchen in Incheon. Ten people. Everybody talking over each other.", L('mitsuru', 'neutral', "Ten. We're more than that. You keep dreaming of smaller houses.")), // Dec 13 2026 (review) (the house's count changes with the year)
     W('seoul', "A gym in Seoul at midnight. That's all. Just the lights going off, one by one.", L('mitsuru', 'serious', "...That's not a good dream. Tell me if it changes.")),
     F('eqx-ans-yukari-fine', "because you told Yukari you were fine in May", "I'm fine, Mitsuru.", L('mitsuru', 'sad', "You said that to Yukari in May. She told me. She was worried. I'm worried. Sit down.")),
     R('mitsuru', 5, 'Mitsuru', "Sometimes I dream I'm running this whole house and nobody's helped me.", [N("Mitsuru looked at her for a long moment and then, very unexpectedly, laughed, once, behind her hand."), L('mitsuru', 'happy', "Then wake up. I'll take the night shift.")])
@@ -568,7 +568,7 @@
 
   moment('eqx-ans-beans', { slot: 'after', after: '1/27', until: '2/12', time: 'After School',
     place: 'Iwatodai Dorm · Front Hall', bg: 'iwatodaidorm-hallway' }, [
-    N("Setsubun was coming, and Ken had bought the beans himself, a big bag of roasted soybeans with a paper oni mask stapled to the top, and he was dividing them into fourteen paper cups on the hall floor with Koromaru supervising from very close by, nose an inch from every cup."),
+    N("Setsubun was coming, and Ken had bought the beans himself, a big bag of roasted soybeans with a paper oni mask stapled to the top, and he was dividing them into paper cups on the hall floor, one for everyone in the house, with Koromaru supervising from very close by, nose an inch from every cup."), // Dec 13 2026 (review) (no fixed head count after 1/20)
     N("He counted under his breath. He counted the cups twice. Then he looked up at her with the mask pushed up on his forehead.")
   ], 'ken', 'neutral', "Do they throw beans where you're from? Or is it just here?", [
     A("Just here, I think. Teach me.", L('ken', 'happy', "Okay. Oni out, luck in. You throw them at the door. Hard. Not at Koromaru.")),

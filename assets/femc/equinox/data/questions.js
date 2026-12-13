@@ -281,7 +281,7 @@ Object.assign(window.FEMC_GAME_QUESTIONS, {
       { months: [9, 10], to: '10/10', t: '“Typhoon season. If one hits on a school day, maybe they’ll cancel. Please. Just one.”' },
       { months: [10], from: '10/1', to: '10/9', t: '“Blazers again. Mine smells like the closet. Like last year. I hate that it smells like last year.”' },
       { months: [10], from: '10/4', to: '10/17', t: '“Midterms again. Who keeps scheduling these? Is it the same person? I want to talk to them.”' },
-      { months: [10], from: '10/22', to: '10/28', t: '“The festival’s next week and our class still can’t decide between a café and a haunted house. Haunted house. Obviously.”' },
+      { months: [10], from: '10/22', to: '10/28', t: '“The festival’s nearly here and our class still can’t decide between a café and a haunted house. Haunted house. Obviously.”' }, // Dec 13 2026 (review) (plays 10/22-10/28; the festival is Fri 10/29)
       { months: [10, 11], from: '10/25', t: '“Has anyone else noticed the river road smells like rice? Like somebody’s cooking all the time, all night.”' },
       { months: [11], t: '“It’s getting cold. Time to dig out the scarf. And the other scarf.”' },
       { months: [11], from: '11/11', to: '12/8', t: '“Mr. Edogawa drew hills on the board again. Just hills. Then he stood there looking at them till the bell went.”' },
@@ -295,7 +295,7 @@ Object.assign(window.FEMC_GAME_QUESTIONS, {
       { months: [1, 2], t: '“It’s so cold my breath freezes. Who decided school should exist in winter?”' },
       { months: [2], to: '2/3', t: '“Setsubun. My little brother’s going to throw beans at my dad in a mask. My dad bought the mask himself.”' },
       { months: [2], from: '2/7', to: '2/12', t: '“Valentine’s is Monday. If I make chocolate for him and he doesn’t notice, I’m eating it on the roof. All of it.”' },
-      { months: [2], from: '2/19', t: '“Two more weeks and they graduate. Then we’re the third-years. Look at them. They look so tired.”' },
+      { months: [2], from: '2/19', t: '“Not long now and they graduate. Then we’re the third-years. Look at them. They look so tired.”' }, // Dec 13 2026 (review) (plays 2/19-2/28; graduation is 3/4)
       { months: [3], t: '“Graduation practice again. We’ve stood up and sat down so many times I think I’m going to do it in my sleep.”' }
     ],
     lunch: [

@@ -110,7 +110,7 @@
     reply: [R('aigis', 'then be wrong. i’ll help', 3, [M('aigis', 'I do not know how to be wrong on purpose. I will try. You may supervise.')]),
       R('aigis', 'stop writing ahead, aigis', 2, [M('aigis', 'I will write only today. Today: nothing stopped.')])] });
   // aigis 9: the roof in the snow; the tin's number; her census, kept or started again (lived path only)
-  ar('aigis', 9, { slot: 'evening', noFlag: 'dead.aigis', msgs: [M('aigis', 'Your prints are still in the snow on the roof. Both directions.'), M('aigis', 'I have asked Junpei not to walk there. He asked why. I said they are being kept.')],
+  ar('aigis', 9, { slot: 'evening', noFlag: 'dead.aigis', msgs: [M('aigis', 'Your prints are still in the snow on the roof. Both directions.'), M('aigis', 'I have asked everyone not to walk there. Someone asked why. I said they are being kept.')], // Dec 13 2026 (review) (rank 9 can play after 2/18: no Junpei by name)
     reply: [R('aigis', 'keep them as long as it snows', 3, [M('aigis', 'The forecast says four days. I will keep them four days. Then I will remember them.')]),
       R('aigis', 'go inside, aigis. it’s cold', 2, [M('aigis', 'I am inside. I am at the window. You can see the roof from here. That is the same thing, nearly.')])] });
 
@@ -145,7 +145,7 @@
       R('ken-koromaru', 'say it to yourself too', 3, [M('ken', '...I did. Quietly. Koromaru heard. He wagged.')])] });
   // ken-koromaru 9: THINGS WE DID, the rocket notebook on the kitchen table; the four lines in the doorframe
   ar('ken-koromaru', 9, { slot: 'evening', msgs: [M('ken', 'Line 112: Solar-san sat on the cold step with me for a long time and did not say it was cold.'), M('ken', 'Line 113: Koromaru sat on everybody\'s feet. Again. Mitsuru-san made me write "again".')],
-    reply: [R('ken-koromaru', 'write 114. ken kept the book', 3, [M('ken', 'That is about me. I am not allowed to write things about me. Junpei-san made that rule.'), M('ken', '...I wrote it in pencil.')]),
+    reply: [R('ken-koromaru', 'write 114. ken kept the book', 3, [M('ken', 'That is about me. I am not allowed to write things about me. That is the rule.'), M('ken', '...I wrote it in pencil.')]), // Dec 13 2026 (review) (rank 9 can play after 2/18: no Junpei by name)
       R('ken-koromaru', 'it was cold', 2, [M('ken', 'I know. That is why it is line 112.')])] });
 
   // fuuka-chenle 3: two chairs in the command room in October rain; Fuuka asleep sitting up; the madeleines
@@ -246,7 +246,7 @@
   // mark 7: the empty Oka house, the floured keys, "for Mark, who stays", the one held wrong note from the dark house
   ar('mark', 7, { slot: 'late', noFlag: 'dead.mark', msgs: [M('mark', 'can’t stop hearing that note'), M('mark', 'the one from the house. it’s wrong by half a step'), M('mark', 'like mine. she learned mine')],
     reply: [R('mark', 'play the real one. loud', 3, [M('mark', 'played it on the radiator. it’s not a piano. it helped a bit')]),
-      R('mark', 'come to the station tomorrow. i’ll listen', 3, [M('mark', 'ok. wednesday. i mean tomorrow. it’s tomorrow')])] });
+      R('mark', 'come to the station tomorrow. i’ll listen', 3, [M('mark', 'ok. tomorrow. i’m writing it on my hand')])] }); // Dec 13 2026 (review) (the rank has no fixed weekday)
   // mark 9: the station piano with Haechan on the floor, Haechan singing the real fifth, Mark letting someone else finish it
   ar('mark', 9, { slot: 'evening', noFlag: 'dead.mark', msgs: [M('mark', 'haechan sang the fifth on the platform again'), M('mark', 'people stared. he bowed'), M('mark', 'i let him finish it. that’s new. letting people finish')],
     reply: [R('mark', 'proud of you', 3, [M('mark', 'don’t. i’ll get weird'), M('mark', 'ok i’m weird now. thanks sol')]),
@@ -310,7 +310,7 @@
     reply: [R('yunjin', 'what time is it here', 2, [M('yunjin', "don't. i'm guessing. i'm guessing 6:10"), M('yunjin', "...it's 5:52. ugh. close")]),
       R('yunjin', 'save me a can of the bad coffee', 3, [M('yunjin', 'two cans. always two. one opened, one not'), M('yunjin', 'you know the rules')])] });
   // yunjin 5: the end of the pier, the fisherman's upside-down saucer, the sea in the daytime (any ticket choice)
-  ar('yunjin', 5, { slot: 'early', msgs: [M('yunjin', 'up'), M('yunjin', 'went back to the end of the pier at six. the saucer is still there. still upside down'), M('yunjin', "i didn't touch it. i said good morning to it. kazuha's rubbing off on me")],
+  ar('yunjin', 5, { slot: 'early', msgs: [M('yunjin', 'up'), M('yunjin', 'went back to the end of the pier at six. the saucer is still there. still upside down'), M('yunjin', "i didn't touch it. i said good morning to it. i've gone soft")], // Dec 13 2026 (review) (rank 5 can play after 1/20: no Kazuha by name)
     reply: [R('yunjin', 'did it turn this morning', 3, [M('yunjin', "it always turns. in the daytime. that's the rule"), M('yunjin', "i'm starting to believe the rule")]),
       R('yunjin', "next time i'm going in first", 2, [M('yunjin', "you won't. you'll wait for me. you always wait"), M('yunjin', "it's one of your worst qualities. i like it")])] });
   // yunjin 7: facing the town, Haechan's jacket, Bari counts (the tally on her wrist)
@@ -374,7 +374,7 @@
       R('parents-strangers', 'keep it down tomorrow too', 2, [M('miyeon-strangers', "We'll see."), M('taesang-strangers', '.')])] });
 
   // jihoon 3: the pharmacy, honey-lemon cough drops, the worst thing he's ever done (any answer to his ask)
-  ar('jihoon', 3, { slot: 'evening', msgs: [M('jihoon', 'throat update: better. the honey-lemon ones work'), M('jihoon', "junkyu ate four of them. he doesn't even have a throat thing"), M('jihoon', "i'm counting that as the parade")],
+  ar('jihoon', 3, { slot: 'evening', msgs: [M('jihoon', 'throat update: better. the honey-lemon ones work'), M('jihoon', "jaehyun ate four of them. he doesn't even have a throat thing"), M('jihoon', "i'm counting that as the parade")], // Dec 13 2026 (review) (rank 3 can play from 6/1; Junkyu arrives 7/22)
     reply: [R('jihoon', 'proud of you. pharmacy guy', 3, [M('jihoon', "don't call me that"), M('jihoon', 'ok call me that once')]),
       R('jihoon', "i'll read the boxes next time too", 3, [M('jihoon', "obviously. you're the box reader now. it's a lifetime position")])] });
   // jihoon 5: the gloved man in the service alley ("Park Jihoon-ssi?"), the warm paper fold on the bin
@@ -425,7 +425,7 @@
       R('hateclub', 'the demon was very good, jaehyuk', 2, [M('jaehyuk', "Thank you. I've been asked not to wear it to breakfast.")])] });
 
   // parents-hoax 3: Dad reads every sign aloud now; her ema on the rack (she's taken, or just home if played late)
-  ar('parents-hoax', 3, { thread: 'kims', slot: 'evening', msgs: [M('kim-dad', 'I went back up to the shrine at lunch. Read all the signs again. Out loud. A man asked me to stop.'), M('kim-dad', "I didn't stop."), M('kim-dad', 'There is rice in the cooker at the dorm. I made it. Come and eat it.')],
+  ar('parents-hoax', 3, { thread: 'kims', slot: 'evening', msgs: [M('kim-dad', 'I went back up to the shrine at lunch. Read all the signs again. Out loud. A man asked me to stop.'), M('kim-dad', "I didn't stop."), M('kim-dad', 'There is rice in the cooker. I made it. Come and eat it.')], // Dec 13 2026 (review) (rank 3 can play before the fathers move to the dorm on 10/26)
     reply: [R('parents-hoax', 'coming. save me a bowl', 3, [M('kim-dad', "I saved you two. You're too thin. Your mother would say so.")]),
       R('parents-hoax', "dad you don't have to read all of them", 2, [M('kim-dad', 'I do. She reads every one. Someone in this family has to.')])] });
   // parents-hoax 5: the pink slippers sewn up (or worn), fortune 27, great blessing, again
@@ -482,7 +482,7 @@
   // kazuha 3: cutting susuki on the flat stones in the first cool; "Come again on Thursday. The cat likes you."
   ar('kazuha', 3, { slot: 'evening', noFlag: 'dead.kazuha', msgs: [M('kazuha', 'The grass is in a vase by the door now. It is taller than the vase. It is almost taller than me.'), M('kazuha', 'The cat sat on your stone after you left. I told him Thursday.')],
     reply: [R('kazuha', 'tell him to save it for me', 3, [M('kazuha', 'He will sit on it. That is how cats save things, Solar-senpai.')]),
-      R('kazuha', 'did you get all of it cut', 2, [M('kazuha', 'All of it. My hands smell green. Chaewon says I smell like a field.')])] });
+      R('kazuha', 'did you get all of it cut', 2, [M('kazuha', 'All of it. My hands smell green. The others say I smell like a field.')])] }); // Dec 13 2026 (review) (rank 3 can play after 1/20: no Chaewon by name)
   // kazuha 5: the sprung stage in the gym, "you walk like her now", walking loud on purpose, counted out to the gate
   ar('kazuha', 5, { slot: 'early', noFlag: 'dead.kazuha', msgs: [M('kazuha', 'I walked loud all the way down the stairs this morning. On purpose.'), M('kazuha', 'Chaewon heard me from the hall and said good. She has never said good about my feet before.')],
     reply: [R('kazuha', 'keep walking loud', 3, [M('kazuha', 'Every step. They are mine. I keep telling them.')]),
