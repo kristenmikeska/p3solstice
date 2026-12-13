@@ -486,7 +486,7 @@
       { n: "The end room was open." },
       { n: "It was the only door in the corridor standing open, slid back a hand's width, and inside there was the same futon turned down, the same tray by the pillow, the same cup upside down on the tray, the same nothing, no dust. And laid across the foot of the futon, folded, a cotton yukata, indigo, with a pattern of small white cranes. It was her size. She could see it was her size from the door." },
       { ifRank: { mitsuru: 1 }, then: [
-        { n: "The end room. Mitsuru on the motorcycle in April, the long way past this house at nine at night, and a light coming on behind one of the upstairs screens as they passed, the end one, and nobody at the window." }
+        { n: "The end room. Mitsuru on the motorcycle that first night out, the long way past this house at nine, and a light coming on behind one of the upstairs screens as they passed, the end one, and nobody at the window." } // Dec 13 2026 (review) (Mitsuru's rank 1 can play after April)
       ] },
       { n: "The window looked down into the garden, onto the persimmon tree, and the well under it, and the blue hydrangeas leaning in round the cap with the rain beading on the moss." },
       // CG: eqx-end-room — an upstairs room in an old Japanese house on a rainy evening, a futon turned down, a cup upside down on a tray by the pillow, an indigo cotton yukata with small white cranes folded at its foot, a window onto a garden with a persimmon tree.
@@ -603,7 +603,7 @@
         { n: "Nozomi held up his empty bowl, in proof, and Mrs. Oka filled it, and patted his shoulder twice with her red-tipped glove, and left a faint pink print on his white school shirt that he didn't notice and nobody mentioned." }
       ] },
       { ifEvent: 'eqx-stage', then: [
-        { n: "Feet on the stairs. A girl came into the kitchen doorway in a T-shirt dark with sweat and a towel round her neck, tall, her hair scraped back, breathing like she'd been counting for an hour, and stopped when she saw Solar, and bowed a little, the way you bow to someone who's famous in a world you're not from." },
+        { n: "Feet on the stairs. A girl came into the kitchen doorway in a T-shirt dark with sweat and a towel round her neck, tall, her hair scraped back, breathing like she'd been counting for an hour, and stopped when she saw Solar, and lifted her chin at her, the small hello of a friend from three lives who was too out of breath for a bigger one." }, // Dec 13 2026 (review) (Chaewon knows Solar in every life; no stranger's bow)
         { s: 'chaewon', f: 'neutral', t: "Sorry. Water. Mrs. Oka, the floor upstairs is warm again. In the middle of the big room. Like someone's been lying on it." },
         { s: 'mrsoka', f: 'neutral', t: "Old houses keep the day in their boards, dear. It's only the sun." },
         { n: "Chaewon looked at the window. It was shut, and the big room upstairs faced the river side, where the sun didn't reach till evening. She looked at Solar, once, very straight, and filled her glass, and went back up." }
@@ -614,7 +614,7 @@
       { n: "Solar took the brush. She hadn't held one since school, one school, some school. She wrote her name in the characters she used here, slowly, and the ink went into the paper soft and black and spread a hair's width at the edges of every stroke, and Mrs. Oka watched her do it with her chin on her red-tipped glove and an attention Solar had only ever seen Aigis give anything: every stroke, every lift of the brush, the pressure, the angle, the way her wrist turned at the end of the last line." },
       { s: 'solar', f: 'neutral', t: "Don't you label yours?" },
       { s: 'mrsoka', f: 'happy', t: "I know mine." },
-      { n: "She pasted the label on the lid with a dab of rice paste and smoothed it flat with the side of her hand, twice, the way she'd smoothed the lapel in April, and looked at it with real satisfaction, and then at Solar, the same way." },
+      { n: "She pasted the label on the lid with a dab of rice paste and smoothed it flat with the side of her hand, twice, the way she'd smoothed the collar over the button, and looked at it with real satisfaction, and then at Solar, the same way." }, // Dec 13 2026 (review) (rank 1 can play after April; the collar, not a lapel)
       { s: 'mrsoka', f: 'neutral', t: "There. That's yours. Not this year; they want a whole year in the dark before they're any good. Next summer, we'll take the stone off together and see what they've become." },
       { s: 'mrsoka', f: 'neutral', t: "You'll be here next summer, won't you, child?" },
       { n: "She asked it the way you'd ask whether someone took sugar. She'd already turned to the stove." },
@@ -692,7 +692,7 @@
       { ifEvent: 'eqx-shoes', then: [
         { n: "On the veranda, in the shade, the three fathers sat in a row on the edge of the boards with their shoes off and their hands between their knees, watching the trays the way men watch a fire, and none of them had said a word since she came in. Mrs. Oka took them iced barley tea on a tray and closed each man's fingers round his glass with her own, and they let her." }
       ], else: [ { ifEvent: 'eqx-table-op', then: [
-        { n: "The mothers were in the garden. All three, in borrowed sun hats, turning plums at the far trays: Solji with her reading glasses on, doing it carefully and slightly wrong, and Mrs. Kim telling her so, and showing her, and doing it slightly wrong herself, and Miseon in the shade at the end of the last row saying nothing and doing it exactly right. They were laughing. Solar stood with a hot plum in her fingers and watched them laugh in Mrs. Oka's garden, three women in three white hats under a tree with no birds in it, and tried to remember another time she'd seen all three of them in one place in the sun, before this week, and couldn't, because there wasn't one." },
+        { n: "The mothers were in the garden. All three, in borrowed sun hats, turning plums at the far trays: Solji with her reading glasses on, doing it carefully and slightly wrong, and Mrs. Kim telling her so, and showing her, and doing it slightly wrong herself, and Miseon in the shade at the end of the last row saying nothing and doing it exactly right. They were laughing. Solar stood with a hot plum in her fingers and watched them laugh in Mrs. Oka's garden, three women in three white hats under a tree with no birds in it, and tried to remember another time she'd seen all three of them in one place in the sun, before they came through, and couldn't, because there wasn't one." }, // Dec 13 2026 (review) (rank 5 can play weeks after 8/25)
         { s: 'mrsoka', f: 'happy', t: "Aren't they lovely. I said they'd come. Didn't I say? I felt it in my knees." }
       ], else: [
         { n: "Upstairs, over the rail of the second-floor veranda, six futons hung airing in the sun. In pairs. Two and two and two, side by side, white, the kind with a pattern of small blue waves, beating very slightly against the rail in a wind that didn't reach the garden." },
@@ -702,7 +702,7 @@
         { s: 'solar', f: 'neutral', t: "Whose family?" },
         { s: 'mrsoka', f: 'neutral', t: "Oh, somebody's. There's always somebody's family coming, in a house like this. I like to be ready. You never know who'll want a chair." }
       ] } ] },
-      { n: "They finished the last tray. Mrs. Oka straightened up with a hand on the small of her back and looked down the rows of drying plums with the same satisfaction she'd turned on the button in April, and on Solar, and then she looked up, at the persimmon tree, at the hard green fruit hanging under its leaves like fists." },
+      { n: "They finished the last tray. Mrs. Oka straightened up with a hand on the small of her back and looked down the rows of drying plums with the same satisfaction she'd turned on the button at her counter, and on Solar, and then she looked up, at the persimmon tree, at the hard green fruit hanging under its leaves like fists." }, // Dec 13 2026 (review) (rank 1 can play after April)
       { s: 'mrsoka', f: 'neutral', t: "Tonight's the last night for these. They stay out for the dew, all night. Somebody ought to sit up with them, the last night. My mother always did, with a lamp." },
       { n: "She looked at Solar. She opened her mouth. Then she shook her head at herself and laughed, the embarrassed one, and put a gloved hand flat on her apron." },
       { s: 'mrsoka', f: 'neutral', t: "No. Twos. I know, I know. I won't ask." },
@@ -741,19 +741,19 @@
         { n: "The cicadas came back two steps outside the gate, so loud after the garden that she flinched. She walked up the hill in them with her pink hands in her pockets, and didn't look back." }
       ] },
       { ifFlag: 'eqx-oka-persimmon-yes', then: [
-        { n: "She put the green persimmon on her windowsill that night, beside last month's plum in its paper. Hard and green, a little fist, the stem still sharp from the twist." },
+        { n: "She put the green persimmon on her windowsill that night, beside the salting-day plum in its paper. Hard and green, a little fist, the stem still sharp from the twist." }, // Dec 13 2026 (review) (ranks 4 and 5 can fall in the same month)
         { n: "In the morning it was orange. Soft all the way through, heavy, shining, the skin gone thin as paper and sweet-smelling, as if two months had passed on the sill overnight while she slept, and when she touched it with one finger it gave, like something that had stopped resisting." }
       ] }
     ] },
     { after: '9/29', title: '6: bloom', place: 'Iwatodai · The Oka Boarding House', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-oka-gate' },
-      { n: "October was three days off and the air knew it. It came down the river road in the afternoon with an edge on it for the first time, thin, clean, smelling of cold water and the first fallen leaves, and every shop on the street had put out something orange, and over Mrs. Oka's wall the persimmon tree had gone heavy and bright with fruit, every bough bent down with it, as if the tree had been holding its breath all summer and let it out all at once." },
+      { n: "The year had turned toward autumn and the air knew it. It came down the river road in the afternoon with an edge on it, thin, clean, smelling of cold water and the first fallen leaves, and every shop on the street had put out something orange, and over Mrs. Oka's wall the persimmon tree had gone heavy and bright with fruit, every bough bent down with it, as if the tree had been holding its breath all summer and let it out all at once." }, // Dec 13 2026 (review) (October was two days off on 9/29, and rank 6 can play later)
       { ifEvent: 'eqx-empty-chair', then: [
         { n: "Haechan walked her to the corner. He did that now without being asked, the way he'd done it in September, and stood under the post-office lamp with his hands in his jacket and his eyes on the gate the whole time she was in, and she knew it without looking back, the way you know where the sun is with your eyes shut." }
       ], else: [
         { n: "Jaehyun walked her down. He was going anyway; he went every afternoon now, straight from school, to sit at the long table beside his father and not talk about it. He held the gate for her and went in ahead, the way you'd go into a hospital room ahead of someone to check what kind of day it was." }
       ] },
-      { n: "On the grass under the tree the windfalls lay where they'd dropped, split open, soft, dark orange going brown, sweet-smelling in the cool. Nothing was touching them. Not a wasp. Not an ant. In September, under fallen fruit." },
+      { n: "On the grass under the tree the windfalls lay where they'd dropped, split open, soft, dark orange going brown, sweet-smelling in the cool. Nothing was touching them. Not a wasp. Not an ant. Not one, under fallen fruit." }, // Dec 13 2026 (review) (rank 6 can play in October or November)
       { place: 'The Oka Boarding House · Veranda', time: 'After School', bg: 'eqx-oka-veranda-autumn', soft: true },
       // BG: oka-boarding-house-veranda-autumn — the long wooden veranda of an old Japanese house in thin autumn afternoon light, rows and rows of peeled orange persimmons hanging on strings from the eaves like a bead curtain, a basket of whole fruit and a pile of curled peel on the boards, the persimmon tree heavy with fruit beyond.
       { n: "Mrs. Oka was on the veranda, sitting on the edge of the boards with a basket of persimmons at her knee and a small knife, peeling. She did it in one long curl every time, round and round, the orange peel coming away unbroken and dropping onto a pile at her feet like sleeping things, and the fruit underneath was paler and wet and glistening." },
@@ -815,10 +815,10 @@
           { t: "How do you know what their hands were like?", notes: 1, then: [
             { s: 'mrsoka', f: 'neutral', t: "I held them, child. Every one of them, at that counter, with their hands in the flour beside mine." },
             { s: 'mrsoka', f: 'happy', t: "You learn a person's hands, making rice cakes together. You learn everything about them. I could tell you whose hands made every one in that tin." },
-            { n: "She'd said that in June, too, at the board, with the rain on the roof. Solar remembered it word for word. She hadn't, at the time, thought it was a sentence anybody would need to remember." }
+            { n: "She'd said that before, too, at the board, with the rain on the roof. Solar remembered it word for word. She hadn't, at the time, thought it was a sentence anybody would need to remember." } // Dec 13 2026 (review) (rank 3 can play after June)
           ] },
           { t: "(Say nothing. Watch her face.)", notes: 3, then: [
-            { n: "She didn't say anything. She watched Mrs. Oka's face when she turned round with the pot, and it was a kind face, a tired one, a little sad, round and soft at the jaw, the face of a woman in her fifties who'd been feeding three frightened men for a week, exactly what it looked like." },
+            { n: "She didn't say anything. She watched Mrs. Oka's face when she turned round with the pot, and it was a kind face, a tired one, a little sad, round and soft at the jaw, the face of a woman in her fifties who'd been feeding three frightened men, exactly what it looked like." }, // Dec 13 2026 (review) (rank 6 can play weeks after the bridge)
             { n: "Exactly. To the line. Solar looked at it the way Aigis looked at things, and for a second, at the hinge of the jaw, just under the ear, she thought there was a fold. The kind of fold a sheet makes when it's been pulled straight over something not quite the shape of a bed." },
             { n: "Then Mrs. Oka smiled, and it was gone, and there was only a face." }
           ] }
@@ -893,8 +893,8 @@
       { ifEvent: 'eqx-lease', then: [
         { n: "Solar had to. Mitsuru had asked her, in the command room, with the two pieces of paper under the lamp. *When you're at that table, watch her hands.* So she went to the table, and watched them. That was what she told herself on the walk down, every time, and it was true, and it wasn't the whole of it, and she knew that too." }
       ] },
-      { n: "Hanni walked her. She stopped at the gate the way she'd stopped in June, at the exact same post, as if she'd marked it, and folded her arms in her coat." },
-      { s: 'hanni', f: 'serious', t: "Same post. Same rules. Except it's dark at five now, so you're out by half four, and if you're not out by half four I'm not coming in after you, I'm coming in *through* that hedge, and I'm bringing everyone." },
+      { n: "Hanni walked her. She stopped at the gate at one exact post, the one nearest the latch, as if she'd marked it, and folded her arms in her coat." }, // Dec 13 2026 (review) (Hanni at the gate in rank 3 is only on eqx-hunted, which is 7/27, not June)
+      { s: 'hanni', f: 'serious', t: "This post. Mitsuru's rules. Except it's dark at five now, so you're out by half four, and if you're not out by half four I'm not coming in after you, I'm coming in *through* that hedge, and I'm bringing everyone." }, // Dec 13 2026 (review) (see :896)
       { s: 'hanni', f: 'neutral', t: "...Watch her hands, Sol. Mitsuru's not the only one who'd like to know." },
       { n: "Solar lifted the latch from the street side. The gate swung in on its own weight, without a sound, and knocked shut behind her, *there*, and the river went, two steps in, the way it always went." },
       { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden-shoji', soft: true },
@@ -938,8 +938,8 @@
       { ifFlag: 'dead.shinjiro', then: [
         { s: 'mrsoka', f: 'sad', t: "I sent boxes to the hall, for the boy who cooked. Twelve. For the mourners." },
         { ifFlag: 'eqx-oka-told-shinji', then: [
-          { s: 'mrsoka', f: 'neutral', t: "I'd sent him one of his own in August, you know. Like I said I would, so he'd know there were no hard feelings. I don't think he ate that one either." },
-          { n: "She said it mildly, to the lattice, wiping the wood down with her wet cloth. Solar's hands stopped on the paper she was lifting. She'd given her the name. In the hot garden, in August, with the plums. She'd given her the name, and wished she could put it back in her pocket, and hadn't been able to." }
+          { s: 'mrsoka', f: 'neutral', t: "I'd sent him one of his own, after the plums, you know. Like I said I would, so he'd know there were no hard feelings. I don't think he ate that one either." }, // Dec 13 2026 (review) (rank 5 can play in September)
+          { n: "She said it mildly, to the lattice, wiping the wood down with her wet cloth. Solar's hands stopped on the paper she was lifting. She'd given her the name. In the hot garden, with the plums. She'd given her the name, and wished she could put it back in her pocket, and hadn't been able to." } // Dec 13 2026 (review) (rank 5 can play in September)
         ], else: [
           { s: 'mrsoka', f: 'neutral', t: "Somebody threw them all away again. Behind your dorm, this time. Twelve boxes, never opened. Somebody who loves you all very much. People do strange things for love." }
         ] }
@@ -1008,7 +1008,7 @@
       { n: "The string had a loop at the top for carrying. The brown paper had come untucked at one corner, and through the gap Solar could see a fold of cream wool, soft, clean; and running across the fold, very small and close and even, a line of new stitching in white thread, the kind of seam you'd sew down the middle of a back." },
       { place: 'The Oka Boarding House · Upstairs', time: 'After School', bg: 'eqx-oka-upstairs', soft: true },
       { n: "The end room's screen went back last. Mrs. Oka carried it up the stairs herself, and Solar went behind her, and at the top of the stairs, at the end of the long corridor of dark boards, with the new paper glowing in all the doors down one side like a row of lamps, Mrs. Oka stopped at the empty track of the end room, and didn't go in, and stood with the screen held in front of her, waiting." },
-      { n: "The room was the same as in June. A futon made up on the floor with the blue-wave quilt turned back at one corner. A cup upside down on a tray by the pillow. On the quilt, folded, the indigo yukata with the white cranes, in Solar's size." },
+      { n: "The room was the same as on the rainy evening. A futon made up on the floor with the blue-wave quilt turned back at one corner. A cup upside down on a tray by the pillow. On the quilt, folded, the indigo yukata with the white cranes, in Solar's size." }, // Dec 13 2026 (review) (rank 3 can play after June)
       { ifFlag: 'eqx-oka-night-stayed', then: [
         { s: 'mrsoka', f: 'neutral', t: "You slept in it once, child. The only one who ever has. I've not changed the sheets. I know I should. I keep meaning to." }
       ] },
@@ -1045,7 +1045,7 @@
           { n: "She turned round and put it down on the step outside the gate, on the street side, neatly, the way you'd leave something on a step for someone to find. Hanni watched her do it and didn't say anything, and took her hand, and they went up the hill. At the corner Solar looked back. The parcel was gone from the step. The gate was shut. Nobody had opened it." }
         ] }
       ] },
-      { n: "That night from the dorm roof, with the town red at midnight and everyone in the house in their coffins and the hum in the soles of her feet, Solar looked down the hill to the river side, where the lamps lit nothing and Aigis could never hear, and there, at the end of the dark, where there should have been no light at all, there was one: an upstairs window, small and square, glowing gold and even through new paper, the way a lamp glows in a room where somebody has been waiting up." }
+      { n: "That night from the dorm roof, with the town red at midnight and everyone in the house in their coffins and the hum in the soles of her feet, Solar looked down the hill to the river side, where the lamps lit nothing and no navigator had ever been able to hear, and there, at the end of the dark, where there should have been no light at all, there was one: an upstairs window, small and square, glowing gold and even through new paper, the way a lamp glows in a room where somebody has been waiting up." } // Dec 13 2026 (review) (Aigis can be dead by a late rank 7)
     ] },
     // Rank 8 (Nov 16): one sound short. From 11/25 (the mothers back since 11/22), after school, Yunjin at the gatepost. Before 12/9
     // (eqx-persimmon not played): Mr. Edogawa at her table on a Thursday, being told "the part about the children in the tree"
@@ -1152,11 +1152,11 @@
       ] },
       { n: "The last string came down. The box was full. Mrs. Oka fitted the lid on with both white hands and tied it with a red cord, in a bow, and set it on Solar's knees, and the weight of it was surprising, as if there were more in it than fruit." },
       { s: 'mrsoka', f: 'happy', t: "For New Year. For your table up the hill. Don't open it before. They want the whole of the dark first." },
-      { n: "Then she sat back on her heels on the boards, with the empty strings hanging bare under the eaves above them, and the light going, and the frost coming back up the grass from the well as the sun went off it, and she looked at Solar for a while without saying anything. Fondly. The way she'd looked at the button in April, and the sock, and the label on the crock." },
+      { n: "Then she sat back on her heels on the boards, with the empty strings hanging bare under the eaves above them, and the light going, and the frost coming back up the grass from the well as the sun went off it, and she looked at Solar for a while without saying anything. Fondly. The way she'd looked at the button on the stool, and the sock, and the label on the crock." }, // Dec 13 2026 (review) (rank 1 can play after April)
       { s: 'mrsoka', f: 'neutral', t: "The girls call me Oka-san. Everybody does, here. The gentlemen, the man at the rice shop. Did you ever notice it's very nearly the word?" },
       { s: 'mrsoka', f: 'neutral', t: "Okaasan. Only one sound short. I've always thought that was a sort of joke somebody made, a long time ago, for a woman who never had any of her own. To have to hear it every day with one sound missing." },
       { s: 'mrsoka', f: 'neutral', t: "Would you say it? Just the once. The whole of it. Nobody ever has." },
-      { n: "She asked it so quietly, so plainly, kneeling on the cold boards in her brown cardigan with her white-dusted hands folded in her lap, that it went in under everything, the way the question about her mother had gone in on the stool in April. And Solar felt her own mouth begin to make the shape. Felt it, the way you feel a yawn coming, from the back of the throat, warm, before she'd decided anything at all." },
+      { n: "She asked it so quietly, so plainly, kneeling on the cold boards in her brown cardigan with her white-dusted hands folded in her lap, that it went in under everything, the way the question about her mother had gone in on the stool that first afternoon. And Solar felt her own mouth begin to make the shape. Felt it, the way you feel a yawn coming, from the back of the throat, warm, before she'd decided anything at all." }, // Dec 13 2026 (review) (rank 1 can play after April)
       { choose: [
         { t: "...Okaasan.", notes: 3, tally: { cakes: 1, 'asks.solar.name': 'yes' }, flag: 'eqx-oka-name-yes', then: [
           { n: "It came out soft. It came out the way it would have come out at a kitchen door in some life, coming in late, calling down the stairs; and Mrs. Oka closed her eyes." },
@@ -1167,7 +1167,7 @@
         { t: "I've got mothers. Three of them. They're home.", notes: 2, tally: { 'asks.solar.name': 'no' }, then: [
           { n: "The flicker. And this time Solar was looking right at her when it came, and it wasn't in her face at all. It was in the strings. Every bare string under the eaves swung, once, all together, the whole length of the veranda, toward the house, as if something had drawn a long breath in through the screens." },
           { s: 'mrsoka', f: 'neutral', t: "Three. So you have. And all of them home." },
-          { s: 'mrsoka', f: 'happy', t: "Lucky girl. I said so in April, didn't I. Every one of them a long way off. And look. Not so far now." }
+          { s: 'mrsoka', f: 'happy', t: "Lucky girl. Every one of them a long way off, once. And look. Not so far now." } // Dec 13 2026 (review) (she said 'lucky girl' only on one rank-1 choice)
         ] },
         { t: "That word's mine to give. I'll give it to who I choose.", notes: 2, tally: { choose: 1, 'asks.solar.name': 'choose' }, flag: 'eqx-oka-name-mine', then: [
           { n: "Still. All the way still, on her knees on the boards, her white hands in her lap; and for one long second the garden was so silent that Solar could hear the frost, actually hear it, a faint crisp ticking in the grass as it came up toward the house from the well." },
@@ -1239,7 +1239,7 @@
           { n: "She kept the time. *Thump,* and the hand; *thump,* and the hand. After a while she stopped watching it, the way you stop watching your own feet on a long walk, and that was worse, in a way, the not watching; the hand going in and out under the falling weight a dozen times, two dozen, and her trusting it, and it never once wrong." }
         ] },
         { t: "(Bring it down a beat early. Where her hand is.)", notes: 1, then: [
-          { n: "She didn't decide to. Her arms decided, the way her mouth had decided the word in November, and the mallet came down a beat early, fast, hard, square on the place where the wet gray glove was folding the rice." },
+          { n: "She didn't decide to. Her arms decided, the way her mouth had started on the word on the veranda, and the mallet came down a beat early, fast, hard, square on the place where the wet gray glove was folding the rice." }, // Dec 13 2026 (review) (rank 8 can play in December; she said the word only on one path)
           { n: "*Thump.*" },
           { n: "Rice. Only rice. The glove was on the rim of the mortar, folded on itself, resting, the way you'd rest a hand on the edge of a table. Solar hadn't seen it go. She'd been looking right at it. There'd been no going. It had been in the rice and then it had been on the rim, and in between there'd been nothing at all, not even a blur." },
           { n: "Mrs. Oka looked up at her. Kindly. A little puff of steam went up between them off the rice." },
@@ -1256,7 +1256,7 @@
       { place: 'The Oka Boarding House · Veranda', time: 'After School', bg: 'eqx-oka-veranda-evening', soft: true },
       { n: "They shaped it on the veranda boards. You pinched off a piece while it was still hot enough to hurt and rolled it between your palms, round and round, till it was smooth and round as an egg, and set it down in rows on a tray dusted white. Mrs. Oka dusted her hands from a paper sack of starch, and Solar's hands, and the tray, and the boards, until everything was white." },
       { s: 'mrsoka', f: 'neutral', t: "It's only potato starch. To stop it sticking. Nothing else would do. Flour's too rough for mochi. You want the finest there is." },
-      { n: "The rows filled. Thirty. Forty. Small and white and soft, cooling, in the gray light under the eaves where the persimmon strings had hung. Solar's palms were white again, the creases of them, the lines of her fingers, the way they'd been in November, and she looked at her hands and rolled the next one, and the next, because her hands had been given something to do and they didn't know how to stop." },
+      { n: "The rows filled. Thirty. Forty. Small and white and soft, cooling, in the gray light under the eaves where the persimmon strings had hung. Solar's palms were white again, the creases of them, the lines of her fingers, the way they'd been after the persimmons, and she looked at her hands and rolled the next one, and the next, because her hands had been given something to do and they didn't know how to stop." }, // Dec 13 2026 (review) (rank 8 can play in December)
       { s: 'mrsoka', f: 'neutral', t: "Now the big one. For your table. The mirror." },
       { n: "She made it herself. Two rounds, a large and a smaller, set one on the other, smoothed with her thumb until there was no join between them; and on the top, out of her apron pocket, a small bitter orange, still with a leaf on its stem. Kagami mochi. The mirror cake. The kind that sits on a shelf in the best room from the end of the year until the eleventh of January, for the god of the year to stay in while he visits." },
       // CG: eqx-kagami — a stacked New Year mirror rice cake, two smooth white rounds with a small bitter orange and one green leaf on top, on a wooden stand on frosted veranda boards; a gray wool-gloved hand resting beside it, dusted white, and behind it rows of small round rice cakes on a floured tray.
@@ -1310,7 +1310,7 @@
       { s: 'mrsoka', f: 'happy', t: "Yuzu. For the longest night. Everybody takes a yuzu bath on the longest night, so you don't catch cold all winter. I can't get you in the bath, can I. Not with your young man at the gate." },
       { n: "She looked past Solar at the gate. At the empty post. Her face did a small thing, a softening, like someone seeing a door left open that they'd expected to find shut." },
       { s: 'mrsoka', f: 'sad', t: "...Oh. On your own. You came on your own." },
-      { s: 'mrsoka', f: 'neutral', t: "Well. Your hands, then. Come and put your hands in. They've been white since November, haven't they. I saw. You've been scrubbing at them. Your quiet mother's been scrubbing at them. It won't come out that way. It only comes out with time, and warm water, and something that smells nice." },
+      { s: 'mrsoka', f: 'neutral', t: "Well. Your hands, then. Come and put your hands in. They've been white since the persimmons, haven't they. I saw. You've been scrubbing at them. Your quiet mother's been scrubbing at them. It won't come out that way. It only comes out with time, and warm water, and something that smells nice." }, // Dec 13 2026 (review) (rank 8 can play in December)
       { ifEvent: 'eqx-forget-the-year', then: [
         { ifChoice: { 'asks.solar.christmas': 'yes' }, then: [
           { s: 'mrsoka', f: 'happy', t: "And you've told them about Christmas? All of them? Every place. I've laid every place already, I couldn't wait. Forty. I counted twice." }
@@ -1330,7 +1330,7 @@
           { n: "She knelt across the basin from her and kept her hands where they were, in her lap, folded. Mrs. Oka looked at them for a moment. Then she reached into the water herself and took one yuzu out and broke it in two with her gloved thumbs, and the smell came up between them, sharp and clean and green, the smell of a bath on a winter night in some house a long way off, and Solar's hands went into the water without her." }
         ] }
       ] },
-      { n: "Mrs. Oka held them under. Not hard. Her gloved hands over Solar's bare ones in the hot water, the wool soaked through and heavy, rubbing at the creases with her thumbs, slowly, one knuckle at a time, the way Miseon had at the kitchen sink. The white came out. It came out of the lines in thin clouds, and hung in the water, and went down." },
+      { n: "Mrs. Oka held them under. Not hard. Her gloved hands over Solar's bare ones in the hot water, the wool soaked through and heavy, rubbing at the creases with her thumbs, slowly, one knuckle at a time, the way a mother scrubs a child's hands at a kitchen sink. The white came out. It came out of the lines in thin clouds, and hung in the water, and went down." }, // Dec 13 2026 (review) (Miseon scrubbed them only on rank 8's after-12/1 path)
       { s: 'mrsoka', f: 'neutral', t: "There. You see? Patience. That's all anything is." },
       { n: "Then she said, without changing her voice, without looking up from their hands in the water:" },
       { s: 'mrsoka', f: 'neutral', t: "It's my turn, I think. Isn't it. I promised you. I said I'd tell it to the end. Nobody ever has, to you. They all stopped." },
@@ -1398,7 +1398,7 @@
           { s: 'mrsoka', f: 'happy', t: "For when it's cold. It'll be so cold, soon." }
         ] },
         { t: "They're mine now. I'll decide what happens to them.", notes: 2, tally: { choose: 1, 'asks.solar.gloves': 'choose' }, flag: 'eqx-oka-gloves-mine', then: [
-          { n: "She took them. Not onto her hands. She folded them back into the tissue the way they'd come, square, and tied the red cord round them, and put them inside her coat, and Mrs. Oka watched every movement of her fingers doing it, with great interest, the way she'd watched her fold dumplings in May." },
+          { n: "She took them. Not onto her hands. She folded them back into the tissue the way they'd come, square, and tied the red cord round them, and put them inside her coat, and Mrs. Oka watched every movement of her fingers doing it, with great interest, the way she'd watched her shape rice cakes at the board." }, // Dec 13 2026 (review) (no dumplings in May; rank 3's rice cakes)
           { s: 'mrsoka', f: 'neutral', t: "Yours. Yes. I gave them to you, didn't I. So they're yours." },
           { s: 'mrsoka', f: 'happy', t: "It's so lovely, giving. You don't know. You've never had anyone to give to, have you, not really, not anything that was only yours." }
         ] }
@@ -1421,13 +1421,13 @@
     { place: "Iwatodai Dorm · Solar's Room", time: 'Night', music: 'eerie', title: 'the card', scene: [
       { bg: 'solar-dormroom-night' },
       { n: "She didn't need to go to the river side to know. Nobody did, after today. Nobody had to." },
-      { n: "She knew it the way she'd known it on the veranda, in her chest, under the breastbone, where all of them sat like cards in a hand. The one that had settled there last week, full and warm and complete, had turned over. Not slowly. All at once, sometime in the red last night, the way a card turns when somebody flicks it with a fingernail. The Empress. And on its back, where the pattern should have been, there were stripes." },
+      { n: "She knew it the way she'd known it on the veranda, in her chest, under the breastbone, where all of them sat like cards in a hand. The one that had settled there only days ago, full and warm and complete, had turned over. Not slowly. All at once, sometime in the red last night, the way a card turns when somebody flicks it with a fingernail. The Empress. And on its back, where the pattern should have been, there were stripes." }, // Dec 13 2026 (review) (rank 10 can be 12/15-12/20)
       { n: "It was still full. That was the worst of it. Turned over, it hadn't lost a thing. It sat in her as heavy and warm as ever, all ten ranks of it, every afternoon in that kitchen, the button and the plums and the mallet, the yuzu in the water; a card she'd finished, all the way round, with the wrong thing on its back." },
       { ifFlag: 'eqx-oka-gloves-yes', then: [
-        { n: "The gloves were on her desk where she'd taken them off. She'd worn them for six days. She'd worn them last night, to the door." },
-        { n: "She picked them up now and they were heavy, and she turned them inside out without thinking about it, the way you do with gloves, and from the inside, from every finger, from the palms, a fine white dust came out and fell on the desk in a little drift. As if they'd been floured. As if they'd been floured on the inside from the start, and she'd been wearing it, all week, against her skin." }
+        { n: "The gloves were on her desk where she'd taken them off. She'd worn them every day since the veranda. She'd worn them last night, to the door." }, // Dec 13 2026 (review) (rank 10 can be 12/15-12/20)
+        { n: "She picked them up now and they were heavy, and she turned them inside out without thinking about it, the way you do with gloves, and from the inside, from every finger, from the palms, a fine white dust came out and fell on the desk in a little drift. As if they'd been floured. As if they'd been floured on the inside from the start, and she'd been wearing it, every day, against her skin." } // Dec 13 2026 (review) (rank 10 can be 12/15-12/20)
       ], else: [
-        { n: "The gloves were in her coat, where they'd been all week. Wrapped. She took them out and didn't unwrap them; she could feel through the tissue that they were warm, still, after six days in a cold room, the way the mirror cake on the wall had been warm." }
+        { n: "The gloves were in her coat, where they'd been since the veranda. Wrapped. She took them out and didn't unwrap them; she could feel through the tissue that they were warm, still, after days in a cold room, the way the mirror cake on the wall had been warm." } // Dec 13 2026 (review) (rank 10 can be 12/15-12/20) // Dec 13 2026 (review) (rank 10 can be 12/15-12/20)
       ] },
       { n: "Taejoon was in the yard when she came down, smoking at the back fence, the way he did after midnight when Miseon finally slept. He looked at what was in her hands. He didn't ask. He took the lid off the oil drum the fathers used for leaves, and dropped a lit match in after the paper, and held his hand out." },
       { n: "She gave them to him. He dropped them in." },
@@ -1437,8 +1437,8 @@
     ] },
     { place: 'Iwatodai Dorm · Kitchen', time: 'Night', music: 'eerie', title: 'for new year', scene: [
       { bg: 'iwatodaidorm-kitchen-night' },
-      { n: "The lacquered box was still on the counter by the kettle. The persimmons. *For New Year. Don't open it before. They want the whole of the dark first.* Nobody had touched it since November; nobody had moved it, even to wipe the counter. People wiped round it." },
-      { n: "Miseon was at the table with tea, awake, the way she was every night at this hour. She looked at the box when Solar did. She'd looked at it every night, Solar realised. For weeks." },
+      { n: "The lacquered box was still on the counter by the kettle. The persimmons. *For New Year. Don't open it before. They want the whole of the dark first.* Nobody had touched it since the day she carried it up; nobody had moved it, even to wipe the counter. People wiped round it." }, // Dec 13 2026 (review) (rank 8 can play in December)
+      { n: "Miseon was at the table with tea, awake, the way she was every night at this hour. She looked at the box when Solar did. She'd looked at it every night, Solar realised. Every night since it came." }, // Dec 13 2026 (review) (rank 8 can be days before the trace)
       { s: 'miyeon-strangers', f: 'neutral', t: "...Open it. Here. Now. With me." },
       { n: "So she did. She untied the red cord. It came undone too easily, as if it had been waiting to. She lifted the lid." },
       { n: "They were all there. Paper, fruit, paper, the way they'd packed them on the veranda, rows and rows, small and dark and furred white. Perfect. Sweet; she could smell it, the dark winter sweetness, honey and smoke. She lifted one out by the stem." },
@@ -1449,7 +1449,7 @@
       { cg: 'eqx-hollow-fruit' },
       { n: "Miseon got up from the table. She didn't say anything. She took the lid out of Solar's hand and put it back on the box, and tied the red cord, firmly, in a knot, not a bow; and took the box in both arms, and went out of the back door into the yard in her slippers, in the cold, to the oil drum where her husband was waiting for it, as if he'd been waiting all along." },
       { cg: null },
-      { n: "Solar stood at the counter with her hand still open. On her palm, where the hollow fruit had been, the white was there again, in the creases, the way it had been in November. She washed it off at the sink. Hot water. The nail brush." },
+      { n: "Solar stood at the counter with her hand still open. On her palm, where the hollow fruit had been, the white was there again, in the creases, the way it had been after the veranda. She washed it off at the sink. Hot water. The nail brush." }, // Dec 13 2026 (review) (rank 8 can play in December)
       { n: "It came out this time. All of it. First try." },
       { n: "That was what she couldn't stop thinking about, later, lying awake. That it came out so easily now. As if whatever had wanted to stay in the lines of her hands didn't need to any more. As if it had got what it came for." }
     ] }
