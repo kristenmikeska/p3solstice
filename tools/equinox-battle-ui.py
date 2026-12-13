@@ -361,7 +361,8 @@ def cut_fighters(index, pv, only=None):
     got = index.get('fighters', {})
     for who in (only or FIGHTERS):
         # a sheet Kat had to make in tries (eq-big-yunjin-commands-1/-2/-3.png, Dec 1): the first try is the full 3 x 2 sheet
-        srcs = [(k, ew.src_one(f'eq-big-{who}-{k}.png') or ew.src_one(f'eq-big-{who}-{k}-1.png')) for k in SHEETS]
+        # a redo saved beside the first try as eq-big-<who>-<sheet>-v2.png wins over it (Dec 13: Ken's Persona sheet, Evoker redo)
+        srcs = [(k, ew.src_one(f'eq-big-{who}-{k}-v2.png') or ew.src_one(f'eq-big-{who}-{k}.png') or ew.src_one(f'eq-big-{who}-{k}-1.png')) for k in SHEETS]
         srcs = [(k, p) for k, p in srcs if p]
         if not srcs: continue
         if srcs[0][0] != 'idle':
