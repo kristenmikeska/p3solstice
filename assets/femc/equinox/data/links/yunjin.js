@@ -172,7 +172,7 @@
       { ifAfter: '4/29', then: [
         { n: "She didn't say anything when Solar sat down. She didn't sing. She looked at the water coming in and her jaw was set the way it had been set on the end of the couch on the twenty-eighth, watching the front door, and she'd been setting it like that ever since." },
         { s: 'yunjin', f: 'serious', t: "The light's back on. Since the twenty-eighth. Don't make it a thing." },
-        { s: 'yunjin', f: 'sad', t: "I had it off for two weeks, Sol. Two weeks I slept. And then a man I said good evening to twice in the guesthouse lobby opened his door and somebody took his insides out through his back." },
+        { s: 'yunjin', f: 'sad', t: "I had it off, Sol. Night after night I slept. And then a man I said good evening to twice in the guesthouse lobby opened his door and somebody took his insides out through his back." }, // Dec 13 2026 (review) (rank-1 light choice; dates vary)
         { s: 'yunjin', f: 'serious', t: "Somebody died. Here. That was the whole thing about here. That was the deal. Nobody's counting days, nobody's waiting for a phone call, nobody dies. I was so stupid. I bought it. I slept like a baby on it." },
         { n: "She said *stupid* like she was spitting it into the water. Then she picked up her own can and drank from it, a long pull, and put it down, and her hand was shaking, a fine fast tremor she didn't try to hide, and she looked at it as if it belonged to somebody she didn't like much." }
       ], else: [
@@ -210,7 +210,7 @@
           { s: 'yunjin', f: 'neutral', t: "We'll tell her after. I'll take the yelling. I'm good at being yelled at. I've had a very full life." }
         ] },
         { t: "(Take her closed hand. Open it, finger by finger.)", notes: 3, then: [
-          { n: "She took Yunjin's closed hand off her knee and opened it, finger by finger, gently, the way Yunjin had opened her own on the harbor steps the week before, checking she still could. The palm was red where the nails had been. Yunjin watched her do it and didn't breathe." },
+          { n: "She took Yunjin's closed hand off her knee and opened it, finger by finger, gently, the way Yunjin had opened her own on the harbor steps, checking she still could. The palm was red where the nails had been. Yunjin watched her do it and didn't breathe." }, // Dec 13 2026 (review) (rank 2 can play weeks after rank 1)
           { s: 'yunjin', f: 'flustered', t: "...Okay. Yes. Midnight. Stop doing that, I'm going to fall in the harbor." }
         ] }
       ] },
@@ -244,7 +244,7 @@
           { s: 'yunjin', f: 'sad', t: "...Sol. Sol. Okay. Okay. I'm here. I'm here, I'm here." }
         ] },
         { t: "(Step up beside her. Look at it with her.)", notes: 2, then: [
-          { n: "She stepped down into the mud beside her. The cold of it came through her shoes at once, deep, wrong, a cold that didn't belong to April. She took Yunjin's hand, and Yunjin's hand closed on hers the way it closed in her sleep, hard, nails in, and they stood together and looked at the cranes and the bridge and the one lit window, and Solar felt the pull of it, not on her, on the hand she was holding, steady, patient, like a tide." },
+          { n: "She stepped down into the mud beside her. The cold of it came through her shoes at once, deep, wrong, a cold that didn't belong to spring. She took Yunjin's hand, and Yunjin's hand closed on hers the way it closed in her sleep, hard, nails in, and they stood together and looked at the cranes and the bridge and the one lit window, and Solar felt the pull of it, not on her, on the hand she was holding, steady, patient, like a tide." }, // Dec 13 2026 (review) (rank 2 can play in May)
           { n: "She didn't let go. She stood there in the mud and held on and didn't let go, and after a long time Yunjin's grip changed, from going to staying, and she let Solar walk her backward, one step, two, up onto the concrete." }
         ] }
       ] },
@@ -323,7 +323,7 @@
         { n: "She folded the handwritten table along its old creases and put it inside her jacket, and her face changed, and became the other face, the new one, the one Solar had only seen since the night of the twenty-sixth." },
         { s: 'yunjin', f: 'happy', t: "The girls are rehearsing tonight. In the big tatami room. You should come. Chaewon's got us doing the bridge part six times and Kazuha does it right every time and it's making everybody insane." },
         { s: 'yunjin', f: 'neutral', t: "I keep standing on the wrong side, you know. In the formation. I keep leaving a space on my left. Chaewon keeps moving me and I keep drifting back, like there's supposed to be somebody there. Sakura said it's muscle memory. From what, I said. She didn't know. Nobody knows." },
-        { s: 'yunjin', f: 'flustered', t: "...I called you something on the roof yesterday. You heard it. Don't pretend you didn't. Wifey. I don't even know where I got that. It just came out like I'd been saying it for years.", cutin: 'flustered' },
+        { s: 'yunjin', f: 'flustered', t: "...I called you something on the roof the other day. You heard it. Don't pretend you didn't. Wifey. I don't even know where I got that. It just came out like I'd been saying it for years.", cutin: 'flustered' }, // Dec 13 2026 (review) (no fixed date)
         { n: "She shook her head, hard, as if there were water in her ear. Out on the harbor a ship's horn went, one long low note, and she flinched at it and then pretended she'd been about to stretch." }
       ] },
       { n: "She drank her coffee. It was terrible. She made the face she always made. Then she put the can down on the concrete beside her, very carefully, exactly in line with the other one, and looked out at the water, at all that high gray water with nothing under it you could see." },
@@ -357,7 +357,7 @@
           { s: 'yunjin', f: 'neutral', t: "One clock. See? Easy. I don't know why I didn't do that weeks ago." }
         ] },
         { t: "I'm not doing this sum for you, Jin. It's yours.", notes: 2, tally: { choose: 1, 'asks.yunjin': 'choose' }, then: [
-          { s: 'yunjin', f: 'sad', t: "...You're doing the light switch thing. You did this in April. Mine to choose." },
+          { s: 'yunjin', f: 'sad', t: "...You're giving it back to me. Like it's a light switch. Mine to choose." }, // Dec 13 2026 (review) (rank-1 light choice is optional)
           { s: 'solar', f: 'serious', t: "It still is." },
           { s: 'yunjin', f: 'serious', t: "It's not a light switch, Sol. It's— it's everything. You can't hand me everything and say it's mine. That's not fair. That's the least fair thing you've ever done." },
           { n: "She took her hand back off the concrete. She didn't cry. She looked at the water with her jaw set, for a long time, the way she'd looked at the gate in the Well, and Solar sat beside her and didn't take anything back, and it was one of the hardest things she'd ever not done." },
@@ -429,9 +429,9 @@
         { s: 'yunjin', f: 'happy', t: "Light's off. Every night. Since you said. I sleep like I've been hit with a shovel." },
         { s: 'yunjin', f: 'neutral', t: "I don't even wake up for the red anymore. Hanni says I sleep straight through it. She checks on me. She says I look like a doll somebody put down." },
         { s: 'yunjin', f: 'neutral', t: "...My hand's still shut, though. When I wake up. I don't wake up in the night, I don't feel it close, I just wake up in the morning and it's already shut. Every morning. And I have to open it with the other one. Like it's not mine." },
-        { n: "She said it lightly, the way she'd said *don't make it a thing* in April, and put her hand back in her lap, closed, without noticing she'd closed it." }
+        { n: "She said it lightly, the way she said *don't make it a thing*, and put her hand back in her lap, closed, without noticing she'd closed it." } // Dec 13 2026 (review) (that line is rank 2's after-4/29 branch only)
       ], else: [
-        { n: "She held up her left hand to push her hair back, and Solar saw the back of it. Two times. Here, there. Freshly done, both, blue ballpoint, a line between them like a fraction, the way she'd done it every morning since June." },
+        { n: "She held up her left hand to push her hair back, and Solar saw the back of it. Two times. Here, there. Freshly done, both, blue ballpoint, a line between them like a fraction, the way she'd done it every morning since the two tide tables." }, // Dec 13 2026 (review) (rank 3 can play in July)
         { ifChoice: { 'asks.yunjin': 'no' }, then: [
           { s: 'yunjin', f: 'neutral', t: "Light's on. Since you said. Not because you said. Because you were right. I hate that you were right. I'm still angry at a gull about it." },
           { s: 'yunjin', f: 'neutral', t: "I wake up at three most nights. Hand shut. I open it. I check the time at home on the back of it. Twelve-forty, one-ten, whatever it is. I go back to sleep. It's a system. Hanni would be proud." }
@@ -462,7 +462,7 @@
       { n: "There was nobody there. There was the air over the walkway and the gray sky and a gull on the rail looking unimpressed." },
       { s: 'yunjin', f: 'serious', t: "...See. Every time. My arm does that. Chaewon says it's a habit from Songdo. It's not. In Songdo I was at the end of the line. There was nobody on my left. There was a wall." },
       { s: 'yunjin', f: 'serious', t: "I dreamed it on Thursday. I was on a stage. A real one. Big, with the lights, the hot kind, the kind that make you go deaf. And I did this. And somebody took my hand. On my left. And it was you." },
-      { s: 'yunjin', f: 'sad', t: "We were wearing the same clothes. Like a group. And I looked at you and said a word I don't know. I woke up saying it. Wifey. What is that. Where did I get that. I've never called anybody that in my life, and I said it in my sleep like I'd been saying it for years." },
+      { s: 'yunjin', f: 'sad', t: "We were wearing the same clothes. Like a group. And I looked at you and said a word I don't know. I woke up saying it. Wifey. What is that. Where did I get that. I said it in my sleep like I'd been saying it for years." }, // Dec 13 2026 (review) (on the eqx-stage path she already called Solar that in rank 3)
       { n: "She said it fast, the way you'd say something you'd been holding in your mouth too long. Her arm was still a little out to the left. She hadn't noticed. Below them on the steps nobody was counting anymore, and Kazuha was looking up at the two of them with a very still face." },
       // CG: eqx-left-side — a girl in a yellow puffer dancing on top of a harbor seawall under a heavy gray sky, mid-turn, her left arm held out, palm up, to the empty air beside her; four girls sitting on the slipway steps below, looking up.
       { cg: 'eqx-left-side' },
@@ -500,7 +500,7 @@
         ] },
         { t: "(Walk them home. Stop at the gate with Yunjin. Don't go in.)", notes: 3, flag: 'eqx-yunjin-gate', then: [
           { n: "She walked them home, and stopped at the gate with Yunjin, outside it, on the street side, and Mrs. Oka held out the tray, and Solar said thank you, and that they'd got to get back, and Mrs. Oka smiled and said *of course, of course, another night*, and took the girls in, one by one, her gloved hand on each of their backs, and shut the gate." },
-          { n: "Yunjin let out a breath. She took Solar's arm, above the elbow, the way she'd held it on the slipway in April, and they walked home under the lamps, and at the corner she looked back once, and Mrs. Oka was still at the gate, small and gray, waving, though there was nobody left on the street to wave at but them." }
+          { n: "Yunjin let out a breath. She took Solar's arm, above the elbow, the way she'd held it on the slipway in the red, and they walked home under the lamps, and at the corner she looked back once, and Mrs. Oka was still at the gate, small and gray, waving, though there was nobody left on the street to wave at but them." } // Dec 13 2026 (review) (rank 2 can play in May)
         ] }
       ] },
       { place: 'Iwatodai Dorm', time: 'Late Night', bg: 'solar-dormroom-night', soft: true },
@@ -545,7 +545,7 @@
       { n: "A ferry ticket. The Group's own line, the hydrofoil, Port Island to Incheon. One adult. Open return. In the space for the date, nothing at all." },
       { s: 'yunjin', f: 'neutral', t: "I bought it at the ferry office on Saturday. From my man. The marine biology man. He was so happy to see me. He thinks I'm doing fieldwork." },
       { s: 'yunjin', f: 'neutral', t: "Open return. You can go any day. It doesn't say which. It doesn't say when you come back. It just says you can." },
-      { s: 'yunjin', f: 'serious', t: "I'm not asking you anything. I want that on the record, Jungwon-style. I learned. In June I asked you to tell me something and you wouldn't, or you did, and either way I learned. I'm not asking." },
+      { s: 'yunjin', f: 'serious', t: "I'm not asking you anything. I want that on the record, Jungwon-style. I learned. That day at high water I asked you to tell me something and you wouldn't, or you did, and either way I learned. I'm not asking." }, // Dec 13 2026 (review) (rank 3 can play in July)
       { s: 'yunjin', f: 'sad', t: "I'm just telling you I've got it. In my pocket. Every day. And some mornings I take it out and look at it and think about the water in Incheon at twelve-forty, the right water, and nobody in that whole city who's ever going to knock on my door." },
       { choose: [
         { t: "(Hold out your hand. Let her decide whether to put it in.)", notes: 3, flag: 'eqx-yunjin-ticket-held', then: [
@@ -707,7 +707,7 @@
           { s: 'yunjin', f: 'flustered', t: "...Oh, don't. Don't say it like that. Not in the rain. I'm already wet." },
           { n: "But her shoulder came against Solar's on the left side, hard, and stayed, and she breathed out, long, the way you breathe out at the end of the bridge part when you've hit the drop." }
         ] },
-        { t: "You walked into the mud in April and came back out. That's not nothing.", notes: 3, then: [
+        { t: "You walked into the mud on the slipway and came back out. That's not nothing.", notes: 3, then: [ // Dec 13 2026 (review) (rank 2 can play in May)
           { s: 'yunjin', f: 'neutral', t: "You pulled me out. Or you stood in it with me. I forget which. It was the red. Everything's a mess in the red." },
           { s: 'yunjin', f: 'serious', t: "...I came back out, though. Okay. I'll count that. I'll put it on the hand." }
         ] },
@@ -716,8 +716,8 @@
           { s: 'yunjin', f: 'serious', t: "...I'll go. Someday. When I've got something to say to it." }
         ] }
       ] },
-      { n: "She unzipped her chest pocket, the one where the ticket had lived in August, and took out a folded square of paper, soft and gray at every crease and gone translucent at the corners from being folded and unfolded so many times; and Solar knew it before it was open. The tide table. The handwritten one. Home. A whole month, in pencil, from memory, the numbers formed the way you form numbers when you want to be sure." },
-      { n: "She'd kept it going. Past the month. Down the margin, and on the back, and on a second sheet taped to the bottom of the first, every tide at home since June, worked out from the last, in the same careful pencil. It had the look of something a person had done in the middle of the night instead of sleeping." },
+      { n: "She unzipped her chest pocket, the one where she'd kept the ticket, and took out a folded square of paper, soft and gray at every crease and gone translucent at the corners from being folded and unfolded so many times; and Solar knew it before it was open. The tide table. The handwritten one. Home. A whole month, in pencil, from memory, the numbers formed the way you form numbers when you want to be sure." }, // Dec 13 2026 (review) (rank 5 can play in September; held path)
+      { n: "She'd kept it going. Past the month. Down the margin, and on the back, and on a second sheet taped to the bottom of the first, every tide at home since she'd first copied it, worked out from the last, in the same careful pencil. It had the look of something a person had done in the middle of the night instead of sleeping." }, // Dec 13 2026 (review) (rank 3 can play in July)
       { s: 'yunjin', f: 'neutral', t: "I want to throw it in. I keep thinking it. Just throw it out over the mud and let the tide take it out to wherever. Stop counting. Stop knowing what time it is there." },
       { s: 'yunjin', f: 'sad', t: "And then I think, if I don't know what time it is there, it's won. Hasn't it. Then there's only here." },
       { choose: [
@@ -792,7 +792,7 @@
         { n: "She opened it now, with the other hand, a finger at a time, and showed Solar the empty palm, and closed it again without seeming to notice she'd closed it." }
       ], else: [
         { n: "She held up her left hand, palm out, fingers spread, in the wind, so Solar could see it." },
-        { s: 'yunjin', f: 'happy', t: "Open. Both mornings. Open like a hand. I lay there and looked at it like it was somebody else's baby." }
+        { s: 'yunjin', f: 'happy', t: "Open. Every morning since. Open like a hand. I lay there and looked at it like it was somebody else's baby." } // Dec 13 2026 (review) (rank 7 can play later than 11/8)
       ] },
       { s: 'yunjin', f: 'neutral', t: "Bari. That's her name. I knew it the second I saw her. I didn't decide it. She just was it, the way you're Sol." },
       { s: 'yunjin', f: 'neutral', t: "Everybody at home knows Bari. The seventh daughter. The king and queen wanted a son and got a seventh girl, so they put her in a box and threw her in the river." },
@@ -826,13 +826,13 @@
       ] },
       { ifFlag: 'eqx-yunjin-ticket-held', then: [
         { s: 'yunjin', f: 'neutral', t: "Okay. Thing. I'm asking now. Give me my ticket back." },
-        { n: "She held her hand out between them, palm up, without looking, the way she'd held out a can behind her on the first day in April. Solar had carried it since August, in her inside pocket, a small flat square over her ribs; it had gone soft at the corners, and warm, and she'd stopped noticing it was there, which was the thing that made her hesitate." },
+        { n: "She held her hand out between them, palm up, without looking, the way she'd held out a can behind her on the first day in April. Solar had carried it since the pier, in her inside pocket, a small flat square over her ribs; it had gone soft at the corners, and warm, and she'd stopped noticing it was there, which was the thing that made her hesitate." }, // Dec 13 2026 (review) (rank 5 can play in September)
         { choose: [
           { t: "(Give it back. Like you promised.)", notes: 3, flag: 'eqx-yunjin-ticket-back', then: [
             { n: "She took it out and put it in Yunjin's palm. Yunjin closed her fingers on it, and held it, and looked at the town." }
           ] },
           { t: "(Give it back. Hold her hand a second longer than the ticket.)", notes: 3, flag: 'eqx-yunjin-ticket-back', then: [
-            { n: "She put it in Yunjin's palm and closed Yunjin's fingers over it with her own, one at a time, the way Yunjin had done to hers in August, and held on a second longer than a ticket needed. Yunjin let her. She didn't look round. Her ears went red, which could have been the wind." }
+            { n: "She put it in Yunjin's palm and closed Yunjin's fingers over it with her own, one at a time, the way Yunjin had done to hers on the pier, and held on a second longer than a ticket needed. Yunjin let her. She didn't look round. Her ears went red, which could have been the wind." } // Dec 13 2026 (review) (rank 5 can play in September)
           ] }
         ] },
         { s: 'yunjin', f: 'neutral', t: "I'm not going. Not now. I just wanted to be the one holding it. I can carry things now. I've got somebody in me who carries things up hills." }
@@ -872,7 +872,7 @@
       { choose: [
         { t: "Tell them. They'd want to know.", notes: 2, flag: 'eqx-yunjin-tell-them', then: [
           { s: 'yunjin', f: 'neutral', t: "...Yeah. Yeah. Tomorrow. On the stairs, after practice. All four. I'll make them sit down first." },
-          { s: 'yunjin', f: 'sad', t: "I hate that you said it. I wanted you to say it. Both. I'm allowed both, you told me that, on the slipway." }
+          { s: 'yunjin', f: 'sad', t: "I hate that you said it. I wanted you to say it. Both. I'm allowed both. I've decided." } // Dec 13 2026 (review) (rank-2 choice is optional)
         ] },
         { t: "It's yours to tell, Jin. Whenever you've got the words.", notes: 3, flag: 'eqx-yunjin-tell-mine', then: [
           { s: 'yunjin', f: 'neutral', t: "The light switch. Again. You and your light switches." },
@@ -916,7 +916,7 @@
       { s: 'yunjin', f: 'neutral', t: "She held my hand the whole way. Off the side of the stretcher. Not hard. She kept saying something. I thought she was saying a name. I leaned down." },
       { s: 'yunjin', f: 'sad', t: "She was counting. The stitches. Out loud, in a whisper. All the way up the road, in the red." },
       { s: 'yunjin', f: 'sad', t: "She got to a hundred and four and then she was asleep. I kept counting for her. I didn't know what else to do. I counted the steps. I counted Akihiko-sunbae's breaths. I counted all the way to the top so she wouldn't lose her place." },
-      { n: "She said it to the ice on the mud. Plainly. The way she'd said *I slept with the light off* in April, as if it were a thing that had happened to somebody else that she happened to know about." },
+      { n: "She said it to the ice on the mud. Plainly. The way she'd said *I slept with the light off* in Incheon, as if it were a thing that had happened to somebody else that she happened to know about." }, // Dec 13 2026 (review) (the April line is optional; Incheon's is on every path)
       { choose: [
         { t: "Thank you. For carrying her.", notes: 3, then: [
           { s: 'yunjin', f: 'neutral', t: "Don't thank me. She's— I don't know what she is to me. She put more rice in my bowl in August. That's all she ever did. That's a lot, it turns out." },
@@ -973,7 +973,7 @@
       ] },
       { s: 'yunjin', f: 'neutral', t: "Okay. Get up. I'm teaching you the bridge part. Don't argue. It's eight counts. You've watched me do it on this wall a hundred times. You've watched me do it on a stage. Your body's seen it. Bodies remember." },
       { ifFlag: 'eqx-yunjin-left', then: [
-        { s: 'yunjin', f: 'neutral', t: "And you know where to stand. You stood there in July. You didn't even think about it. I saw your feet." }
+        { s: 'yunjin', f: 'neutral', t: "And you know where to stand. You stood there on this wall. You didn't even think about it. I saw your feet." } // Dec 13 2026 (review) (rank 4 can play in August)
       ] },
       { choose: [
         { t: "(Get up on the wall. Stand on her left. Learn it.)", notes: 3, flag: 'eqx-yunjin-bridge', then: [
@@ -1020,7 +1020,7 @@
       { s: 'yunjin', f: 'happy', t: "Happy New Year. Again. Your eomma made me tteokguk at six in the morning on the first and then made me eat a second bowl so I'd be two years older and catch up with you. I said it doesn't work like that. She said it does in her house." },
       { ifChoice: { 'asks.yunjin': 'yes' }, then: [
         { n: "She held one hand out over the mud, palm up, and opened it with the other, slowly, finger by finger, the way you'd open a hand that had gone stiff in the cold. It hadn't gone stiff in the cold." },
-        { n: "The grit was in both palms now. In the lines, deep where they crossed, red-brown and fine, the color of the dust off an old sorghum broom. More than in November. A lot more. It had got into the creases of her fingers, too, and under the nails." },
+        { n: "The grit was in both palms now. In the lines, deep where they crossed, red-brown and fine, the color of the dust off an old sorghum broom. More than before. A lot more. It had got into the creases of her fingers, too, and under the nails." }, // Dec 13 2026 (review) (rank 8 can play in December)
         { s: 'yunjin', f: 'neutral', t: "Both hands. Since Christmas. And they shut every night now. Both of them. I fall asleep with them open on the pillow and I wake up with them shut so hard my nails have cut half-moons. Look." },
         { s: 'yunjin', f: 'sad', t: "And I dream about a field. Every night since the tin. Tall. Red at the top. I'm standing in a row in it and there's somebody on my left and I'm holding my hand out to them and they won't take it. Every night. I wake up with my hand shut on nothing." },
         { s: 'yunjin', f: 'neutral', t: "It smells sweet. My hands. Like someone's baking. I wash them nine times a day. Hanni counts. She's started washing hers with me. In solidarity. Her hands are perfectly clean. She just stands at the next sink and scrubs." },
@@ -1069,7 +1069,7 @@
       { place: 'Iwatodai Dorm · Hallway', time: 'Night', bg: 'iwatodaidorm-hallway', music: 'tender', soft: true },
       { n: "In the hall at ten, outside her door, Yunjin pushed up the sleeve of Haechan's jacket on her left arm. The inside of the wrist. The ballpoint tally she'd kept there since November, *Bari counts*, a mark for every one of the year's dead, gone over every morning so it never faded: rows of small upright strokes, five-barred gates, in blue." },
       { s: 'yunjin', f: 'neutral', t: "That's the bad side. Inside. I count them there. The dead. Every morning, I go over them, so I don't forget one." },
-      { n: "She turned the wrist over. The outside, the back of it, the side you'd show when you held your hand out to somebody. In November, in a text at midnight, she'd said Solar was on the wrist now, *the good side*. There was nothing written there. Clean skin." },
+      { n: "She turned the wrist over. The outside, the back of it, the side you'd show when you held your hand out to somebody. In a text at midnight, she'd said Solar was on the wrist now, *the good side*. There was nothing written there. Clean skin." }, // Dec 13 2026 (review) (rank 8 can play in December)
       { s: 'yunjin', f: 'neutral', t: "I never wrote you. I said you were on the good side and then I couldn't think what to write. A name's for the dead. A tally's for the dead. You're not dead. I didn't know what you write for the living." },
       { choose: [
         { t: "(Take the pen. Write on the good side: up.)", notes: 3, flag: 'eqx-yunjin-wrist', then: [
@@ -1083,7 +1083,7 @@
           { s: 'yunjin', f: 'neutral', t: "...There. That's me. On the good side. I decided I'm allowed on the good side too." }
         ] }
       ] },
-      { n: "She went into her room and left the light on, the way she'd slept since December, and the door open a crack, the way she'd started leaving it since the tin; and Solar, going down the hall, heard her humming, very low, the bridge part, eight counts, and then stop at the reach, where the hand goes out, as if somebody had taken it." }
+      { n: "She went into her room and left the light on, the way she'd slept since the garden, and the door open a crack, the way she'd started leaving it since the tin; and Solar, going down the hall, heard her humming, very low, the bridge part, eight counts, and then stop at the reach, where the hand goes out, as if somebody had taken it." } // Dec 13 2026 (review) (rank 7: every light on since the garden)
     ] },
     // Rank 10, MAX (after 2/20, Sunday: after 1/20 and 2/18; the harbor on the first soft day, the seawall, the sodium lamps).
     // "Ask me in spring" answered. Her stay or go is Act V's (3/1 and the endings): she stays with S.E.E.S. only if her ask was
@@ -1095,7 +1095,7 @@
     // eqx-yunjin-counted (Solar counts her in). Cosmetic.
     { after: '2/20', title: '10: ask me in spring', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-harbor-low-tide-evening' },
-      { n: "The first soft day came on a Sunday at the end of February, the way they do, without warning and as if it had always meant to. The wind turned in the night and came up from the south, wet and mild, and by afternoon the harbor smelled of mud and diesel and something green, and the gulls were shouting at each other about it, and the water was coming in over the flats in a long brown silk sheet, slowly, the way it had come in under the seawall in April a year and a half ago in another world." },
+      { n: "The first soft day came at the end of February, the way they do, without warning and as if it had always meant to. The wind turned in the night and came up from the south, wet and mild, and by afternoon the harbor smelled of mud and diesel and something green, and the gulls were shouting at each other about it, and the water was coming in over the flats in a long brown silk sheet, slowly, the way it had come in under the seawall in April a year and a half ago in another world." }, // Dec 13 2026 (review) (rank 10 plays Sun/Mon/Wed/Fri)
       { n: "Yunjin was on the wall in a T-shirt. In February. With Haechan's jacket tied round her waist by the sleeves and her arms bare and her face turned up into the soft gray light with her eyes shut, like a cat on a step." },
       { ifFlag: 'eqx-kept-yunjin', then: [
         { ifFlag: 'eqx-reached-yunjin', then: [
@@ -1110,7 +1110,7 @@
         { s: 'yunjin', f: 'happy', t: "Sol. Sit. It's spring. I've decided. The gulls agree. Feel that. Feel the wind. That's a south wind. That's a wind with a whole ocean in it." }
       ] },
       { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 1 }, then: [
-        { n: "She didn't say their names. She'd said them on the twentieth, in the field, to each of them, closing Chaewon's mouth so she'd stop counting, one hand flat on Kazuha's back. She went to the temple every morning now at seven, before school, and stood in front of the row of stones with the gap at the end where she'd have been, and kept the grass off the gap with her fingers." },
+        { n: "She didn't say their names. She'd said them on the twentieth, in the field, to each of them, one by one. She went to the temple every morning now at seven, before school, and stood in front of the row of stones with the gap at the end where she'd have been, and kept the grass off the gap with her fingers." }, // Dec 13 2026 (review) (any subset of the girls may have died)
         { s: 'yunjin', f: 'sad', t: "There's tape on the floor of the tatami room. At the guesthouse. Five marks. Six, with yours. I can't take them up. I tried. My hands won't do it. I stand there with my thumbnail under the corner and I can't." },
         { s: 'yunjin', f: 'neutral', t: "So I practise round them. The ones who are gone. I leave their marks and I dance round the empty ones, in the right places, like they're still on them. Hyein watched me do it once and had to leave the room." }
       ], else: [
@@ -1119,11 +1119,11 @@
       { ifFlag: 'dead.junpei', then: [
         { s: 'yunjin', f: 'sad', t: "Junpei gave me a page in his frog book. In January. For the people I walk home. I went over it last night. His handwriting at the top. *YUNJIN'S ROUNDS. (BARI.)* With a drawing of a butterfly. He did it badly on purpose. He did everything badly on purpose so you'd laugh." }
       ] },
-      { s: 'yunjin', f: 'neutral', t: "Okay. Go on. It's spring. You know what I said. On the ice. In November." },
+      { s: 'yunjin', f: 'neutral', t: "Okay. Go on. It's spring. You know what I said. On the ice." }, // Dec 13 2026 (review) (rank 8 can play in December)
       { s: 'yunjin', f: 'neutral', t: "Ask me." },
       { choose: [
         { t: "So. Where are you going?", notes: 3, then: [
-          { s: 'yunjin', f: 'neutral', t: "...You asked. You actually asked. I've been waiting since November and you actually asked, out loud, like a normal person." }
+          { s: 'yunjin', f: 'neutral', t: "...You asked. You actually asked. I've been waiting since the ice and you actually asked, out loud, like a normal person." } // Dec 13 2026 (review) (rank 8 can play in December)
         ] },
         { t: "(Don't ask. Wait. Let her tell you.)", notes: 3, then: [
           { n: "She didn't ask. She sat on the wall and looked at the water coming in over the mud and waited, and Yunjin looked at her sideways, and then laughed, the gravel laugh, at the gulls." },
@@ -1190,7 +1190,7 @@
       { n: "The sodium lamps came on along the seawall, one after another from the ferry terminal outward, orange in the soft light, and the tide came up to the foot of the wall and began, very quietly, to stand there, the way it stood at the turn. Yunjin watched it. She didn't say *up*. Not yet." },
       { s: 'yunjin', f: 'neutral', t: "Okay. Up. Get up. On the wall. The bridge part. The whole song this time. You've done the bridge a hundred times. Do the rest." },
       { ifFlag: 'eqx-yunjin-bridge', then: [
-        { s: 'yunjin', f: 'neutral', t: "You know where to stand. You stood there in November on the ice. Your feet knew. I saw." }
+        { s: 'yunjin', f: 'neutral', t: "You know where to stand. You stood there on the ice. Your feet knew. I saw." } // Dec 13 2026 (review) (rank 8 can play in December)
       ] },
       { choose: [
         { t: "(Get up on the wall. Stand on her left. The whole song.)", notes: 3, flag: 'eqx-yunjin-bridge-whole', then: [

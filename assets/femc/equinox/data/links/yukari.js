@@ -170,7 +170,7 @@
     ] },
     { after: '4/21', title: '2: four frames', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'joy', scene: [
       { bg: 'gekkoukan-archery-range' },
-      { n: "The cherry trees round the range had given up completely by the third week of April and gone to leaf, and the petals that had been pink in the gravel were brown now, and swept into a heap by the shed where somebody's broom had left them, and the whole place smelled of cut grass and straw and the linseed oil the club used on the bows. Yukari was shooting well. Solar could hear it from the gate: the clean flat *tock* of an arrow going into the middle of something, and then another, and then another, close enough together that they had to be in the same ring." },
+      { n: "The cherry trees round the range had given up completely and gone to leaf, and the petals that had been pink in the gravel were brown now, and swept into a heap by the shed where somebody's broom had left them, and the whole place smelled of cut grass and straw and the linseed oil the club used on the bows. Yukari was shooting well. Solar could hear it from the gate: the clean flat *tock* of an arrow going into the middle of something, and then another, and then another, close enough together that they had to be in the same ring." }, // Dec 13 2026 (review) (rank 2 can play in May or later)
       { n: "She didn't turn round. She loosed one more, and lowered the bow, and only then looked over her shoulder, with the particular face of somebody who'd known exactly who was at the gate and had wanted to finish the set first so it would be seen." },
       { s: 'yukari', f: 'neutral', t: "Did you see that? Tell me you saw that. Three in the gold. My back remembered." },
       { choose: [
@@ -346,7 +346,7 @@
       ] },
       { ifEvent: 'eqx-knock', then: [
         { s: 'yukari', f: 'serious', t: "My door knocked twice, that night. You know. And then nothing. I said it was saving it." },
-        { s: 'yukari', f: 'neutral', t: "And then three weeks later my mom starts calling me Yuka-chan on the phone and wishing me luck at things she doesn't know about. And she's real. It's her number. I've *checked*, Solar. I called the landline at her apartment and she picked up and we talked about her fern." },
+        { s: 'yukari', f: 'neutral', t: "And then my mom starts calling me Yuka-chan on the phone and wishing me luck at things she doesn't know about. And she's real. It's her number. I've *checked*, Solar. I called the landline at her apartment and she picked up and we talked about her fern." }, // Dec 13 2026 (review) (rank 2's calls can come before the knock)
         { s: 'yukari', f: 'sad', t: "She's real and she's nicer and I don't trust it. What kind of person doesn't trust her mom being nicer." }
       ] },
       { ifEvent: 'eqx-hunted', then: [
@@ -413,7 +413,7 @@
       { n: "The club had given up for the day. The shooting line at the range had a roof over it, a long low wooden one, but the grass between the line and the targets had gone under in the night and was shining now, drowned flat, a field of water with the straw butts standing up out of the far end of it like haystacks in a flood. Nobody was shooting. Nobody but Yukari, in her whites under the pink hoodie, alone under the roof with the rain coming off its edge in a curtain in front of her, nocking an arrow." },
       { n: "She didn't look round when Solar came in under the eaves, shaking her umbrella. She'd heard the gate. She'd have heard the gate from the other side of the school. Her eyes stayed on the target, sixty meters off through the rain, and her shoulders went down, a centimeter, which was how she said hello." },
       { ifChoice: { 'asks.yukari': 'yes' }, then: [
-        { s: 'yukari', f: 'neutral', t: "Good. You're here. Second row doesn't exist today, so stand where I put you in April. Behind my left shoulder. One step back." },
+        { s: 'yukari', f: 'neutral', t: "Good. You're here. Second row doesn't exist today, so stand behind my left shoulder. One step back." }, // Dec 13 2026 (review) (rank-1 placement is a choice)
         { n: "She took her phone out of the sleeve of her whites with two fingers and held it up without looking, screen out, so Solar could see it. A list of texts. Her own. *where r u. ok. where r u. ok. u home? ok good.* All to Solar, all answered, going up the screen and up and up." },
         { s: 'yukari', f: 'neutral', t: "Forty-one. Since Saturday. I counted this morning. I wasn't going to tell you. I'm telling you because it's a lot and I'd rather you heard it from me than noticed it." },
         { s: 'yukari', f: 'sad', t: "You promised. I'm holding you to it. I just didn't think holding you to it would mean holding my phone this much." }
@@ -703,23 +703,23 @@
       { n: "The captain blew the whistle for the end of practice. The girls came off the line in twos and threes and started pulling arrows and taking the targets in, and Yukari didn't move. She stood at the gate with her bow and her hand on Solar's sleeve and watched them go up and down the range, and Solar watched her eyes go along them. One, two, three. All the way to twelve. Back again." },
       { s: 'yukari', f: 'neutral', t: "I can't stop. Since the bridge. I count everybody. In class, at lunch, in the lounge. I count the bench at practice between every arrow. If I don't, I can't shoot. If I do, I can't stop." },
       { ifChoice: { 'asks.yukari': 'yes' }, then: [
-        { s: 'yukari', f: 'sad', t: "You promised me. In June. Stay where I can see you. And you have. You've been exactly where you said, every day, second row, left side. And it doesn't help. Because I made you promise, and then I looked round on the bridge and there were three people I wasn't watching." },
+        { s: 'yukari', f: 'sad', t: "You promised me. At the canal. Stay where I can see you. And you have. You've been exactly where you said, every day, second row, left side. And it doesn't help. Because I made you promise, and then I looked round on the bridge and there were three people I wasn't watching." }, // Dec 13 2026 (review) (rank 3 can play in July)
         { s: 'yukari', f: 'sad', t: "I can't make a promise big enough. I'd need everybody to promise. I'd need the whole town." }
       ], else: [ { ifChoice: { 'asks.yukari': 'choose' }, then: [
-        { s: 'yukari', f: 'neutral', t: "You told me where you are is yours. In June. I hated it. I've been trying so hard to believe it. And then the bridge, and I thought, if where you are is yours, then where they were was theirs, and they were walking home, and they never got to choose anything, it just— took them." },
+        { s: 'yukari', f: 'neutral', t: "You told me where you are is yours. At the canal. I hated it. I've been trying so hard to believe it. And then the bridge, and I thought, if where you are is yours, then where they were was theirs, and they were walking home, and they never got to choose anything, it just— took them." }, // Dec 13 2026 (review) (rank 3 can play in July)
         { s: 'yukari', f: 'sad', t: "So now I watch everybody. Because nobody gets to choose, apparently. Except the thing on the bridge." }
       ], else: [
-        { s: 'yukari', f: 'neutral', t: "You told me you couldn't promise. In June. You were right. I was so mad. I'm not mad anymore. Nobody can promise anything here. I watched three people's moms walk home." },
+        { s: 'yukari', f: 'neutral', t: "You told me you couldn't promise. At the canal. You were right. I was so mad. I'm not mad anymore. Nobody can promise anything here. I watched three people's moms walk home." }, // Dec 13 2026 (review) (rank 3 can play in July)
         { s: 'yukari', f: 'sad', t: "So now I watch everybody instead. It's like trying to hold water. You can't. I do it anyway." }
       ] } ] },
 
       { place: 'Gekkoukan High · Archery Range', time: 'Evening', bg: 'eqx-archery-range-autumn', soft: true },
-      { n: "When the others had gone, Yukari went back to the line on her own and sat down on the edge of the platform, the way she had in the rain in June, with her feet hanging over the grass, and Solar sat beside her. The sun was right down on the fence now, a red line through the trees. Every target's shadow reached all the way to their shoes." },
+      { n: "When the others had gone, Yukari went back to the line on her own and sat down on the edge of the platform, the way she had in the rain, with her feet hanging over the grass, and Solar sat beside her. The sun was right down on the fence now, a red line through the trees. Every target's shadow reached all the way to their shoes." }, // Dec 13 2026 (review) (rank 4 usually plays in July)
       { ifFlag: 'eqx-yukari-mom-home', then: [
-        { s: 'yukari', f: 'neutral', t: "She's home. My mom. She went on the sixteenth. I watched the train go round the bend." },
+        { s: 'yukari', f: 'neutral', t: "She's home. My mom. She went home and I watched the train go round the bend." }, // Dec 13 2026 (review) (late Obon path: she left on the Saturday)
         { s: 'yukari', f: 'neutral', t: "She calls every night now. Nine o'clock. And I answer. Every time. First ring. We talk about her fern and the funny man at her work for eleven minutes, and then I say goodnight, and I've never once in my life been so glad to hear about a fern." }
       ], else: [
-        { s: 'yukari', f: 'neutral', t: "She went home. My mom. In the end. She didn't take the room. She went on the sixteenth and I watched the train go round the bend." },
+        { s: 'yukari', f: 'neutral', t: "She went home. My mom. In the end. She didn't take the room. She went home and I watched the train go round the bend." }, // Dec 13 2026 (review) (late Obon path: she left on the Saturday)
         { s: 'yukari', f: 'neutral', t: "She calls every night now. Nine o'clock. And I answer. First ring. Every time. I listen to her talk about her fern. I'd listen to her read the phone book." }
       ] },
       { s: 'yukari', f: 'serious', t: "Because mothers get taken here, Solar. That's a thing that happens in this town now. Mothers walk home over a bridge and they get—" },
@@ -756,7 +756,7 @@
           { s: 'yukari', f: 'neutral', t: "You're so annoying. That's the most annoying thing you've said all year, and you've said a lot." }
         ] },
         { t: "Then I'll stay where you can see me. Every day. Second row.", notes: 2, then: [
-          { n: "Yukari breathed out. She nodded. She held on to Solar's sleeve a little tighter, and Solar felt something under her own ribs go small and cold and quiet, the way it had in June on the canal wall, and didn't look at it, and Yukari didn't see it go." },
+          { n: "Yukari breathed out. She nodded. She held on to Solar's sleeve a little tighter, and Solar felt something under her own ribs go small and cold and quiet, the way it had on the canal wall, and didn't look at it, and Yukari didn't see it go." }, // Dec 13 2026 (review) (rank 3 can play in July)
           { s: 'yukari', f: 'neutral', t: "...Okay. Second row. Okay." }
         ] },
         { t: "(Turn her chin. Gently. Toward you, and away from the bench.)", notes: 3, then: [
@@ -802,7 +802,7 @@
         { n: "Yukari wasn't on the line. She was sitting on it. At the end, cross-legged on the cold boards with her back to the targets and her bow across her knees, facing the bench, the way she'd sat every Monday and Wednesday and Friday since October, until the captain had given up telling her to stand and started, instead, very quietly, putting a cushion down on that end of the platform before practice." },
         { n: "She saw Solar come through the gate. She didn't wave. She looked, and kept looking, the whole way across the gravel, the way you'd watch somebody carry something full to the brim." }
       ], else: [
-        { n: "Yukari was at the end of the line. She drew, and held, and loosed, and turned her head, the long slow sweep along the bench and the gate and the path, every face, and back. She'd been doing it for five weeks. The captain had stopped asking. The first-years had started, without being told, sitting very still when she looked." }
+        { n: "Yukari was at the end of the line. She drew, and held, and loosed, and turned her head, the long slow sweep along the bench and the gate and the path, every face, and back. She'd been doing it for weeks. The captain had stopped asking. The first-years had started, without being told, sitting very still when she looked." } // Dec 13 2026 (review) (rank 6/7 dates vary)
       ] },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "She'd cut her hair. Not much. Somebody else might not have seen it. An inch off the ends, done herself, in a bathroom, with the kitchen scissors, crooked at the back where she couldn't see. She'd done it the night of the funeral. Solar had heard the scissors through the ceiling." },
@@ -824,7 +824,7 @@
         { s: 'yukari', f: 'neutral', t: "He's lying down. I want that on record. I went into the kitchen at six this morning and he was lying down on the floor in front of the stove on a folded futon, flat on his back, holding the pan up over his chest and burning Ken's toast from there. Lying down." },
         { s: 'yukari', f: 'neutral', t: "I said that doesn't count. He said I'd said *lie down* and I hadn't said where." },
         { s: 'yukari', f: 'serious', t: "I healed it, on the lip. Three lines. I put my hands on his chest in the red and I could feel them close under my palms like zips. And they closed. And they're still pink, and they still pull when he reaches for the top shelf, and he still won't let me look." },
-        { s: 'yukari', f: 'sad', t: "I healed it. I didn't fix it. I keep telling everybody that like it's a technical point. It's not a technical point. It's the only thing I've thought about for two weeks." },
+        { s: 'yukari', f: 'sad', t: "I healed it. I didn't fix it. I keep telling everybody that like it's a technical point. It's not a technical point. It's the only thing I've thought about for weeks." }, // Dec 13 2026 (review) (rank 7 dates vary)
         { choose: [
           { t: "You were there. That's the part that counted.", notes: 3, then: [
             { s: 'yukari', f: 'neutral', t: "I was at the top. Mitsuru put me at the top. He came up the rope on his own feet with his coat in ribbons and I was just *there*, standing, when he got to me." },
@@ -852,7 +852,7 @@
           { s: 'yukari', f: 'neutral', t: "And if I do something stupid down there you're allowed to stop me. I'm saying that now, up here, while I'm a reasonable person, so it counts." }
         ] },
         { t: "I'll be there. And whatever you do with that door is yours.", notes: 3, then: [
-          { s: 'yukari', f: 'neutral', t: "You're so annoying. You were annoying in June and you're annoying now." },
+          { s: 'yukari', f: 'neutral', t: "You're so annoying. You were annoying at the canal and you're annoying now." }, // Dec 13 2026 (review) (rank 3 can play in July)
           { s: 'yukari', f: 'sad', t: "...Thanks. I mean it. Somebody needs to keep saying that to me or I'll start believing the door." }
         ] }
       ] },
@@ -870,7 +870,7 @@
       { n: "Then the door knocked." },
       { n: "Twice. Not hard. Two neat knuckle-knocks, close together, the way a polite person knocks who knows they're expected, from the other side of a door that had no other side. The sound went out across the water flat and clear and came back off nothing." },
       { n: "*Yuka-chan.*" },
-      { n: "A woman's voice. Warm. A little high. Pleased with itself, the way it had been on the phone in June, at the range, in the rain. The voice of somebody who'd rehearsed the first sentence." },
+      { n: "A woman's voice. Warm. A little high. Pleased with itself, the way it had been on the phone at the range, in the rain. The voice of somebody who'd rehearsed the first sentence." }, // Dec 13 2026 (review) (rank 4 usually plays in July)
       { n: "*Yuka-chan. It's only me.*" },
       { n: "Yukari walked to the door. Solar went with her, a step behind, on the left. Yukari didn't touch it. She looked at it for a long time, at the peephole and the yellow number and the pencil marks, and then she did what Solar had known she would do since the range, since October, since the floor of the dorm in April: she sat down. In the black water, in her school skirt, with her back against the door, and reached up over her head, and put her hand on the handle." },
       { n: "Not turning it. Not holding it shut. Just her hand on it, her arm up, her fingers closed round the brass, exactly the way she'd sat in her room on the night of the knock, till the red went, till her hand was too stiff to make a fist." },
@@ -989,7 +989,7 @@
       { n: "She saw Solar at the gate. She lifted her bow, a few centimeters, the way you'd lift a glass across a room." },
       { n: "There was a white ribbon round the grip. Plain cotton, a little frayed, knotted twice." },
       { ifFlag: 'dead.aigis', then: [
-        { n: "She'd worn it since the service. She hadn't said anything about it. Nobody had said anything about it. Hyein had cut the sheet into strips at the kitchen table that night with Yukari's kitchen scissors, the same ones Yukari had used on her own hair in October, and laid them out on the table in a row, and gone up to bed, and in the morning they were gone, every one, and nobody had seen who took them." }
+        { n: "She'd worn it since the service. She hadn't said anything about it. Nobody had said anything about it. Hyein had cut the sheet into strips at the kitchen table the night before with the kitchen scissors, and handed them out at the service to anyone who asked, and Yukari had asked first." } // Dec 13 2026 (review) (hair cut is Shinjiro-path only; match rank 7's telling)
       ], else: [
         { n: "Hyein had made them. One each, for the household, cut from a sheet, after the Tree. *So I can find you in a crowd,* she'd said at breakfast, handing them out like napkins, and Aigis, at her left shoulder, had touched the one in her own hair and said nothing, and hadn't needed to." }
       ] },
@@ -1038,7 +1038,7 @@
       { s: 'yukari', f: 'neutral', t: "...I've got it. I've got your hair. You're fine. Keep going if you need to. I've got it." },
       { n: "Solar didn't need to. She stayed where she was, on her knees, with her eyes shut, breathing, and Yukari didn't let go of her hair, and didn't take her hand off her back, and the radiator in the hall knocked, twice, the way it did, the way Yukari had told her mother it would, and neither of them jumped." },
       { choose: [
-        { t: "You said you wanted to be the one. In October.", notes: 3, then: [
+        { t: "You said you wanted to be the one.", notes: 3, then: [ // Dec 13 2026 (review) (rank 6 can play in November)
           { s: 'yukari', f: 'neutral', t: "I know. I remember. *I'd like to be the one who holds the hair.*" },
           { s: 'yukari', f: 'sad', t: "I meant it about Hanni. On the bridge. I meant, next time, I'll be the Hanni. I didn't think it'd be you. I didn't think it'd be *you* on the floor." },
           { s: 'yukari', f: 'neutral', t: "...I'm glad it's me, though. I'm glad it's me and not somebody you'd have to do the face for." }
@@ -1084,14 +1084,14 @@
           { s: 'yukari', f: 'neutral', t: "...The spring." },
           { s: 'solar', f: 'happy', t: "Something to look forward to. Not something to watch." },
           { n: "Yukari sat with that. She turned the phone over in her hands, twice, three times." },
-          { s: 'yukari', f: 'neutral', t: "We'd go to the range. I'd show her the range. She's never seen me shoot. She left before they called it, at the qualifier." },
+          { s: 'yukari', f: 'neutral', t: "We'd go to the range. I'd show her the range. I'd shoot for her, and she could watch the whole thing, start to finish." }, // Dec 13 2026 (review) (mother at the qualifier is one path only)
           { s: 'yukari', f: 'sad', t: "...She'll be hurt. She'll do the voice. The hurt one, so I say sorry first." },
           { s: 'yukari', f: 'neutral', t: "I'm going to say sorry first. And then I'm going to say April. I'm going to say it like it's a date and not a no." },
           { n: "She called back. Solar heard her say it, the sorry, and then the word *April*, carefully, twice, like somebody reading back a booking, and then her mother's voice, after a long pause, smaller, and then, surprisingly, a laugh, and *the cherry trees, oh, Yuka-chan, I haven't seen the cherry trees with you since—*, and then nothing Solar could hear, because Yukari had turned to the wall." }
         ] },
         { t: "That's yours to say, Yukari. And whatever you say, I'll be standing where you can see me at midnight.", notes: 3, flag: 'eqx-yukari-mom-hers', tally: { choose: 1 }, then: [
           { s: 'yukari', f: 'sad', t: "...Of course it is. Of course you'd say that." },
-          { s: 'yukari', f: 'neutral', t: "I hate it less than I did in June. I want you to know that. I hate it about forty percent less." },
+          { s: 'yukari', f: 'neutral', t: "I hate it less than I did at the canal. I want you to know that. I hate it about forty percent less." }, // Dec 13 2026 (review) (rank 3 can play in July)
           { n: "She sat with the phone for the whole ten minutes. She didn't count anything. Solar watched her not count. Then, at ten exactly, she called back, and said *Mom*, and then didn't say yes and didn't say no; she said *can I tell you on Christmas? I want to think about it properly. I've never thought about it properly. I've only ever said no really fast.* And her mother, on the other end, went quiet for a long moment, and then said something Solar couldn't hear, and Yukari's face did the thing at the corner that the captain would never know was a smile." },
           { s: 'yukari', f: 'neutral', t: "She said take as long as I like. She said she'll wait by the phone. She said it like it was nice to wait for something." }
         ] }
@@ -1161,12 +1161,12 @@
         { s: 'yukari', f: 'neutral', t: "...She's fine. She's at home. She's safe. I keep saying it. She's fine. I was right next to her and she's fine." }
       ] },
       { ifFlag: 'eqx-yukari-mom-spring', then: [
-        { s: 'yukari', f: 'neutral', t: "She sent a card. For New Year. With a picture of a rabbit on it, because it's the year of the rabbit, and she's never once sent me a New Year card in my life. On the back she wrote the date. *April 9th. Range? Lunch?*" },
+        { s: 'yukari', f: 'neutral', t: "She sent a card. For New Year. With a picture of a rabbit on it, because she likes rabbits, and she's never once sent me a New Year card in my life. On the back she wrote the date. *April 9th. Range? Lunch?*" }, // Dec 13 2026 (review) (the year isn't a rabbit year)
         { s: 'yukari', f: 'neutral', t: "With a question mark. Two question marks. She asked. On a card. In writing. She did the voice for about a week after I said April, the hurt one, on the phone. And then she sent a card with a rabbit and two question marks." },
         { s: 'yukari', f: 'sad', t: "I've got it on my desk. In Fuuka's room. I look at it every night. I don't know if I'll be here in April. Nobody knows. She doesn't know that. I'm going to look at the card anyway. It's a date. It's got a date on it. Things with dates on them feel like they're going to happen." }
       ] },
       { ifFlag: 'eqx-yukari-mom-hers', then: [
-        { s: 'yukari', f: 'neutral', t: "I called her back. On Christmas morning. You said it was mine to say and I sat on it for two weeks and I called her on Christmas morning at seven while everybody was still asleep and the tree lights were still on." },
+        { s: 'yukari', f: 'neutral', t: "I called her back. On Christmas morning. You said it was mine to say and I sat on it and I called her on Christmas morning at seven while everybody was still asleep and the tree lights were still on." }, // Dec 13 2026 (review) (rank 8 can play close to Christmas)
         { s: 'yukari', f: 'neutral', t: "I said: not New Year. I said: come in March. For graduation. On the fourth. Sit in the parents' seats. Wear the sunglasses. I don't care. Come and see me get the certificate." },
         { s: 'yukari', f: 'sad', t: "It was the first thing I've asked her for since I was nine. She didn't say anything for so long I thought the line had gone. Then she said *yes* in a voice I've never heard her use. Like somebody had given her something." },
         { s: 'yukari', f: 'neutral', t: "...So she's coming. In March. Unless there's no March. I'm not thinking about that. I'm thinking about her in the parents' seats in sunglasses being embarrassing. That's what I'm thinking about." }
@@ -1177,15 +1177,15 @@
       { n: "At the top of the hill, where the road turned toward the dorm, Yukari stopped under a lamp and turned round and looked back down it, the whole way, at the town and the river and the dark place on the far side where a house stood empty with its gate off the catch. She looked for a long time. Then she turned back and looked at Solar." },
       { s: 'yukari', f: 'neutral', t: "I'm still doing it. Turning round. I want you to know I know. I'm not pretending I've stopped." },
       { ifFlag: 'eqx-yukari-door-hers', then: [
-        { s: 'yukari', f: 'neutral', t: "But I let go of that handle. In November. On my own. And it didn't open. You were right there and you didn't put your hand on mine and I let go and it stayed shut." },
+        { s: 'yukari', f: 'neutral', t: "But I let go of that handle. On my own. And it didn't open. You were right there and you didn't put your hand on mine and I let go and it stayed shut." }, // Dec 13 2026 (review) (rank 7 can play in December)
         { s: 'yukari', f: 'sad', t: "I think about that every time I turn round. That it stayed shut. That I didn't have to hold it." }
       ] },
       { ifFlag: 'eqx-yukari-door-held', then: [
-        { s: 'yukari', f: 'neutral', t: "We held that door shut all hour. In November. Your hand on mine. I think about it every time I turn round. That it took two of us. That I couldn't on my own." },
+        { s: 'yukari', f: 'neutral', t: "We held that door shut all hour. Your hand on mine. I think about it every time I turn round. That it took two of us. That I couldn't on my own." }, // Dec 13 2026 (review) (rank 7 can play in December)
         { s: 'yukari', f: 'sad', t: "I'd like to find out if I could. Before March. Just once. I'd like to know." }
       ] },
       { ifFlag: 'dead.shinjiro', then: [
-        { s: 'yukari', f: 'sad', t: "I couldn't hold the one on the steps. In October. I had my hands lit up all the way up the rope and I got to the top and Akihiko-senpai had him on his back and there was nothing to put them on." }
+        { s: 'yukari', f: 'sad', t: "I couldn't hold the one on the steps. In October. I had my hands lit up the whole time they were coming up the rope, and Akihiko-senpai got to the top with him on his back, and there was nothing to put them on." } // Dec 13 2026 (review) (she was already at the top (rank 7))
       ] },
       { choose: [
         { t: "You don't have to stop turning round. Just know I'm here when you don't.", notes: 3, then: [
@@ -1288,7 +1288,7 @@
           ] }
         ] }
       ], else: [ { ifFlag: 'eqx-yukari-arrow', then: [
-        { n: "An arrow. Not hers. The one Solar had kept since another year, from the range, the first arrow she'd ever got into a target; the one she'd shown Yukari in April and Yukari had pretended not to recognize. Yukari must have taken it out of the cup on Solar's desk. She held it out flat across both palms." },
+        { n: "An arrow. Not hers. The one from last December, from the range, the first arrow Solar had ever got into a target; the one Yukari had pulled out of the straw herself and kept in her locker and given back in April. Solar had carried it in her bag all year. Yukari must have taken it out while she wasn't looking. She held it out flat across both palms." }, // Dec 13 2026 (review) (match rank 1 and the bag callbacks)
         { s: 'yukari', f: 'neutral', t: "Today's goes on top of the target board at the range. That's tradition. The last arrow of the third-years stays there till the cherry blossom. Mine's up there now. In the gold." },
         { s: 'yukari', f: 'neutral', t: "I asked the captain. She said one more could go up. From somebody who wasn't in the club. If I vouched. I vouched." },
         { choose: [
