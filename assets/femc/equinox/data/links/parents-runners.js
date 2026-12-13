@@ -402,7 +402,7 @@
             { n: "She took it. Out of her mother's fingers, and the rest off the napkin, and folded the napkin round all of it and put it in her own pocket, with her brightest face, the one from Foundation dinners, *I'm starving, you can't eat in front of me, it's cruelty*." },
             { s: 'solji-runners', f: 'surprised', t: "...You don't even like sweet things." },
             { s: 'solar', f: 'neutral', t: "I do here." },
-            { n: "Her mother looked at her for a second too long, the crossword look Solar had just told her about in somebody else's face. Then she laughed and let it go and licked the white dust off her fingers, absently, the way you would, and Solar watched her do it and couldn't stop it." },
+            { n: "Her mother looked at her for a second too long, the look of a woman doing a crossword, a look out of somebody else's face. Then she laughed and let it go and licked the white dust off her fingers, absently, the way you would, and Solar watched her do it and couldn't stop it." }, // Dec 12 2026 (review) (crossword look was Solji's own line, on one branch only)
             { n: "She dropped the napkin in the canal on the way out. It didn't float." }
           ] },
           { t: "You could say no to her, Mom. Once. Just to see what it's like.", notes: 3, then: [

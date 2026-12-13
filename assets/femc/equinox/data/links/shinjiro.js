@@ -179,7 +179,7 @@
       { s: 'shinjiro', f: 'neutral', t: "...Like somebody'd taken him off. Like a glove." },
       { choose: [
         { t: "You couldn't have done anything. You can barely stand.", notes: 2, then: [
-          { s: 'shinjiro', f: 'neutral', t: "Yeah. Doc says that too. Doc doesn't know I climbed six floors of stairs in the dark on the first night." },
+          { s: 'shinjiro', f: 'neutral', t: "Yeah. Doc says that too. Same doc says I climbed six floors of stairs in the dark on the first night." }, // Dec 12 2026 (review) (the hospital believes he climbed: 4/11 visit)
           { s: 'shinjiro', f: 'neutral', t: "...I could've done something. I just didn't want to see who was at the door. That's different. Don't let me off for it." }
         ] },
         { t: "(Put your hand over his on the blanket.)", notes: 3, then: [
@@ -300,7 +300,7 @@
       { place: 'Tatsumi Memorial Hospital · Roof', time: 'After School', bg: 'hospital-rooftop', soft: true },
       { n: "He took her up to the roof after. He wasn't supposed to. He walked the corridor to the fire stairs with his good hand on the rail and his bad one in his pocket, slow, not leaning on her, and she didn't offer, and he was glad she didn't, she could tell. The door at the top had a padlock on it and a sign about authorized personnel. The padlock was open. He said it had been open since the sixth. He said nobody had noticed. He said he'd been up here every afternoon since he could do the stairs." },
       { n: "It was windy on the roof. The bay laid out below them, gray-blue and wrinkled, and the monorail going over it, and far off, on its island, the school. The wind got into her uniform and his hospital shirt and flattened his hair back off his face, which he hated; she watched him push it out of his eyes with the bad hand and not quite manage." },
-      { s: 'shinjiro', f: 'neutral', t: "Woke up there. Over by the vents. Six floors. Didn't climb. Didn't walk. Just there, on my back, in the red, with my hand shut, and it was hot, like a stove. Like I'd been holding something that burned." },
+      { s: 'shinjiro', f: 'neutral', t: "Woke up there. At the rail. Six floors. Didn't climb. Didn't walk. Just there, on my feet, in the red, with my hand shut, and it was hot, like a stove. Like I'd been holding something that burned." }, // Dec 12 2026 (review) (prologue: he woke standing at the railing)
       { s: 'shinjiro', f: 'neutral', t: "Told her I'd come get her. That's the last thing I said, before. At home. In the other place." },
       { s: 'shinjiro', f: 'sad', t: "...And then you came up out of a hole on the other side of the bay and two other guys had you by the wrists. I was up here. Couldn't even get down the stairs." },
       { choose: [
@@ -509,7 +509,7 @@
       { ifChoice: { 'asks.shinjiro': 'yes' }, then: [
         { n: "He got up. On the way past the counter he patted the pocket of his coat, the right one, where the winter sheet lived, folded in four with her handwriting on the inside of it, and he did it without looking, the way you'd pat for your keys." },
         { s: 'shinjiro', f: 'happy', t: "Sheet says I'm here next summer. So I gotta feed you lot till then. Easy." },
-        { n: "He said it lightly. He'd said everything lightly since that night. He'd gone up and down the stairs lightly and carried Ken's schoolbag lightly and stood at the stove at six in the morning lightly, and Solar watched him go out into the hall to get his boots on, and thought that she'd never in two years seen him move like a man with nothing in his pockets, and that she didn't like it as much as she'd have guessed." }
+        { n: "He said it lightly. He'd said everything lightly since that night. He'd gone up and down the stairs lightly and carried Ken's schoolbag lightly and stood at the stove at six in the morning lightly, and Solar watched him go out into the hall to get his boots on, and thought that she'd never once seen him move like a man with nothing in his pockets, and that she didn't like it as much as she'd have guessed." } // Dec 12 2026 (review) (she has known him a year, not two)
       ] },
       { ifChoice: { 'asks.shinjiro': 'no' }, then: [
         { n: "He got up. On the way past the counter he picked up a mug from the drying rack with his right hand, a full one, somebody's cold tea, and held it out level in front of him for three seconds without spilling, and put it down again, and didn't look at her while he did it." },
@@ -583,7 +583,7 @@
           { n: "He looked at the pan for a long time, in its newspaper. He didn't take it. He couldn't have, with the rice and the bags; he had no hand free but the bad one. So she put it in the crook of his left arm on top of the bags, where it lay heavy against his chest, and he stood there holding all of it, and the corner of his mouth went, and came back, and went." },
           { s: 'shinjiro', f: 'neutral', t: "...Can't lift it. You know that. Can't lift it with the right." },
           { s: 'solar', f: 'serious', t: "Not yet." },
-          { n: "He didn't answer that. He just stood with it against his chest in the rain, the way he'd held Ken's head against his coat on the riverbank, as if something might try to take it off him." }
+          { n: "He didn't answer that. He just stood with it against his chest in the rain, as if something might try to take it off him." } // Dec 12 2026 (review) (Ken's head in his coat is 9/23; rank 4 plays from 6/16)
         ] },
         { t: "You want it.", notes: 3, then: [
           { s: 'shinjiro', f: 'neutral', t: "...Wanting's not the same as anything. You can want a lot of stuff. Doesn't mean you get to have it." },
@@ -599,7 +599,7 @@
 
       { place: 'Iwatodai Strip · Under an Awning', time: 'Evening', bg: 'iwatodai-strip-rain', soft: true },
       { n: "Halfway back the rain stopped hanging and came down properly, all at once, the way it did in June when it got bored of being polite, and they ran the last twenty meters to the awning of a shuttered bakery and stood under it with the bags at their feet, the water coming off the edge of the canvas in a sheet a hand's width from their faces, loud as applause." },
-      { n: "She knew it before she'd thought it. Not this awning; another one. A year ago, more, the back alley behind the station, a man in a long coat who'd stood under an awning in the rain with her and not said anything for most of an hour, because he didn't know how to say the thing he'd come out to say, which was, it turned out, *thanks*. She looked at him. He was looking at the rain coming off the edge of the canvas, and she watched him find it too, the same afternoon, from the other side." },
+      { n: "She knew it before she'd thought it. Not this awning; another one. A year ago, near enough, the back alley behind the station, a man in a long coat who'd stood under an awning in the rain with her and not said anything for most of an hour, because he didn't know how to say the thing he'd come out to say, which was, it turned out, *thanks*. She looked at him. He was looking at the rain coming off the edge of the canvas, and she watched him find it too, the same afternoon, from the other side." }, // Dec 12 2026 (review) (last year's awning was late June)
       { s: 'shinjiro', f: 'neutral', t: "...Always rains on us. You notice that?" },
       { ifEvent: 'eqx-second-hill', then: [
         { n: "He shifted the rice on his shoulder. His right hand had come out of his pocket and was holding the strap of one of the bags at his feet, and opening, and closing round it, the way he did when he was thinking about something he'd rather not." },

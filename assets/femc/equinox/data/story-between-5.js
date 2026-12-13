@@ -390,7 +390,7 @@
     scene: [
     { bg: 'eqx-dorm-street-night', music: 'night' },
     { n: "Hanni had split his nights in half, in the end, whether he liked it or not, and given the other half to Solar." },
-    { n: "That was how the rota said it, anyway, in Hanni's capitals on the corkboard by the door: *NIGHT WALK — AKIHIKO + SOLAR (½ HIS)*. What it meant was that from tonight, on Mondays, Wednesdays and Fridays, at a quarter to midnight, Solar met him at the dorm's gate in her running shoes, and they walked the town in the red together, his route, the same one he'd walked every night since April, and came home and wrote down what they'd seen in the margin under the rota, and on the other nights he did it with someone else, and on the nights in between he lay awake and listened for the clock." },
+    { n: "That was how the rota said it, anyway, in Hanni's capitals on the corkboard by the door: *NIGHT WALK — AKIHIKO + SOLAR (½ HIS)*. What it meant was that from tonight, on Mondays, Wednesdays and Fridays, at a quarter to midnight, Solar met him at the dorm's gate in her running shoes, and they walked the town in the red together, his route, the same one he'd walked every night since April, and came home and wrote down what they'd seen in the margin under the rota, and on the other nights someone else walked it, and he lay awake and listened for the clock." }, // Dec 12 2026 (review) (the other nights and the nights in between were the same nights)
     { n: "He was at the gate when she came down. In his running clothes, with his taped hand in his pocket and the stopwatch on a cord round his neck, the way a boxing coach wears one. He didn't say anything. He nodded at her once, the nod you'd give someone you'd sparred with, and they went." },
     { place: 'Iwatodai · The Hill Road', time: 'The Red Hour', bg: 'darkhour-iwatodai-street', music: 'darkhour' },
     { dark: true },
@@ -623,13 +623,13 @@
     ] },
     { place: 'Iwatodai Dorm · Front Gate', time: 'Evening', bg: 'iwatodaidorm-front-night', music: 'tender', soft: true },
     { n: "They left at a quarter to eleven, because Mitsuru said they should be in the house by a quarter past, and Jaesang checked his watch against hers before he agreed." },
-    { n: "Ishida was still at the gate. He'd been standing there for two and a half hours. He bowed as they came down the path, and fell in behind them, ten steps back, and Kubo fell in behind him. Mr. Kim stopped to offer Kubo a toffee from his pocket, and Kubo, who had been very firmly told, looked at Ishida, and took it." },
+    { n: "Ishida was still at the gate. He'd been standing there for nearly three hours. He bowed as they came down the path, and fell in behind them, ten steps back, and Kubo fell in behind him. Mr. Kim stopped to offer Kubo a toffee from his pocket, and Kubo, who had been very firmly told, looked at Ishida, and took it." }, // Dec 12 2026 (review) (eight to a quarter to eleven)
     { n: "Haechan walked down with them as far as the bottom of the hill, on Taejoon's left, not talking, and came back up alone, which was against rule one, and stopped beside Solar at the gate, and she didn't say anything about it." },
     { s: 'haechan', f: 'neutral', t: "...She'd open it. Eomma. You know she would. She'd never say so. She'd just do it." },
     { s: 'solar', f: 'neutral', t: "I know." },
     { s: 'haechan', f: 'neutral', t: "And Appa asked what it wants. That's the only question he ever asks about anything. He asked it about every man who ever came up the hill." },
     { s: 'haechan', f: 'serious', t: "He always got an answer, in the end. He always found out. I'd rather he didn't, this time." },
-    { n: "Behind them, in the lounge, Mitsuru had turned the whiteboard back to face the room. Solar could see it through the window. Under the four rules in red, in somebody else's pen, small, in the corner where nobody would see it unless they were looking, somebody had written a fifth line in pencil and then rubbed it out, so that only the dent of it was left in the white surface, catching the light." },
+    { n: "Behind them, in the lounge, Mitsuru had turned the whiteboard back to face the room. Solar could see it through the window. Under the four rules in red, in somebody else's hand, small, in the corner where nobody would see it unless they were looking, somebody had written a fifth line in pencil and then rubbed it out, so that only the dent of it was left in the white surface, catching the light." }, // Dec 12 2026 (review) (the line is in pencil)
     { n: "Akihiko texted the hour at one. *66:09.* And then, a minute later: *Mr. Kim just texted me asking for the figures every night. I said yes.*" }
   ] },
 
@@ -684,7 +684,7 @@
     { s: 'akihiko', f: 'neutral', t: "...Thirty. Same as always. He all right?" },
     { s: 'solar', f: 'neutral', t: "He wanted to stand somewhere for an hour." },
     { s: 'akihiko', f: 'neutral', t: "Yeah. I know that one." },
-    { n: "They ran back. She didn't tell him about the curtain. She didn't know why not, except that Ishida had chosen who to tell, and it had been her, and it felt like something he'd handed her across a gate. All the way up the dorm's hill the warm can was still in her hand, empty, and she didn't put it down until the kitchen." },
+    { n: "They ran back. She didn't tell him about the curtain. She didn't know why not, except that Ishida had chosen who to tell, and it had been her, and it felt like something he'd handed her across a gate. All the way up the dorm's hill she could still feel the warm can in her hand, and the feeling didn't go until the kitchen." }, // Dec 12 2026 (review) (Ishida keeps the can on the coffee choice)
     { n: "Akihiko texted the hour at one that night. *66:14.* She lay awake afterward and thought about a window at the front of a house by the river, upstairs, on the left, with the curtain drawn, and something standing very close behind the cloth, facing the gate, for the whole hour, not moving, and couldn't stop thinking about which way it would face if it ever turned round." }
   ] },
 

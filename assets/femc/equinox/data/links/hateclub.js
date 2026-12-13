@@ -105,12 +105,12 @@
   members: ['junkyu', 'jaehyuk', 'asahi', 'hyunsuk'], cast: { junkyu: 'Junkyu', jaehyuk: 'Jaehyuk', asahi: 'Asahi', hyunsuk: 'Hyunsuk', mrsoka: 'Mrs. Oka', cherry: 'Cherry', hanni: 'Hanni', chenle: 'Chenle', fuuka: 'Fuuka' },
   home: { area: 'mall', spot: 'Arcade', slot: 'evening', days: [0, 2, 5, 6],
           hint: 'Evenings in the arcade at Paulownia Mall, four of them losing at everything, loudly.' },
-  approach: "In the back half of Game Panic four boys are losing at four different machines at once, loudly, one of them narrating his own defeat like a nature documentary, and a fifth, very still, is standing in front of the crane machine with his hands in his pockets, watching the claw the way you'd watch a fish.",
+  approach: "In the back half of Game Panic the Hate Club is losing at three different machines at once, loudly, one of them narrating his own defeat like a nature documentary, and Asahi, very still, is standing in front of the crane machine with his hands in his pockets, watching the claw the way you'd watch a fish.", // Dec 12 2026 (review) (she knows them: named, not "four boys"; there are four, not five)
   ranks: [
     { after: '7/24', title: '1: the club', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
       { n: "They'd taken the back half of Game Panic again. It had taken them one night to take it the first time, and now it seemed to be theirs by right, the way a coast belongs to the weather: the dance machine, the fighting cabinet, the old shooting game with the plastic guns on cords, and the crane, and the twelve-year-olds who'd had those machines before had simply moved forward a row, without argument, the way you move away from a dog you don't know." },
-      { n: "Junkyu saw her first. Junkyu always saw everybody first. He was on the dance machine, losing, and he stopped dancing in the middle of a song, which the machine took personally, and waved both arms over his head." },
+      { n: "Junkyu saw her first this time. Junkyu usually saw everybody first. He was on the dance machine, losing, and he stopped dancing in the middle of a song, which the machine took personally, and waved both arms over his head." }, // Dec 12 2026 (review) (follows the 7/23 reunion, where Hyunsuk saw her first)
       { s: 'junkyu', f: 'happy', t: "SOLAR. Solar's here. Solar came. Guys. Guys, she came on purpose, she wasn't even texted, I didn't text her, did anybody text her?" },
       { s: 'hyunsuk', f: 'neutral', t: "Nobody texted her. She's here by free will. Historic." },
       { s: 'jaehyuk', f: 'neutral', t: "Hello, Solar. It's good to see you. Please excuse Junkyu. He's been like this since Thursday. We think it's the air." },
@@ -219,7 +219,7 @@
       ] },
       { place: 'Paulownia Mall · Atrium', time: 'Night', bg: 'paulownia-mall-night', music: 'tender', soft: true },
       { n: "They walked her to the monorail, all four, because Mitsuru's rule said twos and Junkyu said fours were better than twos the way pizza was better than toast. In the dark atrium, past the shuttered shops, Asahi fell into step beside her at the back, hands in his pockets, and said, to the floor, very quietly so the others wouldn't hear." },
-      { s: 'asahi', f: 'neutral', t: "Kazuha's here. Isn't she. The Japanese girl from the library. I saw her at the konbini by the station. She said hi to me in Japanese. Like it was a Tuesday. Like we were at school." },
+      { s: 'asahi', f: 'neutral', t: "Kazuha's here. Isn't she. I saw her at the konbini by the station. She said hi to me in Japanese. Like it was a Tuesday. Like we were at school." }, // Dec 12 2026 (review) (Solar knows Kazuha: no explaining who she is)
       { s: 'asahi', f: 'neutral', t: "She wasn't in the car. She wasn't on the curb. Nobody pulled her. How is she here? She just said hi. Like it was normal." },
       { n: "He didn't ask anything. He let it sit there in the dark with them, the way he let everything sit, and Solar thought about four girls in a pile on an atrium floor, three lives each, braided, and a quiet boy who'd once said sorry in the wrong language in a school library and been heard." },
       { s: 'asahi', f: 'neutral', t: "...No one cares. Forget it." },
@@ -671,7 +671,7 @@
       ] },
       { n: "Jaehyuk had his phone out. He'd been holding it, Solar saw now, the whole time he'd been counting, face down under the envelope, and now he turned it over on his knee and looked at it, and then looked at the others, and the others went quiet the way they went quiet when Jaehyuk took his glasses off." },
       { s: 'jaehyuk', f: 'neutral', t: "I wasn't going to show anyone tonight. It's a good night. We've got strawberries." },
-      { s: 'jaehyuk', f: 'serious', t: "It loaded. The thread. At home. My phone hasn't loaded a page from home since April, nothing, it just spins. Last night at midnight it loaded one page. Just the one. The thread. Where is Park Jihoon. Four hundred and twelve replies. It's been four hundred and eleven since July." },
+      { s: 'jaehyuk', f: 'serious', t: "It loaded. The thread. At home. My phone hasn't loaded a page from home since we got here, nothing, it just spins. Last night at midnight it loaded one page. Just the one. The thread. Where is Park Jihoon. Four hundred and twelve replies. It's been four hundred and eleven since July." }, // Dec 12 2026 (review) (he was home till July, not April)
       { n: "He held it out. She took it. The forum's ugly gray page, the little avatars down the side, the replies stacked. *rehab 100%.* *my cousin saw him in busan.* *jail lol.* *does anyone actually know.* The blurry photo of a boy at a bus stop with a red circle round him. And at the bottom, new, under all of it, a reply from an account with no picture and no name, just a gray square, posted at 00:00." },
       { n: "*he's fine where he is. let him stay.*" },
       { ifChoice: { 'asks.hateclub': 'yes' }, then: [
@@ -753,7 +753,7 @@
       { bg: 'gamepanic-inside' },
       { n: "The crane machine was gone. There was a clean pale rectangle on the carpet where it had stood, cleaner than the carpet round it, with four little dents at the corners, and nobody walked on it. The middle-schoolers went round it on the way to the drums. Game Panic had tinsel up, a sagging silver rope along the change machine, and the rhythm game had a Christmas song in it that it played at full volume to nobody." },
       { n: "The four of them were on the bench, turned back round to face the room. Nobody was playing anything. It had been a bad week." },
-      { n: "On the Thursday, a teacher from Solar's school had been found in the boarding house garden. The town said heart. The guesthouse said nothing, very loudly, all through breakfast, and that afternoon a Kirijo van had brought the four girls from the boarding house up the hill to the guesthouse with their suitcases and their futons and a box of dance shoes, and now there were girls in the rooms at the end of the second-floor hall, and Asahi's door was three down from Kazuha's." },
+      { n: "On the Thursday, a teacher from Gekkoukan had been found in the boarding house garden. The town said heart. The guesthouse said nothing, very loudly, all through breakfast, and that afternoon a Kirijo van had brought the four girls from the boarding house up the hill to the guesthouse with their suitcases and their futons and a box of dance shoes, and now there were girls in the rooms at the end of the second-floor hall, and Asahi's door was three down from Kazuha's." }, // Dec 12 2026 (review) (it is their school too since 9/1)
       { s: 'hyunsuk', f: 'neutral', t: "They're nice. The girls. They're loud. Not like us loud. Organized loud. Chaewon counts everybody at the door at nine like Cherry. We all just stand there and get counted now. It's actually really nice." },
       { s: 'junkyu', f: 'neutral', t: "Kazuha said good morning to Asahi on the stairs. In Japanese. On Friday. And Saturday. And today." },
       { s: 'asahi', f: 'neutral', t: "...Six. Not that anyone's counting." },
@@ -872,7 +872,7 @@
       ] },
       { n: "Then Junkyu said it. He'd been working up to it; she'd watched him work up to it since she sat down, the way he worked up to the high bar on the drum game, shifting his weight." },
       { s: 'junkyu', f: 'serious', t: "Sol. The grandma. At the bakery. With the gloves." },
-      { s: 'junkyu', f: 'serious', t: "That was her. Wasn't it. The landlady. The house on the hill with the tree. The one everybody's been sick from. That was her, coming in for bread she never bought." },
+      { s: 'junkyu', f: 'serious', t: "That was her. Wasn't it. The landlady. The house by the river with the tree. The one everybody's been sick from. That was her, coming in for bread she never bought." }, // Dec 12 2026 (review) (the boarding house is by the river; the house on the hill is Incheon)
       { n: "Nobody had told them. Nobody had told anybody at the guesthouse anything; Mitsuru had said *a hostile entity* at breakfast on the twenty-third, once, and then the funeral, and then nothing. But they'd been at the bakery counter. They'd seen the gloves." },
       { choose: [
         { t: "Yes. It was her.", notes: 2, then: [
@@ -1016,7 +1016,7 @@
         ], else: [
           { n: "Game Panic had its shutter half down and the four of them weren't there. A note was taped to the drum game's screen in Jaehyuk's cramped capitals: *THE CLUB HAS RELOCATED TO THE BAKERY UNTIL FURTHER NOTICE. — J.Y.*" },
           { place: 'Iwatodai Station · The Bakery', time: 'Evening', bg: 'eqx-bakery-inside', music: 'tender', soft: true },
-          { n: "Cherry hadn't been in the field. She'd been in her bed on the twentieth at the guesthouse, asleep, and she'd woken at four with her phone ringing and nobody on the line and her own front door open, and sat up in the guesthouse kitchen with Chaewon until it was light, counting everybody who came in. She'd counted the four of them twice. She didn't talk about it. She'd opened at six on the twenty-first anyway." },
+          { n: "Cherry hadn't been in the field. She'd been in her bed on the twentieth at the guesthouse, asleep, and she'd woken at four with her phone ringing and nobody on the line and her own front door open, and sat up in the guesthouse kitchen until it was light, counting everybody who came in. She'd counted the four of them twice. She didn't talk about it. She'd opened at six on the twenty-first anyway." }, // Dec 12 2026 (review) (Chaewon can be dead after 1/20: name dropped)
           { n: "She'd asked them that morning, at the door, with the shutter half up and the cold coming under it: *who opens at six*. Like the joke. And they'd said *we do*, all four, not like a joke, and she'd looked at them for a long time and then thrown an apron at Hyunsuk's head." },
           { s: 'cherry', f: 'neutral', t: "They come every morning now. At quarter to. Like a shift. Nobody asked them. I didn't ask them. I want that on record." },
           { s: 'jaehyuk', f: 'neutral', t: "It's on record. I keep the record." },
@@ -1031,7 +1031,7 @@
       { ifFlag: 'dead.kazuha', then: [
         { n: "Asahi wasn't eating again. She noticed it the way you notice a clock has stopped. At the guesthouse, at the end of the second-floor hall, there was a pair of shoes outside the end room, flat, black, the ribbons tucked inside them; nobody had moved them since the twentieth, and every night, Junkyu said, Asahi went down the hall at eleven and straightened them, square to the door, toes out, and came back, and didn't say anything." },
         { s: 'asahi', f: 'neutral', t: "...Forty-one. Good mornings. I wasn't counting." },
-        { n: "He said it to the rack. He took his hand out of his pocket and looked at the white in the creases of it, and put it back." }
+        { n: "He said it to the floor. He took his hand out of his pocket and looked at the white in the creases of it, and put it back." } // Dec 12 2026 (review) (no bakery rack when this plays in the arcade)
       ], else: [ { ifFlag: 'eqx-reached-kazuha', then: [
         { n: "Kazuha came in at seven to buy bread for the guesthouse girls, slowly, on Asahi's arm; her feet were bandaged under her boots and she walked like someone on a deck. At the counter she said good morning to him in Japanese, at seven in the evening, and he said it back, and nobody laughed, because they all knew he'd count it." }
       ] } ] },
@@ -1043,7 +1043,7 @@
         { n: "The rolls came out wrong. They put them in the window anyway. At six exactly Junkyu pulled the shutter up, and stood there with his hand still on the cord, and said, very quietly, to nobody, to the empty platform and the dark and the first lit train coming in across the bay, *we're open*." },
         { cg: null }
       ], else: [
-        { n: "In the morning she went at twenty past five, because she'd said she would, and the four of them were already there, and so was Cherry, at the counter with her sleeves over her wrists, counting them in as they came through the shutter. One, two, three, four. And then, when Solar ducked under, five, and a look, as if to say she'd been expected and was late." }
+        { n: "In the morning she went at twenty past five, and the four of them were already there, and so was Cherry, at the counter with her sleeves over her wrists, counting them in as they came through the shutter. One, two, three, four. And then, when Solar ducked under, five, and a look, as if to say she'd been expected and was late." } // Dec 12 2026 (review) (she never said she would on this branch)
       ] },
       { n: "Afterward Junkyu walked her to the station steps with flour still on his eyebrows. The first train was in. He didn't watch its windows anymore. He'd stopped in January." },
       { s: 'junkyu', f: 'serious', t: "Sol. Can I ask you a thing. A real one." },
@@ -1169,7 +1169,7 @@
       { ifFlag: 'dead.junpei', then: [
         { n: "He'd got to eighteen. He'd stood there with his mouth still open on nineteen, and waited, and the rope swung empty, and nobody came over the lip, and Yukari made a sound, and Junkyu shut his mouth, and didn't say the number. He hadn't said a number since." }
       ], else: [
-        { n: "He'd got to nineteen. All nineteen. He'd said it twice, to be sure, and then sat down hard on the frost with Hyunsuk holding him up from behind, and laughed, and cried, and couldn't stop either, and Junpei, lying flat on the paving with his cap over his face, had said *who's that kid and why's he counting me*, and everybody had laughed again." }
+        { n: "He'd got to nineteen. All nineteen. He'd said it twice, to be sure, and then sat down hard on the frost with Hyunsuk holding him up from behind, and laughed, and cried, and couldn't stop either, and Junpei, lying flat on the paving with his cap over his face, had said *why's Junkyu counting me*, and everybody had laughed again." } // Dec 12 2026 (review) (Junpei knows Junkyu: not "who's that kid")
       ] },
       { n: "Four days later Game Panic was ordinary. The paper rabbit had come down. Somebody had peeled the yellow tape off the carpet where the crane had stood, and the clean rectangle was already less clean, walked on, gray at the edges, going back to carpet. The four of them were on the bench. Their bench, turned to face the room." },
       { ifFlag: 'dead.cherry', then: [
@@ -1185,7 +1185,7 @@
         { s: 'jaehyuk', f: 'neutral', t: "The vote, for the record. The guest asked. On this club's roof. She doesn't ask. Everybody who's known her in any life knows she doesn't ask." },
         { s: 'jaehyuk', f: 'neutral', t: "So the chair votes with the person who never asks. Motion fails. The club stays." },
         { n: "Nobody cheered. Hyunsuk looked at his hands. Junkyu looked at the bean by his shoe, still there, guarded. Asahi was looking at the place on the carpet where the crane had stood, and his white fingers, in his lap, were moving slowly against each other, the way you'd rub a stain you'd given up on." },
-        { s: 'junkyu', f: 'sad', t: "Somebody'll walk Nana. Right? At home. Somebody'll do the six-thirty. My mum'll do it. She hates it, but she'll do it." },
+        { s: 'junkyu', f: 'sad', t: "Somebody'll walk Nana. Right? At home. Somebody'll do the six-thirty. My mom'll do it. She hates it, but she'll do it." }, // Dec 12 2026 (review) (mom, as elsewhere in the file)
         { s: 'asahi', f: 'neutral', t: "She'll do it." },
         { s: 'junkyu', f: 'neutral', t: "...Okay. Okay. We stay. For him. Wherever he is. With you." },
         { tally: { 'stay.hateclub': 'stay' } }

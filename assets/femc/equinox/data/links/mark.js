@@ -157,7 +157,7 @@
       { n: "Up close, the coat was worse. The wool was damp all over, not just at the collar, as if he'd been out in rain, and the cuffs were dark with it. When he moved, the smell of wet wool came off him, the smell of a winter street, a smell that had no business in this hall in July." },
       { s: 'mark', f: 'neutral', t: "I know. I know what you're going to say. Everyone says it. Jungwon said it in this really polite way that made me want to die. Hanni said it in a less polite way." },
       { s: 'mark', f: 'neutral', t: "I'm cold. That's all. I'm just cold. It's been cold since I got here. It's like I brought it with me. Like it's still snowing somewhere a little bit behind me and I can't get far enough ahead of it." },
-      { n: "His hand had gone, while he said it, to the left side of his chest. Flat. Pressing. The inside pocket, and the square stiff shape in it that she'd seen him press in the red on the night he came. He didn't seem to know he was doing it. She did. She knew more than that. She'd known it since the bottom of the Well in April: the whole of the year at home, the parts she'd lived and the parts she'd been carried through, every room he'd been in with her and some he'd been in without her. She knew what he'd done and what he hadn't. So did he. It was sitting on the bench between them in the hand's width of space, and neither of them was going to pick it up." },
+      { n: "His hand had gone, while he said it, to the left side of his chest. Flat. Pressing. The inside pocket, and the square stiff shape in it that she'd seen him press in the red on the night he came. He didn't seem to know he was doing it. She did. She knew more than that. She'd known it since the bottom of the Well in April: the whole of the year at home, the parts she'd lived and the parts she'd been carried through, every room he'd been in with her and some he'd been in without her. She knew what he'd done and what he hadn't. So did he. It was sitting on the bench between them in a hand's width of space, and neither of them was going to pick it up." }, // Dec 12 2026 (review) (the hand's width was set on one branch only)
       { choose: [
         { t: "Keep it on, then. If you're cold, you're cold.", notes: 3, flag: 'eqx-mark-coat', then: [
           { n: "He looked at her. Something in his shoulders came down, a centimeter, the way a man's shoulders come down when he's been braced for a hand on his collar and it doesn't come." },
@@ -277,7 +277,7 @@
           { n: "She bumped his shoulder with hers. The wool was wet against her bare arm, cold as a cellar step, and he swayed with it and swayed back and bumped her too, gently, and left his shoulder there afterward, against hers, a hand's width closed to nothing." }
         ] }
       ] },
-      { s: 'mark', f: 'neutral', t: "Hyuck came by, by the way. Thursday. Didn't say anything. Sat right there where you're sitting and listened to the whole long thing, start to finish, the one with no name, with his eyes shut." },
+      { s: 'mark', f: 'neutral', t: "Hyuck came by, by the way. Wednesday. Didn't say anything. Sat right there where you're sitting and listened to the whole long thing, start to finish, the one with no name, with his eyes shut." }, // Dec 12 2026 (review) (Thursday isn't a piano day; rank 6 says so)
       { s: 'mark', f: 'neutral', t: "Then he got up and said *your left hand's lazy* and walked off." },
       { s: 'mark', f: 'flustered', t: "Which. It is. It's so lazy. He's right. He's always right about that kind of thing, it's so annoying." },
       { n: "He said it to the keys, and rubbed the back of his neck, and was smiling at them, a little, the way you'd smile at a letter you'd been afraid to open and had opened and found was only a letter." },
@@ -397,7 +397,7 @@
       { place: 'Kirijo Guesthouse · Lobby', time: 'Evening', bg: 'kirijo-guesthouse-lobby', music: 'tender', soft: true },
       { n: "The guesthouse lobby was a long, low, wood-paneled room that smelled of the radiator coming on for the first time that year, hot dust and old varnish, and of tatami from the corridor, and faintly, always, of the green tea that the front desk kept warm in a big steel urn for anyone who wanted it. There'd been a night man at that desk once. There wasn't now. Kirijo had put a bell there instead, and a laminated card with a number on it, and nobody rang the bell." },
       { n: "The piano stood against the far wall under a print of Mount Fuji gone blue with sun. It was an old black upright with brass candle holders on the front that nobody had put candles in for fifty years. Mark was playing it." },
-      { n: "He was playing the long thing. The one with no name. And she'd been right in July: the lobby piano was out of tune, a little, in a nice way, so that every so often a note came out bent, like a word said with an accent, and he leaned into those, let them ring, the way you'd let a friend finish a sentence wrong." },
+      { n: "He was playing the long thing. The one with no name. And the lobby piano was out of tune, a little, in a nice way, so that every so often a note came out bent, like a word said with an accent, and he leaned into those, let them ring, the way you'd let a friend finish a sentence wrong." }, // Dec 12 2026 (review) (Mark said it in July, on one branch only)
       { n: "He was in the coat." },
       { n: "But the coat was dry." },
       { n: "She saw it from the doorway, before he'd looked up, and it stopped her the way the closed lid had stopped her. The dark wool lay flat and matte and ordinary over his shoulders. No damp at the collar. No darkness at the cuffs. It hung on him the way a coat hangs on someone in a heated room in late September, warm and dry and a little too heavy, and the wet-wool smell, the winter-street smell that had walked into every room with him since June, was gone." },
@@ -440,7 +440,7 @@
       ] },
 
       { n: "He played while he told her the next part, because it was easier, she thought, to say it over something. The long thing again, quietly, with the bent notes." },
-      { s: 'mark', f: 'neutral', t: "She came here. The Saturday. The twenty-fifth. Mrs. Oka. With a pot of something and a cloth over it, and she stood right where you're standing, and she said *you're the one who plays.*" },
+      { s: 'mark', f: 'neutral', t: "She came here. The Saturday. The twenty-fifth. Mrs. Oka. With a pot of something and a cloth over it, and she stood right there in the doorway, and she said *you're the one who plays.*" }, // Dec 12 2026 (review) (Solar may be sitting on the bench)
       { s: 'mark', f: 'neutral', t: "She said the fathers can't sleep. Your dad, and the Incheon dad, and Mr. Kim. She said they sit up all night in the front room with the lamp on and none of them will go to bed first. She said, *would you come and play for them, child. Something with no words in it. Every night. It would help so much.*" },
       { s: 'mark', f: 'sad', t: "So I said yes. You knew I said yes. You knew before I said it." },
       { n: "There was a piano in the boarding house's front room, he said. An old upright, older than this one, with a fringed cloth on top and a vase of chrysanthemums on the cloth that she changed every morning. Her late husband's, she'd said. Nobody had played it since. It was perfectly in tune. Somebody had kept it in tune for years, for nobody." },
@@ -468,9 +468,9 @@
       { choose: [
         { t: "You don't have to walk back into that room. Be Kōto-san. Nobody here's got an opinion.", notes: 3, tally: { cakes: 1, 'asks.mark': 'yes' }, then: [
           { n: "She said it. It was easy. It came out warm and certain and exactly the shape of what he'd asked for, and she watched it go into him." },
-          { n: "He breathed out. All of it. His shoulders came down, and his head went down with them, and he sat for a moment with his forehead nearly on the closed fallboard, and then he reached up and undid the top button of the coat. Just the top one. The first time she'd ever seen any button on it undone. Under it was the collar of a gray T-shirt, soft with washing, and the line of his throat, and nothing else." },
+          { n: "He breathed out. All of it. His shoulders came down, and his head went down with them, and he sat for a moment with his forehead nearly on the fallboard, and then he reached up and undid the top button of the coat. Just the top one. The first time she'd ever seen any button on it undone. Under it was the collar of a gray T-shirt, soft with washing, and the line of his throat, and nothing else." }, // Dec 12 2026 (review) (fallboard was never closed)
           { s: 'mark', f: 'neutral', t: "...Okay. Kōto-san. Okay. I can do that. I'm good at that." },
-          { n: "He lifted the fallboard and played the four notes, light, up and up and over and down, and stopped on the chord, and didn't seem to mind stopping there, for the first time. And Solar, beside him, felt something sit down in her chest, heavy and warm and sweet, like a meal she hadn't been hungry for, and for no reason she could have named she wanted, very badly, to look behind her at the lobby door. She didn't. There was nobody there." }
+          { n: "He sat up and played the four notes, light, up and up and over and down, and stopped on the chord, and didn't seem to mind stopping there, for the first time. And Solar, beside him, felt something sit down in her chest, heavy and warm and sweet, like a meal she hadn't been hungry for, and for no reason she could have named she wanted, very badly, to look behind her at the lobby door. She didn't. There was nobody there." } // Dec 12 2026 (review) (fallboard was never closed)
         ] },
         { t: "Don't go. I want to be there when you find the fifth.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.mark': 'yes' }, flag: 'eqx-asked-mark', then: [
           { n: "It came out of her before she'd decided anything, and it wasn't what he'd asked. He'd asked for permission. She'd given him a reason." },
@@ -631,10 +631,10 @@
       { s: 'mark', f: 'neutral', t: "She hums along. You know that. She hums the long thing, she hums everything, she knows everything I play before I play it. And one night, a couple weeks ago, I was warming up, and I did the four notes. Just like that. Up and up and over and down. And I stopped where I stop." },
       { s: 'mark', f: 'serious', t: "And she hummed a fifth." },
       { n: "He didn't look at her. He looked at his right hand on the keys. Outside the big windows the last of the light had gone off the glass, and the hall was in them now, reflected, the piano and the two of them small at the far end of it." },
-      { s: 'mark', f: 'serious', t: "It wasn't yours. It wasn't the one you played in June. I know yours, Sol. I hear yours every night, falling asleep, I just can't find it with my hand. Hers was close. It was so close. It was half a step off." },
+      { s: 'mark', f: 'serious', t: "It wasn't the real one. I know the real one, Sol. I hear it every night, falling asleep, I just can't find it with my hand. Hers was close. It was so close. It was half a step off." }, // Dec 12 2026 (review) (Solar only played it in June on one branch)
       { s: 'mark', f: 'serious', t: "It was the one next to it. The one I always hit by mistake." },
       { s: 'mark', f: 'sad', t: "She hummed my mistake. Like she'd been sitting somewhere listening to me get it wrong all year, and she thought that was how it went." },
-      { n: "The concourse went on round them. The departure board turned over its little black flaps with a sound like a pack of cards being shuffled. A train came in under their feet and the floor hummed with it. Solar thought of a piano in the red in August with its bench pushed back for somebody much bigger, and ten long prints in the flour, laid out exactly where the four notes would go; and somebody, somewhere, all year, listening, and learning the song the way it was played, mistake and all, so that when it came to sing it back it would sound exactly like home." },
+      { n: "The concourse went on round them. The departure board turned over its little black flaps with a sound like a pack of cards being shuffled. A train came in under their feet and the floor hummed with it. Solar thought of a piano in the red in July with its bench pushed back for somebody much bigger, and ten long prints in the flour, laid out exactly where the four notes would go; and somebody, somewhere, all year, listening, and learning the song the way it was played, mistake and all, so that when it came to sing it back it would sound exactly like home." }, // Dec 12 2026 (review) (he went to look on 7/30)
       { choose: [
         { t: "(Play the real fifth for him. Right now.)", notes: 3, flag: 'eqx-mark-fifth-again', then: [
           { n: "She reached past him and played the four notes, and didn't stop on the chord. She went on to the fifth. The real one. It came out of the old piano clear and a little thin and absolutely itself, and rang, and the man at the sweet-potato oven looked up." },
@@ -647,7 +647,7 @@
         ] },
         { t: "Don't play her the four notes again.", notes: 2, flag: 'eqx-mark-notes-kept', then: [
           { s: 'mark', f: 'neutral', t: "...Yeah. Okay. Yeah. I'd already kind of decided that. I just wanted somebody to say it so it was a rule." },
-          { s: 'mark', f: 'neutral', t: "I'll play her the cereal jingle. She can hum that one wrong all she likes." }
+          { s: 'mark', f: 'neutral', t: "If I play her anything, it's the cereal jingle. She can hum that one wrong all she likes." } // Dec 12 2026 (review) (he may have stopped going)
         ] },
         { t: "It's a hum, Mark. She got it wrong. People do.", notes: 2, then: [
           { s: 'mark', f: 'neutral', t: "Yeah. Yeah, that's what I said. To myself. In your voice, actually. I do that now, I hear stuff in your voice. It's very calming. You'd charge for it at home." },
@@ -685,8 +685,8 @@
         ] }
       ] },
       { n: "They finished. Or Haechan did; he stopped dead on a note in the middle of a bar, the way he stopped a take in a booth, and Mark's right hand went on alone for half a phrase and then noticed, and stopped too." },
-      { s: 'haechan', f: 'neutral', t: "He's still lazy. The left hand. I'm fixing it. I've been fixing it since Monday. It's going slow." },
-      { s: 'mark', f: 'flustered', t: "He showed up Monday with Jay's guitar and put it down on the floor next to me and said *play* and then sat there. That's all he said. *Play.* For an hour." },
+      { s: 'haechan', f: 'neutral', t: "He's still lazy. The left hand. I'm fixing it. I've been fixing it since last Monday. It's going slow." }, // Dec 12 2026 (review) (rank can play on a Monday)
+      { s: 'mark', f: 'flustered', t: "He showed up last Monday with Jay's guitar and put it down on the floor next to me and said *play* and then sat there. That's all he said. *Play.* For an hour." }, // Dec 12 2026 (review) (rank can play on a Monday)
       { s: 'haechan', f: 'neutral', t: "I said other stuff." },
       { s: 'mark', f: 'neutral', t: "You said *wrong* like forty times." },
       { s: 'haechan', f: 'neutral', t: "That's other stuff. Hey, Sol. Sit. Not there. The floor's freezing. Sit here, he'll move." },
@@ -712,7 +712,7 @@
           ] },
           { t: "(Lean your head on Haechan's shoulder.)", notes: 3, then: [
             { n: "She put her head down on Haechan's shoulder. The nylon was cold and then it wasn't. He didn't move, or say anything, or put his arm round her; he went on sitting exactly as he'd been sitting, only stiller, the way you sit when a bird has landed on you." },
-            { n: "On her other side she felt Mark see it, and look away, at the window, at the second station in the glass, giving them the room the way he'd given her the room on the bench in July, too much of it, and then, slowly, less." }
+            { n: "On her other side she felt Mark see it, and look away, at the window, at the second station in the glass, giving them the room the way he always gave people room, too much of it, and then, slowly, less." } // Dec 12 2026 (review) (July bench was one branch only)
           ] }
         ] }
       ] },
@@ -910,8 +910,8 @@
         ] }
       ] },
       { s: 'mark', f: 'neutral', t: "Hey. Can I ask you something? Not a big thing. A little thing. A favor. You can say no. You can say whatever you want, that's the deal now, right? That's the Sol rule." },
-      { s: 'mark', f: 'serious', t: "If I'm ever asleep somewhere and I don't wake up when you say my name. Like just now. Don't say my name. Play the fifth. I'll hear that one. I always hear that one. It's the only note in two worlds I can't play and can't stop hearing." },
-      { n: "He said it lightly, almost laughing, the way he said everything that mattered, as if it were a joke you could take back. She didn't laugh. She looked at the keyboard, at the four keys, at the fifth, the one beside the wrong one; and she put her finger on it, without pressing, the way he'd left his finger on it at the station in October, so she'd know where it was in the dark." },
+      { s: 'mark', f: 'serious', t: "If I'm ever asleep somewhere and I don't wake up when you say my name. Don't say my name. Play the fifth. I'll hear that one. I always hear that one. It's the only note in two worlds I can't play and can't stop hearing." }, // Dec 12 2026 (review) (he only fell asleep on the yes branch)
+      { n: "He said it lightly, almost laughing, the way he said everything that mattered, as if it were a joke you could take back. She didn't laugh. She looked at the keyboard, at the four keys, at the fifth, the one beside the wrong one; and she put her finger on it, without pressing, so she'd know where it was in the dark." }, // Dec 12 2026 (review) (October callback was one choice only)
       { n: "She said she would. He nodded, and rubbed the back of his neck, and did the smile, the easy one, the whole of it." },
 
       { ifEvent: 'eqx-1221', then: [
@@ -981,7 +981,7 @@
             { from: 'solar', t: "it's yours. the piano. whatever you do about it. not mine, not hers, yours" },
             { from: 'mark', t: "sol its 12:20 in the morning" },
             { from: 'mark', t: "youre so annoying" },
-            { from: 'mark', t: "ok. mine. i'm putting it in the pocket with the other one" }
+            { from: 'mark', t: "ok. mine. i'm putting it in my pocket" } // Dec 12 2026 (review) (no 'other one' on most paths)
           ], contact: 'mark' }
         ] }
       ] },
@@ -996,7 +996,7 @@
       { n: "The seagull piano had a bow on it. Somebody from the station office had tied a red ribbon round its lid for Christmas, a big satin one with tails, the kind that comes on a box of chocolates, and nobody had taken it off yet; it sat on top of the chipped black wood among the painted gulls like a hat on a dog that doesn't know it's wearing one, and every so often a commuter coming through the concourse glanced at it and smiled without meaning to." },
       { n: "Mark wasn't playing. He was sitting on the bench with his back to the keys and his elbows on his knees, in the coat, watching the departures board click over, and when he saw her he stood up as if he'd been waiting for a bus and the bus had come." },
       { s: 'mark', f: 'neutral', t: "Hey. Okay. Hi. So I need to do a thing and I need somebody to come with me and it can't be Hyuck, because he'll make it a bit, and it can't be Jaehyun, because he'll make it a meeting." },
-      { s: 'mark', f: 'serious', t: "I want to go shut the piano. Her piano. At the house. I left the lid up. On the twentieth. I always left it up, she liked it up, she said a closed piano looks like a coffin. And now it's been up for a week in an empty house and I can't—" },
+      { s: 'mark', f: 'serious', t: "I want to go shut the piano. Her piano. At the house. I left the lid up. The last night I played. I always left it up, she liked it up, she said a closed piano looks like a coffin. And now it's been up for a week in an empty house and I can't—" }, // Dec 12 2026 (review) (off the yes path he stopped going in October)
       { n: "He stopped. He rubbed the back of his neck. The departures board clicked over: a train to Tatsumi, delayed." },
       { s: 'mark', f: 'sad', t: "I can't sleep. I keep seeing the keys. Open. In the cold. Like a mouth somebody forgot to close at a funeral." },
       { choose: [
@@ -1008,7 +1008,7 @@
           { s: 'mark', f: 'sad', t: "...I know. I know. Ten minutes. I'll be so fast. I'll be the fastest anybody's ever been in a house." }
         ] },
         { t: "(Untie the ribbon off the seagull piano first. Give it to him.)", notes: 3, then: [
-          { n: "She pulled the bow loose. The satin slid off the lid into her hands, cold and slippery, and she held it out to him, and he looked at it for a second as if it were a question, and then took it and stuffed it in the outside pocket of the coat, the one with the guitar pick." },
+          { n: "She pulled the bow loose. The satin slid off the lid into her hands, cold and slippery, and she held it out to him, and he looked at it for a second as if it were a question, and then took it and stuffed it in the outside pocket of the coat, the ordinary one." }, // Dec 12 2026 (review) (the pick may be Solar's since rank 5)
           { s: 'mark', f: 'neutral', t: "...Thanks. That was bugging me too. I didn't know it was bugging me." }
         ] }
       ] },
@@ -1027,10 +1027,10 @@
       { n: "Not dusty. White. A fine even layer, the way a windowsill goes white in a house where someone's been sanding, and pressed into it, on every key from the bottom of the keyboard to the top, the shapes of fingers. Long. Longer than any hand. Each print a joint too long, and every one of them at rest, as if whoever had played last had played the whole keyboard at once and then simply sat there, with their hands on it, for a week." },
       { n: "The bench was pulled back from the keys. A long way back. For someone big." },
       { n: "Mark stood in the doorway with his hands at his sides. His breath went up white. He didn't say anything for a long time, and then he said, very quietly, in English, *oh, she played*, and his voice was so ordinary and so lost that Solar had to look at the floor." },
-      { s: 'mark', f: 'sad', t: "She never played. Not once. Not in three months. I asked her. Every night. *You want to try?* And she'd laugh and say her hands weren't for it. She'd say *you play, dear, I'll listen*." },
+      { s: 'mark', f: 'sad', t: "She never played. Not once. Not the whole time. I asked her. Every night. *You want to try?* And she'd laugh and say her hands weren't for it. She'd say *you play, dear, I'll listen*." }, // Dec 12 2026 (review) (three months only on the yes path)
       { s: 'mark', f: 'serious', t: "...She was learning. Wasn't she. The whole time. Off me. Every night, sitting right there. Watching my hands." },
       { n: "There was music on the stand. A single sheet, ruled by hand, the staves drawn freehand in pencil and the notes put in after in ink, heavily, pressed so hard the paper had dented through to the stand. Solar knew the hand. She'd seen it on her own enrollment form, under a guardian's name nobody could read." },
-      { n: "It was his piece. The long one. The one with no name. All of it, every bar he'd played in this room since September, written out from memory by someone who'd never asked him for the music. And at the end, where he always stopped, where the four notes went up and up and over and down and the fifth should be, there was a fifth. Written in. His wrong one, half a step off, the one he'd been playing on purpose since the station in October." },
+      { n: "It was his piece. The long one. The one with no name. All of it, every bar he'd played in this room since September, written out from memory by someone who'd never asked him for the music. And at the end, where he always stopped, where the four notes went up and up and over and down and the fifth should be, there was a fifth. Written in. His wrong one, half a step off, the one he'd always hit by mistake." }, // Dec 12 2026 (review) (he never played it on purpose)
       { n: "And under it, in the same pressed hand, where a title would go if it had one:" },
       { n: "*for Mark, who stays*" },
       // CG: eqx-mark-floured-upright — Mark Lee in his dark wool coat standing very still in the doorway of a cold, empty Japanese front room at dusk, looking at an old black upright piano whose lid is open and whose keys are dusted white with long, too-long fingerprints; a single handwritten sheet of music on its stand; Solar Lee half a step behind him, one hand lifted toward his sleeve.
@@ -1056,7 +1056,7 @@
       { choose: [
         { t: "(Close the lid. Over the flour, the prints, all of it.)", notes: 3, flag: 'eqx-mark-lid-closed', then: [
           { n: "She took the lid in both hands. It was heavy, old wood, colder than it should have been. She brought it down slowly, the way you lower a coffin lid, which was exactly what Mrs. Oka had said a closed piano looked like; and the white keys went into the dark under it a row at a time; and it shut with a soft wooden *tock* that went round the empty room and came back off the screens." },
-          { n: "Mark let out a breath like he'd been holding it since the twentieth." },
+          { n: "Mark let out a breath like he'd been holding it since the gate." }, // Dec 12 2026 (review) (the twentieth is yes-path only)
           { s: 'mark', f: 'neutral', t: "...Thank you. I couldn't have. I'd have played something. I know I would. Just to close it on a chord. That's how I'd have done it." }
         ] },
         { t: "(Take the page off the stand. Fold it. Put it in your own pocket.)", notes: 3, flag: 'eqx-mark-page-taken', then: [
@@ -1076,13 +1076,13 @@
       { place: 'Iwatodai · Moonlight Bridge', time: 'Evening', bg: 'eqx-port-island-bridge-night', music: 'tender' },
       { n: "They walked back over the bridge. Akihiko went ahead, a polite fifty meters, so they could talk if they wanted. They didn't, for a long time. The lamps came on along the bridge one after another ahead of them, and Solar counted them without meaning to, and stopped herself, and thought of Chaewon, and of Danielle, and of every person in this town who'd started counting things this year." },
       { s: 'mark', f: 'neutral', t: "She asked me once what was in my pocket. This one. The inside one." },
-      { n: "His hand didn't go to it. She noticed that. It stayed in the outside pocket with the ribbon and the pick." },
+      { n: "His hand didn't go to it. She noticed that. It stayed in the outside pocket." }, // Dec 12 2026 (review) (ribbon and pick are branch-only)
       { s: 'mark', f: 'neutral', t: "I said nothing. Just a thing. And she smiled and said, *then you won't miss it, dear*. Like it was the nicest thing anybody'd ever said to me. Like she was letting me off." },
       { s: 'mark', f: 'serious', t: "That's when I knew I was never taking this coat off in that house. That night. I didn't know why. I just knew." },
       { choose: [
         { t: "(Don't ask what's in it.)", notes: 3, then: [
-          { n: "She didn't ask. She'd never asked. She walked beside him with her hands in her own pockets, one of them closed round nothing, and after a while he bumped her shoulder with his, once, lightly, the way you'd knock on a door you know is open." },
-          { s: 'mark', f: 'neutral', t: "...You're the only person in two worlds who's never asked. You know that? Not once. Not even with your face." }
+          { n: "She didn't ask. She walked beside him with her hands in her own pockets, one of them closed round nothing, and after a while he bumped her shoulder with his, once, lightly, the way you'd knock on a door you know is open." }, // Dec 12 2026 (review) (she can ask in rank 1)
+          { s: 'mark', f: 'neutral', t: "...You're the only person in two worlds who knows how to not ask. You know that? Not even with your face." } // Dec 12 2026 (review) (she can ask in rank 1)
         ] },
         { t: "You'd miss it.", notes: 3, then: [
           { s: 'mark', f: 'neutral', t: "...Yeah. Yeah, I would. That's the dumb part. I'd miss it so bad. And I don't even know if I'm ever going to—" },
@@ -1145,7 +1145,7 @@
           ] },
           { choose: [
             { t: "(Undo the top button for him.)", notes: 3, flag: 'eqx-mark-unbuttoned', then: [
-              { n: "She reached over and undid it. Her fingers were clumsy on the stiff wool. He let her, the way he'd let her take his hand off the keys in December, patient and puzzled, his chin lifted." },
+              { n: "She reached over and undid it. Her fingers were clumsy on the stiff wool. He let her, patient and puzzled, his chin lifted." }, // Dec 12 2026 (review) (December callback was one choice only)
               { n: "When she took her hand away the button was done up again. She hadn't seen him do it. She didn't think he'd done it. She looked at it for a long time, and then at him, and he smiled at her, kindly, the way you'd smile at someone who'd misheard you." },
               { s: 'mark', f: 'neutral', t: "...It's fine. Leave it. I like it like that." }
             ] },
@@ -1160,7 +1160,7 @@
             ] }
           ] }
         ], else: [
-          { n: "He was cold, still. The coat was open at the neck, the top button undone, as it had been since October; he was pale and hollow-eyed under the station lights and his knuckles were chapped raw, and he kept blowing on them between songs, though he never wore gloves to play." },
+          { n: "He was cold, still. He was pale and hollow-eyed under the station lights and his knuckles were chapped raw, and he kept blowing on them between songs, though he never wore gloves to play." }, // Dec 12 2026 (review) (the undone button is the yes path's; here it stayed done)
           { ifChoice: { 'asks.mark': 'no' }, then: [
             { s: 'mark', f: 'neutral', t: "Speech is eleven pages. I read it to Jaemin. He fell asleep on page six. He said it's the best sleep he's had in a month. I'm counting that as a review." },
             { s: 'mark', f: 'sad', t: "I still don't sleep. Four hours. Five. I lie there and I can hear the lobby clock and I think, okay, one more tick and then I'll go home and say it. That's how I fall asleep. Saying it." }
@@ -1240,7 +1240,7 @@
         ] }
       ] },
       { ifFlag: 'dead.kazuha', then: [
-        { n: "He was playing the counting part. She heard it for what it was a moment after she sat down. Eight and eight and eight. Kazuha's part." },
+        { n: "His left hand had started on the counting part. She heard it for what it was a moment after she sat down. Eight and eight and eight. Kazuha's part." }, // Dec 12 2026 (review) (on the reached path he wasn't playing)
         { s: 'mark', f: 'sad', t: "...I can't stop. I sit down and my left hand just does it. For her. Like a clock nobody's going to look at." },
         { s: 'mark', f: 'sad', t: "She said *thank you for the counting*. In English. Carefully. She practiced it on the stairs first. I heard her. She practiced saying thank you to me." }
       ], else: [

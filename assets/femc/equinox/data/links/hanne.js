@@ -250,7 +250,7 @@
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "No note. No music. A paper, after a long time, pushed along the landing until its corner touched her hand." },
       { n: "*It's August. Do you know what happened in August. Last year. Not here. There.*" },
-      { n: "She knew. Everyone in the dorm who'd been there knew. The Last Train. The night of the sixth, the year before last, when the trains had kept running in the green and taken the people nobody held, one carriage at a time." },
+      { n: "She knew. Everyone in the dorm who'd been there knew. The Last Train. The night of the sixth, last summer, when the trains had kept running in the green and taken the people nobody held, one carriage at a time." }, // Dec 12 2026 (review) (the Last Train was 8/6 of the Solstice year: last year)
       { n: "*I was on the platform for the eight-fourteen. It came at midnight instead. I got on because it was the train I always got on. Nobody said wait. There wasn't anybody there to say it.*" },
       { n: "*I've thought about it every day for a year. Not the train. The platform. All the people standing on it not saying wait.*" },
       { choose: [
@@ -509,7 +509,7 @@
       ] },
       { n: "Then Hanne said, *Will you tell me what you remember? Of me. From before. I'd like to know what I looked like from the outside.*" },
       { n: "So Solar told her." },
-      { n: "March, the year before last, the week she'd arrived. The station steps every morning at seven-forty because she was always late for the eight-fourteen. A woman on the top step, at the side, against the wall, with a long black case. A blue coat. A face like a held breath. She'd thought: she's waiting for somebody. And gone past. And April, the same woman, the same step, a little thinner, and she'd thought: whoever she's waiting for isn't coming. And gone past." },
+      { n: "March, last year, the week she'd arrived. The station steps every morning at seven-forty because she was always late for the eight-fourteen. A woman on the top step, at the side, against the wall, with a long black case. A blue coat. A face like a held breath. She'd thought: she's waiting for somebody. And gone past. And April, the same woman, the same step, a little thinner, and she'd thought: whoever she's waiting for isn't coming. And gone past." }, // Dec 12 2026 (review) (the Solstice year is last year)
       { n: "*Yes,* Hanne said. *That's me.*" },
       { n: "And then she told her own half of it. The orchestra on the far side of Port Island, rehearsals at nine. The eight-fourteen. The step at the side, because the wall at your back meant nobody could come up behind you. Every morning and every evening for a year. *I used to count,* she said. *How many people went past. To see if one would stop. I got to forty thousand, about. I stopped counting in the summer. Then the train came.*" },
       { choose: [

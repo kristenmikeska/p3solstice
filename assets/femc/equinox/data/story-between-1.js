@@ -46,7 +46,7 @@
     { n: "Junpei came in at the smell, the way they all did eventually, in his socks, with a highlighter behind his ear and a history workbook he'd been carrying around the dorm since Sunday like a hostage." },
     { s: 'junpei', f: 'happy', t: "Is that for the house? Tell me that's for the house. I've been reading about the Meiji Restoration for four hours. I need a reason to live." },
     { s: 'haechan', f: 'neutral', t: "It's for her. You can have what she leaves." },
-    { s: 'junpei', f: 'surprised', t: "She doesn't leave anything! Dude. You've seen her. She eats like she's in a hostage situation." },
+    { s: 'junpei', f: 'surprised', t: "She doesn't leave anything! Dude. You've seen her. She eats like somebody's timing her." }, // Dec 12 2026 (review) ('hostage' repeated from three lines up)
     { s: 'solar', f: 'flustered', t: "I do not." },
     { s: 'haechan', f: 'neutral', t: "You kind of do." },
     { n: "Akihiko came in behind Junpei, already in his running clothes for the morning, which meant he'd go to bed in them, which he'd been doing since April. He took one look at the pan and got out four bowls without being asked and put them on the counter in a row, and then, after a second, a fifth, and then put the fifth one back." },
@@ -58,7 +58,7 @@
     { n: "Down the hall, on the bottom stair, where he'd been doing his fractions because the stairs were nearer the dog, Ken looked up. Koromaru was already standing. He didn't bark. He hadn't barked at a door since the night of the knocks. He stood with his nose two inches from the wood and his whole body gone low and long and still, and a sound came out of him that wasn't a growl so much as the idea of one, very far down." },
     { s: 'ken', f: 'surprised', t: "...Somebody's at the door." },
     { s: 'akihiko', f: 'serious', t: "Don't." },
-    { n: "Ken hadn't moved. He'd been about to. He was up off the stair already, one sock on the step and one on the floor, and his hand was halfway to the latch, the way any boy's hand goes to a door when somebody knocks on it at nine o'clock, because nine o'clock is the time for delivery men and neighbours and people who've forgotten their key. He looked at it, his own hand, out there in the air, and took it back and put it in his lap." },
+    { n: "Ken hadn't touched the door. He'd been about to. He was half up off the stair already, one sock on the step and one on the floor, and his hand was halfway to the latch, the way any boy's hand goes to a door when somebody knocks on it at nine o'clock, because nine o'clock is the time for delivery men and neighbours and people who've forgotten their key. He looked at it, his own hand, out there in the air, and took it back and put it in his lap." }, // Dec 12 2026 (review) (he had moved: half up, hand out, then back in his lap)
     { n: "Akihiko went down the hall in four strides and stood in front of the door, between it and the boy, with his back to it. Haechan had turned off the stove. Solar hadn't heard him do it. She'd heard the knock and then she'd been in the hall and the pan was quiet behind her and Haechan was at her shoulder, close, not touching, the way he stood when he didn't want her to know he was standing guard." },
     { n: "Junpei, still in the kitchen doorway with his workbook against his chest, said what everyone was thinking, at a reasonable volume, which for Junpei was a kind of heroism." },
     { s: 'junpei', f: 'neutral', t: "...It's nine-twenty. It's not even— that's not allowed. That's not in the rules. Somebody tell me it's the pizza guy." },
@@ -118,7 +118,7 @@
     { bg: 'eqx-guesthouse-kitchen-night', music: 'city' },
     // BG: eqx-guesthouse-kitchen-night (in, art batch 205, Nov 29) — a small institutional kitchen in a Western-style guesthouse at night, a long table covered in textbooks and highlighters and convenience-store snacks, a glass-paned door to the lobby with a lace doily taped over the glass.
     { n: "The midterms were on Monday and the guesthouse had decided, collectively and without a vote, to study in the kitchen, because nobody went into the lobby anymore unless they had to." },
-    { n: "Nobody said that was why. Cherry said the kitchen had the good table. Jaehyun said the kitchen had the outlet that worked. Jihoon didn't say anything, he just came down at seven with his books under his arm and walked the long way round from the back stairs, past the laundry and the boiler cupboard, so he wouldn't have to cross the lobby carpet, and Solar, who'd come over with Haechan at six because Jungwon had texted *classical japanese. help. not for me. for them.* with three full stops, watched him do it and said nothing either." },
+    { n: "Nobody said that was why. Cherry said the kitchen had the good table. Jaehyun said the kitchen had the outlet that worked. Jihoon didn't say anything, he just came down at seven with his books under his arm and walked the long way round from the back stairs, past the laundry and the boiler cupboard, so he wouldn't have to cross the lobby carpet, and Solar, who'd come over with Haechan at six because Jungwon had texted *classical japanese. help. not for me. for them.* with four full stops, watched him do it and said nothing either." }, // Dec 12 2026 (review) (the text has four full stops)
     { n: "They took up the whole long table. Jungwon at the end, with the rest of them arranged down both sides like a council he hadn't asked to chair and was chairing anyway: a stack of photocopies in front of him squared to the table edge, a pencil, a second pencil in case the first one failed him, and a timer." },
     { s: 'jungwon', f: 'neutral', t: "Again. *Haru wa akebono.* What's the verb." },
     { s: 'jihoon', f: 'neutral', t: "There isn't one. That's the whole joke. She just says spring, dawn, and walks off. She's like the worst kind of girl at a party." },
@@ -268,14 +268,14 @@
     { s: 'yukari', f: 'neutral', t: "You've been on the same page since eleven. It's a page about a boy going to a zoo. Nobody needs forty minutes on the zoo." },
     { s: 'solar', f: 'happy', t: "It's a very moving zoo." },
     { n: "Yukari threw a highlighter at her. It was such an ordinary thing to do, such an exact thing, the same lazy overarm toss across a desk in a room in this dorm a year ago, that both of them stopped and looked at the highlighter on the floor for a second, and then Yukari laughed, short and a bit wet, and turned back to her maths and wiped her eye with her knuckle as if she had something in it." },
-    { s: 'yukari', f: 'neutral', t: "...Second year I'd have killed for this. Somebody to throw things at at midnight. Do you know how quiet this room was in March?" },
+    { s: 'yukari', f: 'neutral', t: "...A few months ago I'd have killed for this. Somebody to throw things at at midnight. Do you know how quiet this room was in March?" }, // Dec 12 2026 (review) (Solar was here in second year; the quiet was March)
     { s: 'solar', f: 'sad', t: "I'm sorry." },
     { s: 'yukari', f: 'neutral', t: "Don't. I'm just saying. It's loud now. I like it loud." },
     { n: "The clock said eleven fifty-nine." },
     { n: "Fuuka put her hand flat on the desk, the way Hanni did every night downstairs, and Solar did it too, and after a second, still looking at her maths, so did Yukari; three hands on the wood among the papers, and the second hand went round to the top, and stopped." },
     { place: 'Iwatodai Dorm · Study Room', time: 'The Dark Hour', bg: 'gekkoukan-study-group', music: 'eerie' },
     { dark: true },
-    { n: "Red. The lamp went out and the room went the colour of the inside of an eyelid, and the cold mugs were dark in it, and through the window the street lamps were dead and the moon over the roofs was three-quarters and the colour of rust. The house went quiet in the way only this house went quiet, every pipe and fridge and breath stopping at once, and on the far side of the wall, in their rooms and across Hyein's doorway, everyone else in the house slept on through it, the way the household slept now, red on their faces, and three girls in the study room sat with their hands on a desk and listened to them." },
+    { n: "Red. The lamp went out and the room went the colour of the inside of an eyelid, and the cold mugs were dark in it, and through the window the street lamps were dead and the moon over the roofs was not yet half and the colour of rust. The house went quiet in the way only this house went quiet, every pipe and fridge and breath stopping at once, and on the far side of the wall, in their rooms and across Hyein's doorway, everyone else in the house slept on through it, the way the household slept now, red on their faces, and three girls in the study room sat with their hands on a desk and listened to them." }, // Dec 12 2026 (review) (5/18 is ten days before the 5/28 full moon)
     { n: "Fuuka closed her eyes." },
     { n: "She did it every night now. Solar knew because she'd come down for water at five past twelve one night in April and found her sitting on the bottom stair in the red, eyes shut, both hands open on her knees, listening; and she'd sat down beside her, and Fuuka hadn't opened her eyes, and had said, very softly, *the well,* and nothing else, and they'd sat there till the hour ran out." },
     { s: 'fuuka', f: 'neutral', t: "...It's breathing." },
@@ -307,9 +307,9 @@
     ] },
     { n: "Nobody did any more studying. They sat out the hour with their hands on the desk, and when the lamp came back on with a tick and the fridge downstairs shuddered into life and the whole house turned over in its sleep at once, a creak of beds through the walls, Fuuka looked at her watch and wrote on the back of Yukari's maths, in her small neat hand, *60:53*, and drew a box round it." },
     { n: "There was a soft knock at the study-room door. Not two. A quick bored drum of fingertips, four, five, six, the way you knock when you've been standing outside a door long enough to get tired of it. Solar's whole body went tight before her head caught up, and then let go. Nothing that wanted anything knocked like that." },
-    { s: 'haechan', f: 'neutral', t: "...You three are supposed to be asleep. You've got maths in eight hours. I can hear you not being asleep from the stairs." },
+    { s: 'haechan', f: 'neutral', t: "...You three are supposed to be asleep. We've got maths in eight hours. I can hear you not being asleep from the stairs." }, // Dec 12 2026 (review) (Haechan is in 3-F too)
     { s: 'yukari', f: 'neutral', t: "You're not asleep either." },
-    { s: 'haechan', f: 'neutral', t: "I'm not taking maths. I'm taking a girl to bed. Not like that. Like a dad. Come on." },
+    { s: 'haechan', f: 'neutral', t: "I'm not passing maths either way. I'm taking a girl to bed. Not like that. Like a dad. Come on." }, // Dec 12 2026 (review) (Haechan is in 3-F: he sits the same exam)
     { n: "He stood in the doorway in his hoodie with his hair flat on one side, and looked at Solar's face, and stopped joking, and didn't ask. He just held the door. She went past him into the hall, and his hand found the small of her back for one step, warm through her T-shirt, and went away again, and he walked her the whole twelve steps to her own door and stood there till she'd closed it." },
     { n: "She lay in the dark and listened to herself breathe, and tried to breathe out of time with something she couldn't hear, and couldn't, and fell asleep at two and did the zoo page in the exam in four minutes and couldn't remember a word of it after." }
   ] },
@@ -447,7 +447,7 @@
     scene: [
     { bg: 'eqx-moonlight-bridge-dawn', music: 'mystery' },
     // BG: eqx-moonlight-bridge-dawn (in, art batch 205, Nov 29) — Moonlight Bridge at first light in September, the long span empty, a row of tall lamp posts still lit and going pale, the bay flat and grey, mist on the water.
-    { n: "Akihiko ran the bridge at five every morning, there and back, and had since April, and since the twenty-sixth of August he'd been running it with Solar, because on the twenty-sixth of August her father had looked at her across a breakfast table and said, mildly, in the voice he used for things that were not mild, that she looked like she wasn't getting enough exercise, and she'd been out of the door at four fifty the next day before she could think about why." },
+    { n: "Akihiko ran the bridge at five every morning, there and back, and had since April, and since the twenty-seventh of August he'd been running it with Solar, because on the twenty-sixth of August her father had looked at her across a breakfast table and said, mildly, in the voice he used for things that were not mild, that she looked like she wasn't getting enough exercise, and she'd been out of the door at four fifty the next day before she could think about why." }, // Dec 12 2026 (review) (she first ran the day after the 8/26 breakfast)
     { n: "Haechan came on Mondays. He said it was because Monday was the only day he could stand it. He ran like somebody who'd learned to run in order to get away from things and had never once in his life run toward one, all elbows, swearing in two languages by the halfway lamp, and Akihiko, who could have lapped him twice, slowed down every Monday without comment and ran at his shoulder." },
     { s: 'haechan', f: 'serious', t: "I'm dying. I'm actually dying. Tell my mother— no, don't tell my mother anything. Tell Hanni I want my rota slots to go to someone who deserves them." },
     { s: 'akihiko', f: 'neutral', t: "We're not at the middle yet." },
@@ -486,7 +486,7 @@
       ] },
       { t: "(Let it go off the rail.)", then: [
         { n: "She held it up over the rail and opened her fingers, and the wind off the bay took it, and it went out over the water, white, turning, a long way, much further than a hair should go, as if something were drawing it, and she lost it in the mist." },
-        { n: "Haechan watched it go. He didn't say anything. He put his hand on the rail beside hers, not on it, beside it, an inch away, and they stood there until Akihiko said it was ten past five and they'd be late." }
+        { n: "Haechan watched it go. He didn't say anything. He put his hand on the rail beside hers, not on it, beside it, an inch away, and they stood there until Akihiko said it was ten to six and they'd be late." } // Dec 12 2026 (review) (they set out at five; the run and two counts take longer than ten minutes)
       ] }
     ] },
     { n: "Akihiko took out his phone and photographed the plate on the extra lamp, and the plate on the one before it, and then, after a second, the whole bridge, end to end, from the middle, as if he could pin it down that way." },
@@ -504,7 +504,7 @@
         { n: "She counted it with him on Tuesday. Thirty-one. On Wednesday, thirty-two, and the new one was darker than the last, and its number plate was blank." }
       ] }
     ] },
-    { n: "They ran back toward the island end with the sun up, Haechan swearing, Akihiko at his shoulder, Solar behind, and she didn't look back at the dark lamp, and her finger, or the place on her finger where the hair had been, felt cold the whole way to school." }
+    { n: "They ran back toward the Iwatodai end with the sun up, Haechan swearing, Akihiko at his shoulder, Solar behind, and she didn't look back at the dark lamp, and her finger, or the place on her finger where the hair had been, felt cold the whole way to school." } // Dec 12 2026 (review) (the dorm is at the Iwatodai end)
   ] },
 
   /* ── 9/15 Wed · evening · the night shift at the gate ── */
@@ -550,7 +550,7 @@
       { t: "(Step in front of him and take the bowl off the tray yourself.)", flag: 'eqx-bt-bowl-taken', then: [
         { n: "She stepped in before he could move, smiling, the party smile, and lifted the bowl off the tray with both hands and said, brightly, in Japanese, that she'd carry it for him, he had his hands full of toast, and held it, and didn't give it to him." },
         { n: "Mrs. Oka looked at her over the tray. Only for a second. Her face did nothing at all. Then she laughed, warm, easy, and said what a good girl she was, always looking after everyone, and turned and went back up the path with the other two bowls still on the tray, humming." },
-        { n: "Solar poured the egg and rice into the gutter at the end of the street on the way home, bowl and all, and left the bowl on the kerb. It was the only thing she could think of. And at eleven, from the bend in the river street, looking back the way she always looked back, she saw Kubo through the gate in the lamplight, alone on his shift, sitting on the boarding-house step with a bowl in his lap and chopsticks in his hand, eating, and Mrs. Oka standing behind him on the step with one gloved hand resting lightly on his head." }
+        { n: "Solar poured the egg and rice into the gutter at the end of the street on the way home, all of it, and left the bowl on the kerb. It was the only thing she could think of. And at eleven, from the bend in the river street, looking back the way she always looked back, she saw Kubo through the gate in the lamplight, alone on his shift, sitting on the boarding-house step with a bowl in his lap and chopsticks in his hand, eating, and Mrs. Oka standing behind him on the step with one gloved hand resting lightly on his head." } // Dec 12 2026 (review) (the bowl can't go in the gutter and stay on the kerb)
       ] },
       { t: "Kubo-san. You were told no.", then: [
         { n: "She said it quietly, in Japanese, and he looked at her, startled, a boy caught reaching for something; and for a second she thought it would be enough." },
@@ -581,7 +581,7 @@
     { bg: 'paulownia-mall', music: 'tender' },
     { n: "Her mothers had decided she needed something to wear to the moon." },
     { n: "Not decided together. That was the thing; they never decided anything together, they didn't need to. Solji had said it at breakfast on Thursday, looking at Solar's school blouse over her rice with the expression she used to use on her closet at home, *honey, you can't sit under the harvest moon in that*. Miseon had said nothing, and that night had left a folded paper bag outside Solar's door at the dorm with a hair ribbon in it, plain, dark green, silk. And Mrs. Kim had simply phoned the dorm on Friday and said, in the tone of a woman booking a dentist, *tomorrow, one o'clock, the mall, all four of us, don't be late,* and hung up before Solar could say anything at all." },
-    { n: "So on Saturday after school she stood at the fountain in Paulownia Mall in her uniform at five to one, and they came across the atrium toward her in a row, all three, at exactly the same time from three different directions, as if they'd arranged it, which they hadn't, and stopped in front of her, and looked at each other, and then at her, and she felt so loved she wanted to sit down on the edge of the fountain." },
+    { n: "So on Saturday after school she stood at the fountain in Paulownia Mall in her uniform at five to one, and they came across the atrium toward her, all three, at exactly the same time from three different directions, as if they'd arranged it, which they hadn't, and stopped in front of her, and looked at each other, and then at her, and she felt so loved she wanted to sit down on the edge of the fountain." }, // Dec 12 2026 (review) (not in a row if from three directions)
     { s: 'kim-mom', f: 'neutral', t: "You're early. Good." },
     { s: 'solji-runners', f: 'happy', t: "She's always early. She gets it from me." },
     { n: "Mrs. Kim looked at her, at Solji, for a second, in a way that said *she gets it from me*, and decided not to say it out loud, and Miseon, standing a little apart in her good gray jacket with her handbag held in front of her in both hands, smiled very slightly at the floor, which was Miseon laughing." },
@@ -635,7 +635,7 @@
         { n: "Solar didn't know why the promise made her so cold. It was the warmest thing anyone had said to her all week." }
       ] }
     ] },
-    { n: "They bought everything, in the end. All three outfits. Mrs. Kim paid for all of it before anybody could stop her, with a card that had no business working in this town, and the girl at the counter folded the three outfits into three bags with tissue." },
+    { n: "They'd bought everything, in the end. All three outfits. Mrs. Kim had paid for all of it before anybody could stop her, with a card that had no business working in this town, and the girl at the counter had folded the three outfits into three bags with tissue." }, // Dec 12 2026 (review) (they are already at the cafe with the bags: past perfect)
     { n: "At the fountain, handing them to her, each mother gave her one bag and held on to it a second longer than she needed to." },
     { choose: [
       { t: "(For the moon, the blue dress. Solji's.)", flag: 'eqx-bt-moon-solji', then: [
@@ -672,7 +672,7 @@
     { s: 'solar', f: 'surprised', t: "...Which one." },
     { s: 'haechan', f: 'happy', t: "Ha. That's never gonna stop being funny." },
     { s: 'haechan', f: 'neutral', t: "The New York one. She sent me a photo of you in a blue dress in a shop. No caption. Just the photo. I think she wanted me to know what she'd put you in on Thursday, if it was up to her. Which it isn't. So I'd— I don't know. Dress to match. Be good. Stand up straight." },
-    { s: 'solar', f: 'flustered', t: "I'm not even wearing the blue one." },
+    { s: 'solar', f: 'flustered', t: "That wasn't even the only one I tried on." }, // Dec 12 2026 (review) (she may have picked the blue dress on 9/18)
     { s: 'haechan', f: 'neutral', t: "I know. Your other mom sent me a photo of you in a yukata with rabbits on it. Also no caption. And Mrs. Kim sent me a photo of a weather forecast." },
     { n: "She laughed. She couldn't help it. She laughed on her back on the roof with her hand over her face, and he laughed too, and the sheets moved, and for a minute that was all, the two of them laughing at the moon about three women who had, separately and without discussing it, decided to keep him informed." },
     { n: "Then he stopped laughing, and she heard him stop, and took her hand off her face." },

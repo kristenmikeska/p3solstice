@@ -34,7 +34,7 @@
       romance: { 1: 'Boyfriend (crane champion)', 12: 'Won me, not the plushie', max: 'Jackpot' } },
     hanni: { 1: 'Classmate · 3-F', 4: 'House rota boss', 8: 'Stamp-card partner', max: 'Window-seat soulmate' },
     hyein: { 1: 'Classmate · 3-F', 4: 'Mannequin critic', 8: 'Fashion consultant (free)', max: 'My stylist for life' },
-    jaehyun: { 1: 'Exchange student · 3rd year', 4: 'Counts the shrine steps', 8: 'Step-running buddy', max: 'Big brother energy' },
+    jaehyun: { 1: 'Brother · Shrine steps', 4: 'Counts the shrine steps', 8: 'Step-running buddy', max: 'Big brother, on the record' }, // Dec 12 2026 (review) (he is her brother in the Syracuse life, not an exchange student with 'big brother energy')
     mark: { 1: 'Exchange student · Station piano', 4: 'Takes requests', 8: 'Plays my song first', max: 'My piano man' },
     danielle: { 1: 'Exchange student · Overpass', 4: 'Keeps lists, kindly', 8: 'Sunshine with a camera', max: 'My sunshine friend' },
     'jaemin-sunoo': { 1: 'Exchange students · The big booth', 4: 'Karaoke duo', 8: 'Group-photo masters', max: 'My two favorite menaces' },

@@ -101,7 +101,7 @@
       { s: 'rio', f: 'serious', t: "...Saturday. I was serving late. On my own. One went long. Way long, over the back fence, into the courtyard. I went round to get it." },
       { s: 'rio', f: 'serious', t: "It had rolled across the paving and into the well. The old one. The one with the boards on it and the stupid little sign. There's a gap between the boards on one side, a few centimeters. I don't know how it fit. It fit." },
       { s: 'rio', f: 'serious', t: "I listened for it to hit the bottom. It didn't. I knelt there on the paving with my ear by the gap like an idiot and it just didn't. I counted to sixty." },
-      { s: 'rio', f: 'neutral', t: "Monday morning it was on the baseline. Court one. Right in the middle of the service line. Dry. Not a mark on it. I'd written my initials on it, in marker, on Saturday, because the team keeps taking my balls. My initials." },
+      { s: 'rio', f: 'neutral', t: "Monday morning it was back. Court one. Right in the middle of the service line. Dry. Not a mark on it. I'd written my initials on it, in marker, on Saturday, because the team keeps taking my balls. My initials." }, // Dec 12 2026 (review) (baseline vs service line)
       { n: "She said it like a match report. She said it like a girl who'd been right about everything in April a year ago and had learned to say things slower and wasn't going to say this one any slower than it needed, and her hands were tight on the frame of her racket, both of them, the knuckles gone pale." },
       { choose: [
         { t: "Someone found it and put it back.", notes: 2, then: [
@@ -188,7 +188,7 @@
         ] },
         { t: "Senpai's here.", notes: 2, then: [
           { s: 'rio', f: 'flustered', t: "Don't. Don't do it back. That's my thing. That's my bad habit, you can't have it." },
-          { s: 'saori', f: 'happy', t: "Twenty-six. Since Thursday. Sorry. I'm still counting." }
+          { s: 'saori', f: 'happy', t: "Twenty-six. Since the first Thursday. Sorry. I'm still counting." } // Dec 12 2026 (review) (two weeks on from 4/8)
         ] }
       ] },
       { n: "They came off the court and sat on the bench in the lee of the gym, the three of them, and the space in the middle was there again, exactly one person wide, and Solar sat in it without being told, and Saori put the racket down across her knees the way Rio did, carefully, as if it might go off, and took a gray notebook out of her bag." },
@@ -310,8 +310,8 @@
       { n: "Saori closed the notebook and opened it again. She did that twice. Rio watched her do it out of the corner of her eye and then reached over, without looking, and put her hand flat on the cover, and held it shut." },
       { s: 'rio', f: 'serious', t: "Tell her about the copy first. Then the other thing." },
       { s: 'saori', f: 'flustered', t: "...I'm sorry. Yes. The copy." },
-      { s: 'saori', f: 'neutral', t: "I put the photograph back. In the album. Like I said I would. I put it back on the Friday and I told Ms. Ozawa I'd been looking at the bridges." },
-      { s: 'saori', f: 'sad', t: "But I kept the photocopy. The dark one. Where the— where it looks like it turned. I kept it in the notebook. In the back. And I started looking at it. At night. Before I slept. Just looking. I don't know why. It's not a nice picture." },
+      { s: 'saori', f: 'neutral', t: "I put the photograph back. In the album. Like I said I would. I told Ms. Ozawa I'd been looking at the bridges." }, // Dec 12 2026 (review) (holds if they put it back that night)
+      { s: 'saori', f: 'sad', t: "But I kept a photocopy. The dark one. Where the— where it looks like it turned. I kept it in the notebook. In the back. And I started looking at it. At night. Before I slept. Just looking. I don't know why. It's not a nice picture." }, // Dec 12 2026 (review) (Solar may have pocketed copy (1))
       { s: 'rio', f: 'serious', t: "She started having dreams." },
       { s: 'saori', f: 'flustered', t: "Rio." },
       { s: 'rio', f: 'serious', t: "She did. She told me. She's standing at a gate, and it's a nice evening, and somebody inside's asking her to come in for something to eat. Every night. Same gate. Same voice. And every night she gets one step closer before she wakes up." },
@@ -319,7 +319,7 @@
       { n: "The gym fire door banged in the wind. Forty voices counted to thirty and started again. Saori held her elbows. Solar felt it go down her back, the line, nape to spine, the way it always went, cold and exact, and the rain dripped off the gutter in front of their knees in a curtain, and she didn't look past it at the courtyard, at the well, at the plank lid dark with wet." },
       { s: 'rio', f: 'neutral', t: "So I took it off her." },
       { n: "Rio unzipped the front pocket of her racket bag and took out a clear plastic sandwich bag. Inside it was a tennis ball with her initials on it in marker, the one that had gone down the well in April and come back dry. And folded small beside the ball, in the same bag, a square of photocopy paper, dark, the toner gone gray at the folds." },
-      { s: 'rio', f: 'serious', t: "They live together now. In my locker. The ball and the picture. Things that came back from that house that shouldn't have. I'm keeping them in one bag so I know where they are. I don't look at it. I just know where it is." },
+      { s: 'rio', f: 'serious', t: "They live together now. In my locker. The ball and the picture. Things that came back that shouldn't have. I'm keeping them in one bag so I know where they are. I don't look at it. I just know where it is." }, // Dec 12 2026 (review) (the ball came back from the school well)
       { s: 'saori', f: 'neutral', t: "The dreams stopped. The night she took it. I slept nine hours. I'm sorry. That's a lot of hours. I've never slept nine hours in my life." },
       { choose: [
         { t: "That was the right thing to do, Rio.", notes: 3, then: [
@@ -339,8 +339,8 @@
         { s: 'rio', f: 'serious', t: "No suspicious circumstances. They read it out at assembly. The principal said it. Everybody bowed. Nobody said where. I knew where. Everybody in the dorm knew where." },
         { s: 'saori', f: 'sad', t: "Two in their sleep. And now one at a table. I keep the cuttings. I'm sorry. I don't know who I keep them for. Somebody should." }
       ] },
-      { n: "Rio took her hand off the notebook. She nodded at it. Saori opened it, not to the back this time, to a page near the middle, one Solar had seen once before, in April, under a hand pulling it away." },
-      { n: "*Next year (if).* In pencil. Saori's small upright hand. A list down the left side: *the book stall in the shopping street on Sundays. August river fireworks from the bridge (not ON the bridge). Rio's last tournament. Graduation photo by the gate. The cold beach. Show her the courts in snow.* That last one in Rio's hand, bigger, slanting, as if it had been written very fast before anybody could stop it." },
+      { n: "Rio took her hand off the notebook. She nodded at it. Saori opened it, not to the back cover this time, to the list, the page Solar had seen once before." }, // Dec 12 2026 (review) (rank 2 showed the page openly, near the back)
+      { n: "*Next year (if).* In pencil. Saori's small upright hand. A list down the left side: *the library's book stall at the culture festival. August river fireworks from the bridge (not ON the bridge). Rio's last tournament. Graduation photo by the gate. The cold beach. Show her the courts in snow.* That last one in Rio's hand, bigger, squarer, as if it had been written very fast before anybody could stop it." }, // Dec 12 2026 (review) (matches ranks 2 and 8; Rio's hand is square in rank 2)
       { n: "There was more now. Lines added in June. *Tanabata (her strip next to ours). Hagakure, the three of us, the big bowl. Teach her to serve properly (R). Teach her the drawer (S) — no. Not the drawer.* Crossed out, the drawer. And at the very bottom, in both their handwritings, one word each, as if they'd taken turns: *Every. Thing.*" },
       { s: 'saori', f: 'neutral', t: "We said we wouldn't ask you anything. In April. We meant it. We still mean it." },
       { s: 'rio', f: 'serious', t: "We're not asking. This isn't asking. Saori wants to know if she's allowed to do something to her own notebook. That's different. That's like asking if you can borrow a pencil." },
@@ -422,7 +422,7 @@
         ] }
       ] },
       { n: "Saori took her hand off the notebook. Then she opened it at the back, where the photograph had been in April, and the cuttings, and took out two strips of paper, pressed flat between the pages. One pink, one blue. Wish strips. The kind they'd tied on the bamboo at Naganaki on the seventh, the soft cheap paper gone wavy with rain and dried flat again, the ink on the front run into a pale blur." },
-      { s: 'saori', f: 'neutral', t: "I went up at seven. On the eighth. The morning after. I don't know why. I wanted to see them in the rain. Somebody had been before me. Mitsuru-san, I think. I saw her coming down the steps with her handkerchief in her hand like she was carrying something in it." },
+      { s: 'saori', f: 'neutral', t: "I went up at seven. On the eighth. The morning after. I don't know why. I wanted to see them in the rain. Somebody had been before me. Mitsuru-senpai, I think. I saw her coming down the steps with her handkerchief in her hand like she was carrying something in it." }, // Dec 12 2026 (review) (matches rank 10)
       { s: 'saori', f: 'neutral', t: "I found ours. Rio's and mine. Next to each other. I'd tied them next to each other. I'm sorry. I did it on purpose." },
       { s: 'rio', f: 'serious', t: "Turn them over." },
       { n: "Saori turned them over." },
@@ -445,13 +445,13 @@
         ] },
         { t: "(Take the blue one. Turn it to the front. Smooth it flat.)", notes: 3, then: [
           { n: "She took the blue strip, Rio's, and turned it front side up, and smoothed it flat on her knee with the side of her hand, slowly, the way you'd smooth a crumpled letter, until the run ink lay as flat as it could. You could make out *Win* if you knew. You could make out *snow*." },
-          { n: "Rio watched her hands. Then she took the strip back, front side up, and folded it in half, front in, and put it in the pocket of her tracksuit and zipped the pocket, and patted it, once." },
+          { n: "Rio watched her hands. Then she took the strip, front side up, and looked at it for a while, and gave it back to Saori to keep with the other one." }, // Dec 12 2026 (review) (Saori holds both strips later)
           { s: 'rio', f: 'neutral', t: "...That's the side that counts. The front. That's what I wrote. Whatever's on the back's not mine." }
         ] }
       ] },
       { s: 'saori', f: 'neutral', t: "And there's this. I'm sorry. I nearly didn't bring it." },
       { n: "She took a library card out of the notebook. Old, buff, soft at the corners. Solar knew it before she read it: the card from the pocket inside the back cover of the cloth-bound book, *The Sun and the Moon, and other tales*, the card she'd signed last year with no surname, the card with the polite space after her name that nobody else had ever written in." },
-      { s: 'saori', f: 'neutral', t: "I took it out of the book when you borrowed it again. I keep it. I'm sorry. I like to know where it is." },
+      { s: 'saori', f: 'neutral', t: "I took it out of the book in April. I keep it. I'm sorry. I like to know where it is." }, // Dec 12 2026 (review) (holds if she didn't borrow it)
       { s: 'saori', f: 'serious', t: "Hold it to the light. The space. After your name." },
       { n: "Solar held it up to the white sky. Her own handwriting, a year old, the first name and then nothing, the space. And in the space, with the light behind it, not in ink, not in anything, pressed into the card so hard it had made a groove you could only see with the sun through it: a word. Heavy. The same hand." },
       { n: "*stay*" },
@@ -465,7 +465,7 @@
         ] },
         { t: "(Write your surnames in the space. All three. Right over it.)", notes: 3, flag: 'eqx-rs-card-surnames', then: [
           { n: "She took Saori's pencil out of the spine of the notebook and wrote in the space after her name, over the pressed word, small, one after the other, the way she'd never been able to on any form anywhere: *Lee. 이. Kim.*" },
-          { n: "The pencil went in. It didn't bead, the way ink had on the school form; it was only pencil, gray and honest, and it went into the paper the way pencil does. Where the groove was it dropped into the groove and filled it, and the word went under the names and you couldn't see it any more, not even against the sky." },
+          { n: "The pencil went in. It was only pencil, gray and honest, and it went into the paper the way pencil does. Where the groove was it dropped into the groove and filled it, and the word went under the names and you couldn't see it any more, not even against the sky." }, // Dec 12 2026 (review) (the school form is 9/1)
           { s: 'saori', f: 'surprised', t: "...Oh. Three. You have three." },
           { s: 'rio', f: 'neutral', t: "Of course she has three. Look at her. She's obviously got three of everything." },
           { n: "Saori looked at the card for a long time. Then she wrote, in the notebook, in the margin, very small: *Solar wrote her name. All of it. July.*" }
@@ -580,7 +580,7 @@
       { s: 'saori', f: 'neutral', t: "You played. You played the whole thing. You didn't stop. I've got every point. Every single one. Sorry. All of them. Even the warning." },
       { n: "Rio turned off the tap. She came up with her hair streaming and her face red and wet, and you couldn't tell, and she took the towel from Saori and didn't use it; she held it against her chest in both arms, balled up, and looked at the two of them." },
       { ifChoice: { 'asks.rio-saori': 'choose' }, then: [
-        { s: 'rio', f: 'neutral', t: "*Like I'd play the tournament anyway. Even if nobody I liked was in the stands.* You said that. In June. I hated it. I thought about it in the shower for a week like I said." },
+        { s: 'rio', f: 'neutral', t: "*Like I'd play the tournament anyway. Even if nobody I liked was in the stands.* You made me say that. In June. I hated it. I thought about it in the shower for a week like I said." }, // Dec 12 2026 (review) (the line was Rio's own)
         { s: 'rio', f: 'sad', t: "There were two. I looked. I wasn't supposed to look. I looked on every changeover. You were both there every time." }
       ], else: [
         { s: 'rio', f: 'sad', t: "...You were both there. Every changeover. I wasn't supposed to look. I looked every time." }
@@ -624,7 +624,7 @@
     ] },
     { after: '9/28', title: '6: the gate', place: 'Gekkoukan High · Tennis Courts', time: 'After School', music: 'badfeeling', scene: [
       { bg: 'gekkoukan-tennis-courts' },
-      { n: "September had gone out with the heat and taken the cicadas with it, and the courts behind the gym were quiet in a new way, the way a house is quiet after a party. The leaves on the cherry trees by the fence had started to go, early, brown at the edges, and they came down onto the courts one at a time and lay there on the green, and nobody swept them. The second-years had the club now. They were on court two, doing drills, shouting. Rio wasn't on any court." },
+      { n: "The heat had gone out of September and taken the cicadas with it, and the courts behind the gym were quiet in a new way, the way a house is quiet after a party. The leaves on the cherry trees by the fence had started to go, early, brown at the edges, and they came down onto the courts one at a time and lay there on the green, and nobody swept them. The second-years had the club now. They were on court two, doing drills, shouting. Rio wasn't on any court." }, // Dec 12 2026 (review) (earliest date is 9/28)
       { n: "She was on the bench, with her racket across her knees, coaching. Calling things out to the second-years in a hoarse voice, *feet, feet, Mori, your feet*, and every so often getting up as if to go on and show them and then sitting down again, the way you'd get up from a table you'd already left." },
       { n: "Saori was beside her. Not reading. The gray notebook was open on her knee, and there was a newspaper cutting in it, new, pressed flat, and she was looking at the cutting the way you'd look at a photograph of somebody you didn't know very well and had only just found out was gone." },
       { s: 'rio', f: 'neutral', t: "...Senpai." },
@@ -650,7 +650,7 @@
               { n: "Saori didn't write it down. Solar watched her not write it down, the pencil in her hand over the page, and then put the pencil back in the spine of the notebook and close it, and put both hands flat on the cover." }
             ] },
             { t: "(Don't answer. Look at the cutting.)", notes: 2, then: [
-              { n: "She didn't answer. She looked at the cutting. Three lines. A bakery advertisement under them, the same as in April, as if the paper only had the one advertisement and the one kind of news. Saori let her look as long as she wanted, and then closed the notebook over it, gently, and didn't ask again." }
+              { n: "She didn't answer. She looked at the cutting. Three lines. A bakery advertisement under them, the way there always was, as if the paper only had the one advertisement and the one kind of news. Saori let her look as long as she wanted, and then closed the notebook over it, gently, and didn't ask again." } // Dec 12 2026 (review) (April cutting only shows after 4/29)
             ] },
             { t: "(Take Saori's hand. And Rio's.)", notes: 3, then: [
               { n: "She took Saori's hand on one side, cold, and Rio's on the other, hot, calloused from the grip, and held both. Neither of them asked her why. Rio's fingers closed over hers so hard it hurt, and stayed, and on court two the second-years drilled, *feet, feet*, and nobody on the bench said anything for a long time." }
@@ -698,7 +698,7 @@
       { s: 'saori', f: 'neutral', t: "...Why obviously." },
       { s: 'rio', f: 'flustered', t: "Because. Because you're here. Because you've got another year on this bench and I'm not leaving you on it on your own with a notebook and a bag of haunted things and dreams about a gate. Because it's the three of us. That's the list. That's the whole list. Every thing." },
       { n: "She turned round. Her face was red and absolutely set, the way it had been at the fence in the quarterfinal, with her hand out through the wire. And Saori looked up at her from the bench, and her face did something Solar had never seen it do, in this life or the last. It didn't apologize." },
-      { s: 'saori', f: 'serious', t: "...It's snow, Rio. It's the courts in snow. You wrote it on the list. In pen. In your head. You wished for it on a tree." },
+      { s: 'saori', f: 'serious', t: "...It's snow, Rio. It's the courts in snow. You wrote it on the list. In your own hand. You wished for it on a tree." }, // Dec 12 2026 (review) (pen line is one June answer only)
       { s: 'rio', f: 'serious', t: "I'm not going to *Sapporo* for a *wish on a strip*—" },
       { s: 'saori', f: 'neutral', t: "Somebody wrote *stay* on the back of that wish. Somebody turned it over and wrote *stay* on it. I keep it word side up so I always know which way it's been turned." },
       { n: "Rio opened her mouth. Shut it. Stood there with her fingers in the wire." },
@@ -718,7 +718,7 @@
         { t: "Whatever you choose. Both of you. It's yours.", notes: 3, then: [
           { s: 'saori', f: 'neutral', t: "...Both of us." },
           { s: 'solar', f: 'serious', t: "Both of you. Not me. Not the list. Not anybody's voice." },
-          { n: "Rio and Saori looked at each other over Solar's head. A long look. The look from the bench in April, of two people who'd agreed something in private and were finding out whether they had to say it out loud. They didn't say it. Saori looked down first, and opened the notebook, and turned to the list." }
+          { n: "Rio and Saori looked at each other over Solar's head. A long look. The look of two people who'd agreed something in private and were finding out whether they had to say it out loud. They didn't say it. Saori looked down first, and opened the notebook, and turned to the list." } // Dec 12 2026 (review) (April look is one branch)
         ] }
       ] },
       { n: "Saori wrote something at the bottom of the list. In pencil. Small. Rio leaned over to read it, and so did Solar." },
@@ -751,7 +751,7 @@
         { s: 'saori', f: 'neutral', t: "No cuttings this week. Sorry. I mean, I'm glad. I keep apologizing for good news. I've lost track of which kind I'm sorry about." }
       ] },
       { n: "Saori turned the notebook to the back, past the cuttings, to the pages in the small fast slanting hand, the ones written in the dark." },
-      { s: 'saori', f: 'neutral', t: "I remembered. Asleep. What you told me on the bench. I didn't think I would, and I did. I got to the gate and the voice said come in, and I remembered you, and I didn't do what it said straight away. I asked it something first." },
+      { s: 'saori', f: 'neutral', t: "I remembered. Asleep. You, on the bench. I didn't think I would, and I did. I got to the gate and the voice said come in, and I remembered you, and I didn't do what it said straight away. I asked it something first." }, // Dec 12 2026 (review) (holds for every rank 6 answer)
       { s: 'saori', f: 'neutral', t: "The first night it said, come and sit by me, at the head of the table. And I thought, she's never sat at the head of anything. She sits in the middle. And I woke up. Sorry. I woke up so happy." },
       { s: 'saori', f: 'sad', t: "...On Monday it got it right." },
       { n: "The wind went across the courts and lifted every leaf at once and put them down again a meter further on." },
@@ -759,7 +759,7 @@
       { s: 'saori', f: 'neutral', t: "I woke up with my hand on the latch. Not out. On it. The latch of my own window, in my room. It's a sash window. I was standing on the chair." },
       { s: 'rio', f: 'serious', t: "Since Monday I've been sleeping on her floor." },
       { n: "Rio said it to the court. Her ears had gone red and her jaw was set, the way it had been at the fence in the quarterfinal with her hand out through the wire." },
-      { s: 'rio', f: 'serious', t: "Her mom thinks it's exam study. Her mom made us rice balls. I hold her hand. All night. On the floor next to the bed, with my arm up. On Wednesday she tried to get up at three and I didn't let go, and she pulled, and I didn't let go, and then she was awake and crying and saying sorry and I still didn't let go." },
+      { s: 'rio', f: 'serious', t: "Her mom thinks it's exam study. Her mom made us rice balls. I hold her hand. All night. On the floor next to the bed, with my arm up. Last night she tried to get up at three and I didn't let go, and she pulled, and I didn't let go, and then she was awake and crying and saying sorry and I still didn't let go." }, // Dec 12 2026 (review) (10/26 is a Tuesday)
       { s: 'saori', f: 'flustered', t: "She's got a grip like a vice. I've got bruises. Little ones, in a row. Sorry. I'm not sorry. I look at them in the morning." },
       { choose: [
         { t: "(Lean over and tell Saori something only you would say. Something new. Quietly.)", notes: 3, flag: 'eqx-rs-secret', then: [
@@ -781,7 +781,7 @@
 
       { place: 'Port Island · Seaside Park Beach', time: 'Daytime', bg: 'eqx-seaside-beach-winter', music: 'tender', soft: true },
       // BG: eqx-seaside-beach-winter — the little sand beach below Seaside Park on a gray late-autumn day: an empty lifeguard chair, a long tide line of weed and shells, low pewter water, a sea wall with steps, wind flattening the dune grass, the bridge far off in haze.
-      { n: "The beach below Seaside Park in November was the color of a pencil drawing. Gray sand, gray water, gray sky with the light coming through it in one pale patch over the bay like a thumbprint, and the wind straight off the sea, so cold it made your teeth ache. The lifeguard chair stood empty at the top of the sand with its ladder chained. A long ragged tide line ran the whole length of the beach, weed and broken shells and a single child's sandal, and past it the water came in low and flat and tired and went out again." },
+      { n: "The beach below Seaside Park, that late in the year, was the color of a pencil drawing. Gray sand, gray water, gray sky with the light coming through it in one pale patch over the bay like a thumbprint, and the wind straight off the sea, so cold it made your teeth ache. The lifeguard chair stood empty at the top of the sand with its ladder chained. A long ragged tide line ran the whole length of the beach, weed and broken shells and a single child's sandal, and past it the water came in low and flat and tired and went out again." }, // Dec 12 2026 (review) (first Saturday is 10/30)
       { n: "There was nobody. A man with a metal detector at the far end, very small. A vending machine on the sea wall still selling cold drinks, humming, lit." },
       { n: "Rio took her shoes off. She took her socks off and stuffed them in her shoes and rolled her tracksuit to the knee and walked straight down the sand into the sea, ankle-deep, and stood there, and screamed. Not words. Just a scream, at the bay, long and furious and delighted, and then turned round with her face bright red and her arms out." },
       { s: 'rio', f: 'happy', t: "{~IT'S SO COLD. IT'S SO COLD.~} I CAN'T FEEL MY LIFE." },
@@ -905,7 +905,7 @@
       { choose: [
         { t: "It's yours, Rio. Both of you. I'm not going to say.", notes: 3, flag: 'eqx-rs-theirs', tally: { choose: 1 }, then: [
           { n: "Rio's hand stayed out across the desk with the envelope in it. For a long moment she didn't understand. Then she did, and her face went red, and her eyes went wet, and her jaw set, all at once, the way it did when she lost a point she'd been sure of." },
-          { s: 'rio', f: 'sad', t: "...That's the worst thing you could have said. You know that. You did the bench thing to me. In June. You've done it to me twice now." },
+          { s: 'rio', f: 'sad', t: "...That's the worst thing you could have said. You know that. That's the bench thing. You sit in the middle and hand it back." }, // Dec 12 2026 (review) (June is one branch)
           { s: 'solar', f: 'sad', t: "I know." },
           { s: 'rio', f: 'serious', t: "I hate it. I'm going to think about it on my own floor for a week. Again." },
           { n: "She drew the envelope back across the desk, slowly, and held it against her chest in both hands, and didn't put it away." }
@@ -1002,9 +1002,9 @@
         { s: 'rio', f: 'neutral', t: "I wrote yes. I'm going. Sapporo. April." },
         { s: 'saori', f: 'neutral', t: "...I said good. Before she'd finished telling me. At the box. She turned round and said *I wrote yes* and I said *good* before she got to the s." },
         { s: 'saori', f: 'sad', t: "I meant it. I've been crying every night since Christmas. Both of those are true. I've written both of them down. They're on the same line. Sorry." },
-        { s: 'rio', f: 'sad', t: "She has. Her mum told my mum. Our mums talk now. That's new. That's the worst thing that's happened this year, honestly, the mums." },
+        { s: 'rio', f: 'sad', t: "She has. Her mom told my mom. Our moms talk now. That's new. That's the worst thing that's happened this year, honestly, the moms." }, // Dec 12 2026 (review) (mom, as in rank 7)
         { ifFlag: 'eqx-rs-theirs', then: [
-          { s: 'rio', f: 'serious', t: "You did the bench thing to me. Twice. In June and in November. I hated you for about a week. Then on the twenty-fourth I stood at the box and I knew which way my hand was going to go. Before I'd decided. My hand knew." },
+          { s: 'rio', f: 'serious', t: "You did the bench thing to me. Handed it back. I hated you for about a week. Then on the twenty-fourth I stood at the box and I knew which way my hand was going to go. Before I'd decided. My hand knew." }, // Dec 12 2026 (review) (June is one branch)
           { s: 'rio', f: 'neutral', t: "That's never happened before. Not in tennis. Not in anything. My hand knowing. It was always somebody's call." }
         ] },
         { choose: [
@@ -1071,7 +1071,7 @@
     // (she puts it back in the book on the shelf). Cosmetic.
     { after: '2/22', title: '10: by the gate', place: 'Gekkoukan High · Tennis Courts', time: 'After School', music: 'tender', scene: [
       { bg: 'gekkoukan-tennis-courts' },
-      { n: "There was a day in the third week of February when the courts were dry. Not warm. Dry; the frost hadn't come in the night, and the asphalt was gray and pale and real under the white lines, and the cherry trees along the fence, bare, had a red in their twigs now that hadn't been there in January, a blush at the tips, like cold fingers going warm." },
+      { n: "There was a day at the end of February when the courts were dry. Not warm. Dry; the frost hadn't come in the night, and the asphalt was gray and pale and real under the white lines, and the cherry trees along the fence, bare, had a red in their twigs now that hadn't been there in January, a blush at the tips, like cold fingers going warm." }, // Dec 12 2026 (review) (earliest date is 2/22)
       { ifFlag: 'dead.junpei', then: [
         { n: "There'd been an assembly on Monday. A short one. The principal had read a statement from the Kirijo Group in a flat voice about an accident, and asked for a minute's silence for a third-year, and the gym had been so quiet you could hear the radiators. Rio had stood in the third-year rows two places down from Junpei's empty one with her fists shut at her sides. Saori had cut the notice out of the school newsletter that afternoon. Three lines. She'd trimmed it very square." },
         { s: 'rio', f: 'sad', t: "Senpai. Hi. He sat behind me in English last year. He used to kick my chair when the teacher said something funny so I'd know he'd laughed. I hated it. I'd give anything." },
@@ -1089,7 +1089,7 @@
       { s: 'saori', f: 'neutral', t: "It's my grandfather's. He took the 1958 survey. Not the whole survey, sorry. Some of the streets. This camera. I asked if I could borrow it and he cried a bit. He's very old. He cries at most things now. He says it saves time." },
       { s: 'saori', f: 'neutral', t: "*Graduation photo by the gate.* It's the last line. Except the one under it." },
       { s: 'saori', f: 'serious', t: "I'd like to take it today. Not on the fourth. A week early. I'm sorry. I know it's meant to be on the day." },
-      { s: 'saori', f: 'neutral', t: "On the day everyone will cry and nobody will hold still and somebody's mum will be in it. And on the day... I don't know what happens after the day. Nobody does. You don't. I've watched you not know since April." },
+      { s: 'saori', f: 'neutral', t: "On the day everyone will cry and nobody will hold still and somebody's mom will be in it. And on the day... I don't know what happens after the day. Nobody does. You don't. I've watched you not know since April." }, // Dec 12 2026 (review) (mom, as in rank 7)
       { s: 'saori', f: 'sad', t: "So I'd like it while I know where you are. That's all. It's not asking. It's a scheduling decision. Mitsuru-senpai would approve." },
       { choose: [
         { t: "Today's perfect. The court's dry.", notes: 3, then: [
@@ -1117,23 +1117,23 @@
       { cg: null },
       { n: "Saori looked at the camera on the wall. Then she didn't go and get it. She stood at the gate with Solar's arm in both her hands, holding on, the way she'd held the crook of Rio's arm down the hill in the rain in November, and didn't let go for a while." },
       { s: 'saori', f: 'neutral', t: "...I've got something for you. I've had it since April. I've had it longer than that." },
-      { n: "She let go of Solar's arm and took a book out of her bag. Cloth-bound, cracked at the spine, the color of a faded red that had once been very red. The book of the sun and the moon. The one nobody had borrowed in eleven years before Solar did, in another year; the one she'd borrowed again in April. Saori held it out, both hands." },
-      { s: 'saori', f: 'neutral', t: "The library's selling off the old stock. In March. Anything nobody's borrowed in ten years. I told them it had been borrowed. Twice. They said twice in twelve years doesn't count. They said I could have it for fifty yen." },
+      { n: "She let go of Solar's arm and took a book out of her bag. Cloth-bound, cracked at the spine, the color of a faded red that had once been very red. The book of the sun and the moon. The one nobody had borrowed in eleven years before Solar did, in another year; the one that had come back through the book drop in April. Saori held it out, both hands." }, // Dec 12 2026 (review) (holds if she didn't borrow it)
+      { s: 'saori', f: 'neutral', t: "The library's selling off the old stock. In March. Anything nobody's borrowed in ten years. I told them it had been borrowed. They said one borrower in twelve years doesn't count. They said I could have it for fifty yen." }, // Dec 12 2026 (review) (holds if she didn't borrow it again)
       { s: 'saori', f: 'neutral', t: "I paid the fifty yen. It's mine now. It's the first book I've ever owned that I didn't need. I'd like you to have it." },
-      { n: "Solar opened the front cover. The card was still in the pocket inside, the old library card with its column of names and dates. Hers, from the other year, with the polite space after it where a surname would go." },
+      { n: "Solar opened the back cover. The card was back in the pocket inside, the old library card with its column for names and dates. Hers, from the other year, with the polite space after it where a surname would go." }, // Dec 12 2026 (review) (back cover; Saori had kept the card out)
       { ifFlag: 'eqx-rs-card-surnames', then: [
-        { n: "And in the space, in pencil, faint, in her own hand from July: *Lee / 이 / Kim.* Three names, one over another, the way you'd try a word in three languages to see which one fitted. And under the pencil, pressed into the card without any ink at all, as it had been since spring, *stay*." }
+        { n: "And in the space, in pencil, faint, in her own hand from July: *Lee / 이 / Kim.* Three names, one over another, the way you'd try a word in three languages to see which one fitted. And under the pencil, pressed into the card without any ink at all, as it had been since Tanabata, *stay*." } // Dec 12 2026 (review) (the word came 7/7)
       ], else: [
-        { n: "And in the space, pressed into the card without any ink at all, as it had been since spring: *stay*. Faint. You could only read it if you tipped the card to the light." }
+        { n: "And in the space, pressed into the card without any ink at all, as it had been since Tanabata: *stay*. Faint. You could only read it if you tipped the card to the light." } // Dec 12 2026 (review) (the word came 7/7)
       ] },
-      { s: 'saori', f: 'neutral', t: "I tried to rub it out. In April. You can't rub out a word with no ink. I tried everything. I tried an iron." },
+      { s: 'saori', f: 'neutral', t: "I tried to rub it out. In July. You can't rub out a word with no ink. I tried everything. I tried an iron." }, // Dec 12 2026 (review) (the word came 7/7)
       { s: 'saori', f: 'neutral', t: "It's still there. It'll always be there. But there's your name above it. In your writing. That's older. That got there first." },
       { choose: [
         { t: "(Keep the card in the book. Take both.)", notes: 3, flag: 'eqx-rs-card-kept', then: [
           { n: "She shut the cover on the card and held the book against her chest with both arms, the way Saori held the notebook, the way you'd hold something you'd been handed at a door. Saori watched her do it." },
           { s: 'saori', f: 'neutral', t: "...Good. It's yours. The word too. It's yours now. You can do what you like with it. Ignore it. That's allowed. I ignore lots of things written in books." }
         ] },
-        { t: "(Take the card out. Put the book back in her hands. The card can stay with you, Saori. The book should stay here.)", notes: 3, flag: 'eqx-rs-card-shelf', then: [
+        { t: "(Take the card out. Put the book back in her hands. The card goes with you. The book should stay here.)", notes: 3, flag: 'eqx-rs-card-shelf', then: [ // Dec 12 2026 (review) (Solar keeps the card in this branch)
           { n: "She took the card out of its pocket and put it in her own coat, against her chest, and closed the book and put it back in Saori's hands, both of them, and closed Saori's fingers on it." },
           { s: 'solar', f: 'neutral', t: "Put it back on the bottom shelf. Next to the thing of yours. So it isn't on its own next year." },
           { n: "Saori looked at the book in her hands for a long time." },
@@ -1181,7 +1181,7 @@
           { n: "She took the spare racket and went to the other side and served, underhand, gently, the softest serve in the history of Gekkoukan, and Saori watched it come over the net toward her with an expression of profound concern, and swung, and hit it, by accident, square in the middle of the strings, and it went back over the net and bounced and rolled into the far corner, and the three of them stood very still looking at it." },
           { s: 'saori', f: 'surprised', t: "...Oh. Sorry. Oh. I hit it." },
           { s: 'rio', f: 'happy', t: "YOU HIT IT. You hit a ball. I'm going to frame it. I'm going to write it on the list." },
-          { n: "She wrote it on the list. Saori let her. It was the only line in the gray notebook in Rio's handwriting that wasn't a score." }
+          { n: "She wrote it on the list, in her square hand, pressing hard. Saori let her." } // Dec 12 2026 (review) (Rio's hand is already on the list)
         ] },
         { t: "Saori, pretend it took your library card.", notes: 2, then: [
           { n: "Saori considered this. She tossed the ball. Her face changed, very slightly. And she hit it so hard it went over the fence, over the path, and into the archery range, where somebody shouted." },

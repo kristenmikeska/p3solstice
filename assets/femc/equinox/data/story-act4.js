@@ -1427,10 +1427,10 @@
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-bt-ladder-solar', then: [
       { n: "A month ago she'd stood under that tree with her two hands on the rails of an old ladder while somebody above her picked the fruit, and in the cold she could still feel the grit of the wood in the creases of her palms. Haechan had never asked what it was like. He'd stood at the gate the whole time, and he didn't look at the tree now." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-bt-ladder-hc', then: [
       { n: "A month ago he'd held a ladder under that tree with one hand, his left, the right one shut in his coat pocket, and she'd stood on the pavement and let it be his. His right hand was round the can now. She watched him not look down the hill." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-bt-ladder-none', then: [
       { n: "A month ago she'd said *Hyuck, don't, we're going home* at that gate, and his hand had found her sleeve at the wrist, and they'd gone home. She'd never once been sorry. He looked at the tree now the way you look at a door you didn't open." }
     ] },

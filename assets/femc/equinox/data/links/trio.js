@@ -156,7 +156,7 @@
       { place: 'Iwatodai Strip', time: 'Night', bg: 'iwatodai-strip-night', music: 'eerie', soft: true },
       { n: "Outside, the Strip was lit up and steaming after the day, the pavement still giving back heat, the neon over the arcade buzzing pink. Sunghoon went back in for his bag. Niki went to the vending machine and stood in front of it for a long time with his hand in his pocket, not choosing anything." },
       { n: "Jay stood beside Solar at the curb and took a cigarette from behind his ear, and didn't light it, and turned it over in his fingers." },
-      { s: 'jay', f: 'neutral', t: "I went back. To the garden. Your landlady's. Yesterday. At noon." },
+      { s: 'jay', f: 'neutral', t: "I went back. To the garden. The landlady's. Yesterday. At noon." }, // Dec 12 2026 (review) (Mrs. Oka isn't Solar's landlady; Solar lives in the dorm)
       { s: 'jay', f: 'neutral', t: "I'm not saying anything. Okay? I want that on the record. I'm not saying anything about anybody. I took a stick. A straight one. I stood it up in the street outside her wall and I measured the shadow, and I did the math on my phone, and it's right. For the latitude. For the date. For the time. It's exactly right." },
       { s: 'jay', f: 'neutral', t: "Then I did it at the corner. Right. The shrine. Right. The street's right. The whole town's right." },
       { n: "He put the cigarette back behind his ear. His hand wasn't quite steady doing it." },
@@ -223,7 +223,7 @@
       { choose: [
         { t: "Who's it for?", notes: 3, then: [
           { s: 'jay', f: 'neutral', t: "The house. The guesthouse. Everybody's been living on konbini sandwiches and toast since. Since July." },
-          { n: "He didn't say since what. He didn't need to. Since a man had been found at a long table with his napkin folded. Since the funeral hall and the one more bowl. Since Junkyu, who ate everything, had started eating only plain toast, a slice at a time, like medicine." },
+          { n: "He didn't say since what. He didn't need to. Since a boy had been found at a long table with his napkin folded. Since the funeral hall and the one more bowl. Since Junkyu, who ate everything, had started eating only plain toast, a slice at a time, like medicine." }, // Dec 12 2026 (review) (Nozomi was a third-year student, not a man)
           { s: 'jay', f: 'neutral', t: "You can't make people eat. I know that. I've tried it in two lives. But you can make the hall smell like this at seven in the morning, and then they come down the stairs on their own, and they're holding a bowl before they've decided anything." },
           { s: 'jay', f: 'serious', t: "...Jungwon came down on Monday. First one. In his socks. Didn't say a word. Ate two. That's the whole plan. That's all the plan is." }
         ] },
@@ -249,7 +249,7 @@
       { s: 'jay', f: 'serious', t: "And he asked, and for a second I had to pick. Which one of me he was talking to. And it was easy. That's what got me. I just picked the guy on the chair, and put the other one down, like a pan off the heat. It was so easy I didn't notice I'd done it till he was gone." },
       { n: "Sunghoon, by the door, had turned round on his crate. He was sitting with his back to the alley. Solar wasn't sure he knew." },
       { s: 'sunghoon', f: 'neutral', t: "In Incheon Sunghoon didn't watch a single door. Not one. Four days." },
-      { s: 'sunghoon', f: 'neutral', t: "There was nothing to watch for. The house wasn't there. Nobody was coming up the stairs. I slept with my back to the door both nights and I woke up on the second morning and for about a minute I didn't know who I was. Just a guy. In a hotel. Who needed to brush his teeth." },
+      { s: 'sunghoon', f: 'neutral', t: "There was nothing to watch for. The house wasn't there. Nobody was coming up the stairs. I slept with my back to the door all three nights and I woke up on the second morning and for about a minute I didn't know who I was. Just a guy. In a hotel. Who needed to brush his teeth." }, // Dec 12 2026 (review) (the trip was four days, three nights: 8/9-8/12)
       { s: 'niki', f: 'neutral', t: "I went on the Viking four times so I'd be screaming. If you're screaming you don't have to look at the hill." },
       { s: 'jay', f: 'neutral', t: "You went on the Viking four times because you're twelve." },
       { s: 'niki', f: 'neutral', t: "Both. Both things." },
@@ -586,7 +586,7 @@
         { s: 'niki', f: 'neutral', t: "He's been doing it every Monday. Since the funeral. He takes it up the hill and leaves it on the step and doesn't knock. Junpei-hyung takes it in. Nobody says who it's from." },
         { s: 'jay', f: 'neutral', t: "Everybody knows who it's from. That's not the point. The point is you don't knock." },
         { n: "He scraped the onions into the pot. He stood over it with the ladle and didn't skim; there was nothing to skim yet. He just stood." },
-        { s: 'jay', f: 'neutral', t: "I met him once. You know that? Once. September. I went up with stock, after I told your Mitsuru about the flour, and he opened the kitchen door before I'd got to it, like he'd heard me coming up the hill, and took the lid off and smelled it, standing in the door, and put the lid back on." },
+        { s: 'jay', f: 'neutral', t: "I met him once. You know that? Once. September. I went up to your dorm with stock, and he opened the kitchen door before I'd got to it, like he'd heard me coming up the hill, and took the lid off and smelled it, standing in the door, and put the lid back on." }, // Dec 12 2026 (review) (he only told Mitsuru about the flour on one rank-2 choice; this line plays on all of them)
         { s: 'jay', f: 'neutral', t: "He said, *less salt.* That's it. That's all he said. Then he took the pot and shut the door." },
         { s: 'jay', f: 'sad', t: "Two cooks in this town not crazy. That's what I said in August. A quorum." },
         { s: 'jay', f: 'serious', t: "One's not a quorum. One's a guy. One's a guy in somebody else's kitchen, guessing." },
@@ -670,7 +670,7 @@
         ] }
       ] },
       { place: 'Iwatodai · The Hill to the Dorm', time: 'Night', bg: 'iwatodai-strip-rain', music: 'night', soft: true },
-      { n: "The rain had stopped when they came out and the whole Strip was dripping, the awnings, the wires, the lamp posts, a hundred small sounds at once like a room full of clocks. Jay walked on her right with the pot for Thursday wrapped in a towel under his arm, already, three days early, because he'd made too much and couldn't stand to see it in the cold room." },
+      { n: "The rain had stopped when they came out and the whole Strip was dripping, the awnings, the wires, the lamp posts, a hundred small sounds at once like a room full of clocks. Jay walked on her right with the pot for the dorm wrapped in a towel under his arm, because he couldn't stand to see it sit in the cold room." }, // Dec 12 2026 (review) (the Thursday pot was Shinjiro's ask; this line also plays when he's dead)
       { s: 'jay', f: 'neutral', t: "You want to know a thing. Since we're saying weird things." },
       { s: 'jay', f: 'neutral', t: "I can cook here. Anything. Better than at home, in either one. The broth's never come out like it comes out here. And I lie awake trying to work out why, and I think it's because here nobody's waiting on it. Nobody's standing behind me. It's just food. For people. Who come downstairs in their socks." },
       { s: 'jay', f: 'serious', t: "And the guy who was standing behind me, in the other one, the guy who tied his apron the four-in-the-morning way, I miss him. Isn't that sick. I miss him like a friend who moved away. He was good at things. He was careful. He's the reason I'm careful." },
@@ -1011,9 +1011,9 @@
       ] },
 
       { place: 'Iwatodai Dorm · Front Gate', time: 'Late Night', bg: 'iwatodaidorm-front-winter', music: 'night' },
-      { n: "They walked her up. It wasn't sleeting now. It was clear and very cold and the stars were out over the bay hard and white, and the hill was quiet, and every house on it had a light on somewhere, because people on the hill didn't sleep in the dark anymore." },
+      { n: "They walked her up. It was clear and very cold and the stars were out over the bay hard and white, and the hill was quiet, and every house on it had a light on somewhere, because people on the hill didn't sleep in the dark anymore." }, // Dec 12 2026 (review) (no sleet in this scene; that was rank 7)
       { n: "At the gate Sunghoon stopped. He had his notebook out, and he didn't write in it. He held it shut." },
-      { s: 'sunghoon', f: 'neutral', t: "Sunghoon counts us now. Every night. Like Chaewon does. Four on Wednesdays, with you. Three the rest. Sunghoon started after the river house was empty and Sunghoon doesn't know why." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon counts us now. Every night. Four on Wednesdays, with you. Three the rest. Sunghoon started after the river house was empty and Sunghoon doesn't know why." }, // Dec 12 2026 (review) (Chaewon can be dead when this plays after 1/20)
       { ifBefore: '1/20', then: [
         { s: 'sunghoon', f: 'serious', t: "Monday. Wednesday. Saturday. Come. Sunghoon isn't asking you to. Sunghoon is telling you it matters. Sunghoon doesn't know why it matters. Sunghoon only knows it's January, and everybody on this hill keeps smiling in their sleep." }
       ], else: [
@@ -1021,7 +1021,7 @@
       ] },
       { s: 'jay', f: 'neutral', t: "He's right. For once. Don't tell him." },
       { s: 'niki', f: 'neutral', t: "...I'm awake. I'm awake, I'm here. I heard. Monday." },
-      { n: "They went. At the corner all three looked back. Niki was leaning on Jay a little, sleepy; Sunghoon was on the outside, the left. She stood at the gate until she'd counted them round it, three, the way Chaewon would have, and found she was holding her breath, and let it go, white, into the cold." }
+      { n: "They went. At the corner all three looked back. Niki was leaning on Jay a little, sleepy; Sunghoon was on the outside, the left. She stood at the gate until she'd counted them round it, three, the way Sunghoon would have, and found she was holding her breath, and let it go, white, into the cold." } // Dec 12 2026 (review) (Chaewon can be dead when this plays after 1/20)
     ] },
     { after: '1/31', title: '9: six o\'clock', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodai-strip-night' },
@@ -1038,14 +1038,14 @@
         { n: "He'd known her in one of his lives. That was all Solar knew, and all she'd ever needed to: that in the one with the gym lights and the school forum, the third-person prince who skated in secret had never once looked at anybody but the loud girl in the bakery apron who pulled Jihoon's sleeve. Never said it. Not once. Jay had told her that in August, laughing, and then stopped laughing, because Sunghoon had heard." },
         { n: "They sat down on the step with him. Jay on one side, Niki on the other. Solar on the curb, in front, so he'd have to see her." },
         { s: 'sunghoon', f: 'sad', t: "...Sunghoon comes at six. In the morning. Every morning. In case." },
-        { s: 'sunghoon', f: 'sad', t: "She said in April somebody had to open at six. She said it at the counter. Sunghoon wrote it down. *Cherry opens at six.* It's in the first notebook. Sunghoon keeps checking. It's still written down. It's still true in the notebook." },
+        { s: 'sunghoon', f: 'sad', t: "She said somebody had to open at six. She said it at the counter. Sunghoon wrote it down. *Cherry opens at six.* It's in the first notebook. Sunghoon keeps checking. It's still written down. It's still true in the notebook." }, // Dec 12 2026 (review) (Sunghoon arrived 7/17; he can't have heard it in April)
         { n: "Then he did a thing none of them had heard him do, in any life." },
         { s: 'sunghoon', f: 'sad', t: "I never told her." },
         { n: "Niki's head came up. Jay went very still." },
         { s: 'sunghoon', f: 'sad', t: "I never told her. I. Me. Not Sunghoon. Sunghoon is the one who says the nice things in the third person so they don't count. I'm the one who didn't say it. I had a whole year in one life and a whole year here and I stood on the left of her the whole time like it was a job." },
         { s: 'sunghoon', f: 'sad', t: "Jihoon got there first. In the field. He ran the whole field. I didn't even know which row." },
         { choose: [
-          { t: "(Sit down on the step. Shoulder to shoulder. Say nothing.)", notes: 3, then: [
+          { t: "(Sit down on the step, at his feet. Say nothing.)", notes: 3, then: [ // Dec 12 2026 (review) (matches what happens: she sits against his shin, Jay and Niki are beside him)
             { n: "She got up off the curb and sat on the step, the fourth one, at his feet, against his shin, and leaned back on it, and didn't say anything at all. After a long time his hand came down and rested on the top of her head, the way you'd rest your hand on a dog you trusted, and stayed there." }
           ] },
           { t: "She knew. Everybody knew. You weren't hiding it from anyone.", notes: 3, then: [
@@ -1083,7 +1083,7 @@
       ] },
 
       { place: 'Iwatodai Strip · Hagakure, the Back Kitchen', time: 'Late Night', bg: 'hagakure-kitchen', music: 'tender', soft: true },
-      { n: "After close they sat in the back with the heater on and the door bolted. February was three days off. Nobody had said it out loud in the lounge, but since the field everybody had been thinking it, you could see it on them at breakfast: when the year was done there'd be a way home, or there wouldn't. And if there was, it wouldn't only be Solar who had to choose." },
+      { n: "After close they sat in the back with the heater on and the door bolted. February was a day away. Nobody had said it out loud in the lounge, but since the field everybody had been thinking it, you could see it on them at breakfast: when the year was done there'd be a way home, or there wouldn't. And if there was, it wouldn't only be Solar who had to choose." }, // Dec 12 2026 (review) (the scene is Monday 1/31)
       { n: "Everyone. Not only her. She'd watched the household work it out, one face at a time, over the rice." },
       { s: 'niki', f: 'neutral', t: "Can I say a weird thing." },
       { s: 'jay', f: 'neutral', t: "You always say the weird thing. Say it." },
@@ -1213,7 +1213,7 @@
       { n: "She paid. All of it. The old cook came out of the back in his vest to take the money and refused it, and Jay refused his refusal, and they had the argument in two languages and a dialect, the three of them, while the old man stood there with the notes in his hand pretending to be angry; and Solar sat on the fourth stool, in the light over the bar, and watched the wheel turn." },
 
       { place: 'Iwatodai · River Street', time: 'Late Night', bg: 'iwatodai-riverside-night-snow', music: 'night' },
-      { n: "It snowed on the walk home. The first proper snow of the year, late, in big slow flakes that came down out of the dark over the river and didn't melt, and lay on the black water a second each before they went. The house by the river was dark behind its wall. Nobody slowed passing it. The persimmon stood bare and white." },
+      { n: "It snowed on the walk home, in big slow flakes that came down out of the dark over the river and didn't melt, and lay on the black water a second each before they went. The house by the river was dark behind its wall. Nobody slowed passing it. The persimmon stood bare and white." }, // Dec 12 2026 (review) (not the first snow: it snowed 12/19, 12/24, 1/11, 2/10, 2/20)
       { n: "They walked four abreast, which on the river road meant somebody was always in the gutter. Sunghoon on the outside, on the left, the river side. Not watching the dark. Watching the snow come down into it." },
       { s: 'sunghoon', f: 'neutral', t: "Sunghoon likes it here. On the left. He's just going to stand here. It's a nice place to stand." },
       { n: "At the dorm gate they stopped in a row with the snow on their hair. Nobody pushed her at the door. Jay put his hand out, palm up, raw, and she put hers in it; and then Niki's went on top, and Sunghoon's, four hands in a pile in the snow like a team before a match, and nobody said *on three*, and they held it there anyway, and let go all at once." },
@@ -1235,7 +1235,7 @@
           { n: "She did it. Six-forty, into the ice, and she peeled the first one and it came out perfect, the yolk just jammy at the middle, and Jay looked at it and looked at her and said *okay, now I'm worried about my job*." }
         ] },
         { t: "You do it. I'll count.", notes: 2, then: [
-          { s: 'sunghoon', f: 'neutral', t: "Sunghoon counts. Sunghoon has the best counting voice. Ask Chaewon." },
+          { s: 'sunghoon', f: 'neutral', t: "Sunghoon counts. Sunghoon has the best counting voice. Ask anyone." }, // Dec 12 2026 (review) (Chaewon can be dead after 1/20)
           { n: "He counted the whole six minutes forty out loud, every second, in the gravest voice in Iwatodai, and Niki lay on the steel counter laughing so hard he cried, and the eggs came out perfect anyway." }
         ] }
       ] }

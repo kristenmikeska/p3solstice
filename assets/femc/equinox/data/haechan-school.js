@@ -782,10 +782,10 @@
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-wish-home', then: [
       { n: "In July she'd written *home* on a blue strip at Naganaki and tied it so high only Akihiko could have read it, and she still didn't know which one she'd meant. The survey didn't have a line for that either." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-wish-here', then: [
       { n: "In July she'd written *everyone here* on a blue strip at Naganaki and not known if it meant stay, or go home, or both at once. Six months later, looking at three white lines, she knew exactly as much as she had then." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-wish-blank', then: [
       { n: "In July she'd tied a blank strip to the bamboo at Naganaki, and Mitsuru had tied her own blank one beside it, and the two of them had turned together on their strings. This sheet wouldn't let her do that. It wanted an answer by Friday." }
     ] },
@@ -867,7 +867,7 @@
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-hs-pin-straight', then: [
       { n: "The Kirijo pin on his lapel was still straight. It had been straight since the morning in April when she'd put it through his lapel herself at the gate, and he'd never once moved it; in the summer he'd moved it to his shirt at exactly the same angle, by hand. Solar had noticed that in July and never said so." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-hs-pin-crooked', then: [
       { n: "The Kirijo pin on his lapel was crooked. It had been crooked since the first morning, a small gold slant on the navy like a signature, and the teacher with the clipboard looked at it, and at the bow, and visibly decided that a man who could bow like that had earned the slant." }
     ] },
@@ -919,11 +919,11 @@
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-hs-roof-stayed', then: [
       { s: 'haechan', f: 'smirk', t: "You asked me. The first week. *Same corner tomorrow?* I said it was a coincidence. It's been a coincidence about a hundred and forty times. I'm calling that a long coincidence." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-hs-survey-here', then: [
       { s: 'haechan', f: 'neutral', t: "...You wrote *here*. On the survey. I saw over your shoulder. I wasn't going to say anything." },
       { s: 'haechan', f: 'neutral', t: "I'm not saying anything. I'm telling you I saw. That's different." }
-    ] },,
+    ] }, // Dec 12 2026 (review) (a stray second comma left a hole in the scene array; scene.js ends a scene at a hole)
     { ifFlag: 'eqx-hs-survey-blank', then: [
       { s: 'haechan', f: 'neutral', t: "Our homeroom teacher told Mitsuru you handed the survey in blank. He said it was the most honest one in the year. She told me. I'm not supposed to know that." }
     ] },

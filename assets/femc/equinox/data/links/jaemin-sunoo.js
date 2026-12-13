@@ -121,8 +121,8 @@
       { s: 'sunoo', f: 'happy', t: "Solar! Come in, come in, sit, we ordered too much, we always order too much. Jaemin orders for ten people because he says the room feels empty otherwise." },
       { s: 'jaemin', f: 'neutral', t: "The room *does* feel empty otherwise. I'm not going to apologize for having a sense of occasion." },
       { choose: [
-        { t: "Office hours?", notes: 2, then: [
-          { s: 'jaemin', f: 'neutral', t: "Last year this was my office. I held court. People came to me with their problems and I solved them with a song and a basket of fries." },
+        { t: "Office hours are back?", notes: 2, then: [ // Dec 12 2026 (review) (she knows office hours from last year)
+          { s: 'jaemin', f: 'neutral', t: "Last year this was my office. I held court. You were there. People came to me with their problems and I solved them with a song and a basket of fries." }, // Dec 12 2026 (review) (she was there last year)
           { s: 'sunoo', f: 'happy', t: "He told me this on the first night. He had a whole presentation. He said I could be his intern." },
           { s: 'jaemin', f: 'neutral', t: "And then he was better at it than me in one week. So now he's co-chair. It's a hostile takeover. I'm handling it with grace." }
         ] },
@@ -138,9 +138,9 @@
         ] }
       ] },
       { n: "She stayed for three songs and a half, and in that time she understood several things. That Jaemin chose every song by how much it would make other people laugh, and Sunoo chose every song by how much it would make other people sing along, and that neither of them had once chosen a song for himself. That they'd learned each other's harmonies in four days. That Sunoo kept the plates moving round the table toward whoever had the least, without seeming to notice he was doing it, and Jaemin kept refilling everyone's glass, and that both of them were hosting the same party at each other, in a booth with three people in it, and that neither of them had ever, in either of their lives, been a guest." },
-      { s: 'sunoo', f: 'neutral', t: "At home I've got the café. My grandmother's. Yeobo's. I run it alone, because it's my duty, because it has to be perfect, because she trusted me." },
+      { s: 'sunoo', f: 'neutral', t: "At home I've got the café. Solar knows. My grandmother's. Yeobo's. I run it alone, because it's my duty, because it has to be perfect, because she trusted me." }, // Dec 12 2026 (review) (she knows Yeobo's)
       { s: 'sunoo', f: 'happy', t: "Here there's no café. I keep waking up at five to open and there's nothing to open. So I make terrible eggs for whoever's awake. And then *he's* awake." },
-      { s: 'jaemin', f: 'neutral', t: "At home I'm Social Chair. Everyone needs me to be fun. It's my whole job. If I walk into a room and I'm not fun, people ask if somebody died." },
+      { s: 'jaemin', f: 'neutral', t: "At home I'm Social Chair. Ask her. Everyone needs me to be fun. It's my whole job. If I walk into a room and I'm not fun, people ask if somebody died." }, // Dec 12 2026 (review) (she knows him from Syracuse)
       { s: 'jaemin', f: 'neutral', t: "Here nobody needs me to be anything. Turns out I'm still fun. That's been a relief, honestly. I was worried for a minute it was just the job." },
       // CG: eqx-two-suns — two young men in a karaoke booth lit by a broken disco ball and a huge screen of falling rain, one standing on the couch and one on the table among plates, both with tambourines, singing at each other across the room, both laughing.
       { cg: 'eqx-two-suns' },
@@ -375,7 +375,7 @@
       { s: 'sunoo', f: 'neutral', t: "...You don't have to tell me. I'm not asking you to tell me. I just wanted you to know we know there's a column." },
       { choose: [
         { t: "That column's not mine to fill in. I'm sorry.", notes: 3, then: [
-          { s: 'sunoo', f: 'neutral', t: "...Okay. That's what you said in July. About the house. It's still the same answer." },
+          { s: 'sunoo', f: 'neutral', t: "...Okay. The house in July. The column. It's the same answer, isn't it." }, // Dec 12 2026 (review) (her July answer depends on the rank 1 choice)
           { s: 'sunoo', f: 'happy', t: "I like that it's the same answer. It means it's true. Jay's answers change every time." },
           { n: "He folded the napkin back along its old creases and gave it to Jaemin, and Jaemin put it in his back pocket without looking at it, the way you'd put away a photograph." }
         ] },
@@ -393,7 +393,7 @@
       { s: 'jaemin', f: 'neutral', t: "Come here. Under here. I want to show you something. It's very romantic. It's under a table in a karaoke bar, so, the most romantic place in Japan." },
       { n: "She got down. It was dark under there and smelled of melon soda and old gum and floor cleaner. Sunoo came too, folding himself in on her other side, so the three of them were lying on their backs under the table like children under a bed, looking up at the underside of it, the raw wood, the staples, the dried gum like little grey moons." },
       { n: "And in the middle of it, in black marker, in two hands: *J + S.* And a date in August. And under that, in Sunoo's round letters, *here.*" },
-      { s: 'sunoo', f: 'neutral', t: "We did it the night after the gate. When I didn't go in. We said, this is the only place we're friends. So we should mark it. Like the first customer's name on the wall." },
+      { s: 'sunoo', f: 'neutral', t: "We did it the night after the gate. We said, this is the only place we're friends. So we should mark it. Like the first customer's name on the wall." }, // Dec 12 2026 (review) (he goes in on one rank 2 branch)
       { n: "And under *here*, there was another word." },
       { n: "Not marker. Pencil, maybe, or something like it, pressed so hard into the wood the grain had split along it. A heavy hand. Slow, careful, upright letters, like a grown-up writing on a child's lunch box. One word." },
       { n: "*stay*" },
@@ -499,12 +499,12 @@
         { t: "Don't throw anything. Just go up there and sit with them. No bit.", notes: 3, flag: 'eqx-js-sit', then: [
           { s: 'jaemin', f: 'neutral', t: "Sit with them. And do what." },
           { s: 'solar', f: 'neutral', t: "Nothing. Sit." },
-          { n: "He looked at her the way he'd looked at her in August when she'd said *just the sentence*: as if she'd suggested he go out in the rain without his skin. Then he folded the napkin in four, slowly, and put it in his back pocket with the chart." },
+          { n: "He looked at her as if she'd suggested he go out in the rain without his skin. Then he folded the napkin in four, slowly, and put it in his back pocket with the chart." }, // Dec 12 2026 (review) (August line depends on her choice)
           { s: 'jaemin', f: 'neutral', t: "...Sit. Okay. I'll be terrible at it. I'll be the worst sitter they've ever had." },
           { s: 'sunoo', f: 'happy', t: "You'll be good at it. You sit with me." }
         ] },
         { t: "(Take the napkin out of his hand. Fold it. Put it in his pocket.)", notes: 2, then: [
-          { n: "She took it. He let her. She folded it twice and slid it into the front pocket of his hoodie and patted the pocket flat, once, the way he'd patted his own pocket over the chart in September, and he looked down at her hand there and didn't make a joke, for nearly five seconds, which on Jaemin was a speech." }
+          { n: "She took it. He let her. She folded it twice and slid it into the front pocket of his hoodie and patted the pocket flat, once, and he looked down at her hand there and didn't make a joke, for nearly five seconds, which on Jaemin was a speech." } // Dec 12 2026 (review) (no such pat in September)
         ] }
       ] },
       { s: 'sunoo', f: 'neutral', t: "I'm going to learn to make proper eggs. For the boxes. Not experimental. Proper." },
@@ -597,7 +597,7 @@
         ] }
       ] },
       { ifFlag: 'eqx-js-five', then: [
-        { s: 'jaemin', f: 'neutral', t: "Yeobo's. The temporary one. In the guesthouse kitchen. It's still open, five to seven, every day. I'm still the first customer. My name's on the wall. Really big. He did it in marker. It says *JAEMIN — FIRST* with a star." }
+        { s: 'jaemin', f: 'neutral', t: "Yeobo's. The temporary one. In the guesthouse kitchen. It's still open, five to seven, six days a week. I'm still the first customer. My name's on the wall. Really big. He did it in marker. It says *JAEMIN — FIRST* with a star." } // Dec 12 2026 (review) (the sign says closed Sundays)
       ], else: [
         { s: 'jaemin', f: 'neutral', t: "He's in the guesthouse kitchen at five. Every day. Since August. Nothing to open. He makes eggs for whoever comes down. Usually nobody. Lately me. I go down. Not every day. Most days. I sit at the counter and I'm the customer, because somebody's got to be." }
       ] },
@@ -659,7 +659,7 @@
           ] }
         ] },
         { t: "(Look at Sunoo. Don't say anything. Let it be his.)", notes: 3, tally: { choose: 1 }, flag: 'eqx-js-sunoo-no', then: [
-          { n: "She looked at him. She didn't say anything. She watched him wait for her to; watched him understand that she wasn't going to; watched it hurt, the way it had hurt under the table in September, the look of somebody handed back a present." },
+          { n: "She looked at him. She didn't say anything. She watched him wait for her to; watched him understand that she wasn't going to; watched it hurt, the look of somebody handed back a present." }, // Dec 12 2026 (review) (September hurt depends on her choice)
           { n: "Jaemin, beside her, breathed in to say it. She put her hand on his arm. He let the breath out again, slowly, and didn't." },
           { n: "Sunoo stood behind his counter with the bowl against his apron. He looked at the door. At the shape on the glass. He looked for a long time. And then he did something she'd never once seen him do in either life she'd known him in. He put the bowl down, and he wiped his hands on the apron, and he stood up straight behind the counter the way you stand behind a counter that's yours." },
           { s: 'sunoo', f: 'neutral', t: "...Sorry, Mrs. Oka. We're closed." },
@@ -687,7 +687,7 @@
       { place: 'Kirijo Guesthouse · Kitchen', time: 'Dawn', bg: 'kirijo-guesthouse-kitchen-dark', music: 'tender', soft: true },
       { n: "At half past six it got light, the way it got light in November, gray and slow and late, the yard coming up out of the dark one bin at a time. Jaemin opened the back door." },
       { n: "There was a white box on the step. Tied with string. Three rice cakes in it, round and pale, dusted so fine it was like powder, and on the lid in the heavy pressed hand, *for the café*." },
-      { n: "Jaemin picked it up and carried it down the yard to the bins and stood over them with it the way he had in August. Solar watched from the doorway. This time he didn't stand there long. He dropped it in, and put the lid on, and put both hands flat on the lid, and leaned on it a moment with his head down, as if he were holding something in." },
+      { n: "Jaemin picked it up and carried it down the yard to the bins and stood over them with it. Solar watched from the doorway. He didn't stand there long. He dropped it in, and put the lid on, and put both hands flat on the lid, and leaned on it a moment with his head down, as if he were holding something in." }, // Dec 12 2026 (review) (August box is on one branch only)
       { ifFlag: 'eqx-js-plain', then: [
         { s: 'jaemin', f: 'neutral', t: "Don't open the door to her. Ever. Not because I asked. I'm not asking. I'm telling you what I'd do if I were you, and I'm not you, and I'd still never open it." }
       ], else: [
@@ -697,7 +697,7 @@
       { n: "Sunoo made eggs. At seven. Not experimental ones. Low heat, taken off before they were done, finishing on the plate; and he put three plates down on the counter in a row, one for each of them, and none for the room, and stood behind the counter in his apron and watched them eat, the way you watch the first customers of the day, the most important ones." },
       { s: 'sunoo', f: 'neutral', t: "...In my café the door's the most important thing in the room. My grandmother said. I always thought it meant open it." },
       { s: 'sunoo', f: 'neutral', t: "I think it means it's yours. The door. That's why it's important. Because it's yours to open." },
-      { n: "He didn't say whether he'd have opened it. Nobody asked. Out in the alley the bin men came at eight, and the lid went up and came down, and the truck went on to the end of the street, and Jaemin, at the counter, didn't look round at the sound, and ate everything on his plate." }
+      { n: "He didn't say whether he'd open it tomorrow. Nobody asked. Out in the alley the bin men came at eight, and the lid went up and came down, and the truck went on to the end of the street, and Jaemin, at the counter, didn't look round at the sound, and ate everything on his plate." } // Dec 12 2026 (review) (he says he would have, or does open it, on other branches)
     ] },
     { after: '12/12', title: '6: encore', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'tender', scene: [
       { bg: 'paulownia-karaoke' },
@@ -791,7 +791,7 @@
           { n: "She took the remote out from under the sticky note and turned the volume down, all the way, and the music box went on very faintly, in the walls, the way it always seemed to be going on somewhere now, and the picture went on, the corridor, the mud, the boys. She didn't stop it. She scrolled past it to a song, any song, the first one with a key she could reach, and pressed it, and the screen didn't change. The picture stayed. But the music came, under it, a cheerful stupid pop song from ten years ago, the lyrics in bouncing pink right over the top of *here* and *stay*, and she picked up the microphone and sang." },
           { n: "Badly. Loudly. Jaemin stared at her for two lines. Then he picked up the other microphone and came in on the chorus, a third above, and pointed at her on every *you*. Sunoo stood up on the table in his socks between the plates and did the actions, which the song didn't have, which he made up. On the screen the two boys on the couch went on singing their train-station note with their mouths open and no sound at all, and nobody in the room was looking at them." }
         ] },
-        { t: "(Pull the plug out of the wall, like July.)", notes: 2, flag: 'eqx-js-unplugged', then: [
+        { t: "(Pull the plug out of the wall.)", notes: 2, flag: 'eqx-js-unplugged', then: [ // Dec 12 2026 (review) (July plug depends on her choice)
           { n: "She reached behind the screen and found the plug and pulled it, and the room went dark except for the disco ball, turning, throwing its broken light over the three of them like snow. The screen stayed lit for a second longer than a screen should. Then it went." },
           { s: 'jaemin', f: 'neutral', t: "...Okay. Love that. Love that for us. Second time. Two for two." },
           { n: "Nobody laughed. In the dark Sunoo found Jaemin's hand on the couch and held it, and Jaemin let him, and none of them got up to find the light." }
@@ -896,7 +896,7 @@
           { n: "Sunoo didn't look up from the napkin. He just reached over without looking and took the corner of Jaemin's sleeve and held it, between finger and thumb, the way you'd hold the corner of a page to keep your place." }
         ] }
       ] },
-      { n: "Then Jaemin did something odd. He reached under the remote, where the yellow sticky note had lived since August, *NO UNTITLED SONGS. THIS MEANS YOU.*, and peeled it off, carefully, by the corner, and stuck it on the back of the MARCH napkin." },
+      { n: "Then Jaemin did something odd. He reached for the remote, where the yellow sticky note had lived since August, *NO UNTITLED SONGS. THIS MEANS YOU.*, and peeled it off, carefully, by the corner, and stuck it on the back of the MARCH napkin." }, // Dec 12 2026 (review) (the note is on the remote)
       { s: 'jaemin', f: 'neutral', t: "Okay. Hear me out. No pitch. This is a real thing." },
       { s: 'jaemin', f: 'neutral', t: "Since July I've had that song in my head. The one with no name. The music box. I get it when I'm brushing my teeth. I got it in the bathroom on the twenty-second with my face on the floor. I hate it. It's not mine. It's not anybody's. It got in." },
       { s: 'jaemin', f: 'neutral', t: "So I want one that's ours. One with a title. Written down, on paper, by us, so nobody can say it was anyone else's. And then when it gets in my head, it's that one." },
@@ -998,7 +998,7 @@
       { cg: 'eqx-paid-in-full' },
       { choose: [
         { t: "Go in, then. It's warm. It's yours. Keep the booth.", notes: 2, tally: { cakes: 1 }, flag: 'eqx-js-floor-in', then: [
-          { n: "It came out of her in the voice from the booth. The same one. She heard it come out and couldn't tell, for a second, which of them had said it, her or the room." },
+          { n: "It came out of her in the pleasant voice. The reasonable one. She heard it come out and couldn't tell, for a second, which of them had said it, her or the room." }, // Dec 12 2026 (review) (the booth only speaks on one branch)
           { n: "They went in." },
           { n: "She watched them do it. Jaemin first, because Sunoo had stopped on the threshold, and Jaemin wouldn't let him go first into anything. They sat down on the couch. Their copies made room for them, sliding up, smiling, and handed them each a tambourine, and the four of them sat there, two and two, and the note went on." },
           { n: "Three minutes. Chenle counted them on the line, out loud, his voice getting higher. *Two-forty. Two-fifty.*" },
@@ -1008,7 +1008,7 @@
           { n: "There was flour on their shoes. To the ankle. Fine, white, like they'd walked through a bakery. Haechan knelt on the carpet and brushed it off Sunoo's shoes with his own sleeve, and then Jaemin's, without a word, very fast, as if it were burning." }
         ] },
         { t: "(Say nothing. Let it be theirs.)", notes: 3, tally: { choose: 1 }, flag: ['eqx-js-floor-theirs', 'eqx-js-floor-cleared'], then: [
-          { n: "She didn't say anything. She stood on the carpet and looked back at them, at both of them, and let it be theirs. She watched them understand that she wasn't going to. She watched it land, the way it had landed under the table, at the five o'clock door: the look of somebody handed back a present." },
+          { n: "She didn't say anything. She stood on the carpet and looked back at them, at both of them, and let it be theirs. She watched them understand that she wasn't going to. She watched it land: the look of somebody handed back a present." }, // Dec 12 2026 (review) (earlier moments depend on her choices)
           { n: "Jaemin let go of Sunoo's sleeve." },
           { n: "He put his hand in his coat pocket instead and took out his wallet and took out of it, folded small, a yellow square of paper. The sticky note. *NO UNTITLED SONGS. THIS MEANS YOU.* He'd moved it off the MARCH napkin that morning. He unfolded it and smoothed it on his knee and walked past Sunoo to the last door and stuck it on the little window, in the middle of the glass, so that it covered the two faces inside." },
           { s: 'jaemin', f: 'neutral', t: "...House rules. Sorry. It's on the remote. You should've read the remote." },
@@ -1024,7 +1024,7 @@
           { n: "She took Sunoo's other sleeve, the one Jaemin wasn't holding, and pulled. Not hard. Hard enough. He came. He came the way a sleepwalker comes when you take his arm, with his feet and not with his face, and Jaemin came with him because Jaemin was holding on." },
           { n: "They went back down the carpet. Past the lit windows, the old man in the café, the banquet hall. Sunoo walked looking back over his shoulder the whole way, at the last door standing open behind them, the warm light pouring out of it onto the mud, the note going on and on." },
           { s: 'sunoo', f: 'sad', t: "...They're still singing. We left and they're still singing. It doesn't need us at all. It's got us already." },
-          { n: "Nobody answered him. At the end of the carpet Akihiko took Sunoo's other arm without a word, and the four of them walked him off the mud like that, and behind them, all the way to the stairs, the note didn't stop." }
+          { n: "Nobody answered him. At the end of the carpet Akihiko fell in beside them without a word, and the four of them walked him off the mud like that, and behind them, all the way to the stairs, the note didn't stop." } // Dec 12 2026 (review) (both his sleeves are already held)
         ] }
       ] },
       { cg: null },
@@ -1084,7 +1084,7 @@
           { n: "Jaemin got up. He went to the door and stood with his back to them and his hand flat on the little window, looking out into the corridor at nothing, for a long time; and the disco ball didn't turn; and Sunoo picked up the string again and tied the next bow, very carefully, and got it wrong, and untied it, and tied it again." }
         ] },
         { t: "No. I'm not going to ask you. Not even this. Not even to show you.", notes: 3, tally: { choose: 1 }, flag: 'eqx-js-not-asked', then: [
-          { n: "Sunoo looked at her for a long moment. The look from the five o'clock door, careful, the present handed back. And then, under it, something else. Relief, maybe. Something putting its weight down." },
+          { n: "Sunoo looked at her for a long moment. Careful. The look of somebody handed back a present. And then, under it, something else. Relief, maybe. Something putting its weight down." }, // Dec 12 2026 (review) (door look depends on the rank 5 choice)
           { s: 'sunoo', f: 'neutral', t: "...Good." },
           { s: 'sunoo', f: 'neutral', t: "I'd have said yes. You know that. If you'd asked. I'd have said yes before you got to the end of it." },
           { s: 'jaemin', f: 'neutral', t: "We both would. We'd have said yes so fast. That's why she won't. That's the whole thing. That's been the whole thing all year." },
@@ -1135,7 +1135,7 @@
       { n: "Chenle had checked. He'd sat in the command room for two nights with the headset on listening for the Second Hill, for the carpet on the mud, the doors, the note; and there was nothing. Not quiet. Nothing. He'd texted Jaemin at four in the morning, *its gone. the corridor. all of it. fell w the rest*, and then, a minute later, *im sorry. i know u didnt like it. im still sorry*." },
       { ifFlag: 'dead.junpei', then: [
         { n: "And Junpei was gone. That was the other thing everybody said, or didn't. Sunoo had made eggs for the dorm on the nineteenth, a whole tray, and carried it up the hill at seven in the morning in the cold, and Yukari had opened the door, and looked at the tray, and taken it, and said *thank you, Sunoo-kun* in a voice like a pressed flower, and shut the door; and nobody had eaten them, Ken told him afterward, but nobody had thrown them away either. They'd sat on the counter all day under a cloth." },
-        { n: "Jaemin had gone up the hill and sat. The way he'd learned in October. On the end of the lounge couch, three nights running, doing nothing, with Junpei's cap on the back of a chair across the room where nobody had moved it. On the third night Akihiko had come down at two and sat on the other end of the couch, and neither of them had said a word, and they'd stayed like that till light." }
+        { n: "Jaemin had gone up the hill and sat. On the end of the lounge couch, three nights running, doing nothing, with Junpei's cap on the back of a chair across the room where nobody had moved it. On the third night Akihiko had come down at two and sat on the other end of the couch, and neither of them had said a word, and they'd stayed like that till light." } // Dec 12 2026 (review) (October sitting depends on her choice)
       ], else: [
         { n: "Everybody had come up. Everybody who'd gone down on the eighteenth had come up the rope, one at a time, onto the frozen courtyard, and lain there on their backs breathing. Junpei had come into Yeobo's (temporary) the next morning at five, because he'd heard about it, he said, from everyone, for six months, and he'd never once been up in time, and sat on a stool at the counter and eaten three plates of eggs and fallen asleep on the third." },
         { n: "He'd put a thousand yen on the counter when he woke up. *FINAL BET*, he'd said. *Everybody makes it to March. You want in? It's a sure thing.* And Jaemin, who never bet on anything he couldn't charm, had put down a thousand of his own beside it without a joke." }
@@ -1171,7 +1171,7 @@
       { ifChoice: { 'stay.jaemin-sunoo': 'stay' }, then: [
         { n: "He took the napkin out of his back pocket. The MARCH one. The two arrows off the edges, SYRACUSE and SEOUL; and Sunoo's curves bending them back to the middle, to the little square box marked *booth*. Under the box, new, in both their hands, one word each." },
         { n: "*Staying.* *Staying.*" },
-        { s: 'jaemin', f: 'neutral', t: "We said we would. In September. Under the table. We said, and you said, and somebody heard." },
+        { s: 'jaemin', f: 'neutral', t: "We said we would. In September. Under the table. We said, and somebody heard." }, // Dec 12 2026 (review) (she may have said no in September)
         { ifFlag: 'eqx-asked-jaemin-sunoo', then: [
           { s: 'sunoo', f: 'neutral', t: "And then you asked. Two weeks ago. I asked you to, and you did. I keep thinking it sounded like her. I keep thinking that doesn't matter. It was still you." }
         ] },
@@ -1183,7 +1183,7 @@
           { t: "Is that what you want? Or what you said?", notes: 2, then: [
             { s: 'jaemin', f: 'neutral', t: "...Is there a difference? There didn't used to be. For me there never was. I said things and then they were true. That was the whole trick." },
             { s: 'jaemin', f: 'neutral', t: "We want it. I think we want it. We decided. That's the same thing, isn't it. If you decide it." },
-            { n: "She didn't answer. It wasn't hers to. That was the worst of it. That it wasn't hers, and that she'd made it so, in September, under a table, in a voice that tasted of sugar." }
+            { n: "She didn't answer. It wasn't hers to. That was the worst of it. That it wasn't hers, and that she'd made it so, in a voice that tasted of sugar." } // Dec 12 2026 (review) (the ask may have been February's)
           ] },
           { t: "(Don't argue. Take both their hands.)", notes: 3, then: [
             { n: "She took them. Jaemin's on the left, warm, string-burned still at the fingertips. Sunoo's on the right. They let her. They held on. Nobody said anything for a long time, and the screen behind them rained on its platform, and the disco ball didn't turn." }
@@ -1210,7 +1210,7 @@
         { n: "Jaemin looked at the arrows for a while. Then he folded the napkin along its old creases and held it out to her." },
         { s: 'jaemin', f: 'neutral', t: "That one's yours too. You're in both columns. Nobody else is. It should go to someone who'll know what it was." }
       ] },
-      { n: "He gave her the first chart too. The old one. Lee down one side, Kim down the other, the middle column with its gentle crossed-out name and its question mark, soft as cloth. She put both of them in her blazer pocket, over her heart, without meaning anything by where." },
+      { n: "He gave her the old chart as well, with the MARCH one. Lee down one side, Kim down the other, the middle column with its gentle crossed-out name and its question mark, soft as cloth. She put both of them in her blazer pocket, over her heart, without meaning anything by where." }, // Dec 12 2026 (review) (stay branch never handed her the MARCH one)
       { ifFlag: 'eqx-js-five', then: [
         { n: "Sunoo gave her something too. He'd brought it in the cool bag, folded flat between two trays. The sign. *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* The printer paper gone grey and soft as felt from six months of being pushed against, *ask about our loyalty program*, *CLOSED SUNDAYS (I SLEEP)*, and at the bottom, new, in marker, with a star: *THANK YOU FOR YOUR CUSTOM.*" }
       ], else: [
@@ -1222,7 +1222,7 @@
       { ifFlag: 'eqx-js-title-five', then: [{ n: "*Open at Five*, in Sunoo's round letters, like a sign on a door." }] },
       { ifFlag: 'eqx-js-title-suns', then: [{ n: "*Two Suns*, small, in Jaemin's loops, like a name on the inside of a book." }] },
       { s: 'jaemin', f: 'neutral', t: "One more time. For the room. The actual room. This one." },
-      { n: "They sang it. With no backing track and no screen, the two of them standing on the couch the way they'd stood in July, Jaemin on one end and Sunoo on the table in his socks between the three plates, singing at each other across the room like two men on opposite banks of a river." },
+      { n: "They sang it. With no backing track and no screen, the two of them standing the way they'd stood in July, Jaemin on the couch at one end and Sunoo on the table in his socks between the three plates, singing at each other across the room like two men on opposite banks of a river." }, // Dec 12 2026 (review) (Sunoo is on the table)
       { n: "Badly. Loudly. Sunoo came in early. Jaemin went flat on *always*. In the middle eight Sunoo started laughing and couldn't stop and Jaemin carried it alone, arms out, voice cracking, until Sunoo got his breath back; and they couldn't hold the last note, either of them, because they were laughing too hard, the way they hadn't been able to in July, the way the two on the mud never once had." },
       { n: "And the disco ball turned." },
       { n: "Nobody had fixed it. Nobody had touched it. It turned, slowly, once, twice, throwing its broken light over the three of them and the table and the sticky carpet and the rain on the screen, like snow; and Solar sat in the middle of the couch and laughed with them, and couldn't have said, if anyone had asked, which of the two of them she'd known first, or in which life, or whether it mattered at all." },
@@ -1240,7 +1240,7 @@
   afterMax: [
     { place: 'Kirijo Guesthouse · Kitchen', time: 'Early Morning', music: 'tender', scene: [
       { bg: 'kirijo-guesthouse-lobby' },
-      { n: "Five o'clock. The lamp over the counter, the kettle, the radio low. Sunoo in the green apron, cracking eggs. Jaemin asleep sitting up at the end of the counter with his cheek on his fist, the way he'd been every morning since January, his customer's stool, his name on the wall." },
+      { n: "Five o'clock. The lamp over the counter, the kettle, the radio low. Sunoo in the green apron, cracking eggs. Jaemin asleep sitting up at the end of the counter with his cheek on his fist, the way he'd been every morning since January, on his customer's stool." }, // Dec 12 2026 (review) (his name is on the wall only with the café flag)
       { s: 'sunoo', f: 'happy', t: "Morning! You're up. Sit. Eggs or toast or both. You don't have to say. I know. I always know now." },
       { n: "He put a plate in front of her. Then, while it cooled, he took the marker out of his apron pocket, uncapped it with his teeth, and on the wall behind the counter he wrote, very big, with a star: *SOLAR — REGULAR.*" },
       { ifFlag: 'eqx-js-five', then: [{ n: "Right under *JAEMIN — FIRST*. The same size. He checked it was the same size with his thumb." }] },

@@ -12,10 +12,10 @@
   // The year's dead, in the order they died. `lead` opens the roll; the last line is the same on every ending.
   const roll = lead => [
     { n: lead },
-    { n: "Mr. Hata, in the bed by the window. Mr. Tanabe, at his little table. Nozomi, at the long one. Three men on a bridge, whose names Mitsuru said out loud in December so that somebody had: Ishida, Kubo, Sakai. Mr. Edogawa, in the persimmon tree." },
+    { n: "Mr. Hata, in the bed by the window. Mr. Tanabe, at his little table. Nozomi, at the long one. Three men on a bridge, whose names Mitsuru said out loud in December so that somebody had: Ishida, Kubo, Sakai." }, // Dec 12 2026 (review) (order of death: Edogawa (12/9) moved after Shinjiro and Aigis)
     { ifFlag: 'dead.shinjiro', then: [{ n: "Shinjiro, on the steps, in October, with his coat open, asking whether she'd eaten." }] },
     { ifFlag: 'dead.aigis', then: [{ n: "Aigis, in the water, in November, with her hand still closed on someone else's coat." }] },
-    { n: "Theodore, on the velvet, who held a door." },
+    { n: "Mr. Edogawa, in the persimmon tree. Theodore, on the velvet, who held a door." }, // Dec 12 2026 (review) (order of death: Edogawa 12/9, then Theodore 12/21)
     { n: "Bunkichi, in his temple coat, in January, waiting for a boy to come home." },
     { ifFlag: 'eqx-iori-dead', then: [{ n: "Mr. Iori, shaved, his hair combed, three hundred and twenty days sober." }] },
     { ifFlag: 'dead.cherry', then: [{ n: "Cherry, in her apron, with one hand still shaped round a sleeve." }] },
