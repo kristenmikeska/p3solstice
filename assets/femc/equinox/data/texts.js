@@ -1224,7 +1224,7 @@
         { from: 'hanni', t: 'ur on tonight. 11:50' }, { from: 'hanni', t: "i'll be up anyway. i'm always up anyway. but ur ON" }
       ], reply: [{ t: "i've got it. sleep", link: 'hanni', notes: 3, then: [{ from: 'hanni', t: 'ok. ok. sleeping. 20 minutes' }] }, { t: 'sit with me then', link: 'hanni', notes: 2, then: [{ from: 'hanni', t: 'lounge. i have cocoa. i have TWO cocoas' }] }] },
       { id: 'eqa-sisters', from: '8/1', to: '8/24', thread: 'sisters', msgs: [
-        { from: 'hyein', t: 'hanni is ironing my school blouse in august' }, { from: 'hanni', t: 'it was creased' }, { from: 'hyein', t: "school is in TWO WEEKS" }
+        { from: 'hyein', t: 'hanni is ironing my school blouse in august' }, { from: 'hanni', t: 'it was creased' }, { from: 'hyein', t: "school isn't till SEPTEMBER" } // Dec 13 2026 (review) (window opens 8/1: school is a month off, not two weeks)
       ], reply: [{ t: 'iron mine too', link: 'hanni', notes: 2, then: [{ from: 'hanni', t: 'bring it down. already plugged in' }] }, { t: 'let her iron', link: 'hyein', notes: 2, then: [{ from: 'hyein', t: 'i am LETTING her. this family' }] }] },
       { id: 'eqa-sisters-2', from: '12/2', to: '12/16', thread: 'sisters', msgs: [
         { from: 'hanni', t: "hyein's asleep. first night she didn't wake up at 12" }, { from: 'hanni', t: "i'm not moving. i'm just going to sit here and watch it happen" }

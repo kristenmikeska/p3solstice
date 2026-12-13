@@ -175,7 +175,7 @@
       '12/31': { rank: 6, title: 'the last errand', place: 'Iwatodai Strip', time: 'Daytime', bg: 'iwatodai-strip-night', music: 'tender',
         ask: "I'm going to the Strip for the soba. Twenty-three portions. I need five more people and one of them should be you.", yes: 'yes. ill bring four', ok: "Two o'clock, at the door. Coats. Gloves. Six of us, or nobody goes.", sorry: 'cant today, im so sorry', no: "Understood. I'll take Yukari. She'll complain the entire way.",
         scene: [
-          { n: "They went in six, because that was the rule now, and the rule was Mitsuru's, and she kept it as if her own life were the one in the balance: Mitsuru at the front with a list, Solar beside her, Ken and Koromaru, and Junpei and Fuuka at the back carrying the empty bags." },
+          { n: "They went in six, because that was the rule now, and the rule was Mitsuru's, and she kept it as if her own life were the one in the balance: Mitsuru at the front with a list, Solar beside her, Ken and Koromaru, and Junpei, Fuuka and Yukari at the back carrying the empty bags." }, // Dec 13 2026 (review) (the old man counts six of them and a dog: five people were named)
           { n: "The Strip on the last afternoon of the year was half shut and half frantic. The noodle shop at the end had a queue out the door of people buying soba for the night, and the old man behind the counter was wrapping bundles in paper as fast as his hands would go, and Mitsuru stood in the queue with her list like a woman at a shareholders' meeting." },
           { s: 'mitsuru', f: 'neutral', t: "Toshikoshi soba. You eat it before midnight, so that the year's troubles are cut off with the noodles. It's a superstition. I've eaten it every year of my life." },
           { s: 'mitsuru', f: 'sad', t: "I'd like very much for it to work this once." },
@@ -467,7 +467,7 @@
         scene: [
           { n: "Seaside Park had filled with families for the holiday, picnic sheets under every tree, and Minji had found the one row of trees nobody was sitting under, along the path by the wall, and set up her camera on a little tripod facing not the trees but the ground." },
           { s: 'minji', f: 'neutral', t: "Leaf shadows. On the path. When the wind goes, they all move together. Like water. I've been filming it for a week. It's never the same twice." },
-          { s: 'minji', f: 'neutral', t: "In Syracuse the trees don't have leaves till May. I used to wait for this. I'd forgotten I used to wait for it." },
+          { s: 'minji', f: 'neutral', t: "In Syracuse the trees don't have leaves till the middle of May. I used to wait for this. I'd forgotten I used to wait for it." }, // Dec 13 2026 (review) (it is already May 4)
           { n: "She had her eye to the viewfinder. She didn't look up. She said *walk through it*, and Solar did, slowly, down the path through the moving shadows, and back, and Minji said *again*, and *slower*, and *don't look at me*, and *ok*, very softly, at the end." },
           { choose: [
             { t: "Let me film you.", notes: 3, then: [
@@ -745,13 +745,13 @@
                   hint: 'Winter break: most evenings at Hagakure’s long counter, steam on the windows.' },
     holidays: {
       '1/3': { rank: 4, slot: 'evening', title: 'tteokguk', place: 'Kirijo Guesthouse · Kitchen', time: 'Evening', bg: 'kirijo-guesthouse-night', music: 'tender',
-        ask: "jay's making tteokguk. you can't eat new year's without it. it's a rule. guesthouse kitchen. we're six with you", yes: 'coming. ill bring a coat', ok: "good. jungwon's walking you over. he insisted. he's already outside", sorry: "can't tonight. sorry", no: "ok. jay's putting yours in a box. he says it's not the same. it isn't",
+        ask: "jay's making tteokguk. you can't eat new year's without it. it's a rule. guesthouse kitchen. we're five with you", yes: 'coming. ill bring a coat', ok: "good. jungwon's walking you over. he insisted. he's already outside", sorry: "can't tonight. sorry", no: "ok. jay's putting yours in a box. he says it's not the same. it isn't", // Dec 13 2026 (review) (trio + Jungwon + Solar is five)
         scene: [
           { n: "The guesthouse kitchen was small and too bright and full of steam, and Jay was at the stove with a wooden spoon and an apron tied the way he tied it, and Niki was slicing rice cakes into thin ovals at the counter with enormous concentration, and Sunghoon was sitting on the counter watching both of them like a supervisor nobody had hired." },
           { s: 'jay', f: 'neutral', t: "Rice cake soup on the new year. You eat it, you're a year older. That's how it works at home. Both homes. It's the one thing that's the same in both." },
           { s: 'niki', f: 'happy', t: "So if you don't eat it you stay the same age forever. I'm not eating it. I'm staying this age forever." },
           { s: 'sunghoon', f: 'neutral', t: "He's eating it. He's had two." },
-          { n: "Jay ladled it out into six bowls, the broth clear and the egg ribboned through it and the seaweed on top, and Jungwon took his to the window and stood there with it, watching the street, the way he did now, and nobody said anything about that." },
+          { n: "Jay ladled it out into five bowls, the broth clear and the egg ribboned through it and the seaweed on top, and Jungwon took his to the window and stood there with it, watching the street, the way he did now, and nobody said anything about that." }, // Dec 13 2026 (review) (five at the table)
           { choose: [
             { t: "(Eat it. Ask for the recipe.)", notes: 3, then: [
               { s: 'jay', f: 'neutral', t: "...There isn't one. You just do what your mom did. I'll show you. Next year. Stand on the chair." },
@@ -759,7 +759,7 @@
             ] },
             { t: "Now we're all a year older. Together.", notes: 3, then: [
               { s: 'sunghoon', f: 'neutral', t: "...Together. Yeah. Write that down somewhere." },
-              { n: "Niki raised his bowl like a toast. They all did, even Jungwon at the window, six bowls of soup in a too-bright kitchen, and drank to it, and it was too hot, and Niki burned his tongue, and that was the new year." }
+              { n: "Niki raised his bowl like a toast. They all did, even Jungwon at the window, five bowls of soup in a too-bright kitchen, and drank to it, and it was too hot, and Niki burned his tongue, and that was the new year." } // Dec 13 2026 (review) (five at the table)
             ] }
           ] }
         ] }
@@ -1443,9 +1443,9 @@
         ])) ],
     [ N("They weren't singing. The screen was on the song list, cycling, and the two of them were lying on the long seats with their heads near each other and their feet at opposite ends, like a pair of parentheses, arguing gently about something with the lights off."),
       T('sunoo', 'neutral', "We're deciding the song. For the next time. It has to be the right one. It's taking a while."),
-      T('jaemin', 'neutral', "It's been taking a while since August. We have very high standards. Sit. Help. Or lie down. Lying down helps."),
+      T('jaemin', 'neutral', "It's been taking a while since we got here. We have very high standards. Sit. Help. Or lie down. Lying down helps."), // Dec 13 2026 (review) (hangout can play in July)
       C(O("(Lie down on the floor between the seats and help decide.)", 3, [
-          N("She lay on the floor between the seats with the carpet smelling of old soda and listened to them argue, and suggested songs, and had every one of them rejected with great affection, and at some point the argument stopped being about songs and became about the town where they'd met, both versions of it, and the cafés in each, and she just listened."),
+          N("She lay on the floor between the seats with the carpet smelling of old soda and listened to them argue, and suggested songs, and had every one of them rejected with great affection, and at some point the argument stopped being about songs and became about the two towns they'd come from, the ones that would never have let them meet, and the cafés in each, and she just listened."), // Dec 13 2026 (review) (they never met at home; they met here)
           T('jaemin', 'neutral', "...We'll pick it tomorrow. We always say that. Tomorrow."),
           T('sunoo', 'neutral', "Tomorrow's good. Tomorrow's still here.")
         ]),
@@ -1559,8 +1559,8 @@
     [ N("He was sitting on the floor of the arcade with his back against the side of the rhythm game, eating a convenience-store sandwich, still in his uniform, tie askew, and he lifted the sandwich at her in greeting like a man raising a glass."),
       T('jihoon', 'neutral', "Dinner. Gourmet. Sit. There's half. There's always half for you. I buy them in pairs out of habit, it's embarrassing."),
       C(O("(Sit on the floor next to him and eat the other half.)", 3, [
-          N("She sat on the sticky arcade floor and ate the other half, and they talked about Seoul, the real one and the other one, about a place near the school that sold fish cakes on sticks and whether it was still there in either, and he did the voice of the ajumma who'd run it, perfectly, and she laughed with her mouth full."),
-          T('jihoon', 'neutral', "...I miss it. Both of them. Is that weird? Missing a place twice?"),
+          N("She sat on the sticky arcade floor and ate the other half, and they talked about Seoul, about a place near the school that sold fish cakes on sticks and whether it was still there, and he did the voice of the ajumma who'd run it, perfectly, and she laughed with her mouth full."), // Dec 13 2026 (review) (Jihoon carries one life)
+          T('jihoon', 'neutral', "...I miss it. Is that weird? Missing the same place two years running?"), // Dec 13 2026 (review) (Jihoon carries one life: one Seoul)
           { ifRoute: 'romance', then: [N("He bumped his shoulder against hers and left it there, which in Jihoon's language was a full paragraph.")] }
         ]),
         O("You should eat real food.", 2, [
@@ -1683,8 +1683,8 @@
           T('kazuha', 'neutral', "It's nice not to stand alone. My feet like company. They forget where they are otherwise.")
         ]),
         O("What are you standing for?", 2, [
-          T('kazuha', 'neutral', "So my body remembers it's mine. In one of me I stand like this every day. In one of me I don't. If I stand like this here, I'm both, and I know it."),
-          T('kazuha', 'happy', "That's very deep for a Tuesday. Let's get a drink from the machine. I've been standing for an hour. I'm thirsty in both lives.")
+          T('kazuha', 'neutral', "So my body remembers it's mine. In one of me I stand like this every day. In the others I don't. If I stand like this here, I'm all of them, and I know it."), // Dec 13 2026 (review) (LE SSERAFIM carry three lives)
+          T('kazuha', 'happy', "That's very deep for an afternoon. Let's get a drink from the machine. I've been standing for an hour. I'm thirsty in all three lives.") // Dec 13 2026 (review) (three lives; her break days aren't only Tuesdays)
         ])) ]
   ]);
 
@@ -1777,7 +1777,7 @@
       T('kim-dad', 'neutral', "This one's about the founding. Seven hundred years. I've copied it twice. I keep thinking I got a stroke wrong. I never do. I like checking."),
       MOM([T('kim-mom', 'neutral', "He's going to copy every sign in this town before we leave. I've stopped arguing. Solar. Tell him it's dark and his eyes are bad.")]),
       C(O("(Hold your phone up so he has light.)", 3, [
-          N("She held up her phone and its little light, and he copied the rest of the sign by it, slowly, and at the end he read the whole thing back to her, the founding, the river, the priest who'd planted the camphor tree, and she realized she'd never once in either life heard her father read anything aloud just because he liked it."),
+          N("She held up her phone and its little light, and he copied the rest of the sign by it, slowly, and at the end he read the whole thing back to her, the founding, the river, the priest who'd planted the camphor tree, and she realized she'd never once heard her father read anything aloud just because he liked it."), // Dec 13 2026 (review) (Mr. Kim is her father in one life only)
           T('kim-dad', 'neutral', "...Thank you. That's three hundred and something signs. I'll show you the book someday. It's very boring. It's the best thing I own.")
         ]),
         O("Why every sign?", 2, [
