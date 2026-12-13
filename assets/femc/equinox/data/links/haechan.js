@@ -941,7 +941,7 @@
         ] }
       ] },
 
-      { n: "The dryer turned. The bulb buzzed. Outside the little black window in the back door the yard light was on, as it was every night now, Mitsuru's order, so that there would be no dark directly outside any door in the building. He sat up. He took his head off her shoulder, and his hand out of hers, and rubbed his face with both palms, hard, and sat with his elbows on his knees, the way he sat when he was coming to the edge of a thing." },
+      { n: "The dryer turned. The bulb buzzed. Outside the little black window in the back door the yard light was on, as it was every night now, Mitsuru's order, so that there would be no dark directly outside any door in the building. He sat up. He rubbed his face with both palms, hard, and sat with his elbows on his knees, the way he sat when he was coming to the edge of a thing." }, // Dec 13 2026 (review) (head on her shoulder / hand in hers were single branches)
       { s: 'haechan', f: 'neutral', t: "I've got to tell you something. I should have told you in April. On the roof. You asked me who." },
       { s: 'solar', f: 'serious', t: "Your door." },
       { s: 'haechan', f: 'serious', t: "My door. The night of the knock. Everybody's door said something. Ken's said his mom. Hyein's said hers. Yours said all three of yours at once. Mine wasn't a mom. I said it was someone I know." },
@@ -1543,7 +1543,7 @@
             { n: "The dryer stopped. The room was a room." },
             { s: 'chenle', f: 'happy', t: "...Gone. Okay. Okay, it's gone. It's so quiet. Haechan-ge, it's *so quiet*, you can hear the snow up there." },
             { flag: 'eqx-hc-floor-emptied' },
-            { n: "Haechan didn't say anything. He sat on the floor with her hand in his and looked at the little heap of flour on the dryer for a long time, as if it might get up again. Then he leaned over sideways until his head was on her shoulder, the whole weight of it, which he had never once done, and stayed there till Akihiko pulled twice, then three times, and they went up." },
+            { n: "Haechan didn't say anything. He sat on the floor with her hand in his and looked at the little heap of flour on the dryer for a long time, as if it might get up again. Then he leaned over sideways until his head was on her shoulder, the whole weight of it, and stayed there till Akihiko pulled twice, then three times, and they went up." }, // Dec 13 2026 (review) (he has done it in ranks 6 and 8)
             { dark: false },
             { place: 'Iwatodai Dorm · Laundry Room', time: 'Late Night', bg: 'iwatodaidorm-laundryroom-night', music: 'night', soft: true }
           ] },
@@ -1605,7 +1605,7 @@
         ] }
       ] },
       { ifFlag: 'dead.cherry', then: [
-        { n: "Jihoon hadn't come out of the guesthouse since the twentieth. Jungwon went over every morning with rice and came back with the rice. Haechan said it once, to the floor, *I had the row next to hers*, and nothing else." }
+        { n: "Jihoon hadn't come out of his room at the guesthouse since the twentieth. Jungwon went up every morning with rice and came back down with the rice. Haechan said it once, to the floor, *I had the row next to hers*, and nothing else." } // Dec 13 2026 (review) (Jungwon lives at the guesthouse too)
       ] },
       { n: "The dryer turned. It was nearly two. Upstairs the house had the stillness it had had since the twenty-first, the stillness of a building where half the people in it had their hands wrapped and couldn't hold a cup, and were being given tea by the other half, and nobody minded." },
       { s: 'haechan', f: 'neutral', t: "I can't play. Not for a couple of weeks. Can't hold anything." },

@@ -81,7 +81,7 @@
       T('neutral', "...Interesting."),
       HOT([
         { choose: [
-          O("(\"Is it? Come and get it, then.\")", 3, [
+          O("Is it? Come and get it, then.", 3, [ // Dec 13 2026 (review) (spoken option: plain text, no parentheses or quotes)
             N("He got down. He took his time. He came across the little room and took the two drawstrings at her collar, one in each hand, and pulled them, very gently, so she had to come forward a step, and then another, until she was standing right up against him with the hood drawn half shut round her face."),
             T('smirk', "That's mine."),
             S('flustered', "Prove it."),

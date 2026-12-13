@@ -1047,7 +1047,7 @@
         ] }
       ] },
       { n: "They went up to the third floor in their socks, carrying their shoes. The dorm was asleep. The radiators ticked. At the top of the stairs Koromaru lifted his head off his paws on the landing, looked at the parcels, decided they were all right, and put it down again." },
-      { n: "The mothers' rooms. Three doors. Aigis had put the census numbers on a strip of tape beside each frame, in pencil, for the night shift, so whoever was up would know: the numbers were low and even, all three. Asleep. Properly asleep. For once." },
+      { n: "The mothers' rooms. Three doors. Fuuka had put the census numbers on a strip of tape beside each frame, in pencil, for the night shift, so whoever was up would know: the numbers were low and even, all three. Asleep. Properly asleep. For once." }, // Dec 13 2026 (review) (Aigis can be gone before the mothers come home)
       { ifFlag: 'dead.aigis', then: [
         { n: "There were no numbers. There hadn't been since November. Somebody had peeled the tape off and left the pale strips where it had been, and Hyein looked at the three bare strips beside the three doors and stood a moment longer than she needed to before she touched the first handle." }
       ] },

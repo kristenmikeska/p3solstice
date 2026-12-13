@@ -1131,7 +1131,7 @@
         { n: "She sat on the crate in the doorway to the back, the customer's crate now, with the bag on her knee, and didn't open it. She looked at the plaza through the glass." },
         { s: 'cherry', f: 'sad', t: "On the twentieth. I was on the door. At the guesthouse. I always am. I counted them out at four. I didn't know I was doing it. I was half asleep on the stairs and I heard the front door, and I counted, out of habit, one, two, and went back to sleep." },
         { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.mark'], min: 1 }, then: [
-          { s: 'cherry', f: 'sad', t: "Some of the people I counted out that night didn't come back in. I've got their rows on the wall. I don't know what to put in their boxes. I've put a line. Like you did for Shinjiro. A straight one. I keep going over it." }
+          { s: 'cherry', f: 'sad', t: "Some of the people I counted out that night didn't come back in. I've got their rows on the wall. I don't know what to put in their boxes. I've put a line. A straight one. I keep going over it." } // Dec 13 2026 (review) (assumed dead.shinjiro and one rank-7 choice)
         ], else: [
           { s: 'cherry', f: 'neutral', t: "Everybody I counted out came back in. All of them. I ticked every one. I've never been so glad of a tick in my life." }
         ] },

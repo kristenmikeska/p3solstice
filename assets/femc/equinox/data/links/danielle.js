@@ -197,7 +197,7 @@
       ] },
       { choose: [
         { t: "Show me the list.", notes: 3, flag: 'eqx-danielle-list', then: [
-          { n: "Danielle looked at her for a long moment. Then she opened her notes app and turned the screen. Dates down the side, from the night she came. Times. Names where she had them, descriptions where she didn't: *pier guy, hat. pier guy, cane. the girls. HJ + KZ + SK + EC. mark (coat). tin (junpei + hyein). round boy.* Every row. Every night. A ledger." },
+          { n: "Danielle looked at her for a long moment. Then she opened her notes app and turned the screen. Dates down the side, from the night she came. Times. Names where she had them, descriptions where she didn't: *pier guy, hat. pier guy, cane. the girls. CW + KZ + SK + EC. mark (coat). tin (junpei + hyein). round boy.* Every row. Every night. A ledger." }, // Dec 13 2026 (review) (initials: the four at the boarding house are Chaewon, Kazuha, Sakura, Eunchae)
           { s: 'danielle', f: 'neutral', t: "You can look. You can't have it. Nobody gets my lists." },
           { n: "Solar read down the column of *round boy*, *round boy*, *round boy*, and the ink of the screen was cold and blue and very neat, and she couldn't have said why it made the back of her neck go tight, a long column of the same two words like a row of the same stitch." }
         ] },
@@ -1063,7 +1063,7 @@
           { s: 'danielle', f: 'neutral', t: "While it's light. Yes. You've learned things this year." }
         ] },
         { t: "There were teeth in the flour, Danielle.", notes: 2, then: [
-          { s: 'danielle', f: 'neutral', t: "I know. Aigis told the whole guesthouse at breakfast. She said it the way you'd say the milk's off. Jaemin didn't eat for two days." },
+          { s: 'danielle', f: 'neutral', t: "I know. Jungwon told the whole guesthouse at breakfast. He said it the way you'd say the milk's off. Jaemin didn't eat for two days." }, // Dec 13 2026 (review) (Aigis can be gone by 1/13 and lives at the dorm)
           { s: 'danielle', f: 'neutral', t: "...I still want to go in. That's exactly why I want to go in. I want to see the room where it happened with nobody in it. It's a thing I do. Ask anyone in Syracuse." }
         ] },
         { t: "(Get down off the rail and hold out your hand.)", notes: 3, then: [

@@ -259,7 +259,7 @@
     { s: 'solar', f: 'neutral', t: "I came to wash my hands." },
     { s: 'cherry', f: 'neutral', t: "You came in here with your left wing lower than your right. It's been lower since homeroom. I saw you in the corridor and I've been suffering. Up." },
     { n: "Solar got up on the counter. The girls along the wall watched with enormous interest; one of them, the tall one, whispered something to the next one, and Solar caught the word *exchange* and then the word *pin*. Cherry tipped Solar's chin up with one cold finger." },
-    { n: "Up close she smelled of butter and flour and something sharp and green, like the soap at the back of a bakery. She'd been at Wild-Duck until ten the night before; Solar knew because Jihoon had said so at the guesthouse on Sunday, in the tone of a boy who'd been sent to fetch her and been made to fold boxes. Under the concealer there was a faint bruise of tiredness on each side of her nose. She'd done her own eyes perfectly." },
+    { n: "Up close she smelled of butter and flour and something sharp and green, like the soap at the back of a bakery. She'd been at Wild-Duck until ten the night before; Solar knew because Jihoon had said so at the shoe lockers that morning, in the tone of a boy who'd been sent to fetch her and been made to fold boxes. Under the concealer there was a faint bruise of tiredness on each side of her nose. She'd done her own eyes perfectly." }, // Dec 13 2026 (review) (6/17 is a Thursday; Sunday came before 'the night before')
     { s: 'cherry', f: 'neutral', t: "{.Shut them..}" },
     { n: "Solar shut them. The pencil was cold, and then it wasn't. Cherry worked slowly on the left side, the low one, rubbing a line away with the side of her little finger and starting again." },
     { s: 'cherry', f: 'neutral', t: "They keep asking me where I'm from. Not the teachers. The girls. They ask where I'm from, and I say Seoul, and then they ask which school, and I say Hanlim, and they nod like they know it. And they don't know it. Nobody here's ever heard of it. And then they don't ask anything else." },
@@ -1072,21 +1072,21 @@
     { n: "Hanni, writing. Always writing. A notebook with a name on every page." },
     { s: 'minji', f: 'neutral', t: "I watched it. The hall. From April." },
     { n: "She said it from the chair, with the camera still up, in the middle of 3-F eating its lunch, very quietly, in Korean, so that only the exchange students would understand." },
-    { s: 'minji', f: 'neutral', t: "Twenty-two minutes. Last night. All of it. And then the May one, straight after. Thirty-one minutes. Fuuka's sausages. The clock. Toast." },
+    { s: 'minji', f: 'neutral', t: "Twenty-two minutes. Last night. All of it. And then the May one, straight after. Thirty-one minutes. Fuuka's sausages. The clock." }, // Dec 13 2026 (review) (the toast was one May choice; the next line covers it)
     { ifFlag: 'eqx-sd-reel-filmed', then: [
       { s: 'minji', f: 'happy', t: "*Toast. Akihiko burned it.* I watched that one fifty times, like I said. I'm not joking. I counted." }
     ] },
     { s: 'minji', f: 'neutral', t: "It worked. That's what I wanted to tell you. The before and the after. It worked. I could watch the hall because I knew what was on the other side of it." },
     { s: 'minji', f: 'neutral', t: "So I need another after. For everything since. For the bridge and the field and the rope. I need thirty-one minutes of 3-F eating lunch in February so that when I'm home and I scroll past all that, there's this." },
     { choose: [
-      { t: "Film me. Same as May.", flag: 'eqx-sd-last-reel-filmed', then: [
+      { t: "Film me.", flag: 'eqx-sd-last-reel-filmed', then: [ // Dec 13 2026 (review) (she was filmed in May on one choice only)
         { n: "The lens came round. Solar was in the little screen, at her desk by the window, with the white February behind her and her rice half eaten, the way she'd been in May, and not the way at all." },
         { s: 'minji', f: 'neutral', t: "Say something. Anything. What you had for breakfast." },
         { s: 'solar', f: 'neutral', t: "Toast. Akihiko didn't burn it." },
         { n: "Minji didn't laugh. She held the camera on her for a long time, longer than she'd held it on anyone, the little red light steady, and then she said, very softly, *perfect*, and her voice cracked in the middle of it, and she didn't stop recording." }
       ] },
       { t: "(Hold the chair.)", then: [
-        { n: "She got up and put her hand on the back of the chair and held it, the way she had in May. Minji felt it go still under her. She didn't look down. She said *thanks* to the viewfinder, and filmed the clock for a full minute, the second hand going round, seven school days, while Solar held the chair and 3-F ate lunch around them." }
+        { n: "She got up and put her hand on the back of the chair and held it. Minji felt it go still under her. She didn't look down. She said *thanks* to the viewfinder, and filmed the clock for a full minute, the second hand going round, seven school days, while Solar held the chair and 3-F ate lunch around them." } // Dec 13 2026 (review) (she held the chair in May on one choice only)
       ] },
       { t: "Turn it round. Film yourself.", then: [
         { n: "Minji went still. Then, slowly, she turned the camera round and held it out at arm's length, and her own face was in the little screen, standing on a chair in a classroom in a uniform with a pin on it, in a town she'd come to by holding on." },

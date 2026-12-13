@@ -150,7 +150,7 @@
       { choose: [
         { t: "You were always the only one who could hear, weren't you.", notes: 3, then: [
           { n: "Fuuka didn't answer for a moment. She looked down at her own hands on the desk, the left over the right, and turned her headphones slowly round and round on her neck." },
-          { s: 'fuuka', f: 'neutral', t: "Two years. Two whole years of being the only one listening. In the dark. Everybody running and me sitting here with the whole town in my ears, saying *left*, saying *watch out*, saying *it's behind you*. And knowing if I said it wrong..." },
+          { s: 'fuuka', f: 'neutral', t: "A year. A whole year of being the only one listening. In the dark. Everybody running and me sitting here with the whole town in my ears, saying *left*, saying *watch out*, saying *it's behind you*. And knowing if I said it wrong..." }, // Dec 13 2026 (review) (Fuuka has navigated since last June: one year, not two)
           { s: 'fuuka', f: 'happy', t: "And now there's someone else in the room. In the next room. Saying *left* with me." },
           { n: "Chenle had gone very still in his chair. He didn't look at her. He looked at the map, at a corner of it, with great concentration, and pushed his glasses up, which were on his head." }
         ] },
@@ -187,8 +187,8 @@
       { s: 'chenle', f: 'neutral', t: "In the red. We were listening together. For practice. Not for anyone. Just the whole town. All the coffins. Everybody's heart going in the boxes, really slow, like a server with nobody on it." },
       { s: 'chenle', f: 'serious', t: "And something moved. Down south. Low. By the water. Something big, moving, going along a street. Fast and then slow and then stopped." },
       { s: 'chenle', f: 'serious', t: "No heartbeat. Nothing. Something moving in the red with no heartbeat at all. For about four seconds. Then it was gone, like it went inside something." },
-      { s: 'fuuka', f: 'sad', t: "And I didn't hear it. I was listening to the same street. I didn't hear anything. I've heard everything in this town for two years, every cat, every coffin. And he heard it and I didn't." },
-      { n: "She said it very quietly. Her hands were in her lap, holding each other. Solar had seen Fuuka afraid of a great many things over two years. Shadows, the dark, the sound of her own voice saying a wrong turn. She'd never seen her afraid of not hearing something." },
+      { s: 'fuuka', f: 'sad', t: "And I didn't hear it. I was listening to the same street. I didn't hear anything. I've heard everything in this town for a year, every cat, every coffin. And he heard it and I didn't." }, // Dec 13 2026 (review) (one year, not two)
+      { n: "She said it very quietly. Her hands were in her lap, holding each other. Solar had seen Fuuka afraid of a great many things since last June. Shadows, the dark, the sound of her own voice saying a wrong turn. She'd never seen her afraid of not hearing something." }, // Dec 13 2026 (review) (Solar has known her since last year, not two years)
       { choose: [
         { t: "Lag. Maybe it's lag.", notes: 2, then: [
           { s: 'chenle', f: 'neutral', t: "That's what I said. I said it's lag. I'm on a worse connection, I pick up junk." },
@@ -266,7 +266,7 @@
       { choose: [
         { t: "Fuuka. Being confirmed isn't the same as being replaced.", notes: 3, then: [
           { n: "Fuuka stopped turning the headphones. She looked at Solar, and then at the desk, and then, very quickly, at Chenle, who was looking hard at the pier." },
-          { s: 'fuuka', f: 'sad', t: "...I know. I know that. I know it in my head. It's just. For two years if I was wrong somebody got hurt. And now if I'm wrong he catches it. And I keep waiting to feel relieved." },
+          { s: 'fuuka', f: 'sad', t: "...I know. I know that. I know it in my head. It's just. For a year if I was wrong somebody got hurt. And now if I'm wrong he catches it. And I keep waiting to feel relieved." }, // Dec 13 2026 (review) (she has navigated since last June)
           { s: 'fuuka', f: 'neutral', t: "And I do. I do feel relieved. And then underneath it there's this other thing, like, *oh. You're not the only one any more. So what are you.*" },
           { s: 'chenle', f: 'neutral', t: "You're the one who's right. I literally just said." }
         ] },
@@ -641,7 +641,7 @@
       { s: 'chenle', f: 'neutral', t: "...I asked her this morning. Mitsuru-senpai. Myself. She said yes if you take me. And one more. And I come straight back up." },
       { n: "Fuuka's hands were together in her lap. Left over right. She was looking at the two chairs, not at either of them." },
       { s: 'fuuka', f: 'neutral', t: "And I navigate. On my own. For the first time since July." },
-      { s: 'fuuka', f: 'neutral', t: "...That's fine. That's completely fine. I did it for two years. I'm just out of practice at being the only one. Sorry. I'm fine." },
+      { s: 'fuuka', f: 'neutral', t: "...That's fine. That's completely fine. I did it for a year. I'm just out of practice at being the only one. Sorry. I'm fine." }, // Dec 13 2026 (review) (alone from last June to this July)
       { choose: [
         { t: "Fuuka. You can say you're scared.", notes: 3, then: [
           { s: 'fuuka', f: 'sad', t: "...I'm scared. I'm scared I'll call it wrong and there won't be anybody to say *confirm*. And I'm scared he'll go through that door and like it." },
@@ -763,7 +763,7 @@
         { n: "Fuuka had been making omurice for the mothers. Every other night since Culture Day, on her own, off Shinjiro's index card, and every one had come out, nearly, a little torn at one corner. She carried them up the stairs on a tray in both hands and came back down with the plates and didn't say anything, and her face said it for her." }
       ] },
       { ifFlag: 'dead.aigis', then: [
-        { n: "There was one sound Fuuka listened for now that she'd never been able to hear. Aigis had never had a heartbeat for her to count; she'd counted her in, every night for two years, by her footsteps on the fourth-floor landing, the particular weight of them, metal in a girl's shoes. She still stopped on the landing at night. She still waited for the footsteps. Yukari had found her there at three, standing, listening to a hall with nobody in it." }
+        { n: "There was one sound Fuuka listened for now that she'd never been able to hear. Aigis had never had a heartbeat for her to count; she'd counted her in, every night for over a year, by her footsteps on the fourth-floor landing, the particular weight of them, metal in a girl's shoes. She still stopped on the landing at night. She still waited for the footsteps. Yukari had found her there at three, standing, listening to a hall with nobody in it." } // Dec 13 2026 (review) (Aigis came last summer)
       ] },
       { ifEvent: 'eqx-persimmon', then: [
         { n: "On the town sheet, in the garden of the house by the river, under the tree Chenle had drawn there in July, somebody had shaded the ground grey since Thursday. A small circle. The pencil had gone round and round it." }

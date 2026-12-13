@@ -1668,7 +1668,7 @@
         { n: "It was early still. The last of the light came in white through the curtain and lay on everything and there was nowhere to hide in it and neither of them tried, and his hands were open on her and then they weren't, and he said her name the way he said split times, like it was the only true number, and then he stopped saying anything, and outside in the hall somebody went past with a laundry basket and neither of them heard." },
         { n: "Afterward, with her head on his chest and strips of tape stuck to both their backs, he said that he was going to tell her what he'd ticked on the form. Then he didn't. He said, no, that's mine, I'm keeping it, and laughed again, and kissed her hair, and she'd never been so glad not to know something." }
       ], else: [
-        { n: "They sat on the floor of his room with the bare wall over them and ate the rice Shinjiro had sent up, or Ken, or somebody, and he said the wall looked bigger, and she said it was the same wall, and he said that was exactly what was frightening about it." }
+        { n: "They sat on the floor of his room with the bare wall over them and ate the rice somebody had sent up, Ken probably, and he said the wall looked bigger, and she said it was the same wall, and he said that was exactly what was frightening about it." } // Dec 13 2026 (review) (Shinjiro can be gone by 2/25)
       ] }
     ] },
 

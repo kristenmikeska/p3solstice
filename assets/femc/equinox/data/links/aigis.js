@@ -90,7 +90,7 @@
       { choose: [
         { t: "Thank you for counting.", notes: 3, then: [
           { s: 'aigis', f: 'neutral', t: "It is not a burden. It is a very good number. I like saying it." },
-          { s: 'aigis', f: 'happy', t: "Eleven. Twelve. Six. One. I say it twice, at the beginning and the end. It is the first thing I have ever said twice on purpose." }
+          { s: 'aigis', f: 'happy', t: "Eleven. Twelve. And the ones beyond my range. I say it twice, at the beginning and the end. It is the first thing I have ever said twice on purpose." } // Dec 13 2026 (review) (the guesthouse figure is five after 4/28; this line plays on both paths)
         ] },
         { t: "Do you count mine?", notes: 3, then: [
           { s: 'aigis', f: 'neutral', t: "Yours first." },

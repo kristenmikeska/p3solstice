@@ -89,7 +89,7 @@
       ] },
       { choose: [
         { t: "(Just listen.)", notes: 2, then: [{ n: "She listened. The trains came and went under them. Nobody asked anybody anything." }] },
-        { t: "(Tell her about your day.)", notes: 3, then: [{ n: "She told her about her day. Small things. A test, a bad lunch, Junpei's newest theory. The music went on under it, and in the right places it laughed." }] },
+        { t: "(Tell her about your day.)", notes: 3, then: [{ n: "She told her about her day. Small things. A test, a bad lunch, the newest theory going round the dorm. The music went on under it, and in the right places it laughed." }] }, // Dec 13 2026 (review) (repeatable all year; Junpei can be gone)
         { t: "(Hum along, badly.)", notes: 1, then: [{ n: "She hummed. She was flat. The viola stopped, and started again a semitone down, to meet her." }] }
       ] }
     ],

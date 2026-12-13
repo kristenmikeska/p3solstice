@@ -1267,7 +1267,7 @@
       { s: 'solji-runners', f: 'sad', t: "I'm going to forget it. That's the thing. I'm going to forget you came down a hole in the ground and got me. I'm going to wake up and make coffee and look out the window at the snow and not know my daughter carried me." },
       { s: 'solji-runners', f: 'serious', t: "I told her I'd like to keep it. The seams. If that's the price of keeping the rest. She said it isn't a price. She said that's just what doors do." },
       { s: 'jaesang-runners', f: 'neutral', t: "I'm going to hold her hand. That's what I'm taking. I've decided. She let go of it on a bridge in September and said yes to a voice. I'm going to be holding it when we go through, and I'm not letting go if the whole door says please." },
-      { s: 'solji-runners', f: 'happy', t: "He's been practicing. On the stairs. He holds my hand on every step and Junpei counts them." },
+      { s: 'solji-runners', f: 'happy', t: "He's been practicing. On the stairs. He holds my hand on every step and Hanni counts them." }, // Dec 13 2026 (review) (Junpei can be gone by 2/20)
       { ifFlag: 'dead.junpei', then: [
         { n: "She heard herself say it and stopped. Her face went still. She looked down at her husband's hand on hers, and turned her own over under it, and held on." },
         { s: 'solji-runners', f: 'sad', t: "...Ken counts them now. He counts them the same. He does it in exactly the same voice. I think he's doing it on purpose. I haven't told him I know." }
