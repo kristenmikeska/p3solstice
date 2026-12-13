@@ -2310,6 +2310,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 600
  },
+ "eqx-returned-ken": {
+  "h": 542,
+  "poses": {
+   "frames": [
+    "eqx-returned-ken-pose-0",
+    "eqx-returned-ken-pose-1",
+    "eqx-returned-ken-pose-2",
+    "eqx-returned-ken-pose-3",
+    "eqx-returned-ken-pose-4",
+    "eqx-returned-ken-pose-5"
+   ],
+   "scale": 1.0905,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 618
+ },
  "eqx-returned-koromaru": {
   "h": 564,
   "poses": {

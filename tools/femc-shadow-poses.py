@@ -444,8 +444,8 @@ for _n in 'solar haechan jungwon minji akihiko hanni hyein jihoon junpei mitsuru
 # Kat's second drop (Nov 24) came with mixed names; sources keep them, slugs follow the rule.
 for _src,_n in (('eq-aigis-reflection.png','aigis'),('eq-koromaru-reflection.png','koromaru'),('eq-reflection-ken.png','ken'),('eq-shinjiro-reflection.png','shinjiro')):
  ALPHA_GRIDS[_src]={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
-# Batch 186 (Nov 24): the other fourteen returned sheets, saved loose at the top of Equinox/ (find() looks there; sources not moved). Ken has none.
-for _n in 'solar aigis akihiko haechan hanni hyein jihoon jungwon junpei koromaru minji mitsuru shinjiro yukari yunjin'.split():
+# Batch 186 (Nov 24): the other fourteen returned sheets, saved loose at the top of Equinox/ (find() looks there; sources not moved). Ken's came Dec 13 (batch 244).
+for _n in 'solar aigis akihiko haechan hanni hyein jihoon jungwon junpei koromaru minji mitsuru shinjiro yukari yunjin ken'.split():
  ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Jihoon's returned idle fades at the waist: a lower solid cut keeps his legs in the body so the baseline sits at his feet.
 ALPHA_GRIDS['eq-returned-jihoon.png']['solid']=0.2
