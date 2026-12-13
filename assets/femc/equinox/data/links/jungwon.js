@@ -188,7 +188,7 @@
       { bg: 'gekkoukan-student-council' },
       { n: "The meeting had ended at four. She knew because she'd passed the nervous second-year president on the stairs, hugging a binder to his chest and looking as if he'd survived something, and he'd bowed to her very fast and said *Yang-senpai is still inside, he's doing the minutes*, in the tone of somebody reporting a natural disaster that had been politely contained." },
       { n: "He wasn't doing the minutes. The council's minutes book was shut on the end of the table, squared to the edge, with the pen laid across it. He was sitting at the far end with his blazer still on and buttoned and the black diary open in front of him, writing, in the small upright hand she knew from two lives, and he'd filled the page and turned it and was filling the next one, and there were a lot of pages before it that had the same hand all the way to the margins." },
-      { n: "He looked up when she came in. He'd been waiting; she could see it in how fast his face arranged itself. It arranged itself very well. It always had. But there was something under his eyes that hadn't been there on the thirteenth, gray and fine, like pencil that had been rubbed out." },
+      { n: "He looked up when she came in. He'd been waiting; she could see it in how fast his face arranged itself. It arranged itself very well. It always had. But there was something under his eyes that hadn't been there last time, gray and fine, like pencil that had been rubbed out." }, // Dec 13 2026 (review) (rank 1 can play any day from 4/13)
       { s: 'jungwon', f: 'neutral', t: "You're early. I'm nearly done. Sit. Please." },
       { choose: [
         { t: "(Sit beside him, not across.)", notes: 3, then: [
@@ -310,7 +310,7 @@
       { s: 'jungwon', f: 'flustered', t: "...That was forty minutes. I'll put it in the minutes." },
       { s: 'solar', f: 'happy', t: "Which minutes?" },
       { s: 'jungwon', f: 'happy', t: "The good ones. I'm starting a second book." },
-      { n: "On the way out, at the gate, he didn't look at the well. He walked on the side of her nearest it, between her and it, the whole way across the courtyard, the way he had a week ago. But at the gate he stopped, and took out the diary, and wrote the time, and under it, in smaller letters, she saw before he shut it, *slept*." }
+      { n: "On the way out, at the gate, he didn't look at the well. He walked on the side of her nearest it, between her and it, the whole way across the courtyard, the way he had the last time. But at the gate he stopped, and took out the diary, and wrote the time, and under it, in smaller letters, she saw before he shut it, *slept*." } // Dec 13 2026 (review) (rank 1 can play weeks before rank 2)
     ] },
     { after: '6/7', title: '3: one line', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
       { bg: 'gekkoukan-student-council' },
@@ -598,7 +598,7 @@
       { n: "He picked up the end of the right-hand strip, the sharp hand, and turned it so she could see. She could read it. That was the thing. She could read all of it, the house on the hill in his writing, the gate, the camellias, the pond, the long table, the order people came down the stairs in the morning, and she knew every line was right, because she'd been there." },
       { cg: null },
       { ifEvent: 'eqx-incheon', then: [
-        { s: 'jungwon', f: 'sad', t: "In the gondola I said I didn't feel terrible. On the hill where the house wasn't. Do you remember? I said that was the problem." },
+        { s: 'jungwon', f: 'sad', t: "In Incheon I kept waiting to feel terrible. On the wheel. On the hill where the house wasn't. I didn't. That was the problem." }, // Dec 13 2026 (review) (she rode the wheel with him on one choice only)
         { s: 'jungwon', f: 'neutral', t: "I came back and I thought, if I don't feel terrible about losing it, maybe it's because I'm losing it. Maybe that's what it feels like. Not like a wound. Like a room you stop going into." }
       ] },
       { ifChoice: { 'asks.jungwon': 'yes' }, then: [
@@ -616,7 +616,7 @@
           { n: "Both strips ran the length of the room. The right one, the sharp hand, the house, was whole. The left one, Hanlim, had one gap in it, halfway down, where a line had been written and rubbed out and written again so many times the paper had gone thin; and the line he'd finally written there was in a third hand, slower than either, careful, the hand of somebody copying out a word in a language they were still learning." },
           { s: 'jungwon', f: 'neutral', t: "The plant by the balcony door. In the flat. I lost the name of it for a night. Last Tuesday. I lay here and couldn't get it back, and I was so frightened I didn't sleep." },
           { s: 'jungwon', f: 'neutral', t: "Then at five in the morning I got it. I didn't remember it. I went and got it. Like going down into a cellar for something. It's mine, I decided. I'm keeping it. It's on the list now in the hand I had to use to get it back." },
-          { s: 'jungwon', f: 'serious', t: "Nobody else is going to keep it for me. That's what you meant, in June. I didn't like it. I'm starting to understand it." }
+          { s: 'jungwon', f: 'serious', t: "Nobody else is going to keep it for me. That's what you meant, about the form. I didn't like it. I'm starting to understand it." } // Dec 13 2026 (review) (rank 3 can be played in July)
         ] }
       ] },
       { choose: [
@@ -696,7 +696,7 @@
       { choose: [
         { t: "(Go back down the hall with him. Into Room 4. Shut the door.)", notes: 3, flag: 'eqx-jw-room-four', then: [
           { n: "They went back down the hall with the doors all open on either side and other people's lamps on and other people's radios going, past Jihoon's door, a hand's width open, the music on and the room dark, and she didn't look in, and Jungwon didn't either, and both of them knew exactly which door it was." },
-          { n: "Room 4. He shut the door behind them and stood with his back to it, the way he had in the council room in June, and then, unlike in June, there was nobody to come back for an umbrella, and he seemed to understand that all at once, and laughed under his breath, and stepped over Hanlim and over the house on the hill to get to her." },
+          { n: "Room 4. He shut the door behind them and stood with his back to it, and then, all at once, he seemed to understand that nobody was going to come back for an umbrella tonight, and laughed under his breath, and stepped over Hanlim and over the house on the hill to get to her." }, // Dec 13 2026 (review) (the June lock was one rank-3 choice)
           { n: "The window was open. The lists on the floor lifted at the corners in the night air. He kissed her standing in the middle of the room between the two strips of paper, and then not standing, on the narrow guesthouse bed with its one dent in the pillow, the springs complaining, her hands under his T-shirt on the long warm line of his back and his mouth at her throat saying her name, the Korean way and then the Japanese way and then the way nobody else said it, in either of his lives, which was just a breath." },
           { n: "The light went off. It might have been either of them. Down the hall Jihoon's music stopped, and after a moment, very quietly, it started again, a little louder." },
           { place: 'Kirijo Guesthouse · Room 4', time: 'Early Morning', bg: 'kirijo-guesthouse-night', soft: true },
@@ -880,7 +880,7 @@
       { s: 'jungwon', f: 'neutral', t: "You came. Good afternoon. Shut the door, please. Not because of anything. It's cold." },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "He was still wearing the black tie. Not the suit; the guesthouse had lent them suits for Tuesday, and he'd given his back folded, with a note, because he was who he was. But the tie he'd kept, and he'd worn it every day since under his blazer instead of the school one, knotted to the collar, and nobody at Gekkoukan had said a word about it, because nobody at Gekkoukan said words to him." },
-        { s: 'jungwon', f: 'sad', t: "He was the one who told me about the flour. In July, at the dorm, at dinner, without looking up from his rice. I wasn't sure I'd heard him. I never asked him to say it again. I never thanked him for it either. I've been trying to work out how you'd thank somebody for a thing like that." },
+        { s: 'jungwon', f: 'sad', t: "He was the one who told me about the flour. In the summer, at the dorm, at dinner, without looking up from his rice. I wasn't sure I'd heard him. I never asked him to say it again. I never thanked him for it either. I've been trying to work out how you'd thank somebody for a thing like that." }, // Dec 13 2026 (review) (rank 4 can play in August)
         { s: 'jungwon', f: 'serious', t: "The council asked me to write the card again. My handwriting. I sat here for an hour with his name at the top, and in the end I wrote *he fed people*, and nothing else, and the new president read it and cried in the corridor. I don't know if it was the right thing to write. It was the true one." },
         { choose: [
           { t: "He'd have hated a long card.", notes: 2, then: [
@@ -899,7 +899,7 @@
       ] },
       { s: 'jungwon', f: 'serious', t: "Something's been written in my diary. I'd like you to look at it before I say anything else, so I know whether I'm the only one who can see it." },
       { n: "He turned the book round on the table and slid it across to her with two fingers, the way you'd slide a document across to somebody who had to sign it." },
-      { n: "April. The thirteenth. She knew the page. She'd watched him leave it empty, at this table, in the spring, the date at the top in his small exact hand and nothing under it at all, a whole ruled page kept blank on purpose, the way you'd keep a chair at a table for somebody you weren't sure was coming." },
+      { n: "April. The thirteenth. She knew the page. He'd left it empty, in the spring, the date at the top in his small exact hand and nothing under it at all, a whole ruled page kept blank on purpose, the way you'd keep a chair at a table for somebody you weren't sure was coming." }, // Dec 13 2026 (review) (she saw it empty only if rank 1 was played on 4/13)
       { n: "Nothing had been written on it. Something had been pressed into it. A single stroke near the top, under the date, in the heavy hand, dented so deep into the paper that it had nearly gone through, the sides of the groove gone shiny and pale, like the impression on his enrollment form in April. Not a word. Not Korean or Japanese or English. A numeral. *1.*" },
       { n: "She turned the page over without thinking. On the back of it the stroke stood up out of the paper in relief, a long raised ridge, like a scar." },
       { s: 'jungwon', f: 'neutral', t: "The twelfth is clean. I checked. The fourteenth is clean. There's no page missing; I counted the stitching. Nobody's had this book but me. It sleeps under my pillow. I'm aware how that sounds." },
@@ -946,7 +946,7 @@
       ], else: [
         { ifChoice: { 'asks.jungwon': 'no' }, then: [
           { s: 'jungwon', f: 'neutral', t: "Both lists. Every spoon. Still there. I'm sleeping about three hours. Jay's started leaving rice balls outside my door at night, the way you'd leave milk out for a cat." },
-          { s: 'jungwon', f: 'serious', t: "I'm not putting either of them down. I wanted you to know I'm still not. That it's November, and they've got heavier, and I'm still carrying both like a fool, and I'd do it again. I'd do it again with you telling me to." }
+          { s: 'jungwon', f: 'serious', t: "I'm not putting either of them down. I wanted you to know I'm still not. That it's nearly winter, and they've got heavier, and I'm still carrying both like a fool, and I'd do it again. I'd do it again with you telling me to." } // Dec 13 2026 (review) (rank 7 can play in October)
         ], else: [
           { s: 'jungwon', f: 'neutral', t: "In June I wrote something on that form you've never asked about." },
           { s: 'solar', f: 'neutral', t: "I'm still not going to." },
@@ -1211,7 +1211,7 @@
           { n: "He smiled, the real one, both dimples, the kind with something behind them; and the something behind it was so plainly what it was that she had to look at the town for a moment instead of at him. He let her. He was good at that. He'd always been good at that." },
           { s: 'jungwon', f: 'neutral', t: "...May I still walk you home? The long way. Past the shrine. Not the river." },
           { s: 'solar', f: 'happy', t: "Every day." },
-          { n: "He walked her home. At the dorm gate he stopped, and bowed, the short precise one, and she went in, and from the lounge window she looked out, the way she had in August; and he was still at the gate under the lamp with his hands in his coat pockets, looking up at the lit windows, counting them, until hers came on." }
+          { n: "He walked her home. At the dorm gate he stopped, and bowed, the short precise one, and she went in, and from the lounge window she looked out; and he was still at the gate under the lamp with his hands in his coat pockets, looking up at the lit windows, counting them, until hers came on." } // Dec 13 2026 (review) (the August walk home was one rank-5 choice)
         ] }
       ] },
       { cg: null },
@@ -1243,7 +1243,7 @@
       { n: "His hand went to the right one." },
       { s: 'jungwon', f: 'neutral', t: "And this is the other house. What you are, at that table, when it's been decided at a table. When to bow and how low. Which door to use. What you don't say on the stairs. What you never, ever say on a roof. A hundred and four items. Some of them are in my mother's handwriting. I copied them out so I'd stop hearing her say them." },
       { ifFlag: 'eqx-jw-third-list', then: [
-        { n: "And under both, at the bottom of the box, a single folded sheet on its own. She knew that one too. The third list. The one he'd started in August on the roof, at her suggestion, and that he'd never once let her read." }
+        { n: "And under both, at the bottom of the box, a single folded sheet on its own. She knew that one too. The third list. The one he'd started in August on the floor of Room 4, at her suggestion, and that he'd never once let her read." } // Dec 13 2026 (review) (rank 5: the third list was begun in Room 4)
       ] },
       { s: 'jungwon', f: 'serious', t: "It's been asking me all year to be one boy. You know that. You've heard it in the walls. *Choose. One address. One line.* And it's right that I can't go on being two lists. I'm so tired. I'd like to be tired of something else." },
       { s: 'jungwon', f: 'serious', t: "So I brought them in. I thought: there's a heater. There's a match in the president's drawer for the candles at the culture festival. I could put one of them in the heater today and walk out of here one boy." },
@@ -1261,7 +1261,7 @@
         ] },
         { ifFlag: 'eqx-jw-third-list', t: "What's on the third one?", notes: 3, then: [
           { n: "He went red to the ears. He didn't take it out. He put one finger on it, through the gap between the piles, as if to keep it where it was." },
-          { s: 'jungwon', f: 'flustered', t: "Things I'd like. Not things I'm meant to do. Things I'd like, if anybody asked. Nobody did, so I asked myself, on a roof, in August. It's got nine items. One of them is *learn to swim properly*. One of them is you. I'm not going to tell you which number." }
+          { s: 'jungwon', f: 'flustered', t: "Things I'd like. Not things I'm meant to do. Things I'd like, if anybody asked. Nobody did, so I asked myself, on the floor of Room 4, in August. It's got nine items. One of them is *learn to swim properly*. One of them is you. I'm not going to tell you which number." } // Dec 13 2026 (review) (rank 5: the third list was begun in Room 4)
         ] }
       ] },
       { n: "He took a clear plastic folder out of the president's drawer. The kind the council kept budgets in. He put the left pile in it, squared. Then the right pile, on top, squared. Then, if it was there, the single folded sheet, last, on top of both. Then he closed the folder and took the president's label maker, which he had never once been allowed to use, and typed something, and peeled it, and pressed it down on the front with his thumb." },
@@ -1277,8 +1277,8 @@
       { ifFlag: 'eqx-jw-ueda-called', then: [
         { n: "He looked at Solar then, over Jungwon's shoulder, and something went over his face, slow, like a cloud's shadow over a field. *You called me. In the autumn. From the gate. I heard you.* He smiled at her. *I waved.*" }
       ] },
-      { n: "Jungwon took the diary out of his coat and wrote the time. Under it, the same word as in November, in the smaller hand. *Breathing.* Then he capped the pen and stood, and bowed to both old men, and walked her on." },
-      { s: 'jungwon', f: 'sad', t: "Every night since the house went dark. Six o'clock. I bring tea. He drinks it. He asks me to stay. I say *not tonight, Ueda-san*. I've said it eleven times. It's the only thing I've ever said no to eleven times running." },
+      { n: "Jungwon took the diary out of his coat and wrote the time. Under it, in the smaller hand, one word. *Breathing.* Then he capped the pen and stood, and bowed to both old men, and walked her on." }, // Dec 13 2026 (review) (November's word was one rank-8 choice)
+      { s: 'jungwon', f: 'sad', t: "Every night since the house went dark. Six o'clock. I bring tea. He drinks it. He asks me to stay. I say *not tonight, Ueda-san*. I've said it every night. It's the only thing I've ever said no to so many times running." }, // Dec 13 2026 (review) (every night since 12/21 is more than eleven)
       { s: 'jungwon', f: 'sad', t: "I don't know if it's doing anything. I think it might only be doing something for me." },
       { ifFlag: 'eqx-jw-chosen', then: [
         { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
@@ -1321,10 +1321,10 @@
       { n: "*Gate. Sat on a stool. Drank the tea.*" },
       { n: "And in the column headed *Claimed by*, after a long time, nothing. He left it blank. He capped the pen." },
       { ifFlag: 'eqx-jw-key-his', then: [
-        { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd offered it to Mr. Ueda in October and been refused, kindly, and kept it. He looked at it now and didn't pick it up." }
+        { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd offered it to Mr. Ueda in the autumn and been refused, kindly, and kept it. He looked at it now and didn't pick it up." } // Dec 13 2026 (review) (rank 7 can play in November)
       ] },
       { ifFlag: 'eqx-jw-key-again', then: [
-        { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd gone back every Sunday since October and held it out at the gate, and every Sunday Mr. Ueda had patted his hand and said *next week*. He'd held it out on the last Sunday too. He looked at it now and didn't pick it up." }
+        { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd gone back every Sunday since the autumn and held it out at the gate, and every Sunday Mr. Ueda had patted his hand and said *next week*. He'd held it out on the last Sunday too. He looked at it now and didn't pick it up." } // Dec 13 2026 (review) (rank 7 can play in November)
       ] },
       { cg: null },
       { s: 'jungwon', f: 'serious', t: "I'd like you to read something. Not the ledger. Mine." },
@@ -1334,12 +1334,12 @@
       { choose: [
         { t: "(Read it. All of it. Here, now, while he sits with you.)", notes: 3, flag: 'eqx-jw-diary-read', then: [
           { n: "She read it. All of it. It took until the heater ran out. Two scripts down every page, the rounder hand and the sharper one, the boy from Hanlim and the boy from the house on the hill, the same boy, saying different things about the same days, and some days only one of them had anything to say and some days both did and argued with each other in the margins." },
-          { n: "April, the thirteenth, the page with the dent. October, *breathing*. November, *Chosen*, or *Friend*, underlined once. Christmas. The twentieth of January, the field: two lines, one in each hand, and both of them said the same thing, which they had never once done before on any page. *I couldn't reach him.*" },
+          { n: "April, the thirteenth, the page with the dent. November, *Chosen*, or *Friend*, underlined once. Christmas. The twentieth of January, the field: two lines, one in each hand, and both of them said the same thing, which they had never once done before on any page. *I couldn't reach him.*" }, // Dec 13 2026 (review) (*breathing* was one rank-8 choice)
           { n: "She closed it. He'd been watching her the whole time, from across the table, with his hands flat on the wood. He took it back without a word and put it inside his blazer. His ears had gone red. His eyes hadn't." },
           { s: 'jungwon', f: 'neutral', t: "...Thank you. Now there's two of us." }
         ] },
         { t: "(Don't open it. Put your hand flat on the cover.)", notes: 3, then: [
-          { n: "She didn't open it. She put her hand flat on the cover, the way she'd held the April page shut in October, and left it there." },
+          { n: "She didn't open it. She put her hand flat on the cover and left it there." }, // Dec 13 2026 (review) (holding the April page was one rank-7 choice)
           { s: 'solar', f: 'happy', t: "I don't need to read it to remember. I was there." },
           { s: 'jungwon', f: 'surprised', t: "..." },
           { s: 'jungwon', f: 'neutral', t: "...Yes. Yes, you were. Every page." },
@@ -1453,7 +1453,7 @@
         ] }
       ] },
       { ifFlag: 'eqx-jw-chosen', then: [
-        { n: "He missed the last train. He'd done it on purpose once, in October, and pretended he hadn't. This time he looked at his watch at eleven-forty on the stairs and said *I'm going to miss the last train* out loud, in the minutes voice, as a statement of intent, and didn't move, and she laughed so hard she had to put her face in his blazer." },
+        { n: "He missed the last train. On purpose, this time, and he didn't pretend otherwise. He looked at his watch at eleven-forty on the stairs and said *I'm going to miss the last train* out loud, in the minutes voice, as a statement of intent, and didn't move, and she laughed so hard she had to put her face in his blazer." }, // Dec 13 2026 (review) (the October missed train was one rank-7 choice)
         { place: 'Iwatodai Dorm · Solar’s Room', time: 'Late Night', bg: 'solar-dormroom-night', soft: true },
         { n: "In her room, in the dark, he said he'd like it noted that there were three fathers on two floors of this building and one of them had a baduk board and he was going to have to cross that landing at six in the morning. She noted it. With her mouth, on his throat. He stopped noting anything. The bed was narrow and the radiator banged and he laughed every time it did, quietly, into her hair, and she held his face in her hands and said his name the house-on-the-hill way and the Hanlim way, one after the other, two, both, and felt him hear it." },
         { n: "At six he crossed the landing. Taejoon was on the top step of the third-floor flight, where he always was, with his forearms on his knees. He looked at Jungwon coming out of her door with his blazer over his arm and his shoes in his hand. His face did nothing, for a long time, very loudly." },
@@ -1479,18 +1479,18 @@
       ] },
       { n: "He had the black diary open on the long table at April. At the page." },
       { ifFlag: 'eqx-jw-page-torn', then: [
-        { n: "Not in the binding. He'd unfolded it from under the elastic in the back cover, where it had lived since October, and smoothed it flat on the table with the side of his hand. The stroke was still in it. *1.* But it was shallower. She could see that from the door. The groove had gone soft at the edges, the way a dent in a car door goes soft when somebody's been at it from behind with a hammer, slowly, for a long time." }
+        { n: "Not in the binding. He'd unfolded it from under the elastic in the back cover, where it had lived since the autumn, and smoothed it flat on the table with the side of his hand. The stroke was still in it. *1.* But it was shallower. She could see that from the door. The groove had gone soft at the edges, the way a dent in a car door goes soft when somebody's been at it from behind with a hammer, slowly, for a long time." } // Dec 13 2026 (review) (rank 7 can play in November)
       ] },
       { ifFlag: 'eqx-jw-page-three', then: [
         { n: "The stroke was still in it. *1.* And beside it her blue three, light, ordinary, a page number. But the one was shallower. She could see that from the door. The groove had gone soft at the edges, as if whatever had been pressing down on it all year had taken its weight off." }
       ] },
       { ifFlag: 'eqx-jw-page-held', then: [
-        { n: "The stroke was still in it. *1.* But it was shallower. She could see that from the door. And when she sat down and put her hand flat on it, the way she had in October, it wasn't cold. It was paper. It was the temperature of paper." }
+        { n: "The stroke was still in it. *1.* But it was shallower. She could see that from the door. And when she sat down and put her hand flat on it, the way she had in the autumn, it wasn't cold. It was paper. It was the temperature of paper." } // Dec 13 2026 (review) (rank 7 can play in November)
       ] },
       { s: 'jungwon', f: 'neutral', t: "Since the eighteenth. It's been going down. Every morning I check and it's a little shallower. Like a bruise." },
       { s: 'jungwon', f: 'neutral', t: "My door went past me on the rope. Room 4. The one on the Third Hill. Knocking. I heard it knock all the way down until I couldn't hear it." },
       { ifChoice: { 'asks.jungwon': 'yes' }, then: [
-        { s: 'jungwon', f: 'sad', t: "And there was a grey strand on the rope where my hands were. I knew whose. June, this room, a locked door. I said yes to it because it asked so nicely. I climbed round it. It came apart behind me. I felt it go." }
+        { s: 'jungwon', f: 'sad', t: "And there was a grey strand on the rope where my hands were. I knew whose. June, this room, one line on a form. I said yes to it because it asked so nicely. I climbed round it. It came apart behind me. I felt it go." } // Dec 13 2026 (review) (the locked door was a separate rank-3 choice)
       ], else: [
         { s: 'jungwon', f: 'neutral', t: "There wasn't a grey strand where I was. I was waiting for one the whole way. I'd have climbed round it. I'd prepared a procedure." }
       ] },
@@ -1613,7 +1613,7 @@
       { n: "Then the third book. He took the cellophane off it, carefully, and folded the cellophane into a small square and put it in his pocket, because he was who he was. He opened it at the first page. White. Ruled. Nothing on it." },
       { s: 'jungwon', f: 'neutral', t: "This is for wherever. After. Whichever door. Whatever I am, there. I bought it at the stationer's on the way in. It's not black. It's not a diary. It's not minutes. I don't know what it's for yet. That's the point of it." },
       { s: 'jungwon', f: 'serious', t: "It asked me all year to be one boy. I'm two. I'm going through as two. And this is the book for the third thing, which is whatever I turn out to be when nobody's decided it at any table. I don't know what goes in it. I'd like it to start empty." },
-      { n: "He uncapped the pen. He held it over the first page for a long time, the way he'd held it over the form in June, over the April page in October. Then he looked up at her." },
+      { n: "He uncapped the pen. He held it over the first page for a long time, the way he'd held it over the form in the summer, over the April page in the autumn. Then he looked up at her." }, // Dec 13 2026 (review) (ranks 3 and 7 can play a month late)
       { s: 'jungwon', f: 'neutral', t: "Except one thing. I'd like to put one thing at the top. Not an item. Not a motion. Just where it starts." },
       { n: "He wrote her name. At the very top of the first page, in the middle, small. Not the Hanlim spelling and not the house-on-the-hill one. Just her name, in his ordinary hand, the one that wasn't either of his, a third hand she'd never seen him use, plain and a little uneven, like a boy writing on the first day of school." },
       { n: "And nothing under it." },
@@ -1642,7 +1642,7 @@
       { n: "He said it to the empty room, to the president's chair, to the heater, to the well in the window. The way you'd say it at the end of a meeting, to see if anybody had anything. Nobody did. He listened to nobody having anything for a long time." },
       { s: 'jungwon', f: 'neutral', t: "...None. Meeting closed." },
       { ifFlag: 'eqx-jw-chosen', then: [
-        { n: "He didn't lock the door this time. He just stood up and came round the long table to her and put his hands on either side of her face, the way he'd done on the roof in November, and kissed her, in the council room, at a quarter to five, in the last of the light, with the three books squared on the table behind him and the door unlocked and anybody at all able to walk in, and nobody did." },
+        { n: "He didn't lock the door this time. He just stood up and came round the long table to her and put his hands on either side of her face, the way he'd done on the roof, and kissed her, in the council room, at a quarter to five, in the last of the light, with the three books squared on the table behind him and the door unlocked and anybody at all able to walk in, and nobody did." }, // Dec 13 2026 (review) (rank 8 can play in December)
         { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
         { n: "The sign on Room 4's door was gone. He'd taken it down that morning. There was a clean rectangle on the paint where it had been, and four little holes from the drawing pins, and he looked at it with her as he unlocked the door and said he'd tried to work out where to put it, and in the end he'd put it in the gray book, flat, at the back, so the book would have something in it from here." },
         { n: "It was their last night in that room and both of them knew it and neither of them said it. He lit the heater. She took his glasses off for him and put them on the sill. He laughed and said that was item one. She said there weren't any items. He said *no*, *no*, *there aren't*, as if he'd only just found out, and pulled her down, and the narrow bed complained the way it always had, and he said her name in all three of his hands, one after another, so quietly, the house-on-the-hill way and the Hanlim way and then the new one, which was just her name, and she said his back the same way, three times, and then neither of them was counting." },
@@ -1654,7 +1654,7 @@
       ], else: [
         { n: "He walked her home the long way. Past the shrine. Not the river. At the dorm gate he stopped under the lamp and didn't bow." },
         { s: 'jungwon', f: 'neutral', t: "Near. Whatever door. That's where I'll be. I'd like you to know exactly where, so you never have to look." },
-        { n: "Then he bowed, the short precise one, and she went in, and from the lounge window she looked out, the way she had in August and in November and every time since; and he was at the gate under the lamp with his hands in his coat pockets, the gray book under his arm, looking up at the lit windows. Counting. Until hers came on." }
+        { n: "Then he bowed, the short precise one, and she went in, and from the lounge window she looked out, the way she had every time he'd walked her home; and he was at the gate under the lamp with his hands in his coat pockets, the gray book under his arm, looking up at the lit windows. Counting. Until hers came on." } // Dec 13 2026 (review) (the August walk was one rank-5 choice)
       ] }
     ] }
   ]

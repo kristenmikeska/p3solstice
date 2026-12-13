@@ -390,7 +390,7 @@
       ] },
       { n: "He took a letter out of his bag. It had been in there a while; the corners had gone soft, and there was a ring on the back from a bottle of water, and it had been opened and read and folded back into its envelope so many times that the fold had worn white." },
       { n: "Foreign stamps. A coach's name she half recognized from a poster on the boxing club wall last year. A training program, a place held, a year abroad that should have started in April and hadn't. They'd held it. They'd hold it till next spring. They'd like to know, please, by the end of the summer, whether he was coming." },
-      { s: 'akihiko', f: 'neutral', t: "I told them I had a family thing. Which is true. It's the biggest family thing anyone's ever had. There's thirty-odd of us and a dog." },
+      { s: 'akihiko', f: 'neutral', t: "I told them I had a family thing. Which is true. It's the biggest family thing anyone's ever had. There's a houseful of us and a dog." }, // Dec 13 2026 (review) (head count: about twenty in June, more by July)
       { s: 'akihiko', f: 'neutral', t: "They want an answer. By the end of August. Confirm or withdraw." },
       { s: 'solar', f: 'serious', t: "And?" },
       { s: 'akihiko', f: 'serious', t: "And I'm not going." },
@@ -671,13 +671,13 @@
         { n: "It was past the end of August. He'd known that; he'd known it the way he knew everything with a number in it. The program had phoned him on the thirty-first, at the dorm, on the landline, and he'd stood in the hall in his socks and given them his answer in his best formal Japanese and then in worse English, and they'd thanked him and asked him please to send it in writing as well, for the file. So he still had it. So it still had to go in a box." }
       ] },
       { ifFlag: 'eqx-asked-akihiko', then: [
-        { n: "It was the envelope she'd seen in July, sealed, stamped, his capitals on the front gone a little soft with handling. One word inside. *No.* She'd asked for it under a towel in the rain, and he'd said yes to her so fast it had made her dizzy." },
+        { n: "It was the envelope she'd seen in his bag on the pier, sealed, stamped, his capitals on the front gone a little soft with handling. One word inside. *No.* She'd asked for it under a towel in the rain, and he'd said yes to her so fast it had made her dizzy." }, // Dec 13 2026 (review) (rank 4 can play in June or August)
         { s: 'akihiko', f: 'earnest', t: "Easiest letter I've ever written. One word. I wrote it in June in about a second." },
         { s: 'akihiko', f: 'neutral', t: "So why haven't I posted it. That's what I keep asking myself on the two ninety-eight. You asked me to stay. I want to stay. There's nothing to decide. And it's been in this pocket for two months like it's waiting for somebody to change their mind." },
         { s: 'akihiko', f: 'serious', t: "Not you. I'm not asking you to. I'm saying the envelope's waiting. Envelopes are stupid. I'm posting it today." }
       ], else: [
         { ifChoice: { 'asks.akihiko': 'yes' }, then: [
-          { n: "It was the envelope she'd seen in July. *Withdraw*, in his capitals. Sealed, stamped, a little soft at the corners." },
+          { n: "It was the envelope she'd seen in his bag on the pier. *Withdraw*, in his capitals. Sealed, stamped, a little soft at the corners." }, // Dec 13 2026 (review) (rank 4 can play in June or August)
           { s: 'akihiko', f: 'neutral', t: "You said nobody was calling time. On holding on. I've been holding on. It's been the best summer I've had in— it's been a good summer." },
           { s: 'akihiko', f: 'serious', t: "It's still the hardest letter I've ever posted. I don't know why. I wanted it. I want it. I just keep thinking, the last time I let go of something, it was a rope, and I didn't get it back." },
           { s: 'akihiko', f: 'neutral', t: "That's not the same. I know it's not the same. I'm posting it today." }
@@ -735,7 +735,7 @@
       { s: 'akihiko', f: 'neutral', t: "...I hate that he's good at that. I want it on record that I hate it." },
       { n: "He took her up to his room for a dry shirt, because his was nearer, because hers was on the girls' floor and Mitsuru had views about the stairs, because of a lot of reasons that were all true and none of which was the reason." },
       { n: "She'd been in his room before. Last year. It had been the room of a boy who lived in a gym: a bed made like a barracks, a heavy bag hanging from a hook in the ceiling, protein tubs, a calendar of training days crossed off in red. All of that was still there. What was new was the wall over the desk." },
-      { n: "It was covered in tape. White strips, row on row, from the corner by the window to the corner by the door, each one dated, each one a number in his blunt capitals, stuck on in neat lines like the bricks of a wall. April at the top left. The long run of one second a night. The jump in April. The slow climb of May. June, and the bridge. The full moons stood out of the rows like teeth: a strip a whole hand's width longer than its neighbors for each of them, sixty-eight, seventy-three, seventy-eight, the number going up every time." },
+      { n: "It was covered in tape. White strips, row on row, from the corner by the window to the corner by the door, each one dated, each one a number in his blunt capitals, stuck on in neat lines like the bricks of a wall. April at the top left. The long run of one second a night. The jump in April. The slow climb of May. June, and the bridge. The full moons stood out of the rows like teeth: a strip a whole hand's width longer than its neighbors for each of them, sixty-eight, seventy-three, the number going up every time." }, // Dec 13 2026 (review) (78 is 8/25's; the scene can play before it)
       { s: 'akihiko', f: 'neutral', t: "...Don't read it. I mean you can read it. Everybody else would just see a wall." },
       { n: "He threw her a dry shirt without looking and pulled his own wet one off over his head with the other hand, and then remembered she was there, halfway through, and stopped with it round his elbows, and went red from the neck up, and finished taking it off anyway, because there was no dignified way not to." },
       { n: "She stood in the middle of his room in her soaked blouse with Haechan's towel over her head and his shirt over her arm and looked at the wall, and he stood beside her in a dry shirt he'd put on inside out, and the rain came down outside like the sky had been emptied into the yard." },
@@ -762,7 +762,7 @@
         { t: "Show me the full moons. All of them.", notes: 2, then: [
           { s: 'akihiko', f: 'neutral', t: "...Okay." },
           { n: "He showed her. He went along the wall with one finger, tooth to tooth: April's, May's, the night of the Second Hill, the night of the Third, each one longer than the one before, and his finger stopped at the space at the end of the last row, the empty wall where next month's would go, and stayed there." },
-          { s: 'akihiko', f: 'serious', t: "There. That's where the twenty-fifth goes. I've already measured the tape. I cut it this morning. I don't know how long to make it." }
+          { s: 'akihiko', f: 'serious', t: "There. That's where the next one goes. I've already measured the tape. I cut it this morning. I don't know how long to make it." } // Dec 13 2026 (review) (the scene can play after 8/25)
         ] }
       ] },
       { n: "The red was three hours off. Mitsuru's rule since July was nobody alone and nobody on the wrong floor when it came, and at a quarter to twelve Solar went back down his corridor and up the other stairs to her own, in his inside-out shirt over her damp blouse, past Junpei's door, which was open a crack, and Junpei inside it on his bed with the ball game finished and his eyes shut, very ostentatiously asleep." },
@@ -821,7 +821,7 @@
           { s: 'akihiko', f: 'neutral', t: "...Okay. Okay. That's— you kept it dry. Good. That's good." }
         ] },
         { t: "It's not too hot for me.", notes: 3, then: [
-          { s: 'akihiko', f: 'sad', t: "Everything's too hot for you. You just hold it anyway. I've watched you do it for two years. Three lives, Haechan says. You never put anything down." },
+          { s: 'akihiko', f: 'sad', t: "Everything's too hot for you. You just hold it anyway. I've watched you do it since last spring. Three lives, Haechan says. You never put anything down." }, // Dec 13 2026 (review) (Solstice began a year and a half ago)
           { s: 'akihiko', f: 'neutral', t: "I'm not telling you to. I'm just saying I noticed." }
         ] },
         { t: "You were right. In June. When you wrote it.", notes: 2, then: [
@@ -1328,7 +1328,7 @@
       { n: "He was at the gate. Of course he was. Kanda-san. Seventy-three years old, in a good dark overcoat buttoned to the throat and a scarf his wife must have knitted forty years ago, standing on the pavement in front of a house with every window dark, at six o'clock exactly, with his hands folded in front of him the way a man stands outside a restaurant when he's early for a reservation." },
       { n: "The gate was shut. The persimmon over the wall was bare. Behind it the house stood with its shutters closed and its yard light off, and in the garden, on the bench by the capped well, there was nobody, and there had been nobody since the twenty-first. Kanda-san didn't look at any of that. He looked at the front door, pleasantly, as if it were about to open." },
       { s: 'akihiko', f: 'neutral', t: "Kanda-san. Good evening." },
-      { n: "The old man turned and his whole face lit up. He was rosy. He was rosier than he'd been in October. His eyes were bright and kind and very far away." },
+      { n: "The old man turned and his whole face lit up. He was rosy. He was rosier than he'd been in the autumn. His eyes were bright and kind and very far away." }, // Dec 13 2026 (review) (rank 7 is usually played in November)
       { n: "*There he is. The boy who runs.* He clapped Akihiko on the arm. *She's late tonight. She's never late. I expect she's got something special on. It's a big week. You'll stay for it? She always asks after you.*" },
       { n: "Akihiko took his arm. Gently. The way you'd take the arm of a man on an icy step." },
       { s: 'akihiko', f: 'neutral', t: "She's not coming tonight, Kanda-san. Let's get you home. It's cold. I'll walk you." },
@@ -1377,7 +1377,7 @@
       { n: "There had been no row to spend on him. There had never been. The Thread bought who it bought, and he hadn't been one of the people anybody had chosen to run toward, because nobody had known he was there until the sun came up and he was a shape in the stalks with his fists up." },
       { n: "They'd buried nothing at the temple on the twenty-second, in a row of other nothings. Akihiko had stood at the end of it in his good coat and bowed so low and so long that Mitsuru had put a hand on his back." },
       { n: "Now he was in the gym. On his own. With the one long tube buzzing, and the bags hanging still on their chains, and the key on its bootlace round his neck, outside his shirt for once, where she could see it." },
-      { n: "He'd been hitting the heavy bag. She could tell from the door. Not the way he'd shown her in October, loose and then shut and then let go; the other way. The way you push. His tape was red at the knuckles, both hands, soaked through, and the silver patch on the bag had a dark smear on it at head height, and he was standing with his forehead against the bag and his arms round it, holding it, the way you'd hold a person who was falling." },
+      { n: "He'd been hitting the heavy bag. She could tell from the door. Not the way he'd shown her in the autumn, loose and then shut and then let go; the other way. The way you push. His tape was red at the knuckles, both hands, soaked through, and the silver patch on the bag had a dark smear on it at head height, and he was standing with his forehead against the bag and his arms round it, holding it, the way you'd hold a person who was falling." }, // Dec 13 2026 (review) (rank 7 is usually played in November)
       { ifFlag: 'dead.shinjiro', then: [
         { n: "Behind him, on the bench by the ring, the dent in the cushion. Two of them now, she thought. Two shapes kept in this room by somebody who'd stopped coming. He hadn't looked at it once." }
       ] },
@@ -1393,11 +1393,11 @@
         { ifFlag: 'eqx-aki-let-fly', t: "Loose, loose, loose. Then let it go through. You taught me that.", notes: 3, then: [
           { s: 'akihiko', f: 'surprised', t: "..." },
           { n: "He looked at the bag. At the smear on it. At his own red tape." },
-          { s: 'akihiko', f: 'neutral', t: "...I did. In here. In October. I said if you hold it, it's dead before it gets there. It just pushes." },
+          { s: 'akihiko', f: 'neutral', t: "...I did. In here. In the autumn. I said if you hold it, it's dead before it gets there. It just pushes." }, // Dec 13 2026 (review) (rank 7 is usually played in November)
           { s: 'akihiko', f: 'sad', t: "I've been pushing for three days. Nothing's gone through. Nothing." }
         ] },
         { t: "(Go round the back of the bag and hold it for him.)", notes: 3, then: [
-          { n: "She went round the back of the heavy bag and put her arms round it and her shoulder into it, the way she'd seen Shinjiro do for him a year ago from the bench, and set her feet, and looked at him over the top of it." },
+          { n: "She went round the back of the heavy bag and put her arms round it and her shoulder into it, the way she'd seen Shinjiro do for him last year, and set her feet, and looked at him over the top of it." }, // Dec 13 2026 (review) (a year ago Shinjiro was in a coma)
           { cg: 'eqx-aki-one-punch' },
           { n: "He looked at her for a long moment. Then he stepped back. And threw one. Just one. Loose, loose, and then shut, right at the end, and through: a flat hard pop that went into the bag and through it and into her shoulder and round the empty gym and back off the mirror. And his hand came back open." },
           // CG: eqx-aki-one-punch (in, art batch 206, Nov 29) (44AT): the old boxing gym under one long tube light in January, Solar bracing the heavy bag from behind, Akihiko throwing a single punch, the key on a bootlace round his neck.
@@ -1479,7 +1479,7 @@
       ] },
       { n: "Junpei went off up the road toward the monorail, swinging the book, singing something tuneless. Akihiko watched him go, the way he'd watched him go down the stairs in December, with his hand open at his side and something going over his face that he didn't say." },
       { ifCount: { of: ['eqx-asked-akihiko'], min: 1 }, then: [
-        { s: 'akihiko', f: 'neutral', t: "...You asked me. On the roof. Stay, you said. And I said yes so fast I didn't let you finish." },
+        { s: 'akihiko', f: 'neutral', t: "...You asked me. Stay, you said. And I didn't even have to think." }, // Dec 13 2026 (review) (the ask can be rank 3, 6 or 8)
         { s: 'akihiko', f: 'serious', t: "I keep thinking about that. Not because I'm sorry. Because it's the only thing anybody's ever asked me for that I wanted to give so much I'd have held on through anything. I don't know if that's the best thing about me or the worst." }
       ] },
       close([
@@ -1503,10 +1503,10 @@
         { s: 'akihiko', f: 'neutral', t: "Last time I couldn't let go of the envelope. You had to take it out of my hand at the slot. I've been thinking about that for six months. It's embarrassing. A grown man who can't post a letter." }
       ] },
       { ifFlag: 'eqx-aki-letter-alone', then: [
-        { s: 'akihiko', f: 'neutral', t: "Last time I posted it alone and I made you stand at the other end of the concourse so I couldn't look at your face while I did it. I'd like to do it differently this time. I'd like you to be right here and not tell me anything." }
+        { s: 'akihiko', f: 'neutral', t: "Last time you stepped back and let me post it alone, and I couldn't look at your face while I did it. I'd like to do it differently this time. I'd like you to be right here and not tell me anything." } // Dec 13 2026 (review) (rank 5: she chose to step back)
       ] },
       { ifFlag: 'eqx-aki-letter-kept', then: [
-        { s: 'akihiko', f: 'neutral', t: "Last time I didn't post it at all. I kept it in my pocket till September and they wrote to Mitsuru. I'm not doing that again. Whatever I tick, it goes in the slot today." }
+        { s: 'akihiko', f: 'neutral', t: "Last time you told me I didn't have to post it, and I nearly listened. I'm not doing that again. Whatever I tick, it goes in the slot today." } // Dec 13 2026 (review) (rank 5: he posted it on that choice too)
       ] },
       { s: 'akihiko', f: 'serious', t: "Here's the thing. I want to fill this in looking at you. I want to know what you'd want so I can do it. That's the whole of me, right there, that sentence. Find out what somebody wants and hold on to it till it breaks." },
       { s: 'akihiko', f: 'serious', t: "So I'm not going to ask you. Don't tell me. Even if you've got an opinion. Especially if you've got one. Don't make a face. I can read your faces now, it's a problem." },
@@ -1597,14 +1597,14 @@
           { s: 'akihiko', f: 'neutral', t: "...I think I've been doing that my whole life. I think I might be done." }
         ] }
       ] },
-      { n: "On the walk back to the gate he stopped at the last bollard. The saucer on it was the cleanest of all of them. White, thin, a little warm when she put a finger near it, the way a plate is warm when it's come out of a cupboard over a stove. There was a fine pale dust in the dip of it." },
+      { n: "On the walk back to the gate he stopped at the bollard nearest it. The saucer on it was the cleanest of all of them. White, thin, a little warm when she put a finger near it, the way a plate is warm when it's come out of a cupboard over a stove. There was a fine pale dust in the dip of it." }, // Dec 13 2026 (review) (the cleanest saucer is the one nearest the gate)
       { s: 'akihiko', f: 'neutral', t: "One more fortnight. Then it's at the gate. On the post. I did the sum again." },
       { s: 'akihiko', f: 'serious', t: "It fell. Down there. Everyone saw it fall. And this still comes. It's like it set a table before it went down and the table's just going to keep being set whether anyone's coming or not." },
       { ifRoute: 'romance', then: [
         { place: 'Iwatodai Dorm · Akihiko’s Room', time: 'Night', bg: 'akihiko-bedroom', music: 'tender', soft: true },
         { ifFlag: 'dead.junpei', then: [
           { n: "He couldn't undo his own buttons. She did them. All of them, his jacket and his shirt, standing in front of him in the dark of his room with the streetlight coming in gray through the wall of tape, and he stood and let her with his hands open at his sides, and when she put them on her he didn't close them, he couldn't, he only held them there, flat, open, on her back, on her waist, warm, everywhere, and shook." },
-          { n: "She took him to bed like that. It was slow and strange and it was the most anyone had ever been held without being held at all, and somewhere in it he started crying without any sound, the way he'd cried on the steps in October if he'd cried, and she didn't stop and he didn't ask her to. In the morning his right hand was closed round her wrist. In his sleep. On its own. He woke and saw it and lay there looking at it without moving, for a long time, as if it might startle." }
+          { n: "She took him to bed like that. It was slow and strange and it was the most anyone had ever been held without being held at all, and somewhere in it he started crying without any sound, and she didn't stop and he didn't ask her to. In the morning his right hand was closed round her wrist. In his sleep. On its own. He woke and saw it and lay there looking at it without moving, for a long time, as if it might startle." } // Dec 13 2026 (review) (the steps in October are a dead.shinjiro memory)
         ], else: [
           { n: "He was laughing when he shut the door behind them. At nothing. At the rope, at Junpei, at his own hands, which he kept holding up in front of his face in the streetlight and opening and closing, open, closed, open, like a boy who's just found out what they do. She took them and put them on her and he stopped laughing." },
           { n: "He didn't count. He'd stopped telling her he wasn't counting. He just didn't, and somewhere very late, with her hair across his chest and his heart slowing under her ear, he said, half asleep, that he'd held on to her all year like a rail and he'd like to try holding her like a person for a while, if that was all right, and she said it was, and he was asleep before she'd finished saying it." }
@@ -1619,7 +1619,7 @@
       { n: "Four in the afternoon, and the sea fog had come in at lunch and not gone out again. The bay was white with it and the boards were wet and slick and the bollards went out into nothing, and somewhere out at the end of them a gull was complaining about the whole arrangement." },
       { n: "Her father was on the pier." },
       { n: "Jaesang. In a gray tracksuit that cost more than most suits, with a stopwatch of his own round his neck, a real one, an old Seiko with a cracked face, standing at the gate with his hands behind his back. He looked at her coming down the road in her school coat with her bag over her shoulder and his face did nothing, very correctly." },
-      { s: 'jaesang-runners', f: 'neutral', t: "Good morning. He's on the turn. Fifty-five, I'd estimate. He's getting lazy." },
+      { s: 'jaesang-runners', f: 'neutral', t: "Good afternoon. He's on the turn. Fifty-five, I'd estimate. He's getting lazy." }, // Dec 13 2026 (review) (it is four in the afternoon)
       { s: 'solar', f: 'surprised', t: "...How long have you been doing this?" },
       { s: 'jaesang-runners', f: 'neutral', t: "Since December. Every day but Sundays. I leave the dorm at a quarter to four. He runs. I time. Neither of us says anything. It's the most productive relationship I've had in years." },
       { n: "Akihiko came in out of the mist at the gate, hard, and stopped, and saw her, and his face did the whole of February in one go." },
@@ -1660,11 +1660,11 @@
           { n: "He looked at them for a long time. Then he took the first one. April. The night of the knocks. The first strip on the wall, curled at both ends, the number on it in his small hard capitals, and under the number nothing, because in April he hadn't known yet that you could write anything under a number. He put it in his wallet, behind his student card." }
         ] },
         { t: "(Help him roll them up.)", notes: 3, then: [
-          { n: "She helped him. They rolled them back into one roll, in order, March to April, backward, the year going back into itself strip by strip on the blanket, until it was a fat white thing the size of his fist again, and he held it, and weighed it, and put it on the desk where the wall had been." }
+          { n: "She helped him. They rolled them back into one roll, in order, February to April, backward, the year going back into itself strip by strip on the blanket, until it was a fat white thing the size of his fist again, and he held it, and weighed it, and put it on the desk where the wall had been." } // Dec 13 2026 (review) (no March strips yet on 2/25)
         ] }
       ] },
       { ifRoute: 'romance', then: [
-        { n: "She shut the door. He looked at the door, and then at her, and the bed covered in a year of sticky tape, and laughed, helplessly, and swept them all off onto the floor with one arm in a long white rustling slide, March to April, and the bare wall watched them over his shoulder with nothing on it at all." },
+        { n: "She shut the door. He looked at the door, and then at her, and the bed covered in a year of sticky tape, and laughed, helplessly, and swept them all off onto the floor with one arm in a long white rustling slide, February to April, and the bare wall watched them over his shoulder with nothing on it at all." }, // Dec 13 2026 (review) (no March strips yet on 2/25)
         { n: "It was early still. The last of the light came in white through the curtain and lay on everything and there was nowhere to hide in it and neither of them tried, and his hands were open on her and then they weren't, and he said her name the way he said split times, like it was the only true number, and then he stopped saying anything, and outside in the hall somebody went past with a laundry basket and neither of them heard." },
         { n: "Afterward, with her head on his chest and strips of tape stuck to both their backs, he said that he was going to tell her what he'd ticked on the form. Then he didn't. He said, no, that's mine, I'm keeping it, and laughed again, and kissed her hair, and she'd never been so glad not to know something." }
       ], else: [
@@ -1678,7 +1678,7 @@
       { n: "The saucer was on the gate post." },
       { n: "She saw it from the road. On the flat top of the iron post by the gate, where he'd stood every afternoon since April with his foot up on the bar to stretch. White. Thin. Clean. And behind it, down the pier, the others, thirteen of them now, one on each of the last thirteen bollards in a row going out to the water, like a table set the whole length of a room for a supper that wasn't coming." },
       { n: "He was standing at the gate looking at it. Not touching it. His hands at his sides." },
-      { s: 'akihiko', f: 'neutral', t: "March. Right on time. I did the sum in November and it came out today. It always comes out." },
+      { s: 'akihiko', f: 'neutral', t: "Right on time. I did the sum in November and it came out today. It always comes out." }, // Dec 13 2026 (review) (the scene opens on the last day of February)
       { s: 'akihiko', f: 'neutral', t: "I'm going to run first. Then I'll deal with it. Will you time me?" },
       { n: "He held out the stopwatch. She'd given it back in the end. He'd come and got it, and begged, the way he'd promised, on the dorm stairs, in front of Hanni, who'd laughed so hard she'd sat down." },
       { n: "She took it. He went." },
@@ -1692,7 +1692,7 @@
       { n: "It was warm. She saw that from how he held it. Warm like a plate out of a cupboard over a stove. There was a fine pale dust in the dip of it. His hand closed on it, the old way, all at once, the knuckles going white, the way his hand had closed on every rail and banister and sleeve and strand all year; and he looked at his hand doing it, and stood there." },
       { n: "Then he walked out to the end of the pier with it. All the way. Past the thirteen others. To the last bollard and the drop and the flat blue water. And held it out over the bay at arm's length." },
       { cg: 'eqx-aki-saucer' },
-      { n: "His fingers opened. Not all at once. The little one first, then the next, one at a time, the way Junpei had done it on the stairs, the way she'd done it on the stairs, the way he'd been practising every day of his life without knowing; until the saucer was lying on his open palm with nothing holding it, held out over the water, and he turned his hand over, slowly, and it fell." },
+      { n: "His fingers opened. Not all at once. The little one first, then the next, one at a time, the way Junpei had done it on the stairs, the way he'd been practising every day of his life without knowing; until the saucer was lying on his open palm with nothing holding it, held out over the water, and he turned his hand over, slowly, and it fell." }, // Dec 13 2026 (review) (the stairs fold plays only on one 2/19 path)
       { n: "It didn't splash. It went into the bay edge-first like a coin, and was gone." },
       { cg: null },
       { n: "He walked back along the pier. At each bollard he stopped, and picked up the saucer on it, and didn't close his hand, and tipped it off his open palm into the water. Thirteen times. She walked out to meet him and they did the last ones together, a saucer each, side by side, not throwing them, letting them go, the gulls on the shed roofs watching with enormous interest, and when the last one went into the bay the pier was just a pier. Bollards. Boards. Salt." },
@@ -1713,7 +1713,7 @@
           { n: "He lifted one hand. Open. Like a man on a rope who's just let go of it for a second to show somebody below that he's fine." }
         ] },
         { t: "(Don't say anything. Close your hand around his, yourself.)", notes: 3, then: [
-          { n: "She took his hand and closed it round hers herself, the way she had on the stairs, finger by finger, and held it. He looked down at it. He let her." },
+          { n: "She took his hand and closed it round hers herself, finger by finger, and held it. He looked down at it. He let her." }, // Dec 13 2026 (review) (the stairs fold plays only on one 2/19 path)
           { s: 'akihiko', f: 'neutral', t: "...That's the only way I want it held from now on. You close it. I won't. If you want it closed, you do it, and I'll let you. Every time." }
         ] }
       ] },
