@@ -196,4 +196,6 @@
   add('none', 'eqx-dorm-ken-room-redhour');
   Object.assign(P.cgFocus, { 'eqx-hand-on-seam': '70% 45%', 'eqx-in-between': '68% 45%', 'eqx-bday-jihoon': '40% 45%',
     'eqx-three-mirrors': '42% 45%' });
+  // Dec 13 2026: gore CGs (art section 75); the stand, the chair and the coat sit left of centre.
+  Object.assign(P.cgFocus, { 'eqx-gore-concourse': '35% 50%', 'eqx-gore-bowls': '38% 50%', 'eqx-gore-rows': '35% 55%' });
 })();
