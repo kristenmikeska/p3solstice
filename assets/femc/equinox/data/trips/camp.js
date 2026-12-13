@@ -427,13 +427,13 @@
   const DOCK_CG = { haechan: 'dock-haechan', jungwon: 'dock-jungwon', minji: 'dock-minji', jihoon: 'dock-jihoon', hanni: 'dock-friends', fuuka: 'dock-friends', aigis: 'dock-friends' };
   function dock(T, done) {
     const F = T.F, s = T.st;
-    T.card(F, { k: 'Day 1 · midnight', t: 'The <span>dock</span>', p: 'The fire’s out. The lake is black and full of stars.' }, () => {
+    T.card(F, { k: 'Day 1 · past one', t: 'The <span>dock</span>', p: 'The fire’s out and the red hour is over. The lake is black and full of stars.' }, () => { // Dec 13 2026 (review) (midnight to about 1:05 is the red hour in August; the dock comes after it)
       setBg(T, 'eqx-trip-camp-dock');
       const list = Object.keys(DOCK).filter(T.came);
       const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.dock = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
         go: [{ stand: { id: w, m: 'happy' } }].concat(DOCK[w].map(l => l === 'cg' ? cgIf(T, DOCK_CG[w]) : l), [() => T.cg(null)]) }));
-      const L = pick.length ? [{ k: 'Day 1 · 12:20 a.m.', t: 'Someone else couldn’t sleep either. They lie on the dock on their backs with the lake knocking underneath.', pick }, { stand: null }]
-        : [{ k: 'Day 1 · 12:20 a.m.', t: 'Solar lies on the dock on her back with the lake knocking underneath, and counts until she loses count.' /* NEW */ }];
+      const L = pick.length ? [{ k: 'Day 1 · 1:20 a.m.', t: 'Someone else couldn’t sleep either. They lie on the dock on their backs with the lake knocking underneath.', pick }, { stand: null }] // Dec 13 2026 (review) (after the red hour)
+        : [{ k: 'Day 1 · 1:20 a.m.', t: 'Solar lies on the dock on her back with the lake knocking underneath, and counts until she loses count.' /* NEW */ }]; // Dec 13 2026 (review) (after the red hour)
       T.scene(F, L, () => done());
     }, 1800);
   }

@@ -99,7 +99,7 @@
       { s: 'haechan', f: 'neutral', t: "Come here. Sit. Head back. I've done this exactly zero times, it's gonna be great." },
       { n: "She sat on the edge of the planter and he knelt behind her on the warm roof tar and cupped the water up in his two hands and let it run back through her hair, slowly, the sun on the back of his neck, the city spread out flat and gold behind them. His hands were steadier than his voice had promised." },
       { ifRomance: 'haechan', then: [
-        { n: "He took his time on purpose. When his thumb found the nape of her neck it stayed there a beat longer than any instruction his auntie could have given." }
+        { n: "He took his time on purpose. When his thumb found the nape of her neck it stayed there a beat longer than any instruction Hyein could have given." } // Dec 13 2026 (review) (Hyein taught him; no auntie in his canon)
       ], else: [
         { n: "He hummed something under his breath, a melody that didn't go anywhere yet, and broke off to tell her to stop moving." }
       ] },
@@ -314,7 +314,7 @@
         ] }
       ] },
       { cg: null },
-      { n: "When the hour let the world go the bell rang. The hundred and eighth, a full hour late, and the monk below didn't know it, and nobody in the city did, and it was the best sound she'd ever heard." },
+      { n: "When the hour let the world go the bell rang. The hundred and eighth, more than an hour late, and the monk below didn't know it, and nobody in the city did, and it was the best sound she'd ever heard." }, // Dec 13 2026 (review) (by December the red hour runs past eighty minutes)
       { stat: { courage: 2 } }
     ] });
 

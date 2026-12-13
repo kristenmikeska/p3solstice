@@ -271,8 +271,8 @@
     const F = T.F, X = (window.EQX_TRIPS || {}).school || {};
     T.setBg(F, 'eqx-trip-school-corridor', 'brightness(.45)');
     const side = X.layers && X.layers.corridor && X.layers.corridor.far && T.sheet('solar', 'sneak');
-    T.card(F, { k: 'Night two', t: 'Sneak <span>out</span>', p: 'One in the morning. The vending machines are at the end of the hall. So is the teacher.' }, () => {
-      T.card(F, { k: 'Night two · 1:04 a.m.', t: 'Down the <span>hall</span>', p: 'Hold (mouse, finger, Space or →) to creep. Stop in a doorway when the flashlight sweeps.' }, () => (side ? playSide : playSneak)(T, done), 2600);
+    T.card(F, { k: 'Night two', t: 'Sneak <span>out</span>', p: 'Half past one in the morning. The vending machines are at the end of the hall. So is the teacher.' }, () => { // Dec 13 2026 (review) (in November the red hour runs to about twenty past one)
+      T.card(F, { k: 'Night two · 1:34 a.m.', t: 'Down the <span>hall</span>', p: 'Hold (mouse, finger, Space or →) to creep. Stop in a doorway when the flashlight sweeps.' }, () => (side ? playSide : playSneak)(T, done), 2600); // Dec 13 2026 (review) (after the red hour)
     }, 1800);
   }
   function sneakEnd(T, caught, done, hud) {
@@ -494,7 +494,7 @@
         go: (T.sheet(w, 'night') || T.sheet(w, 'sneak') ? [() => arrive(T, w)] : [{ stand: { id: w, m: 'happy' } }]).concat(lines) };
     });
     pick.push({ t: '(No one. Just the cocoa.)', fn: () => { s.picks.oneam = ''; }, go: [() => arrive(T, null)].concat(NIGHT._) });
-    const L = [{ k: 'Night two · 1:11 a.m.', t: 'The vending machines. Someone said they’d meet her here.', pick }];
+    const L = [{ k: 'Night two · 1:41 a.m.', t: 'The vending machines. Someone said they’d meet her here.', pick }]; // Dec 13 2026 (review) (after the red hour)
     if (T.eer) L.push(() => { F.classList.add('eer'); if (T.cg('eqx-trip-school-can', 'eqx-trip-school-vending-red') !== 'cg') warmCan(T); },
       { t: '(Solar reaches into the tray.) There’s already a can in it. Her usual. Warm, as if it dropped a second ago, though the machine’s light says SOLD OUT.', red: true }, T.cgLine(null));
     L.push(unvend, { stand: null }, { t: 'Back in the room, the futons are all full of sleeping girls. Tomorrow is the bus home.' });

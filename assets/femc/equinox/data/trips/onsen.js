@@ -175,8 +175,8 @@
   function slippers(T, done) {
     const F = T.F;
     T.setBg(F, 'eqx-trip-onsen-genkan', 'brightness(.5)');
-    T.card(F, { k: 'Midnight', t: 'The <span>slippers</span>', p: 'Somebody knocked the shoe rack over on the way back from the bath. Everyone’s slippers are in a heap.' }, () => {
-      T.card(F, { k: 'Midnight · the genkan', t: 'Match the <span>pairs</span>', p: 'Flip two cubbies at a time. Find each pair and put them back.' }, () => playRack(T, done), 2200);
+    T.card(F, { k: '11:30 p.m.', t: 'The <span>slippers</span>', p: 'Somebody knocked the shoe rack over on the way back from the bath. Everyone’s slippers are in a heap.' }, () => { // Dec 13 2026 (review) (midnight starts the red hour; the bath closed at eleven, so this is the half hour between)
+      T.card(F, { k: '11:30 p.m. · the genkan', t: 'Match the <span>pairs</span>', p: 'Flip two cubbies at a time. Find each pair and put them back.' }, () => playRack(T, done), 2200); // Dec 13 2026 (review) (as above)
     }, 1800);
   }
   function playRack(T, done) {

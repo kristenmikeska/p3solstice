@@ -56,9 +56,9 @@
   function depart(T, done) {
     const F = T.F, s = T.st;
     T.setBg(F, 'eqx-trip-beach-morning', 'brightness(.8)');
-    T.card(F, { k: 'Equinox · 8/3 · summer break', t: 'The <span>beach</span>', p: 'The whole dorm, plus everyone they could fit on the train.', art: T.uiSrc('ui-card') }, () => {
+    T.card(F, { k: 'Equinox · 8/3 · summer break', t: 'The <span>beach</span>', p: 'Half the dorm, plus everyone they could fit on the train.', art: T.uiSrc('ui-card') }, () => { // Dec 13 2026 (review) (Fuuka, Aigis, Mitsuru, Ken and Shinjiro are not on the beach roster)
       let stay = false;
-      T.scene(F, [{ t: 'The group chat has been going since seven: the beach down the coast, the whole dorm, the noon train, bring a towel. Is Solar coming?' /* NEW */,
+      T.scene(F, [{ t: 'The group chat has been going since seven: the beach down the coast, whoever can get away, the noon train, bring a towel. Is Solar coming?' /* NEW */, // Dec 13 2026 (review) (not the whole dorm (see the roster))
         pick: [{ t: '(Grab a towel and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }], () => {
         if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
         done();

@@ -86,7 +86,7 @@
         jungwon: 'Jungwon bows at the gate, the way his grandmother taught him, and shows Solar how.', _: '' } },
       { n: 'The river steps', s: 'sitting on the steps, feet near the water', bg: 'eqx-trip-lanterns-steps', ic: 2, who: ['haechan', 'minji', 'aigis'], m: 'neutral', lines: {
         haechan: 'He sits a step below her with his back against her knees and doesn’t talk, and it’s the most peaceful she’s seen him.',
-        minji: 'Minji skips stones. She says her dad taught her. She doesn’t say which dad, which world.',
+        minji: 'Minji skips stones. She says her dad taught her, and doesn’t say anything else about him.', // Dec 13 2026 (review) (Minji has one life, Syracuse; one dad, one world)
         aigis: 'Aigis watches the water. “They come back for three days,” she says. “I would like that.”', _: '' } }] }] };
 
   function invite16(T, done) {
@@ -401,7 +401,7 @@
     haechan: [{ who: 'haechan', m: 'neutral', t: 'What’d you wish for? On the last one. Everybody wishes on the last one.' } /* NEW (was "who'd you write yours for") */, { who: 'solar', m: 'neutral', t: 'What did you wish for?' } /* NEW */,
       { who: 'haechan', m: 'smirk', t: 'Asked you first.' }, { t: 'Neither of them says. He puts his hand flat on the rail next to hers, an inch away, and leaves it there.' }],
     jungwon: [{ who: 'jungwon', m: 'neutral', t: 'My grandmother says you should always watch the last firework all the way to the end. Until the very last spark.' } /* NEW */, { t: 'He says it like he’s needed it to be true for a long time.' }],
-    minji: [{ who: 'minji', m: 'sad', t: 'Mine sank at the first rock.' } /* NEW (was "went out") */, { who: 'solar', m: 'happy', t: 'Hanni says it still counts.' }, { who: 'minji', m: 'neutral', t: 'Hanni would.' }, { t: 'But she looks lighter, after.' }],
+    minji: [{ who: 'minji', m: 'sad', t: 'Mine sank at the first rock.' } /* NEW (was "went out") */, { who: 'solar', m: 'happy', t: 'It still counts. Ask Hanni.' }, { who: 'minji', m: 'neutral', t: 'Hanni would say that.' }, { t: 'But she looks lighter, after.' }], // Dec 13 2026 (review) (Hanni only says it when Solar’s own boat sinks)
     mitsuru: [{ who: 'mitsuru', m: 'neutral', t: 'I used to watch this from a car with the windows up.' }, { t: 'Tonight the window is down. That’s all she says about it.' }],
     hyein: [{ who: 'hyein', m: 'happy', t: 'Look, look, that one’s mine. No, that one. No— okay, they all look the same, but one of them is mine.' }, { t: 'They pick one of the paper boats drifting under the bridge and decide it’s hers. It sails on very proudly.' } /* NEW (was a lantern) */],
     jihoon: [{ who: 'jihoon', m: 'neutral', t: 'I didn’t take a single picture all night. I just watched you take them.' } /* NEW */, { t: 'He says it lightly. It doesn’t land lightly.' } /* NEW */],

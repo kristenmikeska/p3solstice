@@ -251,7 +251,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Port Island Station · Respawn', time: 'Evening' },
         { n: "Kaito was a university second-year who came in three nights a week to play the same tactical shooter, polite, a bit shy, always ordered a cola and always said thank you to the vending-machine-shaped robot on the bar that didn't do anything, and on Tuesday he was in booth twelve when she arrived, which was odd, and on Friday he was still there." },
         { s: 'jbKaito', t: "Hey. Sorry. Can I get a cola? I just sat down." },
-        { n: "His eyes were red-rimmed and bright, his hair flat on one side, the same shirt, and the session timer in the corner of his screen said fifty-one hours, and the manager came over and put a hand on the back of his chair and said *Kaito-kun, you've been here since Tuesday*, and Kaito laughed like it was a joke, and looked at the timer, and stopped laughing." },
+        { n: "His eyes were red-rimmed and bright, his hair flat on one side, the same shirt, and the session timer in the corner of his screen said seventy-four hours, and the manager came over and put a hand on the back of his chair and said *Kaito-kun, you've been here since Tuesday*, and Kaito laughed like it was a joke, and looked at the timer, and stopped laughing." }, // Dec 13 2026 (review) (Tuesday to Friday is over seventy hours, not fifty-one)
         { choose: [
           { t: "(Bring him a cola and something to eat.)", stat: { kindness: 1 }, then: [
             { n: "She brought him a cola and a sandwich from the case, and he ate it all in four bites without seeming to taste it, staring at his own hands, and then said, very quietly, that he'd only played one match, he was sure, and it had been a very long match, and the map had been wrong, it kept going down." }
@@ -425,7 +425,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
       ] },
       { id: 'jb-yb-2', at: 5, after: '11/28', prev: 'jb-yb-1', scene: [
         { place: "Iwatodai Strip · Yeobo's Cafe" },
-        { n: "Mr. Saeki brought the milk at seven every morning on his route and came back at two for a coffee with two sugars and a complaint about his knees, and on Monday at two he came in and stood at the counter and looked around him like a man who has walked into the wrong house." },
+        { n: "Mr. Saeki brought the milk at seven every morning on his route and came back at two for a coffee with two sugars and a complaint about his knees, and on Sunday at two he came in and stood at the counter and looked around him like a man who has walked into the wrong house." }, // Dec 13 2026 (review) (Solar is in school at two on a Monday; Yeobo’s shifts include Sundays)
         { s: 'saeki', t: "Is this. Sorry. Is this new? What happened to Hasegawa Stationery?" },
         { n: "He'd been bringing milk to Yeobo's for as long as Yeobo's had been there. He'd said so. And he stood there in his delivery jacket, smiling uncertainly, waiting for her to explain, and the woman at the window seat set her cup down, and her reflection set its cup down after." },
         { choose: [

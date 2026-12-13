@@ -130,7 +130,7 @@
         // the custom already rang the year out with them: no planner, no queue; on to the fortune (NEW, every line)
         s.picks.custom = c; s.picks.mate = c; T.save();
         const L = c === 'haechan'
-          ? [{ bg: 'eqx-iwatodaidorm-roof-night', k: '1/1 · 12:20 a.m.<small>The dorm roof</small>', t: 'The hundred and eighth has rung, an hour late, and the city has its lights back. Nobody on the roof wants to go to bed.' },
+          ? [{ bg: 'eqx-iwatodaidorm-roof-night', k: '1/1 · 12:20 a.m.<small>The dorm roof</small>', t: 'The hundred and eighth has rung, late, and the city has its lights back. Nobody on the roof wants to go to bed.' }, // Dec 13 2026 (review) (by December the red hour is longer than an hour; matches Jungwon's path)
             { stand: { id: 'haechan', m: 'smirk' }, who: 'haechan', m: 'smirk', t: 'The temple does fortunes all night. And there’s a bridge with a view at six. I’m not sleeping anyway, so you’re not either.' },
             { stand: null, t: 'They take the empty bowls down, and their coats, and go.' }]
           : [{ bg: BG('line'), k: '1/1 · 12:15 a.m.<small>The temple gate</small>', t: 'The hundred and eighth has rung, late, and the queue has turned into a crowd going the other way. Jungwon doesn’t move to go with it.' },

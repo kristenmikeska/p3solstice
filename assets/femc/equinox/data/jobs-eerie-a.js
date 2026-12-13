@@ -83,7 +83,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Iwatodai Strip · Bookworms · The Back Room', bg: 'eqx-bookworms-backroom-red' }, // art 55B (art batch 214)
         { n: "The back room was long again. She knew it before she opened the door, because the cold was coming under it, a thin cellar draft across her ankles that smelled of old water, and because from the other side of it, down at the far end where the bulb didn't reach, a voice was reading station names, pleasantly, to nobody." },
         { s: 'hirata', t: "...then all stations. Mind the gap. Mind the gap, please." },
-        { n: "She stood with her hand on the knob. Bunkichi was at the front with a customer. Mitsuko had gone to the post office. The bulb on its cord was very still, and the dark past the sixth shelf had a faint warm color in it now, deep down, the color the sky went at midnight that nobody else in this town ever saw, and she had a very good idea what the far end of that corridor would be like, and how far down it would go." },
+        { n: "She stood with her hand on the knob. Bunkichi was at the front with a customer. Mitsuko had gone to the post office. The bulb on its cord was very still, and the dark past the sixth shelf had a faint warm color in it now, deep down, the color the sky went at midnight that the rest of the town slept through, and she had a very good idea what the far end of that corridor would be like, and how far down it would go." }, // Dec 13 2026 (review) (the whole household sees the red hour, not only Solar)
         { choose: [
           { t: "(Go in, as far as the light reaches, and call his name.)", flag: 'jb.bw-called', stat: { courage: 1 }, then: [
             { n: "She went as far as the sixth shelf and not one step past it and said his name into the dark, *Hirata-san*, in the voice she'd use to wake a sleeping passenger, polite and firm, *this is your stop*, and the reading stopped, mid-station, and there was a long quiet that had something listening in it." },
@@ -99,7 +99,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Iwatodai Strip · Bookworms' },
         { n: "Mr. Hirata was in his chair by the window when she came in, as if he'd never left it, coat buttoned, timetable in his lap, and Mitsuko was standing over him with the teapot like she didn't trust it to stay full if she put it down." },
         { s: 'hirata', t: "One night, they tell me I was gone. One night. I'd only gone for a walk. I sat down on a bench at the station and a train came in, and I got on, and I rode it to the end of the line and back, and I was home before breakfast." },
-        { s: 'mitsuko', t: "Seventeen days, Hirata-san." },
+        { s: 'mitsuko', t: "Weeks, Hirata-san. Weeks." }, // Dec 13 2026 (review) (he was gone from late summer at the earliest; not seventeen days)
         { s: 'hirata', t: "So they keep saying." },
         { ifFlag: 'jb.bw-called', then: [
           { n: "He looked up at Solar over his glasses, a long mild look, the look of a conductor checking a face against a ticket." },
@@ -400,7 +400,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { place: 'Port Island · Convenience Store', time: 'Evening' },
         { n: "The receipt printer had started doing something. Only on his receipts. Everybody else's came out with the date and the time, small and blue and correct, and Mr. Arima's came out with the date and *00:00*, and she'd thought it was a glitch the first time and torn it off and printed it again, and it said *00:00* again, and he'd taken it and folded it into his wallet without looking, the way he always did." },
         { s: 'clerk', t: "Third time this week. I called the company. They said it's not possible. I said I know it's not possible, I'm holding it." },
-        { n: "He showed her the drawer under the till where he'd been keeping the reprints, a little stack of them, seven, eight, curled and soft, and every one said the same thing, midnight, the hour that wasn't on any clock in this town for anyone but her, and she looked at them for longer than the clerk did, and he noticed that, and didn't ask." },
+        { n: "He showed her the drawer under the till where he'd been keeping the reprints, a little stack of them, seven, eight, curled and soft, and every one said the same thing, midnight, the hour that wasn't on any clock in this town for anyone but her and hers, and she looked at them for longer than the clerk did, and he noticed that, and didn't ask." }, // Dec 13 2026 (review) (the whole household sees the red hour, not only Solar)
         { choose: [
           { t: "Can I keep one?", stat: { courage: 1 }, then: [
             { s: 'clerk', t: "Keep all of them. I don't want them in my drawer." },
@@ -530,15 +530,15 @@ Object.assign(window.EQX_JOBS_EERIE, {
       { id: 'jb-ch-4', at: 11, after: '10/22', prev: 'jb-ch-3', scene: [
         { place: 'Paulownia Mall · Chagall Café' },
         { dateGlitch: true },
-        { n: "Yuu missed his Tuesday shift without calling, which he'd never done, and came in on Wednesday at the start of the rush in his apron, cheerful, tying his hair back, and said good morning, and said had she done the milk order yet, it was Tuesday, the milk came Tuesdays." },
-        { s: 'chYuu', t: "What? Why's everyone looking at me. It's Tuesday. I literally just woke up. It's Tuesday." },
-        { n: "His phone said Wednesday. The newspaper on the counter said Wednesday. He looked at both, and then he looked at his own hands, turning them over as if they might say otherwise, and he went a strange gray color under the café lights, and the date on the chalkboard behind him, where Ms. Kagami wrote it every morning, flickered as Solar looked at it, the chalk numbers shuffling, a date from somewhere else, and then nothing, and then Wednesday again." },
+        { n: "Yuu missed his Wednesday shift without calling, which he'd never done, and came in on Thursday at the start of the rush in his apron, cheerful, tying his hair back, and said good morning, and said had she done the milk order yet, it was Wednesday, the milk came Wednesdays." }, // Dec 13 2026 (review) (Solar’s Chagall days are Mon/Tue/Thu/Sat, never Wednesday)
+        { s: 'chYuu', t: "What? Why's everyone looking at me. It's Wednesday. I literally just woke up. It's Wednesday." }, // Dec 13 2026 (review) (one day later, as above)
+        { n: "His phone said Thursday. The newspaper on the counter said Thursday. He looked at both, and then he looked at his own hands, turning them over as if they might say otherwise, and he went a strange gray color under the café lights, and the date on the chalkboard behind him, where Ms. Kagami wrote it every morning, flickered as Solar looked at it, the chalk numbers shuffling, a date from somewhere else, and then nothing, and then Thursday again." }, // Dec 13 2026 (review) (one day later, as above)
         { dateGlitch: false },
         { choose: [
-          { t: "Yuu. It's Wednesday. You lost a day. Sit down.", flag: 'jb.ch-told', stat: { courage: 1 }, then: [
+          { t: "Yuu. It's Thursday. You lost a day. Sit down.", flag: 'jb.ch-told', stat: { courage: 1 }, then: [ // Dec 13 2026 (review) (one day later, as above)
             { n: "She said it plainly, the way you'd tell someone their shoelace was undone, and pushed a chair out for him, and he sat down in it hard, and stared at the floor, and after a while he said *okay*, very quietly, and then *okay*, again, and she brought him water, and he drank all of it." }
           ] },
-          { t: "(Let him think it's Tuesday. Do the milk order with him.)", flag: 'jb.ch-played', stat: { kindness: 1 }, then: [
+          { t: "(Let him think it's Wednesday. Do the milk order with him.)", flag: 'jb.ch-played', stat: { kindness: 1 }, then: [ // Dec 13 2026 (review) (one day later, as above)
             { n: "She said she hadn't done it yet, and they did the milk order together, checking the crates that had come yesterday, and he got calmer as they went, counting cartons, and by the end of it his color had come back, and he'd stopped looking at his phone, and he never asked, and she never told him, and it sat in her chest all afternoon like a swallowed stone." }
           ] }
         ] }
@@ -561,7 +561,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { n: "Ms. Kagami still made the café au lait for table four every morning, and poured it away every night. But in November she started making it with sugar, one spoon, and when Solar noticed, Ms. Kagami said, very quietly, that she'd had a feeling, and didn't say what feeling, and didn't need to." }
       ] },
       { id: 'jb-ch-q-hand', after: '11/1', scene: [
-        { n: "Yuu's hand said *WED* in ballpoint today, and *milk Tues*, and, smaller, in the crease of his palm where he probably thought nobody would see, *you were here*. She didn't ask. He caught her looking, and closed his hand, and grinned like it was nothing, and steamed the milk." }
+        { n: "Yuu's hand said *WED* in ballpoint today, and *milk Wed*, and, smaller, in the crease of his palm where he probably thought nobody would see, *you were here*. She didn't ask. He caught her looking, and closed his hand, and grinned like it was nothing, and steamed the milk." } // Dec 13 2026 (review) (the milk day moved with jb-ch-4)
       ] },
       { id: 'jb-ch-q-roof', after: '12/1', scene: [
         { n: "At closing she found the fire door to the roof stairs propped open with a folded coaster. Nobody admitted to it. She took the coaster out and let the door swing shut, and it latched, and she stood there with her hand on the bar for a moment, cold metal, and didn't push." }
