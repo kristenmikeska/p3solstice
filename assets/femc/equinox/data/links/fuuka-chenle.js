@@ -260,7 +260,7 @@
       { n: "Chenle went back to his shading. Fuuka watched him do it. She watched his hand, the pencil held flat, the grey going down in short even strokes, and Solar watched her watch it, and saw something in her face that she knew from somewhere, from the inside, though it took her a second to place it." },
       { s: 'fuuka', f: 'neutral', t: "He hears them first. The quiet places. He finds them and then I go and listen, and then I can hear that there's nothing there. But he finds them. Every time." },
       { s: 'fuuka', f: 'sad', t: "In the Well it's the same. On the Third Hill. He calls the shape of a room before I'm in it. And Mitsuru-senpai has started saying *Chenle, confirm*. After I call. *Chenle, confirm.*" },
-      { s: 'fuuka', f: 'neutral', t: "She never had anyone to confirm me. Two years. Whatever I said, everyone just ran." },
+      { s: 'fuuka', f: 'neutral', t: "She never had anyone to confirm me. A whole year. Whatever I said, everyone just ran." }, // Dec 13 2026 (review) (she has navigated since last June: a year, not two)
       { n: "She said it lightly, the way you'd mention the weather, and turned her headphones round on her neck, once, and smiled, and the smile was very good. Solar knew exactly how good. She'd been doing it in doorways all her life." },
       { s: 'chenle', f: 'flustered', t: "It's lag. It's— I'm on a worse connection, I pick things up early because I pick everything up, I'm just noisy. She's the one who's *right*. I'm just early." },
       { choose: [
@@ -272,8 +272,8 @@
         ] },
         { t: "Chenle. You're not just early.", notes: 3, then: [
           { s: 'chenle', f: 'neutral', t: "I'm a little bit just early." },
-          { s: 'solar', f: 'serious', t: "You heard the pier. You heard the thing by the water in July. She didn't." },
-          { n: "He didn't say anything for a while. He put the pencil down, lined up with the edge of the desk, the way he had in July." },
+          { s: 'solar', f: 'serious', t: "You heard the pier. You heard the thing by the water. She didn't." }, // Dec 13 2026 (review) (rank 1 can play in August)
+          { n: "He didn't say anything for a while. He put the pencil down, lined up with the edge of the desk." }, // Dec 13 2026 (review) (the July pen beat was one rank-1 choice)
           { s: 'chenle', f: 'serious', t: "...Yeah. I know. That's the part I don't like. In a game if you hear something nobody else heard, you're either cracked or you're wrong. And I'm not cracked." }
         ] },
         { t: "(Put a hand on the back of each chair.)", notes: 2, then: [
@@ -373,7 +373,7 @@
       { bg: 'eqx-commandroom-rain' },
       // BG: iwatodaidorm-commandroom-rain — the dorm's command room at night in autumn rain: the wall of monitors glowing over two desk chairs side by side, a hand-drawn map taped across the screens, rain running down the one black window.
       { n: "It had rained since Tuesday. Not hard. The thin, patient October kind that didn't fall so much as hang, that got into the dorm through every window frame and made the stairwell smell of wet concrete and the lounge smell of wet coats, drying on the backs of chairs, that nobody moved. The command room had its window shut for the first time since April. The rain ran down the black glass in long threads, and the monitors hummed, and the room was warm now, warm and close, like a room somebody had been sick in." },
-      { n: "Nobody came up any more without a reason. Since the bridge. Junpei didn't do his homework up here. Ken read in the lounge, where the fathers were. The sign on the door still said *NAVIGATION PRACTICE. PLEASE BE QUIET. (SORRY.)*, and nobody had taken it down, and nobody needed it." },
+      { n: "Nobody came up any more without a reason. Since the bridge. Junpei didn't do his homework up here. Ken read in the lounge. The sign on the door still said *NAVIGATION PRACTICE. PLEASE BE QUIET. (SORRY.)*, and nobody had taken it down, and nobody needed it." }, // Dec 13 2026 (review) (the fathers move into the dorm only on 10/26)
       { ifEvent: 'eqx-1023', then: [
         { n: "Since the Fathers' Hill the dorm had gone quieter still. People spoke on the stairs in the voices you used in a hospital. Somebody had left the lounge lamp on all night, every night, and nobody turned it off." }
       ] },
@@ -382,7 +382,7 @@
       { s: 'chenle', f: 'neutral', t: "...She hasn't slept. Since. Not properly. She sleeps here. Sitting up. I don't wake her." },
       { s: 'chenle', f: 'neutral', t: "She listens all night. At twelve, when the red comes, she puts these on and she listens for them. Your— the mothers. All night. Every night. And then at one it's over and she hasn't heard them and she sits here till it's light. And then she goes to school." },
       { n: "He said *your* and then didn't, and Solar heard him decide not to, and was grateful, and the gratitude sat in her chest like something swallowed too fast." },
-      { n: "She came in and sat on the edge of the desk, where she'd sat in July, careful of the map. The map was different. There was a third sheet now, taped below the others, and it wasn't Iwatodai. It was the Well. The shaft drawn as a long rectangle, the blocks marked off down it like floors on a building turned upside down, the Third Hill at the bottom of what they could reach, and above it, on the Second Hill's sheet, out on the mud, in pencil, a tiny upright rectangle with a dot for a knob." },
+      { n: "She came in and sat on the edge of the desk, careful of the map. The map was different. There was a third sheet now, taped below the others, and it wasn't Iwatodai. It was the Well. The shaft drawn as a long rectangle, the blocks marked off down it like floors on a building turned upside down, the Third Hill at the bottom of what they could reach, and above it, on the Second Hill's sheet, out on the mud, in pencil, a tiny upright rectangle with a dot for a knob." }, // Dec 13 2026 (review) (sitting on the desk was one rank-1 choice, maybe in August)
       { s: 'chenle', f: 'neutral', t: "A door. A week after the bridge. Second Hill, on the mud, a kilometer out. Just standing there. A door with a brass knob. And behind it there was a kitchen. Somebody's kitchen. Like the real one. A kettle on the stove." },
       { s: 'chenle', f: 'sad', t: "She couldn't see it. I called it and she said *where*. I said *there, there, it's right there, it's right in front of Akihiko-senpai*, and she said *Chenle-kun, there's nothing there*. And Akihiko-senpai put his hand out and touched it. And it was there." },
       { s: 'chenle', f: 'neutral', t: "She went in the bathroom after. In the morning. For a long time. I sat outside. I didn't knock. You don't knock on a door at the moment. That's a rule now too." },
@@ -400,7 +400,7 @@
           { s: 'chenle', f: 'sad', t: "I can't sleep while she's listening. If she hears something and she's on her own— I don't want her to be on her own when she hears it. That's the whole point of two." }
         ] }
       ] },
-      { n: "They sat. The rain ran down the window. On the middle screen a cursor blinked at the edge of the town map, where somebody, Fuuka, had zoomed in on the bridge until it filled the monitor, and the grey she'd shaded on it in August had been gone over again and again since, harder each time, until the pencil had gone shiny and torn the paper in one place, near the middle of the span." },
+      { n: "They sat. The rain ran down the window. On the middle screen a cursor blinked at the edge of the town map, where somebody, Fuuka, had zoomed in on the bridge until it filled the monitor, and the grey she'd shaded on it in the summer had been gone over again and again since, harder each time, until the pencil had gone shiny and torn the paper in one place, near the middle of the span." }, // Dec 13 2026 (review) (rank 2 can play in September)
       { s: 'chenle', f: 'neutral', t: "At home there's a thing. I'm not going to tell it. It's not mine. It's the house's. Something happened at a party and everybody on campus talks about it. People who weren't there. People who don't know anybody." },
       { s: 'chenle', f: 'neutral', t: "I'm not in it. I'm just in the house. So when I go to class people look at me like I might know something. And then they look away because I'm nobody. I'm the guy in the back row with the hoodie. I hold the corner. Nobody looks at the corner." },
       { s: 'chenle', f: 'sad', t: "...Here I'm a dot on a screen everybody's watching. When I say *left* five people go left. I'm the only one who heard the door." },
@@ -432,7 +432,7 @@
           { s: 'fuuka', f: 'happy', t: "I'm glad. I'm glad something does." }
         ] }
       ] },
-      { n: "Fuuka sat down again, in the good chair, with her tea in both hands. She looked at the map. Not at the town sheet. At the top margin of it, where in July Chenle had written *IF ONE HEARS, SAY*, and she'd written *(sorry if it's nothing)* and he'd crossed it out with one straight line." },
+      { n: "Fuuka sat down again, in the good chair, with her tea in both hands. She looked at the map. Not at the town sheet. At the top margin of it, where the two of them wrote down their rules." }, // Dec 13 2026 (review) (IF ONE HEARS, SAY was one rank-1 choice)
       { n: "There was something else under it now, in her hand. Rubbed out. You could still see the dents the pencil had made, three words, and an eraser smudge over them the size of a thumb." },
       { s: 'fuuka', f: 'neutral', t: "Mitsuru-senpai says when this is over. If it's ever over. That the doors might go both ways. That some people might be able to go home. Through a door like the one in the mud. Into their own kitchen." },
       { s: 'fuuka', f: 'neutral', t: "Chenle-kun could go home. He should. He's got a home. He's got a team. He's got a corner." },
@@ -547,7 +547,7 @@
         ] }
       ] },
       { n: "They let the cabinet run its demo and sat on its step, the three of them, Fuuka in the middle with the arcade's headphones in her lap, while the crane machines sang and the rain came and went against the front windows. Somebody at the racing seats was losing very loudly. The fried-octopus smell came in in waves." },
-      { s: 'fuuka', f: 'neutral', t: "It was my idea. Coming here. He finds things I can't. The door in the mud. The thing on the hill in August. The pier." },
+      { s: 'fuuka', f: 'neutral', t: "It was my idea. Coming here. He finds things I can't. The door in the mud. The thing on the hill. The pier." }, // Dec 13 2026 (review) (rank 2 can play in September)
       { ifEvent: 'eqx-fathers-go', then: [
         { s: 'fuuka', f: 'sad', t: "...The mothers. Under the Third Hill. I've listened for them every night since the bridge, all night, every night, and he went down to the bottom once and heard them. Telling the story in each other's voices." },
         { s: 'chenle', f: 'neutral', t: "I was closer. I was literally closer. That's all it was." }
@@ -561,7 +561,7 @@
         { s: 'chenle', f: 'neutral', t: "Chairs settle. It's a known thing about chairs." }
       ], else: [
         { ifChoice: { 'asks.fuuka-chenle': 'no' }, then: [
-          { s: 'chenle', f: 'neutral', t: "I'm on shift anyway. Might as well be on shift and good at it. I'm counting. Shift thirty-four. It's in the margin." },
+          { s: 'chenle', f: 'neutral', t: "I'm on shift anyway. Might as well be on shift and good at it. I'm counting. Every shift. It's in the margin." }, // Dec 13 2026 (review) (the count since rank 3 depends on the play date)
           { s: 'fuuka', f: 'sad', t: "He writes a number every night. Under the bridge. I don't like looking at it. It looks like a countdown." },
           { s: 'chenle', f: 'neutral', t: "It's a count-up. It's literally going up." }
         ], else: [
@@ -609,7 +609,7 @@
         { t: "Then you only ever listen at it together. Never one of you alone.", notes: 3, flag: 'eqx-fc-house-two', then: [
           { s: 'fuuka', f: 'neutral', t: "*Together. So one of us is always listening to the other one.*" },
           { s: 'chenle', f: 'neutral', t: "*...Like a duo queue. One plays, one watches the one playing.*" },
-          { n: "He wrote it in the margin, under *IF ONE HEARS, SAY*, in square capitals: *HOUSE = 2 ONLY.* Fuuka underlined *2*. Then she reached over, without looking, and put two fingers on the inside of his wrist, lightly, where the pulse was, and left them there, and he let her, and pretended to be very interested in the map." }
+          { n: "He wrote it in the top margin, with their other rules, in square capitals: *HOUSE = 2 ONLY.* Fuuka underlined *2*. Then she reached over, without looking, and put two fingers on the inside of his wrist, lightly, where the pulse was, and left them there, and he let her, and pretended to be very interested in the map." } // Dec 13 2026 (review) (IF ONE HEARS, SAY was one rank-1 choice)
         ] },
         { t: "(Take his headset off him. Gently. Hold it in your lap.)", notes: 2, flag: 'eqx-fc-house-off', then: [
           { n: "She reached over and lifted it off his head, carefully, the way you'd take something off a child who'd fallen asleep in it, and held it in her lap. The voices in it went small and tinny. The town went on in her own ears without him in it." },
@@ -681,7 +681,7 @@
       { n: "He did it the way he'd done it a thousand times, Solar could see that: one knee on the seat first, the chair turning under him, the hand on the desk edge, his back finding the shape it had worn into the cushion. The chair didn't squeak. He put the headset on, over his hood, over his own headset, two pairs, a hat on a hat, and sat with his hands on the keyboard and didn't press anything." },
       { n: "And the room said it. Not out loud. The way a warm room says it after a long night in the cold. Through the soles of your feet and the backs of your knees. *Hold the corner. That's your job. You're good at it. Nobody looks at the corner. Nobody will ever look at you here, and nobody will ever talk about you, and you'll be exactly where you're supposed to be every night, for everyone, forever.*" },
       { s: 'chenle', f: 'sad', t: "...I can't hear anybody. In this. The team. It's on. It's live. There's nobody in it." },
-      { s: 'chenle', f: 'sad', t: "I miss them, Sol. I told you in October I didn't want to go back to the corner. I meant it. And I miss them so much I can't breathe in here. I miss being the tank. I miss being the guy everyone stands behind." },
+      { s: 'chenle', f: 'sad', t: "I miss them, Sol. I told you I didn't want to go back to the corner. I meant it. And I miss them so much I can't breathe in here. I miss being the tank. I miss being the guy everyone stands behind." }, // Dec 13 2026 (review) (rank 3 can play in November)
       { s: 'chenle', f: 'sad', t: "Both. It's both. That's so stupid. Why's it both." },
       { s: 'fuuka', f: 'neutral', t: "*Chenle-kun. You've been stopped for two minutes. I can hear your heart. It's slowing down. It's slowing down like you're falling asleep.*" },
       { s: 'fuuka', f: 'sad', t: "*...Confirm. Please. Chenle-kun, confirm.*" },
@@ -697,8 +697,8 @@
           { s: 'chenle', f: 'neutral', t: "...Yeah. Yeah. She is. Okay." },
           { n: "He said it the way you'd agree with a shotcaller you didn't think was right. He didn't look at her." }
         ] },
-        { t: "(Don't say anything. Put your hand on the back of his chair, the way you did in August.)", notes: 3, flag: 'eqx-fc-hand', then: [
-          { n: "She put her hand on the back of the chair, on the tape with his name on it. The chair was warm. Not his warmth. The room's. Under her palm she felt him lean back, a centimeter, the way he had in August, until the chair touched her knuckles; and stay there; and then, slowly, sit up again, away from it, on his own." }
+        { t: "(Don't say anything. Put your hand on the back of his chair.)", notes: 3, flag: 'eqx-fc-hand', then: [ // Dec 13 2026 (review) (the August chair beat was one rank-2 choice)
+          { n: "She put her hand on the back of the chair, on the tape with his name on it. The chair was warm. Not his warmth. The room's. Under her palm she felt him lean back, a centimeter, until the chair touched her knuckles; and stay there; and then, slowly, sit up again, away from it, on his own." } // Dec 13 2026 (review) (the August chair beat was one rank-2 choice)
         ] }
       ] },
       { ifChoice: { 'asks.fuuka-chenle': 'yes' }, then: [
@@ -708,7 +708,7 @@
       ], else: [
         { ifChoice: { 'asks.fuuka-chenle': 'no' }, then: [
           { s: 'chenle', f: 'neutral', t: "...Shift's not over. Up there. You don't leave a shift. You hold till you can't and then you swap. I can still hold." },
-          { n: "He stood up. He put the mended headset down, lined up with the edge, and patted it once, flat, the way he'd patted the folded map in his pocket in August. The way you'd pat something you were coming back for." }
+          { n: "He stood up. He put the mended headset down, lined up with the edge, and patted it once, flat. The way you'd pat something you were coming back for." } // Dec 13 2026 (review) (patting the map was one rank-2 choice)
         ], else: [
           { s: 'chenle', f: 'neutral', t: "...Ready check." },
           { n: "He said it out loud, to the room, to nobody. Then, quieter, the way Fuuka said it every night like a confession: *I'm going up because I want to.* He stood. The chair rolled back and turned, slowly, and stopped facing the door." },
@@ -739,7 +739,7 @@
           { n: "Fuuka wrote it, carefully, copying his capitals, *CHNL*, and they came out round in her hand however hard she tried to make them square, and she looked at them and apologised to them under her breath, and he said *no, keep it, it's better*, and meant it." }
         ] },
         { t: "(Take the pen. Write *here*.)", notes: 3, then: [
-          { n: "She took the pen out of Fuuka's fingers and wrote it on the tape, lowercase, in her own hand, which on that chair looked like nobody's. *here.* The callout they'd made for the dorm in July. One syllable. If someone yells it in the red, everyone knows where to run." },
+          { n: "She took the pen out of Fuuka's fingers and wrote it on the tape, lowercase, in her own hand, which on that chair looked like nobody's. *here.* The callout they used for the dorm. One syllable. If someone yells it in the red, everyone knows where to run." }, // Dec 13 2026 (review) (naming Here was one rank-1 choice, maybe in August)
           { s: 'chenle', f: 'neutral', t: "...That's a good chair name. That's a really good chair name. It's staying." }
         ] }
       ] },
@@ -821,7 +821,7 @@
       { n: "Two headsets lay on the desk in front of the chairs. They were talking." },
       { s: 'fuuka', f: 'neutral', t: "*Stay in the chair. Stay in the chair, Chenle-kun. You're allowed. Nobody gets up. Then nobody's ever alone in the next room.*" },
       { s: 'chenle', f: 'neutral', t: "*Tell him to stay, noona. He'd listen to you. Stay in the chair. Both of us. Forever. Then you're never the only one listening.*" },
-      { n: "The real ones were in her ear. The real ones were up the hill, in the real room, and she could hear them breathing, and she could hear the copies on the desk asking each other, in their own voices, for the thing each of them had asked her for in October in the rain; and they sounded exactly alike. Exactly. To the breath." },
+      { n: "The real ones were in her ear. The real ones were up the hill, in the real room, and she could hear them breathing, and she could hear the copies on the desk asking each other, in their own voices, for the thing each of them had asked her for in the rain; and they sounded exactly alike. Exactly. To the breath." }, // Dec 13 2026 (review) (rank 3 can play in November)
       { s: 'akihiko', f: 'serious', t: "...Which ones are ours." },
       { n: "Yukari had her bow up. She didn't know where to point it." },
       // CG: eqx-confirm (in, art batch 206, Nov 29) — a blood-red command room at the bottom of a well, its ceiling a still black mirror of water, two empty desk chairs bolted side by side to the floor with steel brackets, two headsets lying on the desk lit by monitors that show a town map shaded entirely grey except one small white square.
@@ -840,7 +840,7 @@
           { n: "A pause in her ear. On the desk the copies didn't pause. That was the first thing." },
           { s: 'chenle', f: 'neutral', t: "*...Big Shop is one syllable faster than konbini by the station.*" },
           { s: 'fuuka', f: 'neutral', t: "*It's still a small shop.*" },
-          { n: "On the desk the floor's headsets said *Big Shop*, and *Here*, and *stay in the chair*, and didn't argue about the shop. They didn't argue about anything. They'd taken the callouts off the map and left the notes in pencil underneath them, the small round arguing ones, *(very small)*, *(he asked)*, *(sorry if it's nothing)*. Two handwritings on one map, and something had only been able to copy one of them." }
+          { n: "On the desk the floor's headsets said *Big Shop*, and *Here*, and *stay in the chair*, and didn't argue about the shop. They didn't argue about anything. They'd taken the callouts off the map and left the notes in pencil underneath them, the small round arguing ones, *(very small)*, *(he asked)*. Two handwritings on one map, and something had only been able to copy one of them." } // Dec 13 2026 (review) ((sorry if it's nothing) was one rank-1 choice)
         ] },
         { t: "(Pull every plug out of the back of the desk.)", notes: 2, then: [
           { n: "She went round the desk and got down on her knees and pulled the cables out of the back of it, all of them, a fistful, black and red, and the monitors stayed on, and the headsets on the desk went on talking. There was nothing on the ends of the cables. Not wires. They were full of flour, packed tight, white, and it ran out of them onto her hands." },
@@ -850,16 +850,16 @@
       ] },
       { flag: 'eqx-floor-fuuka-chenle' },
       { ifChoice: { 'asks.fuuka-chenle': 'yes' }, then: [
-        { n: "On the desk, between the two talking headsets, someone had written in the margin of the map in pencil, in the heavy pressed hand, under where the real one said *IF ONE HEARS, SAY*: *2 CHAIRS*. Underlined twice. Exactly as Chenle had written it in October. Every line of it. Except that the pencil had gone through the paper." },
+        { n: "On the desk, between the two talking headsets, someone had written in the margin of the map in pencil, in the heavy pressed hand: *2 CHAIRS*. Underlined twice. Exactly as Chenle had written it up the hill. Every line of it. Except that the pencil had gone through the paper." }, // Dec 13 2026 (review) (IF ONE HEARS, SAY was one rank-1 choice; rank 3 can play in November)
         { s: 'chenle', f: 'sad', t: "*...That's mine. That's what I wrote. Why's it got what I wrote.*" },
         { n: "Nobody answered him. The two bolted chairs sat side by side with their backs to the room, waiting, and the room was warm, and so comfortable, and Solar looked at the brackets through the casters and understood that nobody had ever been meant to get up out of them; that the bolts were the point; that a chair you were allowed to stay in, forever, by someone who loved you, was a chair you could never be asked to leave." }
       ], else: [
         { ifChoice: { 'asks.fuuka-chenle': 'no' }, then: [
-          { n: "On the desk, in the margin of the map, under *IF ONE HEARS, SAY*, someone had written a number, the way Chenle wrote his shifts. Not thirty-four. Not forty. A number so long it ran off the edge of the paper and on across the desk and down its leg and along the floor, in the heavy pressed hand, and stopped under the cheap chair, at the bolt." },
+          { n: "On the desk, in the margin of the map, someone had written a number, the way Chenle wrote his shifts. Not thirty-four. Not forty. A number so long it ran off the edge of the paper and on across the desk and down its leg and along the floor, in the heavy pressed hand, and stopped under the cheap chair, at the bolt." }, // Dec 13 2026 (review) (IF ONE HEARS, SAY was one rank-1 choice)
           { s: 'chenle', f: 'neutral', t: "*...That's not a shift. That's not a count-up. There's no end on it.*" },
           { s: 'fuuka', f: 'sad', t: "*It's how many nights it wants. It wants all of them.*" }
         ], else: [
-          { n: "On the desk, in the margin of the map, under *IF ONE HEARS, SAY*, someone had copied what was written there at home. *MINE*, in capitals, and the little arrow at the good chair, *(HERS)*. In the heavy pressed hand, very neatly. And then, under both, in the same hand, a third word that wasn't on the real map: *OURS*." },
+          { n: "On the desk, in the margin of the map, someone had copied what was written there at home. *MINE*, in capitals, and the little arrow at the good chair, *(HERS)*. In the heavy pressed hand, very neatly. And then, under both, in the same hand, a third word that wasn't on the real map: *OURS*." }, // Dec 13 2026 (review) (IF ONE HEARS, SAY was one rank-1 choice)
           { n: "And under the real *(HERS)*, on the real map up the hill, Fuuka had written *(sorry)* and crossed it out herself. Down here, there was no *(sorry)*. There was nothing crossed out at all." },
           { s: 'fuuka', f: 'neutral', t: "*...It doesn't know what crossing out is for. It thinks you only write what you mean.*" }
         ] }
@@ -873,7 +873,7 @@
       { ifChoice: { 'asks.fuuka-chenle': 'yes' }, then: [
         { n: "Except the cheap one stuck. Chenle pushed off with his feet and it turned a quarter and stopped, with a small dry crunch, and he frowned and pushed again and it wouldn't go." },
         { n: "He got down on the floor and looked. They all did. The casters of the cheap chair were packed. White. Flour, pressed into the wheels so tight they couldn't turn, the way grit packs into the wheels of a suitcase dragged through a beach. Nobody had brought flour up here. Nobody here baked." },
-        { s: 'fuuka', f: 'sad', t: "...That's why it stopped squeaking. In October. It settled. It didn't settle." },
+        { s: 'fuuka', f: 'sad', t: "...That's why it stopped squeaking. It settled. It didn't settle." }, // Dec 13 2026 (review) (rank 3 can play in November)
         { n: "Chenle sat back on his heels and looked at it. Then he got up and took the toothbrush out of the mug on the shelf, the one they used to clean the keyboard, and lay down on his back under his chair, and began to clean the wheels out, one at a time, slowly, with the bristles, and Fuuka got down on the floor beside him with her phone's light and held it for him, and neither of them said anything. Solar sat on the desk. It took forty minutes. When the last wheel turned he spun the chair round once, all the way, empty, and it squeaked, loud and stupid and ordinary, and Fuuka put her hand over her mouth and laughed until she cried." }
       ], else: [
         { ifChoice: { 'asks.fuuka-chenle': 'no' }, then: [
@@ -906,7 +906,7 @@
           { s: 'chenle', f: 'neutral', t: "I'll walk to Home Base when it's light. Jaemin waits up. He pretends he's not waiting up. He's always on the stairs." }
         ] }
       ] },
-      { n: "When she went down the stairs she heard them through the half-open door. Not talking. The space heater ticking. A chair squeaking as somebody leaned back in it, and then the other one, squeaking back, as if in answer; and then Fuuka's voice, very low, beginning the count, *one*, and Chenle's after it, *two*, and on, the two of them together, floor by floor, down through the sleeping dorm, all the way to the lounge, where at the end of the count, every night now, there was an old woman in an armchair who'd be counting too." }
+      { n: "When she went down the stairs she heard them through the half-open door. Not talking. The space heater ticking. A chair squeaking as somebody leaned back in it, and then the other one, squeaking back, as if in answer; and then Fuuka's voice, very low, beginning the count, *one*, and Chenle's after it, *two*, and on, the two of them together, floor by floor, down through the sleeping dorm, all the way to the lounge, where at the end of the count, every night now, there was a woman in an armchair who'd be counting too." } // Dec 13 2026 (review) (Mrs. Kim is a mother of a nineteen-year-old, not old)
     ] },
     // Rank 7 (after 1/10, Coming of Age Day): the field sheet, the speech asked for, the yes-sayers' hearts slowing. No Mrs. Oka (gone since 12/21).
     { after: '1/10', title: '7: next year', place: 'Iwatodai Dorm · Command Room', time: 'Evening', music: 'tender', scene: [
@@ -930,7 +930,7 @@
         { t: "What does the field sound like, Fuuka?", notes: 3, then: [
           { n: "She didn't answer at once. She turned her chair a little toward the screens and then back to the window, as if she'd needed to check it was still there." },
           { s: 'fuuka', f: 'neutral', t: "Quiet. Mostly. Like a room after everybody's gone to bed. And under the quiet, very slow, something... going on. Like when you're lying awake and you can hear the house settle. Except it doesn't settle. It just keeps going on." },
-          { s: 'chenle', f: 'neutral', t: "I can't hear it. Not properly. I'm three floors short. It's the first thing she's had first since August. She keeps apologising for it." },
+          { s: 'chenle', f: 'neutral', t: "I can't hear it. Not properly. I'm three floors short. She's had it first for weeks now. She keeps apologising for it." }, // Dec 13 2026 (review) (she heard things first in ranks 4 and 6 too)
           { s: 'fuuka', f: 'flustered', t: "Because it's not a nice thing to have first!" }
         ] },
         { t: "(Look at the rows on his sheet.)", notes: 2, then: [
@@ -947,7 +947,7 @@
       { s: 'fuuka', f: 'sad', t: "That's not a speech, that's a list. Everything I write comes out a list." },
       { choose: [
         { t: "Do it, Fuuka. Say yes when she asks again.", notes: 2, flag: 'eqx-fc-speech-do', then: [
-          { n: "Fuuka looked at her. It was the look she'd had in October with the blind-walk mask in her hand: a person being pushed off a high board by someone she trusted, who had decided to trust them anyway." },
+          { n: "Fuuka looked at her. It was the look of a person being pushed off a high board by someone she trusted, who had decided to trust them anyway." }, // Dec 13 2026 (review) (the blind walk was rank 2, and Solar wore the mask)
           { s: 'fuuka', f: 'neutral', t: "...You think so. You think I should." },
           { s: 'solar', f: 'happy', t: "I think everybody in that gym will want to hear the one who heard them. All year." },
           { s: 'fuuka', f: 'sad', t: "Not everybody in that gym will be there to hear it. That's what I'm scared of. I'm scared I'll stand up in March and count the room and get the wrong number." }
@@ -969,7 +969,7 @@
       { s: 'fuuka', f: 'neutral', t: "And some of them... keep time with each other. I didn't notice until this month. Two boxes in two different houses, going tick, tick, and every so often, not always, in step. People who've spent a lot of time together. Married people. The old couple at the dry cleaner's. Ken-kun and Koromaru, always, exactly." },
       { s: 'chenle', f: 'neutral', t: "And you. You're in step with half the dorm. Just for a beat or two. Then out. Then in with somebody else. She's been mapping it. It's horrible. It's the best data I've ever seen." },
       { s: 'fuuka', f: 'neutral', t: "...So he drew them as lines. People who are in step. Like strings, between boxes. If you look at the town in the red there are thousands. Thin ones. Some of them very strong." },
-      { n: "He'd drawn them. Solar saw it now: on the town sheet, faint, so faint you had to tilt your head to the window light to catch the graphite shine, hundreds of fine lines going from house to house, from the dorm out to the guesthouse, to the boarding house on the corner where the fathers had lived, to the Strip, to the shrine. Most of them went to the dorm. A great many went to one window on the second floor." },
+      { n: "He'd drawn them. Solar saw it now: on the town sheet, faint, so faint you had to tilt your head to the window light to catch the graphite shine, hundreds of fine lines going from house to house, from the dorm out to the guesthouse, to the boarding house by the river where the fathers had lived, to the Strip, to the shrine. Most of them went to the dorm. A great many went to one window on the second floor." }, // Dec 13 2026 (review) (the boarding house is by the river)
       { s: 'chenle', f: 'neutral', t: "That's your room. Don't look at it like that. It's not a target. It's a... it's like a support with a lot of healing links. You're tied to a lot of people." },
       { s: 'chenle', f: 'neutral', t: "I don't know what it's for. I just know if it ever comes to pulling, it's going to matter how many lines we've got. In a game it would. In a game you'd want to count them before the fight, not during." },
       { s: 'fuuka', f: 'sad', t: "...I hate it when he says *in a game*. It's always true." },
@@ -1052,8 +1052,8 @@
           { s: 'chenle', f: 'sad', t: "I heard his row. I heard us not get there. I was the one counting. I said *pick*." }
         ] },
         { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 1 }, then: [
-          { s: 'fuuka', f: 'sad', t: "The girls used to rehearse in the big tatami room and I'd listen to them from up here. Not on purpose. Five hearts going exactly together, like one person running. I used to put my head down on the desk and just... listen to them be in time. It was the nicest sound in the house." },
-          { s: 'fuuka', f: 'sad', t: "Now when Yunjin-chan practises on her own I can hear the gaps. Where the others would be. She dances round them." }
+          { s: 'fuuka', f: 'sad', t: "The girls used to rehearse at night and I'd listen to them from up here. Not on purpose. Five hearts going exactly together, like one person running. I used to put my head down on the desk and just... listen to them be in time. It was the nicest sound in the house." }, // Dec 13 2026 (review) (Fuuka could never hear the boarding house)
+          { s: 'fuuka', f: 'sad', t: "Now when Yunjin-chan practises I can hear the gaps. Where someone should be. She dances round them." } // Dec 13 2026 (review) (one to four of the girls can be lost)
         ] },
         { ifFlag: 'dead.cherry', then: [
           { s: 'fuuka', f: 'sad', t: "Cherry-san gave me the burnt ones. From the bakery. Every week. She said the burnt ones were for people who stayed up too late, and I was the person who stayed up latest in the whole of Iwatodai, so I got them all. She was right. She was always right about who was awake." }
@@ -1073,7 +1073,7 @@
         { t: "(Take Fuuka's hand. Push her sleeve back, gently, and look at the bruise.)", notes: 3, then: [
           { n: "Fuuka let her. She turned her wrist over on the desk, palm up, and Solar pushed the cardigan back and looked: the ring of it, the colour, the faint ridged print in the bruise where a rope's twist would be, if there'd been a rope." },
           { s: 'fuuka', f: 'neutral', t: "It doesn't hurt. Sorry. It does. It doesn't hurt the way it looks like it should." },
-          { n: "Solar put her thumb, very lightly, over the inside of the wrist, where the pulse was, the way Fuuka had done it to Chenle in October. Fuuka looked at the thumb. Her pulse was going too fast. She let Solar count it, and didn't say anything, and after a while it slowed." }
+          { n: "Solar put her thumb, very lightly, over the inside of the wrist, where the pulse was. Fuuka looked at the thumb. Her pulse was going too fast. She let Solar count it, and didn't say anything, and after a while it slowed." } // Dec 13 2026 (review) (the October pulse was one rank-4 choice)
         ] },
         { t: "Put the battery back, Fuuka. Let it be the twenty-fourth.", notes: 2, flag: 'eqx-fc-clock', then: [
           { n: "Fuuka put her hand in her cardigan pocket and held the battery there for a long time without taking it out. Then she took it out and looked at it. A plain double A, warm from her." },
@@ -1129,25 +1129,25 @@
       ] },
       { cg: null },
       { n: "At one the red went, and the clock went on from wherever it had stopped." },
-      { n: "Fuuka got up first. She stood with her hand on the back of her chair, and then she put it on the back of his, the cheap one, beside his shoulder, the way she had in October; and he didn't move; and she said, low, without looking at him, the thing Solar had known she'd say since the night of the twentieth." },
+      { n: "Fuuka got up first. She stood with her hand on the back of her chair, and then she put it on the back of his, the cheap one, beside his shoulder, the way she had before; and he didn't move; and she said, low, without looking at him, the thing Solar had known she'd say since the night of the twentieth." }, // Dec 13 2026 (review) (rank 4 can play in November)
       { s: 'fuuka', f: 'sad', t: "He stays up after. Every night since. After I go down. He puts the headset back on at two and he listens to the field till it's light. To the rows. To the ones standing in them." },
       { s: 'chenle', f: 'neutral', t: "Somebody should. They don't have anybody. Nobody's holding their line. I can at least... be on comms. Be the guy on comms. That's what I'm good for. That's literally the only thing I'm good for." },
       { ifChoice: { 'asks.fuuka-chenle': 'yes' }, then: [
         { s: 'chenle', f: 'neutral', t: "And you said stay. In the chair. You told me I was allowed. So I'm staying in it. All night. That's allowed, right? You said." },
-        { n: "He said it reasonably. That was the worst of it. He said it like a boy quoting the rules of a game back to the person who'd written them, and the cheap chair under him didn't squeak, and Solar remembered the flour in its wheels in December, and the toothbrush, and wondered how long it had taken to come back." }
+        { n: "He said it reasonably. That was the worst of it. He said it like a boy quoting the rules of a game back to the person who'd written them, and the cheap chair under him didn't squeak, and Solar remembered the flour in its wheels, and the toothbrush, and wondered how long it had taken to come back." } // Dec 13 2026 (review) (rank 6 can play in January)
       ], else: [
         { ifChoice: { 'asks.fuuka-chenle': 'no' }, then: [
           { s: 'chenle', f: 'neutral', t: "It's a shift. You hold till somebody swaps you. Nobody's swapping. So I hold." },
-          { n: "In the margin, under the column of numbered shifts that had stopped at an empty box in December, he'd started writing again. Not numbers. Times. *0200–0641.* Every night since the twentieth. Four of them." }
+          { n: "In the margin, under the column of numbered shifts that had stopped at an empty box, he'd started writing again. Not numbers. Times. *0200–0641.* Every night since the twentieth. Four of them." } // Dec 13 2026 (review) (rank 6 can play in January)
         ], else: [
           { s: 'chenle', f: 'neutral', t: "I picked it. I did a ready check. At two. On my own. I said *ready* and I meant it. That's still picking, isn't it? If you pick something bad?" }
         ] }
       ] },
       { choose: [
         { t: "Not alone. If you listen to them, you wake one of us and we listen with you.", notes: 3, then: [
-          { s: 'chenle', f: 'neutral', t: "...House rule. Like the boarding house. Two only." },
+          { s: 'chenle', f: 'neutral', t: "...House rule. Two only. Like a duo queue." }, // Dec 13 2026 (review) (HOUSE = 2 ONLY was one rank-4 choice)
           { s: 'fuuka', f: 'neutral', t: "Me. Wake me. I'm awake anyway. I'm always awake at two. Mrs. Kim will lend me her chair." },
-          { n: "He looked at her. Then he wrote it in the margin under *HOUSE = 2 ONLY*, in square capitals: *FIELD = 2 ONLY*. Fuuka underlined *2*. Twice. Hard enough to go through." }
+          { n: "He looked at her. Then he wrote it in the margin, in square capitals: *FIELD = 2 ONLY*. Fuuka underlined *2*. Twice. Hard enough to go through." } // Dec 13 2026 (review) (HOUSE = 2 ONLY was one rank-4 choice)
         ] },
         { t: "Chenle. They can't hear you. You know that. They're not on the line.", notes: 2, then: [
           { n: "He looked at the map for a long time. At the crosses. His hand came up to his glasses and stayed there." },
@@ -1155,7 +1155,7 @@
         ] },
         { t: "(Unplug his headset from the desk. Coil the cable. Put it in your bag.)", notes: 2, then: [
           { n: "She did it slowly, so he could stop her. He didn't. He watched her coil the cable round her hand, the way he'd taught Fuuka to, over and under so it wouldn't kink, and put it in her bag, and zip the bag." },
-          { s: 'chenle', f: 'neutral', t: "...That's the second timeout you've called on me. You know that? You're the only shotcaller I've ever had who takes the headset." },
+          { s: 'chenle', f: 'neutral', t: "...That's a timeout. You know that? You're the only shotcaller I've ever had who takes the headset." }, // Dec 13 2026 (review) (the first timeout was one rank-4 choice)
           { s: 'fuuka', f: 'neutral', t: "Good. Somebody should." }
         ] }
       ] },
@@ -1166,7 +1166,7 @@
     { after: '2/9', title: '9: the list', place: 'Iwatodai Dorm · Command Room', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-commandroom' },
       { n: "The command room smelled of chocolate. Burnt chocolate, specifically, and under it the good kind, and under that the radiator's hot dust; and every flat surface that wasn't keyboard had a sheet of baking paper on it with something cooling, dark little rounds set out in rows like counters on a board, some of them with a crooked white initial piped on top." },
-      { s: 'fuuka', f: 'flustered', t: "Sorry! Sorry. Don't touch the ones on the printer. Yukari-chan's doing hers downstairs and there wasn't room and the kitchen's full of mothers. They're for Friday. They're friend ones. They're mostly friend ones." },
+      { s: 'fuuka', f: 'flustered', t: "Sorry! Sorry. Don't touch the ones on the printer. Yukari-chan's doing hers downstairs and there wasn't room and the kitchen's full of mothers. They're for Monday. They're friend ones. They're mostly friend ones." }, // Dec 13 2026 (review) (Valentine's Day 2/14 is a Monday)
       { s: 'chenle', f: 'neutral', t: "She's made fifty. I counted. I'm a statistic now. I'm one of fifty." },
       { s: 'fuuka', f: 'neutral', t: "Fifty-three. And you're not a statistic, you've got a C. It's the only one with a C. You should feel very special about the C." },
       { n: "Chenle looked at the C. It was on a round near the edge of the printer, piped in white, slightly lopsided, the bottom curl trailing off where the bag had run out. He looked at it for longer than a C needed." },
@@ -1191,7 +1191,7 @@
       ] },
       { n: "The speech was on the desk. All of it. Every draft, Solar saw, in a stack, clipped together with one of the big black Kirijo binder clips: the four from January and six more, ten in all, each one with the same first line in the same round hand. *I was asked to talk about the year.*" },
       { n: "And under the line, every time, a list." },
-      { n: "Not the same list. That was the thing. She turned the pages and they changed. The early ones were the household in order, floor by floor, the way she counted at night. Later the names had moved about, into an order Solar didn't know until she saw it: the order people had arrived. April's first, under a line. Then July. Then August, the parents, in a row. And on the last draft, the most recent, the order was something else again, something she couldn't work out at all, until she saw who was at the top and who was at the bottom, and who came after whom, and understood that Fuuka had put them in the order of who sat with whom. Who'd been in step. Who'd kept time." },
+      { n: "Not the same list. That was the thing. She turned the pages and they changed. The early ones were the household in order, floor by floor, the way she counted at night. Later the names had moved about, into an order Solar didn't know until she saw it: the order people had arrived. April's first, under a line. Then June. Then July. Then August, the parents, in a row. And on the last draft, the most recent, the order was something else again, something she couldn't work out at all, until she saw who was at the top and who was at the bottom, and who came after whom, and understood that Fuuka had put them in the order of who sat with whom. Who'd been in step. Who'd kept time." }, // Dec 13 2026 (review) (the four girls and Mark came in June)
       { s: 'fuuka', f: 'sad', t: "...It's terrible. I know it's terrible. It's three minutes of names and then I sit down. Mitsuru-senpai read the sixth one and was quiet for a long time and said *it's very you*. That's what she says when she means *no*." },
       { s: 'chenle', f: 'neutral', t: "It's not terrible. It's a scoreboard. Everyone likes a scoreboard. Put the points next to them." },
       { s: 'fuuka', f: 'sad', t: "And some of the names... I keep not knowing whether to cross them out. You can't cross people out of a list. It looks like you're saying they didn't happen. And you can't leave them in, because then you're reading them out like they're in the room." },
@@ -1220,8 +1220,8 @@
       { s: 'chenle', f: 'neutral', t: "Okay. Drinks. I'm going to the machine. Melon soda for me, the gross tea for noona, and Sol gets whatever I decide. That's a shotcaller privilege." },
       { n: "He went. They heard him on the stairs, taking them two at a time, and then the machine on the landing clunking. And Fuuka, in the good chair, put both her hands round her empty mug and looked at Solar over it, and in the space of the machine's three clunks she said it." },
       { s: 'fuuka', f: 'sad', t: "...Ask him. Please. Once. He'd stay if you asked him. Here. After. I know he would." },
-      { s: 'fuuka', f: 'sad', t: "I know I said it in October. I know what it sounded like. I heard it down there in December, in my voice, on a desk, asking for exactly the same thing. I know what I sound like when I ask. And I'm asking anyway. I'm sorry. I'm so sorry. I can't stop wanting it." },
-      { s: 'fuuka', f: 'sad', t: "For two years I was the only one. And then for six months I wasn't. And he's going to go home in March to a room where nobody can hear him, and I'm going to stay here in a room where nobody can hear me, and we'll both be... we'll both be the only one again. Just in two places." },
+      { s: 'fuuka', f: 'sad', t: "I know I said it before. I know what it sounded like. I heard it down there, in my voice, on a desk, asking for exactly the same thing. I know what I sound like when I ask. And I'm asking anyway. I'm sorry. I'm so sorry. I can't stop wanting it." }, // Dec 13 2026 (review) (ranks 3 and 6 can play a month late)
+      { s: 'fuuka', f: 'sad', t: "For a year I was the only one. And then for seven months I wasn't. And he's going to go home in March to a room where nobody can hear him, and I'm going to stay here in a room where nobody can hear me, and we'll both be... we'll both be the only one again. Just in two places." }, // Dec 13 2026 (review) (she navigated alone from last June; Chenle came 7/13)
       { n: "On the landing the machine clunked a third time. The stairs. He was coming back up." },
       { place: 'Iwatodai Dorm · Rooftop', time: 'Evening', bg: 'iwatodaidorm-roof-night-snow', music: 'tender', soft: true },
       { n: "He took her up to the roof to drink them. He said the command room smelled too much of chocolate to think in, which was true. It was snowing, the light dry February snow that doesn't settle, coming down past the railings into the lamp below and vanishing; and they stood at the rail with the cans going cold in their hands, his melon soda, her something brown and Japanese he'd picked because the can had a horse on it." },
@@ -1264,7 +1264,7 @@
       { n: "At one the red went, and the snow fell the rest of the way, and Chenle took his headset off and put it on the desk, lined up with the edge." },
       { s: 'chenle', f: 'neutral', t: "...I'll tell Mitsuru-senpai in the morning. Confirmed. Two of us heard it. That's a report." },
       { s: 'fuuka', f: 'neutral', t: "Confirmed." },
-      { n: "She picked up the round with the C on it off the printer, and looked at it, and put it in his hand, two days early, without saying anything; and he looked at it in his palm, the lopsided C with its trailing curl, and closed his hand over it very carefully, the way you'd close your hand over something alive." }
+      { n: "She picked up the round with the C on it off the printer, and looked at it, and put it in his hand, early, without saying anything; and he looked at it in his palm, the lopsided C with its trailing curl, and closed his hand over it very carefully, the way you'd close your hand over something alive." } // Dec 13 2026 (review) (Valentine's Day is Monday 2/14)
     ] },
     // Rank 10, MAX (after 2/21, after the Rotten Rope): dead.junpei (the line she couldn't close) / eqx-her-call / eqx-aki-let-go;
     // Chenle's own stay or go, recorded as his (stay.fuuka-chenle), then the last count.
@@ -1274,12 +1274,12 @@
         { n: "Fuuka hadn't put a headset on since Friday." },
         { n: "It was on the desk. Hers, the good one, the one she'd worn round her neck since April like other girls wore a scarf. It lay where she'd taken it off at dawn on the nineteenth, in the courtyard, and somebody, Mitsuru, had carried it up and put it there, the cable still trailing, the left cup turned face down on the wood as if it might still be saying something into the desk." },
         { n: "She'd had his line open. She'd tried to close it. Her hands wouldn't. So she'd heard all of it, the whole length of the Well, and then the quiet at the bottom, and then what came to the quiet humming; and her line had stayed open on it until Chenle reached over in the red and pulled the jack out of the desk with his whole fist. Everybody on the rope had heard it. Fuuka had heard it first, and closest, and longest, because that was what she was for." },
-        { n: "She was in the good chair now with her hands in her lap, left over right, and nothing on her ears at all, and the room was very quiet without the little tinny leak of sound that had come out of her headphones for two years like the sea out of a shell." },
+        { n: "She was in the good chair now with her hands in her lap, left over right, and nothing on her ears at all, and the room was very quiet without the little tinny leak of sound that had come out of her headphones since last summer like the sea out of a shell." }, // Dec 13 2026 (review) (she navigated from last June)
         { s: 'fuuka', f: 'sad', t: "...Solar-chan. Sorry. Sit down. Sorry. I keep saying sorry and I don't know what for any more. I think it's just the sound I make now." },
         { s: 'chenle', f: 'neutral', t: "She makes it every eleven minutes. I timed it. It's fine. It means she's here. It's the tell." },
         { n: "He was trying. He said it in the old flat voice, the stats voice, and halfway through *tell* it went somewhere and he had to stop and push his glasses up and start the sentence again in his head and not say it." },
         { s: 'fuuka', f: 'sad', t: "Three years. Three years in the same corridor. He used to copy my chemistry. He used to stand outside the classroom door before every test doing a little dance for luck and the whole class would watch through the window. He made a bet on me in April. Who'd cry first at graduation. He put himself down. He said there was no way it wasn't him." },
-        { s: 'fuuka', f: 'sad', t: "I'm going to have to say it. In the gym. In two weeks. I'm going to have to stand up and say *some of us aren't here*, and he was the one who was going to do the clapping." },
+        { s: 'fuuka', f: 'sad', t: "I'm going to have to say it. In the gym. At graduation. I'm going to have to stand up and say *some of us aren't here*, and he was the one who was going to do the clapping." }, // Dec 13 2026 (review) (rank 10 can play from 2/21 to 3/3)
         { n: "Downstairs, through the floor, Solar could hear the lounge television on loud, something stupid, and nobody laughing at it. Yukari, in the dent on the couch. On the stairs, she knew without looking, Akihiko, with his hands open on his knees, waiting for somebody to come and fold them." },
         { choose: [
           { t: "(Pick up her headset. Turn the cup face up. Hold it out to her.)", notes: 3, then: [
@@ -1294,8 +1294,8 @@
             { s: 'chenle', f: 'neutral', t: "Noona. It doesn't matter if it was a choice. He was on comms the whole way. That's the job. You did the job. Somebody heard him." },
             { n: "She put her face in her hands. Chenle rolled the cheap chair over, close, the arms of the two chairs touching, and didn't touch her, and sat there." }
           ] },
-          { t: "(Sit on the floor with your back to the radiator, where he used to sit.)", notes: 2, then: [
-            { n: "It was warm. It knocked against her spine, once, twice, like someone wanting to be let in. She sat with her knees up where he'd sat in January with his cap over his face, and neither of them said anything about where she was sitting, and after a while Fuuka slid down out of the good chair and sat on the floor beside her, and then Chenle did, and the three of them sat in a row along the radiator with their backs to it and their knees up, like kids waiting outside a classroom for their results." }
+          { t: "(Sit on the floor with your back to the radiator.)", notes: 2, then: [ // Dec 13 2026 (review) (his radiator nights are eqx-iori-dead only)
+            { n: "It was warm. It knocked against her spine, once, twice, like someone wanting to be let in. She sat with her knees up, and neither of them said anything about where she was sitting, and after a while Fuuka slid down out of the good chair and sat on the floor beside her, and then Chenle did, and the three of them sat in a row along the radiator with their backs to it and their knees up, like kids waiting outside a classroom for their results." } // Dec 13 2026 (review) (his radiator nights are eqx-iori-dead only)
           ] }
         ] }
       ], else: [
@@ -1362,7 +1362,7 @@
         { cg: null }
       ], else: [
             { tally: { 'stay.fuuka-chenle': 'stay' } },
-            { s: 'chenle', f: 'neutral', t: "I'm staying. In the chair. You said in October I was allowed. I never stopped being allowed. It's the only rule anybody ever gave me here that I liked." },
+            { s: 'chenle', f: 'neutral', t: "I'm staying. In the chair. You said I was allowed. I never stopped being allowed. It's the only rule anybody ever gave me here that I liked." }, // Dec 13 2026 (review) (rank 3 can play in November)
             { n: "Fuuka put her hand on the back of his chair, beside his shoulder. It didn't move under her hand. It hadn't moved all winter. Solar looked at its wheels, and didn't say anything, and Fuuka saw her look, and didn't either." },
             { s: 'fuuka', f: 'sad', t: "...I'll keep the toothbrush in the mug. For the wheels. Just in case." }
       ] }], else: [
@@ -1378,7 +1378,7 @@
         { s: 'fuuka', f: 'neutral', t: "...Ready." },
         { s: 'chenle', f: 'neutral', t: "That's my line." },
         { s: 'fuuka', f: 'neutral', t: "I know. I'm confirming it. That's what I do. I confirm. Ready, Chenle-kun. Confirmed." },
-        { n: "He rolled the cheap chair back from the desk. It squeaked, loud and stupid, the whole way. Then he got up out of it, and stood, and pushed it in, square to the desk beside hers, tidily, with its back to the room; and peeled the strip of tape off its headrest, the one Fuuka had written on in November, and stuck it to the inside of his wrist, and pulled his sleeve down over it." },
+        { n: "He rolled the cheap chair back from the desk. It squeaked, loud and stupid, the whole way. Then he got up out of it, and stood, and pushed it in, square to the desk beside hers, tidily, with its back to the room; and peeled the strip of tape off its headrest and stuck it to the inside of his wrist, and pulled his sleeve down over it." }, // Dec 13 2026 (review) (what went on the tape was one rank-5 choice)
         { s: 'chenle', f: 'neutral', t: "Map's yours. All of it. The town and the doors and the field and the C. You keep it. Nobody else will ever know what the callouts mean." },
         { s: 'fuuka', f: 'sad', t: "...*Big Shop* isn't big." },
         { s: 'chenle', f: 'neutral', t: "It's one syllable faster. It's always going to be one syllable faster. You'll think of me every time you go in." }
@@ -1408,7 +1408,7 @@
       { ifFlag: 'dead.aigis', then: [
         { n: "She said Aigis's name, and listened for footsteps on the fourth-floor landing, and Chenle said *confirm*, and they went on." }
       ] },
-      { n: "They did the whole house by name. The dorm, floor by floor. The fathers. The mothers at their table in the dining room with the blue notebook, three boxes in a row facing the door. The guesthouse, room by room. Koromaru across the front door, fast and sure. Mitsuko, on the other side of the river, alone in her bed, slow and sure. The grandmother's cart under the eaves at the station, with nobody's heart in it, and a chocolate on it in a wrapper going soft." },
+      { n: "They did the whole house by name. The dorm, floor by floor. The fathers. The mothers at their table in the dining room with the blue notebook, three boxes in a row facing the door. The guesthouse, room by room. Koromaru across the front door, fast and sure. Mitsuko, on the other side of the river, alone in her bed, slow and sure. The grandmother's cart under the eaves at the station, with nobody's heart in it." }, // Dec 13 2026 (review) (the chocolate on the cart was one rank-9 choice)
       { s: 'fuuka', f: 'neutral', t: "*...Chenle-kun.*" },
       { s: 'chenle', f: 'neutral', t: "*Here.*" },
       { s: 'chenle', f: 'neutral', t: "*...Fuuka-noona.*" },
@@ -1419,7 +1419,7 @@
       { cg: 'eqx-confirmed' },
       { choose: [
         { t: "Here.", notes: 3, then: [
-          { n: "One syllable. The callout they'd made for the dorm in July, on the first night, in this room, with the plastic still on the arm of the second chair. If someone yells it in the red, everyone knows where to run." },
+          { n: "One syllable. The callout for the dorm. If someone yells it in the red, everyone knows where to run." }, // Dec 13 2026 (review) (naming the dorm Here was one rank-1 choice)
           { s: 'chenle', f: 'neutral', t: "*...Confirmed.*" },
           { s: 'fuuka', f: 'happy', t: "*Confirmed.*" }
         ] },
@@ -1455,7 +1455,7 @@
     { place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
       { n: "The back row, under the dead strip light. Chenle had come to put a last score on the board before March and Fuuka had come to stop him taking hers off the top, and for forty minutes they took turns in the cockpit cabinet, low and fast down a grey city, listening for footsteps stopping, while the crane machines sang their eight bars and the takoyaki smell came in in waves." },
-      { n: "When they climbed out, the board said it the way it had said it since October. SRY at the top. Under it a long run of CHN going back a year. And between them, new, one score that was neither of theirs, three letters he'd entered while she was at the change machine and wouldn't explain." },
+      { n: "When they climbed out, the board said it the way it had said it since the autumn. SRY at the top. Under it a long run of CHN going back a year. And between them, new, one score that was neither of theirs, three letters he'd entered while she was at the change machine and wouldn't explain." }, // Dec 13 2026 (review) (rank 4 can play in November)
       { n: "*HRE.*" },
       { s: 'chenle', f: 'neutral', t: "It only lets you have three letters. Don't look at me like that. It's a callout. It's the fastest one I've got." }
     ] }

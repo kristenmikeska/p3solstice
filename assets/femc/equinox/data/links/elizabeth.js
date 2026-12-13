@@ -301,7 +301,7 @@
         ] },
         { t: "(Hug her.)", notes: 2, then: [
           { n: "She hugged her, over the book, which was in the way, and Elizabeth went rigid with surprise, and then, slowly, put one arm round Solar's back, the free one, and patted twice, very carefully, the way she'd seen people do it from the other side of a great many pages." },
-          { s: 'elizabeth', f: 'happy', t: "...Oh. That's like the melon bread. That's unreasonable too." }
+          { s: 'elizabeth', f: 'happy', t: "...Oh. That's unreasonable. Nobody warned me about that." } // Dec 13 2026 (review) (the melon bread was one choice)
         ] }
       ] },
       { s: 'elizabeth', f: 'neutral', t: "Now. Come tonight. Late, when the red's gone. I've something to lay out for you, and it's taken me what you'd call all night, and I'd very much like you to see it before I lose my nerve and put it all back in the right order." },
@@ -355,7 +355,7 @@
       { s: 'elizabeth', f: 'neutral', t: "I didn't know how I take my tea. I've never taken it anywhere." },
 
       { n: "Halfway through the soup Jaehyun got up to carry the empty rice pot to the kitchen for her, the way he did now, and a minute later Mrs. Oka followed him with the kettle, and stopped at the kitchen door, her own kitchen door, with somebody in it, and knocked on the frame. Twice. Two small polite knocks with one knuckle. And waited, until Jaehyun said *yes?* from inside, before she went in." },
-      { n: "Elizabeth ate supper the way she'd eaten the melon bread: with absolute seriousness and enormous joy, tiny precise bites, her eyes closing at every new thing. Grilled fish. Pickled radish. Rice. A clear soup with a single slice of something floating in it like a moon. She asked the name of each dish, and repeated it, and wrote it in pencil on the inside of her wrist where she'd written *not forever*, until her wrist ran out and she started on the other." },
+      { n: "Elizabeth ate supper with absolute seriousness and enormous joy, tiny precise bites, her eyes closing at every new thing. Grilled fish. Pickled radish. Rice. A clear soup with a single slice of something floating in it like a moon. She asked the name of each dish, and repeated it, and wrote it in pencil on the inside of her wrist where she'd written *not forever*, until her wrist ran out and she started on the other." }, // Dec 13 2026 (review) (the melon bread was one rank-2 choice)
       { n: "The table loved her. It couldn't help it. Cherry asked her where she was from and she said *a room*, and Cherry said *same*, and they shook hands across the soy sauce. Minji lifted her camera, once, toward the black dress, and then put it down again without filming, and frowned at it, as if it had refused. Jaehyun explained the pickles. Nozomi offered her his last piece of fish, which nobody at that table had ever seen him do, and she took it with a small formal bow, and he went pink to his ears." },
       { choose: [
         { t: "(Show her how to hold the chopsticks properly.)", notes: 3, then: [
@@ -370,10 +370,10 @@
           { n: "She ate, and let Elizabeth have the table, and watched her have it, and thought that she'd never once seen Elizabeth in a room with more than two people in it, in any life, and that she looked, for the first time, exactly like what she'd asked to be, in the very first year: someone out in the world." }
         ] }
       ] },
-      { n: "The tin came round at the end, the one with the cranes, open, the rice cakes white and round in their paper cases. Elizabeth took one. She held it on her palm and looked at it the way she'd looked at the melon bread, and then bit, carefully, and chewed, and stopped." },
+      { n: "The tin came round at the end, the one with the cranes, open, the rice cakes white and round in their paper cases. Elizabeth took one. She held it on her palm and looked at it for a long moment, and then bit, carefully, and chewed, and stopped." }, // Dec 13 2026 (review) (the melon bread was one rank-2 choice)
       { n: "Her face didn't change. Her face was exactly as delighted as before. But she held the rest of the rice cake on her palm without lifting it again, and after a moment she said, quite softly, to nobody, the way she'd read a fact out of her book." },
       { s: 'elizabeth', f: 'neutral', t: "...It tastes sad. Isn't that odd? It's lovely, and it tastes like a coat that's been in a cupboard all winter." },
-      { n: "Nobody heard her but Solar. Mrs. Oka was at the stove with her back to them, humming. Elizabeth wrapped the rest of the rice cake in a paper napkin, very neatly, and put it between two pages of her book, beside the melon-bread wrapper, to keep." },
+      { n: "Nobody heard her but Solar. Mrs. Oka was at the stove with her back to them, humming. Elizabeth wrapped the rest of the rice cake in a paper napkin, very neatly, and put it between two pages of her book, to keep." }, // Dec 13 2026 (review) (the melon bread was one rank-2 choice)
 
       { place: 'The Oka Boarding House · Hall', time: 'Evening', bg: 'eqx-oka-kitchen', soft: true },
       { n: "At the door, when the guesthouse had gone off down the wet street in a clump under three umbrellas, Mrs. Oka took Elizabeth's hand in both of hers. Gloved on gloved, or gloved on bare, depending on what Solar had told her at the gate, and either way Solar watched it the way she'd watched the darning, and couldn't look away." },
@@ -442,7 +442,7 @@
         ] }
       ] },
       { n: "He was old, brown as a walnut, in a cap and a vest and rubber boots, with a radio at his feet turned down so low it was only a murmur of a game somewhere. He looked up at them coming, at the black dress and the cap and the book, and didn't seem surprised, which Solar would think about later. He seemed like a man who'd stopped being surprised by what came down the pier some weeks ago." },
-      { s: 'fisherman', t: "Afternoon. You're the boxer's girl. He runs this every morning like it owes him money." },
+      { s: 'fisherman', t: "Afternoon. You're the one runs with the boxer. He runs this every morning like it owes him money." }, // Dec 13 2026 (review) (route label: plays on every route)
       { s: 'fisherman', t: "...And who's this. You look like you came off the front of a biscuit tin." },
       { s: 'elizabeth', f: 'happy', t: "Good afternoon. I've come to ask the sea for something. I've been told you know how." },
       { s: 'fisherman', t: "Ask it? Ha. You don't ask it anything, miss. That's the first thing. You put your line in and you shut up and you wait. Sea doesn't like being asked. Nobody does, much." },
@@ -637,7 +637,7 @@
       { choose: [
         { t: "You light incense and say something about him.", notes: 3, then: [
           { s: 'elizabeth', f: 'neutral', t: "Something about him. Yes. I can do that. I know a great deal about him. More than he'd have liked, probably." },
-          { n: "There was no incense in the Room. She lit one of the matches instead, from the box she'd bought at the konbini in April, which she kept in the front of the book; and they watched it burn down in her gloved fingers, and she said, to the match, very formally, *He sold water at school. He loved food more than anybody. He gave me his last piece of fish*, and blew it out before it reached her glove." }
+          { n: "There was no incense in the Room. She lit a match instead, from a box she kept in the front of the book; and they watched it burn down in her gloved fingers, and she said, to the match, very formally, *He sold water at school. He loved food more than anybody. He gave me his last piece of fish*, and blew it out before it reached her glove." } // Dec 13 2026 (review) (buying the matches was one rank-2 choice)
         ] },
         { t: "You sit up with him. All night. So he isn't alone.", notes: 3, then: [
           { s: 'elizabeth', f: 'neutral', t: "So he isn't alone. Oh. That I understand. That I'm very good at. I sit up with everyone. I've sat up with this whole book for longer than you'd believe." },
@@ -668,9 +668,9 @@
       ] },
 
       { n: "She sat down again. She didn't pick up her own cold tea. She opened the book instead, at a place she didn't need to look for, near the middle, and took out of it a small square of folded paper napkin, gone soft at the corners, and unfolded it on the table between them." },
-      { n: "The rice cake. From the boarding house, from June, from the tin with the cranes. Half of it, with the clean crescent of Elizabeth's one bite. It had been pressed in her book for seven weeks, between two pages, beside the melon-bread wrapper." },
+      { n: "The rice cake. From the boarding house, from June, from the tin with the cranes. Half of it, with the clean crescent of Elizabeth's one bite. It had been pressed in her book for seven weeks, between two pages." }, // Dec 13 2026 (review) (the melon bread was one rank-2 choice)
       { n: "It was exactly as it had been. White. Round. Soft. The bite mark sharp, the edges still moist. Not dry, not cracked, not gone hard or gone green or gone anything. Seven weeks in a book in a room where nothing ever went off but people, and it looked as if it had come out of the tin that evening." },
-      { s: 'elizabeth', f: 'serious', t: "Everything changes in here. Slowly. Except the Room. The melon-bread wrapper's gone soft. The ink's faded on my wrist. This hasn't changed at all." },
+      { s: 'elizabeth', f: 'serious', t: "Everything changes in here. Slowly. Except the Room. The napkin's gone soft. The ink's faded on my wrist. This hasn't changed at all." }, // Dec 13 2026 (review) (the melon bread was one rank-2 choice)
       { s: 'elizabeth', f: 'serious', t: "...As though it's waiting. To be finished." },
       { choose: [
         { t: "Throw it away.", notes: 2, then: [
@@ -722,9 +722,9 @@
     ] },
     { after: '10/3', slot: 'after', title: '6: where they stood', place: 'Moonlight Bridge', time: 'Daytime', music: 'mystery', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "The card under her door on Sunday morning had nothing extra on it. No flourishes, no postscript, no cupboards or melon bread or men with ladders. The copperplate was plain, every stroke the same weight, the way handwriting goes when someone's trying very hard to hold it still." },
+      { n: "The card under her door on Sunday morning had nothing extra on it. No flourishes, no postscript, no cupboards or men with ladders. The copperplate was plain, every stroke the same weight, the way handwriting goes when someone's trying very hard to hold it still." }, // Dec 13 2026 (review) (the melon bread was one rank-2 choice)
       { n: "*Moonlight Bridge. The middle. I should like to read it, and I would rather not do it alone. Two o'clock. — E.*" },
-      { n: "The dorm was quiet that morning the way it had been quiet all week. Nobody had decided to be quiet. It had just happened, the way it happens in a house after something, the voices dropping by themselves on the stairs. Ken had gone out early with Koromaru and come back after ten minutes. Junpei was in the lounge with his book open and his pen in his hand, not writing in it. And down by the river, at the boarding house, three men she'd known all her lives were sitting at Mrs. Oka's long table, not eating, waiting for their wives to come back up the road." },
+      { n: "The dorm was quiet that morning the way it had been quiet all week. Nobody had decided to be quiet. It had just happened, the way it happens in a house after something, the voices dropping by themselves on the stairs. Ken had gone out early with Koromaru and come back after ten minutes. Junpei was in the lounge with his book open and his pen in his hand, not writing in it. And down by the river, at the boarding house, three men she'd called father, one in each of her lives, were sitting at Mrs. Oka's long table, not eating, waiting for their wives to come back up the road." }, // Dec 13 2026 (review) (each father belongs to one life)
       { place: 'Moonlight Bridge · Walkway', time: 'Daytime', bg: 'moonlightbridge', soft: true },
       { n: "It was a bright cold day, the first of the autumn, the sky scrubbed blue and the bay below it hard and glittering, and the wind came across the bridge from the sea and pulled at everything, flags, hair, the edges of coats. The traffic went past in two bright lines, ordinary, a bus, a delivery van, a man on a scooter with a dog in the basket. Nobody looked at the walkway. Nobody looked at the middle." },
       { n: "Elizabeth was standing at the rail. The cap was a little crooked. She'd never once seen it crooked. She had the book against her chest in both arms, and she was holding it, Solar saw as she came closer, the way you'd hold a hot-water bottle, for warmth, pressed in, and her face in the wind was paler than the Room's light had ever made it look." },
@@ -829,14 +829,14 @@
       { n: "Her bare hand was on the rail again. Solar hadn't seen her put it there. She was holding it, the cold painted iron, the way she'd held the café door, stiff all the way up the arm, as if it were something heavy, as if letting go of it would let something fall." },
       { choose: [
         { t: "(Take her fingers off the rail. One at a time.)", notes: 3, then: [
-          { n: "She took Elizabeth's hand off the rail, gently, one finger at a time, the way you'd unhook a child's hand from a railing, the way she'd done it at the café in April; and Elizabeth watched her do it with an expression of great attention, as if being shown again something she'd learned once and lost." },
+          { n: "She took Elizabeth's hand off the rail, gently, one finger at a time, the way you'd unhook a child's hand from a railing; and Elizabeth watched her do it with an expression of great attention, as if being shown again something she'd learned once and lost." }, // Dec 13 2026 (review) (unhooking her at the café was one rank-2 choice)
           { s: 'elizabeth', f: 'sad', t: "...I was holding it. I didn't know. I keep doing that. My hands have started deciding things without me." },
           { s: 'solar', f: 'happy', t: "It's just a rail. It'll be here." },
           { s: 'elizabeth', f: 'neutral', t: "*It'll be here.* Yes. Things one lets go of are mostly still there. I'll try to remember that's how it usually goes." }
         ] },
         { t: "(Put your hand on the rail beside hers. Hold on with her.)", notes: 3, then: [
           { n: "She didn't take Elizabeth's hand off it. She put her own beside it, on the iron, and held on too, and they stood there in the wind, two hands on the rail of the bridge, not letting go of anything, and after a while Elizabeth's arm, beside hers, loosened. Not all the way. Enough." },
-          { s: 'elizabeth', f: 'sad', t: "...That's what you said. In April. That you'd stand next to it. I didn't know then how much I'd want you to." }
+          { s: 'elizabeth', f: 'sad', t: "...That's what you did. In April, at the café. You stood next to it. I didn't know then how much I'd want you to." } // Dec 13 2026 (review) (asking to stand by her was one rank-2 choice)
         ] }
       ] },
       { place: 'Moonlight Bridge · Island End', time: 'Evening', bg: 'moonlightbridge-night', soft: true },
@@ -926,8 +926,8 @@
       { n: "The exit was a black curtain. Light round its edges. Behind them in the corridor the next guests were coming, a little boy and his mother, the boy shrieking at the konnyaku; and Elizabeth stopped at the curtain, and lifted it, and held it up for them, the way you'd hold a door. And didn't let go." },
       { n: "Solar watched her arm go stiff. All the way up, to the shoulder. Her other hand had come up to hold the curtain too, both hands, in the gap, the light falling through on her face, and the boy and his mother were still twenty feet back at the skeleton, and she wasn't letting go, and Solar saw on her face that she knew it." },
       { choose: [
-        { t: "(Unhook her fingers. One at a time. Like the café, like the bridge.)", notes: 2, then: [
-          { n: "She unhooked Elizabeth's fingers from the curtain one at a time, gently, the way she had at the café in April and on the bridge three weeks ago, and the curtain fell shut behind them, and they were outside in the light, in the corridor, and Elizabeth stood blinking with her hands held up in front of her, empty." },
+        { t: "(Unhook her fingers. One at a time.)", notes: 2, then: [ // Dec 13 2026 (review) (the café and bridge unhookings were each one choice)
+          { n: "She unhooked Elizabeth's fingers from the curtain one at a time, gently, and the curtain fell shut behind them, and they were outside in the light, in the corridor, and Elizabeth stood blinking with her hands held up in front of her, empty." },
           { s: 'elizabeth', f: 'sad', t: "...Again. Thank you. I'm so tired of you having to do that. I'd like, one day, to do it myself." }
         ] },
         { t: "(Wait. Don't touch her. Let her do it herself.)", notes: 3, flag: 'eqx-eliz-let-go', then: [
@@ -1025,7 +1025,7 @@
 
       { place: 'Paulownia Mall · Entrance', time: 'Daytime', bg: 'paulownia-mall', soft: true },
       { n: "The north entrance had a revolving door. Big, brass, four glass leaves turning slowly in a drum, the kind that went round on its own when you stepped into it. Elizabeth saw it from across the floor and stopped dead and went to it like a cat to a box." },
-      { n: "She went round once. She came out where she'd gone in, looking astonished. She went round again. And a third time, slowly, with her gloved hand flat on the glass, reading it, her face very close to the pane, while the shoppers behind her waited and then gave up and used the side door, and Solar stood by the side door with her hands in her pockets and watched a woman who had held doors for two years discover a door that didn't need holding." },
+      { n: "She went round once. She came out where she'd gone in, looking astonished. She went round again. And a third time, slowly, with her gloved hand flat on the glass, reading it, her face very close to the pane, while the shoppers behind her waited and then gave up and used the side door, and Solar stood by the side door with her hands in her pockets and watched a woman who had spent all year holding doors discover a door that didn't need holding." }, // Dec 13 2026 (review) (Solstice was last year, not two years)
       { s: 'elizabeth', f: 'happy', t: "*Solar.* It's never open. And it's never shut. Do you understand? There's never a moment when anything could just come through. You have to go round with it. It goes round with you. Nobody holds it at all." },
       { s: 'elizabeth', f: 'happy', t: "Whoever thought of it should have a page of their own. In gold." },
       { choose: [
@@ -1149,7 +1149,7 @@
       { s: 'elizabeth', f: 'neutral', t: "...It's very cold. I'd forgotten. One forgets, in the Room. It's never anything in the Room. Shall we walk?" },
       { choose: [
         { t: "(Hold out your arm.)", notes: 3, then: [
-          { n: "She crooked her elbow, the way she had in July. Elizabeth looked at it for a long moment, as though it were a word in a language she used to speak. Then she fitted her hand through, carefully, and her grip on Solar's arm was much tighter than it had been in July, and stayed that way the whole length of the pier." }
+          { n: "She crooked her elbow. Elizabeth looked at it for a long moment, as though it were a word in a language she used to speak. Then she fitted her hand through, carefully, and her grip on Solar's arm was much tighter than it had ever been, and stayed that way the whole length of the pier." } // Dec 13 2026 (review) (the July arm was one rank-4 choice)
         ] },
         { t: "You left the book.", notes: 2, then: [
           { s: 'elizabeth', f: 'neutral', t: "I left the book. It's on the table, open, with a cup on each corner to keep the pages down. I've not left it since the twenty-first. Not to sleep. Not for a moment." },
@@ -1206,13 +1206,13 @@
         ] }
       ] },
       { ifFlag: 'eqx-eliz-gift-kept', then: [
-        { n: "Then, out of the deep pocket of her coat, she took a small box. Green paper. Gold ribbon. Flattened at one corner now, from two months on a shelf behind the tea things, and the ribbon gone limp." },
+        { n: "Then, out of the deep pocket of her coat, she took a small box. Green paper. Gold ribbon. Flattened at one corner now, from two months hidden in the book, and the ribbon gone limp." }, // Dec 13 2026 (review) (rank 8: she hid it in the book)
         { s: 'elizabeth', f: 'neutral', t: "His Christmas present. I waited for the day. Properly. With paper on it that he'd have to take off. You said to wait. I wanted to try waiting." },
-        { s: 'elizabeth', f: 'neutral', t: "...That's not a reproach. I'd like you to hear that it isn't. I chose to wait. I'd never had anything to wait for. It was lovely, for three weeks. It was the loveliest thing." },
+        { s: 'elizabeth', f: 'neutral', t: "...That's not a reproach. I'd like you to hear that it isn't. I chose to wait. I'd never had anything to wait for. It was lovely, for two weeks. It was the loveliest thing." }, // Dec 13 2026 (review) (12/5 to 12/21 is sixteen days)
         { n: "She opened it. On the pier, in the wind, the way he would have; slowly, folding the green paper as she went, into a small exact square, and putting the square in her pocket, and the ribbon round her finger." },
         { ifFlag: 'eqx-eliz-gift-scarf', then: [
           { n: "The blue scarf. She lifted it out of the tissue and the wind took one end of it at once and stood it out sideways off the pier like a flag. She let it. She stood holding the other end and watching it pull, and then she wound it round her own neck, twice, over the buttoned coat, and tucked the end in, and stood very straight in it." },
-          { s: 'elizabeth', f: 'neutral', t: "He'd have been cold on purpose. To wear it. He said so, about the other one. The one I'd have bought, if I'd bought it. I'll be cold on purpose for him." }
+          { s: 'elizabeth', f: 'neutral', t: "He'd have been cold on purpose. To wear it. I know he would. I'll be cold on purpose for him." } // Dec 13 2026 (review) (on this path he never opened it, so never said so)
         ] },
         { ifFlag: 'eqx-eliz-gift-globe', then: [
           { n: "The snow globe. The little house with the red door. She turned it over in her bare hand and the snow came down on it, and she held it up against the gray sea and watched until the last flake had settled on the roof." },
@@ -1232,9 +1232,9 @@
           { n: "She had the snow globe in her coat pocket. Solar could see the shape of it, round, against the black cloth; and every so often, when she thought nobody was looking, Elizabeth put her hand in her pocket and turned it over, once, and left it to snow." }
         ] },
         { ifFlag: 'eqx-eliz-gift-box', then: [
-          { n: "She had the music box with her. She didn't open it. She only took it out of her pocket once, and held it, closed, and said, *he opened it in the doorway. Do you remember? He didn't wait. You told me not to make him wait.* And put it away again." }
+          { n: "She had the music box with her. She didn't open it. She only took it out of her pocket once, and held it, closed, and said, *he opened it in the doorway. Do you remember? He didn't wait. I didn't make him wait.* And put it away again." } // Dec 13 2026 (review) (the 'yours to give' choice also sets gift-given)
         ] },
-        { s: 'elizabeth', f: 'neutral', t: "You told me to give it to him then. Not to hold on to it. I did. He had it for sixteen days." },
+        { s: 'elizabeth', f: 'neutral', t: "I gave it to him then. I didn't hold on to it. He had it for sixteen days." }, // Dec 13 2026 (review) (the 'yours to give' choice also sets gift-given)
         { s: 'elizabeth', f: 'sad', t: "Sixteen days is a long time, for a gift. Most gifts get far less looking at. I've done the arithmetic and I'm choosing to find it a great deal." }
       ] },
       { n: "They walked back along the pier in the last of the light. At the gate, Elizabeth stopped, and turned to her, with her gloved hands folded, the old way, and for a moment her face was almost the face Solar remembered; almost interested, almost about to be delighted by something." },
@@ -1319,7 +1319,7 @@
           { s: 'elizabeth', f: 'happy', t: "Isn't that extraordinary? I've always known. Every guest, every door, every page. I've never once not known what came after. I'm going to decide it on the day, the way you do. I'd like to see what I choose. I'm curious. I'm very curious." }
         ] },
         { t: "You don't have to do it alone.", notes: 2, then: [
-          { s: 'elizabeth', f: 'neutral', t: "No. That's what he said, at the door, the night before. You said it to him in December: *just don't stand there alone*. He told me. He said, she's right, sister, you mustn't." },
+          { s: 'elizabeth', f: 'neutral', t: "No. That's what he said, at the door, the night before. He said, nobody should stand there alone, sister. You mustn't." }, // Dec 13 2026 (review) (Solar's 'don't stand there alone' was one rank-8 choice)
           { s: 'elizabeth', f: 'sad', t: "He stood there alone anyway. For me. I'll not let anyone do that for me again. If I'm holding a door, I'll be the one holding it. And I'll know someone's on the other side." }
         ] },
         { t: "He'd want you to stop at the top of the swing.", notes: 3, then: [
@@ -1329,7 +1329,7 @@
       ] },
       { n: "When the sun went off the hall, she stood up. She tucked the book under one arm, and with the other hand, the bare one, she reached up into the old plum, carefully, to a low branch, and didn't break anything; only touched one flower, with the tip of one finger, the way you'd touch a sleeping animal to see if it was warm." },
       { s: 'elizabeth', f: 'happy', t: "Thank you, Solar. For the request. It was his, but you carried it. That's a different thing from fulfilling it, and I think it's the better one." },
-      { n: "Something settled in Solar's chest as she said it. Low and steady, a long note under everything; the red card that had sat there since a room at the end of a passage two winters ago, all the way round now, full. It didn't feel like an ending. It felt like a door that had been held exactly long enough, and let go, and closed properly, all by itself, with a sound like a breath." },
+      { n: "Something settled in Solar's chest as she said it. Low and steady, a long note under everything; the red card that had sat there since a room at the end of a passage at the start of last year, all the way round now, full. It didn't feel like an ending. It felt like a door that had been held exactly long enough, and let go, and closed properly, all by itself, with a sound like a breath." }, // Dec 13 2026 (review) (they met in spring last year, not two winters ago)
       { n: "At the top of the hundred and twelve steps Elizabeth stopped and looked back at the trees. Then she pushed back her cuff, and on the inside of her wrist, in fresh red ink, small, she wrote one more line. Solar didn't try to read it. Elizabeth saw her not trying, and smiled, and turned her wrist so she could." },
       { n: "*Pleasant surprise. Two today. Keep.*" }
     ] }
