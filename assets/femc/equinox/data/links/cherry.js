@@ -194,7 +194,7 @@
       ], else: [
         { n: "She had a tray. On the tray was a burger she'd eaten all of, the wrapper folded into a perfect small square, and beside it a coffee, and beside that a strawberry milkshake she was clearly drinking on purpose, defiantly, through a striped straw, like a girl in an advertisement." },
         { s: 'cherry', f: 'happy', t: "Look at me. Off duty. I ate a whole burger. I'm drinking a pink drink. I'm some girl." },
-        { s: 'cherry', f: 'neutral', t: "Jihoon's at day sixteen. I'm not counting. I'm counting. I'm off duty and I'm counting. Both. Ken says you're allowed both." }
+        { s: 'cherry', f: 'neutral', t: "Jihoon's past day sixteen. I'm not counting. I'm counting. I'm off duty and I'm counting. Both. Ken says you're allowed both." } // Dec 13 2026 (review) (4/23 is day 17; rank 2 plays from then)
       ] },
       { choose: [
         { t: "(Steal her coffee.)", notes: 3, then: [
@@ -202,8 +202,8 @@
           { s: 'cherry', f: 'happy-2', t: "...Oh, so it's like that. So that's who we are now. Fine. I'll steal yours forever." }
         ] },
         { t: "Cherry. You okay?", notes: 3, then: [
-          { s: 'cherry', f: 'serious', t: "Ask me in May." },
-          { s: 'cherry', f: 'neutral', t: "...It's almost May. Ugh. Ask me in June." }
+          { s: 'cherry', f: 'serious', t: "Ask me next month." }, // Dec 13 2026 (review) (rank 2 can play in May or later)
+          { s: 'cherry', f: 'neutral', t: "...No. Ugh. Ask me the month after." } // Dec 13 2026 (review) (rank 2 can play in May or later)
         ] },
         { t: "Who drew the second duck?", notes: 2, then: [
           { s: 'cherry', f: 'happy', t: "Me. Yesterday. With a pen I stole off the counter. That duck's been alone for a year. Nobody should be alone with a broken machine for a year." }
@@ -258,7 +258,7 @@
       { ifFlag: 'eqx-cherry-mirror', then: [
         { s: 'solar', f: 'serious', t: "I saw it. And at Wild-Duck. In the restroom. Mine. The hand on the sink." },
         { s: 'cherry', f: 'surprised', t: "...You saw yours? You saw yours and you didn't tell me?" },
-        { s: 'cherry', f: 'serious', t: "I've been walking round for two weeks thinking it was just me. Thinking I was the only broken one. You let me." },
+        { s: 'cherry', f: 'serious', t: "I've been walking round for weeks thinking it was just me. Thinking I was the only broken one. You let me." }, // Dec 13 2026 (review) (rank 2 can play well into May)
         { s: 'cherry', f: 'sad', t: "...No. Okay. I wouldn't have told me either. I'd have wanted it to be nothing. Okay. Okay. So it's both of us. That's. Okay." }
       ], else: [
         { s: 'cherry', f: 'serious', t: "You saw it. Tell me you saw it. Don't be nice. Don't be careful. Just say it." },
@@ -350,7 +350,7 @@
       { s: 'cherry', f: 'neutral', t: "Wrist." },
       { n: "He pushed his sleeve back without arguing. On the inside of his wrist, in blue ballpoint, slightly smudged, a number. She took his wrist in both hands, floury, and looked at it the way she'd look at a ticket at a door, and nodded, and let go." },
       { ifBefore: '7/15', then: [
-        { s: 'cherry', f: 'neutral', t: "Good. Two digits. Next month it's three. Then I'm buying you a cake. A real one. From Mr. Bakery." }
+        { s: 'cherry', f: 'neutral', t: "Good. Two digits. Soon it's three. Then I'm buying you a cake. A real one. From Mr. Bakery." } // Dec 13 2026 (review) (rank 3 can play in early July)
       ], else: [
         { s: 'cherry', f: 'happy', t: "Three digits. Three. You know what that is? That's a cake. I already told Mr. Bakery. I drew him a picture. He understood." }
       ] },
@@ -401,7 +401,7 @@
           { n: "She looked at the water for a long time. A leaf went by. Another one. She pulled her hand back off the wall and put it in her lap with the other one and held them both there, together, as if they might go somewhere if she didn't." },
           { s: 'cherry', f: 'neutral', t: "...Fine. Mine. Then I'll decide on my own clock. Some days I'll count and some days I'll count buns. That's allowed, I guess. Nobody ever told me that was allowed." },
           { s: 'cherry', f: 'sad', t: "I wanted you to just say it. You know I did." },
-          { s: 'solar', f: 'sad', t: "I know. You'd have hated me for it by August." }
+          { s: 'solar', f: 'sad', t: "I know. You'd have hated me for it in a month." } // Dec 13 2026 (review) (rank 3 can play in July or August)
         ] },
         { t: "You're off shift. For good. Go be the bread girl.", notes: 3, tally: { cakes: 1, 'asks.cherry': 'yes' }, then: [
           { n: "Cherry closed her eyes. Then she laughed, short and surprised, the laugh of somebody who's been holding a door shut against wind for a very long time and has just been told she can take her shoulder off it." },
@@ -471,7 +471,7 @@
       { n: "The radio in the back was playing enka, very softly. A woman singing about a harbor. Mr. Bakery was nowhere; Cherry said he went up the stairs at the back at six every evening and came down again at four in the morning and in between, as far as she could tell, did not exist." },
       { n: "Except that he did. Halfway through the first bowl of eggs, when Cherry was whisking with her whole arm and her tongue between her teeth and Solar was holding the bowl steady against her stomach, the bead curtain moved, and he was there, small, silent, in his tea-colored apron. He looked at the bowl. He took the whisk out of Cherry's hand without a word and turned her wrist over, gently, in his own old floury fingers, so the whisk went round the other way, slower, from the bottom, folding, the way you'd turn a sleeping child. Then he gave it back and went away through the beads." },
       { s: 'cherry', f: 'surprised', t: "...Did you see that. Did you *see* that. Four cakes. Four. And he waits till you're here to tell me I've been doing it backwards." },
-      { s: 'cherry', f: 'happy', t: "He likes you. He's never come down in the evening before. He's never touched my wrist before. I'm jealous. I'm so jealous. I've worked here three weeks." },
+      { s: 'cherry', f: 'happy', t: "He likes you. He's never come down in the evening before. He's never touched my wrist before. I'm jealous. I'm so jealous. I've worked here for weeks." }, // Dec 13 2026 (review) (rank 3 / rank 4 gap isn't fixed)
       { n: "They folded. The batter went pale and thick and full of air, the way it was supposed to, the way it hadn't the four times before, and Cherry looked down at it in the bowl like someone looking into a well and seeing her own face for the first time in a while." },
       { n: "She went to the back door for more flour." },
       { n: "She stopped there. With her hand on the bolt. The back door of the bakery opened onto a tiny yard behind the station where Mr. Bakery kept his bins and his bicycle and a row of geraniums in pots, and through the door's little window Solar could see the yard in the last of the light, wet, and on the step, on the outside, a paper sack." },
@@ -479,7 +479,7 @@
       { n: "Cherry opened the door. The yard smelled of wet geraniums and the station's diesel. The sack sat on the step, neat, folded over at the top twice, the size of a big bag of rice. Plain brown paper, and printed on it in faded red ink, small and repeated, a pattern of cranes in flight." },
       { n: "There was a card tucked into the fold. A little card, cream, in a soft looping hand that Solar had seen once before, on a text at six in the morning at Golden Week that the whole dorm had read out loud, *when the rain comes, bring them all to me*, and once on a recipe card in the boarding-house kitchen." },
       { n: "*For the bread girl. From the house by the river. The best flour for the best cake. Stay sweet.*" },
-      { s: 'cherry', f: 'neutral', t: "...She heard about the cake. Everybody heard about the cake. I told the whole long table about the cake, back in June." },
+      { s: 'cherry', f: 'neutral', t: "...She heard about the cake. Everybody heard about the cake. I told the whole long table about the cake." }, // Dec 13 2026 (review) (rank 3 can play in July)
       { s: 'cherry', f: 'neutral', t: "It's free flour, Sol. It's free, nice flour, for my stupid flat cake." },
       { n: "She crouched and opened the top of the sack. She put her hand in. Solar saw her face change. Not much. Just something going out of it, and something else coming in under, the way the tide comes in under a boat." },
       { s: 'cherry', f: 'serious', t: "...It's warm." },
@@ -536,11 +536,11 @@
       { bg: 'wilduckburger' },
       { n: "Wild-Duck in August was a hot box with a fryer in it. The air conditioning had given up in the first week of the month and been replaced by a standing fan that swung its head back and forth across the room like a slow, disappointed parent, and the soft-serve machine was still broken, and somebody had added a third duck to the sign, this one wearing sunglasses, with a speech bubble that said *still?*" },
       { ifFlag: 'eqx-bday-gift-seoul', then: [ // Nov 28 2026 (sweep 2): remembered
-        { n: "She'd done the left wing that morning in the bathroom mirror with the liner from her birthday, lower, the way the note said, *it's always been lower*, and got it right for the first time in two lives, and nobody had noticed yet, which was fine. Cherry would." }
+        { n: "She'd done the left wing that morning in the bathroom mirror with the liner from her birthday, lower, the way the note said, *it's always been lower*, and got it right for the first time in any life, and nobody had noticed yet, which was fine. Cherry would." } // Dec 13 2026 (review) (Solar has three lives)
       ] },
       { n: "Cherry was in the corner booth with a clipboard." },
       { n: "An actual clipboard. From the konbini, pink, with a pen on a string. She was writing on it with her tongue between her teeth and a cold burger untouched at her elbow and she didn't look up when Solar sat down; she held up one finger, like a doctor finishing a note, and then turned the clipboard round." },
-      { s: 'cherry', f: 'neutral', t: "Guest list. Tonight. The guesthouse roof. The boys are throwing a party for day a hundred and thirty-something, which is not a number, which is a stupid number to throw a party for, but they're throwing it, because they're idiots, because they love him." },
+      { s: 'cherry', f: 'neutral', t: "Guest list. Tonight. The guesthouse roof. The boys are throwing a party for day a hundred and something, which is not a number, which is a stupid number to throw a party for, but they're throwing it, because they're idiots, because they love him." }, // Dec 13 2026 (review) (day 141 from 8/25; rank 5 can play late)
       { s: 'cherry', f: 'serious', t: "So I'm on the door." },
       { n: "She said it flatly. The way she'd say *I'm on the night shift*. And she looked up at Solar for the first time and her eyes were bright and tired at once, the way they'd been in April, and the bitten nails were painted over in a summer color, coral, very neat." },
       { ifChoice: { 'asks.cherry': 'yes' }, then: [
@@ -564,7 +564,7 @@
           { s: 'cherry', f: 'happy', t: "Okay. You're hired. Unpaid. Bring snacks." }
         ] },
         { t: "Who's on the list?", notes: 2, then: [
-          { s: 'cherry', f: 'neutral', t: "Everyone from the guesthouse who isn't a parent. The trio. You. Your boyfriend, who will stand in a corner holding a cup like it's a document." },
+          { s: 'cherry', f: 'neutral', t: "Everyone from Seoul. The boys. The trio. Sunoo. You. Jungwon, who'll stand in a corner holding a cup like it's a document." }, // Dec 13 2026 (review) (the count is eleven (Seoul people only); Jungwon isn't her boyfriend on every route)
           { s: 'cherry', f: 'serious', t: "Nobody else. Nobody comes up those stairs who isn't on this list. I've got a pen on a string. I'm very serious." }
         ] },
         { t: "(Take the pen. Write her on the list.)", notes: 3, then: [
@@ -667,7 +667,7 @@
       { s: 'cherry', f: 'serious', t: "I don't know what to put next to them. Mitsuru doesn't either. I saw her board. She's got them up with nothing next to them too. So I put a dash. A dash is the honest thing. A dash is what you put when you don't know yet." },
       { n: "She looked at the dash after *Mrs. Kim*. Solar watched her look at it. Cherry had known her mother since they were kids, in the other life, in the building on the hill; she'd eaten at that kitchen table, been told off in that hallway, been lent a coat by that woman once on a cold night and told to bring it back washed. Solar remembered the coat. Cherry had brought it back washed and ironed, with a chocolate in the pocket, and never once mentioned it." },
       { ifChoice: { 'asks.cherry': 'yes' }, then: [
-        { s: 'cherry', f: 'sad', t: "You told me I could stop. On the canal wall. And I did. I stopped. For weeks I counted buns. I was so happy. I wore the dress. I danced, kind of, on a roof." },
+        { s: 'cherry', f: 'sad', t: "You told me I could stop. On the canal wall. And I did. I stopped. For weeks I counted buns. I was so happy. I wore the dress. I wore a paper crown on a roof." }, // Dec 13 2026 (review) (the dance was one rank-5 choice)
         { s: 'cherry', f: 'serious', t: "And on the twenty-third I was eating dango in the park. I wasn't counting. I was off duty. I was some girl at a moon party with a stick of dango, and they walked home over the bridge at the back with three men, and I wasn't counting, and I don't know how many there were when they got to the middle." },
         { s: 'cherry', f: 'sad', t: "I'm not blaming you. I asked you to say it. I'm just— I put it down, and then I couldn't find it again when I needed it." }
       ] },
@@ -797,7 +797,7 @@
       { n: "At four in the morning the station was a black shape with no trains in it, and the plaza was frost and one vending machine humming to itself, and under the half-down shutter of the bakery there was a bar of yellow light on the paving, and inside it was warm. Warm the way a coat is warm that somebody else has just taken off. The oven ticked. Dough was rising under damp cloths on the wooden trays, a whole row of them, breathing very slowly, like animals asleep." },
       { n: "Cherry had Mr. Bakery's radio on. It was between stations. She'd turned it on out of habit, Solar thought, and couldn't find the enka, and had left it on the static anyway, very low, and was humming over the top of it, badly, a song about a harbor." },
       { s: 'cherry', f: 'neutral', t: "Hands. Flour on. Not like that. Like you mean it. You're not dusting a shelf, you're greeting a dog." },
-      { n: "She put her own hands over Solar's on the dough. Floured, small, hard at the palms now, a baker's palms after six weeks. She turned Solar's wrists over the way the old man had turned hers in July, so the push went from the heel of the hand, down and away, and the fold came back over from the far side." },
+      { n: "She put her own hands over Solar's on the dough. Floured, small, hard at the palms now, a baker's palms. She turned Solar's wrists over the way the old man had turned hers over the sponge, so the push went from the heel of the hand, down and away, and the fold came back over from the far side." }, // Dec 13 2026 (review) (rank 4 can play in August; the job is older than six weeks)
       { s: 'cherry', f: 'neutral', t: "From the bottom. Like you're turning someone over in their sleep. Gently. So they don't wake up and so they don't fall off the bed." },
       { ifChoice: { 'asks.cherry': 'yes' }, then: [
         { s: 'cherry', f: 'happy', t: "See, this isn't duty. Bakers aren't on duty. Bakers are on shift. That's a completely different word. You retired me and I took a shift. Totally allowed." },
@@ -826,7 +826,7 @@
           { n: "They counted the trays out loud together, the dough under the cloths, *one, two, three*, to sixteen, which was right, and then again, and on the second sixteen Cherry let go of the sleeve and wiped her hand on her apron as if she'd never been holding it." }
         ] }
       ] },
-      { n: "The bread went in at five. They sat on the floor in front of the oven with their backs to the counter and watched it through the glass, the way they had in July with the cake, and it rose, and went gold, and the whole shop filled with a smell so ordinary and so good that Solar's eyes stung." },
+      { n: "The bread went in at five. They sat on the floor in front of the oven with their backs to the counter and watched it through the glass, the way they had with the cake, and it rose, and went gold, and the whole shop filled with a smell so ordinary and so good that Solar's eyes stung." }, // Dec 13 2026 (review) (rank 4 can play in August)
 
       { place: 'Iwatodai Station · The Bakery', time: 'Morning', bg: 'iwatodai-station', music: 'tender', soft: true },
       { n: "At six Cherry pushed the shutter up, and the cold came in with the gray light, and the first trains were running, and on the paving outside, in his coat, hair wet from a shower he'd clearly taken in a hurry, with Nana Two's head out of his zip, was Jihoon." },
@@ -876,7 +876,7 @@
       { n: "Beside the till there was an envelope. Plain, white, thick with coins and folded notes, and on the front in big confident capitals, THE CLUB, and under that, smaller, in a neater hand, a calculation: the price of a box of nine December strawberries from the supermarket, multiplied by four, plus tax, divided by four boys, rounded up." },
       { s: 'cherry', f: 'neutral', t: "Strawberries in December cost more than rent. Jaehyuk did the maths. They put in. I didn't ask. Hyunsuk wrote THE CLUB on it. No *Hate*. He's dropped the Hate. I didn't ask about that either." },
       { s: 'cherry', f: 'neutral', t: "Junpei's having a party. Before Christmas. The twenty-first, he says, the longest night, so it's the longest party. There's going to be a banner. I've seen the banner. It's very red." },
-      { s: 'cherry', f: 'serious', t: "That's when. Two hundred and fifty-nine. I said three digits in April. I didn't say which three. I get to pick. I picked." },
+      { s: 'cherry', f: 'serious', t: "That's when. Two hundred and fifty-nine. I said three digits. I didn't say which three. I get to pick. I picked." }, // Dec 13 2026 (review) (the cake promise is first made in rank 3 (June/July))
       { ifChoice: { 'asks.cherry': 'yes' }, then: [
         { s: 'cherry', f: 'neutral', t: "And don't say I'm on duty. A cake isn't duty. A cake's the opposite of a door. You can't guard anything with a cake. I checked." }
       ] },
@@ -886,11 +886,11 @@
       { ifChoice: { 'asks.cherry': 'no' }, then: [
         { s: 'cherry', f: 'neutral', t: "Somebody's still got to count. I know. So I'm counting to two hundred and fifty-nine and then I'm putting a cake on it. That's still counting. It's just counting with cream." }
       ] },
-      { s: 'cherry', f: 'neutral', t: "You're the official taster. That was July. You signed. Taste." },
+      { s: 'cherry', f: 'neutral', t: "You're the taster. I decided. Taste." }, // Dec 13 2026 (review) ('official taster' was one rank-4 choice)
       { n: "She lifted the dome like a waiter and cut a sliver from the side with a knife held very straight, sponge and cream and half a strawberry, and put it on a square of paper, and slid it across the counter, and didn't breathe." },
       { choose: [
         { t: "(Taste it. Seriously. Eyes shut.)", notes: 3, then: [
-          { n: "She ate it with her eyes shut, like a judge on television, the way she had in July with the flat one. The sponge gave. It was light, and damp in the right way, and the cream wasn't too sweet, and the strawberry was sharp against it. It tasted like a birthday somebody had planned for months. She opened her eyes and Cherry was leaning over the counter with her whole body." },
+          { n: "She ate it with her eyes shut, like a judge on television. The sponge gave. It was light, and damp in the right way, and the cream wasn't too sweet, and the strawberry was sharp against it. It tasted like a birthday somebody had planned for months. She opened her eyes and Cherry was leaning over the counter with her whole body." }, // Dec 13 2026 (review) (tasting the flat one was one rank-4 choice)
           { s: 'solar', f: 'happy', t: "...It's good, Cherry. It's really good." },
           { s: 'cherry', f: 'serious', t: "*Good* is what you say about a baby. Is it *good*, or is it the best cake anybody ever made for anybody." },
           { s: 'solar', f: 'happy', t: "It's nearly the best cake anybody ever made for anybody." },
@@ -951,7 +951,7 @@
       { n: "At the back door Cherry checked the bolts. Both. Then again. Then she stood with her hand flat on the door, the way she always did now, and didn't take it away, and didn't look at the little window with the white smear on its outside, gone gray and stiff with frost, like a cast." },
       { s: 'cherry', f: 'neutral', t: "Can I ask you something. Not the town kind. Mine. I'm only going to ask once and then I'm going to pretend I didn't." },
       { s: 'cherry', f: 'serious', t: "I count everybody. Every door, every party, every night. Eighteen at the guesthouse now. I've got six sheets on a wall. I always know the number." },
-      { s: 'cherry', f: 'sad', t: "And I always forget to count me. Every time. Twelve on the roof in August and I got to eleven and stopped, and I had to stand on the step in the dark and go, oh. Twelve. With me." },
+      { s: 'cherry', f: 'sad', t: "And I always forget to count me. Every time. Twelve on the roof at the party and I got to eleven and stopped, and I had to stand on the step in the dark and go, oh. Twelve. With me." }, // Dec 13 2026 (review) (rank 5 can play in September)
       { s: 'cherry', f: 'serious', t: "So if there's ever a night I'm not on the door. If it's ever me that's not there when somebody counts. You count me. You notice. You come and find me. Because nobody else is going to think to. I'm the one who counts. Who counts the one who counts." },
       { n: "She didn't look at Solar while she said it. She looked at her own hand flat on the bolted door, floury, the nails with the white crescents under them, the one she'd bitten in April painted over now in dark red, very neat." },
       // CG: eqx-count-me — the back room of a tiny bakery at dusk, a girl in an oversized apron with her floury hand flat on a bolted back door, its small window frosted and smeared white on the outside, a friend beside her; a white strawberry cake under a cloth on the counter behind them.
@@ -978,7 +978,7 @@
       { place: 'Iwatodai · Station Plaza', time: 'Evening', bg: 'station-concourse-evening', music: 'tender', soft: true },
       { n: "The plaza was strung with Christmas lights now, white ones, in the bare trees, and the station played a carol through a speaker that crackled on the high notes, and everybody going home had their collars up and their breath going ahead of them in the cold." },
       { n: "At the crossing Cherry stood with her hands in her pockets and the cake's empty dome under one arm, borrowed back for the morning. The light changed. They crossed. On the far side she stopped, and turned, the way she always did, back toward the shop, the shutter, the bar of yellow, the door." },
-      { s: 'cherry', f: 'neutral', t: "Twenty-one days. Then it's the real one. Then you can tell me if it's the best one or just nearly." },
+      { s: 'cherry', f: 'neutral', t: "Not long now. I'm counting. Then it's the real one. Then you can tell me if it's the best one or just nearly." }, // Dec 13 2026 (review) (rank 8 plays from 11/28 (23 days))
       { s: 'cherry', f: 'serious', t: "And Sol. I counted you. Just now. Crossing. I always count you. I'm just telling you so you know it's mutual." },
       { n: "She went. She didn't look back; Cherry never looked back. Solar stood under the white lights in the trees with the carol crackling and watched her the whole length of the street, a small straight figure in a coat over an apron, and counted her, one, out loud, under her breath, all the way to the corner, and then a while after." }
     ] },
@@ -1003,13 +1003,13 @@
       { n: "Everything in the bags was brown. Solar saw it when she looked at the shelves behind the glass. Everything in the shop was brown. Whole wheat, rye, buckwheat, the melon breads dark with cocoa, the rolls glazed till they shone like chestnuts. Not one white loaf. Not one cream bun. The shelf where the milk bread used to go was empty, wiped clean, with a card on it in Cherry's hand: *NOT TODAY.*" },
       { n: "Cherry saw her see it." },
       { s: 'cherry', f: 'neutral', t: "...Not today. Not for a while. I threw out every sack in the back. The day after. The twenty-second. Every sack in the shop, the good ones, Mr. Bakery's, the ones I'd checked myself, all of them. Asahi helped. We carried them to the bins at the back of the station at midnight and Asahi didn't ask one question." },
-      { s: 'cherry', f: 'sad', t: "Then I stood at the counter for the whole of the twenty-third and didn't open. First day I didn't open since September. I couldn't touch it. Any of it. I'd put my hands in a bowl of it every morning since I was fourteen and I couldn't put them near the bag." },
+      { s: 'cherry', f: 'sad', t: "Then I stood at the counter for the whole of the twenty-third and didn't open. First day I didn't open since September. I couldn't touch it. Any of it. I'd put my hands in a bowl of it every morning since June and I couldn't put them near the bag." }, // Dec 13 2026 (review) (she started baking in June; the door was fourteen)
       { s: 'cherry', f: 'neutral', t: "Mr. Bakery's daughter got me sacks from a mill in Osaka. Brown ones. Rough. Whole grain, the stuff with bits in. You can see what's in it. You can see every bit. That's the only flour I'm touching. I can check it." },
       { s: 'cherry', f: 'serious', t: "And no gloves. I'm never wearing gloves in here. Bare hands. So everybody can see them the whole time. I don't care about hygiene. I wash them forty times a day. Look." },
       { n: "She held them up over the bags. Red. Raw at the knuckles from the washing and the cold, the skin cracked across the backs, flour in the cracks, brown flour, with bits in it." },
       { choose: [
         { t: "(Take her hands. Look at them properly. Both sides.)", notes: 3, then: [
-          { n: "She took them across the table, the way she'd taken them off the bolted door in November, and turned them over, palms, backs, between the fingers, the way you'd check a child's hands before dinner, and Cherry stood and let her and stared over her head at the plaza with her jaw set very hard." },
+          { n: "She took them across the table and turned them over, palms, backs, between the fingers, the way you'd check a child's hands before dinner, and Cherry stood and let her and stared over her head at the plaza with her jaw set very hard." }, // Dec 13 2026 (review) (taking her hand off the door was one rank-8 choice)
           { s: 'solar', f: 'sad', t: "They're yours. All ten." },
           { s: 'cherry', f: 'sad', t: "...I know. I count them in the morning. Isn't that stupid. I count my own fingers." }
         ] },
@@ -1019,7 +1019,7 @@
         ] }
       ] },
       { place: 'Iwatodai Station · The Bakery', time: 'Daytime', bg: 'eqx-bakery-inside', soft: true },
-      { n: "Inside, behind the counter, the wall list. Seven sheets now. Every row ticked across the last week of December, small and hard, in pencil; every day since the twenty-second; she'd gone up the hill every morning at half six with a bag of brown rolls and ticked them off at the dorm door, one by one, as they came down the stairs sick and gray and apologising." },
+      { n: "Inside, behind the counter, the wall list. Seven sheets now. Row after row ticked across the last week of December, small and hard, in pencil; every day since the twenty-second; she'd gone up the hill every morning at half six with a bag of brown rolls and ticked them off at the dorm door, one by one, as they came down the stairs sick and gray and apologising." }, // Dec 13 2026 (review) (rows of the dead aren't ticked)
       { n: "At the bottom of the seventh sheet there was a row with no name. Just a pencil line where a name would go, and empty boxes after it all the way across." },
       { s: 'cherry', f: 'neutral', t: "...That's for the blue one's brother. I didn't know his name. Nobody ever told me. He never came in for bread. I don't think he could." },
       { s: 'cherry', f: 'sad', t: "He held a door all night. Mitsuru said, at the wake. And I thought, that's my job. That's my exact job. And nobody counted him. Not once. Not ever. So I made him a row." },
@@ -1045,13 +1045,13 @@
           { s: 'cherry', f: 'neutral', t: "I'm glad it was mine. If something had to be the last thing, I'm glad it was mine and it was good. That's all. That's all I wanted to know." }
         ] }
       ] },
-      { n: "They sold the last nine bags by two o'clock. Junkyu came back for a fifth and was refused on principle. When the table was empty Cherry folded the cloth into a small hard square and put it under her arm and stood with her back to the shutter, looking at the plaza, at all the people going home with their lucky bags, and said, without turning round:" },
+      { n: "They sold the rest of the bags by two o'clock. Junkyu came back for a fifth and was refused on principle. When the table was empty Cherry folded the cloth into a small hard square and put it under her arm and stood with her back to the shutter, looking at the plaza, at all the people going home with their lucky bags, and said, without turning round:" }, // Dec 13 2026 (review) (Solar's bag leaves eight)
       { s: 'cherry', f: 'neutral', t: "If I'm ever not here at six. One day. If you come down and the shutter's down and nobody's in the back." },
       { s: 'cherry', f: 'serious', t: "Open first. You've got the key. Open, get the rolls in, do Jihoon's wrist at the counter. Then come and find me. Because people need bread at six whether I'm here or not, and that's the job, and the job's the thing that doesn't stop." },
       { choose: [
         { t: "No. I come and find you first. The bread can wait.", notes: 3, flag: 'eqx-cherry-find-first', then: [
           { s: 'cherry', f: 'surprised', t: "...The bread can't wait. Bread's the one thing that can't wait. It goes hard." },
-          { s: 'solar', f: 'serious', t: "Then it goes hard. I said I'd count you first. Before anybody. Before the bread." },
+          { s: 'solar', f: 'serious', t: "Then it goes hard. I'll count you first. Before anybody. Before the bread." }, // Dec 13 2026 (review) ('first, before anybody' was one rank-8 choice)
           { n: "Cherry didn't say anything for a while. She looked at the plaza. Then she put the folded cloth on top of her head, flat, like a mortarboard, for no reason at all, and left it there, and Solar understood it was so she'd have something to do with her face." },
           { s: 'cherry', f: 'sad', t: "...That's so stupid. That's so stupid of you. Okay." }
         ] },
@@ -1077,11 +1077,11 @@
       { n: "Junkyu came in at five forty-four with his hair flat on one side and two coffees, and stood in the doorway in the dark looking at the rota on the wall as if it were a ransom note." },
       { s: 'junkyu', f: 'neutral', t: "...She's actually asleep. I went past the guesthouse. Her light's off. Her light's never off. I stood there like a stalker for a minute. Asahi thinks she's dead. She's not dead. She's snoring. Jihoon put his ear to the door." },
       { ifFlag: 'eqx-reached-cherry', then: [
-        { n: "He didn't say the other thing. Neither of them did. That five days ago she'd gone out of the guesthouse at half four in the morning to *do the dough early*, smiling, and her phone ringing on the bed behind her; and that the bakery had been dark that morning too, with nobody in the back, and nobody had opened it at six, because everybody who would have opened it was in a field." },
+        { n: "He didn't say the other thing. Neither of them did. That on the twentieth she'd gone out of the guesthouse at half four in the morning to *do the dough early*, smiling, and her phone ringing on the bed behind her; and that the bakery had been dark that morning too, with nobody in the back, and nobody had opened it at six, because everybody who would have opened it was in a field." }, // Dec 13 2026 (review) (rank 10 can play after 1/25)
         { n: "That she'd come out of the ward on Saturday with her wrists and her ankles strapped where the roots had come out, and walked straight past the guesthouse to the bakery and been physically carried home by Jihoon, over his shoulder, swearing, at ten past four in the afternoon, past half the station." }
       ] },
       { n: "They baked. Badly. Solar knew the rolls, more or less, from Wednesdays; Junkyu knew where everything was and nothing about what to do with it. They got the first trays in late and the second tray in crooked and the melon breads came out with the cocoa crust cracked like the bed of a dry river, and at six exactly, by the clock, while the shop filled up with the smell of them, she put her hand on the shutter's chain and didn't pull it." },
-      { n: "Six o'clock. Who opens at six. Cherry, at three in the morning, in November, lying awake: *if there's a door and I go through it, who opens at six.*" },
+      { n: "Six o'clock. Who opens at six. Cherry, at three in the morning, lying awake: *if there's a door and I go through it, who opens at six.*" }, // Dec 13 2026 (review) (rank 8 can play in December)
       { choose: [
         { t: "(Pull the chain. Open.)", notes: 3, then: [
           { n: "She pulled it. The shutter went up with its long tin rattle, into the dark of the station plaza, the lamp, the frost, the first salaryman already standing there in his coat with his breath going up, looking at his watch, looking at her, not surprised. Someone had opened at six. Someone always would." }
@@ -1097,7 +1097,7 @@
       ] },
       { s: 'jihoon', f: 'surprised', t: "...Where is she." },
       { s: 'solar', f: 'neutral', t: "Asleep. On purpose." },
-      { n: "Jihoon looked at her for a long moment. Then at the rota on the wall. Then he did a thing she'd never seen him do in two lives: he laughed with his whole face, quietly, with his eyes shut, and leaned his forehead on the glass of the case for a second, and stayed there." },
+      { n: "Jihoon looked at her for a long moment. Then at the rota on the wall. Then he did a thing she'd never seen him do in all the time she'd known him: he laughed with his whole face, quietly, with his eyes shut, and leaned his forehead on the glass of the case for a second, and stayed there." }, // Dec 13 2026 (review) (Solar has three lives)
       { s: 'jihoon', f: 'neutral', t: "Okay. Okay. Do my wrist, then. She'll kill you if you don't. She'll check." },
       { n: "He pushed his sleeve up and laid his arm on the counter, palm up, the way he did every morning for her. The number in blue on the inside of the wrist. Solar read it out. He nodded, very seriously, as if she'd passed something." },
       { n: "At nine, Cherry came in." },
@@ -1108,7 +1108,7 @@
       { cg: 'eqx-off-the-door' },
       { s: 'cherry', f: 'neutral', t: "...One melon bread. Please." },
       { n: "Solar gave her one. In a paper bag. The best of the cracked ones, the least cracked, and Cherry paid for it, exactly, in coins, counting them out onto the counter one by one, and took the bag, and held it in both hands." },
-      { s: 'cherry', f: 'sad', t: "Nobody's ever served me in here. Two years. In both places. I've never once been on this side." },
+      { s: 'cherry', f: 'sad', t: "Nobody's ever served me in here. Not once since June. I've never once been on this side." }, // Dec 13 2026 (review) (she started at the bakery in June)
       { s: 'cherry', f: 'neutral', t: "...The crust's cracked. You overproofed. It's fine. It's good. It's nearly." },
       { cg: null },
       // CG: eqx-off-the-door — morning light in a tiny station bakery, Cherry in a coat and knitted hat with a pillow crease on her cheek standing on the customer side of the glass counter holding a paper bag in both hands, Solar behind the counter in an oversized tea-colored apron tied twice round, Junkyu wiping the glass beside her, trays of cracked brown melon breads in the cases.
@@ -1120,7 +1120,7 @@
         { choose: [
           { t: "We came and found you. That's what counting's for. Not the door. That.", notes: 3, then: [
             { s: 'cherry', f: 'neutral', t: "...You came and found me." },
-            { s: 'cherry', f: 'sad', t: "You said you would. On the back step. You said I'll start at the door. I didn't believe you. I believed you a bit. I believed you enough to ask." },
+            { s: 'cherry', f: 'sad', t: "I asked you to. At the back door, with my hand on the bolt. I didn't think you would. I thought it a bit. I thought it enough to ask." }, // Dec 13 2026 (review) ('I'll start at the door' was one rank-8 choice)
             { s: 'cherry', f: 'neutral', t: "Okay. So it's for that. Not the door. The finding. Okay. I can do that one. That's a better job." }
           ] },
           { t: "You can stop. Not because something takes it off you. Because you choose to.", notes: 3, then: [
@@ -1153,7 +1153,7 @@
           { s: 'cherry', f: 'neutral', t: "I know. I counted you." }
         ] }
       ] },
-      { n: "She got up. She went to the wall, to the list, the seven sheets of it, every name in the household ticked across every day since September; and from the till she took the pencil, and held it out." },
+      { n: "She got up. She went to the wall, to the list, the seven sheets of it, the whole household, every day since September; and from the till she took the pencil, and held it out." }, // Dec 13 2026 (review) (rows of the dead aren't ticked)
       { s: 'cherry', f: 'serious', t: "You do it. You've got the neat hand. Bottom of the last sheet. There's room." },
       { n: "Solar took the pencil. At the bottom of the seventh sheet, under Theodore's row with its small drawn door, she wrote one more name, in capitals, as neat as she could make them." },
       { n: "*CHERRY.*" },
