@@ -181,7 +181,7 @@
       { ifFlag: 'eqx-ken-hospital', then: [
         { s: 'ken', f: 'neutral', t: "Solar-san. It's yet." },
         { s: 'ken', f: 'neutral', t: "I said I'd give you a day's notice. I wrote it yesterday. On a card. I had it in my pocket all day and I didn't give it to you because I thought, if I give it to her, then it's real, and it has to be tomorrow." },
-        { n: "He took the card out of his pocket and held it out. It was a library index card, folded once. In his careful pencil it said *NOTICE: Tomorrow (Saturday) after school, Tatsumi Memorial. If convenient. — Amada K.*, and under it, smaller, crossed out and then uncrossed, *please*." },
+        { n: "He took the card out of his pocket and held it out. It was a library index card, folded once. In his careful pencil it said *NOTICE: Tomorrow after school, Tatsumi Memorial. If convenient. — Amada K.*, and under it, smaller, crossed out and then uncrossed, *please*." }, // Dec 13 2026 (review) (weekday pin; rank 2 plays on any of his days)
         { s: 'ken', f: 'neutral', t: "So it's late notice. It's zero days' notice. I'm sorry. That's not polite. I'd understand if you said no." }
       ], else: [
         { s: 'ken', f: 'neutral', t: "Solar-san. Would you come somewhere with me? Today? I'll explain on the way. It's not far. It's a bus." },
@@ -330,9 +330,9 @@
         { n: "He had a napkin in his lap with a rice ball in it, from the dorm kitchen, Shinjiro's, a little lopsided where the bad hand had shaped one side. He ate it in small, organized bites, rotating it, the way he did everything." },
         { s: 'ken', f: 'happy', t: "Shinjiro-san made this. With both hands. The left side's better. Don't tell him I said that. Actually, you can tell him. He'd like that I noticed." }
       ] },
-      { n: "He wiped his fingers on the napkin, one at a time, and folded it in four, and put it in his backpack, and took out his pencil case, and from the pencil case, from under the pencils, a small square of folded card. An index card. Library stock, the same as the notice in April." },
+      { n: "He wiped his fingers on the napkin, one at a time, and folded it in four, and put it in his backpack, and took out his pencil case, and from the pencil case, from under the pencils, a small square of folded card. An index card. Library stock." }, // Dec 13 2026 (review) (the notice card is only on the eqx-ken-hospital path)
       { n: "He didn't give it to her. He held it in both hands on top of the backpack and looked at it." },
-      { s: 'ken', f: 'neutral', t: "Solar-san. Do you remember in April. I said three hundred and thirty-one days. I said I'd like it to be more, and that I wasn't asking anybody." },
+      { s: 'ken', f: 'neutral', t: "Solar-san. Do you remember, coming back from the hospital. I said three hundred and thirty-one days. I said I'd like it to be more, and that I wasn't asking anybody." }, // Dec 13 2026 (review) (month pin; rank 2 can play in May)
       { s: 'ken', f: 'neutral', t: "I've been counting down. In the back of my maths book. It's not good for my maths book." },
       { n: "He opened the maths book and showed her. The inside back cover was a grid of tiny pencil numbers, three hundred and thirty-one at the top left, and every day since crossed through with one neat diagonal line, and the uncrossed ones going on and on down the cover and onto the facing page, very small, very even, like stitches." },
       { s: 'ken', f: 'serious', t: "Mitsuru-san hasn't written anything on the renewal. I know because I asked Aigis-san and Aigis-san doesn't lie. She said the box was blank. She said Mitsuru-san wrote one year and then crossed it out and hasn't written anything since." },
@@ -365,7 +365,7 @@
           { n: "Koromaru got up, and put his front paws on the bench, and his chin on Ken's shoulder, heavily, the whole weight of his head, and Ken put his arm round the dog's neck and his face in the white fur and stayed there for a while, and Solar looked at the swings, and let him." }
         ] },
         { t: "(Fold it along his fold. Pocket it.) Request received, Ken. You can rub the numbers out.", notes: 3, tally: { cakes: 1, 'asks.ken-koromaru': 'yes' }, then: [
-          { n: "She folded it along his fold and put it in her pocket, and he watched it go in, and then his face did the thing it had done at the hospital in April when the nurse said Shinjiro was awake: it opened all at once, completely, and then he got hold of it and closed it again, fast, because he was twelve and in public." },
+          { n: "She folded it along his fold and put it in her pocket, and he watched it go in, and then his face did the thing it did when something good happened to it: it opened all at once, completely, and then he got hold of it and closed it again, fast, because he was twelve and in public." }, // Dec 13 2026 (review) (no nurse says that in rank 2; month pin)
           { s: 'ken', f: 'happy', t: "...Thank you. Thank you very much. I'll— I'll inform Mitsuru-san. Not inform. Mention. I'll mention it." },
           { n: "He took the maths book out of his backpack again and opened it to the back cover, and took out his eraser, and started rubbing out the numbers, three hundred and thirty-one and all the ones after it, very thoroughly, in small hard circles, the eraser crumbs gathering in his lap in a gray drift, and he didn't stop till the whole cover was smudged and blank." },
           { n: "Koromaru watched him do it. When Ken had finished, the dog picked the ball up off the wet ground and dropped it in his lap, on the eraser crumbs, and Ken threw it, toward the swings, a good throw, and it was an ordinary afternoon again for exactly as long as it took to bring it back." }
@@ -392,7 +392,7 @@
     { after: '6/29', title: '4: stay', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'joy', scene: [
       { bg: 'eqx-shrine-playground-summer' },
       // BG: naganaki-shrine-playground-summer (as rank 3) — the same small playground on a muggy break in the rainy season, puddles drying in the sand, the swings still wet, steam coming off the stone path.
-      { n: "The rain had stopped for an afternoon, the way it did sometimes in the last week of June, not because it was finished but because it needed to catch its breath, and the whole of the shrine hill was steaming. The stone path smoked. The sand under the swings was drying in pale patches round the puddles like a map of somewhere, and the ginkgo over the bench had stopped dripping and started to smell green, the heavy wet green of something growing too fast to be polite about it." },
+      { n: "The rain had stopped for an afternoon, the way it did sometimes at the tail of the rainy season, not because it was finished but because it needed to catch its breath, and the whole of the shrine hill was steaming. The stone path smoked. The sand under the swings was drying in pale patches round the puddles like a map of somewhere, and the ginkgo over the bench had stopped dripping and started to smell green, the heavy wet green of something growing too fast to be polite about it." }, // Dec 13 2026 (review) (month pin; rank 4 can play in July)
       { n: "Ken had a book. A library book, in a plastic cover, open on the bench beside him with a stone on each page to keep it flat: *Your Dog and You: A Complete Course in Obedience*, with a photograph on the cover of a golden retriever looking at its owner with the expression of a creature that had never once had an independent thought." },
       { n: "Koromaru was sitting in the sand in front of him. Very upright. Ears forward. Tail still. He looked, Solar thought, coming down the path, like a dog who'd been given an exam he'd already read the answers to and was being patient about it." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Good. You can be a witness. Sit." },
@@ -639,7 +639,7 @@
       { ifFlag: 'eqx-bd-ken-shared', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "Koromaru lifted his head off Ken's shoes when he saw her and, without being told, came and sat in front of her and put his nose up to her hand, and Ken said, a little apologetically, that he'd done that to her since the second biscuit in September, and that Koromaru didn't forget who'd held things." }
       ] },
-      { n: "He didn't throw the ball. There wasn't a ball. He looked at Solar coming down the path the way he'd looked at her in April with the index card in his pocket, before he'd decided whether to give it to her." },
+      { n: "He didn't throw the ball. There wasn't a ball. He looked at Solar coming down the path like a boy with something in his pocket he hadn't decided whether to give her." }, // Dec 13 2026 (review) (the April card is only on the eqx-ken-hospital path)
       { s: 'ken', f: 'neutral', t: "Solar-san. Thank you for coming on a Sunday. I'd like to go somewhere. It's not far. I'd like to go today, and I'd like you to come, and Koromaru." },
       { s: 'ken', f: 'neutral', t: "Tomorrow's the fourth. Of October. It's three years tomorrow. My mom." },
       { n: "He said it the way he said everything. Very correctly. A report to a teacher he respected. Only his thumb moved, on the cellophane, round and round over the same small crackle." },
@@ -686,7 +686,7 @@
       { s: 'ken', f: 'neutral', t: "Not so he'll say anything. Just so he'll stand here. With me. Where it was. And then we'll go home and he'll make dinner and I'll do the onions." },
       { s: 'ken', f: 'serious', t: "And next year. And the year after. I'd like it to be a thing we do. Every fourth. I've written it in next year's calendar already. In pen." },
       { n: "He said it to the car park. Very firmly. The way you'd write a thing in pen." },
-      { n: "Solar heard it go into her the way the ball had gone into the road in June, cold, colder than it should have been on a warm morning. She didn't know why. Shinjiro was at home. Shinjiro was in the kitchen right now, probably, with his bad hand on the counter, burning toast for a boy on purpose. She stood at the fence in the sun and looked at the flowers and felt it anyway, under her ribs, small and exact: the shape of a calendar with a date written on it in pen, a year from now, and nobody standing at the fence." },
+      { n: "Solar heard it go into her the way the ball had gone into the road below the playground, cold, colder than it should have been on a warm morning. She didn't know why. Shinjiro was at home. Shinjiro was in the kitchen right now, probably, with his bad hand on the counter, burning toast for a boy on purpose. She stood at the fence in the sun and looked at the flowers and felt it anyway, under her ribs, small and exact: the shape of a calendar with a date written on it in pen, a year from now, and nobody standing at the fence." }, // Dec 13 2026 (review) (month pin; rank 3 can play in July)
       { choose: [
         { t: "Then make sure he's free on the fourth. Every year. Don't let him get out of it.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "I won't. I'm going to remind him every September. In writing. And verbally. And I'm going to tell Akihiko-san, so he's got two people reminding him." },
@@ -698,7 +698,7 @@
           { s: 'ken', f: 'neutral', t: "...Yes. He keeps things. He kept my composition. I found it in his coat. It's all soft at the folds. He's read it a lot." }
         ] },
         { t: "(Look at Koromaru.)", notes: 2, then: [
-          { n: "She looked down at the dog. Koromaru was still sitting, still facing Ken, and as she looked he got up, and walked once round the boy's legs, slowly, all the way round, the way he'd walked round Solar's legs in April on the corner by the river road, and sat down again on the other side, against the other knee, as if he'd been closing a circle." },
+          { n: "She looked down at the dog. Koromaru was still sitting, still facing Ken, and as she looked he got up, and walked once round the boy's legs, slowly, all the way round, the way he'd walked round Solar's legs on the corner by the river road, and sat down again on the other side, against the other knee, as if he'd been closing a circle." }, // Dec 13 2026 (review) (month pin)
           { s: 'ken', f: 'neutral', t: "...He does that. When people are going to be sad. I think it's a kind of counting." }
         ] }
       ] },
@@ -729,7 +729,7 @@
       ] },
       { s: 'ken', f: 'neutral', t: "On the bridge. Shinjiro-san held my head. Into his coat. The whole time. I didn't see anything. I heard all of it. I heard Mitsuru-san say their names." },
       { s: 'ken', f: 'neutral', t: "And I thought, I'm not going to make one more list. Not one. I don't want any more people on any list. I want everybody to stay where they are. In the dorm. On the stairs, in a row, with their shoes by the door. Nobody going out of any door, ever again, unless I've seen them come back in." },
-      { s: 'ken', f: 'serious', t: "I know that's what the card said. In June. I know I said I'd changed my mind about asking. It's not the same as the card. The card was about you. This is about everybody. I want everybody. I want all of them, all the time, behind the door, with Koromaru on it." },
+      { s: 'ken', f: 'serious', t: "I know that's what the card said. I know I said I'd changed my mind about asking. It's not the same as the card. The card was about you. This is about everybody. I want everybody. I want all of them, all the time, behind the door, with Koromaru on it." }, // Dec 13 2026 (review) (month pin)
       { s: 'ken', f: 'sad', t: "That's a very big thing to want. I know. I'm twelve. I'm allowed to want very big things. I've checked." },
       { n: "And Solar understood it, the way you understand a word you've been reading for a year without looking up. The card with *please* on it, and the maths book counting down, and the boy on the stairs at eleven at night with a pencil. Not one more year. Not even her. Everyone, kept, behind one door, with a dog across it, so that the lists would stop. A boy who'd lost his mother at a corner on her way home from the shops, asking the whole world to stop walking home." },
       { n: "And the dog across the door, who'd waited at the top of the shrine steps for a man who never came up them, keeping it, every night, because it was his idea." },
@@ -741,7 +741,7 @@
       { cg: 'eqx-ken-ginkgo' },
       { choose: [
         { t: "I'll be there. And so will he. He'll go wherever you go.", notes: 3, then: [
-          { n: "Koromaru, at his name, lifted his head off their hands and looked at Ken, and then at her, and then, without any fuss at all, got up and put his front paws on the bench and his head on Ken's shoulder, heavily, the whole weight, the way he had in June when the card went back in a pocket." },
+          { n: "Koromaru, at his name, lifted his head off their hands and looked at Ken, and then at her, and then, without any fuss at all, got up and put his front paws on the bench and his head on Ken's shoulder, heavily, the whole weight, the way he did when Ken needed holding up." }, // Dec 13 2026 (review) (recalled one rank-3 choice and a month)
           { s: 'ken', f: 'neutral', t: "...He will. He always does. He just doesn't like being told." }
         ] },
         { t: "Ken. Everyone you count is choosing to be there. That's why the number's never the same.", notes: 3, then: [
@@ -815,7 +815,7 @@
         { n: "Nothing after it. The line, and *came back*, and then the white of the page." },
         { s: 'ken', f: 'neutral', t: "I can't write it. I've tried every night since the twenty-fourth. I get the pencil on the paper and I can't write it under *came back*. It looks like a lie either way. It looks like a lie with it and without it." },
         { s: 'ken', f: 'neutral', t: "He didn't *go*. Going's when you walk somewhere. He stepped in front of your father. That's not going. I don't have a heading for it. I've tried six headings. They're all on the next page, crossed out." },
-        { n: "He held the notebook out. Not to give it to her. Open, on his flat palms, across the space between them on the bench, the way he'd held the index card in June." },
+        { n: "He held the notebook out. Not to give it to her. Open, on his flat palms, across the space between them on the bench, the way he'd held out the index card under the ginkgo." }, // Dec 13 2026 (review) (month pin; rank 3 can play in July)
         { s: 'ken', f: 'neutral', t: "Solar-san. Would you. I'm not asking you to. I'm asking if you'd be willing to be asked." }
       ], else: [
         { n: "The man in the gray coat went home at five, down the hill, the way he'd come. Ken looked at his watch." },
@@ -823,14 +823,14 @@
         { n: "He took the notebook out on the walk down. The small one from April, gone soft, open to the lists. *PEOPLE WHO WENT.* *Shinjiro-san*, a line through it, *came back*. And under that, newer, in the same careful pencil, a second line for him, and next to it: *nearly. 10/23.* And under that: *Lee-san (Solar-san's other father). Nearly. 10/23.*" },
         { s: 'ken', f: 'neutral', t: "I had to make a column for nearly. It's getting quite long. I don't like that column. I like it better than the other one." },
         { s: 'ken', f: 'neutral', t: "He's got three lines on his chest. I saw them by accident, in the bathroom, he had his shirt off and the door wasn't locked. He said if I told Yukari-san he'd put me in the curry." },
-        { n: "He held the notebook out to her, open, on his flat palms, the way he'd held the index card in June." },
+        { n: "He held the notebook out to her, open, on his flat palms, the way he'd held out the index card under the ginkgo." }, // Dec 13 2026 (review) (month pin)
         { s: 'ken', f: 'neutral', t: "Would you write the date by Lee-san's. In your hand. It should be in a family hand. I'm not family. I'm asking if you'd be willing." }
       ] },
       { choose: [
         { t: "(Take the pencil. Write it for him.)", notes: 3, flag: 'eqx-ken-list-solar', then: [
           { ifFlag: 'dead.shinjiro', then: [
             { n: "She took the pencil. She looked at the page for a long time, at the line through his name and the two small words beside it, *came back*, in a twelve-year-old's April hand. She didn't rub them out. She wrote under them, in her own writing, which was nothing like Ken's, small: *stayed. 10/23. In front of my father.*" },
-            { n: "Ken read it. He read it again. He didn't go over it in his own pencil, the way he'd gone over *for now* in October. He left it in hers." },
+            { n: "Ken read it. He read it again. He didn't go over it in his own pencil. He left it in hers." }, // Dec 13 2026 (review) (*for now* was one rank-6 choice)
             { s: 'ken', f: 'sad', t: "...Stayed. That's the heading. That's the one I couldn't find. He didn't go. He stayed. Exactly where he was. He didn't move." },
             { s: 'ken', f: 'sad', t: "That's the opposite of the list. That's— I'll have to make a new list for that. With one person on it." },
             { n: "He closed the notebook. He held it on his knees with both hands flat on the cover, the way Mitsuru did, and his chin did something difficult, and this time he let it, for a while, in the brown leaves, with the dog on his shoes and nobody else in the playground at all, and Solar put her arm round him, and he let that too." }
@@ -914,7 +914,7 @@
 
       { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', bg: 'iwatodaidorm-stairs-night', soft: true },
       { n: "At eleven he was on the landing with his notebook, the way he always was. Solar came out for water and stopped on the step below him, the way she always did. Up on the fourth floor, through the banisters, a pair of slippers and the hem of a red dressing gown, and a voice, quiet, giving a number down the stairwell, and Ken saying it back." },
-      { s: 'ken', f: 'neutral', t: "...It's what I wanted. Did you notice? In October. On the bench. I said I want everybody behind the door. All of them, all the time, with Koromaru on it." },
+      { s: 'ken', f: 'neutral', t: "...It's what I wanted. Did you notice? On the bench, in the leaves. I said I want everybody behind the door. All of them, all the time, with Koromaru on it." }, // Dec 13 2026 (review) (month pin; rank 6 can play in November)
       { s: 'ken', f: 'neutral', t: "And Mitsuru-san brought the dads. And now everybody I can count is behind the door. More than ever. It's the biggest number I've ever had." },
       { s: 'ken', f: 'serious', t: "It doesn't help. I want you to know I've checked. It's bigger, and it's still not the same twice, and I still can't sleep until I've done it, and I still lie there afterward and think, but what about the morning, what about when they go out." },
       { ifEvent: 'eqx-1122', then: [
@@ -956,10 +956,10 @@
       { n: "And the three names again, under it, in the same careful katakana, the way you'd copy a name you'd learned to spell." },
       { s: 'ken', f: 'happy', t: "I moved them. On the twenty-third. In the morning. I did it at the kitchen table at six while they were still in the ward in Tatsumi. I'd had the ruler ready since October." },
       { ifFlag: 'eqx-ken-for-now', then: [
-        { s: 'ken', f: 'neutral', t: "You wrote *for now*. In October. Under their names. I went over it in my pencil so it'd be darker. I've been looking at it every night." },
+        { s: 'ken', f: 'neutral', t: "You wrote *for now*. Under their names. I went over it in my pencil so it'd be darker. I've been looking at it every night." }, // Dec 13 2026 (review) (month pin; rank 6 can play in November)
         { s: 'ken', f: 'happy', t: "It was correct. It was the correct heading. It was the most correct thing anybody's written in this notebook, and it wasn't even me." }
       ], else: [
-        { s: 'ken', f: 'neutral', t: "In October I didn't put them on the other list. I told you. I wanted you to know I hadn't. I've been looking at that page every night since." },
+        { s: 'ken', f: 'neutral', t: "On the bench I didn't put them on the other list. I told you. I wanted you to know I hadn't. I've been looking at that page every night since." }, // Dec 13 2026 (review) (month pin)
         { s: 'ken', f: 'happy', t: "In Featherman, taken people can be got back. There's always an episode. I said I knew it wasn't Featherman. It was a little bit Featherman." }
       ] },
       { choose: [
@@ -996,18 +996,18 @@
       { n: "And next to them, very small, in the most careful pencil in the whole notebook, two dates. *12/3. 12/4.*" },
       { s: 'ken', f: 'happy', t: "The same one. Twice. Friday and Saturday. Nobody from the guesthouse stayed over and nobody went to the guesthouse and nobody was in the ward and nobody— and it was the same." },
       { s: 'ken', f: 'happy', t: "And one more with Koromaru. Both nights. I counted three times on Saturday to be sure. Mitsuru-san counted the fourth floor twice. She said *confirmed* down the stairwell. Like a memo." },
-      { s: 'ken', f: 'neutral', t: "In August I said I didn't mind what the number was. I'd just like it to be the same one twice. I wanted you to know it happened. I wanted to tell you in a place that wasn't for counting." },
+      { s: 'ken', f: 'neutral', t: "At the beach I said I didn't mind what the number was. I'd just like it to be the same one twice. I wanted you to know it happened. I wanted to tell you in a place that wasn't for counting." }, // Dec 13 2026 (review) (month pin; rank 5 can play in September)
       { choose: [
         { t: "(Hold up your hand. High five.)", notes: 3, then: [
           { n: "She held up her hand. Ken looked at it, as if it were a form he hadn't been told he'd have to fill in; and then hit it, hard, with his bare cold palm, a real slap that rang off the frozen playground, and Koromaru sat up on his feet and barked, once, at the noise, delighted." },
           { s: 'ken', f: 'happy', t: "...That was undignified. I'd like to do it again." }
         ] },
         { t: "Twice. Well done, Ken. Jal-haet-da.", notes: 3, then: [
-          { n: "His face opened. All at once, completely, the way it had at the hospital in April, and he didn't close it this time, or not fast; he let it stay open a while in the frost, a twelve-year-old being told well done in two languages on a bench in the cold." },
+          { n: "His face opened. All at once, completely, and he didn't close it this time, or not fast; he let it stay open a while in the frost, a twelve-year-old being told well done in two languages on a bench in the cold." }, // Dec 13 2026 (review) (no such moment at the April hospital)
           { s: 'ken', f: 'happy', t: "...You said it wrong. The way I say it. Lee-san laughs when I say it like that. He doesn't laugh at anything else." }
         ] }
       ] },
-      { s: 'ken', f: 'serious', t: "So I've got a number I like. In October I said I'd go down to the floor when I had one. The hallway. With the futons. That counts to fourteen." },
+      { s: 'ken', f: 'serious', t: "So I've got a number I like. I said I'd go down to the floor when I had one. The hallway. With the futons. That counts to fourteen." }, // Dec 13 2026 (review) (he says it in rank 7, not October)
       { s: 'ken', f: 'serious', t: "Tonight. Before it changes. Because it'll change. Somebody'll stay over at the guesthouse, or the girls will come for dinner, and it'll go up, and I'll never have the same one twice again. I want to take it down there while I've got it." },
       { s: 'ken', f: 'neutral', t: "I asked Mitsuru-san. Directly. She said yes before I'd finished. She said *take Solar*. She said it like you're equipment." },
       { choose: [
@@ -1030,7 +1030,7 @@
       { n: "Solar saw it as they came level with the first door, and stopped, and Ken stopped beside her, and Koromaru stopped against Ken's leg with his head low. A shape under the quilt. Asleep. On its back, the way people lie who've been put to bed by somebody else, the quilt drawn up to the chin and folded down neatly over the edge. A face on the pillow." },
       { n: "Junpei's. Asleep. Smiling." },
       { n: "Not his real smile, the big stupid one with his whole face in it. Smaller. Pleased. The smile of somebody who's been told there's nothing to get up for." },
-      { n: "The next door: Fuuka, with her headphones on, on the pillow, asleep, smiling. The next: Hanni, curled on her side for once, both hands under her cheek, smiling. Then Akihiko, flat on his back with his arms at his sides, his knuckles taped, his face slack and pleased. Mitsuru. Yukari. Haechan. Hyein. Yunjin." }, // Dec 13 2026 (review) (Aigis can be gone by 12/5; was "Aigis, her eyes shut, which they never were.")
+      { n: "The next door: Fuuka, with her headphones on, on the pillow, asleep, smiling. The next: Hanni, curled on her side for once, both hands under her cheek, smiling. Then Akihiko, flat on his back with his arms at his sides, his knuckles taped, his face slack and pleased. Mitsuru. Yukari. Haechan. Aigis, her eyes shut, which they never were. Hyein. Yunjin." }, // Dec 13 2026 (review) (part 11: Aigis put back as eight; the count needs ten before Ken's mother, Hyein is nine, and the dead.aigis line says she's on eight: the floor keeps the dead, like Shinjiro)
       { n: "And Ken's voice, from everywhere, from nowhere, from the ceiling lights that gave no light, in the tone he used for reports. Very correct. Counting." },
       { n: "*One. Two. Three. Four.*" },
       { n: "It counted as they walked. A number for each door, as they passed it, as if it were walking with them. *Eight. Nine. Ten.* Solar heard the real Ken beside her stop breathing on *nine*, on Hyein, and start again." },
@@ -1076,7 +1076,7 @@
         { t: "You can stop, Ken. You don't have to count anyone. Whichever you choose.", notes: 3, flag: 'eqx-ken-stopped-count', tally: { choose: 1 }, then: [
           { n: "He looked at her. Then at the corridor. All the doors, all the futons, all the smiling faces of everyone he'd ever counted, kept, asleep." },
           { n: "He closed the notebook. He put it in his inside pocket, and buttoned the pocket, and stood for a moment with his hand flat on the outside of his coat over it." },
-          { n: "And then he said it. Not to her. To the corridor. To the doors, and the futons, and the voice in the ceiling that was his own. Quietly, the way he'd said it to the dog in the front hall in June, on his knees, with his hand on the white back." },
+          { n: "And then he said it. Not to her. To the corridor. To the doors, and the futons, and the voice in the ceiling that was his own. Quietly, the way he'd said it to the dog in the front hall, on his knees, with his hand on the white back." }, // Dec 13 2026 (review) (month pin; rank 4 can play in July)
           { s: 'ken', f: 'neutral', t: "...You can go when you want. I'm just saying." },
           { n: "The voice stopped counting." },
           { n: "Solar didn't see what happened to the futons. She was looking at Ken. When she looked back down the corridor they were empty, all of them, the quilts thrown back, the pillows dented, the way beds look in the morning when people have got up and gone to school; and the doors were still shut; and nobody was asleep in front of any of them." },
@@ -1084,7 +1084,7 @@
         ] },
         { t: "(Don't say anything. Look at Ken. Look at the dog. Let him use the word he saved.)", ifFlag: 'eqx-ken-come', notes: 3, flag: 'eqx-ken-come-used', then: [
           { n: "She didn't say anything. She looked at Ken, and then at the dog across the empty futon, and then back at Ken, and saw him see what she'd seen." },
-          { n: "He crouched down. In the middle of the corridor, on the worn linoleum, in his school coat, the way he'd crouched at the far fence of the playground in June. He put the notebook down beside him on the floor. He held his arms out." },
+          { n: "He crouched down. In the middle of the corridor, on the worn linoleum, in his school coat, the way he'd crouched at the far fence of the playground. He put the notebook down beside him on the floor. He held his arms out." }, // Dec 13 2026 (review) (month pin)
           { s: 'ken', f: 'neutral', t: "...Koromaru. Come." },
           { n: "Not firm. Not a command at all. Just a boy calling his dog, in a corridor full of everyone he loved asleep, the one word he'd been saving for something that mattered." },
           { n: "And Koromaru came. Up off the fourteenth futon all at once and down the corridor like something fired, white against the red, past every door, past every sleeping face without a glance, and hit Ken in the chest and knocked him flat on his back on the linoleum, and stood on him, and Ken lay there with his arms round the dog's neck laughing so hard he couldn't get up." },
@@ -1099,13 +1099,13 @@
       { n: "At the dorm Koromaru went to the front door and turned round twice and lay down along the bottom of it, nose to the gap, the way he did every night. Ken's futon was there, square, the quilt turned down at the corner. He looked at it for a long time." },
       { n: "Then he took the quilt and turned the corner back up. Flat. Unturned. And then he turned it down again himself, the other corner, the left one, which nobody had ever done for him, and got in, in his coat, and put his hand on the dog's back." },
       { ifChoice: { 'asks.ken-koromaru': 'yes' }, then: [
-        { s: 'ken', f: 'neutral', t: "...Solar-san. The card. In June. You said you'd stay. I rubbed the numbers out." },
+        { s: 'ken', f: 'neutral', t: "...Solar-san. The card. You said you'd stay. I rubbed the numbers out." }, // Dec 13 2026 (review) (month pin)
         { s: 'ken', f: 'neutral', t: "I'm not taking it back. I'd like to say that. I'm not asking for it back. I'm just saying I've been thinking that you should be able to change your mind as well. If you want. Like I did. You're allowed both. I'd like you to have that. I'm saying it now so it's on record." }
       ], else: [ { ifChoice: { 'asks.ken-koromaru': 'choose' }, then: [
-        { s: 'ken', f: 'neutral', t: "...The card's still in my pocket. From June. I took it out tonight, down there, before the corridor, and I didn't read it. I just held it." },
+        { s: 'ken', f: 'neutral', t: "...The card's still in my pocket. I took it out tonight, down there, before the corridor, and I didn't read it. I just held it." }, // Dec 13 2026 (review) (month pin)
         { s: 'ken', f: 'neutral', t: "I think I'm going to keep it forever. Not because it's a request. Because it's the first thing I ever asked for out loud. It should be somewhere." }
       ], else: [
-        { s: 'ken', f: 'neutral', t: "...The maths book. The back cover. I've been counting down since June. I'm going to stop. Not because I know. Because I'd like to find out what it's like not to know a number." }
+        { s: 'ken', f: 'neutral', t: "...The maths book. The back cover. I've been counting down since the spring. I'm going to stop. Not because I know. Because I'd like to find out what it's like not to know a number." } // Dec 13 2026 (review) (the count started at rank 2 (April-May))
       ] } ] },
       { n: "At eleven Solar came out for water, and stopped on the stairs out of habit, on the step below the landing. Nobody was on it. The notebook wasn't on it. The landing between the second floor and the third was empty, a square of worn boards in the dark with the line of light under three doors along the corridor and the radio on the third floor playing something soft in English." },
       { n: "Then, from above, slippers. Mitsuru, on the fourth-floor landing, in her red dressing gown, looking down through the banisters at the empty step where a boy usually sat. She stood there a long time. Solar, below, in the dark, saw her open her mouth to give the number down the stairwell, and stop, and look at the empty landing." },
@@ -1165,11 +1165,11 @@
       ] },
       { s: 'ken', f: 'serious', t: "Can I tell you about the door. The twenty-first. I haven't told anybody. Not properly. Mitsuru-san asked me to write a report and I wrote one and it was all true and it didn't say anything." },
       { n: "Koromaru, on her feet, went very still. Not frightened. Listening. The way he listened at the gap under the front door." },
-      { s: 'ken', f: 'neutral', t: "He went past you. On the step. I saw him go. He's never gone for anybody. Not in two years. Not the men in the bridge. Not the things in the Well. He growls. He stands in front. He doesn't *go*." },
-      { s: 'ken', f: 'neutral', t: "And I didn't call him. That's what I keep thinking. I've been saving *come* since June. For something that mattered. And it mattered. And I didn't say it. I didn't say anything." },
+      { s: 'ken', f: 'neutral', t: "He went past you. On the step. I saw him go. He's never gone for anybody. Not once since he came to us. Not the men in the bridge. Not the things in the Well. He growls. He stands in front. He doesn't *go*." }, // Dec 13 2026 (review) (Solstice is last year; Koromaru joined the dorm in it)
+      { s: 'ken', f: 'neutral', t: "And I didn't call him. That's what I keep thinking. Every time it ever mattered, I called him. And it mattered. And I didn't say it. I didn't say anything." }, // Dec 13 2026 (review) (saving *come* is only on eqx-ken-come, and it is spent on eqx-ken-come-used)
       { s: 'ken', f: 'serious', t: "I just jumped. Off the stairs. Three steps. I don't remember the stairs. I remember the air. And then I had him. Round the middle. And we went in the snow. And her hand went past over us and hit the door. I heard it hit. Like an axe." },
       { s: 'ken', f: 'sad', t: "If I'd called him he'd have stopped. He always stops when I call. He'd have stopped on the step and turned round and looked at me. Right under it. Right where it was going." },
-      { s: 'ken', f: 'sad', t: "So I'm glad I didn't call. And I'm— I don't know what the word is. I saved it all year and the one time it mattered the right thing was not to use it." },
+      { s: 'ken', f: 'sad', t: "So I'm glad I didn't call. And I'm— I don't know what the word is. The one time it mattered most, the right thing was not to call him." }, // Dec 13 2026 (review) (same)
       { choose: [
         { t: "You didn't need a word. You needed your arms. You had them.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "...My arms." },
@@ -1203,7 +1203,7 @@
         { s: 'ken', f: 'neutral', t: "I still count the house. But only once. At ten. And I say the real number out loud on the stairs, like we did in the corridor. Mitsuru-san says it down the stairwell after me. Like an echo. Like a confirmation." }
       ] },
       { ifFlag: 'eqx-ken-come-used', then: [
-        { s: 'ken', f: 'neutral', t: "I used *come* in the corridor. In December. So I haven't got it saved anymore. I thought I'd feel like I'd spent something. I don't. I feel like I've got it now. Like you have to use a word once before it's yours." }
+        { s: 'ken', f: 'neutral', t: "I used *come* in the corridor. So I haven't got it saved anymore. I thought I'd feel like I'd spent something. I don't. I feel like I've got it now. Like you have to use a word once before it's yours." } // Dec 13 2026 (review) (month pin; rank 8 can play in January)
       ] },
       { s: 'ken', f: 'neutral', t: "Goodnight, Solar-san. Write in the book if you think of anything. It's on the kitchen table. There's a pen on a string. I tied it. Junpei-san kept taking it." },
       { n: "He went in. She stood on the step a moment longer, in the cold, looking at the four pale lines in the doorframe, and then, because nobody was watching, she put her own hand flat over them, the way you'd cover a wound, and felt the splinters, and the cold, and under the cold, very faintly, the heat of the house." }
@@ -1298,7 +1298,7 @@
       { n: "There were flowers on the fence. Not the October ones; those had gone brown and been taken down. New ones. A small bunch of white plum, from the shrine, tied with string, very neatly, with a bow." },
       { s: 'ken', f: 'neutral', t: "I came this morning. Before the swings. I don't come in February usually. It isn't her day. I just wanted to tell her about the steps before I did it, in case I didn't." },
       { ifFlag: 'dead.shinjiro', then: [
-        { s: 'ken', f: 'neutral', t: "I'd written the fourth of October in next year's calendar. For him and me. In pen. In September. I can't rub out pen." },
+        { s: 'ken', f: 'neutral', t: "I'd written the fourth of October in next year's calendar. For him and me. In pen. Before the fourth. I can't rub out pen." }, // Dec 13 2026 (review) (rank 6 is October, not September)
         { s: 'ken', f: 'sad', t: "So I'm still going. Next October. I'll stand here and I'll tell her he came the once, and stood here, and didn't say sorry, because I asked him not to. And I'll tell her about the steps on the twenty-third. I'll tell her both. She'd want both. She liked to know the whole thing." },
         { s: 'ken', f: 'neutral', t: "Akihiko-san said he'd come. He said it at breakfast without looking up. He said *the fourth, right?* and I said yes and he said *I'll be there*. He's written it on his hand. In pen. It'll wash off. He'll write it again." }
       ], else: [

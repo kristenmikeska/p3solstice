@@ -228,7 +228,7 @@
         { s: 'junpei', f: 'sad', t: "I latched it. For you. Remember? I said if it was for you, it wasn't me giving up. It was latched. All night. It was latched when I got back." },
         { s: 'junpei', f: 'serious', t: "So something stood out there, three floors up, and knocked on my window. Twice. And the window was latched. And it went away." },
         { s: 'junpei', f: 'sad', t: "And I keep thinking. If it hadn't been latched. If I'd been here. If it had said a name." },
-        { n: "He didn't say which name. He never did. He looked at the two marks with an expression Solar had seen on him once before, a year ago, at the end of November, and had hoped never to see again." }
+        { n: "He didn't say which name. He never did. He looked at the two marks with an expression Solar had seen on him once before, last year, at the end of November, and had hoped never to see again." } // Dec 13 2026 (review) (Solstice is last year; Nov 2009 is months ago)
       ], else: [
         { s: 'junpei', f: 'serious', t: "It was open. I left it open. I left it open every night, like I told you. It was open all night on the twenty-eighth with nobody in here." },
         { s: 'junpei', f: 'serious', t: "And something stood out there, three floors up, and knocked. On the glass. Of an open window. Twice." },
@@ -355,7 +355,7 @@
       { n: "The lounge was empty when they got back, which was so rare it felt staged. Somebody had left a light on in the kitchen. Somebody had left a pot soaking in the sink, and the fan was still turning, moving the warm air around for nobody." },
       { n: "Junpei sat down on the couch with both notebooks on his knees, one on top of the other, and didn't open either of them. He sat there with his hands flat on the frog, and Solar sat down next to him, and the springs complained, and he didn't make a joke about the springs." },
       { s: 'junpei', f: 'neutral', t: "Can I tell you a thing? Not a bit. For real. Put it in the book." },
-      { s: 'junpei', f: 'serious', t: "Remember what I said? About the grid staying full? I said it was dumb. I said strike it." },
+      { s: 'junpei', f: 'serious', t: "Remember what I said? About the grid staying full? I said it was dumb." }, // Dec 13 2026 (review) ('strike it' was one rank-2 choice)
       { s: 'junpei', f: 'serious', t: "I don't think it's dumb anymore. I think it's a plan." },
       { n: "He said it carefully, the way he'd say something he'd practised in the shower. He wasn't looking at her. He was looking at the TV, which was off, at his own reflection in the black glass of it, a boy on a couch with notebooks on his knees and a girl beside him, small and dark and very still." },
       { s: 'junpei', f: 'serious', t: "Nobody leaves. That's it. That's the whole plan. You don't go back. Haechan doesn't go back. Your guys don't go back. The girls, the new ones, they don't go back. Everybody just stays, and I've got the books, and every morning I go tick, tick, tick, tick, and every square's got a tick in it, forever. No more empty boxes. No more crossing out." },
@@ -364,7 +364,7 @@
       { n: "The fan turned. In the black glass of the TV, the girl beside him hadn't moved. The house was so quiet she could hear the pot in the kitchen sink tick as it cooled, and the dog, somewhere down the hall, turn over in his sleep against the front door with a long sigh, and her own heart, which had started going faster at the word *forever* and hadn't asked her permission." },
       { choose: [
         { t: "It's a lock. Hold on to all of it, every box.", notes: 3, tally: { cakes: 1, 'asks.junpei': 'yes' }, then: [
-          { n: "He breathed out. It went on a long time, like the one on the couch in May, a tire going flat that he'd been driving on for months, and he grinned, the real one, the one that took up his whole face and made him look about twelve." },
+          { n: "He breathed out. It went on a long time, like a tire going flat that he'd been driving on for months, and he grinned, the real one, the one that took up his whole face and made him look about twelve." }, // Dec 13 2026 (review) (couch breath was one rank-2 choice; month pin)
           { s: 'junpei', f: 'happy', t: "...Yeah? Yeah. Okay. Okay! Then that's the plan. That's official. That's in the book." },
           { n: "He opened the betting book to the grid and took his pen and drew, very carefully, along the top row past the last date, past the edge of the page, an arrow, and off the edge of the paper onto the coffee table in a faint blue line he'd get yelled at for in the morning. Then he looked at it, pleased, and put his feet in her lap, and turned the TV on, loud." }
         ] },
@@ -419,10 +419,10 @@
         { n: "He looked tired. It came and went, under the jokes, the way the TV picture came and went in the storm. There were blue shadows under his eyes she hadn't seen in April." },
         { s: 'junpei', f: 'neutral', t: "I do the grid twice now. That's all. Seven in the morning and then again after the red. Just to be sure. Mitsuru-senpai does two a.m., I do one-oh-five. Like a— like an encore." },
         { s: 'junpei', f: 'happy', t: "Sleep's overrated. You said hold on to all of it. I'm holding on to all of it. It's the plan, baby. It's in the book." },
-        { n: "He grinned. The arrow he'd drawn off the edge of the betting book in June was still on the coffee table under the cards, faint blue, a line going nowhere, past the end of the paper. Somebody had tried to scrub it off with a wet cloth. It had only spread." }
+        { n: "He grinned. The arrow he'd drawn off the edge of the betting book was still on the coffee table under the cards, faint blue, a line going nowhere, past the end of the paper. Somebody had tried to scrub it off with a wet cloth. It had only spread." } // Dec 13 2026 (review) (month pin)
       ], else: [
         { ifChoice: { 'asks.junpei': 'no' }, then: [
-          { n: "He hadn't put his feet in her lap since June. She noticed it the way you notice a clock that's stopped, a while after it stopped. He sat at his end of the couch and dealt and was funny and didn't, and she didn't know how to ask for it back." },
+          { n: "He hadn't put his feet in her lap since the night of the frog notebook. She noticed it the way you notice a clock that's stopped, a while after it stopped. He sat at his end of the couch and dealt and was funny and didn't, and she didn't know how to ask for it back." }, // Dec 13 2026 (review) (month pin; rank 3 can play in July)
           { s: 'junpei', f: 'neutral', t: "You were right, by the way. About not holding on to everybody. You can't. I checked." },
           { s: 'junpei', f: 'neutral', t: "I'm doing it anyway. Quieter. I don't tick out loud anymore. That's my compromise. It's a pretty good compromise, honestly. Nobody's complained." }
         ], else: [
@@ -485,7 +485,7 @@
       { n: "Ken went up to bed with a candle, under protest, carrying it like a relay torch, Koromaru at his heels. Junpei and Solar sat on the couch in the dark with the flashlight standing on its end on the coffee table, pointing at the ceiling, a white circle up there with the shadows of the cards on the table thrown huge across it." },
       { n: "He had the betting book open on his knee. The grid. In the flashlight it was all shadows, every crooked line, every tick. She read the names down the side the way you'd read the names on a memorial: the dorm, the guesthouse, the girls, the town on its own page in the frog book. Tanabe-san with his line through him. Everybody." },
       { n: "There was no Iori on it." },
-      { n: "She'd seen the grid a dozen times, and it was only now, in the dark, with the phone still ringing in her ears, that she saw who wasn't there. Junpei's own name was at the bottom where she'd made him put it in April. Nobody else of his. Not one." },
+      { n: "She'd seen the grid a dozen times, and it was only now, in the dark, with the phone still ringing in her ears, that she saw who wasn't there. Nobody of his. Not one." }, // Dec 13 2026 (review) (his own name was one rank-1 choice)
       { s: 'solar', f: 'serious', t: "Your dad's not on it." },
       { s: 'junpei', f: 'neutral', t: "...Nah." },
       { n: "He didn't say anything for a while. The rain came down. He turned the flashlight with one finger, slowly, so the circle on the ceiling went round like a searchlight looking for something it had lost." },
@@ -606,7 +606,7 @@
       { s: 'junpei', f: 'neutral', t: "Let's go home. Long way. Past Arai-san's. I didn't do the rounds today." },
       { place: 'Iwatodai · The Dorm Street', time: 'Night', bg: 'eqx-dorm-street-night', music: 'mystery', soft: true },
       // BG: iwatodai-dorm-street-night — the same quiet residential slope at night in summer, small tiled-roof houses, potted plants on steps, streetlights with moths, a blue-roofed house near the bottom with a lamp on behind a lace curtain.
-      { n: "The long way home went up the river path and back along the dorm street from the bottom, past the blue roof. The street was warm and dark and smelled of somebody's mosquito coil and of the geraniums on every step, and Junpei looked at every house the way he'd looked at them in June, quick glances, like checking a clock, and every house was there." },
+      { n: "The long way home went up the river path and back along the dorm street from the bottom, past the blue roof. The street was warm and dark and smelled of somebody's mosquito coil and of the geraniums on every step, and Junpei looked at every house the way he did on the rounds, quick glances, like checking a clock, and every house was there." }, // Dec 13 2026 (review) (month pin; rank 3 can play in July)
       { n: "Mrs. Arai was on her step. That had never happened, Junpei said under his breath; she was always behind the curtain, at night. She was sitting on the top step in a cotton summer robe with a paper fan, among her pots, in the light from her own front door, and when she saw Junpei at the gate her whole face lit up like a girl's." },
       { n: "There was no saucer on the step. Solar looked for it. Among the geraniums, by the tomato plant tied to its chopstick. Nothing. Just a ring on the stone where it had stood every night since spring, a pale clean circle in the dust." },
       { n: "Mrs. Arai told them. She told them all at once, in a rush, holding Junpei's hand over the gate in both of hers. Her son had come home. Last week. Late, the way he always came home, late, after she'd gone up. She'd heard him in the kitchen. Heard him eat, everything, the rice cake and the rice and the pickles she'd left out, every scrap, and the chair scrape, and the tap run. She hadn't gone down. He'd never liked to be looked at when he ate, not since he was small. In the morning the plate was clean and the chair was pushed back in." },
@@ -619,7 +619,7 @@
           { n: "She stood with him. The moths went round the streetlight. Somewhere up the hill a TV laughed. After a long time he took the frog notebook out of his back pocket and found the page and ticked Mrs. Arai's box, carefully, against the gatepost, and then, under her name, in pencil, very small, wrote *+ 1 (?)* and didn't tick that." }
         ] },
         { t: "We could tell her. Not to leave it out.", notes: 2, then: [
-          { s: 'junpei', f: 'sad', t: "Aigis told her. You told her. In the spring. She thanked everybody real nice." },
+          { s: 'junpei', f: 'sad', t: "I told her. First week I did this street. She thanked me real nice." }, // Dec 13 2026 (review) (the spring warning was one Aigis rank-2 choice)
           { s: 'junpei', f: 'neutral', t: "She's happy, Sol. She hasn't been happy since I started doing this street. You wanna be the one who tells her he's not her kid? 'Cause I can't. I'm not built for it." },
           { n: "He ticked her box in the frog book, against the gatepost, and under it wrote *+ 1 (?)*, and didn't tick that." }
         ] }
@@ -631,7 +631,7 @@
       { ifFlag: 'eqx-junpei-dad', then: [
         { n: "He found the bottom of the page. *IORI (DAD)*, and the box with the question mark in its corner. He rubbed the question mark out with the end of the pencil, carefully. Then he ticked it. A real tick, a hard one, and beside it, small, *in person*." }
       ], else: [
-        { n: "He found the bottom of the page, his own name, the line under it. He sat looking at the empty space below it for a long time, the pen over it. Then he wrote, very small, *DAD — 320*, and didn't draw a box, and didn't tick anything, and left it, a number with nowhere to go." }
+        { n: "He found the bottom of the page, the last name, the line under it. He sat looking at the empty space below it for a long time, the pen over it. Then he wrote, very small, *DAD — 320*, and didn't draw a box, and didn't tick anything, and left it, a number with nowhere to go." } // Dec 13 2026 (review) (his own name was one rank-1 choice)
       ] },
       { s: 'junpei', f: 'neutral', t: "Forty-five days. He gets a coin. Mid-September. I'm gonna go. I'm gonna go and sit in the folding chairs and drink the bad tea and clap. He doesn't know that yet. I'm gonna surprise him." },
       { s: 'junpei', f: 'sad', t: "...If he's still going. On Thursdays. To the bad-tea place. If he doesn't decide one week that one night off won't hurt." },
@@ -653,15 +653,15 @@
       ], else: [
         { n: "The grid had three new names near the top, in the parents' rows, in his big careless capitals, gone over more than once: *SOLJI-SAN*, *EOMMA (MISEON-SAN)*, *MRS. KIM*. Under each one, a run of empty boxes from the twenty-third of September to today. White squares. He'd ruled every one of them fresh each morning, she could see; the lines were new, the pencil dark. He hadn't drawn a line through any of them. He hadn't left them out either." }
       ] },
-      { n: "And at the very bottom, under everybody, under his own name and under his dad's, in pen, three more. *SAKAI.* And two names she didn't know, written carefully, the characters looked up and copied, she could tell, from somewhere official." },
+      { n: "And at the very bottom, under everybody, in pen, three more. *SAKAI.* And two names she didn't know, written carefully, the characters looked up and copied, she could tell, from somewhere official." }, // Dec 13 2026 (review) (his own and his dad's names depend on earlier choices)
       { s: 'junpei', f: 'serious', t: "I asked Mitsuru-senpai. For the other two. She didn't wanna give 'em to me. She said why. I said 'cause they were walking people home. 'Cause that's a guy who should be on somebody's list. She wrote 'em on a sticky note and gave it to me and went in her room and shut the door." },
       { s: 'junpei', f: 'sad', t: "I'm not putting a line through those. Not the mothers either. I did Tanabe-san with a line. I'm not doing lines anymore. They just stay on. Empty's not the same as gone. Empty's just— empty for now." },
       { ifFlag: 'dead.shinjiro', then: [
-        { n: "Shinjiro's row was still there, between Mitsuru and Yukari, in the fat capitals Junpei had given him in June, the frying pan drawn by the first tick. After the twenty-third of October the boxes were empty. Not crossed. Empty. And in the margin beside the first empty one, in pencil, very small: *9 bowls. Did 9 anyway.*" }
+        { n: "Shinjiro's row was still there, between Mitsuru and Yukari, in the fat capitals Junpei had given him, the frying pan drawn by the first tick. After the twenty-third of October the boxes were empty. Not crossed. Empty. And in the margin beside the first empty one, in pencil, very small: *9 bowls. Did 9 anyway.*" } // Dec 13 2026 (review) (month pin)
       ] },
       { choose: [
         { t: "(Put your hand flat over the empty boxes.)", notes: 3, then: [
-          { n: "She put her hand flat on the page, over the white squares, the way she'd put it over the ticks in April. Junpei looked at her hand there and didn't say anything for a long time." },
+          { n: "She put her hand flat on the page, over the white squares. Junpei looked at her hand there and didn't say anything for a long time." }, // Dec 13 2026 (review) (the April hand on the ticks was one rank-1 choice)
           { s: 'junpei', f: 'sad', t: "...Yeah. Yeah. They're still on. That's all I'm saying. They're still on." }
         ] },
         { t: "Empty for now.", notes: 3, then: [
@@ -711,7 +711,7 @@
             { n: "Solar said nothing. She stood under the clock with her father and held his hand and looked at the bakery, because the bakery was the safest thing in the street." }
           ] },
           { t: "(Stay at the gate with Junpei. Watch him tick.)", notes: 3, then: [
-            { n: "She stayed with Junpei. He didn't tick anything yet. He stood with the pen over the box and watched Mr. Kim's back under the clock, and she watched Junpei watch him, and saw that he was doing the thing he'd done on the dorm street in June, looking at every face that came out of the gates the way you'd glance at a clock: checking. For somebody he'd never met, who wasn't going to come out of any gate in this prefecture, for a man he'd known six weeks." },
+            { n: "She stayed with Junpei. He didn't tick anything yet. He stood with the pen over the box and watched Mr. Kim's back under the clock, and she watched Junpei watch him, and saw that he was doing the thing he did on the rounds, looking at every face that came out of the gates the way you'd glance at a clock: checking. For somebody he'd never met, who wasn't going to come out of any gate in this prefecture, for a man he'd only known since the end of August." }, // Dec 13 2026 (review) (month pin; day count: rank 6 can play late October)
             { s: 'junpei', f: 'neutral', t: "...He's so sure, man. Every time. He's so sure she's gonna be the next one." }
           ] },
           { t: "(Look away. Read the timetable on the wall instead.)", notes: 2, then: [
@@ -755,7 +755,7 @@
         { choose: [
           { t: "(Tell him what you saw in the garden.)", notes: 2, flag: 'eqx-junpei-told-garden', then: [
             { n: "She told him. Not everything. The washing line. The sheets. The apron knot on a seam. The way the woman had said something to a sheet that Solar had heard from the top of the stairs every Saturday of one of her lives." },
-            { n: "He listened without moving. When she'd finished he sat for a long time with his hands flat on the betting book, and the red sky over them, and his face very still, the way it had gone still in the hall in July with the phone in his hand." },
+            { n: "He listened without moving. When she'd finished he sat for a long time with his hands flat on the betting book, and the red sky over them, and his face very still, the way it had gone still in the hall in the storm with the phone in his hand." }, // Dec 13 2026 (review) (month pin; rank 4 can play in August)
             { s: 'junpei', f: 'sad', t: "...And he's under the clocks." },
             { s: 'junpei', f: 'serious', t: "Okay. Okay. I'm still going. Tomorrow. The next one on the line. I'm still gonna tick it." },
             { s: 'junpei', f: 'sad', t: "'Cause what else is he gonna do, Sol. Sit at her table and eat? I'd rather he was under a clock. I'd rather he was under every clock in the country than at that table." }
@@ -785,7 +785,7 @@
     { after: '11/4', title: '7: bad tea', place: 'Iwatodai Dorm · Lounge', time: 'Evening', music: 'dorm', scene: [
       { bg: 'iwatodaidorm-livingroom-night-autumn' },
       { n: "November had come in cold and clear, the first week of it, the sky over the river going a hard pale green at five and then dark all at once, like a lid coming down, and the persimmons on the trees down the dorm street had gone soft and split and the crows had found them. Every morning the pavement under the trees was orange and sticky and the crows sat on the wires above it with their beaks shut, full." },
-      { n: "Junpei was in the lounge doorway with his jacket on and the frog notebook in his back pocket. Not on the couch. Standing, the way he'd stood in August with the glove under his arm, as if the doorway were a dugout and he were waiting to be called." },
+      { n: "Junpei was in the lounge doorway with his jacket on and the frog notebook in his back pocket. Not on the couch. Standing, the way he'd stood the evening of the glove, as if the doorway were a dugout and he were waiting to be called." }, // Dec 13 2026 (review) (month pin; rank 5 can play in September)
       { s: 'junpei', f: 'neutral', t: "Sol. You busy? You're not busy. You're doing homework on the floor, that's, like, the definition of wanting to be interrupted." },
       { s: 'junpei', f: 'neutral', t: "Rounds. The meeting hall. There's one tonight. I go stand outside at nine and see who comes out. You wanna be bench guy? It's not a bench. It's a wall. You'd be wall guy." },
       { ifFlag: 'dead.shinjiro', then: [
@@ -823,7 +823,7 @@
         { s: 'mriori', t: "Junpei! And— the girl from the dorm. Your leader. What are you two doing out here in the cold?" },
         { s: 'junpei', f: 'neutral', t: "...Rounds, Dad. I do rounds." },
         { s: 'mriori', t: "Rounds! Like a doctor. You should come in somewhere warm. Come and eat. Both of you. There's always too much, she makes enough for thirty." },
-        { n: "He was sober. That was the thing that went through Solar like cold water, standing there. He was completely, plainly sober. His eyes were clear and his hands were steady and he smelled of nothing but woodsmoke and soy and something sweet, and he looked at his son with a kind of easy, uncomplicated, well-fed love she had never once seen on his face last year, or in August, under the light at the ball park." },
+        { n: "He was sober. That was the thing that went through Solar like cold water, standing there. He was completely, plainly sober. His eyes were clear and his hands were steady and he smelled of nothing but woodsmoke and soy and something sweet, and he looked at his son with a kind of easy, uncomplicated, well-fed love she had never once seen on his face last year, or under the light at the ball park." }, // Dec 13 2026 (review) (month pin)
         { s: 'mriori', t: "Not a drop, Junpei. Not one. She doesn't keep it in the house. I don't even want it. That's the funny thing. I sit at that table and I don't even want it." },
         { s: 'mriori', t: "She asked after you. She said a boy like that shouldn't be living in a dormitory with all those people. She's got a room. She says there's always a room. You could come and stay. We could both— it'd be like a home, son. A proper one. With supper." },
         { flag: 'eqx-iori-supper' },
@@ -856,7 +856,7 @@
         { n: "He came across the street. He looked at the tea in his hand as if he'd only just noticed it and drank it, and made a face." },
         { s: 'mriori', t: "Bad tea. Every week. You'd think one of us would buy a better box." },
         { ifFlag: 'eqx-junpei-dad-dorm', then: [
-          { s: 'mriori', t: "Your curry was better than this. Last Sunday. Don't tell your friend with the bandages I said that. Don't tell the little one either, he watches me eat like a hawk." },
+          { s: 'mriori', t: "Sunday's curry was better than this. Don't tell the little one I said so, he watches me eat like a hawk." }, // Dec 13 2026 (review) (ungated Shinjiro after 10/23; Junpei only cooks on the dead.shinjiro path)
           { s: 'junpei', f: 'happy', t: "He's checking you clean the plate. It's a house rule. You cleaned it." },
           { s: 'mriori', t: "I had three plates, Junpei. Thirty people and a dog. I've never eaten at a table that loud in my life. I didn't hear myself think once. It was wonderful." }
         ], else: [
@@ -873,12 +873,12 @@
         { s: 'junpei', f: 'neutral', t: "...Blue." },
         { s: 'mriori', t: "Blue. Two coats. I'll do it orange if you want." },
         { s: 'junpei', f: 'sad', t: "No. No, blue's— blue's good, Dad. Leave it blue." },
-        { n: "His father nodded, and nodded again, and then did the thing from August, pulled Junpei in by the back of the neck for one hard second and let go, and went off up the street toward the station with his hands in his windbreaker; and at the corner, under the streetlight, he turned round and lifted one hand, and went on." }
+        { n: "His father nodded, and nodded again, and then did the thing from the ball park, pulled Junpei in by the back of the neck for one hard second and let go, and went off up the street toward the station with his hands in his windbreaker; and at the corner, under the streetlight, he turned round and lifted one hand, and went on." } // Dec 13 2026 (review) (month pin)
       ] },
       { place: 'Iwatodai · The Dorm Street', time: 'Night', bg: 'outside-daytime-neighborhood', music: 'tender', soft: true },
-      { n: "They walked home the long way, because he always did now. Past the blue roof at the bottom of the hill, where the lamp was off behind the lace curtain and the step was swept bare, no saucer, no table left out, nothing. The lamp had been off for nine days, Junpei said. He'd knocked twice, in daylight, and nobody had come, and the geraniums in their pots had gone black with the first frost and nobody had brought them in. He ticked her box in the frog book against the gatepost anyway, lightly, with a small question mark beside it, the way he'd once ticked his father's. He'd stopped asking himself why." },
+      { n: "They walked home the long way, because he always did now. Past the blue roof at the bottom of the hill, where the lamp was off behind the lace curtain and the step was swept bare, no saucer, no table left out, nothing. The lamp had been off for nine days, Junpei said. He'd knocked twice, in daylight, and nobody had come, and the geraniums in their pots had gone black with the first frost and nobody had brought them in. He ticked her box in the frog book against the gatepost anyway, lightly, with a small question mark beside it. He'd stopped asking himself why." }, // Dec 13 2026 (review) (the question-mark box was one rank-4 choice)
       { ifFlag: 'eqx-junpei-dad-oka', then: [
-        { n: "He didn't say anything about his father until the top of the hill. Then he stopped at the dorm gate and stood with his hand on it and said it to the gate, the way he'd said things to the TV in June." },
+        { n: "He didn't say anything about his father until the top of the hill. Then he stopped at the dorm gate and stood with his hand on it and said it to the gate, the way he said things to the TV." }, // Dec 13 2026 (review) (month pin)
         { s: 'junpei', f: 'sad', t: "...He's sober. He's never been this sober. He's happy. He's the happiest I've ever seen him." },
         { s: 'junpei', f: 'serious', t: "And he's at her table every night, and I can't stand it, and I don't know if I can't stand it because of what Suemitsu looked like at the end or because she got him off the drink and I couldn't. Both. It's both. I hate that it's both." },
         { choose: [
@@ -910,7 +910,7 @@
           ] },
           { t: "That's yours to decide. But I'd want to see you in it.", notes: 3, flag: 'eqx-junpei-room-his', then: [
             { s: 'junpei', f: 'neutral', t: "Mine. Everything's mine lately." },
-            { n: "He said it the way he'd said it in July, tired. And then, which he hadn't in July, he smiled, slowly, at the gate." },
+            { n: "He said it tired. And then he smiled, slowly, at the gate." }, // Dec 13 2026 (review) (recalled one rank-4 choice and a month)
             { s: 'junpei', f: 'happy', t: "...It's kinda nice, though. This one. Being mine. I get to pick a room. Nobody ever let me pick a room." }
           ] },
           { t: "(Don't answer. Ask him what he'd put on the walls.)", notes: 2, then: [
@@ -977,16 +977,16 @@
       ], else: [
         { n: "Aigis's row, unbroken from April. Beside the twenty-second of November, small, in pencil, a note: *didn't have to be asked. wants to be.*" }
       ] },
-      { n: "And a new row at the bottom of the school names. *EDOGAWA-SENSEI.* He'd been on since June, Junpei said, because he'd seen him twice, because that was the rule. A tick every day through the ninth of December, the morning they'd found him. Then white." },
+      { n: "And a new row at the bottom of the school names. *EDOGAWA-SENSEI.* He'd been on since the summer, Junpei said, because he'd seen him twice, because that was the rule. A tick every day through the ninth of December, the morning they'd found him. Then white." }, // Dec 13 2026 (review) (month pin)
       { s: 'junpei', f: 'sad', t: "I ticked him that morning. Before. At seven. At breakfast. I didn't know yet. I ticked him and he was already in the tree." },
       { s: 'junpei', f: 'serious', t: "So I've been ticking dead guys, Sol. That's what I found out. That's what the grid is. You tick it at seven, and by eight you don't know. It doesn't count anything. It just *hopes*, with lines." },
       { ifChoice: { 'asks.junpei': 'yes' }, then: [
-        { n: "He turned the page. The arrow he'd drawn off the edge of the grid in June was still there in the book, and he'd extended it, page after page, a faint blue line running along the top of every grid since, past every date, off every edge, onward. Lately the pen had pressed so hard that it had torn through in places." },
+        { n: "He turned the page. The arrow he'd drawn off the edge of the grid that night was still there in the book, and he'd extended it, page after page, a faint blue line running along the top of every grid since, past every date, off every edge, onward. Lately the pen had pressed so hard that it had torn through in places." }, // Dec 13 2026 (review) (month pin)
         { s: 'junpei', f: 'serious', t: "You said hold on to all of it. I'm holding on to all of it. I do the grid three times a night now. Seven, one-oh-five, and four, 'cause four's when Mrs. Kim's awake and somebody should check she's still in the chair." },
         { s: 'junpei', f: 'sad', t: "And it keeps getting holes in it. It doesn't matter how hard I hold. People keep falling out the bottom." }
       ], else: [
         { ifChoice: { 'asks.junpei': 'no' }, then: [
-          { s: 'junpei', f: 'neutral', t: "You told me you can't hold on to everybody. In June. I said I'd do it anyway. I did it anyway." },
+          { s: 'junpei', f: 'neutral', t: "You told me you can't hold on to everybody. On the couch. I said I'd do it anyway. I did it anyway." }, // Dec 13 2026 (review) (month pin)
           { s: 'junpei', f: 'sad', t: "You were right. That's all. I just wanted to tell you out here where nobody's ticking. You were right and I'm still doing it." }
         ], else: [
           { s: 'junpei', f: 'neutral', t: "I still got the THEIRS column. People keep writing in it. Your mom wrote *here* in Korean and then in English. Mrs. Kim wrote *ask my husband*. Your Incheon dad didn't write anything. He just put his thumb on it. Hard. There's a print." },
@@ -1066,7 +1066,7 @@
       { n: "He closed the book. He held it shut on his knee with both hands, the way you'd hold a door shut against wind. The snow had settled on the cover while it was open and he didn't brush it off." },
       { s: 'junpei', f: 'neutral', t: "Okay. Last thing. Then we go home, 'cause your feet are wet and Mitsuru-senpai's gonna make a face." },
       { s: 'junpei', f: 'sad', t: "Promise me you'll be on the couch. In March. Bench guy. You on the bench, me on the couch, the Giants losing. That's it. That's the whole ask. Just promise me that." },
-      { n: "He said it lightly. He said it in the joke voice. And he looked at her while he said it with the snow on his eyelashes and no joke anywhere in his face, the way he'd looked at her in June across the black glass of a dead TV and asked her if it was all right to hold on to everything." },
+      { n: "He said it lightly. He said it in the joke voice. And he looked at her while he said it with the snow on his eyelashes and no joke anywhere in his face, the way he'd looked at her once across the black glass of a dead TV and asked her if it was all right to hold on to everything." }, // Dec 13 2026 (review) (month pin)
       { choose: [
         { t: "Bench. March. Giants losing. I promise.", notes: 3, tally: { cakes: 1 }, flag: 'eqx-junpei-promise', then: [
           { n: "His whole face went. The grin, the real one, the one that made him look twelve." },
@@ -1175,7 +1175,7 @@
             { s: 'junpei', f: 'sad', t: "...Thanks. For coming. For seeing it. I needed somebody else to have seen it. So I know it's real and I'm not just a guy walking his dad home from nowhere." }
           ] },
           { t: "You can't hold him every night forever, Junpei.", notes: 2, then: [
-            { s: 'junpei', f: 'serious', t: "I know. I know that. You told me in June. I wrote it down." },
+            { s: 'junpei', f: 'serious', t: "I know. I know that. It's in the book somewhere. I wrote it down." }, // Dec 13 2026 (review) (Solar said it only on one rank-3 choice; month pin)
             { s: 'junpei', f: 'sad', t: "I can hold him tonight, though. Tonight's on the grid. Tomorrow's a different box." }
           ] },
           { t: "(Take his hand. Walk him home the way you walked his father.)", notes: 3, then: [
@@ -1211,14 +1211,14 @@
         ] },
         { n: "They painted till ten. Solar did the skirting with a brush the width of a finger, kneeling on the newspaper. Junpei did the bits round the window, badly, talking the whole time. His father did the ceiling and dripped on both of them and apologized every time, and every time Junpei said *it's fine, Dad, it's fine*, in a voice Solar had never heard him use with anybody else, patient and very gentle, like a man holding a ladder." },
         { ifFlag: 'eqx-junpei-room-go', then: [
-          { s: 'junpei', f: 'neutral', t: "I'm moving in. After graduation. You told me to go, in November. I went. Well, I'm going. He's painting it because I said yes. That's what this is." }
+          { s: 'junpei', f: 'neutral', t: "I'm moving in. After graduation. You told me to go. I went. Well, I'm going. He's painting it because I said yes. That's what this is." } // Dec 13 2026 (review) (month pin; rank 7 can play in December)
         ] },
         { ifFlag: 'eqx-junpei-room-his', then: [
           { s: 'junpei', f: 'neutral', t: "I haven't said if I'm moving in. You said it was mine. He's painting it anyway. He says a room should be ready whether anybody comes or not. He says that's what rooms are for." }
         ] },
         { n: "At half past nine Mr. Iori came down off the ladder and stood in the middle of the room with the roller in his hand and turned round slowly, looking at all four walls, the blue and the cream, and said, to nobody in particular, *your mother would have hated this*, and laughed, and then didn't, and Junpei went over and took the roller off him and put it in the tray and stood beside him, not touching, and looked at the walls too." },
-        { s: 'mriori', t: "...She asked me, you know. The landlady. The lady by the river. In the summer. She asked me to supper. I nearly went. Did he tell you that, leader? I nearly went." },
-        { s: 'mriori', t: "I don't know why I didn't. I was lonely. She smelled of bread. I stood at her gate with my hand on it, and I thought, no, Junpei's got a game on Sunday. That was all. That was the whole reason. A game on Sunday." },
+        { s: 'mriori', t: "...She asked me, you know. The landlady. The lady by the river. In the summer. She asked me to supper, and to stay. I nearly did. Did he tell you that, leader? I nearly did." }, // Dec 13 2026 (review) (rank 7 has him go once on one path and never on another)
+        { s: 'mriori', t: "I don't know why I didn't. I was lonely. She smelled of bread. And I thought, no, Junpei's got a game on Sunday. That was all. That was the whole reason. A game on Sunday." }, // Dec 13 2026 (review) (same: holds on both rank-7 paths)
         { n: "Junpei didn't say anything. He looked at the wall. His jaw was doing something." },
         { s: 'mriori', t: "They're saying on the street she's gone away. Good riddance, I said. Somebody said that wasn't kind. I said I'm not a kind man, I'm a sober one, it's different." }
       ] },
@@ -1285,7 +1285,7 @@
         { n: "His hands were still raw. Both palms, across the middle, where the rope had burned them on the climb on the eighteenth. Akihiko's were worse. Akihiko's were bandaged. Junpei kept looking at his own as if they belonged to somebody braver, and then putting them in his pockets." }
       ] },
       { n: "He picked a ball out of the bucket. Old, gray, swollen with a winter's damp. He turned it in his fingers." },
-      { s: 'junpei', f: 'neutral', t: "Okay. So. I've been thinking about the thing. The holding thing. Since January. Since you said *ask them*." },
+      { s: 'junpei', f: 'neutral', t: "Okay. So. I've been thinking about the thing. The holding thing. Since January. Since that night on the couch. *Ask them.*" }, // Dec 13 2026 (review) (Solar says ask them on one rank-9 choice; the reel note is on every path)
       { s: 'junpei', f: 'neutral', t: "So I asked them. All of them. I went round the house with the grid. I asked everybody. *Am I holding you up or holding you down.* I asked Mitsuru-senpai. I asked Ken. I asked your Incheon dad, through Yunjin, it was very awkward." },
       { choose: [
         { t: "What did they say?", notes: 3, then: [
@@ -1361,7 +1361,7 @@
       ] },
       { place: 'Iwatodai Dorm · Rooftop', time: 'Night', bg: 'iwatodaidorm-roof-night', music: 'tender', soft: true },
       { n: "That night he took her up on the roof. It was cold again; the warm day had been a mistake, and the sky knew it, and had taken it back. The laundry line was bare and the planters were dead and the stars were small and white over the bay and much too many, the way they'd been in another year on another February night up here." },
-      { n: "He'd brought the reels. All three. Red, blue, green. He set them out on the planter in a row, like a man laying out evidence." },
+      { n: "He'd brought the reel. Volume three, the green one. He set it down on the planter with a hand's width of bare frost beside it, like a man laying out evidence with a piece missing." }, // Dec 13 2026 (review) (volume two is with Solar (rank 8); there is no red volume)
       { s: 'junpei', f: 'neutral', t: "Okay. Last thing. Then we go in, 'cause your nose is red and Mitsuru-senpai's gonna make a face." },
       { s: 'junpei', f: 'neutral', t: "You're holding volume two. Till March. I asked you to. Scheduling note." },
       { s: 'junpei', f: 'serious', t: "You can give it back now. If you want. Or keep it. I'm not gonna tell you which. I'm practicing not telling people which." },
@@ -1374,14 +1374,14 @@
           { n: "She'd brought it up with her, under her coat. She took it out and put it in his hands, the blue cover soft with handling, and closed his fingers on it." },
           { s: 'junpei', f: 'surprised', t: "...You brought it. You knew I was gonna say that." },
           { s: 'solar', f: 'happy', t: "It was always yours. I was only keeping it warm." },
-          { n: "He held it against his chest with both hands. Then he put it in the row with the others, red, blue, green, a whole series, and looked at the three of them for a long time on the cold planter under the stars." }
+          { n: "He held it against his chest with both hands. Then he put it on the planter in the gap beside the green one, a series, and looked at the two of them for a long time on the cold planter under the stars." } // Dec 13 2026 (review) (same: two volumes, not three)
         ] }
       ] },
-      { n: "He opened the green one, the newest, to the first blank page, and wrote, and this time he didn't tip it so she could read. He wrote for a long time. Then he closed it, and put all three back inside his jacket against his chest, and zipped it up over them, and stood." },
+      { n: "He opened the green one, the newest, to the first blank page, and wrote, and this time he didn't tip it so she could read. He wrote for a long time. Then he closed it, and put the reels he had back inside his jacket against his chest, and zipped it up over them, and stood." }, // Dec 13 2026 (review) (same)
       { s: 'junpei', f: 'happy', t: "Highlight reel's done. I mean, it's not done, it's never done, I'm gonna do it till I'm ninety. But that page is done. That's the last page of the first season. You'll see it. Someday. When I'm famous." },
       { s: 'junpei', f: 'neutral', t: "...Thanks, leader. For the whole season. Two seasons. For being on the bench. And for not being, when I needed the bench empty." },
       { n: "He held out his fist. She bumped it. He grinned the real grin, the one that made him look twelve, and went in ahead of her, down the stairs, two at a time, yelling for Ken to come and see something, and Ken yelling back from somewhere that he was asleep, and Junpei yelling that people who were asleep didn't yell; and the house took him back into it, the full loud winter house, the way a river takes back a stone." },
-      { n: "She stayed up a minute longer. On the planter, where he'd been sitting, there was a small dent in the frost where the reels had lain in a row. Three shapes. She didn't touch them. She left them for the frost to fill." }
+      { n: "She stayed up a minute longer. On the planter, where he'd been sitting, there was a small dent in the frost where the reels had lain. She didn't touch it. She left them for the frost to fill." } // Dec 13 2026 (review) (same)
     ] }
   ],
   // After MAX (rank 10 is before 2/18; if he dies on 2/18 the link is lost and none of these play). Shown in order, then rotated.
