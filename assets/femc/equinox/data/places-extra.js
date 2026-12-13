@@ -198,4 +198,6 @@
     'eqx-three-mirrors': '42% 45%' });
   // Dec 13 2026: gore CGs (art section 75); the stand, the chair and the coat sit left of centre.
   Object.assign(P.cgFocus, { 'eqx-gore-concourse': '35% 50%', 'eqx-gore-bowls': '38% 50%', 'eqx-gore-rows': '35% 55%' });
+  // Dec 13 2026: Haechan heat CGs (art section 74); the pair sits off centre in three of them.
+  Object.assign(P.cgFocus, { 'eqx-hc-heat-lock': '70% 45%', 'eqx-hc-heat-dark': '42% 45%', 'eqx-hc-heat-hoodie': '35% 40%', 'eqx-hc-heat-door': '62% 45%' });
 })();
