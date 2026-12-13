@@ -471,7 +471,7 @@
           { n: "She stood up on the wall. On Yunjin's left. She didn't think about it; her feet went there, the way they'd go to the top stair in the dark. She put her hand in Yunjin's open one, and Yunjin's fingers closed on it at once, exactly, as if her hand had been shaped for that grip and had been waiting for it." },
           { n: "Neither of them moved for a second. The gull lifted off the rail. Down on the steps Eunchae, very slowly, lowered her phone." },
           { s: 'yunjin', f: 'surprised', t: "...Oh. Oh, that's— that's the right place. That's exactly the place." },
-          { s: 'yunjin', f: 'flustered', t: "Get down. Get down, this is so weird, get down before I cry on a wall." },
+          { s: 'yunjin', f: 'flustered', t: "Get down. Get down, this is so weird, get down before I cry on a wall.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { n: "But she didn't let go of the hand. They stood on the seawall holding hands above the mud like two girls at the end of a show waiting for the curtain, and the curtain didn't come, and after a while she let go, finger by finger, the way she'd opened her hand on the harbor steps in April, checking she still could." }
         ] },
         { t: "Maybe it's somewhere you haven't been yet.", notes: 3, then: [
@@ -957,7 +957,7 @@
       { choose: [
         { t: "Wifey.", notes: 3, flag: 'eqx-yunjin-wifey', then: [
           { n: "Yunjin went still. The whole of her. The can halfway to her mouth, her breath stopped in front of her face, as if somebody had pinned her to the wind like the gulls." },
-          { s: 'yunjin', f: 'flustered', t: "...Don't. Oh my God. Don't say it back, that's cheating, that's like sending *up* back, that's—" },
+          { s: 'yunjin', f: 'flustered', t: "...Don't. Oh my God. Don't say it back, that's cheating, that's like sending *up* back, that's—", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { s: 'yunjin', f: 'sad', t: "...Say it again." },
           { n: "Solar said it again. Yunjin put her face down into the collar of Haechan's jacket and made a sound into it that might have been a laugh and might have been the other thing, and didn't lift her head for a while, and when she did her eyes were wet and furious and enormously happy." }
         ] },

@@ -166,7 +166,7 @@
         ] },
         { t: "(Lean your head on her shoulder. She can take it.)", notes: 3, then: [
           { n: "She leaned her head on Aigis's shoulder. It was hard and cool and absolutely steady, like leaning on a wall that had decided to be fond of you, and Aigis went still under it, stiller than she always was, which Solar hadn't known was possible." },
-          { s: 'aigis', f: 'flustered', t: "...Load capacity is not a concern. I want to say that clearly. You may stay there as long as is required." }
+          { s: 'aigis', f: 'flustered', t: "...Load capacity is not a concern. I want to say that clearly. You may stay there as long as is required.", cutin: 'flustered' } // Dec 12 2026 (Kat): cut-in
         ] }
       ] },
       { place: 'Iwatodai Dorm · Rooftop', time: 'Night', bg: 'iwatodaidorm-roof-night', soft: true },

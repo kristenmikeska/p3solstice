@@ -108,7 +108,7 @@
         ] },
         { t: "(Look over your shoulder at her instead.)", notes: 2, then: [
           { n: "She looked over her shoulder. Yukari was right there, closer than she'd thought, frowning at her elbow, and she looked up and caught Solar looking and went pink to the hairline." },
-          { s: 'yukari', f: 'blushing', t: "What. Don't look at me. Look at the target. Geez." },
+          { s: 'yukari', f: 'flustered', t: "What. Don't look at me. Look at the target. Geez.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { n: "She loosed while Yukari was still flustered. It went in somewhere. Neither of them saw where." }
         ] }
       ] },

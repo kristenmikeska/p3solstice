@@ -294,7 +294,7 @@
     { s: 'haechan', f: 'neutral', t: "I'm going to walk him home every night. I didn't ask him. I just told him. He said sure." },
     dating('haechan', [
       { n: "He was still standing in the entry, dripping. She went to him with the last dry towel and put it over his head, both hands, and rubbed, the way you'd dry a dog, and he let her, his face hidden in it, and when she stopped he didn't take it off." },
-      { s: 'haechan', f: 'flustered', t: "...Don't. If you look at me right now I'm going to say something." },
+      { s: 'haechan', f: 'flustered', t: "...Don't. If you look at me right now I'm going to say something.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { choose: [
         { t: "(Look at him anyway. Lift the towel.)", flag: 'eqx-bt-b4-coat-kiss', then: [
           { n: "She lifted the towel. He didn't say anything. He kissed her instead, in the entry, against the shoe cabinet, soaking wet, with both his hands still jammed in his pockets as if that were the rule and he was keeping it the only way he could, leaning down into her instead, and she tasted rain and barley tea and something that might have been the end of being scared, for about a minute, until Junpei's door opened upstairs and they broke apart so fast she hit her head on the coat hooks." },
@@ -470,7 +470,7 @@
     { n: "Low. Patient. A woman's voice, very close to the microphone, closer than anyone on that bench had been sitting, humming a slow tune, three notes up and two down and a long one at the end like someone breathing out, the kind of tune you hum over a sink, over a pot, over a child who won't go to sleep. It went on under Jaemin. Under Hyein. Under Hanni and Chenle and Danielle and Mark's piano, never louder, never softer, in no hurry at all." },
     { n: "Jaemin had come back from the board. His face had gone gray." },
     { s: 'jaemin', f: 'sad', t: "...That's my mom's. That's the one she— that's the going-to-sleep one." },
-    { s: 'hyein', f: 'surprised', t: "No. No, that's— everyone's mom has that one. Mine sang it. That's just a— it's just a song, it's a normal song—" },
+    { s: 'hyein', f: 'surprised', t: "No. No, that's— everyone's mom has that one. Mine sang it. That's just a— it's just a song, it's a normal song—", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
     { s: 'chenle', f: 'serious', t: "It's not on my side. I'd hear it. It's not lag. It's in the room. It's in the file." },
     { n: "Haechan's thirty seconds came. The room. The piano, the glass roof, the announcements. And the humming, under all of it, clearer here than anywhere, because there were no words on top of it, as if whoever it was had leaned in closer for his, to be sure of being heard by someone who listened for a living." },
     { n: "Then Solar's. Then the end of the file." },

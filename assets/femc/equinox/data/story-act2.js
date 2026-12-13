@@ -687,7 +687,7 @@
     // CG: eqx-door-r2 — a plain college dorm room door with a whiteboard covered in colorful marker doodles standing alone at the top of a snowy path at night, warm light and shadows moving in the gap under it, a dark stone university hall behind.
     { cg: 'eqx-door-r2' },
     { n: "Yukari had gone white. She'd heard it too." },
-    { s: 'yukari', f: 'surprised', t: "...That's Hanni. That's— they're in bed. I saw them go up. That's not—" },
+    { s: 'yukari', f: 'surprised', t: "...That's Hanni. That's— they're in bed. I saw them go up. That's not—", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
     { s: 'haechan', f: 'serious', t: "No. It's not." },
     { flag: 'eqx-door-R2' },
     { n: "Haechan put his hands in his pockets. Same as always. He looked away, out over the ice." },
@@ -877,7 +877,12 @@
     { s: 'junkyu', f: 'happy', t: "Left. LEFT. Your other left. Oh my god, you're so bad at this, you've gotten so bad at this, what happened to you, what did Japan *do* to you—" },
     { s: 'jihoon', f: 'happy', t: "Japan made me a better person. Japan gave me clean living and a night manager who made me rice balls. Get off my arm." },
     { n: "Junkyu didn't know about the night manager. None of them did. He laughed, and Jihoon laughed, and didn't explain, and his hand went, for just a second, to the front pocket of his hoodie, and pressed there, flat, the way Mark pressed his coat; and Solar, who knew what was in that pocket, and had known since April, and knew it had gone hard and dry and gray a long time ago, looked away." },
-    { s: 'hyunsuk', f: 'neutral', t: "Hey. Hey, Solar. Right? The girl. Jihoon's—" },
+    // Dec 12 2026 (Kat): she's one of them. They've known her since first year at Hanlim, watched her vanish twice, and remember it all.
+    { n: "Hyunsuk saw her first. He let a twelve-year-old win in the middle of a combo, which he had never once done in his life, and came across the arcade at a run and picked her up off the floor, all of her, and put her down again and held her by the shoulders at arm's length, like he was checking her for damage." },
+    { s: 'hyunsuk', f: 'happy', t: "Kim Solar. Kim Solar. You don't get to just leave. You left twice. And now you're in Japan, in July, looking exactly the same, it's rude. Junkyu. JUNKYU. She's here." },
+    { s: 'junkyu', f: 'happy', t: "I SEE HER. I can't let go of him, he'll die. Hi, Solar. I missed you. I saved you a crust. That's a lie, I ate it." },
+    { n: "Jaehyuk came over and hugged her the way he did everything, properly, both arms, one pat between the shoulder blades, and said hello into her hair as if they'd last seen each other at lunch. His hand on her back was shaking a little. He didn't mention it. Neither did she." },
+    { s: 'hyunsuk', f: 'neutral', t: "So. You and him. Are we doing this again? Because at home it was a whole forum, Solar, there were threads, and now he gets you in Japan with nobody watching, so you're officially Jihoon's—" },
     { s: 'jaehyuk', f: 'neutral', t: "Don't." },
     { s: 'hyunsuk', f: 'neutral', t: "I was going to say *friend*." },
     { s: 'jaehyuk', f: 'neutral', t: "You were not going to say friend, I've known you eleven years." },

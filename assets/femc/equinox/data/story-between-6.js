@@ -111,7 +111,7 @@
         { n: "He let out a breath she hadn't heard him holding. He looked, for a second, ten years younger, and then, at once, much older." }
       ] },
       { t: "Keep it yourself. Just don't take it there. Don't take anything there.", flag: 'eqx-bt-b6-notebook-refused', then: [
-        { n: "He looked at her over his glasses for a long moment. Then he laughed, *ehehe*, softly, and put the notebook back inside his lab coat, on the left side, and patted it flat." },
+        { n: "He considered her over the top of his glasses, the way he considered a wrong answer he liked. Then he laughed, *ehehe*, softly, and put the notebook back inside his lab coat, on the left side, and patted it flat." }, // Dec 12 2026 (review)
         { s: 'edogawa', f: 'neutral', t: "Then it shall stay here. Over the heart. Furthest place from the ankles. You've been listening, Solar-kun. You see? I knew you had." }
       ] },
       { t: "Sensei. Please. Don't go back to that house.", flag: 'eqx-bt-b6-third-plea', then: [
@@ -129,7 +129,7 @@
         { flag: 'eqx-bt-b6-notebook-kept' }
       ] }
     ] },
-    { s: 'edogawa', f: 'neutral', t: "Go and eat. You're too thin. You've all got too thin this term. Hee hee. Listen to me. I sound like a mother." },
+    { s: 'edogawa', f: 'neutral', t: "Go and eat. You're too thin. You've all got too thin this term. Ehehe. Listen to me. I sound like a mother." }, // Dec 12 2026 (review)
     { n: "He went off down the stairs with the plastic heart under his arm, humming. Not the tune. Something else, something off the radio, badly." },
     { place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime', bg: 'gekkoukan-classroom-day', soft: true },
     { n: "From the classroom window, ten minutes later, with her lunch untouched in front of her, Solar watched him cross the courtyard below. The lab coat, the cardigan, the old leather bag. He went the long way round, by the gym, so as to pass the well. The plank lid sat crooked on it under its sign, *Maintenance. Do not lean.*" },
@@ -168,7 +168,7 @@
     { n: "He'd said it in Korean. Low. The Korean of the other house, the one by the water, the one he used with Solar when nobody else could follow. Except Hanni could follow most of it now, and Hanni had gone white." },
     { s: 'hanni', f: 'neutral', t: "She's dreaming about the boarding house. That's all. She lived there in August. All three of them did. She's dreaming about the kitchen." },
     { s: 'haechan', f: 'neutral', t: "Yeah. In somebody else's mouth." },
-    { n: "Nobody said whose. At Mrs. Kim's feet, Mr. Kim had woken. Solar didn't know how long he'd been awake. He was lying exactly as he had been, his cheek on her foot, but his eyes were open behind his bare face and he was looking up at his wife; and then he lifted one hand and put it flat on her shin, over the blanket, and said something to her in Korean so quietly that it was only for her. *Yeobo. You're talking. Yeobo, you're talking in your sleep.*" },
+    { n: "Nobody said whose. At Mrs. Kim's feet, Mr. Kim had woken. Solar didn't know how long he'd been awake. He was lying exactly as he had been, his cheek on her foot, but his eyes were open in his bare face and he was looking up at his wife; and then he lifted one hand and put it flat on her shin, over the blanket, and said something to her in Korean so quietly that it was only for her. *Yeobo. You're talking. Yeobo, you're talking in your sleep.*" }, // Dec 12 2026 (review)
     { n: "Mrs. Kim opened her eyes." },
     { s: 'kim-mom', f: 'neutral', t: "...I'm not tired." },
     { n: "In her own voice. Her own careful Korean. She looked down at her husband on the floor, and at the three of them on the couch, and frowned, as if they were all up to something." },
@@ -242,7 +242,7 @@
     { n: "She bowed. She went back to the wall. Haechan moved a little to let her in beside him and didn't look at her face, which was the kindest thing he could have done with it." },
     { n: "At half past seven Mrs. Oka came." },
     { music: 'eerie' },
-    { n: "Solar felt the room know it before she saw her. A shift, the way a room shifts when a door opens on weather. Then the cold off the steps, and the lanterns swinging, and Mrs. Oka in the doorway, small, in a black wool coat buttoned to the throat and a black scarf over her hair, with a box in her arms wrapped in a grey furoshiki; and on her hands, gloves. Black ones." },
+    { n: "Solar felt the room know it before she saw her. A shift, the way a room shifts when a door opens on weather. Then the cold off the steps, and the lanterns swinging, and Mrs. Oka in the doorway, small, in a black wool coat done up to the chin and a black scarf over her hair, with a box in her arms wrapped in a grey furoshiki; and on her hands, gloves. Black ones." }, // Dec 12 2026 (review)
     { n: "Solar had never seen her gloves any colour but white. Cotton in summer, wool in winter, always white, always clean, always a little floured at the cuff. Black looked wrong on her hands. Black looked like her hands had been dipped in something." },
     { n: "The cousin from Chiba bowed to her the way he'd bowed to everyone. She bowed back, lower, a full bow, the bow you give a family, and pressed the box into his hands, and said something to him that made him put his hand over his eyes; and Solar saw the furoshiki and knew the shape of what was in it, round, nested, packed in rows, because she'd carried that exact shape home in that exact cloth a dozen times since April." },
     { n: "By the door, Mitsuru's face did nothing at all." },
@@ -369,7 +369,7 @@
     scene: [
     { bg: 'iwatodaidorm-livingroom', music: 'dorm' },
     { n: "It was Mrs. Kim's idea, which meant it happened." },
-    { n: "She came down on the twenty-seventh at breakfast in Mitsuru's too-long cardigan with her hair flat on one side from the armchair, and looked round the dining table at twenty-some people eating rice in silence, and at the dust on top of the fridge, and the coats piled on the hooks in the hall three deep, and said, in her careful Japanese, to the room in general, that in her house you cleaned before the year turned or you carried the whole year over into the next one on your back, and was that what everybody wanted? Hm? To carry this one?" },
+    { n: "She came down on the twenty-seventh at breakfast in Mitsuru's too-long cardigan with her hair flat on one side from the armchair, and looked round the dining table at the better part of twenty people eating rice in silence, and at the dust on top of the fridge, and the coats piled on the hooks in the hall three deep, and said, in her careful Japanese, to the room in general, that in her house you cleaned before the year turned or you carried the whole year over into the next one on your back, and was that what everybody wanted? Hm? To carry this one?" }, // Dec 12 2026 (review)
     { n: "Nobody wanted to carry this one." },
     { s: 'mitsuru', f: 'neutral', t: "Ōsōji. Yes. Every house in Japan does it. The Kirijo houses did it on the twenty-eighth. I'd forgotten." },
     { n: "She said *I'd forgotten* in a voice that meant she hadn't, that she'd thought about it in November and decided there was no point cleaning a house for a new year nobody was sure they'd see. Mrs. Kim looked at her. Mitsuru looked back. Then Mitsuru took the whiteboard pen out of her pocket and turned to the board on the kitchen wall, the one with the menu on it and nothing else since the twenty-second, and wiped the menu off with her sleeve, and wrote *28th. Everything.* and underlined it." },
@@ -445,7 +445,7 @@
     datingHc([
       { n: "He picked it up. He turned it right side out, carefully, sleeve by sleeve, and shook it once more over the open window, and held it open for her the way you hold a coat for somebody at a door; and when she turned round and put her arms back into it he did the top button for her, under her chin, with his cold fingers, and left his hands there on the collar for a moment, flat, holding it closed." },
       { s: 'haechan', f: 'neutral', t: "There. That's yours. That's just a coat now." },
-      { n: "She turned round inside it and put her forehead against his chest, and he put his chin on top of her head, and they stood like that in the middle of her clean room with the newspaper drying on the windowsill until Hanni knocked, twice, and said through the door that she knew exactly what was going on in there and it wasn't on the rota." },
+      { n: "She turned round inside it and put her forehead against his chest, and he put his chin on top of her head, and they stood like that in the middle of her clean room with the newspaper drying on the windowsill until Hanni rapped on the door with the edge of her clipboard and said through it that she knew exactly what was going on in there and it wasn't on the rota." }, // Dec 12 2026 (review)
       { flag: 'eqx-bt-b6-coat-held' }
     ], [
       { n: "He picked it up, and turned it right side out, sleeve by sleeve, and shook it once more over the open window; and then threw it at her head." },

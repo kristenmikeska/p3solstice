@@ -217,7 +217,7 @@
         ] },
         { t: "See you tomorrow.", notes: 2, then: [
           { n: "He jumped. Actually jumped, a whole-body flinch, and his hand pressed down flat on the sheet as if it might blow away." },
-          { s: 'shinjiro', f: 'surprised', t: "...How long you been there." },
+          { s: 'shinjiro', f: 'surprised', t: "...How long you been there.", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
           { s: 'solar', f: 'neutral', t: "Just now." },
           { s: 'shinjiro', f: 'neutral', t: "...Yeah. Tomorrow. Bring something real. Not Hyein's. Hyein puts sugar in things that don't want it." }
         ] }
@@ -975,7 +975,7 @@
           { s: 'shinjiro', f: 'neutral', t: "That's not a no." },
           { n: "Somebody walked past in the hall. Stopped. Walked on, very quietly, and then, after a moment, came back, and something slid under the door: a single sheet torn from a small notebook. Shinjiro looked at it from the futon with total dread." },
           { n: "She got up in his shirt and picked it up. It was a page from Junpei's book. It said, in Junpei's big round hand, *WHO GETS CAUGHT FIRST: SEASON TWO*, and under that a column of names with odds, crossed out, rewritten, crossed out again, and at the very bottom, newly added, underlined three times, in pen: *Shinjiro-senpai. NO BET. I'M NOT STUPID. (congrats tho)*" },
-          { s: 'shinjiro', f: 'flustered', t: "...I'm gonna kill him." },
+          { s: 'shinjiro', f: 'flustered', t: "...I'm gonna kill him.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { s: 'solar', f: 'happy', t: "You're going to make him breakfast." },
           { s: 'shinjiro', f: 'flustered', t: "I'm gonna make him breakfast and *then* I'm gonna kill him." },
           { n: "He didn't get up. He lay back on the futon with his arm over his eyes and the right hand, his, lying open on the sheet beside him, and after a while it moved, and found her ankle where she stood, and held on to it, loosely, the way you'd hold a rope at the top of a well just to know it was there." }
@@ -2152,7 +2152,7 @@
       { s: 'akihiko', f: 'earnest', t: "I AM being gentle. This is me being gentle. This is the gentlest I've ever been with anything." },
       { s: 'shinjiro', f: 'neutral', t: "...Yeah. I know. That's what's so sad about it." },
       { n: "The omelet came out in three pieces and slightly gray. Akihiko looked at it on the plate as if it had betrayed him personally. Shinjiro took a fork and ate a piece of it standing at the counter, slowly, all of it, all three pieces, and put the fork down, and said *good*, and Akihiko stared at him, and then at Solar in the doorway, and then put his hand over his face." },
-      { s: 'akihiko', f: 'flustered', t: "...He's never said good about anything I've made. In fourteen years. It's gray, Shinji. It's GRAY." },
+      { s: 'akihiko', f: 'flustered', t: "...He's never said good about anything I've made. In fourteen years. It's gray, Shinji. It's GRAY.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'shinjiro', f: 'neutral', t: "You made it. You're here. It's good. Shut up and make another one." }
     ] },
     // Between ranks 11 and 15: the seedlings covered at a minute to twelve (rank 11).

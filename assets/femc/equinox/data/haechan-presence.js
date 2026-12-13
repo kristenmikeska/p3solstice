@@ -313,7 +313,7 @@
           { ifRomance: 'haechan', then: [
             { n: "Then he reached out without sitting up and hooked two fingers in her sleeve and pulled, gently, and she let herself be pulled, down onto the warm metal beside him, the dryer turning under them both, his face in her hair, his voice wrecked with sleep: *don't let me sleep through you.* She didn't." }
           ], else: [
-            { s: 'haechan', f: 'flustered', t: "...How long have you been there. Don't answer that. Don't tell anyone. This is the night version of me. He doesn't exist." }
+            { s: 'haechan', f: 'flustered', t: "...How long have you been there. Don't answer that. Don't tell anyone. This is the night version of me. He doesn't exist.", cutin: 'flustered' } // Dec 12 2026 (Kat): cut-in
           ] }
         ] },
         { t: "(Take one earbud out and listen.)", notes: 2, then: [

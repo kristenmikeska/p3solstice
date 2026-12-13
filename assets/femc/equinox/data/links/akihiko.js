@@ -656,7 +656,7 @@
           { s: 'akihiko', f: 'serious', t: "He didn't ask me anything about you. Not one thing. He asked my split. He asked what I eat. He asked if I'd ever considered a career in finance, because apparently I *have the discipline for it*." },
           close([
             { s: 'akihiko', f: 'flustered', t: "...And then, at the end, at the gate, in English, very politely, he asked what my intentions were." },
-            { s: 'solar', f: 'surprised', t: "He *what*." },
+            { s: 'solar', f: 'surprised', t: "He *what*.", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
             { s: 'akihiko', f: 'flustered', t: "I panicked. I said *to run a fifty-five*. He looked at me for a long time. Then he said *hm* and went to get a coffee." },
             { s: 'akihiko', f: 'neutral', t: "I think that went well. I genuinely can't tell." }
           ], [
@@ -1278,7 +1278,7 @@
         { n: "At seven in the morning there was a knock on his door. One knock. Firm. Paternal." },
         { s: 'jaesang-runners', f: 'neutral', t: "Akihiko. A word. When you're decent. I'll be on the pier." },
         { n: "Footsteps going away down the hall, measured, correct, joyless. Akihiko lay on his back with his eyes wide open and her head on his chest and his heart going like the pier three times." },
-        { s: 'akihiko', f: 'flustered', t: "...What do I say. What do I say to him. I can't say fifty-five again, he'll have me deported." },
+        { s: 'akihiko', f: 'flustered', t: "...What do I say. What do I say to him. I can't say fifty-five again, he'll have me deported.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
         { s: 'solar', f: 'happy', t: "Tell him your intentions." },
         { s: 'akihiko', f: 'flustered', t: "My intentions are to be on that pier in nine minutes so he doesn't come back. That's as far as they go." },
         { n: "He went. She watched him from the window, in the gray, run down the hill toward the monorail in his training jacket with his shoes untied; and at breakfast, on the coffee table, the betting book was lying open where Junpei had left it, and under WHO GETS CAUGHT FIRST, in Junpei's capitals, freshly inked, was a new line: *SANADA, BY LEE (SR.). PAID OUT.*" }

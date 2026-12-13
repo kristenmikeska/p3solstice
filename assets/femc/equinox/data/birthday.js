@@ -507,7 +507,7 @@
         { n: "Under the table Hyein's arms loosened round her bag by about an inch. Mitsuru, at the head of the table, closed her eyes briefly, the way she did in the command room when a reading came in better than she'd hoped." }
       ] },
       { t: "Junpei. It's my birthday.", flag: 'eqx-bday-said-it', then: [
-        { s: 'junpei', f: 'surprised', t: "SHE KNOWS. Abort. ABORT. Senpai, she knows, it's over, they got to her—" },
+        { s: 'junpei', f: 'surprised', t: "SHE KNOWS. Abort. ABORT. Senpai, she knows, it's over, they got to her—", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
         { s: 'yukari', f: 'neutral', t: "Of course she knows, she's nineteen, not new. Last year she didn't know. This year she has three of them." },
         { s: 'hanni', f: 'serious', t: "Okay. Okay. She knows *what day it is*. She doesn't know *anything else*. Nobody say anything else. Everybody eat." },
         { n: "Everybody ate. Very fast, in total silence, like a table of people in a film about a bank job, and Solar ate with them and didn't stop smiling once, and that wasn't her face for anybody. It was just hers." }

@@ -1163,7 +1163,7 @@
         { n: "They walked him home between them. Up the river street in the dark, Junpei on one side and Solar on the other, the old man's arm through his son's, and he talked the whole way, cheerfully, about nothing: the price of cabbages, the bus timetable, a man at the employment office who wore the same tie every day and was, Mr. Iori said, a philosopher. He didn't mention the table. He didn't mention the lamp. He hummed, once, between the post office and the corner, four notes, and Junpei's arm went tight in his, and he stopped." },
         { n: "At the door of the flat, under the outside light, Junpei did the thing he did every night. He took the frog notebook out and showed his father the grid, the page with the Ioris on it, both of them, and the ticks, and pointed at today's box, and his father looked at it, and nodded seriously, and took the pen, and ticked his own box himself." },
         { s: 'mriori', t: "There. Present and correct. Your old man. Go on, go home, you'll catch cold. You and your girlfriend." },
-        { s: 'junpei', f: 'flustered', t: "She's not— Dad. She's my leader. I told you. Fourteen times." },
+        { s: 'junpei', f: 'flustered', t: "She's not— Dad. She's my leader. I told you. Fourteen times.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
         { s: 'mriori', t: "Leader, then. Go on, leader. Take him home." },
         { n: "The door shut. They heard the chain go on, and the bolt, and then, after a moment, the second bolt, the one Junpei had bought in December and fitted himself, crooked." },
         { n: "Junpei stood on the step looking at the door for a long time." },

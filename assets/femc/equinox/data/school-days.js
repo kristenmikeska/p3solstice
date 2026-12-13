@@ -133,7 +133,7 @@
     { s: 'hanni', f: 'neutral', t: "...Mizuki-chan. Ayane-chan. Hi. Did you get the English handout? I left a copy on your desk, Ayane-chan, you were in the nurse's office." },
     { n: "Both of the girls by the dryer lit up. Ayane-chan said thank you so much, Pham-san, and Hanni said *Hanni, just Hanni*, and Mizuki-chan asked whether Hanni was really going to the archery club on Friday or if that was a rumour, and Hanni said it was a rumour she'd started herself so that she'd have to go, and both girls laughed, really laughed, and Solar stood there and watched it happen and couldn't for the life of her work out when Hanni had learned their names." },
     { n: "It was the second week. Hanni knew everyone. She knew which girl in 3-F had a little brother in the first year and which boy had a part-time job at the ramen place on the strip and that the girl who sat behind Fuuka hated tomatoes. She knew it the way she'd known the whole of a dorm in Syracuse by the end of the first September, by asking, and remembering, and writing it down later in a notebook nobody was allowed to see." },
-    { s: 'yukari', f: 'surprised', t: "Is she— is Hyein naked? Oh. Okay. Gym shorts. Okay." },
+    { s: 'yukari', f: 'surprised', t: "Is she— is Hyein naked? Oh. Okay. Gym shorts. Okay.", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
     { n: "Yukari had come in behind Hanni and was standing in the doorway with her bento held in front of her like a shield." },
     { s: 'yukari', f: 'neutral', t: "...Can you do mine? Not now. Just, ever. It's been bunching at the back since second year and I thought it was my fault." },
     { s: 'hyein', f: 'happy', t: "It's never your fault. It's always the skirt's fault. Put your name on the list." },

@@ -1651,7 +1651,7 @@
         { n: "The plum tree outside the pharmacy had come out. One tree, in a tub, by Aohige's door, which Solar had walked past forty times since August without knowing what it was; and now it was covered, every bare black twig of it, in small white flowers with red hearts, in February, in the cold, as if nobody had told it what month it was. It smelled of nothing until you were right up against it. Then it smelled of the end of winter." },
         { n: "Her father was on the step with two bottles. Not her mother. Her mother was nowhere on the Strip. Her father held out a bottle, and Solar took it, and they drank them, left hands on hips; and then he took her empty bottle and put both in the crate, labels out, and said:" },
         { s: 'taesang-strangers', f: 'neutral', t: "Your mother's inside. The women's side. Goto's keeping it open for her after. Half an hour. Nobody else." },
-        { s: 'solar', f: 'surprised', t: "She's *bathing*? Here?" },
+        { s: 'solar', f: 'surprised', t: "She's *bathing*? Here?", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
         { s: 'taesang-strangers', f: 'neutral', t: "She asked him." },
         { n: "He let that sit on the step between them for a while, in the cold, with the steam going up off his hair." },
         { s: 'taesang-strangers', f: 'neutral', t: "...She asked Goto. On Thursday. Over the board. She came to watch us play and halfway through she asked him if she could have the bath after hours on Tuesday, for half an hour, with her daughter. In Japanese. She's been practicing it. I heard her in the night." },

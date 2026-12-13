@@ -393,7 +393,7 @@
       { n: "Aigis turned around. She stood perfectly still in the front hall while Hyein tied the white ribbon into her hair at the back, in a bow, and retied it, and retied it, three times, the way Hanni did knots, until it sat exactly right." },
       { s: 'hyein', f: 'happy', t: "There. Now if I'm ever looking for you in a crowd I'll know which one's you. You're the one with my ribbon. That's how this works." },
       { s: 'aigis', f: 'happy', t: "...Thank you. I will not take it off." },
-      { s: 'hyein', f: 'flustered', t: "You can take it off to *wash*, Aigis, my God." },
+      { s: 'hyein', f: 'flustered', t: "You can take it off to *wash*, Aigis, my God.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'aigis', f: 'neutral', t: "I will think about it." },
       // CG: eqx-ribbon — a dim dormitory front hall at night, a girl in pajamas tying a plain white ribbon into the hair of a still, straight-backed blonde girl, a white dog lying across the mat by the front door.
       { cg: null },

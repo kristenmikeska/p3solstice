@@ -763,7 +763,7 @@
       { s: 'taesang-strangers', f: 'neutral', t: "Mm." },
       { s: 'jaesang-runners', f: 'neutral', t: "...What does *mm* mean? Does *mm* mean you knew? Did you know about a roof?" },
       { s: 'taesang-strangers', f: 'neutral', t: "He's been in my house since he was a boy. I know about every roof." },
-      { s: 'haechan', f: 'flustered', t: "There was no— it was a roof, it was a normal roof, sir, sirs, it's a dorm, it has a roof, everybody goes on the roof—" },
+      { s: 'haechan', f: 'flustered', t: "There was no— it was a roof, it was a normal roof, sir, sirs, it's a dorm, it has a roof, everybody goes on the roof—", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'jaesang-runners', f: 'serious', t: "In my life, young man, you are the boy from the house with the Greek letters. I have a file. I'd like to know which file I'm supposed to be using." },
       { s: 'haechan', f: 'neutral', t: "...Both, sir. Honestly? Both. I'm sorry. I'm really sorry. It's both." },
       { n: "Jaesang looked at him for a long time. Taejoon looked at Jaesang looking at him. Then Taejoon, very slowly, took the second rice ball out of the bag, the one he'd opened perfectly himself, and held it out along the bench, past Solar, to Haechan, without a word." },
@@ -793,7 +793,7 @@
     dating('akihiko', [
       { s: 'kim-dad', f: 'neutral', t: "And who's this. Page eleven. *Senpai: lamp post, pier, ask him about his split times and watch him go red. Rival odds.*" },
       { s: 'jaesang-runners', f: 'neutral', t: "...Senpai." },
-      { s: 'solar', f: 'flustered', t: "Akihiko. He's— he was in the dorm. Last year. He's the one who runs." },
+      { s: 'solar', f: 'flustered', t: "Akihiko. He's— he was in the dorm. Last year. He's the one who runs.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'jaesang-runners', f: 'neutral', t: "The silver-haired boy. With the tape on his hand. Who stood up when we came in at breakfast and stayed standing until your mother sat down." },
       { s: 'jaesang-runners', f: 'neutral', t: "...Hm. Good posture." },
       { s: 'kim-dad', f: 'surprised', t: "He boxes, apparently. The funny boy says he boxes." },

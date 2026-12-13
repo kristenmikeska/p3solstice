@@ -682,7 +682,7 @@
         { t: "Then make some noise. Here. With me.", notes: 3, then: [
           { s: 'jungwon', f: 'flustered', t: "...What kind of noise?" },
           { s: 'solar', f: 'happy', t: "Any kind. Sing something." },
-          { s: 'jungwon', f: 'flustered', t: "Absolutely not. There are standards. There are people on the floor below." },
+          { s: 'jungwon', f: 'flustered', t: "Absolutely not. There are standards. There are people on the floor below.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { n: "He sang anyway, after a while, very quietly, a few lines of something she knew from a karaoke booth across the road from Hanlim, badly, off the beat, and then a few lines of something she knew from the house on the hill, the radio in the kitchen at four in the morning, and his voice went from one to the other without stopping, and nobody downstairs said anything, and she didn't either, and the quiet in his head, she thought, had at least a song in it now." }
         ] },
         { t: "Nobody's making room in you, Jungwon. You're not empty.", notes: 2, then: [
@@ -1252,7 +1252,7 @@
       { choose: [
         { t: "Why does it have to be one?", notes: 3, then: [
           { s: 'jungwon', f: 'neutral', t: "...Because it's been asking. Because it's been asking nicely for nine months and when something asks nicely for that long you start to think it must be reasonable." },
-          { s: 'jungwon', f: 'surprised', t: "Oh. Oh, that's— that's exactly how it works, isn't it. That's the whole trick. I sat here for an hour and nearly did its homework for it." }
+          { s: 'jungwon', f: 'surprised', t: "Oh. Oh, that's— that's exactly how it works, isn't it. That's the whole trick. I sat here for an hour and nearly did its homework for it.", cutin: 'surprised' } // Dec 12 2026 (Kat): cut-in
         ] },
         { t: "(Say nothing. It's his box.)", notes: 3, then: [
           { n: "She didn't say anything. She sat down across the table from him and folded her hands on it and waited, the way he waited for a motion to be seconded, and the heater ticked, and the windows ran." },

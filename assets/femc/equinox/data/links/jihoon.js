@@ -1155,7 +1155,7 @@
       { route: [
         { t: "You're the one I'm watching for.", route: 'romance', notes: 3, then: [
           { n: "He didn't move. The ring light hummed. She watched it land on him the way she'd watched it land outside the drugstore in October from fifty meters away, like a gust hitting a flag, except this time she was four inches off and could see every part of it: his mouth opening, and not saying anything, and closing; his eyes going wet and him not letting them; the hand still holding the strip coming up off his knee and not knowing where to go." },
-          { s: 'jihoon', f: 'flustered', t: "...Say it again. No. Don't. Don't say it again, I'll ruin it. I'll do a bit. I can feel a bit coming. Help me." },
+          { s: 'jihoon', f: 'flustered', t: "...Say it again. No. Don't. Don't say it again, I'll ruin it. I'll do a bit. I can feel a bit coming. Help me.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { n: "She kissed him so he couldn't do the bit." },
           { n: "He made a sound against her mouth like somebody setting down something heavy at the top of a lot of stairs, and the strip fell out of his hand onto the bench, and his hands came up into her hair, both of them, and he kissed her back the way he never had in an arcade, not like he was getting away with something. Like he'd been let in. The ring light clicked off on its timer and they didn't notice, and it was dark in the booth with the curtain shut and the sleigh bells coming through it, and he pulled her across his lap on the narrow bench, and Nana Two was squashed between them again, and neither of them moved him." },
           { s: 'jihoon', f: 'neutral', t: "...Nobody's watching. Nobody in the whole world." },
@@ -1229,7 +1229,7 @@
           { n: "She leaned in the doorway in her socks and watched. Neither of them had seen her yet. Mrs. Kim had a cup of barley tea in both hands and her eyes on the pot, and Jihoon had his sleeves pushed up to the elbow, and the number on the inside of his left wrist in blue biro, fresh, *265*, and under it, smaller, in somebody else's hand, a tick." }
         ] },
         { t: "Is that juk? At one in the morning?", notes: 2, then: [
-          { s: 'jihoon', f: 'surprised', t: "Oh my God. How long have you been there. Don't— don't look at the pot. The pot's going through something." },
+          { s: 'jihoon', f: 'surprised', t: "Oh my God. How long have you been there. Don't— don't look at the pot. The pot's going through something.", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
           { s: 'kim-mom', f: 'neutral', t: "It's for the young ones' stomachs. Tomorrow. Plain. Nothing in it. Nothing sweet." },
           { n: "She said *nothing sweet* the way the whole house said it now. As a rule. As a prayer." }
         ] }
@@ -1403,7 +1403,7 @@
         { n: "At five to ten that night he walked her back up the hill from the guesthouse. At the dorm gate he stopped, and checked his watch, and swore, softly, and laughed." },
         { s: 'jihoon', f: 'flustered', t: "Four minutes. I've got four minutes. I've got a curfew. I'm a grown man with a reputation in two schools and I've got a curfew from your mother." },
         { n: "She kissed him against the gatepost. Quick, and then not quick. His hands came up into her coat and her back hit the cold stone and he said her name against her mouth, low, the way he'd said it in the hotel at Christmas, like the only word he was sure of; and up at the kitchen window, behind the glass, a light came on." },
-        { s: 'jihoon', f: 'flustered', t: "...She's watching. Oh my God. She's watching us. She's *timing* us." },
+        { s: 'jihoon', f: 'flustered', t: "...She's watching. Oh my God. She's watching us. She's *timing* us.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
         { s: 'solar', f: 'happy', t: "You wanted to be watched." },
         { s: 'jihoon', f: 'happy', t: "Not by *her*. Not *now*. I take it back. I take back the whole roof." },
         { n: "He went in at ten exactly. She heard him through the kitchen window. *Goodnight, ma'am.* And her mother's voice, dry as toast: *your collar's wrong.* And then, a moment later, softer: *goodnight.*" },

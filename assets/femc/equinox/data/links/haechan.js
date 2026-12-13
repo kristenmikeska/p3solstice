@@ -1690,7 +1690,7 @@
       { n: "The door shut. On the landing, Haechan held one of his cans out, not to Solar. To Jaesang. Jaesang looked at it as if it were a contract. Then he took it, and held it in both hands, not drinking it, and Haechan sat down on the stairs between the two of them, on the step in the middle, with his back against the wall, and drank his, and nobody said anything else at all for an hour." },
       { place: 'Iwatodai Dorm · Laundry Room', time: 'Late Night', bg: 'iwatodaidorm-laundryroom-night', music: 'night', soft: true },
       { n: "At two, in the laundry room, he finally let himself react. He slid down the front of the dryer until he was sitting on the floor and put both hands over his face." },
-      { s: 'haechan', f: 'flustered', t: "Your *dad*. Your Syracuse dad. Asked my *intentions*. On a *landing*. With your other dad *listening*. I'm going to throw up. I'm going to be sick in the drain." },
+      { s: 'haechan', f: 'flustered', t: "Your *dad*. Your Syracuse dad. Asked my *intentions*. On a *landing*. With your other dad *listening*. I'm going to throw up. I'm going to be sick in the drain.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'solar', f: 'happy', t: "You were amazing." },
       { s: 'haechan', f: 'flustered', t: "I was *improvising*. I said *I just want, very loudly*. To Lee Jaesang. He's going to put it in a quarterly report." },
       { ifRomance: 'haechan', then: [
@@ -1735,7 +1735,7 @@
       { n: "It just came up. The beach on the screen went dark and a title came up in plain white letters, no artist, no year, and a slow music-box intro began to play out of the little speakers, three notes and three notes and a fall; and she knew it before the fourth note, and so did he. Every mother in every one of her lives had sung it. The thing in the Well had hummed it while it ate." },
       { n: "The lyrics came up on the screen in a little bouncing ball. *Open the door. Open the door. It's only me.*" },
       { n: "Haechan stood up and pulled the plug out of the wall. Not the button. The plug. The screen went black and the room was suddenly very small and very quiet and he stood there holding the cable in his fist, breathing, and then, deliberately, one finger at a time, put it down on the table." },
-      { s: 'haechan', f: 'angry', t: "No. Not tonight. I said one ordinary night. You've had every night since April. You can have the one after." },
+      { s: 'haechan', f: 'angry', t: "No. Not tonight. I said one ordinary night. You've had every night since April. You can have the one after.", cutin: 'angry' }, // Dec 12 2026 (Kat): cut-in
       { music: 'joy' },
       { n: "He plugged it back in. The beach came back, the same stupid sunset, and the screen asked them, in cheerful pink, if they wanted to continue, and he pressed yes so hard the remote creaked." },
       { n: "The phone on the wall rang. Ten minutes left. He picked it up before she could." },

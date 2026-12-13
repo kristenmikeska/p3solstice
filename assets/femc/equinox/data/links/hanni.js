@@ -163,7 +163,7 @@
         { n: "Hanni looked at her for a long time across the table. Then she folded the grid in four, and put it in her pocket, and didn't rub the letter out." },
         { s: 'hanni', f: 'flustered', t: "Course, girlie." }
       ], else: [
-        { s: 'hanni', f: 'flustered', t: "Oh no. Oh, I fell asleep in *public*. In front of *him*. He's going to think I'm a girl who falls asleep in cafés." },
+        { s: 'hanni', f: 'flustered', t: "Oh no. Oh, I fell asleep in *public*. In front of *him*. He's going to think I'm a girl who falls asleep in cafés.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
         { s: 'solar', f: 'happy', t: "You are a girl who falls asleep in cafés." },
         { s: 'hanni', f: 'happy', t: "Not *here*, though. Here I'm new. I was going to be so mysterious." }
       ] },
@@ -323,7 +323,7 @@
         { n: "She slept forty minutes. Solar watched the clock over the counter. When she woke it was slowly, from the bottom up, the way people wake when they've been allowed to, and she lifted her head off her arms with a red crease across her cheek from her sleeve and looked at Solar for a long moment as if trying to place her in a dream, and then smiled, all of it, nothing on top." },
         { s: 'hanni', f: 'happy', t: "...How long?" },
         { s: 'solar', f: 'neutral', t: "Forty minutes." },
-        { s: 'hanni', f: 'surprised', t: "*Forty?* That's my record. That's my record since April. Sol. I slept *forty minutes in a row*. In public. In a café. With my mouth open, I bet. Don't tell me." },
+        { s: 'hanni', f: 'surprised', t: "*Forty?* That's my record. That's my record since April. Sol. I slept *forty minutes in a row*. In public. In a café. With my mouth open, I bet. Don't tell me.", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
         { n: "The owner came over with the cloth and wiped the next table, and on his way back, without looking at her, set down a saucer with two crooked biscuits on it, and went away again." }
       ] },
       { n: "The stamp card was on the table under her elbow. Seven red coffee cups now, crooked, in seven of the ten circles. She pushed it across to show Solar without saying anything, the way you'd show someone a report card." },

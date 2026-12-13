@@ -661,7 +661,7 @@
         { n: "Then he was awake, and looking at his own hand on her wrist, and at her, and he let go, not quickly." },
         { s: 'haechan', f: 'neutral', t: "...What period is it." },
         { s: 'solar', f: 'neutral', t: "Lunch." },
-        { s: 'haechan', f: 'surprised', t: "*Lunch?* Which lunch? Today's lunch?" }
+        { s: 'haechan', f: 'surprised', t: "*Lunch?* Which lunch? Today's lunch?", cutin: 'surprised' } // Dec 12 2026 (Kat): cut-in
       ] },
       { t: "(Let him sleep. Eat at your desk, facing him.)", then: [
         { n: "She turned her chair round and ate her lunch at his desk, facing him, quietly, a foot from his sleeping face, and watched the November light move across the back of his blazer and the little blue sun on his hand. She hadn't watched him sleep since the dryer, last year, and she found she'd forgotten how young his face went." },

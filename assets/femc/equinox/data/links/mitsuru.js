@@ -507,7 +507,7 @@
       ] },
       { n: "She went. First gear, second. The lot opened out in front of her under the white lights, and the bike was heavier with two, and slower to answer, and she felt it lean and felt herself lean with it and for one second felt the whole thing start to go and then it didn't, it came up, and behind her there was a sharp intake of breath and two hands landed on her waist." },
       { n: "Not lightly. Not politely. Mitsuru's hands closed on her sides through her shirt and held on, hard, the grip of somebody grabbing a rail in the dark, and stayed there." },
-      { s: 'mitsuru', f: 'surprised', t: "*Solar.*" },
+      { s: 'mitsuru', f: 'surprised', t: "*Solar.*", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
       { s: 'solar', f: 'serious', t: "I've got it." },
       { s: 'mitsuru', f: 'flustered', t: "You've got it. Yes. You've got it. I'm aware that you've got it. I'm simply— I'm holding on. That's what it's for. That's what this part's for." },
       { n: "She went round again, along the water side of the lot where the floodlights ended and the concrete ran out to a low steel rail and then nothing but the bay, black now, the lights of Iwatodai across it in a long low scatter, and the warm wind came off the water and into her face, and Mitsuru's hands stayed where they were. Then, on the long straight, slowly, Solar felt them change. Not let go. Settle. The fingers loosening, and the weight coming forward, and Mitsuru's helmet coming to rest, very lightly, between Solar's shoulder blades, the way a tired person leans their head on a train window." },
@@ -980,7 +980,7 @@
       { n: "Mitsuru looked at the egg for a long time." },
       { n: "She couldn't hold the chopsticks. She tried, with the tips of her fingers out of the gauze, and they slipped, and clicked on the bowl, and she put them down very precisely, parallel to the edge of the counter, the way she put down a pen. Solar picked them up." },
       { n: "She didn't ask. She broke the yolk for her, and lifted the first mouthful of noodles out of the steam, and held it there, and Mitsuru looked at the chopsticks in Solar's hand, and then at Solar, with a look of perfect, exhausted outrage, and then leaned forward and ate it." },
-      { s: 'mitsuru', f: 'flustered', t: "...If you ever tell Akihiko about this I'll have you transferred to the Group's office in Hokkaido." },
+      { s: 'mitsuru', f: 'flustered', t: "...If you ever tell Akihiko about this I'll have you transferred to the Group's office in Hokkaido.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'solar', f: 'happy', t: "Eat." },
       { s: 'mitsuru', f: 'neutral', t: "*Make her eat.* He told you that. In August. I knew he'd told you something; I could see it on you when I came back from the phone. He used to say it to my nanny." },
       { n: "She ate the whole bowl like that. Slowly, under the single bulb, with the rain coming down past the blue curtain and the monorail going over now and then like weather, shaking the steam, and the old man behind the counter keeping his back to them the whole time, very carefully, washing a pot that was already clean. Solar fed her and ate her own between, and neither of them said anything, and it was, Solar would think afterward, the most Mitsuru had ever let anybody do for her in two years, and it was noodles." },
@@ -1145,7 +1145,7 @@
           { n: "She pressed it once, square, over the word in the box, over *stay*, and lifted it, and it had come out red, bright, wet, perfectly legible, as red as it had ever been on council papers a lifetime ago. *PENDING.*" },
           { n: "The voice stopped reading." },
           { n: "For a long moment nothing on the floor made a sound at all, not the lamps, not the paper, not the voice between the desks. Then Mitsuru laughed. Out loud. Once. A short, cracked, helpless sound in the red dark, the snort from the lot in July, entirely undignified." },
-          { s: 'mitsuru', f: 'flustered', t: "That's— you've stamped a legal document with— it's the same stamp. In the Well. In front of— you've done it *again*." },
+          { s: 'mitsuru', f: 'flustered', t: "That's— you've stamped a legal document with— it's the same stamp. In the Well. In front of— you've done it *again*.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { s: 'solar', f: 'serious', t: "It's what we had." },
           { n: "One by one, from the far end, the lamps went out. Not satisfied, this time. The other way. The way lights go off in an office at the end of a day when nothing's been decided and everyone has simply gone home." }
         ] },

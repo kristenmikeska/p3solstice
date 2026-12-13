@@ -639,7 +639,7 @@
           { s: 'minji', f: 'neutral', t: "...Okay. Got it. That one's just in my head. That's the only copy." }
         ] },
         { t: "Good morning.", notes: 3, then: [
-          { s: 'minji', f: 'flustered', t: "*Don't*. Don't say good morning like that. In that voice. I'm going to have to get up and walk into the sea." },
+          { s: 'minji', f: 'flustered', t: "*Don't*. Don't say good morning like that. In that voice. I'm going to have to get up and walk into the sea.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { n: "She didn't get up. She put her face in the pillow and then turned it back out, red to the ears, and looked again." }
         ] },
         { t: "(Pull her back down. It's early.)", notes: 3, then: [

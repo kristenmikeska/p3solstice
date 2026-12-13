@@ -86,7 +86,7 @@
     { s: 'solar', f: 'neutral', t: "That's the one." },
     { s: 'jaesang-runners', f: 'neutral', t: "He told me yesterday I was holding my chopsticks wrong. Unprompted." },
     { s: 'solar', f: 'neutral', t: "You are, though." },
-    { n: "He ate it. Not much. Four spoonfuls and a piece of the potato. But he ate it, and Jaehyun watched every spoon go up and come down, and at the third one put his chopsticks down on the rest and put both his hands flat on his thighs and breathed out through his nose, very slowly, and looked at the ceiling." },
+    { n: "He ate it. Not much. Four spoonfuls and a piece of the potato. But he ate it, and Jaehyun watched every spoon go up and come down, and at the third one put his chopsticks down on the rest and put both his hands on his thighs and breathed out through his nose, very slowly, and looked at the ceiling." }, // Dec 12 2026 (review)
     { n: "Mr. Kim ate two bowls and said it was good, very good, it needed salt; Taejoon ate one bowl without a word, slowly, all of it, and then sat with the empty bowl in his hands, looking into it, until Haechan reached over and took it and filled it again and put it back in his hands, and he said, in Korean, without looking up, *thank you, son*, and ate that one too." },
     { n: "Mrs. Oka came in from the kitchen with a tray." },
     { s: 'mrsoka', f: 'happy', t: "Oh, you brought something. How kind. How very kind. That boy can cook, can't he. I'll have to get the recipe off him. No, no, eat it, eat it all, it's good for them to have something from home." },
@@ -99,7 +99,7 @@
     { n: "Not Mrs. Oka. Solar knew that before she knew anything else, the way you know your own name called across a crowded room. The woman at the stove was taller. Her back was to the door. She had her weight on one hip, the left, the way you stand when you've been on your feet all day at a party you're hosting and you think nobody's looking. Her hair was up in a clip, a tortoiseshell clip, coming loose at the side. She was wearing a cream cardigan, and over the cardigan a white apron, and the apron's strings were tied in a bow at the small of her back." },
     { n: "The bow sat on a line." },
     { n: "A line down the back of the cardigan, from the collar to the apron strings, straight as a seam, where the knit had been parted, and closed again, not quite; a finger's width open, in the lamplight, all the way down. And under it, where the line was open, something that wasn't a back. Something that moved when she lifted the kettle off the ring, the way a cat moves under a blanket." },
-    { n: "She reached up for the shelf above the stove. On her toes. Her left hand flat on the edge of the counter for balance. The way Solji reached up for the good glasses in the kitchen on Seventy-Fourth Street, every single time, on her toes, her left hand on the marble, laughing at herself, *I married a tall man so I'd never have to do this*." },
+    { n: "She reached up for the shelf above the stove. On her toes. Her left hand flat on the edge of the counter for balance. The way Solji reached up for the good glasses in the kitchen on Seventy-Second Street, every single time, on her toes, her left hand on the marble, laughing at herself, *I married a tall man so I'd never have to do this*." }, // Dec 12 2026 (review)
     { n: "At the table, a meter from that door, with his back to it, Jaesang was holding his tea in both hands and listening to Mr. Kim explain the train lines." },
     { n: "Solar couldn't move. Her hands were in her lap. Her body had gone so still that she could hear the lamp ticking over the table, and her own blood, and the kettle beginning to sing on the ring behind the door, very softly, the way it sang in the kitchen by the river in the red; and the woman at the stove tipped her head a little to one side, as if she'd heard her name, and began to turn round." },
     { choose: [
@@ -136,7 +136,7 @@
     { n: "Solar walked past her twice." },
     { n: "That was the thing she'd think about afterward, sitting in the café with her hair still dripping. Twice. Up the steps from the platform, and down again because she'd left her umbrella on the train and the train had already gone, and past her, both times, a woman sitting against the wall under the overhang at the side of the steps where the rain didn't reach, in a blue coat buttoned to the throat, with a black case standing beside her, and her head down, as if she were asleep." },
     { n: "It was the third time, at the bottom, turning back up into the rain with no umbrella, that Solar's body stopped before she'd told it to." },
-    { n: "In Solstice she'd walked past her twice on these steps. In March. In another year. And never stopped." },
+    { n: "She'd walked past her twice on these steps. In March. In another year. And never stopped." }, // Dec 12 2026 (review)
     { s: 'solar', f: 'surprised', t: "...Hanne." },
     { n: "The woman lifted her head." },
     { n: "Her face was very white. She was younger than Solar had remembered, or older; it was the kind of face that had stopped telling anyone which. Her eyes were red at the rims. Her hair was coming out of its pins. And her right hand, in her lap, on the blue wool of her coat, was in a splint: two flat metal strips taped along the back of it from the wrist to the knuckles, and the fingers in it swollen and dark, and bound together, and turned very slightly the wrong way, the way the fingers of a glove go when you've put it down on a table without thinking about how it lands." },
@@ -184,7 +184,7 @@
         { n: "Solar held on to her right hand and thought about the board in the lounge, the word in red marker, and the name under it with a question mark, and what she was going to say to Mitsuru instead, and how badly she was going to say it." }
       ] },
       { t: "I'm going to tell Mitsuru you're alive. Not where. Just that.", flag: 'eqx-hanne-reported', then: [
-        { n: "Hanne looked at her for a long time. Then she nodded, once." },
+        { n: "Hanne studied her face. Then she nodded, once." }, // Dec 12 2026 (review)
         { n: "*Just that*, she said. *That I'm alive. That's all right. It knows I'm alive. It's the only one who's ever been sure of it.*" }
       ] }
     ] },
@@ -246,7 +246,7 @@
     { s: 'jungwon', f: 'serious', t: "And there was something wrong with her back." },
     { s: 'solar', f: 'serious', t: "...Yeah." },
     { s: 'jungwon', f: 'neutral', t: "You've seen it before. You've seen it before today. Your face didn't do anything. Your face only does nothing when you've seen it before." },
-    { n: "She told him about the bridge. Solji, under the last lamp, turning back. About Tuesday at the long table. The tortoiseshell clip. The cream thread on the shelf. He listened standing completely still at the corner with his blazer buttoned and his hands at his sides, and when she'd finished he didn't say anything for a while." },
+    { n: "She told him about the bridge. Solji, under the last lamp, turning back. About Saturday at the long table. The tortoiseshell clip. The line down the back of the cream cardigan. He listened standing completely still at the corner with his blazer buttoned and his hands at his sides, and when she'd finished he didn't say anything for a while." }, // Dec 12 2026 (review)
     { s: 'jungwon', f: 'neutral', t: "...He's going to check every station. Every exit. Every clock. A hundred and twelve stations." },
     { s: 'jungwon', f: 'sad', t: "She's in the garden. She's in the garden, Solar, taking in the washing, and he's sitting with his back to her drawing boxes round clocks." },
     { n: "He took his watch off. The one that had stopped at the Lee house gate in June and that he'd put face down. He looked at it. It was running. He put it in his pocket." },
@@ -280,7 +280,7 @@
     { n: "She hadn't meant to. Her eyes went there the way your eyes go to movement at the edge of a room. Through the narrow glass panel over the kitchen door, at the end of the hall below, from up here, at this angle, she could see a slice of the kitchen: the ceiling, the top of the shelf over the stove, the upper half of the window, black. And a woman's head and shoulders, moving across it. Slowly. Back and forth. At the sink." },
     { n: "Long hair. Not up. Down her back, black and straight, the way Solar had never once seen it; Miseon wore her hair up, always, in a knot, low, at the nape, every day, perfectly, so that you never thought about it at all. A house cardigan. The gray one, the one with the darned elbow. Over it, an apron's straps crossing at the shoulder blades." },
     { n: "Where they crossed, the cardigan was open. A finger's width. Down the middle." },
-    { n: "The woman at the sink lifted her left hand out of the water and turned the ring on her finger, once, all the way round, the way Miseon turned it when the house went quiet at night and the kettle was on. Solar had watched her do it a thousand times across the kitchen in the morning, the ring catching the window. Once, round. Then the hand back into the water." },
+    { n: "The woman at the sink lifted her right hand out of the water and turned the ring on it with her thumb, once, all the way round, the way Miseon turned it when the house went quiet at night and the kettle was on. Solar had watched her do it a thousand times across the kitchen in the morning, the ring catching the window. Once, round. Then the hand back into the water." }, // Dec 12 2026 (review)
     { n: "Below Solar, on the seventh stair, with his back to the hall and his eyes on the wall, Taejoon breathed out." },
     { n: "Haechan's head came up." },
     { n: "Not to the kitchen. To Solar. He'd felt her go still from two stairs down; she'd felt him feel it. He looked up at her face on the landing, and saw where her eyes were, and didn't turn his head to follow them. He held very, very still, with Taejoon's hand on his head." },
@@ -303,8 +303,8 @@
     { s: 'solar', f: 'serious', t: "In the kitchen." },
     { s: 'haechan', f: 'neutral', t: "Was it her." },
     { s: 'solar', f: 'sad', t: "It was her hair. It was her ring. It was her doing the ring." },
-    { n: "He didn't say anything for a long time. Then he put his forehead against her temple, hard, and kept it there." },
-    { s: 'haechan', f: 'sad', t: "Okay. Okay. We don't tell him. Not yet. Not like this. Not when there's nothing he can do with it but sit on a stair." },
+    { n: "He didn't say anything at first. Then he put his forehead against her temple, hard, and kept it there." }, // Dec 12 2026 (review)
+    { s: 'haechan', f: 'sad', t: "Okay. We don't tell him. Not yet. Not like this. Not when there's nothing he can do with it but sit on a stair." }, // Dec 12 2026 (review)
     { s: 'haechan', f: 'sad', t: "We find her first. Then we tell him. We find her and then we tell him and then he never has to know about tonight. That's the only order I can stand." },
     { n: "The hour came at midnight. The lamp in the hall went red. In the room at the end of the landing, behind his door, Taejoon sat on the edge of his bed in the red, awake like all of them, facing the window, and the window faced the garden, and the garden faced the well." }
   ] },
@@ -336,7 +336,7 @@
     { s: 'akihiko', f: 'serious', t: "Then we go in. Tonight. We go in and we look." },
     { s: 'mitsuru', f: 'serious', t: "And find what? A kitchen. A tin of rice cakes. Eight made-up rooms and four girls who think she's the kindest woman in Japan and three men who haven't slept since the equinox, who she's feeding by hand, who would die before they let us frighten her." },
     { s: 'mitsuru', f: 'serious', t: "I have a lease and a signature. I have a heart rate that's too correct. I have flour. Everyone in this town has flour, Akihiko. I can't put a widow who runs a boarding house on that board on a lease and a forty. I don't even know that she's a widow. I assumed it. The lease names no husband." },
-    { n: "She looked at the whiteboard. At the word. At the names under it: three men with their ages beside them, three women with nothing beside them, and, if Solar had told her, one more with a question mark." },
+    { n: "She looked at the whiteboard. At the word. At the names under it: three men with their ages beside them, three women with nothing beside them, and one more name, with a question mark." }, // Dec 12 2026 (review)
     { s: 'mitsuru', f: 'sad', t: "...Not yet." },
     { n: "She picked up the red marker anyway. She uncapped it. She stood in front of the board with it for a long time, the cap in her other hand, and Solar watched her decide, and not decide, and decide; and in the end she didn't write anything under HUNTING. She went to the corner of the board instead, the bottom right corner, where she'd written *Cups (16)* in July, and under it, small, she wrote a date." },
     { n: "*4/9*" },
@@ -359,7 +359,7 @@
     { n: "That was what he told them in the lounge on Friday night, with the whole household there, the fathers on the couch, Jaehyun on the arm of it beside his. He told it in English and then in Korean and then, when he got to the end, in neither; he just stopped, and sat with his hands between his knees." },
     { s: 'chenle', f: 'sad', t: "It was the sun-and-moon one. The one with the tiger. I know it, my grandma told it, everybody's grandma told it. They were telling it together. Taking turns. A sentence each. And the voices were wrong." },
     { s: 'fuuka', f: 'sad', t: "Wrong how, Chenle-kun." },
-    { s: 'chenle', f: 'sad', t: "They were swapped. Each one was using somebody else's. Like— like when you can't find your own coat at a party so you put on somebody's. The one with the English accent was talking in the Seoul one's voice. The Seoul one was doing the quiet one's voice, the low one. The low one was doing the English. And they kept going. They kept telling it. Like if they stopped telling it something would happen." },
+    { s: 'chenle', f: 'sad', t: "They were swapped. Each one was using somebody else's. Like— like when you can't find your own coat at a party so you put on somebody's. The one with the American accent was talking in the Seoul one's voice. The Seoul one was doing the quiet one's voice, the low one. The low one was doing the American. And they kept going. They kept telling it. Like if they stopped telling it something would happen." }, // Dec 12 2026 (review)
     { n: "Nobody said anything. On the couch Mr. Kim had the car keys in his hand. He'd gone to twenty-six stations. Jungwon had told Solar the number; Jungwon kept the list. Twenty-six exits, twenty-six clocks, twenty-six times waiting for one train each way, and coming back to the boarding house every night to tell Mrs. Oka where he'd been while she kept his supper warm." },
     { n: "Taejoon stood up." },
     { n: "He didn't say anything. He walked to the front hall, where Koromaru was lying across the door the way he lay every night now, and Koromaru lifted his head and looked at him, and Taejoon looked down at the dog and the dog put his head back down; and Taejoon sat down on the step in the genkan and began to put his shoes on." },
@@ -401,7 +401,7 @@
         { s: 'kim-dad', f: 'neutral', t: "Don't answer anything, even her. Yes. Fine. She'll be so annoyed." }
       ] }
     ] },
-    { s: 'mitsuru', f: 'serious', t: "...Tomorrow night. Not tonight. Tomorrow, when the barrier's open, you'll go down with us. In the middle. Escorted. You'll do exactly what you're told, you won't stop for anything, and you won't answer anything that speaks to you. If you can't promise me that you'll stay here if I have to have you sedated." },
+    { s: 'mitsuru', f: 'serious', t: "...Tomorrow night. Not tonight. Tomorrow, when the barrier's open, you'll go down with us. In the middle. Escorted. You'll do exactly what you're told, you won't stop for anything, and you won't answer anything that speaks to you. If you can't promise me that, you'll stay here if I have to have you sedated." }, // Dec 12 2026 (review)
     { s: 'jaesang-runners', f: 'neutral', t: "Agreed." },
     { n: "Taejoon nodded at the door. Mr. Kim said *agreed, agreed*. Jaehyun got up off the arm of the couch, very slowly, and went and stood in the hall behind his father with his hand on the back of his father's collar, the way you'd hold a dog that might bolt." },
     { s: 'jaehyun', f: 'serious', t: "I'm going too. Don't. Don't even. I'm not asking." },
@@ -456,7 +456,7 @@
     { n: "And further down, on the next step, a pair of rubber garden clogs, green, with dried mud on the heels. Taejoon looked at them and didn't say anything at all, and his hand closed on the rope until the fibers creaked." },
     { n: "And further down, a pair of white running shoes, expensive ones, the laces tucked in, the way you'd leave them by the back door of a house on Seventy-Second Street after an early run in the park." },
     { n: "Jaesang went down past Mitsuru on the rope. He didn't run. He walked, very fast, down three steps, and picked up the left running shoe, and held it, and turned it over, and looked at the sole." },
-    { s: 'jaesang-runners', f: 'sad', t: "...Her shoes from home. From our doors. All three. She left them for us." },
+    { s: 'jaesang-runners', f: 'sad', t: "...Her shoes from home. From our doors. All three. Somebody left them for us." }, // Dec 12 2026 (review)
     { s: 'mitsuru', f: 'serious', t: "Mr. Lee. Back on the rope. Now." },
     { s: 'fuuka', f: 'surprised', t: "Something's coming up the steps! Three— three signals. Coming up. They're— they're walking. Solar, they're walking up toward you, they're—" },
     { n: "They came up out of the dark at the bottom of the flight." },
@@ -475,13 +475,13 @@
     { n: "Ken was holding Koromaru round the neck. Mitsuru was counting again, touching shoulders. Jaehyun had his hand fisted in the back of his father's borrowed coat." },
     { n: "Jaesang had the running shoe in his hand still. He'd held onto it all through the fight. He was standing at the side of the steps, a little below the rest of them, three steps down, holding his wife's running shoe and looking down the flight into the dark." },
     { n: "Somebody was standing at the bottom of it." },
-    { n: "At the foot of the steps, where the red light gave out. A woman. Barefoot on the stone. In a cream cardigan, buttoned to the throat. Her hair in a tortoiseshell clip, coming loose at one side. Her face turned up the steps toward them, toward Jaesang; a face Solar knew better than her own, the face she'd looked up at from a car seat, from a hospital bed with her tonsils out, from the bottom of a staircase on the night of her first formal, *oh, honey, look at you*." },
+    { n: "At the foot of the steps, where the red light gave out. A woman. Barefoot on the stone. In a cream cardigan, buttoned all the way up. Her hair in a tortoiseshell clip, coming loose at one side. Her face turned up the steps toward them, toward Jaesang; a face Solar knew better than her own, the face she'd looked up at from a car seat, from a hospital bed with her tonsils out, from the bottom of a staircase on the night of her first formal, *oh, honey, look at you*." }, // Dec 12 2026 (review)
     { n: "Solji smiled." },
     { n: "Her face did it slowly. As if the face were learning it. The mouth going wide, wider, too wide, the skin at the corners of it pulling, and at the jaw, at the hinge of the jaw on the left side, something loose; a fold, a slip, where the face didn't quite sit on what was under it, the way a mask slips when you smile too hard inside it. Her eyes were Solji's eyes. Inside them, behind them, something else was looking out, enormously fond." },
     { n: "She opened her arms." },
     { n: "*Honey*, she said, in Solji's voice, exactly, the little lift at the end of it. *Oh, honey. There you are. You came all this way. Come here. Come down here. It's only me.*" },
     { n: "Jaesang went down a step." },
-    { s: 'solar', f: 'surprised', t: "Dad! *Dad*, no—" },
+    { s: 'solar', f: 'surprised', t: "Dad! *Dad*, no—", cutin: 'surprised' }, // Dec 12 2026 (Kat): cut-in
     { n: "He went down another. The running shoe fell out of his hand. Mitsuru's rope round his waist had come off in the fight; it was lying on the step behind him in a coil. Jaehyun lunged and caught air. Solar was moving, they were all moving, too slow, up the steps behind him, like running in water; and Jaesang went down a third step with his arms coming up, open, the way they'd come up at the airport at JFK every single time she'd ever come home to him, and the woman at the bottom of the steps opened hers wider, and wider, the arms of the cardigan stretching past where arms should stop—" },
     { n: "—and somebody went past Solar on the steps. Fast. A long coat. From the back of the line, where the slow guy goes." },
     { ifRank: { shinjiro: 8 }, then: [], else: [{ flag: 'eqx-shinji-falls' }] },
@@ -705,7 +705,7 @@
     ], [dating('akihiko', [
       { n: "Akihiko was in the dark gym afterward, running lines. Baseline to baseline. In his festival shirt. When she came in he stopped at the far wall with his hands on his knees and looked at her across the whole length of the empty floor." },
       { s: 'akihiko', f: 'neutral', t: "...I can't stand still today. I keep thinking if I stand still I'll— never mind." },
-      { n: "She walked across the gym to him. He met her halfway. He didn't kiss her. He put his forehead down on her shoulder and stood there, breathing hard, and his hand came up and closed on the back of her blazer, by itself, and he let it, and she let it." }
+      { n: "She walked across the gym to him. He met her halfway. He didn't kiss her. He put his forehead down on her shoulder and stood there, breathing hard, and his hand came up and found the back of her blazer, by itself, and he let it, and she let it." } // Dec 12 2026 (review)
     ], [dating('minji', [
       { n: "Minji was in the dark gym afterward, on the edge of the stage, rewinding. She'd filmed the whole thing from the side of the stage. She held the camera out so Solar could see the screen: the five of them, the bridge part, Yunjin's arm going out to the space." },
       { s: 'minji', f: 'neutral', t: "Watch. On the bridge. Look at the third row." },
@@ -732,7 +732,7 @@
     { place: 'The Well · A Kitchen in Syracuse', time: 'The Red Hour', bg: 'epi-r-sigma-kitchen-night', music: 'eerie' },
     { n: "Inside it was the Sigma Chi kitchen at two in the morning on a Saturday in December, with nobody in it." },
     { n: "Everything else was there. The red solo cups on every surface. The keg in the corner in its bucket of melted ice. A pizza box on the island with three slices left in it, the cheese gone stiff. Somebody's hoodie over a barstool. The speaker on top of the fridge with its little blue light on, playing nothing. A string of Christmas lights round the window, blinking, on, off, on, off. The radiator knocking. Snow on the window." },
-    { n: "It was warm. That was the worst part. It was warm the way that house was warm in winter, too warm, everybody in T-shirts, the windows sweating. After the cold of the Well it hit Solar in the chest like a hand and she wanted to sit down so badly her knees went." },
+    { n: "It was warm. That was the trouble. It was warm the way that house was warm in winter, too warm, everybody in T-shirts, the windows sweating. After the cold of the Well it hit Solar in the chest like a hand and she wanted to sit down so badly her knees went." }, // Dec 12 2026 (review)
     { n: "Minji had her camera up. She lowered it. She stood in the kitchen doorway with her mouth a little open." },
     { s: 'minji', f: 'sad', t: "...It's so quiet. It was never quiet. In two years I never once heard this kitchen quiet." },
     { n: "Akihiko stood with his back against the door frame and didn't come in. He was looking at the hoodie on the barstool. Somebody's. Gray. A size too big for whoever had worn it." },
@@ -741,14 +741,14 @@
     { n: "Haechan's hand was on the back of the stool. Solar watched it. It was the hand with the guitar pick in its pocket, the hand with the straight pink scar across the palm from the rope. It tightened on the back of the stool." },
     { s: 'haechan', f: 'neutral', t: "...Sol." },
     { s: 'solar', f: 'neutral', t: "Yeah." },
-    { s: 'haechan', f: 'neutral', t: "I'm not going to ask you to sit down with me. I want you to know I'm not going to. I want it on the record that I could have and I'm not." },
+    { s: 'haechan', f: 'neutral', t: "I'm not going to ask you to sit down with me. I want you to know I'm not going to. Just so we're clear: I could have, and I'm not." }, // Dec 12 2026 (review)
     { s: 'haechan', f: 'sad', t: "Because I want to. I want to so bad. I want to sit on this stool and you sit on that one and we eat this terrible pizza and nobody ever finds us. That's what I want. I'm saying it out loud. I'm wanting it so loud you can hear it. And I'm not asking." },
     { n: "He took his hand off the stool. One finger at a time, the way Akihiko had taken his off her wrist on the ice in July. He put it in his pocket with the pick." },
     { n: "Behind them, in the door frame, Akihiko breathed out." },
     { n: "The radiator stopped knocking. The Christmas lights stopped blinking, on, and stayed on. The kitchen was a degree colder; Solar felt it on the back of her neck; disappointed, and patient." },
     { n: "And the back door was there. Across the kitchen. The kitchen door to the back porch, the one they'd come in by, except that now there was snow on the other side of its little window, real snow, coming down in the porch light, and the light was on, and through the glass, at the bottom of the porch steps, a path going away across a yard in the snow toward the street, toward the corner where you turned for Walnut Avenue. Home. The long way round." },
     { flag: 'eqx-door-R3' },
-    { n: "Haechan looked away. Out of the window over the sink. Akihiko looked at the floor. Minji lowered her camera and turned it off and put the lens cap on, and held it against her chest." },
+    { n: "Haechan looked away. Out of the window over the sink. Akihiko looked at the floor. Minji turned her camera off and put the lens cap on, and held it against her chest." }, // Dec 12 2026 (review)
     { choose: [
       { t: "(Open the back door. Go out onto the porch.)", tally: { 'doors.R': 1 }, flag: 'eqx-home-R3', then: [
         { n: "She went across the kitchen and opened the door and the cold came in round her like water, real cold, Syracuse cold, the kind that made the inside of your nose hurt, and she stepped out onto the porch in her school shoes into the snow." },
@@ -1086,7 +1086,7 @@
     { n: "Not like ash. Like fruit going over: the faces on the branches going soft all at once, all thousand of them, and dropping, *thud, thud, thud*, like rain on a roof, into the water, and sinking; the roots overhead going limp and hanging, dripping, still; and the trunk, the great upside-down trunk going down into the black, splitting. Down its length. Along a line, straight as a seam, the bark parting, opening a finger's width, then a hand's, then a door's." },
     // Dec 12 2026 (Kat): more gore
     { cg: 'eqx-gore-tree-rain' },
-    { n: "Some of them didn't reach the water. They burst on the roots on the way down, and what came out of them was red and full of teeth, small and white and loose as rice, and it ran down the bark in long strings and fell on the four of them in a warm rain that nobody wiped off until it was over." },
+    { n: "Some of them didn't reach the water. They burst on the roots on the way down, and what came out of them was red and full of teeth, small and white and loose as rice, and it ran down the bark in long strings and fell on all of them in a warm rain that nobody wiped off until it was over." }, // Dec 12 2026 (review)
     { cg: null },
     { n: "The viola stopped. Hanne was sitting on the root with the instrument in her lap and her head down. When Solar looked again she was gone, and the root was empty, and there were three long blue threads caught on the bark." },
     { n: "Inside the split in the trunk, in the hollow of the Tree, the mothers." },
@@ -1138,7 +1138,7 @@
     ] },
     { ifFlag: 'eqx-bt-umbrella-kept', then: [{ n: "Jungwon, behind him on the line, let go of it with one hand and took something out of his coat pocket and put it down on the canvas by her hand without a word. A navy folding umbrella, in its sleeve, the strap done up. Mrs. Kim looked at it, and at him, and her cracked mouth did something that was nearly the start of telling him off." }] },
     { ifFlag: 'eqx-bt-umbrella-told', then: [{ n: "The navy umbrella from Shiohama was in his coat. It had been in his coat for five weeks. He didn't take it out. He only put his hand flat over the pocket, the way you'd check a ticket, and kept it there." }] },
-    { n: "He laughed. He put his face down on her shoulder and laughed into it until it wasn't laughing, and she put one hand up, slowly, shaking, and held the back of his head." },
+    { n: "Mr. Kim laughed. He put his face down on her shoulder and laughed into it until it wasn't laughing, and she put one hand up, slowly, shaking, and held the back of his head." }, // Dec 12 2026 (review)
     { n: "Then Taejoon. Miseon's stretcher. He knelt by it. He didn't touch her. He looked at her, at her hair loose over the canvas, which he'd seen, Solar thought, perhaps twice in thirty years; and she looked up at him; and they looked at each other for a long time, and said nothing, very loudly, the both of them." },
     { n: "Then he took off his borrowed coat and put it over her. Carefully. Tucking it at the sides. And she closed her eyes." },
     { n: "Jaesang knelt by Solji's stretcher. She was lying on her front, on her stomach, her cheek on the canvas, her face turned toward him. He put his hand out to her back. To touch it. The way he touched her back in doorways, at parties, a hand at the small of it, steering." },
@@ -1191,7 +1191,7 @@
       { n: "On the fifth day, because she couldn't not, she tried the other thing. She leaned in by Solji's bed when nobody was watching and said it very low, the way you'd test a stair in the dark: *Lambchop.*" },
       { s: 'solji-runners', f: 'neutral', t: "...One eye. He went to Fifth Avenue in the suitcase. Honey. Are you checking me?" },
       { n: "Solar didn't answer. She went down the row. *The rabbit on the moon,* to Miseon, who turned her head on the pillow and looked at her for a long time and lifted two fingers off the sheet, pounding rice. *Ketchup,* to Mrs. Kim, who said *on the fried egg, every morning, since you were seven* before she'd finished the word." },
-      { n: "Three passwords. All three still there. The story had been taken out of them and the passwords hadn't, and she sat on the end of Mrs. Kim's bed with that for a long time and couldn't decide if it was a mercy or a warning." }
+      { n: "Three passwords. All three still there. The story had been taken out of them and the passwords hadn't, and she sat on the end of Mrs. Kim's bed with that and couldn't decide if it was a mercy or a warning." } // Dec 12 2026 (review)
     ] },
     { flag: 'eqx-mothers-back' }
   ] },
@@ -1210,7 +1210,7 @@
       { s: 'elizabeth', f: 'sad', t: "And I felt a page close. On the night. Her page. The girl who didn't need to breathe. It closed very quietly. Somewhere, she's turning the next one without you." }
     ] },
     { ifFlag: 'dead.shinjiro', then: [
-      { s: 'elizabeth', f: 'sad', t: "As I felt his. In October. On the stairs. I didn't tell you then. I didn't know how. I still don't." }
+      { s: 'elizabeth', f: 'sad', t: "I felt his page close. In October. On the stairs. I didn't tell you then. I didn't know how. I still don't." } // Dec 12 2026 (review)
     ] },
     { n: "She took her hands off the door. Slowly. One, then the other. The door didn't move. The gold line under it went on burning. She turned round, and her face was a face Solar had never seen on her. Not delighted. Not curious. Tired, and guilty, and very young." },
     { s: 'elizabeth', f: 'sad', t: "I have to tell you something. I should have told you in April. I should have told you in March of last year, the night you went home through my doors. I'm going to tell you now, and then you may decide what you think of me. That will be yours." },
@@ -1249,7 +1249,7 @@
     { s: 'elizabeth', f: 'neutral', t: "...Perhaps. Perhaps for one night." },
     { n: "She looked at Solar." },
     { s: 'elizabeth', f: 'happy', t: "You're having a party. Aren't you. Your Junpei told me. On the twenty-first. To forget the year. I heard him tell the boy in the ramen shop. He was very loud about it." },
-    { s: 'solar', f: 'neutral', t: "...It's not much of a party. It's the lounge and Junpei's banner." },
+    { s: 'solar', f: 'neutral', t: "...It's not much of a party. It's the lounge and whatever Junpei's planning." }, // Dec 12 2026 (review)
     { s: 'elizabeth', f: 'happy', t: "I've never been to one. A party to forget a year. What a thing. What a human thing, to throw a party for forgetting." },
     { n: "She looked so hopeful. Solar had seen her look a lot of things and never that." },
     { choose: [
@@ -1397,7 +1397,7 @@
       { t: "We'll come. Of course we'll come. I'll tell everyone.", tally: { cakes: 1, 'asks.solar.christmas': 'yes' }, flag: 'eqx-xmas-oka', then: [
         { n: "It came out of her mouth in the Foundation-dinner voice. Warm. Pleasant. Agreeable. The voice that had said yes to every man who'd asked her to dance at every benefit on the Upper East Side since she was fourteen. She heard it come out and couldn't stop it." },
         { s: 'mrsoka', f: 'happy', t: "Oh, good girl. Good girl. I knew you would. I'll set every place." },
-        { n: "The line went dead. Solar stood in the hall with the receiver in her hand and the dial tone in her ear, and something in her chest felt warm and full and terribly satisfied, the way it had in the lounge in October; and under it, very small, the taste of sugar." }
+        { n: "The line went dead. Solar stood in the hall with the receiver in her hand and the dial tone in her ear, and something in her chest felt warm and full and terribly satisfied, like a stomach after a meal; and under it, very small, the taste of sugar." } // Dec 12 2026 (review)
       ] },
       { t: "We're having Christmas here. Thank you. No.", tally: { 'asks.solar.christmas': 'no' }, then: [
         { n: "There was a silence on the line. Long. And something in it that Solar felt rather than heard; a degree of cold coming down the wire, the way the kitchen had gone a degree colder in April." },
@@ -1441,21 +1441,21 @@
     { n: "He said it to the town. Not to her. Very lightly. The way you'd ask what time it was." },
     { s: 'haechan', f: 'neutral', t: "Because I've lost track. Genuinely. I've been two people all year in one dorm and I've been the guy who climbed down and the guy who doesn't ask and the guy who sits on a stair with your dad. And I've kept every receipt. And I still don't know. In one of my lives we were a thing everybody talked about and in the other one we were a thing nobody was allowed to talk about, and here— here nobody talks about it at all. Here it's just us. And I don't know what it is." },
     { ifFlag: 'dead.shinjiro', then: [{ s: 'haechan', f: 'sad', t: "Somebody died on the stairs for your dad." }], else: [{ s: 'haechan', f: 'sad', t: "Somebody nearly died on the stairs for your dad. He's got three stripes down his chest for it." }] },
-    { s: 'haechan', f: 'sad', t: "Somebody's hanging in a tree. Your moms have stitches. And I'm sitting on a roof wanting to know what we are. That's insane. I know that's insane." },
+    { s: 'haechan', f: 'sad', t: "Somebody got hung up in a tree. Your moms have seams down their backs. And I'm sitting on a roof wanting to know what we are. That's insane. I know that's insane." }, // Dec 12 2026 (review)
     { s: 'haechan', f: 'neutral', t: "I still want to know." },
     dating('haechan', [
       { n: "She looked at him. At the side of his face in the snow. At the scar across his palm round the can, the straight pink line from the rope. At the receipts she knew were in his room on the corkboard, one for every night since April, the wall of them." },
       { n: "She took the can out of his hand. Put it down on the bench with hers. And took his face in her two cold hands and turned it toward her, and kissed him, in the snow, on the roof, slowly; not the way you kiss someone to answer a question; the way you kiss someone because the question was the most beautiful thing anyone had said to you all year." },
       { n: "When she pulled back he was looking at her with his eyes wide and dark and the snow on his eyelashes." },
       { s: 'solar', f: 'flustered', t: "...That's what we are." },
-      { s: 'haechan', f: 'flustered', t: "...That's not an answer. That's a— that's a really good non-answer. That's the best non-answer I've ever gotten." },
+      { s: 'haechan', f: 'flustered', t: "...That's not an answer. That's a— that's a really good non-answer. That's the best non-answer I've ever gotten.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
       { s: 'solar', f: 'happy', t: "It's an answer. You just don't have a word for it." },
       { s: 'haechan', f: 'neutral', t: "...Yeah. No. I don't." },
       { n: "He put his forehead against hers. The snow came down on both of them." },
       // Nov 27 2026 (sweep): remembered
       { ifFlag: 'eqx-bt-roof-kiss', then: [
         { s: 'haechan', f: 'neutral', t: "...I said every world. In November. The night before the Tree. I told you not to forget it." },
-        { s: 'haechan', f: 'neutral', t: "Nothing down there said anything else in my voice. I checked. I'm saying it again anyway, so it's on the record twice." }
+        { s: 'haechan', f: 'neutral', t: "Nothing down there said anything else in my voice. I checked. I'm saying it again anyway, so you've heard it twice." } // Dec 12 2026 (review)
       ] },
       { s: 'haechan', f: 'sad', t: "I want you to stay. I'm saying it out loud. I want it so loud I'm scared you can hear it. I want you here, with me, on this roof, every night, forever, and I'm never going to ask you for it. Not once. Because if I ask you and you say yes, I'll never know if it was you." },
       { s: 'haechan', f: 'neutral', t: "So that's what we are. We're a guy who wants it and doesn't ask. And a girl who decides. Whatever you decide. That's what we are." }
@@ -1546,7 +1546,7 @@
     { n: "It would have caught him across the face. Solar saw that afterwards, every time she shut her eyes: the points coming round, unhurried, at exactly the height of a small dog's head. It didn't, because Ken was already on the step. He'd come down the stairs three at a time without anyone hearing him, and he caught Koromaru round the middle in midair, and the two of them went sideways off the step into the snow together, and the hand went through the place where the dog's head had been and into the doorframe instead." },
     { n: "Four long grooves opened in the old wood, from the height of Solar's shoulder to the height of her knee. Clean and pale and deep enough to lay a finger in. The sound it made was a sound wood shouldn't make, slow, like something being unzipped." },
     { s: 'mrsoka', f: 'sad', t: "...Naughty dog. Dogs never like me. I did tell you." },
-    { n: "She looked down at them, the boy and the dog tangled in the snow at the bottom of the steps, Ken's arms locked round Koromaru's chest and Koromaru still straining forward against them without a sound, his lips back off his teeth, with a face full of real regret. Then back up at Solar. And smiled, and the fold at the jaw slipped." },
+    { n: "She looked down at them with a face full of real regret, the boy and the dog tangled in the snow at the bottom of the steps, Ken's arms locked round Koromaru's chest and Koromaru still straining forward against them without a sound, his lips back off his teeth. Then back up at Solar. And smiled, and the fold at the jaw slipped." }, // Dec 12 2026 (review)
     { s: 'mrsoka', f: 'happy', t: "Never mind. I'll wait for you at the bottom. Take your time, child. I've waited so long already. I can wait a little longer." },
     { n: "She turned round. She went down the steps, past the dog, unhurried, in her gray kimono, with her terrible hands folded at her waist again, and walked away down the hill toward the river in the light of the red moon, small, kind, and somewhere in the dark she started to hum." },
     // CG: eqx-red-moon-door — seen from inside a dark front hall past a girl's shoulder, an open front door onto snowy steps and a street at dusk under a huge copper-red eclipsed moon, a small figure in a gray kimono standing on the top step with its hands folded at its waist.

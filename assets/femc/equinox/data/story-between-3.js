@@ -635,7 +635,7 @@
     { dark: false },
     { n: "At one the hour ended. The red went off the sky like a cloth pulled off a table. The coffin in Akihiko's arms went soft and warm and was suddenly, ridiculously, a middle-aged man in a security guard's jacket, with a thermos in one hand, being held round the middle by a very large young man in a tracksuit." },
     { n: "The guard looked at Akihiko. Akihiko looked at the guard." },
-    { s: 'akihiko', f: 'flustered', t: "...You fainted. You were... you fainted. I was passing. Running. I'm a runner." },
+    { s: 'akihiko', f: 'flustered', t: "...You fainted. You were... you fainted. I was passing. Running. I'm a runner.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
     { n: "The guard said *oh*. Then he said *thank you*, and *how embarrassing*, and *I've not been sleeping*, and Akihiko let go of him one arm at a time, and he sat down on his chair, which was in the wrong place, and looked at it, and at the thermos, and drank from it, and didn't ask anything else, because nobody ever did." },
     { n: "Walking home, nobody talked for a long time. Ken had Koromaru on a short lead and the dog walked pressed against his leg the whole way, and every few minutes he looked back over his shoulder, south, at the island." },
     { s: 'haechan', f: 'neutral', t: "They all want to look down. Everybody in the whole town. Even asleep." },
