@@ -410,8 +410,12 @@
   }
 
   /* ── Drawing: parcels, covers, spines, the page ── */
-  const cover = (b, cls = '') => `<span class="wb-cover ${cls}" style="--bc:${b.bc};--bt:${b.bt}"><b>${esc(b.name)}</b><small>${esc(b.au)}</small></span>`;
-  const paper = b => `<span class="wb-paper${b.echo ? ' echo' : ''}" style="--str:var(--wb-str-${b.rar})"><i class="wb-str-h"></i><i class="wb-str-v"></i>${b.w.map(t => `<span>${esc(t)}</span>`).join('')}<em>¥${RARITY[b.rar].price}</em></span>`;
+  // Dec 13 2026 (wiring): Kat's cover art (art batch 247) when its picture has loaded (art.covers[id], filled by loadArt);
+  // otherwise the drawn CSS cover as before. The title and author stay in the markup (hidden under the art) for screen readers.
+  const cover = (b, cls = '') => { const a = window.FEMC_EQX_WRAPPED.art.covers[b.id];
+    return `<span class="wb-cover ${cls}${a ? ' art' : ''}" style="--bc:${b.bc};--bt:${b.bt}${a ? `;background-image:url('${a}')` : ''}"><b>${esc(b.name)}</b><small>${esc(b.au)}</small></span>`; };
+  // Dec 13 2026 (wiring): wb-r-<rarity> picks the parcel picture (html.wb-art-parcel, wrapped-books.css); the echo is a twine one.
+  const paper = b => `<span class="wb-paper wb-r-${b.echo ? 'c' : b.rar}${b.echo ? ' echo' : ''}" style="--str:var(--wb-str-${b.rar})"><i class="wb-str-h"></i><i class="wb-str-v"></i>${b.w.map(t => `<span>${esc(t)}</span>`).join('')}<em>¥${RARITY[b.rar].price}</em></span>`;
   function noteHtml(n, fresh, i) {
     const hand = n[0];
     return `<div class="wb-mg wb-h-${hand}${fresh ? ' new' : ''}" style="--r:${(i % 3) - 1}.${(i * 7) % 9}deg">${esc(n[1])}</div>`;
@@ -540,14 +544,38 @@
   }
 
   /* ── Install ── */
+  /* Dec 13 2026 (wiring): Kat's wrapped-book art (EQUINOX-ART-TODO 51, art batch 247; tools/equinox-art-247.py). Its list,
+     art/books/index.js (EQX_BOOKS_ART), is loaded here (no tag on the page). Each picture is preloaded; only one that loads is
+     used: a cover goes into art.covers (cover() draws it), the parcels / page / bookcase each switch on an html class
+     (wb-art-parcel, wb-art-page, wb-art-case) that wrapped-books.css reads. Anything missing keeps the drawn CSS version.
+     covers-2 (books 13-24) and wb-harbour aren't cut yet (Kat's Photoshop fixes), so those stay drawn. */
+  const ART_DIR = 'assets/femc/equinox/art/books/';
+  function loadArt() {
+    if (loadArt.done) return; loadArt.done = true;
+    const use = A => {
+      if (!A) return;
+      const q = `?v=${A.v || 1}`, root = document.documentElement;
+      const pre = (src, ok) => { const im = new Image(); im.onload = ok; im.src = src; };
+      (A.covers || []).forEach(id => { if (BOOK[id]) pre(ART_DIR + id + '.webp' + q, () => { window.FEMC_EQX_WRAPPED.art.covers[id] = ART_DIR + id + '.webp' + q; }); });
+      const parcels = A.parcels || []; let n = 0;
+      parcels.forEach(k => pre(ART_DIR + 'parcel-' + k + '.webp' + q, () => { if (++n === parcels.length) root.classList.add('wb-art-parcel'); }));
+      if (A.page) pre(ART_DIR + 'page.webp' + q, () => root.classList.add('wb-art-page'));
+      if (A.bookcase) pre(ART_DIR + 'bookcase.webp' + q, () => root.classList.add('wb-art-case'));
+    };
+    if (window.EQX_BOOKS_ART) return use(window.EQX_BOOKS_ART);
+    const sc = document.createElement('script'); sc.src = ART_DIR + 'index.js?v=247'; sc.onload = () => use(window.EQX_BOOKS_ART);
+    document.head.appendChild(sc);
+  }
+
   function install() {
     const g = G(), SC = window.FemcScene;
     if (!g || !SC || !g.readTonight) return false;
     if (g.readTonight.__wb) return true;
     if (!document.querySelector('link[data-eqx-wb]')) {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/femc/equinox/wrapped-books.css?v=1'; l.dataset.eqxWb = '1';
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/femc/equinox/wrapped-books.css?v=2'; l.dataset.eqxWb = '1';
       document.head.appendChild(l);
     }
+    loadArt(); // Dec 13 2026 (wiring)
     ensureBooks();
     g.onChange(kind => { if (kind !== 'toast') ensureBooks(); });
     const origRead = g.readTonight;

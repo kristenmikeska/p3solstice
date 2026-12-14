@@ -110,6 +110,12 @@ html.bt-calm .bt-walk .wk-stage::after, html.bt-perf .bt-walk .wk-stage::after {
 @media (pointer: coarse), (max-width: 760px), (max-aspect-ratio: 11/10) {
   .bt-walk .wk-pad { position: static; order: -1; align-self: center; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 48px); }
 }
+/* hiding (Dec 13 2026, walk.js "Hiding"): a held HIDE button on the stage, phones / coarse pointers only, shown by cover */
+.bt-walk .wk-hidebtn { display: none; position: absolute; right: 3%; bottom: 7%; z-index: 4; width: 78px; height: 54px; padding: 0; background: rgba(18, 4, 6, .86); border: 2px solid #5a0c12; color: var(--wbone); font: 900 15px/1 var(--cond); letter-spacing: .1em; touch-action: none; }
+.bt-walk .wk-hidebtn.on { background: var(--wblood); border-color: var(--wr); color: var(--wash); }
+@media (pointer: coarse), (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .bt-walk .wk-hidebtn.near { display: grid; place-items: center; }
+}
 
 /* the screen pieces (art batch 199, Nov 28 2026; EQUINOX-ART-WIRING 38UI1-5): the meter's frame (the fill sits in the frame's
    hole: 14.6% to 96.5% across, 33% to 75% down, measured on ui-dread), the stage marks, the phone in the corner (its battery

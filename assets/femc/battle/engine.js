@@ -673,6 +673,12 @@ window.FemcBattleEngine = (() => {
        hook below needs it. Unset (Solstice, practice, the balance sim): thr() is null and nothing changes. */
     let thr0;
     const thr = () => (thr0 !== undefined ? thr0 : (thr0 = (D.battleThreads && typeof D.battleThreads.attach === 'function' && D.battleThreads.attach(S, { party, alive, leader, helpless, assistHit, R })) || null));
+    /* Boss second forms (Persona 3: Equinox, Dec 13 2026): D.eqxForms, from equinox/battle/phase.js, changes a monthly boss once its
+       phase cut-scene lands (unit `eqxForm`). attach(S, api) → { move, special, hook } or null, asked once, the first time a unit
+       with eqxForm needs it. Unset (Solstice, practice, the balance sims): no unit has eqxForm and nothing below changes. */
+    let eqx0;
+    const eqx = () => (eqx0 !== undefined ? eqx0 : (eqx0 = (D.eqxForms && typeof D.eqxForms.attach === 'function' && D.eqxForms.attach(S, {
+      U, party, foes, alive, leader, R, pick, skillOf, learn, forget, inflict, cure, heal, kill, check, useSkill, makeEnemy, ailImmune })) || null));
     const BRu = D.buffRules, CAP = BRu.cap;
     const lvl3 = v => Math.min(CAP, Math.abs(v));
     const atkM = v => (v >= 0 ? BRu.atk[lvl3(v)] : BRu.atkDown[lvl3(v)]);
@@ -1212,7 +1218,9 @@ window.FemcBattleEngine = (() => {
         turn(u) { if (!alive(foes()).some(f => f.effigy)) u.effT = (u.effT || 0) + 1; else u.effT = 0; }
       }
     };
-    const G = (u, hook) => u.gimmick && GIMMICKS[u.gimmick] && GIMMICKS[u.gimmick][hook];
+    const G0 = (u, hook) => u.gimmick && GIMMICKS[u.gimmick] && GIMMICKS[u.gimmick][hook];
+    // Equinox boss forms (eqx() above): a boss in its second form takes the form's hook, which runs the gimmick's own too.
+    const G = (u, hook) => (u.eqxForm && eqx() && eqx().hook(u, hook, G0(u, hook))) || G0(u, hook);
     // setup.protect: story fights Solar can't lose (her HP stops at 1).
     function guarded(u) { return !!setup.protect && u.side === 'party' && u === leader(); }
     function summonAdds(u, ev) {
@@ -1348,6 +1356,7 @@ window.FemcBattleEngine = (() => {
         if (!src.assistOf) afterPartyHit(src, tgt, sk, ev, { aff, crit, killed, downed, amount });
       } else if (tgt.side === 'party' && amount > 0) { gain(tgt, 'hurt', ev); afterFoeHit(src, tgt, sk, ev, { aff, crit, killed, downed, amount }); }
       if (downed) { const h = G(tgt, 'downed'); if (h) h(tgt, ev); }
+      if (tgt.eqxForm && src.side === 'party') { const h = G(tgt, 'hit'); if (h) h(tgt, ev, { src, sk, aff, amount, crit, killed, downed }); } // Equinox boss forms
       if (shatter && !killed) { tgt.ail = null; ev.push({ t: 'ailEnd', tgt: tgt.id, id: 'freeze', shatter: true }); }
       // Shocked: touching it with a physical attack may shock the attacker.
       if (!killed && PHYS.has(sk.el) && tgt.ail && tgt.ail.id === 'shock' && !src.ail && !src.dead && !ailImmune(src, 'shock') && R() < 0.4) {
@@ -2419,8 +2428,15 @@ window.FemcBattleEngine = (() => {
       if (!u || u.dead || S.outcome) return ev;
       S.oneMore = false;
       const gimmicky = !!u.gimmick || u.reaper;
-      const move = (!gimmicky && ailMove(u)) || (AI[u.ai] || AI.random)(u);
+      // Equinox boss forms: a second form may pick its own move; `eqx: true` moves are the form's own (it plays them and the turn ends).
+      const move = (u.eqxForm && eqx() && eqx().move(u, ev)) || (!gimmicky && ailMove(u)) || (AI[u.ai] || AI.random)(u);
       if (CLK && CLK.spend) CLK.spend(u, { type: 'enemy', skill: move.skill }, S);
+      if (move.eqx) {
+        const downs = eqx().special(u, move, ev) || 0; afterAction(u, downs, ev);
+        const acts = u.acts || D.enemies[u.kind].acts || 1;
+        if (++u.acted < acts && !S.outcome && !u.dead && !S.oneMore && !u.down) S.oneMore = true;
+        return ev;
+      }
       const sk = skillOf(move.skill);
       if (sk.type === 'special') {
         ev.push({ t: 'use', src: u.id, skill: move.skill, name: sk.name, el: 'none', tgts: [] });

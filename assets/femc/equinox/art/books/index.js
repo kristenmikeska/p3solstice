@@ -1,0 +1,3 @@
+/* Wrapped-book art (EQUINOX-ART-TODO 51; written by tools/equinox-art-247.py, Dec 13 2026). wrapped-books.js reads it;
+   anything not listed (or failing to load) keeps its drawn CSS stand-in. */
+window.EQX_BOOKS_ART = {"v": 247, "covers": ["wb-bread", "wb-detective", "wb-letters", "wb-paths", "wb-nightgarden", "wb-radio", "wb-cats", "wb-ward", "wb-rain", "wb-wrap", "wb-ferry", "wb-umbrella", "wb-allotment", "wb-fourteen", "wb-boxing", "wb-seaglass", "wb-thread", "wb-konbini", "wb-sideb", "wb-echo-syracuse", "wb-echo-incheon", "wb-echo-seoul"], "parcels": ["c", "u", "r"], "page": true, "bookcase": true};

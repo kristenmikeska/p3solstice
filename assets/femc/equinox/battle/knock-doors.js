@@ -39,6 +39,15 @@
 
   const OP = 'eqx-knock';
   const ART = 'assets/femc/battle/art/shadows/';
+  // Dec 13 2026 (wiring): Kat's doors, hand and the Knock in the doorway (EQUINOX-ART-TODO 53A-C, art batch 247;
+  // tools/equinox-art-247.py → assets/femc/equinox/art/knock/). Preloaded here; a piece is used only once it has loaded (classes
+  // kd-art-doors / kd-art-hand on the overlay, the figure swapped into .behind), so a missing file keeps the drawn CSS version.
+  const KART = 'assets/femc/equinox/art/knock/', KV = '?v=247';
+  const kart = { doors: false, hand: false, fig: false };
+  (function preload() {
+    const pre = (srcs, key) => { let n = 0; srcs.forEach(s => { const im = new Image(); im.onload = () => { if (++n === srcs.length) { kart[key] = true; if (kart.on) kart.on(); } }; im.src = KART + s + KV; }); };
+    pre(['door-shut.webp', 'door-open.webp'], 'doors'); pre(['hand.webp'], 'hand'); pre(['in-door.webp'], 'fig');
+  })();
   const DIFF = { story: { dmg: 0.08, aid: 0, pace: 1.15 }, normal: { dmg: 0.15, aid: 1, pace: 1 }, hard: { dmg: 0.19, aid: 1, pace: 0.9 },
     expert: { dmg: 0.22, aid: 2, pace: 0.82 }, merciless: { dmg: 0.25, aid: 2, pace: 0.75 } };
   const played = new Set(); // ops whose doors ran in this page (a retry offers the skip)
@@ -108,7 +117,7 @@
     ov.className = 'eqx-kd' + (still() ? ' still' : '');
     ov.innerHTML = `<div class="kd-doors" role="group" aria-label="Three doors">${[0, 1, 2].map(i => `<button type="button" class="kd-door" data-d="${i}" aria-label="Door ${i + 1}" disabled>
         <i class="jamb"></i><span class="behind"><img src="${ART}eqx-boss-knock.webp" alt="" draggable="false"></span><i class="hand"></i>
-        <span class="leaf"><i class="knob"></i></span><i class="ring"></i><i class="under"></i><span class="tally" aria-hidden="true"></span></button>`).join('')}</div>`;
+        <span class="leaf"><i class="knob"></i></span><i class="kd-pic shut"></i><i class="kd-pic open"></i><i class="ring"></i><i class="under"></i><span class="tally" aria-hidden="true"></span></button>`).join('')}</div>`;
     const top = document.createElement('div');
     top.className = 'eqx-kd-top';
     top.innerHTML = `<div class="kd-boss"><b>The Knock</b><small>Behind the doors</small><span class="kd-pips"><i></i><i></i><i></i></span></div>
@@ -118,6 +127,12 @@
     const red = document.createElement('i'); red.className = 'eqx-kd-red';
     root.appendChild(ov); root.appendChild(top); root.appendChild(big); root.appendChild(red);
     const doors = [...ov.querySelectorAll('.kd-door')], again = top.querySelector('.kd-again');
+    // Dec 13 2026 (wiring): switch Kat's art on as each piece is ready (now, or when its preload finishes mid-phase).
+    const artOn = () => {
+      ov.classList.toggle('kd-art-doors', kart.doors); ov.classList.toggle('kd-art-hand', kart.hand);
+      if (kart.fig) ov.querySelectorAll('.behind img').forEach(im => { if (!im.classList.contains('fig')) { im.src = KART + 'in-door.webp' + KV; im.classList.add('fig'); } });
+    };
+    kart.on = artOn; artOn();
     // The doors fill the space between the top strip and the party cards (the field itself can be very short on small windows).
     const layout = () => {
       const R = root.getBoundingClientRect(), f = field.getBoundingClientRect(), t = top.getBoundingClientRect(), p = BT.party.getBoundingClientRect();
@@ -308,7 +323,7 @@
         await later(1200);
       }
     } finally {
-      clearInterval(tick); gen++; W.removeEventListener('resize', layout);
+      clearInterval(tick); gen++; W.removeEventListener('resize', layout); kart.on = null; // Dec 13 2026 (wiring)
       api.setCtl(null);
       root.classList.add('eqx-kd-out');
       await new Promise(r => setTimeout(r, still() ? 0 : 450));

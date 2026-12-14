@@ -11,6 +11,10 @@ Kat's sources are ONLY read (never moved, renamed or rewritten): the loose eq-*.
   python3 tools/equinox-walk.py walk --kinds turn,startle,phone [ID ...]   only these kinds (art batch 207, Nov 29): every other
                                                 kind of each id keeps its index entry and files exactly; the scale comes from the
                                                 index's walk `fig` (so the walk's own source isn't needed: Kat files sheets away)
+  python3 tools/equinox-walk.py walk --kinds hide [ID ...]   the party's hiding sheets (eq-hide-<id>.png, EQUINOX-ART-TODO 76;
+                                                Dec 13 2026): 0 pressed to a wall, 1 holding breath, 2 crouched behind cover,
+                                                3 crouched holding breath, 4 peeking, 5 easing out; scaled on 0, 1, 5
+                                                (Koromaru on 5); walk.js "Hiding" plays them
   python3 tools/equinox-walk.py waydown [N ...] Lights Out's way down per block (eq-waydown-<n>.png, 47W) -> well-layers/
                                                 eq-well-<n>-waydown.webp (q92 alpha, trimmed) + `waydown` in the layers index
   add  --preview DIR                            also write contact sheets (frames over a red ground line) into DIR
@@ -18,7 +22,7 @@ Kat's sources are ONLY read (never moved, renamed or rewritten): the loose eq-*.
 
 SPRITES -> assets/femc/equinox/art/walk/<id>-<kind>-<n>.webp (WebP q90, alpha) + walk/index.js (window.EQX_WALK_INDEX)
   Sources: eq-<sheet>-<id>.png, a transparent 3 x 2 sheet (cell 0-5, reading order), sheet = walk idle jump run ladder stairs
-  drop sneak hurt scared act light signal turn startle phone (ladder -> kind `climb`; art batch 207: turn = the whole-body turn
+  drop sneak hurt scared act light signal turn startle phone hide (ladder -> kind `climb`; art batch 207: turn = the whole-body turn
   right -> left (47T), startle (47S), phone = holding up a phone light (47P; Solar's own phone sheet is `light`)); the follower eq-dread-<kind>.png (walk close reach vanish
   appear peek; `close` is one frame); Shadows eq-wander-<slug>.png -> id wander-<slug>, kind wander. A FRAME LIST instead of a
   sheet: eq-<sheet>-<id>-1.png ... -N.png, one frame per file in that order (Jungwon's walk, 9 frames, Nov 24).
@@ -64,13 +68,17 @@ LAY = ROOT / 'assets/femc/equinox/art/well-layers'
 
 SHEETS = {'walk': 'walk', 'idle': 'idle', 'jump': 'jump', 'run': 'run', 'ladder': 'climb', 'stairs': 'stairs', 'drop': 'drop',
           'sneak': 'sneak', 'hurt': 'hurt', 'scared': 'scared', 'act': 'act', 'light': 'light', 'signal': 'signal',
-          'turn': 'turn', 'startle': 'startle', 'phone': 'phone'}
+          'turn': 'turn', 'startle': 'startle', 'phone': 'phone', 'hide': 'hide'}
 DREAD = ['walk', 'close', 'reach', 'vanish', 'appear', 'peek']
 KIND_ORDER = ['walk', 'idle', 'jump', 'run', 'climb', 'stairs', 'drop', 'sneak', 'hurt', 'scared', 'act', 'light', 'signal',
-              'turn', 'startle', 'phone', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
+              'turn', 'startle', 'phone', 'hide', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
 STAND = {'idle': [0, 1], 'scared': [0, 5], 'act': [3, 4, 5], 'light': [0, 1, 2], 'signal': [0, 1, 2, 3, 4, 5], 'hurt': [5],
          'drop': [5], 'stairs': [0, 1, 2, 3, 4, 5], 'climb': [0, 1, 2, 3, 4, 5],
-         'turn': [0, 1, 2, 3, 4], 'startle': [0, 5], 'phone': [0, 1, 2, 3]}   # frames standing up (for the scale)
+         'turn': [0, 1, 2, 3, 4], 'startle': [0, 5], 'phone': [0, 1, 2, 3],
+         'hide': [0, 1, 5]}   # frames standing up (for the scale)
+# per (id, kind) where a sheet's standing frames differ from the kind's (Dec 13: Koromaru's hiding sheet has him low until
+# cell 5, where he's up on all fours again, as in his walk)
+STAND_ID = {('koromaru', 'hide'): [5]}
 AIR = {'jump': [2, 3, 4], 'run': [2, 5], 'drop': [1, 2]}                          # frames drawn with the feet off the ground
 HIPS = {'stairs', 'climb'}                                                         # aligned on the hips, not the feet
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
@@ -265,7 +273,7 @@ def scale_to_walk(who, kind, frames, ref, g):
     """this sheet's scale so it matches the walk (which is drawn at g)"""
     if (who, kind) in SCALE_FIX: return SCALE_FIX[(who, kind)] * g, 'fix'
     ms = [m for *_, m in frames]
-    st = [ms[i]['ht'] for i in STAND.get(kind, []) if i < len(ms) and ms[i]]
+    st = [ms[i]['ht'] for i in STAND_ID.get((who, kind), STAND.get(kind, [])) if i < len(ms) and ms[i]]
     if st: return g * ref['ht'] / float(np.max(st) if kind in ('stairs', 'climb') else np.median(st)), 'stand'
     return g * (ref['area'] / float(np.median([m['area'] for m in ms if m]))) ** 0.5, 'area'
 

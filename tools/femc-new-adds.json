@@ -76180,6 +76180,173 @@
         "assets/femc/cg/eqx-trip-onsen-pingpong.webp"
       ],
       "placement": "onsen.js pong: the CG after the table-tennis match (T.cgLine; the drawn table stays for the game)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-wb-covers-1.png",
+      "size": 2405124,
+      "sha256": "560a58f5206f55d9197bb671f18b0d70762774a71e0a63924093de0cd2f13aca",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/books",
+      "outputs": [
+        "assets/femc/equinox/art/books/wb-bread.webp",
+        "assets/femc/equinox/art/books/wb-detective.webp",
+        "assets/femc/equinox/art/books/wb-letters.webp",
+        "assets/femc/equinox/art/books/wb-paths.webp",
+        "assets/femc/equinox/art/books/wb-nightgarden.webp",
+        "assets/femc/equinox/art/books/wb-radio.webp",
+        "assets/femc/equinox/art/books/wb-cats.webp",
+        "assets/femc/equinox/art/books/wb-ward.webp",
+        "assets/femc/equinox/art/books/wb-rain.webp",
+        "assets/femc/equinox/art/books/wb-wrap.webp",
+        "assets/femc/equinox/art/books/wb-ferry.webp"
+      ],
+      "placement": "wrapped-books.js cover(): the parcel grid, the side panel, the shelf detail and the margin card"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-wb-covers-3.png",
+      "size": 2464619,
+      "sha256": "3a57422d99f94817f9ca8cb6c57b60e0fc7edcf187e8dc8841cfb4a4f6d3a16a",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/books",
+      "outputs": [
+        "assets/femc/equinox/art/books/wb-umbrella.webp",
+        "assets/femc/equinox/art/books/wb-allotment.webp",
+        "assets/femc/equinox/art/books/wb-fourteen.webp",
+        "assets/femc/equinox/art/books/wb-boxing.webp",
+        "assets/femc/equinox/art/books/wb-seaglass.webp",
+        "assets/femc/equinox/art/books/wb-thread.webp",
+        "assets/femc/equinox/art/books/wb-konbini.webp",
+        "assets/femc/equinox/art/books/wb-sideb.webp",
+        "assets/femc/equinox/art/books/wb-echo-syracuse.webp",
+        "assets/femc/equinox/art/books/wb-echo-incheon.webp",
+        "assets/femc/equinox/art/books/wb-echo-seoul.webp"
+      ],
+      "placement": "wrapped-books.js cover(): the parcel grid, the side panel, the shelf detail and the margin card"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-wb-shelf.png",
+      "size": 1591173,
+      "sha256": "82f303116d0263a6b7232719be280e8171f3f05a432718f315e7825b0a26022e",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/books",
+      "outputs": [
+        "assets/femc/equinox/art/books/parcel-c.webp",
+        "assets/femc/equinox/art/books/parcel-u.webp",
+        "assets/femc/equinox/art/books/parcel-r.webp"
+      ],
+      "placement": "wrapped-books.js parcels (.wb-paper art; the words and string colour stay drawn)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-wb-page.png",
+      "size": 2148491,
+      "sha256": "94470a55bdedf10497199ee660de2897887d1855ceaeacf3f215f78febc1b8ea",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/books",
+      "outputs": [
+        "assets/femc/equinox/art/books/page.webp"
+      ],
+      "placement": "wrapped-books.css .wb-page background (html.wb-art-page)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-wb-bookcase.png",
+      "size": 2039897,
+      "sha256": "3fa1da9885664dc6491200c6cea3c6816927b0147fc0fe38a895d5d50c7d5624",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/books",
+      "outputs": [
+        "assets/femc/equinox/art/books/bookcase.webp"
+      ],
+      "placement": "wrapped-books.css .wb-case background (html.wb-art-case)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-knock-doors.png",
+      "size": 1489018,
+      "sha256": "e76ba823d11c7a315f6cf31cb043f3779907068d15830e52eca411261f45e0cf",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/knock",
+      "outputs": [
+        "assets/femc/equinox/art/knock/door-shut.webp",
+        "assets/femc/equinox/art/knock/door-open.webp"
+      ],
+      "placement": "knock-doors.js: each door (shut / open; peek and open swap to the open one)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-knock-hand.png",
+      "size": 1261898,
+      "sha256": "011967953547ccfdc2317eaf2d6a70cc838c0e4205235c28a74b360e97df583f",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/knock",
+      "outputs": [
+        "assets/femc/equinox/art/knock/hand.webp"
+      ],
+      "placement": "knock-doors.js .hand (a wrong door reaching out)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-knock-in-door.png",
+      "size": 1367984,
+      "sha256": "0f6ace55e2adac8d9c92239ef720cb5d83eaa01b4832d1ba6867aaf0119470d4",
+      "status": "integrated",
+      "destination": "assets/femc/equinox/art/knock",
+      "outputs": [
+        "assets/femc/equinox/art/knock/in-door.webp"
+      ],
+      "placement": "knock-doors.js .behind (the Knock in the real doorway)"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-shrine-torii-dawn.png",
+      "size": 3195301,
+      "sha256": "33b16adc71ff28da12c2c7403c668b353b482877beba4f11b6651bc647bb7663",
+      "status": "integrated",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-shrine-torii-dawn.webp"
+      ],
+      "placement": "jobs-eerie-b.js jb-am-4 place line bg:"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-pier-zero-night.png",
+      "size": 2040678,
+      "sha256": "e7863a792b1828f89904daf89d8bcbdd3744f35e03387e14e31f5a9677bc2ace",
+      "status": "integrated",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-pier-zero-night.webp"
+      ],
+      "placement": "jobs-eerie-b.js jb-fm-1 place line bg:"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/eqx-pier-zero-dawn.png",
+      "size": 2134473,
+      "sha256": "76258c6e0fa30a941ca33004f171a59c7fd3ed5f956f075206fb750c7a2185c8",
+      "status": "integrated",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-pier-zero-dawn.webp"
+      ],
+      "placement": "jobs-eerie-b.js jb-fm-4 place line bg:"
+    },
+    {
+      "batch": 247,
+      "source": "Femc Mode Images/Equinox/equinox cgs/eqx-chagall-receipt.png",
+      "size": 2270201,
+      "sha256": "39ed46218aec54d11dfab30af8d318dd572079b9960d29dbfebf4d53f8259132",
+      "status": "integrated",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-chagall-receipt.webp"
+      ],
+      "placement": "jobs-eerie-a.js jb-ch-5 { cg } on the receipt line, cleared after"
     }
   ],
   "batch1Validation": {

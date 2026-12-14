@@ -1,0 +1,96 @@
+/* Persona 3: Equinox · First sighting (equinox/battle/firstsight.js; Kat's pick of demo 30, mockups/equinox-ideas/well-firstsight.html).
+   One overlay over the whole battle page, before the battle screen opens: the Well room in the dark, Solar's phone light (a hole in
+   the dark that moves: --lx / --ly / --lr), the Shadow, the navigator, the name card. Blood red, oxblood, near-black and bone only.
+   .reduced: nothing travels or shakes, the card crossfades; .perf: no grain, no glow, no blend; .calm: no flash, the after-image
+   faint, the Shadow fades in and out instead of cutting; .noshake: no shake. Sizes in cqw / cqh of the overlay. */
+.eqx-fs { --ink: var(--eq-ink, #0a0304); --deep: var(--eq-deep, #120406); --blood: var(--eq-blood, #2a0509); --clot: var(--eq-clot, #4a0a12);
+  --crim: var(--eq-crim, #8f0b1f); --red: var(--eq-red, #d7102c); --red2: var(--eq-red2, #ff5a5f); --bone: var(--eq-bone, #f6efe9); --ash: #9a7f7c;
+  --fs-loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fs-body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --swing: cubic-bezier(.6, 0, .2, 1); --spring: cubic-bezier(.2, 1.4, .4, 1);
+  position: fixed; inset: 0; z-index: 900; overflow: hidden; container-type: size; isolation: isolate; background: var(--ink); color: var(--bone);
+  font-family: var(--fs-body); user-select: none; -webkit-user-select: none; touch-action: manipulation; cursor: pointer;
+  animation: eqx-fs-in .3s ease-out both; transition: opacity .38s; }
+.eqx-fs.out { opacity: 0; pointer-events: none; }
+@keyframes eqx-fs-in { from { opacity: 0; } to { opacity: 1; } }
+.eqx-fs .fs-room { position: absolute; inset: -2%; background: var(--ink) center 40% / cover no-repeat; filter: brightness(.55) saturate(.8); }
+.eqx-fs .fs-sh, .eqx-fs .fs-ghost { position: absolute; left: 50%; bottom: 8cqh; height: 74cqh; width: auto; max-width: none; transform: translateX(-50%) scale(var(--s, 1));
+  transform-origin: 50% 100%; pointer-events: none; }
+.eqx-fs .fs-sh { z-index: 3; opacity: 0; filter: brightness(.9) drop-shadow(0 0 3cqh rgba(215, 16, 44, .35)); transition: opacity .12s, transform .9s var(--swing), bottom .9s var(--swing); }
+.eqx-fs.there .fs-sh { opacity: 1; }
+.eqx-fs.close .fs-sh { --s: 1.55; bottom: -22cqh; filter: brightness(1.05) contrast(1.15) drop-shadow(0 0 4cqh rgba(215, 16, 44, .5)); }
+.eqx-fs.tilt .fs-sh { animation: eqx-fs-tilt 2.4s ease-in-out infinite; }
+@keyframes eqx-fs-tilt { 40% { rotate: 0deg; } 55% { rotate: -6deg; } 75% { rotate: -6deg; } 90% { rotate: 0deg; } }
+/* the dark, with a hole where the light is */
+.eqx-fs .fs-dark { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), rgba(10, 3, 4, 0) 0 var(--lr, 0cqw), rgba(10, 3, 4, .7) calc(var(--lr, 0cqw) + 3cqw), rgba(5, 1, 2, .985) calc(var(--lr, 0cqw) + 10cqw)); }
+.eqx-fs .fs-beam { position: absolute; inset: 0; z-index: 6; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), rgba(255, 90, 95, .16), transparent calc(var(--lr, 0cqw) + 4cqw)); }
+.eqx-fs .fs-flash { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: var(--bone); opacity: 0; }
+.eqx-fs .fs-flash.go { animation: eqx-fs-flash .5s ease-out; }
+@keyframes eqx-fs-flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* a flash's after-image: the Shadow burnt in red on the dark */
+.eqx-fs .fs-ghost { z-index: 7; opacity: 0; filter: brightness(0) invert(1) sepia(1) saturate(8) hue-rotate(-20deg) blur(.3cqh); mix-blend-mode: screen; }
+.eqx-fs .fs-ghost.go { animation: eqx-fs-ghost 2.2s ease-out; }
+@keyframes eqx-fs-ghost { 0% { opacity: .75; } 100% { opacity: 0; } }
+.eqx-fs .fs-vig { position: absolute; inset: 0; z-index: 39; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 3, 4, .78)); }
+.eqx-fs .fs-grain { position: absolute; inset: -20%; z-index: 40; pointer-events: none; opacity: .08; animation: eqx-fs-grain .5s steps(4) infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes eqx-fs-grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+.eqx-fs.shake { animation: eqx-fs-shake .35s steps(2); }
+@keyframes eqx-fs-shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+
+/* the navigator */
+.eqx-fs .fs-nav { position: absolute; z-index: 20; left: 2.4cqw; top: 3cqh; display: flex; align-items: center; gap: 1.2cqw; max-width: 60cqw; opacity: 0;
+  transform: translateX(-3cqw); transition: opacity .2s, transform .3s var(--spring); pointer-events: none; }
+.eqx-fs .fs-nav.on { opacity: 1; transform: none; }
+.eqx-fs .fs-nav .f { position: relative; width: 11cqh; height: 11cqh; flex: none; overflow: hidden; background: var(--deep); border: .3cqh solid var(--crim);
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.eqx-fs .fs-nav .f img { position: absolute; left: 50%; top: -6%; width: 180%; height: auto; max-width: none; transform: translateX(-50%); filter: saturate(.7); }
+.eqx-fs .fs-nav .f::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(10, 3, 4, .45) 0 .3cqh, transparent .3cqh .7cqh); }
+.eqx-fs .fs-nav .t { padding: 1.2cqh 1.6cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--red); font: 500 2.9cqh/1.3 var(--fs-body); color: var(--bone); }
+.eqx-fs .fs-nav .t b { display: block; font: italic 900 2cqh/1 var(--fs-loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+
+/* the name card */
+.eqx-fs .fs-card { position: absolute; z-index: 22; right: 3cqw; bottom: 6cqh; width: 42cqw; padding: 2.4cqh 2.4cqw 2.2cqh; background: rgba(10, 3, 4, .92); border-top: .5cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 2%, 98% 100%, 1.5% 97%); opacity: 0; transform: translateY(3cqh); transition: opacity .3s, transform .45s var(--spring); pointer-events: none; cursor: default; }
+.eqx-fs .fs-card.on { opacity: 1; transform: none; pointer-events: auto; }
+.eqx-fs .fs-card .k { font: italic 800 2cqh/1 var(--fs-loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.eqx-fs .fs-card h3 { position: relative; z-index: 0; margin: .8cqh 0 1.2cqh; font: italic 900 8cqh/.9 var(--fs-loud); text-transform: uppercase; color: var(--bone); }
+.eqx-fs .fs-card h3 i { font-style: normal; display: inline-block; filter: blur(1.2cqh); opacity: 0; transition: filter .9s, opacity .9s; }
+.eqx-fs .fs-card.on h3 i { filter: blur(0); opacity: 1; }
+.eqx-fs .fs-card h3::after { content: ""; position: absolute; left: -1cqw; right: 20%; bottom: .6cqh; height: 1.6cqh; z-index: -1; background: var(--crim);
+  clip-path: polygon(0 40%, 100% 0, 97% 70%, 3% 100%); }
+.eqx-fs .fs-card p { margin: 0 0 1.8cqh; font: 500 2.4cqh/1.4 var(--fs-body); color: #e4d6d0; }
+.eqx-fs .fs-card.glint p { display: none; }
+.eqx-fs .fs-card .ch { display: flex; gap: 1cqw; }
+.eqx-fs .fs-card .ch button { padding: 1.2cqh 1.6cqw 1cqh; font: italic 900 2.6cqh/1 var(--fs-loud); letter-spacing: .14em; text-transform: uppercase; color: var(--bone);
+  background: var(--deep); border: .2cqh solid var(--clot); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); cursor: pointer; }
+.eqx-fs .fs-card .ch button:hover, .eqx-fs .fs-card .ch button:focus-visible, .eqx-fs .fs-card .ch button.sel { background: var(--red); color: var(--ink); border-color: var(--red); outline: none; }
+.eqx-fs .fs-card .res { margin-top: 1.4cqh; font: italic 600 2.2cqh/1.35 var(--fs-body); color: var(--red2); min-height: 3cqh; }
+.eqx-fs .fs-card .res:empty { display: none; }
+.eqx-fs .fs-skip { position: absolute; z-index: 26; left: 2.4cqw; bottom: 2.4cqh; font: italic 800 1.7cqh/1 var(--fs-loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); opacity: .7; }
+.eqx-fs.named .fs-skip { display: none; }
+
+@media (max-width: 720px) {
+  .eqx-fs .fs-sh, .eqx-fs .fs-ghost { height: 50cqh; bottom: 38cqh; }
+  .eqx-fs.close .fs-sh { --s: 2.1; bottom: 0; }
+  .eqx-fs .fs-nav { max-width: 92cqw; } .eqx-fs .fs-nav .t { font-size: 2.2cqh; } .eqx-fs .fs-nav .f { width: 8cqh; height: 8cqh; }
+  .eqx-fs .fs-card { left: 3cqw; right: 3cqw; width: auto; bottom: 3cqh; } .eqx-fs .fs-card h3 { font-size: 6cqh; } .eqx-fs .fs-card p { font-size: 2cqh; }
+}
+
+/* settings */
+.eqx-fs.reduced, .eqx-fs.reduced.shake, .eqx-fs.noshake.shake, .eqx-fs.calm.shake { animation: eqx-fs-in .3s ease-out both; }
+.eqx-fs.reduced .fs-sh { transition: opacity .3s; }
+.eqx-fs.reduced.tilt .fs-sh, .eqx-fs.perf.tilt .fs-sh { animation: none; }
+.eqx-fs.reduced .fs-nav, .eqx-fs.reduced .fs-card { transform: none; transition: opacity .3s; }
+.eqx-fs.reduced .fs-card h3 i { filter: none; transition: opacity .3s; }
+.eqx-fs.reduced .fs-grain, .eqx-fs.perf .fs-grain { display: none; }
+.eqx-fs.perf .fs-beam { mix-blend-mode: normal; opacity: .6; }
+.eqx-fs.perf .fs-sh, .eqx-fs.perf.close .fs-sh { filter: brightness(.95); }
+.eqx-fs.perf .fs-ghost { filter: brightness(0) invert(1) sepia(1) saturate(8) hue-rotate(-20deg); mix-blend-mode: normal; }
+.eqx-fs.calm .fs-flash, .eqx-fs.reduced .fs-flash { display: none; }
+.eqx-fs.calm .fs-sh { transition: opacity .32s, transform .9s var(--swing), bottom .9s var(--swing); }
+.eqx-fs.calm .fs-ghost.go { animation: eqx-fs-ghost-calm 2.2s ease-out; }
+@keyframes eqx-fs-ghost-calm { 0% { opacity: .28; } 100% { opacity: 0; } }
+.eqx-fs.reduced .fs-ghost.go { animation: none; opacity: 0; }

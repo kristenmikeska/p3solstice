@@ -187,7 +187,15 @@
   /* Wardrobe looks from the life sim (game/cosmetics.js battle(), read once per frame): an outfit's pose folder per member
      (same six frames and canvas as the member's own sheet) and CSS for the battle theme and Evoker tint. Practice: none. */
   // The Wardrobe's looks, read fresh each time (the Wardrobe can change in the Dark Hour menu; Kat, 2026-10-27).
-  const readLooks = () => { try { return scrubLooks(window.parent !== window && window.parent.FemcCosmetics ? window.parent.FemcCosmetics.battle() : null); } catch (e) { return null; } };
+  /* Equinox's own eye strips and entrance cards for a fighter in their own clothes (D.fighterArt.onemore / .entrance, set only by
+     equinox/battle/battle-art.js: art batch 246, EQUINOX-TECH.md "Section 71's battle art"); a worn look's own art still wins.
+     Unset (Solstice, practice): nothing changes. */
+  const eqxLooks = L => {
+    const FA = D.fighterArt;
+    if (L && FA) ['onemore', 'entrance'].forEach(k => { const o = FA[k]; if (!o) return; L[k] = L[k] || {}; Object.keys(o).forEach(w => { if (!(L.pose && L.pose[w]) && !L[k][w]) L[k][w] = o[w]; }); });
+    return L;
+  };
+  const readLooks = () => { try { return eqxLooks(scrubLooks(window.parent !== window && window.parent.FemcCosmetics ? window.parent.FemcCosmetics.battle() : null)); } catch (e) { return null; } };
   let LOOKS = readLooks();
   /* An alternate sheet 2 (Alpha Phi has two, Nov 1 2026; cosmetics.js battle().pose2b): a coin flip each fight (every
      applyLooks: page load = a story fight, and each Tartarus fight) picks it; heads keeps sheet 2 V1, Kat's default.
@@ -1670,7 +1678,7 @@
         if (WK && mode !== 'roads' && WK.on(floor, map)) {
           const tpw = TP(), Rw = D.map.reaperSteps + (tpw.timetable ? tpw.timetable.v : 0), calmW = !diff().reaper && !map.reaper;
           const ln = mapLine || ['…', 'neutral'], spk = ln[2] && member(ln[2]) ? member(ln[2]) : null, nv = navById(ln[3]) || navHere();
-          WK.render({ floor, map, opts, go, act, show, esc, sfx, mark, member, fimg, wireTools, D, MAP, TT, phone, sleep,
+          WK.render({ floor, map, opts, go, act, show, esc, sfx, mark, tip, member, fimg, wireTools, D, MAP, TT, phone, sleep,
             tools: tools(), busy: () => busy || done, setCtl: c => { ctl = c; }, isCtl: c => ctl === c, roomInfo, look: n => (TT ? TT.look(n) : n.type),
             units: fieldUnits(), ttSeen: () => (run && run.ttSeen) || [], goal: TT ? TT.goal(map) : null, scans: map.scans, juno: hasJuno(), items: Object.values(save.items).reduce((a, b) => a + b, 0),
             danger: map.reaperGone || calmW ? 0 : Math.min(1, map.steps / Rw), calm: calmW, stepsMax: Rw, reaperName: DUN.reaper, reaperOn: !!diff().reaper, roads: tpw.backRoads ? !map.roadsUsed : null, ticket: tpw.throughTicket && map.pos !== map.stairs ? !run.ticketUsed : null,
@@ -2213,6 +2221,16 @@
       lastBattleEnd = Date.now(); persist(); mark('easy-skip');
       const fh = curPerks.freshHarvest;
       return { result: 'win', rew: E.rewards(B, rand, fh ? { drop: fh.v } : {}), boss: false, rating: null, skipped: true };
+    }
+    // Equinox's First sighting (equinox/battle/firstsight.js sets window.FemcFirstSight = { run(api) → Promise<'back' | other> }):
+    // before the battle screen opens, a new kind of Shadow in a Well fight is found in the dark; 'back' (Back away) ends the
+    // fight as an escape. Unset (Solstice, practice): nothing changes.
+    const FSI = window.FemcFirstSight;
+    if (FSI && !RL && run && !spec.op && !spec.solo) {
+      let fs = null;
+      const foeArt = k => { const d = D.enemies[k], a = d && d.img && (window.FEMC_SHADOW_ART || {})[d.img]; return a ? sart(a.poses ? a.poses.frames[0] : d.img) : null; };
+      try { fs = await FSI.run({ B, spec, save, floor: D.floors[run.fi] || null, HO, rush: !!(rushOn && rushAllowed(spec)), speed: speed(), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, shake: ST().shake !== false, navi: navHere(), navFace, fimg, foeArt, sfx, mark, persist }); } catch (e) {}
+      if (fs === 'back') { lastBattleEnd = Date.now(); mark('first-sight-back'); return { result: 'escaped', rew: null, boss: false, rating: null }; }
     }
     blogAdd(`${spec.label} · ${spec.block}${spec.boss && !spec.reaper ? ' · Full Moon' : spec.reaper ? ` · ${DUN.reaper}` : spec.strong ? ' · Strong Shadows' : ''} · ${diff().name}`, 'sys');
     buildBattle(spec);
@@ -2811,6 +2829,7 @@
     if (e.theurgy) { const look = (B.U(e.src) && member(B.U(e.src).mid).theurgy.look) || el; return fxPlay(look === 'sun' ? 'light' : (D.elements[look] ? look : 'almighty'), e.tgt, Object.assign(o, { holy: look === 'sun' })); }
     const sg = D.skills[e.skill];
     if (sg && sg.fx && SIG_FX.has(sg.fx)) return fxPlay(sg.fx, e.tgt, o);
+    if (sg && sg.eqxFx && FX && FX.hasArt && FX.hasArt(sg.eqxFx)) return fxPlay(sg.eqxFx, e.tgt, o); // Equinox boss forms' own sheets (phase.js), once cut
     if (String(e.skill || '').startsWith('bond_')) return fxPlay(el === 'light' ? 'light' : D.elements[el] ? el : 'almighty', e.tgt, Object.assign(o, { holy: el === 'light', crit: true }));
     if (e.skill === 'kunai_flick') { const t = fxPlay('kunai', e.tgt, Object.assign(o, { keen: e.keen })); if (e.flank) fxPlay('flank', e.tgt); return t; }
     if (e.flank) fxPlay('flank', e.tgt);
@@ -3728,7 +3747,8 @@
     const release = u => releasePose(BT && BT.enemies.get(u.id));
     return { B, BT, spec: curSpec, foeDef, enemyEl: u => BT.enemies.get(u.id), reskin, preload, frame, release, sart, hideMenu,
       reduced: !FX || FX.reduced(), calm: !!ST().calm, shake: ST().shake !== false, short: rushActive() || (testSpeed || save.speed || 1) >= 3, cps: typeCps(),
-      sfx, mark, getCtl: () => ctl, setCtl: c => { ctl = c; } };
+      sfx, mark, getCtl: () => ctl, setCtl: c => { ctl = c; },
+      nav: (k, v) => nav(k, v || {}, { once: true }), paint: u => { try { paintEnemy(u); } catch (x) {} } }; // Dec 13: phase.js's boss forms
   }
   /* What Equinox's battle look (FemcGothic, the GX hook above) may read. Live getters, so settings changed mid-fight apply. */
   function gxApi() {
@@ -4021,8 +4041,9 @@
       case 'summon': {
         // The Zenith's superboss (climb.js) calls the next hill on the road home at each new phase.
         const zen = D.enemies[e.kind] && D.enemies[e.kind].gimmick === 'zenith', hillName = zen && e.ids.length ? B.U(e.ids[0]).name.toUpperCase() : '';
-        nav(e.kind === 'hanged' ? 'effigies' : zen ? 'superboss' : 'summon');
-        await bigWord(e.kind === 'hanged' ? 'THE EFFIGIES' : zen ? hillName : 'CALL OF THE MIRROR', { sub: e.kind === 'hanged' ? 'Puppets hang from the halo' : zen ? 'Another hill on the road home' : 'Mirror Maidens appear', ms: 900 });
+        // e.word / e.sub / e.nav: Equinox's boss forms (equinox/battle/phase.js) name their own summons; no Solstice event sets them.
+        nav(e.nav || (e.kind === 'hanged' ? 'effigies' : zen ? 'superboss' : 'summon'));
+        await bigWord(e.word || (e.kind === 'hanged' ? 'THE EFFIGIES' : zen ? hillName : 'CALL OF THE MIRROR'), { sub: e.word ? e.sub || '' : e.kind === 'hanged' ? 'Puppets hang from the halo' : zen ? 'Another hill on the road home' : 'Mirror Maidens appear', ms: 900 });
         e.ids.forEach(id => addEnemy(B.U(id)));
         sizeField();
         mark('summon-adds');
@@ -4056,7 +4077,9 @@
     GX('allout', { u: actor });
     // Sheet 2: the one who starts it dashes in first (a short beat; reduced motion / Performance: the held frame).
     { const fp = posedFighter(actor); if (fp && has2(actor.mid)) { mark('fighter-dash'); await animateShadow(fp, 'dash', 380); } }
-    await stills([finishArt(actor.mid)], 600);
+    // Equinox's finish built from pieces (window.FemcEqxFinish, equinox/battle/battle-art.js; unset outside Equinox).
+    const EQF = !finishArt(actor.mid) && window.FemcEqxFinish && window.FemcEqxFinish.has(actor.mid) ? window.FemcEqxFinish : null;
+    await stills([finishArt(actor.mid), ...(EQF ? EQF.srcs(actor.mid) : [])], 600);
     hideMenu();
     const parts = e.parts.map(B.U);
     const wrap = document.createElement('div');
@@ -4105,7 +4128,12 @@
     fin.className = 'bt-finish card';
     fin.style.setProperty('--spd', speed());
     const card = finishArt(actor.mid);
-    if (!card) { wrap.remove(); mark('allout-nofinish'); } else { // Equinox: no finish card, the hits land straight after the cloud
+    if (!card && EQF) { // Equinox: the card spins in, flips, the thread snaps, the fighter bursts through, the line stamps in
+      mark('allout-finish'); mark('allout-finish-eqx');
+      try { await EQF.play({ host: wrap, mid: actor.mid, name: actor.name, line: ((member(actor.mid) || {}).lines || {}).finish || '', speed: speed(), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, rush: rushActive() || save.cutins === 'off', sfx, flash: () => flash(false), shake: () => shake(true), mark }); } catch (x) {}
+      wrap.remove();
+    } else if (!card) { wrap.remove(); mark('allout-nofinish'); // Equinox without that art: no finish card, the hits land straight after the cloud
+    } else {
     fin.innerHTML = `<div class="bk" style="background-image:url('${softBg(card)}')"></div><i class="wipe"></i><i class="wipe w2"></i><img src="${card}" alt="${esc(actor.name)}: All-Out Attack finish">`;
     wrap.appendChild(fin);
     flash();

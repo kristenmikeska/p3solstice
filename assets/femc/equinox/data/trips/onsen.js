@@ -22,7 +22,10 @@
    guestbook). Jihoon is a snow-hut pick now (Dec 4, NEW lines). Art batch 225a (Dec 4): hut-friends, for Hanni (Kat's picture
    is Hanni, Solar and Hyein, so Akihiko's hut keeps his standing portrait). Art batch 227 (Dec 5): pingpong, the CG after the
    match (the drawn table stays for the game itself). Nothing is a placeholder now.
-   The pong / inn sheets aren't used yet (the demo has no slot for them). New lines (not in the demo) are marked NEW. */
+   The pong / inn sheets aren't used yet (the demo has no slot for them: the table is seen from Solar's end, the opponent a
+   face across it). Art batch 239 (Dec 11; EQUINOX-ART-TODO 73C, Kat's trip group): S.E.E.S.'s inn sheets (walk for Mitsuru,
+   Akihiko, Junpei, Shinjiro, Yukari: the planner's walk-ins; inn for all five; pong for Mitsuru, Akihiko, Junpei) are cut and
+   indexed, the inn / pong ones unused like the mains'. New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};

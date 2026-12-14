@@ -120,3 +120,27 @@
   .kd-msg.in, .bt-card.eqx-kd-hit { animation: none; }
 }
 .bt-calm .eqx-kd-red, .bt-calm ~ .eqx-kd-red { display: none; }
+
+/* Dec 13 2026 (wiring): Kat's art (EQUINOX-ART-TODO 53A-C, art batch 247, assets/femc/equinox/art/knock/). knock-doors.js adds
+   kd-art-doors / kd-art-hand to .eqx-kd once each picture has loaded; without them everything above is drawn as before.
+   Doors: the shut picture knocks, glows and brightens like the drawn leaf did; open / peek crossfade to the open picture, whose
+   doorway is see-through, so .behind (the Knock in the doorway, swapped in by the JS) shows inside the frame only. */
+.kd-door .kd-pic { display: none; }
+.kd-art-doors .kd-door { height: 100%; width: auto; max-width: 100%; aspect-ratio: 493 / 863; justify-self: center; align-self: end; }
+.kd-art-doors .kd-door .jamb, .kd-art-doors .kd-door .leaf { visibility: hidden; }
+.kd-art-doors .kd-door .kd-pic { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: center bottom / contain no-repeat; transition: opacity .3s var(--kd-swing), filter .2s; }
+.kd-art-doors .kd-pic.shut { background-image: url(../art/knock/door-shut.webp?v=247); }
+.kd-art-doors .kd-pic.open { background-image: url(../art/knock/door-open.webp?v=247); opacity: 0; }
+.kd-art-doors .kd-door.open .kd-pic.shut, .kd-art-doors .kd-door.peek .kd-pic.shut { opacity: 0; }
+.kd-art-doors .kd-door.open .kd-pic.open, .kd-art-doors .kd-door.peek .kd-pic.open { opacity: 1; }
+.kd-art-doors .kd-door .behind { inset: 4.5% 13% 2% 11%; }
+.kd-art-doors .kd-door .behind img.fig { height: 96%; }
+.kd-art-doors .kd-door.knocking .kd-pic.shut { animation: kdThud .3s cubic-bezier(.3, 1.9, .45, 1); filter: brightness(1.35) drop-shadow(0 0 10px rgba(215, 16, 44, .55)); }
+.kd-art-doors .kd-door.soft.knocking .kd-pic.shut { animation-name: kdThud2; filter: brightness(1.15); }
+.kd-art-doors .kd-door:not([disabled]):hover .kd-pic, .kd-art-doors .kd-door:focus-visible .kd-pic, .kd-art-doors .kd-door:not([disabled]):focus .kd-pic { filter: brightness(1.45); }
+.kd-art-doors .kd-door .ring, .kd-art-doors .kd-door .under { z-index: 2; }
+.eqx-kd.still.kd-art-doors .kd-door.knocking .kd-pic.shut { animation: none; filter: brightness(1.7); }
+.eqx-kd.still.kd-art-doors .kd-door .kd-pic { transition: none; }
+/* The hand: Kat's picture reaching out of a wrong door, over the door art; the same reach animation. */
+.kd-art-hand .kd-door .hand { z-index: 2; top: 18%; width: 96%; height: 62%; border-radius: 0; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .7));
+  background: url(../art/knock/hand.webp?v=247) center / contain no-repeat; }

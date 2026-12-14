@@ -16,7 +16,11 @@
    beachhouse-cg, pier-cg, volleyball, watermelon, dusk-haechan, dusk-jungwon, dusk-minji, dusk-jihoon (art batch 223b, Dec 4:
    Jihoon is a sparkler pick now, with NEW lines); (art batch 225a, Dec 4) dusk-friends (Hanni or Yunjin) and the rare
    ankledeep-cg. No placeholders left.
-   Junpei and Akihiko (the other side of the net) stay the demo's drawn stand-ins: S.E.E.S. have no beach sheets.
+   Art batch 239 (Dec 11): Yukari's, Junpei's and Akihiko's beach walk / idle sheets (the planner's walk-in and rest), Yukari and
+   Junpei in the watermelon crowd. Art batch 245 (Dec 13; EQUINOX-ART-TODO 73B, Kat's trip groups): Junpei and Akihiko play the
+   other side of the net on their volley sheets (mirrored; the drawn figures only if a sheet is missing); Akihiko stands in
+   the watermelon crowd (idle); Junpei holds out a slice on a win and Yukari has the blindfold and stick on a miss (their
+   melon sheets, cells 4 and 0). Yukari's melon sheet also has a sparkler (cell 5), unused: she isn't a sparkler pick.
    New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';
@@ -98,8 +102,12 @@
     function player(x, y, id, cls) { const p = T.el('div', `vp ${cls || ''}`, '<i class="bd"></i><i class="hd"></i>', V); p.style.left = `${x}%`; p.style.top = `${y}%`; p.querySelector('.hd').style.backgroundImage = `url(${T.face(id, 'happy')})`; return p; }
     const aS = T.actor(V, 'solar', 'volley', 24, 84), aP = T.actor(V, partner, 'volley', 38, 79);
     const pS = aS ? aS.el : player(24, 66, 'solar', 'me'), pP = aP ? aP.el : player(38, 60, partner);
-    const pA = player(64, 60, 'junpei', 'sub'), pB = player(78, 66, 'akihiko', 'sub');
+    // art batch 245 (Dec 13): Junpei's and Akihiko's beach volley sheets (section 73) on the far side of the net, mirrored to
+    // face Solar (0 ready, 1 receive, 4 the serve / hit, 5 the dive); the drawn figure stays for either without one
+    const aA = T.actor(V, 'junpei', 'volley', 64, 79, { left: true }), aB = T.actor(V, 'akihiko', 'volley', 78, 84, { left: true });
+    const pA = aA ? aA.el : player(64, 60, 'junpei', 'sub'), pB = aB ? aB.el : player(78, 66, 'akihiko', 'sub');
     function hop(p) { p.classList.remove('jump'); void p.offsetWidth; p.classList.add('jump'); }
+    const move = (a, p, i, ms) => { if (a) a.pose(i, ms); else hop(p); };
     const VBP = T.prop('volleyball'), bc = VBP ? T.cellEl(V, VBP, 0, 50, 50, { mid: true, cls: 'vball' }) : null;
     const ball = bc ? bc.el : T.el('i', 'ball', null, V), sh = T.el('i', 'shadow', null, V);
     if (bc && !T.RM.matches) T.loop((dt, t) => { if (!V.isConnected) return false; bc.set(Math.floor(t / 70) % 6); });
@@ -138,7 +146,7 @@
       if (me >= 5 || them >= 5) { over = true; T.later(900, () => end()); return; }
       T.later(1100, serve);
     }
-    function serve() { if (over) return; if (aS) aS.show(0); if (aP) aP.show(0); hop(pB); arc([78, 50], [24, 58], 40, 1100); ringAt(24, 58, 1100, receive); }
+    function serve() { if (over) return; if (aS) aS.show(0); if (aP) aP.show(0); if (aA) aA.show(0); move(aB, pB, 4, 520); arc([78, 50], [24, 58], 40, 1100); ringAt(24, 58, 1100, receive); }
     function receive(res) {
       if (res === 'miss') { if (aS) { aS.show(5); sand(28, 84); } arc([24, 58], [18, 82], 6, 380, () => { sand(18, 84); point(false); }); return; }
       if (aS) aS.pose(1, 450);
@@ -149,10 +157,10 @@
       if (aS) { aS.show(3); T.later(140, () => aS.pose(4, 520)); } else hop(pS);
       T.later(700, () => { pS.style.left = '24%'; });
       if (res === 'miss') { arc([44, 40], [46, 80], 3, 400, () => { sand(46, 84); point(false); }); return; }
-      if (res === 'perfect') { T.fx(F, 'shake'); const lx = 72 + Math.random() * 12; arc([44, 40], [lx, 84], -4, 300, () => { sand(lx, 86); point(true); }); return; }
+      if (res === 'perfect') { T.fx(F, 'shake'); if (aB) T.later(200, () => aB.pose(5, 700)); const lx = 72 + Math.random() * 12; arc([44, 40], [lx, 84], -4, 300, () => { sand(lx, 86); point(true); }); return; }
       arc([44, 40], [64, 62], 4, 420, () => {
-        if (Math.random() < 0.25) { judge(64, 52, 'Out of reach!', 'p'); point(true); return; }
-        hop(pA); arc([64, 62], [24, 58], 34, 1000); ringAt(24, 58, 1000, receive);
+        if (Math.random() < 0.25) { judge(64, 52, 'Out of reach!', 'p'); if (aA) aA.pose(5, 700); point(true); return; }
+        move(aA, pA, 1, 450); arc([64, 62], [24, 58], 34, 1000); ringAt(24, 58, 1000, receive);
       });
     }
     sc(); T.later(500, serve);
@@ -217,7 +225,7 @@
     if (BF) W.classList.add('bfon');
     const bar = T.dyn(F, 'mbar', '<button type="button" class="fb k" data-d="l">←</button><button type="button" class="fb k" data-d="u">↑</button><button type="button" class="fb k" data-d="d">↓</button><button type="button" class="fb k" data-d="r">→</button><button type="button" class="fb" data-d="s">Swing!</button>');
     const hud = T.dyn(F, 'hud', '<span class="t">Watermelon split<small>Arrows to step · Enter to swing · listen</small></span><span class="s"><b data-sw>3</b><small>swings</small></span>');
-    const WMP = T.prop('watermelon'); let mel = null, me = null, SX = 50, SY = 80;
+    const WMP = T.prop('watermelon'); let mel = null, me = null, SX = 50, SY = 80; const crowd = {};
     function voice(v, txt) {
       const n = T.el('div', `voice${v ? '' : ' sea'}`, `${v ? `<i style="background-image:url(${T.face(v.id, 'happy')})"></i>` : '<i></i>'}<span>${txt}</span>`, W);
       const at = v ? v.at : [38, 4]; n.style.left = `${at[0]}%`; n.style.top = `${at[1]}%`; setTimeout(() => n.remove(), 1800);
@@ -252,7 +260,7 @@
       SX = 50 + x * 8; SY = 80 - y * 9; const MX = 50 + mx * 8, MY = 80 - my * 9;
       const KIT = T.prop('beachkit');
       if (KIT) { T.cellEl(W, KIT, 0, 88, 44, { own: true, cls: 'kit' }); T.cellEl(W, KIT, 1, 79, 47, { own: true, cls: 'kit', s: 0.8 }); }
-      [['hanni', 9, 70, 4, false], ['minji', 17, 97, 0, false], ['haechan', 90, 80, 0, true], ['yukari', 25, 63, 0, false], ['junpei', 80, 64, 0, true]] /* Yukari, Junpei: art batch 239 idle sheets (Dec 11) */.filter(f => T.came(f[0])).forEach(f => T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd' }));
+      [['hanni', 9, 70, 4, false], ['minji', 17, 97, 0, false], ['haechan', 90, 80, 0, true], ['yukari', 25, 63, 0, false], ['junpei', 80, 64, 0, true], ['akihiko', 88, 58, 0, true]] /* Yukari, Junpei: art batch 239 idle sheets (Dec 11); Akihiko: art batch 245 (Dec 13) */.filter(f => T.came(f[0])).forEach(f => { crowd[f[0]] = T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd' }); });
       if (WMP) { W.querySelector('.melon').style.display = 'none'; mel = T.cellEl(W, WMP, 0, MX, MY + 3, { own: true, cls: 'mel' }); }
       else { const m = W.querySelector('.melon'); m.style.left = `${MX}%`; m.style.top = `${MY}%`; }
       me = T.actor(W, 'solar', 'melon', SX, SY + 6, { i: cl || 0, left: MX < SX - 2, cls: 'me' });
@@ -297,9 +305,11 @@
         liar ? [{ who: liar, m: 'flustered', t: 'I was also… helping.' }] : [],
         liar && caller ? [{ who: caller, m: 'neutral', t: 'You said forward eleven times. She was facing the car park.' }] : [],
         [T.cgLine(null), () => { if (mel) { mel.el.classList.remove('split'); mel.set(4); } },
+          () => { const j = crowd.junpei; if (j && j.use('melon')) j.show(4); }, // art batch 245 (Dec 13): Junpei's melon sheet, a slice held out
           { t: '(Solar takes the first slice off the plate.) Winner eats first. That’s the rule. I just made it.' },
           () => { if (mel) mel.set(5); }]) : [
         { who: T.came('haechan') ? 'haechan' : 'junpei', m: T.came('haechan') ? 'smirk' : 'happy', stand: { id: T.came('haechan') ? 'haechan' : 'junpei', m: 'happy' }, t: 'In your defense, the sand looked a lot like a watermelon.' }, // Dec 13 2026 (Kat's answers) (American spelling)
+        () => { const y = crowd.yukari; if (y && y.use('melon')) y.show(0); }, // art batch 245 (Dec 13): Yukari's melon sheet, blindfold on, stick up
         { who: 'yukari', m: 'happy', stand: { id: 'yukari', m: 'happy' }, t: 'My turn! Spin me harder than her!' }, { stand: null }];
       T.scene(F, L, () => { hud.remove(); bar.remove(); done({ won, grade: won ? 'A' : 'B' }); });
     }

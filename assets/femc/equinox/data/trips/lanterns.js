@@ -53,7 +53,10 @@
        behind its six frames
    Still stand-ins / not made:
      bridge-mitsuru, roof-cg, stalls-cg (ChatGPT refused the P3 cast): cgIf shows nothing for them
-     anyone with no lantern-night sheet (S.E.E.S.): portraits only, not in the walk-ins
+     anyone with no lantern-night sheet (Ken): portraits only, not in the walk-ins
+   Art batches 240 and 245 (Dec 13; EQUINOX-ART-TODO 73F, Kat's trip group): S.E.E.S.'s yukata walk and lantern sheets for
+     Mitsuru, Fuuka, Aigis, Akihiko, Yukari and Junpei: the walk-ins on both days (their planner places), and the camera
+     beside Solar when they held the spot. Junpei now holds the bridge, Fuuka and Aigis the roof (NEW planner lines).
    Kept as a fallback (each piece missing from the index falls back by itself): the demo's drawn bursts, the CSS boat and
    rocks, the paper prints.
    Not used (on purpose): writing, river-lanterns, river-red (Obon pictures); the lantern sheets' lantern cells 3-6; the
@@ -161,14 +164,17 @@
   // the demo's 8 p.m. slot (the bridge and the roof), as the afternoon's plan: where to hold a spot
   const SPOT = { title: 'River fireworks · <span>the evening</span>', sub: '8/22 · the river', slots: [
     { k: 'Before dark', q: 'The fireworks start at nine. Who’s holding the good spot?', places: [
-      { n: 'The bridge', s: 'crowded, the best view', bg: 'eqx-trip-lanterns-fireworks', ic: 3, spot: 'bridge', who: ['haechan', 'jihoon', 'yunjin'], lines: {
+      { n: 'The bridge', s: 'crowded, the best view', bg: 'eqx-trip-lanterns-fireworks', ic: 3, spot: 'bridge', who: ['haechan', 'jihoon', 'yunjin', 'junpei'], lines: {
         haechan: 'He holds the spot on the bridge for an hour, elbows out, and won’t let anyone else stand in it.',
         jihoon: 'Jihoon brought a real camera. He gives it to Solar and says she has the better eye.',
-        yunjin: 'Yunjin claims the spot by singing until the people next to them move.', _: '' } },
-      { n: 'The roof', s: 'Mitsuru knows a building', bg: 'eqx-trip-lanterns-roof', ic: 4, spot: 'roof', who: ['mitsuru', 'akihiko', 'yukari'], lines: {
+        yunjin: 'Yunjin claims the spot by singing until the people next to them move.',
+        junpei: 'Junpei gets there at four with a folding chair and three bags of takoyaki, and defends the rail like a castle.' /* NEW (art batch 245: his lantern sheet) */, _: '' } },
+      { n: 'The roof', s: 'Mitsuru knows a building', bg: 'eqx-trip-lanterns-roof', ic: 4, spot: 'roof', who: ['mitsuru', 'akihiko', 'yukari', 'fuuka', 'aigis'], lines: {
         mitsuru: 'Mitsuru has a key to a roof. Of course she does. There are cushions already on it.',
         akihiko: 'Akihiko carries the cooler up nine flights without stopping, and only mentions it twice.',
-        yukari: 'Yukari spreads out a blanket and claims the middle and nobody fights her for it.', _: '' } }] }] };
+        yukari: 'Yukari spreads out a blanket and claims the middle and nobody fights her for it.',
+        fuuka: 'Fuuka has looked up the launch times and the wind, and knows exactly which corner of the roof gets no smoke.' /* NEW (art batch 245: her lantern sheet) */,
+        aigis: 'Aigis stands at the edge of the roof and reports each launch a second before it happens.' /* NEW (art batch 245: her lantern sheet) */, _: '' } }] }] };
 
   function invite22(T, done) {
     const F = T.F, s = T.st;

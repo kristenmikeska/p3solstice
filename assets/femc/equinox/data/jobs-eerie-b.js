@@ -171,7 +171,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         ] }
       ] },
       { id: 'jb-am-4', at: 9, after: '9/12', prev: 'jb-am-3', scene: [
-        { place: 'Naganaki Shrine · Amulet Stall', time: 'Dawn', music: 'mystery' }, // BG: Naganaki Shrine's torii at dawn, mist on the steps, a ring of swept gravel
+        { place: 'Naganaki Shrine · Amulet Stall', time: 'Dawn', music: 'mystery', bg: 'eqx-shrine-torii-dawn' }, // art 55C · Dec 13 2026 (wiring)
         { n: "Mr. Maeda rang the dorm at six on a Saturday, which he had never done, and said would she come early, Kubo-san was at the torii and he couldn't make her come in, and when Solar got up the hill in the gray light with her hair still wet, Mrs. Kubo was standing in the middle of the gateway under the great red beam with her broom held upright in both hands, eyes open, perfectly still." },
         { n: "All around her, in a ring maybe three meters across, the gravel had been swept smooth, swept and swept until it shone like water, every stone turned the same way, and outside the ring it was ordinary rough gravel with the night's leaves on it, and her slippers were soaked through with dew, and she had been there, Mr. Maeda said, quietly, since before the night ended. Since before the middle of it." },
         { choose: [
@@ -326,7 +326,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
     ],
     beats: [
       { id: 'jb-fm-1', at: 1, after: '10/10', scene: [
-        { place: 'Port Island · Fish Market', time: 'Early morning' }, // BG: the south quay before dawn, Pier Zero running out past the last bollard to a tarred shed with one lit window
+        { place: 'Port Island · Fish Market', time: 'Early morning', bg: 'eqx-pier-zero-night' }, // art 55D · Dec 13 2026 (wiring)
         { n: "It was still dark when Mrs. Fujii put the crate in her arms, the dark that's almost morning, blue at the edges, the floodlights over the market making white islands on the wet concrete, and the crate was small and heavy and packed with ice, and on its side, in grease pencil, someone had written *PIER 0*." },
         { s: 'fujii', t: "End of the south quay, past the last bollard, there's a shed. Take it there. Don't dawdle. It has to be there before the sun's up, or it's no good." },
         { s: 'fujii', t: "And don't look in it." },
@@ -367,7 +367,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { n: "Three weeks. He had been gone three weeks. Mrs. Fujii didn't tell him. She took him home and fed him, and the next Sunday he was on the dock with his beard shaved and his hair cut short, cheerful, all elbows, and when anyone asked he said he'd had flu, and he didn't go on the night boats anymore, and he never, ever looked down the south quay." }
       ] },
       { id: 'jb-fm-4', at: 9, after: '1/9', prev: 'jb-fm-3', scene: [
-        { place: 'Port Island · Fish Market', time: 'Early morning' }, // BG: Pier Zero at first light (the same quay as jb-fm-1, the shed door open, a table with wet oilskin gloves)
+        { place: 'Port Island · Fish Market', time: 'Early morning', bg: 'eqx-pier-zero-dawn' }, // art 55E · Dec 13 2026 (wiring)
         { n: "The last crate was the smallest. Mrs. Fujii packed it herself, at the back of the café, in the dark before dawn, and she didn't say what was in it and Solar didn't look, and on its side in grease pencil, under *PIER 0*, she'd written *LAST*, and underlined it twice." },
         { s: 'fujii', t: "My grandmother told me. You take them a crate a week from the first frost, and one day you'll take the last. You'll know because it'll be light at the end of the quay. Go on." },
         { n: "It was light at the end of the quay. Not the shed's one window. Light all along it, a soft gray light, the sky over the bay just beginning, and the pier ran out into it, long and wooden and old, further than she'd ever seen it run, and the shed was at the end with its door open, and nobody in it, and nobody in the doorway, just a table with a cloth on it, and a pair of oilskin gloves laid side by side on the cloth, wet." },

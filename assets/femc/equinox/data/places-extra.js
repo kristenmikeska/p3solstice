@@ -206,4 +206,9 @@
   Object.assign(P.cgFocus, { 'eqx-gore-concourse': '35% 50%', 'eqx-gore-bowls': '38% 50%', 'eqx-gore-rows': '35% 55%' });
   // Dec 13 2026: Haechan heat CGs (art section 74); the pair sits off centre in three of them.
   Object.assign(P.cgFocus, { 'eqx-hc-heat-lock': '70% 45%', 'eqx-hc-heat-dark': '42% 45%', 'eqx-hc-heat-hoodie': '35% 40%', 'eqx-hc-heat-door': '62% 45%' });
+  // Dec 13 2026 (wiring): art batch 247, the jobs after dark (section 55C-F): the shrine's torii at dawn (jobs-eerie-b.js jb-am-4)
+  // and Pier Zero by night and at first light (jb-fm-1, jb-fm-4) are outdoors; the receipt CG (jobs-eerie-a.js jb-ch-5) sits
+  // just left of centre.
+  add('outdoor', 'eqx-shrine-torii-dawn', 'eqx-pier-zero-');
+  P.cgFocus['eqx-chagall-receipt'] = '46% 55%';
 })();

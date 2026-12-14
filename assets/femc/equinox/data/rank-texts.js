@@ -20,7 +20,8 @@
    Group and duo links write in their own link thread, as living.js does; the parents in their family threads.
    [INVENTED — confirm]: the texts' contents (small facts named in the lead's report). No new flags.
    Sent photos (Dec 1 2026, EQUINOX-ART-TODO 66P): a message's img: 'tp-equinox-<name>' (textphotos.js; art/texts/equinox/)
-   makes it a photo bubble, the text its caption. Here: akihiko 3 (stopwatch), shinjiro 5 (tomatoes), yunjin 3 (gulls). */
+   makes it a photo bubble, the text its caption. Here: akihiko 3 (stopwatch), shinjiro 5 (tomatoes), yunjin 3 (gulls);
+   Dec 13 2026 (wiring): parents-strangers 3 (baduk), kazuha 3 (cat). */
 (() => {
   const X = (window.FEMC_GAME_LINK_EXTRAS ||= {});
   const ar = (id, n, t) => { const x = (X[id] ||= {}); x.afterRank = { ...(x.afterRank || {}), [n]: t }; };
@@ -357,7 +358,7 @@
       R('trio', 'sunghoon you said i', 3, [M('sunghoon', "I did. I'm practicing."), M('jay', "he's been practicing on the rice cooker. it's going really well")])] });
 
   // parents-strangers 3: two eyes (baduk with Mr. Goto); Miseon is taken or just home, so only Taejoon and Haechan write
-  ar('parents-strangers', 3, { thread: 'leehouse', slot: 'evening', msgs: [M('taesang-strangers', 'Two eyes.'), M('haechan', "he's been saying that at the table all night. two eyes. to the rice"), M('haechan', "i think it's for you")],
+  ar('parents-strangers', 3, { thread: 'leehouse', slot: 'evening', msgs: [{ ...M('taesang-strangers', 'Two eyes.'), img: 'tp-equinox-baduk' }, M('haechan', "he's been saying that at the table all night. two eyes. to the rice"), M('haechan', "i think it's for you")], // Dec 13 2026 (wiring)
     reply: [R('parents-strangers', 'two eyes live. tell him i remember', 3, [M('taesang-strangers', 'Good.')]),
       R('parents-strangers', '.', 2, [M('taesang-strangers', '.'), M('haechan', "they're doing it again")])] });
   // parents-strangers 5: the long pin; Taejoon asked the pharmacist himself; "Thursday" at Goto's door (not the river suppers)
@@ -480,7 +481,7 @@
       R('sakura', 'go to sleep sakura', 2, [M('sakura', "going. and she's at the stairs. and she's up. goodnight, co-caster")])] });
 
   // kazuha 3: cutting susuki on the flat stones in the first cool; "Come again on Thursday. The cat likes you."
-  ar('kazuha', 3, { slot: 'evening', noFlag: 'dead.kazuha', msgs: [M('kazuha', 'The grass is in a vase by the door now. It is taller than the vase. It is almost taller than me.'), M('kazuha', 'The cat sat on your stone after you left. I told him Thursday.')],
+  ar('kazuha', 3, { slot: 'evening', noFlag: 'dead.kazuha', msgs: [M('kazuha', 'The grass is in a vase by the door now. It is taller than the vase. It is almost taller than me.'), { ...M('kazuha', 'The cat sat on your stone after you left. I told him Thursday.'), img: 'tp-equinox-cat' }], // Dec 13 2026 (wiring)
     reply: [R('kazuha', 'tell him to save it for me', 3, [M('kazuha', 'He will sit on it. That is how cats save things, Solar-senpai.')]),
       R('kazuha', 'did you get all of it cut', 2, [M('kazuha', 'All of it. My hands smell green. The others say I smell like a field.')])] }); // Dec 13 2026 (review) (rank 3 can play after 1/20: no Chaewon by name)
   // kazuha 5: the sprung stage in the gym, "you walk like her now", walking loud on purpose, counted out to the gate

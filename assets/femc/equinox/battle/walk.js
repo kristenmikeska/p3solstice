@@ -25,7 +25,8 @@
    stays off-screen. Koromaru has every kind since art batch 223a (Dec 4 2026) but is never a rescuer or a helper (FULL, startTrip). The follower: its walk (creep), fading with the meter; with its `appear` / `vanish` sheets
    (art batch 189) it gathers when it shows and comes apart when Solar faces it (fades instead under reduced motion);
    `close`, `reach` and `peek` play in the grabs and peeks ("The follower's grabs and peeks", Nov 27). A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
-   the arc, act / hurt / light / signal → idle → walk frame 0). Solar's signal 5 (hiding) is not used (not approved).
+   the arc, act / hurt / light / signal → idle → walk frame 0). Solar's signal 5 is her hiding pose (Dec 13 2026, Kat's yes:
+   "Hiding" below; V / pad LT / the HIDE button by cover; the party's `hide` sheets when cut).
    Keys: ← → / A D walk, Shift / R run (hold), Space / L jump (hold = higher), ↑ / W / Enter / E enter a door, rest at a lamp,
    take the way down (↑ with nothing there jumps), ↓ crouch / at the way down: go down, ↓ + ← → back away (scared), C / [
    sneak, F / ] aim the light, Q / Tab "come on", S / Y scan, I / Esc items. Pad: the same keys (pad.js); its bar reads
@@ -52,7 +53,7 @@
   const G = 3900, JV = 1180, HOLD = 0.24, HOLD_G = 0.42, CROUCH = 0.09;
   const STEP = 6, GAP = Math.round(SH * 0.55 / STEP);
   const FPS = { walk: 9, idle: 1.1, jump: 10, run: 15, climb: 8, stairs: 8, drop: 10, sneak: 7, hurt: 8, scared: 7, act: 6, light: 3, signal: 10,
-    turn: 8, startle: 8, phone: 6, appear: 5, vanish: 6 };   // the follower's one-shots (~200 / ~170 ms a frame)
+    turn: 8, startle: 8, phone: 6, appear: 5, vanish: 6, hide: 1 };   // the follower's one-shots (~200 / ~170 ms a frame)
   const dreadOne = k => has('dread', k) && !RM();
   const FB = { run: 'walk', sneak: 'walk', scared: 'walk', stairs: 'walk', climb: 'walk', drop: 'jump', jump: 'walk', act: 'idle', hurt: 'idle', light: 'idle', signal: 'idle', turn: 'idle', startle: 'idle', phone: 'idle', idle: 'walk' };
   /* Art batch 207 (Nov 29; EQUINOX-ART-TODO 47T / 47S / 47P): `turn` (the whole body turning right -> left, 0-5), `startle`
@@ -125,7 +126,7 @@
       P: mk('solar'), F: party.map((id, i) => Object.assign(mk(id), { i, look: 0, lookT: 2 + i * 1.7 })), crumbs: [], cBase: 0,
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
       aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
-      grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [],
+      grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [], hide: null, hk: 0, hideTip: false,
       mom: null, fx: [], wn: {}, stk: null, drift: [], glitch: null, glitchT: rnd(3, 6), later: [], tripT: rnd(40, 90), tripDone: false, shhCD: 6, stCD: 6, handDone: false, stillT: 0, afterT: null, mate: null };
     S.mate = mateOf();
     const P = S.P;
@@ -186,12 +187,17 @@
     ArrowDown: 'down', ' ': 'jump', l: 'jump', L: 'jump', Enter: 'act', e: 'act', E: 'act', z: 'act', Z: 'act', Shift: 'run', r: 'run', R: 'run',
     c: 'sneak', C: 'sneak', '[': 'sneak', f: 'light', F: 'light', ']': 'light', q: 'come', Q: 'come', Tab: 'come',
     s: 'scan', S: 'scan', y: 'scan', Y: 'scan', i: 'items', I: 'items', Escape: 'items', Backspace: 'items', x: 'items', X: 'items',
-    m: 'strip', M: 'strip' };   // M: the floor strip (walk-strip.js, Nov 28)
+    m: 'strip', M: 'strip', v: 'hide', V: 'hide' };   // M: the floor strip (walk-strip.js, Nov 28); V: hide, held (Dec 13)
   function keyDown(e) {
-    const k = KEYS[e.key]; if (!k) return false;
+    let k = KEYS[e.key]; if (!k) return false;
     if (S && W.FemcWellDark && W.FemcWellDark.key(k, e)) return true;   // Lights Out takes the keys while it's up
     if (S && S.grab && S.phase === 'grab') { if ((k === 'left' || k === 'right' || k === 'jump') && !e.repeat) struggle(); return true; }
     if (!S || frozen()) return true;
+    // Hiding (Dec 13): Tab is the pad's LT; by cover it hides (held) instead of "come on". While hidden a held key's repeats
+    // change nothing, and any other key (move, jump, go in, run, sneak, the light) brings her out first, then does its thing.
+    if (k === 'come' && e.key === 'Tab' && (S.hide || coverNear())) k = 'hide';
+    if (k === 'hide') { if (!e.repeat && !S.hide && !startHide(e.key)) noCover(); return true; }
+    if (S.hide) { if (e.repeat) return true; if (k !== 'scan' && k !== 'items' && k !== 'strip') endHide(k === 'light' ? 'light' : 'move'); }
     if (k === 'left' || k === 'right' || k === 'run' || k === 'down') { keys[k] = true; if (k !== 'run' && k !== 'down') S.auto = null; if (k === 'down' && !e.repeat) press('down'); return true; }
     if (k === 'light') { keys.light = true; if (!e.repeat) aimLight(); return true; }
     if (e.repeat) return true;
@@ -204,6 +210,7 @@
     if (k === 'left' || k === 'right' || k === 'run' || k === 'down' || k === 'light') keys[k] = false;
     if (k === 'jump' || k === 'up') keys.jump = false;
     if (e.key === 'Shift') keys.run = false;
+    if (S && S.hide && (k === 'hide' || (e.key === 'Tab' && S.hide.src === 'Tab'))) endHide('let');   // let go: out of hiding
   }
   const clearKeys = () => { Object.keys(keys).forEach(k => { keys[k] = false; }); };
   document.addEventListener('keyup', keyUp);
@@ -252,6 +259,7 @@
       }
       return;
     }
+    if (S.hide) endHide('door');   // hiding (Dec 13): a Worn that already saw her still takes her in
     S.phase = 'going'; clearKeys();
     const P = S.P, x = S.lay.spots[n.id], kind = propOf(n), d = S.doors[n.id];
     await walkTo(x + (kind === 'lamp' ? -SH * 0.25 : 0));
@@ -287,7 +295,7 @@
   function emerge() {
     const P = S.P, map = S.map, n = MAPget(map.pos), x = S.lay.spots[map.pos] != null ? S.lay.spots[map.pos] : P.x;
     const was = S.enter || {};
-    S.phase = 'walk'; S.enter = null;
+    S.phase = 'walk'; S.enter = null; S.hide = null;
     Object.values(S.wn).forEach(w => { if (w.st !== 'wander') w.st = 'wander'; w.cd = Math.max(w.cd, 4); });   // the floor's Shadows give her a moment
     P.x = x; P.y = GY; P.st = 'walk'; P.a = 0; P.fade = 1; P.sink = 0; P.vx = P.vy = 0; P.jf = -1; P.one = null;
     // everyone comes out of the same door: the trail starts there, so they spread out behind her as she walks off
@@ -400,6 +408,7 @@
     if (!tail) return false;
     let kind = force || (full.length && Math.random() < 0.55 ? 'solar' : 'member');
     if (kind === 'solar' && !full.length) kind = 'member';
+    if (S.hide) endHide('grab');   // hiding (Dec 13) doesn't hide anyone from the follower
     S.peek = null; S.auto = null; S.bubs = [];
     T.one = null; T.k = 'close'; T.fr = 0; T.a = 0.95; T.gone = 0;
     if (kind === 'solar') {
@@ -593,7 +602,7 @@
   // delayed lines run on the walk's own clock (paused with it), not on wall time
   function later(sec, fn) { S.later.push({ t: sec, fn }); }
   const mateOf = () => S.F.find(m => has(m.id, 'act') && romance(m.id) && (WL_()[m.id] || {}).hand) || null;
-  const calmNow = () => S.phase === 'walk' && !S.arrive && !S.grab && !S.mom && !api.busy();
+  const calmNow = () => S.phase === 'walk' && !S.arrive && !S.grab && !S.mom && !S.hide && !api.busy();
   function startTrip() {
     const vs = S.F.filter(m => m.id !== 'koromaru' && has(m.id, 'hurt') && !m.gc && m.st === 'walk');
     if (!vs.length) return false;
@@ -681,6 +690,138 @@
     return false;
   };
 
+  /* ── Hiding (Dec 13 2026; Kat: "yes we need to make hiding poses"; EQUINOX-ART-WIRING 38 signal 5 and 76) ──
+     Cover, worked out from the floor's own layout (no new data): the wall beside every visible door and the way down (each
+     side, 0.62 of a door's width out from its middle: just past the frame) and each pile of jump rubble (each side, crouched
+     behind it). Spots closer than 0.35 Solar-heights merge into one; none where a lamp lights the floor (lampAt > 0.3).
+     Hold V (the pad's LT, which arrives as Tab: by cover it hides instead of "come on"; phones: the HIDE button that shows
+     by cover) within 0.35 of a spot: Solar slides onto it facing the door / the rubble, her phone light goes out (no cone,
+     no glint, almost no glow round her: lightAt and drawMask fade with S.hk over 0.25 s), and the party tucks in behind her
+     in a line (their `hide` sheet once it's cut: 0 pressed flat to the wall, 1 holding their breath, 2 crouched behind cover,
+     3 crouched holding their breath, 4 peeking, 5 easing out; the breath frames while a Worn is within 1.3 Solar-heights, the
+     first in line peeks once one has gone past; until the sheet exists: idle 4 crouching, Koromaru idle 5 lying down,
+     dimmed). Solar: signal 5 at a wall, idle 4 behind rubble.
+     The deal: a Worn that hasn't noticed her can't notice her while she hides (after a 0.15 s beat to get in place). If her
+     spot is within 2.2 Solar-heights of its door it comes looking: it paces out past her (a little faster), ~0.8 beyond, and
+     turns back. Once it has gone past, it walks on with its back to her (w.back) and won't notice her even out of cover until
+     it turns round (+0.6 s): that's the moment to slip past its door. It doesn't help once it has seen her ("!": it keeps
+     coming and takes her in), in a lamp's light, against the follower (a grab ends the hiding) or the Mother. Letting go,
+     moving, jumping, going in, running, sneaking or the light (F) brings her out. No rule, step count or room changes.
+     First time by cover: Fuuka's tip `eqx-hide` (battle.js api.tip, Equinox-only branch); her notes topic `eqx-hide` (Hiding).
+     Hooks: __eqxHide(true | false), __eqxWalkState().hide / .covers, worn[5] = 1 while its back is to her. */
+  const HIDE_R = 0.35, HIDE_SEEK = 2.2;
+  function lampAt(x) {
+    let l = 0;
+    S.map.nodes.forEach(n => {
+      if (!visible(n) || propOf(n) !== 'lamp') return; const lx = S.lay.spots[n.id]; if (lx == null) return;
+      l = Math.max(l, (n.used ? 0.5 : 0.8) * (1 - Math.abs(x - lx) / (SH * (n.used ? 1.1 : 1.7))));
+    });
+    return l;
+  }
+  let covS = null, covT = -1, covL = [];
+  function coverList() {
+    if (covS === S && covT === S.t) return covL;
+    const out = [], off = S.lay.DOOR * 0.62;
+    S.map.nodes.forEach(n => {
+      if (n.type === 'start' || !visible(n)) return; const x = S.lay.spots[n.id]; if (x == null) return;
+      const k = propOf(n); if (k !== 'door' && k !== 'stairs') return;
+      out.push({ x: x - off, f: 1, low: 0 }, { x: x + off, f: -1, low: 0 });   // facing the door, the party behind, away from it
+    });
+    S.lay.rubble.forEach(r => { out.push({ x: r.x - r.w * 0.56, f: 1, low: 1 }, { x: r.x + r.w * 0.56, f: -1, low: 1 }); });
+    out.sort((a, b) => a.x - b.x);
+    const m = [];
+    out.forEach(c => { const p = m[m.length - 1]; if (p && p.low === c.low && c.x - p.x < SH * 0.35) { p.x = (p.x + c.x) / 2; p.f = 0; } else m.push(Object.assign({}, c)); });
+    covS = S; covT = S.t;
+    covL = m.filter(c => c.x > -SH * 0.3 && c.x < S.lay.end - SH * 0.5 && lampAt(c.x) <= 0.3);
+    return covL;
+  }
+  function coverNear() {
+    if (!S || S.P.st !== 'walk' || S.phase !== 'walk' || S.arrive) return null;
+    let best = null, bd = SH * HIDE_R;
+    coverList().forEach(c => { const d = Math.abs(c.x - S.P.x); if (d < bd) { bd = d; best = c; } });
+    return best;
+  }
+  const hidNow = () => !!(S.hide && S.hide.t > 0.15);
+  function startHide(src) {
+    if (!S || S.hide || frozen() || S.grab || S.mom) return false;
+    const P = S.P; if (P.st !== 'walk' || P.jc > 0) return false;
+    const c = coverNear(); if (!c) return false;
+    const seen = Object.values(S.wn).some(w => !w.gone && (w.st === 'notice' || w.st === 'chase'));
+    S.hide = { c, t: 0, src: src || 'key', f: c.f || P.f, seen, near: false, peek: false, passed: 0 };
+    S.auto = null; P.one = null; P.turn = null; P.run = false; P.back = false; P.moving = false;
+    keys.left = keys.right = keys.run = keys.down = keys.light = false;
+    S.F.forEach(m => { m.one = null; m.hurry = 0; });
+    api.sfx('move');
+    flash(seen ? 'It already saw you' : 'Hiding');
+    return true;
+  }
+  let noCoverT = 0;
+  function noCover() { if (S.t - noCoverT < 1.5) return; noCoverT = S.t; flash('Nothing to hide behind'); }
+  function endHide(why) {
+    const H = S && S.hide; if (!H) return;
+    S.hide = null;
+    const P = S.P;
+    // everyone steps back onto her trail where they stand: a fresh trail from the last of them up to her, so nobody jumps
+    if (S.F.length) {
+      const far = S.F.reduce((a, m) => (Math.abs(m.x - P.x) > Math.abs(a - P.x) ? m.x : a), P.x);
+      const n = Math.max(1, Math.ceil(Math.abs(P.x - far) / STEP));
+      S.crumbs = []; S.cBase = 0;
+      for (let k = 0; k <= n; k++) S.crumbs.push({ x: far + (P.x - far) * k / n, y: GY, st: 'walk' });
+      S.F.forEach(m => {
+        let bi = 0, bd = 1e9; S.crumbs.forEach((c, k) => { const d = Math.abs(c.x - m.x); if (d < bd) { bd = d; bi = k; } });
+        m.cn = bi; m.hid = 0; m.y = GY; m.st = 'walk';
+        if (why !== 'grab' && has(m.id, 'hide')) play(m, 'hide', [5], 0.45);
+      });
+    }
+    if (why === 'let' && H.t > 1.2 && has('solar', 'signal')) play(P, 'signal', [4], 0.6);
+    if (why === 'light') flash('Light on');
+  }
+  function upHide(dt) {
+    const H = S.hide;
+    S.hk = clamp(S.hk + (H ? 1 : -1) * dt / (RM() ? 0.08 : 0.25), 0, 1);
+    if (!H) return;
+    const P = S.P;
+    if (frozen() || S.grab || P.st !== 'walk') return endHide('stop');
+    H.t += dt;
+    P.x += clamp(H.c.x - P.x, -SH * 2 * dt, SH * 2 * dt); P.f = H.f; P.y = GY; P.moving = false;
+    const ws = Object.values(S.wn).filter(w => !w.gone && w.a > 0.05);
+    H.near = ws.some(w => Math.abs(w.x - P.x) < SH * 1.3);
+    H.peek = ws.some(w => w.back);
+  }
+  // the party tucks in behind her (called from upFollowers while she hides)
+  function hideFollow(m, i, dt) {
+    const H = S.hide, gap = SH * (m.id === 'koromaru' ? 0.16 : 0.2), tx = H.c.x - H.f * (SH * 0.26 + i * gap), dx = tx - m.x;
+    if (Math.abs(dx) > 3) {
+      const s = Math.sign(dx) * Math.min(Math.abs(dx), WALK_V * 0.9 * dt);
+      m.x += s; m.f = Math.sign(dx); m.moving = true; m.sneak = true; m.run = false; m.hid = 0;
+      step(m, Math.abs(s), STRIDE * 0.6, 'sneak');
+    } else { m.moving = false; m.f = H.f; m.hid = Math.min(1, (m.hid || 0) + dt * 4); }
+    m.y = GY; m.st = 'walk'; m.jf = -1; m.look = 0; m.lk = 0; m.hold = 0;
+    return true;
+  }
+  // the frame of someone hiding: Solar's signal 5 / idle 4; the party's hide sheet, else crouched (Koromaru lying down)
+  function hideFrame(e) {
+    const H = S.hide, low = H.c.low;
+    let kind, fr;
+    if (e === S.P) {
+      const sg = sheet('solar', 'signal');
+      if (!low && sg && sg.n > 5) { kind = 'signal'; fr = 5; } else { kind = 'idle'; fr = 4; }
+    } else if (has(e.id, 'hide')) {
+      kind = 'hide'; fr = low ? (H.near ? 3 : 2) : (H.near ? 1 : 0);
+      if (H.peek && S.F[0] === e) fr = 4;
+    } else { kind = 'idle'; fr = e.id === 'koromaru' ? 5 : 4; }
+    const sh = sheet(e.id, kind); if (!sh) return null;
+    return { kind, fr: ((fr % sh.n) + sh.n) % sh.n, sh };
+  }
+  const hideKey = () => root.classList.contains('bt-pad') ? (root.classList.contains('bt-pad-ps') ? 'L2' : 'LT') : (W.matchMedia && W.matchMedia('(pointer: coarse)').matches ? 'HIDE' : 'V');
+  // Fuuka's tip and her notes (battle.js D.tips / D.glossary; the tip shows through api.tip, the Equinox-only walk api)
+  const BD = W.FEMC_BATTLE_DATA;
+  if (BD && BD.tips) BD.tips['eqx-hide'] = ['eqx-hide', 'By a wall next to a door, or behind rubble, hold V (LT on a pad) to hide. Your light goes out, and a Worn that hasn’t seen you will walk right past. Move or let go to come out.'];
+  if (BD && Array.isArray(BD.glossary) && !BD.glossary.some(g => g.id === 'eqx-hide')) {
+    const at = BD.glossary.findIndex(g => g.id === 'eqx-eyes');
+    BD.glossary.splice(at < 0 ? BD.glossary.length : at + 1, 0, { id: 'eqx-hide', name: 'Hiding', text: 'Next to a door (the wall just beside its frame), or behind a pile of rubble, hold V (LT on a pad; HIDE on a phone) to hide. Your phone light goes out and everyone tucks in behind you. A Worn that hasn’t noticed you can’t see you while you hide, and if you’re near its door it comes looking: it walks right past you, a little way on, then turns back. While its back is to you, it won’t notice you even out in the open, so that’s when to slip past its door. Hiding won’t help once it has seen you (a “!”), in a lamp’s light, or against whatever follows you. Moving, jumping, the light (F) or letting go brings you out.' });
+  }
+
   /* ── Update ── */
   function viewW() { return dom ? dom.cv.clientWidth / Math.max(1, dom.cv.clientHeight) * VH : VH * 16 / 9; }
   function update(dt) {
@@ -688,6 +829,7 @@
     const P = S.P;
     if (S.arrive) { upArrival(dt); if (S.arrive) { upPlayer(dt, true); } }
     else upPlayer(dt, false);
+    upHide(dt);   // hiding (Dec 13)
     record();
     upFollowers(dt);
     upOne(P, dt); S.F.forEach(m => upOne(m, dt));
@@ -719,6 +861,7 @@
     if (P.fade) { P.a = clamp(P.a + P.fade * dt * (P.fade < 0 ? 2.6 : 2.2), 0, 1); if ((P.fade < 0 && P.a <= 0) || (P.fade > 0 && P.a >= 1)) P.fade = 0; }
     if (P.st === 'down') { P.sink = Math.min(1, P.sink + dt * 0.95); P.ph += dt * place('solar', 'stairs').fps; P.x -= SH * 0.25 * dt; P.moving = true; return; }
     if (P.st === 'climb' || P.st === 'drop' || P.st === 'ledge') return;
+    if (S.hide) { if (keys.left || keys.right) endHide('move'); else { P.moving = false; return; } }   // hiding: still (the touch pad's arrows bring her out)
     if (P.landT > 0) P.landT -= dt;
     if (P.st === 'walk' && P.jc > 0) { P.jc -= dt; if (dir) face(P, dir); if (P.jc <= 0) takeoff(dir); return; }
     if (P.st === 'walk') {
@@ -805,6 +948,7 @@
     S.F.forEach((m, i) => {
       if (m.arr || m.gc) return;
       m.px = m.x;
+      if (S.hide && hideFollow(m, i, dt)) return;   // hiding: tucked in behind her (Dec 13)
       if (m.fade) { if (m.delay > 0) { m.delay -= dt; } else { m.a = clamp(m.a + m.fade * dt * 2.4, 0, 1); if (m.a >= 1 || m.a <= 0) m.fade = 0; } }
       if (m.toDoor) { // following Solar through a door
         m.toDoor.t += dt; if (m.toDoor.t < 0) return;
@@ -971,6 +1115,7 @@
   /* ── Which frame someone shows ── */
   function frameOf(e) {
     const id = e.id, moving = e.moving;
+    if (S.hide && (e === S.P || e.hid > 0) && !moving) { const hf = hideFrame(e); if (hf) return hf; }   // hiding (Dec 13)
     let kind, fr;
     if (e.one) {
       const o = e.one, i = Math.min(o.frames.length - 1, Math.floor(o.t / o.dur * o.frames.length));
@@ -1039,14 +1184,11 @@
   }
   // how lit a spot on the floor is, 0..1: Solar's phone (ahead of her), the little light round her, the lamps
   function lightAt(x) {
-    const P = S.P, hx = P.x + P.f * SH * 0.2, dx = x - hx, R = SH * (keys.light && !P.moving ? 3 : 2.6) * Math.max(0.2, P.a);
+    const P = S.P, hx = P.x + P.f * SH * 0.2, dx = x - hx, R = SH * (keys.light && !P.moving ? 3 : 2.6) * Math.max(0.2, P.a), hk = S.hk || 0;
     let l = 0;
-    if (Math.sign(dx) === P.f || Math.abs(dx) < SH * 0.3) l = Math.max(l, 1 - Math.abs(dx) / R);
-    l = Math.max(l, 0.75 * (1 - Math.abs(x - P.x) / (SH * 0.95)));
-    S.map.nodes.forEach(n => {
-      if (!visible(n) || propOf(n) !== 'lamp') return; const lx = S.lay.spots[n.id]; if (lx == null) return;
-      l = Math.max(l, (n.used ? 0.5 : 0.8) * (1 - Math.abs(x - lx) / (SH * (n.used ? 1.1 : 1.7))));
-    });
+    if (Math.sign(dx) === P.f || Math.abs(dx) < SH * 0.3) l = Math.max(l, (1 - Math.abs(dx) / R) * (1 - hk));   // hiding: the cone goes out
+    l = Math.max(l, (0.75 - 0.63 * hk) * (1 - Math.abs(x - P.x) / (SH * 0.95)));
+    l = Math.max(l, lampAt(x));
     return clamp(l * flicker(), 0, 1);
   }
   const wornH = w => SH * ((IDX()[w.id] || {}).s || 1);
@@ -1072,9 +1214,19 @@
       const free = !frozen() && !S.grab && P.st === 'walk' && live(n);
       if (w.st === 'wander') {
         const out = w.x - w.x0;
-        if (Math.abs(out) > SH * 0.9 && Math.sign(out) === w.f) w.f = -w.f;
-        w.x += w.f * SH * 0.13 * dt; w.ph = (w.ph + dt * 5) % 3;
-        if (!calm && free && w.cd <= 0 && d < reach) { w.st = 'notice'; w.t = 0; w.f = Math.sign(dx) || 1; cue('!', w.x, GY - hgt * 1.05, 'close', 0); }
+        // hiding (Dec 13): with her hidden near its door it comes looking, past her and a little beyond, then turns back
+        const hx = hidNow() ? S.hide.c.x : null, seek = hx != null && Math.abs(hx - w.x0) < SH * HIDE_SEEK;
+        let lim = seek && Math.sign(out) === Math.sign(hx - w.x0) ? Math.max(SH * 0.9, Math.abs(hx - w.x0) + SH * 0.8) : SH * 0.9;
+        if (seek) w.far = Math.max(w.far || 0, lim); else if (w.back && w.far) lim = Math.max(lim, w.far);   // it walks on to where it was going
+        if (Math.abs(out) > lim && Math.sign(out) === w.f) { w.f = -w.f; w.far = 0; if (w.back) { w.back = false; w.bg = 0.6; } }
+        const wx = w.x;
+        w.x += w.f * SH * (seek ? 0.22 : 0.13) * dt; w.ph = (w.ph + dt * (seek ? 6 : 5)) % 3;
+        if (hx != null && Math.sign(wx - P.x) !== Math.sign(w.x - P.x) && Math.abs(w.x - P.x) < SH * 0.6) {   // it went past her
+          w.back = true; S.hide.passed++; if (S.hide.passed === 1) flash('It went past');
+        }
+        if (w.bg > 0) w.bg -= dt;
+        const away = (w.back && Math.sign(dx) !== w.f) || w.bg > 0;   // its back is to her
+        if (!calm && free && w.cd <= 0 && d < reach && !hidNow() && !away) { w.st = 'notice'; w.t = 0; w.f = Math.sign(dx) || 1; cue('!', w.x, GY - hgt * 1.05, 'close', 0); }
       } else if (w.st === 'notice') {
         if (w.t > 0.35) { w.st = 'chase'; w.t = 0; if (FXI()['ui-alert']) { S.cues = S.cues.filter(c => !(c.mk === 0 && Math.abs(c.x - w.x) < SH)); cue('!', w.x, GY - hgt * 1.05, 'close', 1); } }
       } else if (w.st === 'chase') {
@@ -1277,7 +1429,7 @@
     for (let i = S.F.length - 1; i >= 0; i--) {
       const m = S.F[i]; if (m.a <= 0.01 && !m.arr) continue;
       const clip = m.st === 'down' ? GY + 2 - 0 : null;
-      sprite(cx, m, m.x, m.y + (m.st === 'down' ? m.sink * SH * 0.9 : 0), m.f, m.a * (m.st === 'down' ? 1 - Math.max(0, m.sink - 0.6) / 0.4 : 1), clip);
+      sprite(cx, m, m.x, m.y + (m.st === 'down' ? m.sink * SH * 0.9 : 0), m.f, m.a * (m.st === 'down' ? 1 - Math.max(0, m.sink - 0.6) / 0.4 : 1) * (m.hid > 0 && S.hide ? 1 - 0.22 * m.hid : 1), clip);   // hiding: dimmed
       lit.push(m);
     }
     const sp = sprite(cx, P, P.x, P.y + (P.st === 'down' ? P.sink * SH * 0.9 : 0), P.f, P.a * (P.st === 'down' ? 1 - Math.max(0, P.sink - 0.6) / 0.4 : 1), P.st === 'down' ? GY + 2 : null);
@@ -1477,13 +1629,14 @@
     const hand = sp && P.a > 0.05 ? [sp.hx, sp.hy] : [P.x + P.f * SH * 0.2, P.y - SH * 0.65];
     const up = keys.light && !P.moving, aim = P.st === 'climb' ? Math.PI / 2 : (S.aim > 0 ? -0.6 : S.aim < 0 ? 0.45 : 0.05) + (sp && sp.kind === 'light' && sp.fr === 5 ? -1 : 0);
     const ang = P.f > 0 ? aim : Math.PI - aim, R = SH * (up ? 3 : 2.6) * Math.max(0.2, P.a), half = up ? 0.55 : 0.38;
-    [[half * 1.45, 0.45], [half, 1]].forEach(([h, k]) => {
+    const hk = S.hk || 0;   // hiding (Dec 13): the cone fades out, the glow round them shrinks
+    (hk >= 1 ? [] : [[half * 1.45, 0.45 * (1 - hk)], [half, 1 - hk]]).forEach(([h, k]) => {
       const g = mx.createRadialGradient(hand[0], hand[1], 0, hand[0], hand[1], R);
       g.addColorStop(0, `rgba(0,0,0,${k * flick})`); g.addColorStop(0.55, `rgba(0,0,0,${0.8 * k * flick})`); g.addColorStop(1, 'rgba(0,0,0,0)');
       mx.fillStyle = g; mx.beginPath(); mx.moveTo(hand[0], hand[1]); mx.arc(hand[0], hand[1], R, ang - h, ang + h); mx.closePath(); mx.fill();
     });
-    hole(mx, P.x, P.y - SH * 0.45, SH * 0.95, 0.62 * Math.max(0.3, P.a));
-    S.F.forEach(m => { if (m.a > 0.05) hole(mx, m.x, m.y - SH * 0.45, SH * 0.8, 0.5); });
+    hole(mx, P.x, P.y - SH * 0.45, SH * 0.95, (0.62 - 0.42 * hk) * Math.max(0.3, P.a));
+    S.F.forEach(m => { if (m.a > 0.05) hole(mx, m.x, m.y - SH * 0.45, SH * 0.8, 0.5 - 0.34 * hk); });
     // lamps (rest spots), lit doors, the ladder's light from above
     const L = LAY()[S.bn], ps = SH * 1.15 / L.prop.h;
     S.map.nodes.forEach(n => {
@@ -1525,8 +1678,9 @@
       }
       if (S.map.reaper && S.map.reaper.node === n.id && !CALM()) glow(x, GY - SH * 0.5, SH * 1.1, `rgba(200,10,30,${0.18 + (RM() ? 0 : 0.12 * Math.sin(S.t * 3))})`);
     });
-    if (sp && P.a > 0.05) { glow(sp.hx, sp.hy, SH * 0.3, `rgba(246,239,233,${0.08 * P.a})`); fxDraw('light', S.stage >= 3 && flicker() < 0.8 ? 3 : 0, sp.hx, sp.hy, SH * (0.2 + (RM() ? 0 : 0.03 * Math.sin(S.t * 5))), 'c', 0.55 * P.a); }
-    if (!PERF()) {
+    const lit = 1 - (S.hk || 0);   // hiding: no phone glint, no motes in a light that's out
+    if (sp && P.a > 0.05 && lit > 0.01) { glow(sp.hx, sp.hy, SH * 0.3, `rgba(246,239,233,${0.08 * P.a * lit})`); fxDraw('light', S.stage >= 3 && flicker() < 0.8 ? 3 : 0, sp.hx, sp.hy, SH * (0.2 + (RM() ? 0 : 0.03 * Math.sin(S.t * 5))), 'c', 0.55 * P.a * lit); }
+    if (!PERF() && lit > 0.5) {
       const vw = viewW();
       S.motes.forEach(m => {
         const x = S.cam.x + m.x * vw, y = m.y * VH;
@@ -1596,6 +1750,7 @@
       ${uiSrc('ui-phone', 0) ? `<div class="wk-phone" aria-hidden="true"><img alt="" src="${uiSrc('ui-phone', 0)}"><b>0%</b></div>` : ''}
       <div class="wk-hint${uiSrc('ui-tags', 0) ? ' art' : ''}" aria-live="polite"></div>
       <div class="wk-flash"></div><img class="wk-ban" alt="" aria-hidden="true">
+      <button type="button" class="wk-hidebtn" aria-label="Hide (hold)">HIDE</button>
       <div class="wk-title" hidden>${(LAY()[S.bn] || {}).title ? `<img alt="" src="${layer(S.bn, 'title')}">` : ''}<p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
       </div>
       <div class="wk-low">
@@ -1612,7 +1767,7 @@
             ${a.ticket != null ? `<button type="button" class="bt-btn" data-wk="ticket"${a.ticket ? '' : ' disabled'}><span>Through Ticket</span><small>${a.ticket ? 'Straight to the stairs' : 'Used tonight'}</small></button>` : ''}
           </div>
           <div class="wk-party">${party}</div>
-          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · ↓ crouch · C sneak · F light · Q come on · S scan · M floor map · I menu · H help</p></div>
+          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · ↓ crouch · C sneak · F light · hold V by cover hide · Q come on · S scan · M floor map · I menu · H help</p></div>
       </div>`;
   }
   let hudSig = '';
@@ -1631,7 +1786,19 @@
     }
     // the hint over Solar
     const n = !frozen() ? nearRoom() : null, hint = dom.querySelector('.wk-hint');
-    const key = n ? n.id + (live(n) ? 'L' : '') : '';
+    const cv = !n && !frozen() ? (S.hide ? S.hide.c : coverNear()) : null;   // hiding (Dec 13): cover close by
+    const key = n ? n.id + (live(n) ? 'L' : '') : cv ? 'cv' + Math.round(cv.x) + (S.hide ? 'h' : '') + hideKey() : '';
+    const hb = dom.querySelector('.wk-hidebtn'); if (hb) hb.classList.toggle('near', !!cv);
+    if (cv && !S.hideTip && api.tip) { S.hideTip = true; api.tip('eqx-hide'); }
+    if (key !== dom.hintKey && !n && cv) {
+      dom.hintKey = key;
+      const txt = S.hide ? 'Hidden · move to come out' : `Hold ${hideKey()} · Hide`;
+      if (hint.classList.contains('art') && uiSrc('ui-tags', S.hide ? 4 : 0)) {
+        hint.innerHTML = '<span></span>'; hint.querySelector('span').textContent = txt;
+        hint.style.backgroundImage = `url("${uiSrc('ui-tags', S.hide ? 4 : 0)}")`; hint.dataset.tag = S.hide ? '4' : '0';
+      } else hint.textContent = txt;
+      hint.classList.toggle('dim', !!S.hide); hint.classList.add('on');
+    }
     if (key !== dom.hintKey) {
       dom.hintKey = key;
       if (n && n.type !== 'start' || n && live(n)) {
@@ -1706,16 +1873,25 @@
       b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
       b.addEventListener('contextmenu', e => e.preventDefault());
     });
+    // hiding (Dec 13): the HIDE button (phones; shown by cover, walk.css .wk-hidebtn.near), held
+    const hbt = el.querySelector('.wk-hidebtn');
+    if (hbt) {
+      const hOn = e => { e.preventDefault(); if (S && !S.hide && !startHide('touch')) noCover(); hbt.classList.toggle('on', !!(S && S.hide)); };
+      const hOff = () => { hbt.classList.remove('on'); if (S && S.hide && S.hide.src === 'touch') endHide('let'); };
+      hbt.addEventListener('pointerdown', hOn); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => hbt.addEventListener(t, hOff));
+      hbt.addEventListener('contextmenu', e => e.preventDefault());
+    }
     // tap the floor: walk there; tap a lit door: walk there and go in
     cv.addEventListener('click', e => {
       if (frozen() || S.grab) return;
+      if (S.hide) endHide('move');   // hiding: a tap on the floor brings her out
       const r = cv.getBoundingClientRect(), wx = S.cam.x + (e.clientX - r.left) / r.width * viewW();
       let hit = null;
       S.map.nodes.forEach(n => { const x = S.lay.spots[n.id]; if (x != null && visible(n) && Math.abs(x - wx) < SH * 0.4) hit = n; });
       if (hit && live(hit)) use(hit); else S.auto = { x: wx, res: null };
     });
     dom.ctl = {
-      kind: 'map', prompts: [['dpad', 'Walk'], ['a', 'Go in'], ['x', 'Jump'], ['rt', 'Run'], ['lb', 'Sneak'], ['rb', 'Light'], ['b', 'Menu'], ['y', 'Scan']],
+      kind: 'map', prompts: [['dpad', 'Walk'], ['a', 'Go in'], ['x', 'Jump'], ['rt', 'Run'], ['lb', 'Sneak'], ['rb', 'Light'], ['lt', 'Hide (hold)'], ['b', 'Menu'], ['y', 'Scan']],
       key: keyDown, move() {}, pick() { press('act'); }, back() { press('items'); }, go: id => a.go(id)
     };
     a.setCtl(dom.ctl);
@@ -1736,9 +1912,11 @@
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
     near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,
     grab: S.grab && { kind: S.grab.kind, st: S.grab.st, who: (S.grab.res || S.grab.vic).id, rom: S.grab.rom, saver: S.grab.saver && S.grab.saver.id }, grabN: S.grabN, peek: S.peek && S.peek.st, mom: S.mom && S.mom.k, mate: S.mate && S.mate.id, bubs: S.bubs.map(b => [b.e.id, b.txt]),
-    worn: Object.values(S.wn || {}).map(w => [w.n.id, w.id, w.st, +w.l.toFixed(2), Math.round(w.x)]), stalker: S.stk && [Math.round(S.stk.x), +S.stk.a.toFixed(2)], fx: S.fx.length };
+    worn: Object.values(S.wn || {}).map(w => [w.n.id, w.id, w.st, +w.l.toFixed(2), Math.round(w.x), w.back ? 1 : 0]),
+    hide: S.hide && { x: Math.round(S.hide.c.x), low: S.hide.c.low, t: +S.hide.t.toFixed(2), near: S.hide.near, passed: S.hide.passed, seen: S.hide.seen }, covers: coverList().map(c => [Math.round(c.x), c.low]), stalker: S.stk && [Math.round(S.stk.x), +S.stk.a.toFixed(2)], fx: S.fx.length };
   W.__eqxWalkStep = n => { if (!S || !dom) return; size(); for (let i = 0; i < (n || 1); i++) update(1 / 60); render(); return W.__eqxWalkState(); };
   W.__eqxGrab = kind => !!(S && !S.grab && S.F.length && startGrab(kind));
   W.__eqxPeek = () => !!(S && !S.peek && startPeek());
+  W.__eqxHide = on => { if (!S) return false; if (on) return startHide('test'); endHide('let'); return true; };
   W.__eqxWalkKey = (k, on) => { if (on) keyDown({ key: k, repeat: false }); else keyUp({ key: k }); };
 })();

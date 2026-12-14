@@ -35,7 +35,10 @@
    and the siege's `T.actor(…, 'siege')` already asked for them.
    Art batch 227 (Dec 5): fire-friends, the group CG for Hyein's fire pick (FIRE_CG; nothing else changed).
    Still stand-ins (the real file replaces each by itself, trips.js "Art"):
-     anyone with no ski sheet (S.E.E.S., Koromaru the referee) -> the face circles
+     anyone with no siege sheet (Mitsuru, Ken; Koromaru the referee) -> the face circles
+   Art batches 239-240 (Dec 11-13; EQUINOX-ART-TODO 73D, Kat's trip group): walk sheets for Akihiko, Junpei and Mitsuru (the
+   planner's walk-ins); Akihiko's and Junpei's siege sheets play by themselves in the siege (person() asks for every side).
+   Their ski sheets (and Mitsuru's) are unused like the mains': only Solar skis on screen.
    Not used: the ski sheet's jump (no bumps on the run), the other sheets' ski sheets, skikit cells 1-5 (skis, poles, sled,
    tray, goggles).
    New lines (not in the demo) are marked NEW. */

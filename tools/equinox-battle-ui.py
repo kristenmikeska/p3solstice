@@ -4,8 +4,9 @@ black-and-white head plates trimmed, and the big fighters' 3 x 2 sheets cut into
 moved, renamed or rewritten): the eq-bui-*, eq-bui2-* and eq-big-* PNGs in ~/Documents/UniverseHub-Images/Femc Mode Images/
 Equinox/ (the top first, then its subfolders: equinox-walk.py's src_files). Re-run any time; a missing source is skipped.
 
-  python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [pass] [fx] [allout] [WHO ...] [--preview DIR]
-        default: all six; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
+  python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [pass] [fx] [allout] [skill] [strike] [cards] [theurgy] [finish]
+        [WHO ...] [--preview DIR]
+        default: all eleven; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
         --preview writes contact sheets of every piece and frame into DIR (frames over a red ground line)
 
 OUT  assets/femc/equinox/battle/art/revamp/
@@ -23,6 +24,12 @@ OUT  assets/femc/equinox/battle/art/revamp/
                                 glass as fractions of the frame (r of its width), so the page can lay it over the clock
        allout/slash.webp        69B finish slash: kept on its whole 16:9 canvas (it runs corner to corner as drawn), haze cleared
                                 (art batch 218, Dec 2: index.allout = {cloud: {size, n, c}, glass: {size, n, c, ring}, slash: [w, h]})
+       Section 71 (art batch 246, Dec 13; each function's docstring has the details):
+       skill/<name>.webp        71C-F skill effects: one 3 x 2 sheet each for fx.js (index.skill = FEMC_FX_ART entries)
+       strike/<who>-0..2.webp   71H Theurgy strike sheets (three panels on one canvas, as Hanni's)
+       onemore/<who>.webp, entrance/<who>.webp   71J eye strips (1800 x 360), 71K entrance cards (1600 x 900)
+       theurgy/bg.webp, <who>-char.webp, <who>-persona.webp   71G layers on the 1600 x 900 cut-in canvas
+       finish/<who>.webp + card-front, card-back, break-0..5, thread-0..5, hand-hour, hand-minute, strip   71A / 71B
        index.js                 window.EQX_REVAMP = { ui: {piece: [w, h]}, heads: {who: [w, h]}, fighters: {who: {canvas: [W, H],
                                   baseline: y (px from the top: the ground line), cx: the centre line x, fig: idle frame 0's
                                   head-to-heel px, sheets: {sheet: 6}, scale: {sheet: the size it was drawn at vs idle}}},
@@ -571,6 +578,261 @@ def cut_allout(index, pv):
     if pv: contact([(f'{w}-{n}', OUT / 'allout' / f'{w}-{n}.webp') for w in ('cloud', 'glass') if w in got for n in range(6)], pv / 'revamp-allout.png', 200)
 
 
+# ── Section 71 (art batch 246, Dec 13 2026): the battle revamp, part 2 ─────────────────────────────────────────────────
+# EQUINOX-ART-TODO 71A-71K for the returning fighters (Hanni, Yunjin and Hyein's own Theurgy / strike / strip / entrance art is
+# in the shared folders since Nov 19 and stays there), the finish cut-outs for all sixteen, and every skill-effect sheet.
+B71 = ['solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro',
+       'koromaru', 'ken']
+FINISH_WHO = B71 + ['hanni', 'yunjin', 'hyein']
+ELEMS = ['fire', 'ice', 'elec', 'wind', 'light', 'dark', 'almighty', 'slash', 'strike', 'pierce']
+SKILL_SOLO = ['heal', 'cure', 'revive', 'buff', 'debuff', 'hama', 'mudo',
+              'bind', 'charm', 'disorient', 'distress', 'fear', 'freeze', 'poison', 'shock']
+SKILL_CELL = 320                     # px per frame (Solstice's sheets are 256; Kat's lineart stays crisper a little bigger)
+BONE_SPARK = {'light', 'heal', 'cure', 'revive', 'hama', 'buff', 'ice', 'freeze'}   # fx.js's impact sparks: bone, else blood red
+TH_W, TH_H = 1600, 900               # the Theurgy canvas (battle.css covers the screen with every layer)
+CHAR_X, PER_X = 0.36, 0.67           # where the fighter and the Persona stand on it (centre x): the fighter lunges left, at the Shadows
+
+
+def skill_name_ok(n):
+    """an eq-fx-<n>.png that fx.js can play: an element (+ -heavy or -<member id>), a heal / support / instant kill, an ailment"""
+    if n in ELEMS or n in SKILL_SOLO: return True
+    e, _, s = n.partition('-')
+    return e in ELEMS and (s == 'heavy' or s in FINISH_WHO)
+
+
+def load_soft(p):
+    """an effect sheet: its soft glows kept (only alpha 1-8 specks and anything over 14 px from the ink are cleared)"""
+    a = np.asarray(Image.open(p).convert('RGBA')).copy(); al = a[..., 3]
+    keep = nd.binary_dilation(al > 60, iterations=14)
+    gone = ((~keep) | (al <= 8)) & (al > 0); a[gone, 3] = 0
+    a[a[..., 3] >= 245, 3] = 255
+    return a, gone.mean()
+
+
+def cut_skill(index, pv):
+    """71C-71F: each eq-fx-<name>.png (3 x 2, transparent) -> skill/<name>.webp, one 3 x 2 sheet of SKILL_CELL px frames in the
+    format fx.js plays (window.FEMC_FX_ART entries: cell, frames, peak, blend, v + spark, scale). Every frame is the square round
+    its cell's centre that holds the ink of all six (so the effect keeps its own motion), cut from its own cell only. A variant
+    (-heavy, -<who>) drawn bigger in its cell than its element's base sheet gets scale = that ratio, so it plays bigger."""
+    got, half_of = {}, {}
+    # not the `equinox ui` folders: its eq-fx-light.png is the Well walk's lantern light, not a skill sheet (71C has no base light)
+    fx_src = {}
+    for q in ew.src_files('eq-fx-*.png'):
+        if not any(part.lower().startswith('equinox ui') for part in q.relative_to(ew.SRC).parts[:-1]): fx_src.setdefault(q.name[6:-4], q)
+    names = sorted(set(fx_src) - set(FX))
+    for n in [x for x in names if skill_name_ok(x)]:
+        p = fx_src[n]; a, frac = load_soft(p)
+        r = a.shape[1] / a.shape[0]
+        if not 1.4 < r < 1.6: problems.append(f'{p.name}: {a.shape[1]} x {a.shape[0]} is not a 3 x 2 sheet of squares')
+        cells = grid_cells(a); half = 0
+        for k, (x0, y0, x1, y1) in enumerate(cells):
+            c = a[y0:y1, x0:x1]; ys, xs = np.nonzero(c[..., 3] > 24)
+            if not len(xs): problems.append(f'{p.name}: frame {k + 1} is empty'); continue
+            cw, ch = x1 - x0, y1 - y0
+            half = max(half, cw / 2 - xs.min(), xs.max() + 1 - cw / 2, ch / 2 - ys.min(), ys.max() + 1 - ch / 2)
+            m = c[..., 3] > 128
+            if m[0].sum() > 2 or m[-1].sum() > 2 or m[:, 0].sum() > 2 or m[:, -1].sum() > 2:
+                problems.append(f'{p.name}: frame {k + 1} runs into its cell edge (cut off there)')
+        half = int(np.ceil(half + PAD)); S = 2 * half
+        sheet = np.zeros((SKILL_CELL * 2, SKILL_CELL * 3, 4), np.uint8)
+        for k, (x0, y0, x1, y1) in enumerate(cells):
+            cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+            fr = np.zeros((S, S, 4), np.uint8)
+            X0, Y0, X1, Y1 = max(cx - half, x0), max(cy - half, y0), min(cx + half, x1), min(cy + half, y1)
+            fr[Y0 - (cy - half):Y1 - (cy - half), X0 - (cx - half):X1 - (cx - half)] = a[Y0:Y1, X0:X1]
+            fr = np.asarray(Image.fromarray(fr).resize((SKILL_CELL, SKILL_CELL), Image.LANCZOS)).copy(); fr[fr[..., 3] <= 6, 3] = 0
+            sheet[(k // 3) * SKILL_CELL:(k // 3 + 1) * SKILL_CELL, (k % 3) * SKILL_CELL:(k % 3 + 1) * SKILL_CELL] = fr
+        out = OUT / 'skill' / f'{n}.webp'; out.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(sheet).save(out, 'WEBP', quality=90, method=6)
+        half_of[n] = half
+        got[n] = {'cell': SKILL_CELL, 'frames': 6, 'peak': 2, 'blend': 'source-over', 'v': ew.sha([out]),
+                  'spark': '#f6efe9' if n.split('-')[0] in BONE_SPARK else '#d7102c'}
+        print(f'  {p.name}: frames {S} px square -> {SKILL_CELL} (haze {frac * 100:.1f}%)')
+    for n, g in got.items():
+        e, _, s = n.partition('-')
+        if s and e in half_of:
+            sc = round(min(1.6, max(0.75, half_of[n] / half_of[e])), 3)
+            if abs(sc - 1) > 0.03: g['scale'] = sc
+    index['skill'] = got
+    if pv: contact([(n, OUT / 'skill' / f'{n}.webp') for n in got], pv / 'revamp-skill.png', 260)
+
+
+def cut_strike(index, pv):
+    """71H: eq-<who>-strikesheet.png (three effect panels in a row, transparent) -> strike/<who>-0..2.webp, as Hanni's were cut
+    (Nov 19): split at the two emptiest columns, each panel trimmed to its ink and centred on one shared canvas."""
+    got = {}
+    for who in B71:
+        p = ew.src_one(f'eq-{who}-strikesheet.png')
+        if not p: continue
+        a, frac = load_soft(p); ink = a[..., 3] > 24
+        cs = [int(x) for x in ew.cuts(ink.sum(0), 3)[1:-1]]
+        for x in cs:
+            if ink[:, x].sum() > 2: problems.append(f'{p.name}: the cut at x {x} crosses {int(ink[:, x].sum())} px of ink')
+        b = [0] + cs + [a.shape[1]]; pans = []
+        for i in range(3):
+            sub = a[:, b[i]:b[i + 1]]; ys, xs = np.nonzero(sub[..., 3] > 8)
+            pans.append(sub[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+        W = max(q.shape[1] for q in pans) + 2 * PAD; H = max(q.shape[0] for q in pans) + 2 * PAD
+        for i, q in enumerate(pans):
+            c = np.zeros((H, W, 4), np.uint8); y = (H - q.shape[0]) // 2; x = (W - q.shape[1]) // 2
+            c[y:y + q.shape[0], x:x + q.shape[1]] = q
+            save(c, OUT / 'strike' / f'{who}-{i}.webp')
+        got[who] = [W, H]
+        print(f'  {p.name}: three panels on {W} x {H} (haze {frac * 100:.1f}%)')
+    index['strike'] = got
+    if pv: contact([(f'{w}-{i}', OUT / 'strike' / f'{w}-{i}.webp') for w in got for i in range(3)], pv / 'revamp-strike.png', 200)
+
+
+def fit_rgb(p, w, h):
+    """centre-crop to w:h and scale (femc-wardrobe.py fit)"""
+    im = Image.open(p).convert('RGB'); W, H = im.size; r = w / h
+    box = (round((W - H * r) / 2), 0, round((W + H * r) / 2), H) if W / H > r else (0, round((H - W / r) / 2), W, round((H + W / r) / 2))
+    return im.crop(box).resize((w, h), Image.LANCZOS)
+
+
+def unband(p):
+    """femc-wardrobe.py unband: the strip without flat black / white letterbox bands at the top and bottom"""
+    im = Image.open(p).convert('RGB'); a = np.asarray(im, np.int16)
+    flat = (a.std(axis=(1, 2)) < 6) & ((a.mean(axis=(1, 2)) < 28) | (a.mean(axis=(1, 2)) > 236))
+    t = 0
+    while t < len(flat) and flat[t]: t += 1
+    b = len(flat)
+    while b > t and flat[b - 1]: b -= 1
+    return im if b - t < im.height // 4 else im.crop((0, t, im.width, b))
+
+
+def cut_cards(index, pv):
+    """71J / 71K: the eye strips (femc-wardrobe.py onemore: bands cut off, centre-cropped to 5:1, 1800 x 360) and the entrance
+    cards (16:9, 1600 x 900), as Hanni's, Yunjin's and Hyein's were cut, into onemore/<who>.webp and entrance/<who>.webp"""
+    om, en = {}, {}
+    for who in B71:
+        p = ew.src_one(f'eq-{who}-onemore.png')
+        if p:
+            im = unband(p); W, H = im.size; r = 5
+            box = (round((W - H * r) / 2), 0, round((W + H * r) / 2), H) if W / H > r else (0, round((H - W / r) / 2), W, round((H + W / r) / 2))
+            out = OUT / 'onemore' / f'{who}.webp'; out.parent.mkdir(parents=True, exist_ok=True)
+            im.crop(box).resize((1800, 360), Image.LANCZOS).save(out, 'WEBP', quality=88, method=6); om[who] = [1800, 360]
+        p = ew.src_one(f'eq-{who}-entrance.png')
+        if p:
+            out = OUT / 'entrance' / f'{who}.webp'; out.parent.mkdir(parents=True, exist_ok=True)
+            fit_rgb(p, 1600, 900).save(out, 'WEBP', quality=86, method=6); en[who] = [1600, 900]
+    print('  strips:', ', '.join(om)); print('  entrance cards:', ', '.join(en))
+    index['onemore'] = om; index['entrance'] = en
+    if pv:
+        contact([(w, OUT / 'onemore' / f'{w}.webp') for w in om], pv / 'revamp-onemore.png', 300)
+        contact([(w, OUT / 'entrance' / f'{w}.webp') for w in en], pv / 'revamp-entrance.png', 300)
+
+
+def cutout(p):
+    """a single figure on transparent: the haze cleared, trimmed to its ink (+PAD); also whether it runs into the edge"""
+    a, frac = load(p); m = groups(a, 'one')[0]; c, box = trim(a, m)
+    return c, touches_edge(a, m), frac
+
+
+def cut_theurgy(index, pv):
+    """71G: the shared sky (eq-theurgy-bg, 16:9 -> theurgy/bg.webp 1600 x 900) and each fighter's layer and Persona layer
+    (4:5 cut-outs) laid onto the same 16:9 canvas, as data.js's layers expect (battle.css covers the screen with each):
+    the fighter from 3% below the top to the bottom edge, centred at CHAR_X; the Persona a little taller than the frame,
+    centred at PER_X behind. index.theurgy = { bg, char: { who: focus [x%, y%] (the face) }, persona: [who …] }."""
+    got = {'char': {}, 'persona': []}
+    p = ew.src_one('eq-theurgy-bg.png')
+    if p:
+        out = OUT / 'theurgy' / 'bg.webp'; out.parent.mkdir(parents=True, exist_ok=True)
+        fit_rgb(p, TH_W, TH_H).save(out, 'WEBP', quality=86, method=6); got['bg'] = [TH_W, TH_H]
+    def lay(c, height, top, cx):
+        s = height / c.shape[0]; w, h = max(1, round(c.shape[1] * s)), max(1, round(c.shape[0] * s))
+        im = Image.fromarray(c).resize((w, h), Image.LANCZOS); can = Image.new('RGBA', (TH_W, TH_H), (0, 0, 0, 0))
+        x0 = round(cx * TH_W - w / 2); can.paste(im, (x0, top))   # onto an empty canvas: a plain copy keeps the alpha as drawn
+        return np.asarray(can).copy(), (x0, top, w, h)
+    for who in B71:
+        p = ew.src_one(f'eq-theurgy-{who}-char.png')
+        if not p: continue
+        c, edge, frac = cutout(p)
+        if edge: problems.append(f'{p.name}: the figure runs into the edge of the picture')
+        top = round(TH_H * 0.03); arr, (x0, y0, w, h) = lay(c, TH_H - top, top, CHAR_X)
+        arr[arr[..., 3] <= 8, 3] = 0; save(arr, OUT / 'theurgy' / f'{who}-char.webp')
+        # the face: the ink centre of the top 13% of the figure
+        al = c[..., 3] > 128; t = al[:max(1, int(al.shape[0] * 0.13))]; ys, xs = np.nonzero(t)
+        fx = (x0 + xs.mean() * w / c.shape[1]) / TH_W * 100; fy = (y0 + al.shape[0] * 0.075 * h / c.shape[0]) / TH_H * 100
+        got['char'][who] = [round(fx, 1), round(fy, 1)]
+        q = ew.src_one(f'eq-theurgy-{who}-persona.png')
+        if q:
+            c, edge, frac2 = cutout(q)
+            if edge: problems.append(f'{q.name}: the Persona runs into the edge of the picture')
+            arr, _ = lay(c, round(TH_H * 1.04), -round(TH_H * 0.02), PER_X)
+            arr[arr[..., 3] <= 8, 3] = 0; save(arr, OUT / 'theurgy' / f'{who}-persona.webp'); got['persona'].append(who)
+        print(f'  {who}: fighter{" + Persona" if q else " only"} (face at {got["char"][who]})')
+    index['theurgy'] = got
+    if pv:
+        bg = Image.open(OUT / 'theurgy' / 'bg.webp').convert('RGBA') if (OUT / 'theurgy' / 'bg.webp').exists() else Image.new('RGBA', (TH_W, TH_H), (40, 0, 0, 255))
+        tiles = []
+        for who in got['char']:
+            t = bg.copy()
+            for part in ('persona', 'char'):
+                f = OUT / 'theurgy' / f'{who}-{part}.webp'
+                if f.exists(): t.alpha_composite(Image.open(f).convert('RGBA'))
+            tp = pv / f'theurgy-{who}.png'; t.convert('RGB').resize((800, 450)).save(tp); tiles.append((who, tp))
+        contact(tiles, pv / 'revamp-theurgy.png', 225)
+
+
+def cut_finish(index, pv):
+    """71A / 71B: the finish built from pieces (EQUINOX-ART-TODO 71: the card spins in face down, flips, the clock hands snap to
+    midnight behind it, a red thread pulls tight and snaps, the fighter bursts through the card, the line stamps in on a torn
+    strip). Into finish/: <who>.webp (the cut-outs, trimmed, at most 1300 px tall), card-front / card-back (trimmed), break-0..5
+    and thread-0..5 (3 x 2 sheets, one shared box each), hand-hour / hand-minute (index: pivot [x, y] as fractions: the ring at
+    the foot), strip (index: tilt in degrees, band [x0, y0, x1, y1] fractions = the cream paper where the line goes)."""
+    got = {'cut': {}}
+    for who in FINISH_WHO:
+        p = ew.src_one(f'eq-finish-cut-{who}.png')
+        if not p: continue
+        c, edge, frac = cutout(p)
+        if edge: problems.append(f'{p.name}: the figure runs into the edge of the picture (cut off)')
+        if c.shape[0] > 1300:
+            k = 1300 / c.shape[0]; c = np.asarray(Image.fromarray(c).resize((round(c.shape[1] * k), 1300), Image.LANCZOS)).copy()
+        c[c[..., 3] <= 8, 3] = 0; save(c, OUT / 'finish' / f'{who}.webp'); got['cut'][who] = [c.shape[1], c.shape[0]]
+    print('  cut-outs:', ', '.join(got['cut']))
+    for side in ('front', 'back'):
+        p = ew.src_one(f'eq-finish-card-{side}.png')
+        if not p: continue
+        c, edge, frac = cutout(p); save(c, OUT / 'finish' / f'card-{side}.webp'); got['card-' + side] = [c.shape[1], c.shape[0]]
+        if edge: problems.append(f'{p.name}: the card runs into the edge of the picture')
+    for name in ('break', 'thread'):
+        p = ew.src_one(f'eq-finish-{name}.png') if name == 'thread' else ew.src_one('eq-finish-card-break.png')
+        if not p: continue
+        a, frac = load_soft(p)
+        size, cen, box, cells = cut_anim(p, a, OUT / 'finish', name, blob=True)
+        got[name] = {'size': size, 'n': 6, 'c': cen}
+        print(f'  {p.name}: six frames {size[0]} x {size[1]}')
+    p = ew.src_one('eq-finish-hands.png')
+    if p:
+        a, frac = load(p); ms = groups(a, ('cols', 2)); pcs = []
+        for m in ms:
+            c, box = trim(a, m); pcs.append(c)
+        pcs.sort(key=lambda c: c.shape[0])                          # the shorter one is the hour hand
+        for name, c in zip(('hour', 'minute'), pcs):
+            al = c[..., 3] > 128; H = al.shape[0]; low = al[int(H * 0.85):]
+            wid = low.sum(1); r = int(np.argmax(wid)); xs = np.nonzero(low[r])[0]
+            piv = [round((xs.min() + xs.max()) / 2 / al.shape[1], 4), round((int(H * 0.85) + r) / H, 4)]
+            save(c, OUT / 'finish' / f'hand-{name}.webp'); got['hand-' + name] = {'size': [c.shape[1], c.shape[0]], 'pivot': piv}
+    p = ew.src_one('eq-finish-strip.png')
+    if p:
+        c, edge, frac = cutout(p); save(c, OUT / 'finish' / 'strip.webp')
+        rgb = c[..., :3].astype(int)
+        cream = (c[..., 3] > 200) & (rgb.min(2) > 175) & (rgb.max(2) - rgb.min(2) < 60)
+        ys, xs = np.nonzero(cream)
+        cols = [x for x in range(xs.min(), xs.max() + 1, 8) if cream[:, x].sum() > 10]
+        mids = [np.nonzero(cream[:, x])[0].mean() for x in cols]
+        k = np.polyfit(cols, mids, 1)[0] if len(cols) > 4 else 0
+        got['strip'] = {'size': [c.shape[1], c.shape[0]], 'tilt': round(float(np.degrees(np.arctan(k))), 2),
+                        'band': [round(xs.min() / c.shape[1], 4), round(ys.min() / c.shape[0], 4), round((xs.max() + 1) / c.shape[1], 4), round((ys.max() + 1) / c.shape[0], 4)]}
+        print(f'  strip: tilt {got["strip"]["tilt"]} deg, paper {got["strip"]["band"]}')
+    index['finish'] = got
+    if pv:
+        contact([(w, OUT / 'finish' / f'{w}.webp') for w in got['cut']], pv / 'revamp-finish-cuts.png', 260)
+        contact([(n, OUT / 'finish' / f'{n}.webp') for n in ['card-front', 'card-back', 'hand-hour', 'hand-minute', 'strip'] +
+                 [f'{s}-{i}' for s in ('break', 'thread') for i in range(6)] if (OUT / 'finish' / f'{n}.webp').exists()], pv / 'revamp-finish-pieces.png', 220)
+
+
 def contact(items, path, th, ground=None):
     if not items: return
     ims = [(n, Image.open(p).convert('RGBA')) for n, p in items]
@@ -597,7 +859,7 @@ def main():
     if '--preview' in a: i = a.index('--preview'); pv = Path(a[i + 1]); del a[i:i + 2]; pv.mkdir(parents=True, exist_ok=True)
     only = [x for x in a if x in FIGHTERS]; a = [x for x in a if x not in FIGHTERS]
     if only and 'fighters' not in a: a.append('fighters')
-    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx', 'allout']
+    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx', 'allout', 'skill', 'strike', 'cards', 'theurgy', 'finish']
     idx_path = OUT / 'index.js'
     index = ew.read_js(idx_path, 'EQX_REVAMP') if idx_path.exists() else {}
     if 'ui' in what: print('UI'); cut_ui(index, pv)
@@ -606,6 +868,11 @@ def main():
     if 'pass' in what: print('Pass it on'); cut_pass(index, pv)
     if 'fx' in what: print('Damage effects'); cut_fx(index, pv)
     if 'allout' in what: print('All-Out'); cut_allout(index, pv)
+    if 'skill' in what: print('Skill effects (71C-F)'); cut_skill(index, pv)
+    if 'strike' in what: print('Strike sheets (71H)'); cut_strike(index, pv)
+    if 'cards' in what: print('Eye strips and entrance cards (71J, 71K)'); cut_cards(index, pv)
+    if 'theurgy' in what: print('Theurgy layers (71G)'); cut_theurgy(index, pv)
+    if 'finish' in what: print('Finish (71A, 71B)'); cut_finish(index, pv)
     index['v'] = REV
     OUT.mkdir(parents=True, exist_ok=True)
     idx_path.write_text('// Equinox battle revamp art (EQUINOX-ART-TODO 64 / 65), written by tools/equinox-battle-ui.py: do not edit by hand.\n'

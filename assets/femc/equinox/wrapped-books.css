@@ -1,6 +1,7 @@
 /* Persona 3: Equinox · Wrapped books (Nov 29 2026, demo 49). Loaded by equinox/data/wrapped-books.js itself (a <link> it adds).
    The wrapped shelf (Bookworms), the margin card after an evening's reading, Solar's shelf, the doors into them.
-   Drawn stand-ins only: parcels, covers, spines and the page are CSS until EQUINOX-ART-TODO 51 lands (not wired yet).
+   Drawn stand-ins: parcels, covers, spines and the page are CSS; Kat's art (EQUINOX-ART-TODO 51, art batch 247) replaces the
+   covers, parcels, page and bookcase once each picture loads (block at the end; spines stay drawn). // Dec 13 2026 (wiring)
    Motion: the unwrap tears the paper away; reduced motion or :root.eqx-still just fades it. */
 :root {
   --wb-str-c: #d8c7a8; --wb-str-u: #b3122a; --wb-str-r: #141010; --wb-str-e: #d8c7a8;
@@ -119,3 +120,19 @@
   .wb-page { padding-left: 46px; font-size: 14px; } .wb-mg { font-size: 16px; }
   .wb-hrow { flex-direction: column; gap: 0; } .wb-from { max-width: none; text-align: left; }
 }
+
+/* Dec 13 2026 (wiring): Kat's art (art batch 247, art/books/; wrapped-books.js loadArt). Each rule only applies once its picture
+   has loaded (the .art class on a cover, the html classes for the rest), so a missing file keeps the drawn version above. */
+.wb-cover.art { background-color: transparent; background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
+  box-shadow: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .55)); }
+.wb-cover.art b, .wb-cover.art small { visibility: hidden; }
+.wb-art-parcel .wb-paper { background: transparent center / 100% 100% no-repeat; justify-content: flex-end; padding-bottom: 14%; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .6)); box-shadow: none; }
+.wb-art-parcel .wb-paper.wb-r-c { background-image: url(art/books/parcel-c.webp?v=247); }
+.wb-art-parcel .wb-paper.wb-r-u { background-image: url(art/books/parcel-u.webp?v=247); }
+.wb-art-parcel .wb-paper.wb-r-r { background-image: url(art/books/parcel-r.webp?v=247); }
+.wb-art-parcel .wb-paper .wb-str-h, .wb-art-parcel .wb-paper .wb-str-v { display: none; }
+.wb-art-parcel .wb-paper span, .wb-art-parcel .wb-paper em { background: rgba(196, 140, 86, .94); border-radius: 2px; }
+.wb-art-parcel .wb-mini i { background: url(art/books/parcel-c.webp?v=247) center / 100% 100%; box-shadow: none; }
+.wb-art-page .wb-page { background: var(--wb-page) url(art/books/page.webp?v=247) right bottom / cover no-repeat; }
+.wb-art-case .wb-case { background: linear-gradient(rgba(10, 3, 4, .42), rgba(10, 3, 4, .42)), #160804 url(art/books/bookcase.webp?v=247) center top / cover no-repeat; }
+.wb-art-case .wb-plank { border-bottom-color: rgba(74, 36, 18, .9); }

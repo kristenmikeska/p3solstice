@@ -1163,7 +1163,8 @@ window.FemcFX = (() => {
 
   /* ── Skill-effect sheets (Kat's art, FEMC-ART-TODO 5F) ──
      art/fx/index.js (tools/femc-fx.py) lists the sheets that exist: window.FEMC_FX_ART[name] = { cell, frames, peak,
-     blend, v, loop?, tint?, scale? } (scale: the tool padded the frames, so draw them that much bigger). A sheet is 3 x 2 frames; play() uses one only once its image has loaded, so a missing file,
+     blend, v, loop?, tint?, scale?, src?, spark? } (scale: the tool padded the frames, so draw them that much bigger; src: a sheet from
+     another folder; spark: the colour of the few sparks at the impact). A sheet is 3 x 2 frames; play() uses one only once its image has loaded, so a missing file,
      a 404 or a sheet still loading falls through to the code effect unchanged. Reduced motion never reaches here. */
   const FX_DIR = 'assets/femc/battle/art/fx/';
   const ART = () => window.FEMC_FX_ART || {};
@@ -1246,7 +1247,7 @@ window.FemcFX = (() => {
     } });
     // A few of the code's sparks on top at the impact (not in Performance mode).
     if (pinned == null && !meta.loop && name !== 'buff' && name !== 'debuff')
-      add({ dur: 0.01, delay: (o.delay || 0) + peak * fd, draw() { burst(at.x, at.y, phone() ? 5 : 8, { color: col || COLORS[kind] || '#fff', min: 120, max: 420 }); } });
+      add({ dur: 0.01, delay: (o.delay || 0) + peak * fd, draw() { burst(at.x, at.y, phone() ? 5 : 8, { color: col || meta.spark || COLORS[kind] || '#fff', min: 120, max: 420 }); } }); // meta.spark: the sheet's own spark colour (Equinox's sheets, equinox/battle/battle-art.js); unset = the kind's
     return (o.delay || 0) * 1000 + peak * fd * 1000;
   }
 

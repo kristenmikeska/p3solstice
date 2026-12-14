@@ -21,6 +21,10 @@
    vending-friends (Hanni or Yunjin) and the rare count. Placeholders until cut (the real file replaces each by itself, see
    trips.js "Art"):
      kimono-cg                                          -> the walk-in, as the demo
+   S.E.E.S. (Kat's trip group: Yukari, Junpei, Fuuka, Aigis; art batches 239 and 245, EQUINOX-ART-TODO 73A): their walk sheets
+   walk in on the planner, Yukari's, Fuuka's and Aigis's pillow sheets pop up in the pillow fight (GIRLS), and (art batch 245,
+   Dec 13) their night sheets meet her at 1 a.m. when she spent a planner slot with them (NIGHT lines marked NEW; they walk in
+   on their walk sheet, having no sneak sheet; no CG).
    The red light behind Solar in the corridor stays drawn in code (as the demo), and the corridor-red background shows on the
    rare ending lines. New lines (not in the demo): the three short "lights out" / home lines marked NEW below. */
 (function () {
@@ -456,15 +460,26 @@
       { t: 'They split the last packet of chocolate from the machine and agree, out loud, that this never happened.' }],
     yunjin: [{ who: 'yunjin', m: 'happy', t: 'Shh. SHH. I came the back way. There’s a back way. Grape?' }, { who: 'solar', m: 'happy', t: 'You hate grape.' },
       { who: 'yunjin', m: 'happy', t: 'I hate grape in the daytime.' }, 'cg', { t: '(Solar takes the grape can and clinks it against hers.) She hums the same four bars over and over until I’m humming them too.' }],
+    // NEW (art batch 245, Dec 13): the 3-F S.E.E.S. members (Kat's trip group) on their school night sheets; offered at 1 a.m.
+    // only when Solar spent a planner slot with them (as every planner pick with lines here). No CG: theirs isn't drawn.
+    yukari: [{ who: 'yukari', m: 'happy', t: 'Took you long enough. I’ve been pretending to read the drinks for ten minutes.' } /* NEW */,
+      { t: 'She already bought two milk teas. They sit on the floor with their backs to the machine and talk about nothing, very quietly, until Yukari gets the giggles and has to hide in her sleeve.' } /* NEW */],
+    junpei: [{ who: 'junpei', m: 'happy', t: 'Psst. The teacher’s asleep in a chair down the hall. I checked. Twice. Okay, once.' } /* NEW */,
+      { t: 'He buys two corn soups, burns his tongue on the first sip and swears it was worth it. They whisper the whole trip back over, start to finish, and he gets every part wrong on purpose.' } /* NEW */],
+    fuuka: [{ who: 'fuuka', m: 'flustered', t: 'I’ve never broken a rule on a school trip before. Is this… what it feels like?' } /* NEW */,
+      { t: 'Solar buys her a cocoa for her nerves. Fuuka holds it in both hands and reports the walk down the hall like a mission, every door, every creak.' } /* NEW */],
+    aigis: [{ who: 'aigis', m: 'neutral', t: 'I heard your footsteps. You were very quiet. Quieter than the teacher.' } /* NEW */,
+      { t: 'She has no use for the machine, but she presses each button once anyway to learn its sound, and lets Solar choose a can for her to hold.' } /* NEW */],
     _: [{ t: 'Whoever was coming didn’t make it past the teacher. Solar buys one can of hot cocoa and drinks it alone by the window, watching Kyoto sleep.' }]
   };
   // the 1 a.m. CG per pick: the romances their own, friends the group one (Kat's art list 56A-CG5..9)
   const NIGHT_CG = { haechan: 'vending-haechan', jungwon: 'vending-jungwon', minji: 'vending-minji', jihoon: 'vending-jihoon', hanni: 'vending-friends', yunjin: 'vending-friends' };
-  const CANS = { haechan: [0, 0], jungwon: [1, 1], minji: [2, 3], hanni: [0, 1, 2, 3, 4], jihoon: [4, 4], yunjin: [3, 3], _: [4] };
+  const CANS = { haechan: [0, 0], jungwon: [1, 1], minji: [2, 3], hanni: [0, 1, 2, 3, 4], jihoon: [4, 4], yunjin: [3, 3], yukari: [1, 1], junpei: [0, 0], fuuka: [4, 4], aigis: [2, 3], _: [4] };
   function arrive(T, w) {
     const F = T.F, V = T.dyn(F, 'vend'), h = T.PHONE.matches ? 26 : 40, GY = T.PHONE.matches ? 64 : 72;
     const me = T.actor(V, 'solar', 'night', T.PHONE.matches ? 70 : 62, GY, { h, left: !!w });
-    const a = w && T.actor(V, w, T.sheet(w, 'sneak') ? 'sneak' : 'night', -10, GY, { h }), to = T.PHONE.matches ? 32 : 40; let t = 0;
+    // art batch 245 (Dec 13): S.E.E.S. have no sneak sheet: they walk in on their school walk, then stand on their night sheet
+    const a = w && T.actor(V, w, T.sheet(w, 'sneak') ? 'sneak' : T.sheet(w, 'walk') ? 'walk' : 'night', -10, GY, { h }), to = T.PHONE.matches ? 32 : 40; let t = 0;
     function cans() {
       const C = T.prop('cans'); if (!C || !V.isConnected) return;
       (CANS[w || '_'] || CANS._).forEach((j, k, arr) => T.propEl(V, C, j, (w ? 51 : 54) + (k - (arr.length - 1) / 2) * 4, GY + 2, h * 1.3, 'can'));
@@ -476,7 +491,7 @@
     else T.loop(dt => {
       if (!V.isConnected) return false;
       t += dt;
-      if (t < 2.4) { a.el.style.left = `${-10 + (to + 10) * (t / 2.4)}%`; a.show(Math.floor(t * 5) % 4); }
+      if (t < 2.4) { a.el.style.left = `${-10 + (to + 10) * (t / 2.4)}%`; a.show(a.s.k === 'walk' ? Math.floor(t * 9) % a.s.e.n : Math.floor(t * 5) % 4); }
       else { settle(); if (a.s.k === 'night') a.show(Math.floor(t / 1.1) % 2); }
       if (me) me.show(Math.floor(t / 1.1 + 1) % 2);
     });

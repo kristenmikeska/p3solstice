@@ -50,6 +50,10 @@
      Hyein / Yunjin picks), bell (striking the bell, after Solar's last strike), soba, kotatsu (the planner's two dorm
      places), fortune (the fortune stand, while the slips are read); Hanni / Hyein / Yunjin's bells sheets (portraits only;
      the walk-in and the sunrise rail just show Solar). Anyone else with no bells sheet: the portrait, as every trip.
+   Art batch 240 (Dec 13; EQUINOX-ART-TODO 73H, the whole dorm): walk sheets for Yukari, Junpei, Fuuka, Aigis, Akihiko,
+     Mitsuru and Shinjiro (the planner's walk-ins), bell sheets for Aigis and Mitsuru (the queue partner at the bell), fortune
+     sheets for Aigis and Junpei (the fortune partner): all used by themselves (still() asks for any id). The S.E.E.S. sunrise
+     picks (Yukari, Akihiko) have no fortune sheet: their portraits stand in.
    New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';

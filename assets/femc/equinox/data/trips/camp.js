@@ -42,7 +42,12 @@
    Still stand-ins:
      the other CGs (dock-friends, path-*, curry, sheet, campfire-cg, farlight, koromaru): none (camp.js only shows one once cut)
      the shrine itself on the path (a drawn red gate), the lake strip that opens on the rare night
-     anyone with no camp sheet (S.E.E.S., Koromaru) -> the drawn figure on the path, nobody at the fire
+     anyone with no camp sheet (Koromaru) -> the drawn figure on the path, nobody at the fire
+   Art batch 245 (Dec 13; EQUINOX-ART-TODO 73E, Kat's trip groups): S.E.E.S.'s camp sheets. Walk sheets for all six (the
+   planner: Yukari and Mitsuru got places, NEW lines); curry sheets for Shinjiro, Yukari, Junpei and Mitsuru (SEES_COOKS: a
+   second cook at the fire on desktop, the one Solar spent the afternoon with first; on a phone, or when no main came, the only
+   one); dark sheets for Fuuka, Yukari, Akihiko and Junpei (path partners now, MATES / MADE lines NEW; a partner who is one of
+   the scarers is replaced by a spare, as before; no path CG for them; the "NO TOKEN" shout is never the partner).
    New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';
@@ -86,14 +91,16 @@
 
   const PLAN = { title: 'Lake camp · <span>the afternoon</span>', sub: '8/18 · summer break', slots: [
     { k: 'Day 1 · Afternoon', q: 'Tents up. A few hours until dinner.', places: [
-      { n: 'The lake', s: 'cold, clear, a raft in the middle', bg: 'eqx-trip-camp-lake', ic: 0, who: ['haechan', 'minji', 'akihiko', 'koromaru'], lines: {
+      { n: 'The lake', s: 'cold, clear, a raft in the middle', bg: 'eqx-trip-camp-lake', ic: 0, who: ['haechan', 'minji', 'akihiko', 'mitsuru', 'koromaru'], lines: {
         haechan: 'He swims out to the raft and lies on it like a starfish, and when she climbs up he pretends it’s his raft and charges rent.',
         minji: 'Minji swims under the raft and comes up on the other side, gasping, delighted, like she found a secret room.',
         akihiko: 'Akihiko swims laps across the whole lake. Solar sits on the raft and counts for him.',
+        mitsuru: 'Mitsuru swims one perfect length, then floats on her back and declares the lake acceptable.' /* NEW (art batch 245: her camp walk) */,
         koromaru: 'Koromaru swims beside her the whole way out, very serious, as if he’s on duty.', _: '' } },
-      { n: 'The woods', s: 'a trail, a stream, cicadas', bg: 'eqx-trip-camp-woods', ic: 1, who: ['jungwon', 'fuuka', 'hanni'], lines: {
+      { n: 'The woods', s: 'a trail, a stream, cicadas', bg: 'eqx-trip-camp-woods', ic: 1, who: ['jungwon', 'fuuka', 'yukari', 'hanni'], lines: {
         jungwon: 'Jungwon finds a stream and builds a tiny dam with total seriousness, and is genuinely proud.',
         fuuka: 'Fuuka identifies every bird by its song. She’s wrong about one and laughs at herself for a long time.',
+        yukari: 'Yukari spots a deer through the trees and holds Solar’s arm so still that neither of them breathes until it goes.' /* NEW (art batch 245: her camp walk) */,
         hanni: 'Hanni catches a cicada, apologizes to it, and lets it go, and it lands in Solar’s hair.', _: '' } }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: 'The campsite', s: 'hammocks, cards, a radio', bg: 'eqx-trip-camp-campsite', ic: 2, who: ['jihoon', 'hyein', 'junpei', 'yunjin', 'shinjiro'], m: 'happy', lines: {
         jihoon: 'Jihoon strings up a hammock for two. It holds for nine minutes. The nine minutes are excellent.',
@@ -141,6 +148,9 @@
     C: 'Everyone eats it. It’s warm, and they’re outside, and that’s most of it.' /* NEW */, D: 'Dinner is mostly rice tonight. Nobody minds as much as they say.' /* NEW */ };
   // who cooks with her: the first who came of these, with a curry sheet (else nobody stands at the fire with her)
   const COOKS = ['haechan', 'hanni', 'jungwon', 'minji', 'hyein', 'yunjin', 'jihoon'];
+  // art batch 245 (Dec 13; EQUINOX-ART-TODO 73E): S.E.E.S.'s curry sheets (Shinjiro, Yukari, Junpei, Mitsuru): a second cook
+  // further right (desktop), the one Solar spent the afternoon with first; on a phone, or with no main cook, they take the spot
+  const SEES_COOKS = ['shinjiro', 'yukari', 'junpei', 'mitsuru'];
   function curry(T, done) {
     setBg(T, 'eqx-trip-camp-campsite-dusk');
     T.card(T.F, { k: 'Day 1 · dusk', t: 'Camp <span>curry</span>', p: 'Hold (mouse, finger or Space) to fan the fire. Keep the heat in the dashed band. Click each ingredient when it’s called.' }, () => playCurry(T, done), 2800);
@@ -166,10 +176,14 @@
     if (FI) { C.querySelector('.fire').style.display = 'none'; C.querySelector('.logs').style.display = 'none'; fire = anchored(T, C, FI, FIRE_A, 1, 50, '87%', { h: CK, cls: 'afire' }); fire.el.style.zIndex = 1; }
     if (!T.PHONE.matches) kit(T, C, [[0, 16, '70%', 0.6], [3, 83, '92%', 0.3]], { h: CK, z: 0, first: true });
     const ME = T.actor(C, 'solar', 'curry', T.PHONE.matches ? 22 : 30, GY, { h: CK, i: 2 });
-    const helper = COOKS.find(w => T.came(w) && T.sheet(w, 'curry')) || null;
+    const main = COOKS.find(w => T.came(w) && T.sheet(w, 'curry')) || null, aft = ((s.plan || [])[0] || {}).who;
+    const sees = SEES_COOKS.find(w => w === aft && T.came(w) && T.sheet(w, 'curry')) || SEES_COOKS.find(w => T.came(w) && T.sheet(w, 'curry')) || null;
+    const helper = main || sees, helper2 = main && !T.PHONE.matches ? sees : null;
     const HP = helper ? T.actor(C, helper, 'curry', T.PHONE.matches ? 78 : 70, GY, { h: CK, left: true, i: 2 }) : null;
-    let busy = 0, hbusy = 0;
-    const pose = (a, i, ms) => { if (!a) return; a.show(i); if (a === ME) busy = ms / 1000; else hbusy = ms / 1000; };
+    const HP2 = helper2 ? T.actor(C, helper2, 'curry', 88, GY, { h: CK, left: true, i: 2 }) : null;
+    const HPS = [HP, HP2].filter(Boolean); HPS.forEach(a => { a.busy = 0; });
+    let busy = 0;
+    const pose = (a, i, ms) => { if (!a) return; a.show(i); if (a === ME) busy = ms / 1000; else a.busy = ms / 1000; };
     const offUp = () => { fan = false; };
     C.addEventListener('pointerdown', e => { if (!e.target.closest('.ing')) fan = true; });
     window.addEventListener('pointerup', offUp);
@@ -182,7 +196,7 @@
       const j = ii++, I = INGS[j], sub = I[1] && !T.came(I[1]) ? I[3] : I[2];
       ingEl = T.el('button', 'ing', `${IG ? `<img src="${T.propSrc(IG, j)}" alt="">` : ''}${I[0]}<small>${sub}</small>`, C); ingEl.type = 'button';
       ingEl.style.left = `${15 + Math.random() * 50}%`; ingEl.style.top = `${IG ? 4 + Math.random() * 10 : 10 + Math.random() * 18}%`; ingT = 1.8;
-      ingEl.addEventListener('pointerdown', e => { e.stopPropagation(); if (!ingEl || over) return; ontime++; cook += 0.05; T.toast(F, `${I[0]} in!`, true); ingEl.remove(); ingEl = null; pose(ME, 3, 700); pose(HP, 3, 900); });
+      ingEl.addEventListener('pointerdown', e => { e.stopPropagation(); if (!ingEl || over) return; ontime++; cook += 0.05; T.toast(F, `${I[0]} in!`, true); ingEl.remove(); ingEl = null; pose(ME, 3, 700); HPS.forEach((a, j) => pose(a, 3, 900 + j * 250)); });
     }
     let fanT = 0;
     T.loop(dt => {
@@ -199,9 +213,9 @@
       // the pot: empty until the first ingredient, vegetables in, then simmering, bubbling hard when too hot, perfect near the end, catching when it burns
       if (pot) pot.set(burnt > 1 ? 5 : heat > BAND[1] + 0.05 ? 3 : cook >= 0.85 ? 4 : cook > 0.25 ? 2 : ontime + late ? 1 : 0);
       // Solar fans while she holds (cells 1-2), else stirs (3); the helper stirs, tastes now and then
-      busy -= dt; hbusy -= dt; fanT += dt;
+      busy -= dt; HPS.forEach(a => { a.busy -= dt; }); fanT += dt;
       if (ME && busy <= 0) ME.show(fan ? (Math.floor(fanT * 7) % 2) : 2);
-      if (HP && hbusy <= 0) { if (Math.random() < dt * 0.25) pose(HP, 3, 900); else HP.show(2); }
+      HPS.forEach(a => { if (a.busy <= 0) { if (Math.random() < dt * 0.25) pose(a, 3, 900); else a.show(2); } });
       nextI -= dt; if (nextI <= 0 && !ingEl) { callIng(); nextI = 3 + Math.random(); }
       if (ingEl) { ingT -= dt; if (ingT <= 0) { late++; T.toast(F, 'It went in late'); ingEl.remove(); ingEl = null; } }
     });
@@ -209,7 +223,7 @@
       T.skippable(null); window.removeEventListener('pointerup', offUp); fan = false;
       if (ingEl) { ingEl.remove(); ingEl = null; }
       const score = cook * 100 - burnt * 12 + ontime * 3 - late * 4, gr = skipped ? 'C' : score > 85 ? 'A' : score > 60 ? 'B' : score > 35 ? 'C' : 'D';
-      if (ME) ME.show(gr === 'A' || gr === 'B' ? 4 : 2); if (HP) HP.show(gr === 'A' || gr === 'B' ? 4 : 3);
+      if (ME) ME.show(gr === 'A' || gr === 'B' ? 4 : 2); HPS.forEach(a => a.show(gr === 'A' || gr === 'B' ? 4 : 3));
       // the full stomach (Kat, Dec 2): A packs two portions for the next Well night, B one
       const n = gr === 'A' ? 2 : gr === 'B' ? 1 : 0;
       s.picks.curry = gr; s.meal = n ? { g: gr, n, used: false } : null; T.save();
@@ -223,8 +237,15 @@
   }
 
   /* ── 3 · the test of courage (9 p.m.) ── */
-  const MATES = { haechan: 'He walks half a step ahead, on the side the noises come from.', jungwon: 'He says he isn’t scared. His hand says otherwise.', hanni: 'She talks the whole way to keep the dark away.', minji: 'She doesn’t talk at all. She hums.', jihoon: 'He holds the flashlight for her and points it at his own face every so often, to be funny.' };
-  const MADE = { haechan: 'Take two. One for me. I’m not touching that box.', jungwon: 'We did it. I wasn’t scared. Can we go back now.', hanni: 'WE’RE ALIVE. Take the token, take the token—', minji: 'Got it. Let’s go before Junpei finds another sheet.', jihoon: 'Token. Great. I’m going to tell everyone I was brave.' };
+  const MATES = { haechan: 'He walks half a step ahead, on the side the noises come from.', jungwon: 'He says he isn’t scared. His hand says otherwise.', hanni: 'She talks the whole way to keep the dark away.', minji: 'She doesn’t talk at all. She hums.', jihoon: 'He holds the flashlight for her and points it at his own face every so often, to be funny.',
+    // NEW (art batch 245, Dec 13): S.E.E.S. partners on their camp dark sheets (Kat's trip group; EQUINOX-ART-TODO 73E)
+    fuuka: 'She keeps one hand on Solar’s sleeve and whispers how far they’ve come, in meters.' /* NEW */,
+    yukari: 'She walks fast and keeps saying she isn’t scared, louder each time.' /* NEW */,
+    akihiko: 'He takes the front and checks every bush like it owes him money.' /* NEW */,
+    junpei: 'He knows where every scare is hidden. He jumps at every one of them anyway.' /* NEW */ };
+  const MADE = { haechan: 'Take two. One for me. I’m not touching that box.', jungwon: 'We did it. I wasn’t scared. Can we go back now.', hanni: 'WE’RE ALIVE. Take the token, take the token—', minji: 'Got it. Let’s go before Junpei finds another sheet.', jihoon: 'Token. Great. I’m going to tell everyone I was brave.',
+    fuuka: 'We made it. I’m not shaking. That’s the cold.' /* NEW */, yukari: 'Token. Done. Never again. …Okay, maybe next year.' /* NEW */,
+    akihiko: 'Not bad. Your pace held up the whole way.' /* NEW */, junpei: 'See? Totally safe. I designed it. Why are MY hands shaking?' /* NEW */ };
   // a romance partner gets one closer line at the shrine (Kat: special events have a romance moment; romance = closer)
   const CLOSE = { haechan: 'He doesn’t let go of her hand on the way down. Nobody at camp says anything. Everybody saw.' /* NEW */,
     jungwon: 'On the step he takes the token, then her hand, and keeps both all the way back.' /* NEW */,
@@ -380,10 +401,10 @@
       if (BM && !made) BM.set(5);
       const saw = eer && fs >= 2;
       s.picks.far = saw;
-      const scared = !made ? (host || 'junpei') : null, m = mate;
+      const scared = !made ? ([host, 'junpei', 'akihiko', 'yukari'].find(x => x && x !== mate && T.came(x)) || null) : null, m = mate;   // art batch 245: never the partner who ran down with her
       let L;
       if (made) {
-        L = [() => { if (P.isConnected) P.remove(); setBg(T, 'eqx-trip-camp-shrine', 'brightness(.85)'); }, cgIf(T, m ? `path-${['haechan', 'jungwon', 'minji', 'jihoon'].includes(m) ? m : 'friends'}` : 'path-friends'),
+        L = [() => { if (P.isConnected) P.remove(); setBg(T, 'eqx-trip-camp-shrine', 'brightness(.85)'); }, cgIf(T, m ? (['haechan', 'jungwon', 'minji', 'jihoon'].includes(m) ? `path-${m}` : m === 'hanni' ? 'path-friends' : 'path-sees') : 'path-friends'), // art batch 245: no path CG drawn for a S.E.E.S. partner (path-sees is never cut)
           { k: 'Day 1 · 9:40 p.m.<small>The shrine</small>', t: skipped ? 'Solar takes the path at a run, eyes mostly shut, and arrives at the top out of breath and very proud.' /* NEW */ : `The little shrine at the top. ${m ? `${MATES[m]} ` : ''}The token box sits on the step.` },
           // art (Dec 5): the token she takes (Kat's scares 4, one on its red cord; 5, a handful, when she takes a second alone
           // or Haechan wants one too), held up in the middle of the screen until the shrine's lines end (under a CG if one shows)

@@ -553,7 +553,9 @@ Object.assign(window.EQX_JOBS_EERIE, {
           { s: 'chYuu', t: "Weird year. I keep losing track of what day it is. You ever get that? Like you're a page behind?" },
           { n: "She said yes, sometimes, and meant it more than he knew." }
         ] },
-        { n: "That night, clearing out her school bag, she found a Chagall receipt at the bottom of it, crumpled, two drinks, *Midnight × 2*, rung up at closing on a Thursday months ago, the Thursday she had not worked, the Thursday she had been at the dorm all evening, and it was signed on the back in Yuu's handwriting, *the prettiest thing you ever saw, you said*, and she held it for a long time, and then she put it in the drawer with the other things she didn't have a place for." } // CG: the receipt on her desk under the lamp, Midnight × 2, Yuu's handwriting on the back · Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late)
+        { cg: 'eqx-chagall-receipt' }, // art 55F · Dec 13 2026 (wiring)
+        { n: "That night, clearing out her school bag, she found a Chagall receipt at the bottom of it, crumpled, two drinks, *Midnight × 2*, rung up at closing on a Thursday months ago, the Thursday she had not worked, the Thursday she had been at the dorm all evening, and it was signed on the back in Yuu's handwriting, *the prettiest thing you ever saw, you said*, and she held it for a long time, and then she put it in the drawer with the other things she didn't have a place for." }, // (was CG: the receipt on her desk under the lamp, Midnight × 2, Yuu's handwriting on the back · Dec 13 2026 (Kat's answers) (soft month pin loosened: the beat can play late))
+        { cg: null } // Dec 13 2026 (wiring)
       ] }
     ],
     quiet: [

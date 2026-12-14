@@ -2,6 +2,9 @@
    assets/femc/game/data/texts.js and are never loaded here.
    Sent photos (Dec 1 2026, EQUINOX-ART-TODO 66P): a message's img: 'tp-equinox-<name>' (textphotos.js; art/texts/equinox/)
    makes it a photo bubble, the text its caption. Here: eq-0422-jihoon (crane), eqa-haechan-r4's 'sing it to me' reply (recorder).
+   Dec 13 2026 (wiring): eq-0615-rota (rain-strip), eq-1003-kims (monorail), eqa-minji-light (seawall), eqa-shinjiro-r3 (dinner),
+   eqa-ken (koromaru), eqa-chenle (vending), eqa-parents-s's 'tuna mayo' reply (snacks), and two new texts written for their
+   photos: eqa-hanni-stamp (stampcard), eqa-hyein-window (mannequin).
    Format: core.js "Phone" block (dated `texts`, `ambient` windows, `groups`, `threads`, `handles`). Gates used: date / slot,
    `events` (story events that have played), `flag` / `noFlag` (story flags, including dead.<id>), `rank` ({ link: n }).
    Dead characters never text after their death: every text where someone who can die writes, or is spoken of as alive,
@@ -346,7 +349,7 @@
         { t: "i'm alright now", link: 'jungwon', notes: 2, then: [{ from: 'jungwon', t: "'Now' is doing a lot of work." }] }
       ] },
       { id: 'eq-0615-rota', thread: 'rota', date: '6/15', msgs: [
-        { from: 'hanni', t: 'rain all week. new rule. nobody opens a WINDOW in the red either' },
+        { from: 'hanni', t: 'rain all week. new rule. nobody opens a WINDOW in the red either', img: 'tp-equinox-rain-strip' }, // Dec 13 2026 (wiring)
         { from: 'jihoon', t: 'what about a sunroof' },
         { from: 'hanni', t: 'jihoon u do not have a car' },
         { from: 'akihiko', t: "I'll take Friday." },
@@ -703,7 +706,7 @@
         { t: "i'm coming over. we'll eat together", link: 'parents-strangers', notes: 3, then: [{ from: 'taesang-strangers', t: 'Good.' }] }
       ] },
       { id: 'eq-1003-kims', thread: 'kims', date: '10/3', events: ['eqx-timetables'], msgs: [
-        { from: 'kim-dad', t: 'Jungwon is teaching me the train lines. I have learned four stations.' },
+        { from: 'kim-dad', t: 'Jungwon is teaching me the train lines. I have learned four stations.', img: 'tp-equinox-monorail' }, // Dec 13 2026 (wiring)
         { from: 'kim-dad', t: "I wait at the shrine on Wednesdays and Saturdays still. She'd be annoyed if nobody waited." }
       ], reply: [
         { t: "i'll wait with you saturday", link: 'parents-hoax', notes: 3, then: [{ from: 'kim-dad', t: 'Bring the umbrella. She always forgets one.' }] },
@@ -1179,7 +1182,7 @@
         { from: 'yunjin', t: 'harbor. 4. two coffees' }, { from: 'yunjin', t: "one's yours if you come. mine if you don't" }
       ], reply: [{ t: 'coming', link: 'yunjin', notes: 2, then: [{ from: 'yunjin', t: 'the black one. i know' }] }, { t: 'drink both', link: 'yunjin', notes: 1, then: [{ from: 'yunjin', t: 'i was going to anyway' }] }] },
       { id: 'eqa-minji-light', from: '4/14', to: '4/26', slot: 'early', thread: 'minji', msgs: [
-        { from: 'minji', t: '6:02' }, { from: 'minji', t: 'the light here comes up red for one second. then it\'s normal. has anyone else seen that' }
+        { from: 'minji', t: '6:02', img: 'tp-equinox-seawall' }, { from: 'minji', t: 'the light here comes up red for one second. then it\'s normal. has anyone else seen that' } // Dec 13 2026 (wiring)
       ], reply: [{ t: "i've seen it", link: 'minji', notes: 2, then: [{ from: 'minji', t: 'ok. good. i thought it was the lens' }] }, { t: 'go back to sleep minji', link: 'minji', notes: 1, then: [{ from: 'minji', t: 'i never went' }] }] },
       { id: 'eqa-haechan-r1', from: '4/20', to: '5/15', thread: 'haechan', rank: { haechan: 1 }, msgs: [
         { from: 'haechan', t: 'what are you doing' }, { from: 'haechan', t: "nothing? same. let's do nothing in the same room" }
@@ -1209,7 +1212,7 @@
         { from: 'minji', t: "i'm in the frame now. on purpose. tripod" }, { from: 'minji', t: 'i look weird. i look like me' }
       ], reply: [{ t: 'you look like you', link: 'minji', notes: 3, then: [{ from: 'minji', t: 'ok. i heard it. stop' }] }, { t: 'put me in it too', link: 'minji', notes: 3, then: [{ from: 'minji', t: 'already did. left side. you blinked' }] }] },
       { id: 'eqa-shinjiro-r3', from: '6/10', to: '8/20', slot: 'evening', thread: 'shinjiro', rank: { shinjiro: 3 }, noFlag: 'dead.shinjiro', msgs: [
-        { from: 'shinjiro', t: 'made too much again' }, { from: 'shinjiro', t: "don't tell aki. he'll eat it all standing up" }
+        { from: 'shinjiro', t: 'made too much again', img: 'tp-equinox-dinner' }, { from: 'shinjiro', t: "don't tell aki. he'll eat it all standing up" } // Dec 13 2026 (wiring)
       ], reply: [{ t: "on my way. i won't tell", link: 'shinjiro', notes: 2, then: [{ from: 'shinjiro', t: "he's already here. he smelled it. unbelievable" }] }, { t: "i'll bring bowls", link: 'shinjiro', notes: 2, then: [{ from: 'shinjiro', t: 'bring two. one for the dog. he\'s been good' }] }] },
       { id: 'eqa-shinjiro-r6', from: '9/1', to: '10/20', thread: 'shinjiro', rank: { shinjiro: 6 }, noFlag: 'dead.shinjiro', msgs: [
         { from: 'shinjiro', t: 'you ever think about after' }, { from: 'shinjiro', t: "forget it. eat something" }
@@ -1223,6 +1226,13 @@
       { id: 'eqa-hanni-rota', from: '5/12', to: '6/10', slot: 'evening', thread: 'hanni', msgs: [
         { from: 'hanni', t: 'ur on tonight. 11:50' }, { from: 'hanni', t: "i'll be up anyway. i'm always up anyway. but ur ON" }
       ], reply: [{ t: "i've got it. sleep", link: 'hanni', notes: 3, then: [{ from: 'hanni', t: 'ok. ok. sleeping. 20 minutes' }] }, { t: 'sit with me then', link: 'hanni', notes: 2, then: [{ from: 'hanni', t: 'lounge. i have cocoa. i have TWO cocoas' }] }] },
+      // Dec 13 2026 (wiring): two short texts written for photos no message used (art 66P, tp-equinox-stampcard / -mannequin).
+      { id: 'eqa-hanni-stamp', from: '9/8', to: '10/4', slot: 'after', thread: 'hanni', msgs: [
+        { from: 'hanni', t: "one more stamp and the next one's free. come", img: 'tp-equinox-stampcard' }, { from: 'hanni', t: "i'm not drinking the free one alone. that's sad" } // Dec 13 2026 (wiring)
+      ], reply: [{ t: 'coming. save me the window', link: 'hanni', notes: 2, then: [{ from: 'hanni', t: 'saved. and half the cake. ok a third' }] }, { t: 'that card is yours hanni', link: 'hanni', notes: 1, then: [{ from: 'hanni', t: 'it is OURS. i wrote ur name on the back' }] }] },
+      { id: 'eqa-hyein-window', from: '10/10', to: '11/10', slot: 'after', thread: 'hyein', msgs: [
+        { from: 'hyein', t: 'review: no. two stars for the hat', img: 'tp-equinox-mannequin' }, { from: 'hyein', t: 'hanni says three. hanni is wrong' } // Dec 13 2026 (wiring)
+      ], reply: [{ t: 'the scarf though', link: 'hyein', notes: 2, then: [{ from: 'hyein', t: "the scarf can stay. the hat has to go. i'm telling the window" }] }, { t: 'four. i like the hat', link: 'hyein', notes: 2, then: [{ from: 'hyein', t: "ok you and hanni are banned from paulownia" }] }] },
       { id: 'eqa-sisters', from: '8/1', to: '8/24', thread: 'sisters', msgs: [
         { from: 'hyein', t: 'hanni is ironing my school blouse in august' }, { from: 'hanni', t: 'it was creased' }, { from: 'hyein', t: "school isn't till SEPTEMBER" } // Dec 13 2026 (review) (window opens 8/1: school is a month off, not two weeks)
       ], reply: [{ t: 'iron mine too', link: 'hanni', notes: 2, then: [{ from: 'hanni', t: 'bring it down. already plugged in' }] }, { t: 'let her iron', link: 'hyein', notes: 2, then: [{ from: 'hyein', t: 'i am LETTING her. this family' }] }] },
@@ -1239,7 +1249,7 @@
         { from: 'mitsuru', t: 'I am on the terrace by the station. I have two cups of tea and one of them was ordered by mistake.' }, { from: 'mitsuru', t: 'That is not true. I ordered it for you.' }
       ], reply: [{ t: 'coming', link: 'mitsuru', notes: 3, then: [{ from: 'mitsuru', t: "It's still hot. Hurry." }] }, { t: 'mitsuru are you asking me out', link: 'mitsuru', notes: 2, then: [{ from: 'mitsuru', t: 'I am asking you to sit down for twenty minutes. It amounts to the same.' }] }] },
       { id: 'eqa-ken', from: '10/1', to: '10/20', slot: 'after', thread: 'ken', msgs: [
-        { from: 'ken', t: 'Koromaru wants to walk past the river.' }, { from: 'ken', t: "He won't go near the boarding house. We'll go the long way. Can you come?" }
+        { from: 'ken', t: 'Koromaru wants to walk past the river.', img: 'tp-equinox-koromaru' }, { from: 'ken', t: "He won't go near the boarding house. We'll go the long way. Can you come?" } // Dec 13 2026 (wiring)
       ], reply: [{ t: 'long way. coming', link: 'ken-koromaru', notes: 2, then: [{ from: 'ken', t: "He's wagging. He knows it's you." }] }, { t: 'take akihiko too', link: 'ken-koromaru', notes: 1, then: [{ from: 'ken', t: "He's already putting his shoes on. He heard me ask." }] }] },
       { id: 'eqa-fuuka', from: '5/20', to: '6/15', slot: 'late', thread: 'fuuka', msgs: [
         { from: 'fuuka', t: "I'm listening to the dorm. Everyone's asleep." }, { from: 'fuuka', t: "Except you. Sorry. I can't turn it off." }
@@ -1264,7 +1274,7 @@
       ], reply: [{ t: "i'll thank him", link: 'parents-runners', notes: 3, then: [{ from: 'jaehyun', t: 'It was about eggs. It doesn\'t matter. She laughed.' }] }, { t: 'thank him yourself, dad', link: 'parents-runners', notes: 3, then: [{ from: 'jaesang-runners', t: '...Alright.' }] }] },
       { id: 'eqa-parents-s', from: '9/6', to: '9/20', thread: 'leehouse', msgs: [
         { from: 'haechan', t: 'appa found the konbini. he has been in the konbini for 40 minutes' }, { from: 'haechan', t: 'he is reading the back of every onigiri' }
-      ], reply: [{ t: 'tell him tuna mayo', link: 'parents-strangers', notes: 2, then: [{ from: 'taesang-strangers', t: 'Bought.' }] }, { t: 'let him read', link: 'parents-strangers', notes: 2, then: [{ from: 'haechan', t: "he's on the sandwiches now. we live here now" }] }] },
+      ], reply: [{ t: 'tell him tuna mayo', link: 'parents-strangers', notes: 2, then: [{ from: 'taesang-strangers', t: 'Bought.', img: 'tp-equinox-snacks' }] }, { t: 'let him read', link: 'parents-strangers', notes: 2, then: [{ from: 'haechan', t: "he's on the sandwiches now. we live here now" }] }] }, // Dec 13 2026 (wiring)
       { id: 'eqa-parents-s-2', from: '1/5', to: '2/12', thread: 'leehouse', msgs: [
         { from: 'miyeon-strangers', t: 'Your hair is in your eyes.' }, { from: 'miyeon-strangers', t: 'Come. I have a pin.' }
       ], reply: [{ t: 'coming, eomma', link: 'parents-strangers', notes: 3, then: [{ from: 'haechan', t: "she's already holding the pin. she's been holding it since she typed" }] }, { t: 'i like it in my eyes', link: 'parents-strangers', notes: 2, then: [{ from: 'miyeon-strangers', t: 'No.' }] }] },
@@ -1278,7 +1288,7 @@
         { from: 'danielle', t: 'cute that you think i came through with nothing' }, { from: 'danielle', t: 'relax. i like you better here. you have nobody to perform for' }
       ], reply: [{ t: "i'm not performing", link: 'danielle', notes: 2, then: [{ from: 'danielle', t: "i know. that's what's so interesting" }] }, { t: '(Leave it on read.)', silent: true, then: [{ from: 'danielle', t: 'mm. that too' }] }] },
       { id: 'eqa-chenle', from: '8/5', to: '9/20', thread: 'chenle', msgs: [
-        { from: 'chenle', t: 'fuuka taught me to listen to the town' }, { from: 'chenle', t: "it's mostly vending machines. one of them hums in A. i love it" }
+        { from: 'chenle', t: 'fuuka taught me to listen to the town' }, { from: 'chenle', t: "it's mostly vending machines. one of them hums in A. i love it", img: 'tp-equinox-vending' } // Dec 13 2026 (wiring)
       ], reply: [{ t: 'which one', link: 'fuuka-chenle', notes: 2, then: [{ from: 'chenle', t: "outside the station. don't tell anyone. it's ours" }] }, { t: 'mark would love that', link: 'fuuka-chenle', notes: 1, then: [{ from: 'chenle', t: "he already found it. he's been sitting next to it" }] }] },
       { id: 'eqa-mark', from: '9/1', to: '11/20', thread: 'mark', noFlag: 'dead.mark', msgs: [
         { from: 'mark', t: 'haechan and i played the station piano. four hands' }, { from: 'mark', t: "nobody clapped. it was perfect" }

@@ -39,7 +39,10 @@
        at the photo); fx-dust (a puff at each start, the skid cloud on a drop); ui-card and ui-places (the planner badges;
        the sixth, the relay baton, is the relay HUD's badge)
    Not made / stand-ins: the class photo CG (CG11, eqx-trip-sports-class): the beat plays with the banner prop and a flash,
-     cgIf shows it the day it's cut. Runners with no sports sheet (S.E.E.S.) are the demo's drawn figure with a portrait.
+     cgIf shows it the day it's cut. Runners with no sports sheet are the demo's drawn figure with a portrait.
+   Art batch 240 (Dec 13; EQUINOX-ART-TODO 73G, Kat's trip group): run / relay / events sheets for Yukari, Junpei, Fuuka and
+     Aigis, used by themselves: the sign-up montage (act(): Junpei's three-legged race, Yukari's and Aigis's bread race,
+     Fuuka's cheer squad) and the relay (RUNNERS). Akihiko, Mitsuru, Ken and Koromaru only watch (no sheets).
    New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';
