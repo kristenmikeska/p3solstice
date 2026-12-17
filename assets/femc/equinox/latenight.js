@@ -418,7 +418,7 @@
     if (S.tonight === 'battled' || S.tonight === 'rest') return 'after the Well / a rest night';
     if (c.info.moon && c.info.moon.full) return 'full moon';
     if ((c.info.ops || []).length) return 'an operation night';
-    if ((g.D.events || []).some(e => e.date === c.md && (S.events || []).includes(e.id))) return 'a story day';
+    if ((g.D.events || []).some(e => (g.onDay ? g.onDay(e.date, c.d) : e.date === c.md) && (S.events || []).includes(e.id))) return 'a story day'; // Dec 16 2026: year-aware (core.js onDay)
     const n = (S.eqxLate || {}).night; // read only: the save gets S.eqxLate the first night she stays up
     if (n && n.d === S.day && (n.mins >= 120 || n.stay)) return n.stay ? 'stayed the night' : 'already up till three';
     return '';

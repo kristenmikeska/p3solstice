@@ -2332,7 +2332,9 @@ window.FemcGame = (() => {
      scene (its only chance this playthrough), or make your own plans. The others get `sorry` from Solar and their `no`. A day
      with them spends the slot; its ♪ go toward their next rank. S.holiday is today's invitations; S.holidays[md] the answer. ── */
   // md is a day's keyOf ('M/D' in the first year, 'M/D/YYYY' after); a link's holiday may be keyed either way (Dec 16 2026).
-  function holidayOf(l, md) { const H = l.holidays; if (!H) return null; return H[md] || keyed(H, dayOf(md)) || null; }
+  // Past the calendar's own `end` (an extension's days) only a holiday keyed with that exact year counts: the year's birthday
+  // and custom invitations ('M/D') don't come round again there.
+  function holidayOf(l, md) { const H = l.holidays; if (!H) return null; const d = dayOf(md); if (d > dayOf(D.cal.end)) return H[ymdOf(d)] || null; return H[md] || keyed(H, d) || null; }
   function holidayInvites(d = S.day) {
     const md = keyOf(d);
     return Object.values(LINKS).filter(l => {
