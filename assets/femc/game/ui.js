@@ -434,6 +434,8 @@
     openBattle();
   }
   function battleCard(battle, resumeInfo, cont, kind) {
+    // A story fight written as kind 'story' (Equinox Act VI packets) is a scripted fight under its id (battle.js hoScripted → D.scripts).
+    if (battle && battle.kind === 'story') battle = Object.assign({}, battle, { kind: 'scripted', script: battle.script || battle.id });
     kind = kind || battle.kind || (battle.script ? 'scripted' : battle.op ? 'operation' : 'tartarus');
     const title = battle.title || (kind === 'tartarus' ? DG.name : battle.op ? 'Full Moon Operation' : 'Battle');
     const req = { op: battle.op, ops: battle.ops, script: battle.script, segment: battle.segment, title, desc: battle.desc, notes: battle.notes || null, forced: battle.forced !== false && kind !== 'tartarus', party: battle.party, epi: battle.epi || null, trial: battle.trial || null };
