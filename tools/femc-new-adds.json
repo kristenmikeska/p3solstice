@@ -78145,6 +78145,18 @@
     },
     {
       "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-eunchae-persona-evolved.png",
+      "size": 3029724,
+      "sha256": "4c08e810af8d3d00b363a1d550b4b843a99614798459c1761535e6e6f06a729e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/eunchae-persona-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
       "source": "Femc Mode Images/Equinox/eq-eunchae-strikesheet.png",
       "size": 1025527,
       "sha256": "666deec9b57d1da39867ce6125a47e64d7e4ea4baef6e0d799ab230b140caf1f",
@@ -80011,6 +80023,18 @@
       "destination": "assets/femc/equinox/battle/art/revamp/six",
       "outputs": [
         "assets/femc/equinox/battle/art/revamp/six/team.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-six-personas.png",
+      "size": 3870152,
+      "sha256": "8c741a6e14d4df2dedfa25e05db893bb6f330dc2610c1f71990559a08c6eac19",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/six",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/six/personas.webp"
       ],
       "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
     },
