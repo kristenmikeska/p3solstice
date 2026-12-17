@@ -92,6 +92,9 @@ window.FEMC_GAME_CONFIG = {
     'battle/art/personas/gameunjang-agi.webp': 'equinox/art/personas/gameunjang-concept.webp?v=1',
     'battle/art/personas/bari-returned.webp': 'equinox/art/personas/bari-returned.webp?v=1',
     'battle/art/personas/haenim-ascendant.webp': 'equinox/art/personas/haenim-ascendant.webp?v=1',
+    // Act VI (Dec 17 2026): the story's one { summon: 'six-strands' } card is the Six Strands team picture (art batch 248). The
+    // 'Eclipse' card is { summon: 'haenim-ascendant', name: 'Eclipse' } and shows Haenim, Ascendant until the duo card's art exists.
+    'battle/art/personas/six-strands.webp': 'equinox/battle/art/revamp/six/team.webp?v=1',
     // art batch 239 (Dec 11): the four S.E.E.S. evolved Personas (Yukari, Junpei, Mitsuru, Aigis)
     'battle/art/personas/isis.webp': 'equinox/art/personas/isis-equinox.webp?v=1',
     'battle/art/personas/trismegistus.webp': 'equinox/art/personas/trismegistus-equinox.webp?v=1',

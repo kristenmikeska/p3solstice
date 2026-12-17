@@ -336,12 +336,14 @@ window.FEMC_GAME_FLAGS = {
     'eqx-s6-sakura-bday', 'eqx-s6-hc-remembers', 'eqx-s6-first-dark', 'eqx-s6-equinox-day', 'eqx-s6-garden', 'eqx-s6-gardener',
     'eqx-s6-hall', 'eqx-s6-doors-seen', 'eqx-s6-solars-broken', 'eqx-s6-theo-gone', 'eqx-s6-clerk', 'eqx-s6-gold-ends',
     'eqx-s6-named', 'eqx-s6-third-rope', 'eqx-s6-packed', 'eqx-s6-turned', 'eqx-s6-solar-first'],
-  // Act VI: the endings past "sun and moon" are tested first (eqx-end-equinox stays set on those saves).
-  endingName: f => f['eqx-end-turning'] ? 'the turning' : f['eqx-end-held'] ? 'the first night of spring'
+  // Act VI: the endings past "sun and moon" are tested first (eqx-end-equinox stays set on those saves), held before turning
+  // (endings-act6.js's order). An Act VI save always ends on 4/11/2011, whose event plays "the turning" for anything but held,
+  // so the gate flag alone also names it the turning.
+  endingName: f => f['eqx-end-held'] ? 'the first night of spring' : f['eqx-end-turning'] || f['eqx-s6-begun'] ? 'the turning'
     : f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again',
   // The end screen's kicker (game/ui.js endScreen) for Act VI's two endings; null = the engine's own line. [INVENTED — confirm]
-  endKicker: f => f['eqx-end-turning'] ? 'the last minutes of the longest day' : f['eqx-end-held'] ? 'a noon that didn’t end' : null,
+  endKicker: f => f['eqx-end-held'] ? 'a noon that didn’t end' : f['eqx-end-turning'] || f['eqx-s6-begun'] ? 'the last minutes of the longest day' : null,
   // Endings seen: a small loose knot beside 'sun and moon' until one of Act VI's endings is in the list (ui.js endScreen).
   endingMark: (name, seen) => name === 'sun and moon' && !(seen || []).some(n => n === 'the turning' || n === 'the first night of spring')
     ? ' <svg class="g-knot" viewBox="0 0 16 10" width="16" height="10" aria-hidden="true" style="vertical-align:middle;opacity:.7"><path d="M1 7c3 0 4-5 7-5s3 4 1 5-3-2-1-4 5-1 7 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>' : ''
