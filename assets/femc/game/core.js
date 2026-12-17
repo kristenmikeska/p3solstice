@@ -681,6 +681,11 @@ window.FemcGame = (() => {
     Object.entries(W.FEMC_GAME_LINK_EXTRAS || {}).forEach(([id, x]) => {
       const l = LINKS[id]; if (!l) return;
       // extMax (Equinox Act VI, Dec 16 2026) is a number, so it's set, not merged; the highest wins across files.
+      // A `ranks` entry that names its own `rank` (1-based) goes to that place, so files can load out of order or one be missing.
+      if (Array.isArray(x.ranks) && x.ranks.some(r => r && +r.rank > 0)) {
+        const rest = []; x.ranks.forEach(r => { if (r && +r.rank > 0) { (l.ranks ||= [])[+r.rank - 1] = r; } else rest.push(r); });
+        x = { ...x, ranks: rest };
+      }
       Object.entries(x).forEach(([k, v]) => { if (k === 'extMax') { l.extMax = Math.max(+l.extMax || 0, +v || 0); return; } l[k] = Array.isArray(v) ? [...(l[k] || []), ...v] : { ...(l[k] || {}), ...v }; });
     });
     Object.values(packs()).forEach(j => Object.assign(CAST, j.cast || {})); // job and club scene packs (job-scenes*, clubs)
