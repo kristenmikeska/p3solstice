@@ -36,18 +36,25 @@
   const FA = D.fighterArt = D.fighterArt || {};
 
   /* ── 1 MORE strips and entrance cards ── */
+  // Equinox Act VI (fighters-act6.js EQX_ART_ALIAS, read once: the battle frame loads fresh for every fight): on an Act VI save
+  // Solar's and Yunjin's awakened art stands in for theirs (strips, cards, Theurgy, strike sheets, finish); else the id itself.
+  const ALIAS = W.EQX_ART_ALIAS || {}, AL = w => (ALIAS[w] && (R.fighters || {})[ALIAS[w]] ? ALIAS[w] : w);
+  const A6 = W.FemcEqxAct6;
   FA.onemore = {}; FA.entrance = {};
   Object.keys(R.onemore || {}).forEach(w => { FA.onemore[w] = src('onemore/' + w + '.webp'); });
   Object.keys(R.entrance || {}).forEach(w => { FA.entrance[w] = src('entrance/' + w + '.webp'); });
+  Object.keys(ALIAS).forEach(w => { const a = ALIAS[w]; if ((R.onemore || {})[a]) FA.onemore[w] = FA.onemore[a]; if ((R.entrance || {})[a]) FA.entrance[w] = FA.entrance[a]; });
 
   /* ── Theurgy layers and strike sheets ── */
   const T = R.theurgy || {}, thDone = [];
   if (T.bg) D.party.forEach(m => {
-    const th = m.theurgy, face = T.char && T.char[m.id];
+    const cid = T.char && T.char[AL(m.id)] ? AL(m.id) : m.id, th = m.theurgy, face = T.char && T.char[cid];
     if (!th || !face) return;
-    const sky = { bg: src('theurgy/bg.webp'), char: src('theurgy/' + m.id + '-char.webp') };
-    const layers = (T.persona || []).includes(m.id) ? { bg: sky.bg, persona: src('theurgy/' + m.id + '-persona.webp'), char: sky.char } : sky;
-    const sheet = R.strike && R.strike[m.id] ? { frames: [0, 1, 2].map(i => src('strike/' + m.id + '-' + i + '.webp')) } : null;
+    const sky = { bg: src('theurgy/bg.webp'), char: src('theurgy/' + cid + '-char.webp') };
+    // Act VI's girls: the evolved Persona layer once evolved (fighters-act6.js evolved(), rank 13), where Kat's art has one.
+    const evo = A6 && A6.girls.includes(m.id) && A6.evolved(m.id) && (T.persona_evolved || []).includes(cid);
+    const layers = (T.persona || []).includes(cid) ? { bg: sky.bg, persona: src('theurgy/' + cid + (evo ? '-persona-evolved' : '-persona') + '.webp'), char: sky.char } : sky;
+    const sheet = R.strike && R.strike[cid] ? { frames: [0, 1, 2].map(i => src('strike/' + cid + '-' + i + '.webp')) } : null;
     th.layers = layers; th.focus = face.slice(0, 2);
     if (sheet) th.sheet = sheet;
     Object.values(th.forms || {}).forEach(f => { f.layers = Object.assign({}, sky); f.focus = face.slice(0, 2); if (sheet) f.sheet = sheet; });
@@ -76,7 +83,7 @@
   const SLASH = R.allout && R.allout.slash ? src('allout/slash.webp') : null;
   const INK = R.fx && R.fx.ink ? Array.from({ length: R.fx.ink.n || 0 }, (_, i) => src('fx/ink-' + i + '.webp')) : [];
   const ready = () => PIECES.length === 5 && !!F.break && !!F.thread;
-  const srcs = mid => (CUT[mid] ? [piece(mid)] : []).concat(PIECES.map(piece), frames('break'), frames('thread'), SLASH ? [SLASH] : []);
+  const srcs = mid => (CUT[AL(mid)] ? [piece(AL(mid))] : []).concat(PIECES.map(piece), frames('break'), frames('thread'), SLASH ? [SLASH] : []);
   // Preload the shared pieces when the page is idle (the fighter's cut-out comes with battle.js's stills() before the cloud).
   const kept = [];
   const preload = () => srcs('').forEach(s => { const im = new Image(); im.decoding = 'async'; im.src = s; kept.push(im); });
@@ -161,7 +168,7 @@
       const k = (o.mid.length * 7) % INK.length;
       [[28, 30, 30, -12], [84, 70, 24, 18], [44, 78, 18, 40]].forEach(([x, y, s, r], i) => { h += '<img class="eqf-ink" alt="" src="' + INK[(k + i * 2) % INK.length] + '" style="left:' + x + '%;top:' + y + '%;--s:' + s + ';--r:' + r + 'deg">'; });
     }
-    if (CUT[o.mid]) h += '<img class="eqf-fig" alt="' + esc(o.name || '') + ': All-Out Attack finish" src="' + piece(o.mid) + '">';
+    if (CUT[AL(o.mid)]) h += '<img class="eqf-fig" alt="' + esc(o.name || '') + ': All-Out Attack finish" src="' + piece(AL(o.mid)) + '">';
     const S = F.strip, line = String(o.line || '').trim();
     if (S && line) {
       // the paper runs on a slant (tilt) across its box (band): the line sits on the slant, as long as the run, as tall as the
@@ -198,7 +205,7 @@
       .then(() => at(220, () => el.remove()));
   }
 
-  W.FemcEqxFinish = { has: mid => ready() && !!CUT[mid], srcs, play };
+  W.FemcEqxFinish = { has: mid => ready() && !!CUT[AL(mid)], srcs, play };
   W.__eqxBattleArt = {
     state: () => ({ onemore: Object.keys(FA.onemore), entrance: Object.keys(FA.entrance), theurgy: thDone, skill: Object.keys(eqFx), finish: Object.keys(CUT), ready: ready() }),
     finish: (mid, opt) => play(Object.assign({ host: document.querySelector('.bt-cut') || document.body, mid: mid || 'solar', name: mid || 'solar',

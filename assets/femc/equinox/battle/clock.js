@@ -29,7 +29,7 @@
   try { cfg = window.parent !== window ? window.parent.FEMC_GAME_CONFIG : window.FEMC_GAME_CONFIG; } catch (e) {}
   if (!cfg || cfg.id !== 'equinox') return;
 
-  const COST = { attack: 1, guard: 1, item: 1, escape: 1, skill: 2, bond: 3, theurgy: 4, duo: 4, shift: 0, enemy: 2 };
+  const COST = { attack: 1, guard: 1, item: 1, escape: 1, skill: 2, bond: 3, theurgy: 4, duo: 4, six: 4, shift: 0, enemy: 2 };
   const LOST = 2, STEP = 0.25, MIN = 1;
   const DAY = { sun: 1.2, moon: 0.9, shadow: 0.95 }, NIGHT = { sun: 0.9, moon: 1.2, shadow: 1.1 };
   const SIDE = { solar: 'sun', haechan: 'moon' };
@@ -39,7 +39,7 @@
   const isDay = t => Math.floor(t / 12) % 2 === 0;
   const roman = t => ROMAN[Math.floor(((t % 12) + 12) % 12)];
   const sideOf = u => (!u ? '' : u.side === 'enemy' ? 'shadow' : (u.side === 'party' && !u.assistOf && SIDE[u.mid]) || '');
-  const costOf = a => (!a ? LOST : a.type === 'enemy' ? COST.enemy : COST[a.type] != null ? COST[a.type] : 2);
+  const costOf = a => (!a ? LOST : a.type === 'enemy' ? (a.cost || COST.enemy) : COST[a.type] != null ? COST[a.type] : 2); // a.cost: a Sky guardian that answers first (engine u.dialCost)
 
   /* Which fights run on the clock. */
   function big(spec, ctx) {

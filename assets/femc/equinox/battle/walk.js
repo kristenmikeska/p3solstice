@@ -70,12 +70,14 @@
     return im;
   }
   const ok = im => im && im.complete && im.naturalWidth > 0;
-  const sheet = (id, kind) => { const c = IDX()[id]; return c && c[kind] ? c[kind] : null; };
+  // Equinox Act VI (fighters-act6.js EQX_ART_ALIAS): Solar's and Yunjin's awakened walk sets on Act VI saves; else the id.
+  const AL = id => (W.EQX_ART_ALIAS || {})[id] || id;
+  const sheet = (id, kind) => { const c = IDX()[AL(id)]; return c && c[kind] ? c[kind] : null; };
   const has = (id, kind) => !!sheet(id, kind);
-  const frameSrc = (id, kind, n) => `${WALK}${id}-${kind}-${n}.webp?v=${sheet(id, kind).v}`;
+  const frameSrc = (id, kind, n) => `${WALK}${AL(id)}-${kind}-${n}.webp?v=${sheet(id, kind).v}`;
   const layer = (bn, part, n) => { const L = LAY()[bn][part]; return `${WL}eq-well-${bn}-${part}${n != null ? '-' + n : ''}.webp?v=${L.v}`; };
   function place(id, kind) {
-    const P = PLACE()[id] || {}, a = P['*'] || {}, b = P[kind] || {};
+    const P = PLACE()[AL(id)] || PLACE()[id] || {}, a = P['*'] || {}, b = P[kind] || {};
     return { s: (a.s || 1) * (b.s || 1), x: (a.x || 0) + (b.x || 0), y: (a.y || 0) + (b.y || 0), m: (a.m ? 1 : 0) ^ (b.m ? 1 : 0), fps: b.fps || a.fps || FPS[kind] || 8 };
   }
   const hsh = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -139,7 +141,7 @@
     ['close', 'reach', 'vanish', 'peek'].forEach(k => { const sh = sheet('dread', k); if (sh) for (let i = 0; i < sh.n; i++) img(frameSrc('dread', k, i)); });
     // every sheet the walkers can play, loaded before it's needed, so no kind change (walk → idle → run → act …) shows a
     // blank or a held frame while its picture loads (Nov 29 smoothness pass; img() caches, so only the first floor loads them)
-    ['solar'].concat(party).forEach(id => { const c = IDX()[id] || {}; Object.keys(c).forEach(k => { const sh = c[k]; if (sh && sh.n) for (let i = 0; i < sh.n; i++) img(frameSrc(id, k, i)); }); });
+    ['solar'].concat(party).forEach(id => { const c = IDX()[AL(id)] || {}; Object.keys(c).forEach(k => { const sh = c[k]; if (sh && sh.n) for (let i = 0; i < sh.n; i++) img(frameSrc(id, k, i)); }); });
     if (arrive) startArrival();
     else if (map.steps === 0) arrivedLine();
     if (W.FemcWellDark) W.FemcWellDark.floor(S);   // well-dark.js: Lights Out / It stops when you stop (rolls for this floor)
@@ -561,7 +563,7 @@
     tr(cx, 1);
     S.bubs.forEach(b => {
       const e = b.e, a = b.t < 0.18 ? b.t / 0.18 : b.t > b.life - 0.5 ? Math.max(0, (b.life - b.t) / 0.5) : 1;
-      const hgt = SH * ((IDX()[e.id] || {}).s || 1), lines = wrapText(b.txt, 30), lh = 21;
+      const hgt = SH * ((IDX()[AL(e.id)] || {}).s || 1), lines = wrapText(b.txt, 30), lh = 21;
       cx.font = 'italic 600 17px "Avenir Next Condensed", "Arial Narrow", sans-serif';
       const w = Math.max(90, ...lines.map(l => cx.measureText(l).width)) + 28, h = lines.length * lh + 30, vw = viewW();
       const x = clamp(e.x, S.cam.x + w / 2 + 8, S.cam.x + vw - w / 2 - 8), y = Math.max(10, e.y - hgt * 1.04 - h);
@@ -1191,7 +1193,7 @@
     l = Math.max(l, lampAt(x));
     return clamp(l * flicker(), 0, 1);
   }
-  const wornH = w => SH * ((IDX()[w.id] || {}).s || 1);
+  const wornH = w => SH * ((IDX()[AL(w.id)] || {}).s || 1);
   function upWander(dt) {
     const P = S.P, calm = !!api.calm;   // Story's calm floors only (Reduce flashes is a look setting, not a rule)
     S.map.nodes.forEach(n => {
@@ -1904,7 +1906,7 @@
   // peek (Nov 28): read-only state for walk-strip.js (the floor strip and the scan summary); null when no floor is drawn.
   W.FemcWalk = { on, render: renderWalk, ready, blockOf, peek: () => (S && dom && dom.cv.isConnected ? { S, api, root: dom.root, viewW: viewW(), visible, live } : null),
     // kit (Nov 29): the pieces well-dark.js plays its events with (walk clock, bubbles, cues, one-shots, the sheets)
-    kit: { api: () => api, play, bubble, cue, later, shake, has, sheet, frameSrc, img, ok, place, idx: id => IDX()[id] || {}, clearKeys, NAMES, SH, GY, VH,
+    kit: { api: () => api, play, bubble, cue, later, shake, has, sheet, frameSrc, img, ok, place, idx: id => IDX()[AL(id)] || {}, clearKeys, NAMES, SH, GY, VH,
       fxImg, fxDraw, fx: nm => FXI()[nm] || null, RM } };   // art batch 207: the effect pictures (prints, dread-lit) for well-dark.js
   // well-dark.js (Nov 29: Lights Out, It stops when you stop) loads itself from here, so no page needs a new script tag
   if (!W.FemcWellDark && !document.getElementById('eqx-well-dark')) { const sc = document.createElement('script'); sc.id = 'eqx-well-dark'; sc.src = 'assets/femc/equinox/battle/well-dark.js?v=2'; document.head.appendChild(sc); }

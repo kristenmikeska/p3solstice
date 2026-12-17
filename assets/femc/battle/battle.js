@@ -250,7 +250,9 @@
   const posedFrames = mid => {
     const dir = wornPose(mid) ? LOOKS.pose[mid] : (POSE_DIR[mid] || 'assets/femc/battle/art/poses/');
     const p2 = alt2On(mid) ? 'pose2b' : 'pose2';
-    return [0, 1, 2, 3, 4, 5].map(i => `${dir}${mid}-pose-${i}.webp?v=${ART_V}`).concat(has2(mid) ? [0, 1, 2, 3, 4, 5].map(i => `${dir}${mid}-${p2}-${i}.webp?v=${ART_V}`) : []);
+    // Equinox Act VI (fighters-act6.js EQX_ART_ALIAS): Solar's and Yunjin's awakened bodies, same folder, own file names; a worn look wins.
+    const fn = wornPose(mid) ? mid : ((window.EQX_ART_ALIAS || {})[mid] || mid);
+    return [0, 1, 2, 3, 4, 5].map(i => `${dir}${fn}-pose-${i}.webp?v=${ART_V}`).concat(has2(mid) ? [0, 1, 2, 3, 4, 5].map(i => `${dir}${fn}-${p2}-${i}.webp?v=${ART_V}`) : []);
   };
   const fieldPose = mid => { const s = FIGHTER_POSES[mid] ? posedFrames(mid)[0] : `assets/femc/battle/art/poses/${mid}.webp?v=${ART_V}`; return solArt(s) ? '' : s; };
   const hasField = mid => FIELD_POSES.has(mid) || !!FIGHTER_POSES[mid];
@@ -3306,6 +3308,8 @@
      clip are dropped (they show the base outfit). Name, line, mechanics and the form name are unchanged. */
   const lookTheurgy = (e, mid) => { const src = LOOKS && LOOKS.theurgy && LOOKS.theurgy[mid]; return src ? Object.assign({}, e, { img: src, sheet: null, sequence: null, layers: null, video: null, lookArt: true }) : e; };
   async function theurgyCut(e) {
+    // Equinox Act VI's Six Strands (default off: only an event with e.six, which only equinox/battle/six.js's D.six makes).
+    if (e.six && window.FemcSixCut) { hideMenu(); mark('theurgy'); mark('theurgy-six'); log(`Six Strands · ${e.name}!`, 'say'); blogAdd(`Six Strands · ${e.name}!`, 'pf'); await window.FemcSixCut(e, { root: BT.root, cut: BT.cut, calm: !!ST().calm, reduced: !FX || FX.reduced(), style: rushActive() || save.cutins === 'off' ? 'short' : 'full', speed: speed(), sfx, shake, mark }); mark('theurgy-done'); return; }
     // Equinox's duo Theurgy (default off: only an event with e.duo, which only Equinox's D.duo makes, and its cut-in from equinox/battle/duo.js).
     if (e.duo && window.FemcDuoCut) { hideMenu(); mark('theurgy'); mark('theurgy-duo'); const a = B.U(e.src), b = B.party().find(p => p.mid === e.duo); log(`${a.name}${b ? ' & ' + b.name : ''}: Duo Theurgy · ${e.name}!`, 'say'); blogAdd(`${a.name}${b ? ' & ' + b.name : ''}: Duo Theurgy · ${e.name}!`, 'pf'); await window.FemcDuoCut(e, { root: BT.root, cut: BT.cut, calm: !!ST().calm, reduced: !FX || FX.reduced(), style: rushActive() || save.cutins === 'off' ? 'short' : 'full', speed: speed(), sfx, shake, mark }); mark('theurgy-done'); return; }
     e = scrubTh(lookTheurgy(e, B.U(e.src).mid));
@@ -4340,6 +4344,7 @@
     const foe = focusFoe(u), wt = affTag(foe, u.weapon);
     if (B.canTheurgy(u)) { const T = B.theurgyDef(u); it.push({ v: 'theurgy', label: 'Theurgy', icon: 'allout', cls: 'theurgy', wide: true, right: esc(T.name), desc: `<b>${esc(T.name)}</b>${esc(T.desc)}${T.unveiled ? ' Unveiled: stronger, always knocks Down, and heals the party.' : ''}` }); }
     if (B.duoPartner && D.duo && B.duoPartner(u)) { const X = D.duo.theurgy; it.push({ v: 'duo', label: D.duo.label || 'Duo', icon: 'allout', cls: 'theurgy', wide: true, right: esc(X.name), desc: `<b>${esc(X.name)}</b>${esc(X.desc)}` }); } // Equinox only (D.duo)
+    if (B.sixInfo && D.six && B.sixInfo(u)) { const X = D.six.theurgy; it.push({ v: 'six', label: D.six.label || 'Six Strands', icon: 'allout', cls: 'theurgy', wide: true, right: esc(X.name), desc: `<b>${esc(X.name)}</b>${esc(X.desc)}` }); } // Equinox Act VI only (D.six)
     if (canShift) it.push({ v: 'shift', label: 'Shift', icon: 'shift', cls: 'shift', wide: true, desc: `<b>Shift</b>Pass the One More to someone who hasn’t gone yet. They hit ×${B.S.mods.shiftMult} harder.` });
 
     const usable = Object.keys(B.S.items).filter(k => B.S.items[k] > 0 && D.items[k].use !== 'field');
@@ -4374,9 +4379,10 @@
       if (c === RUSH) return RUSH;
       last = c;
       GX('cmd', { u, c });
-      if (c !== 'theurgy' && c !== 'shift' && c !== 'duo') cur.root = c;
+      if (c !== 'theurgy' && c !== 'shift' && c !== 'duo' && c !== 'six') cur.root = c;
       if (c === 'theurgy') return { type: 'theurgy' };
       if (c === 'duo') return { type: 'duo' };
+      if (c === 'six') return { type: 'six' };
       if (c === 'attack') { const t = await pickTarget(u, { target: 'one', el: u.weapon }, 'Attack → choose a Shadow'); if (t === RUSH) return RUSH; if (t) return { type: 'attack', target: t }; }
       else if (c === 'skill') { const r = await skillMenu(u); if (r) return r; }
       else if (c === 'bond') { const r = await bondMenu(u); if (r === RUSH) return RUSH; if (r) return r; }
@@ -5952,7 +5958,7 @@
     mark('script-' + id + (R.segment ? '-' + R.segment : ''));
     if (id === 'finale') return hoFinale();
     if (/^epi-[a-z]+-\d+$/.test(id)) return hoEpi();
-    const specs = (SCRIPTS[id] || genericScript)(R);
+    const specs = (SCRIPTS[id] || (D.scripts && D.scripts[id]) || genericScript)(R); // D.scripts: Equinox Act VI's story fights (well.js)
     let out = 'win';
     for (const spec of specs) { out = await hoFight(spec); if (out !== 'win') break; }
     const opId = specs[0] && specs[0].op && specs[0].op.id;

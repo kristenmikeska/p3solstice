@@ -405,6 +405,9 @@ window.FemcBattleEngine = (() => {
     const m = member(mid);
     // forceForm: a story fight (the finale's last phase) puts Solar in her route's form for one battle.
     if (mid === 'solar' && save.forceForm && DATA().personas[save.forceForm]) return save.forceForm;
+    // Equinox Act VI (equinox/battle/fighters-act6.js): D.personaSwap may hand back another Persona on an Act VI save (read live,
+    // never written to the save). Unset (Solstice, practice, every other save's answer null): nothing changes.
+    if (DATA().personaSwap) { const sw = DATA().personaSwap(mid, save); if (sw && DATA().personas[sw]) return sw; }
     if (mid === 'solar') return save.form && save.form !== 'haenim' && formUnlocked(save, save.form) ? save.form : 'haenim';
     const p = DATA().personas[m.persona];
     return p.evolves && (save.evo || {})[mid] ? p.evolves : m.persona;
@@ -1093,6 +1096,19 @@ window.FemcBattleEngine = (() => {
     /* ── Ailments ─────────────────────────────────────── */
     const ailImmune = (u, id) => u.side === 'enemy' ? (D.enemies[u.kind].ailImmune || []).includes(id) : (u.nullAil || []).includes(id);
     function inflict(src, tgt, ail, ev, mult = 1) {
+      // Equinox Act VI: an ailment with `stack` (Stilled) goes deeper when it lands again while it lasts; `stack` deep knocks out.
+      const sdef = ail && D.ailments[ail.id];
+      if (sdef && sdef.stack && !tgt.dead && tgt.ail && tgt.ail.id === ail.id && !ailImmune(tgt, ail.id)) {
+        if (R() >= ail.chance * mult * (tgt.guard ? 0.5 : 1)) return false;
+        tgt.ail.n = (tgt.ail.n || 1) + 1; tgt.ail.t = Math.max(tgt.ail.t, sdef.turns[0]);
+        ev.push({ t: 'ail', src: src.id, tgt: tgt.id, id: ail.id, turns: tgt.ail.t, stack: tgt.ail.n });
+        if (tgt.ail.n >= sdef.stack && !guarded(tgt)) {
+          kill(tgt, ev); flushDeaths(ev);
+          ev.push({ t: 'hit', src: src.id, tgt: tgt.id, el: 'almighty', aff: 'normal', amount: 0, hp: 0, maxHp: tgt.maxHp, killed: true, quiet: true });
+          check();
+        }
+        return true;
+      }
       if (!ail || tgt.dead || tgt.ail || ailImmune(tgt, ail.id)) return false;
       if (tgt.ward && src.side !== tgt.side) return false; // Protective Suzu
       let p;
@@ -1129,7 +1145,8 @@ window.FemcBattleEngine = (() => {
     }
 
     /* ── Boss gimmicks: hooks into the flow. init (fight start), turn (start of its turn), standup, downed, death, shield. ── */
-    const shieldUp = u => u.gimmick === 'hanged' && alive(foes()).some(f => f.effigy && !f.down);
+    // Equinox Act VI: a boss marked `linked` can't be hurt while any foe tied to it (`link`) still stands (well.js's last fight).
+    const shieldUp = u => (u.gimmick === 'hanged' && alive(foes()).some(f => f.effigy && !f.down)) || (!!u.linked && alive(foes()).some(f => f.link && f !== u));
     const GIMMICKS = {
       priestess: {
         turn(u, ev) {
@@ -1218,7 +1235,12 @@ window.FemcBattleEngine = (() => {
         turn(u) { if (!alive(foes()).some(f => f.effigy)) u.effT = (u.effT || 0) + 1; else u.effT = 0; }
       }
     };
-    const G0 = (u, hook) => u.gimmick && GIMMICKS[u.gimmick] && GIMMICKS[u.gimmick][hook];
+    /* Equinox Act VI: the Sky's guardians bring their own gimmicks (well.js D.eqxGimmicks.attach(S, api) → { name: { hooks } }),
+       asked once, only when a unit's gimmick isn't one of the above. Unset (Solstice, every other fight): never asked. */
+    let ext0;
+    const ext = () => (ext0 !== undefined ? ext0 : (ext0 = (D.eqxGimmicks && typeof D.eqxGimmicks.attach === 'function' && D.eqxGimmicks.attach(S, {
+      U, party, foes, alive, leader, R, pick, skillOf, learn, forget, inflict, cure, heal, kill, check, useSkill, makeEnemy, ailImmune, buff, helpless })) || null));
+    const G0 = (u, hook) => u.gimmick && ((GIMMICKS[u.gimmick] && GIMMICKS[u.gimmick][hook]) || (!GIMMICKS[u.gimmick] && ext() && ext()[u.gimmick] && ext()[u.gimmick][hook]) || null);
     // Equinox boss forms (eqx() above): a boss in its second form takes the form's hook, which runs the gimmick's own too.
     const G = (u, hook) => (u.eqxForm && eqx() && eqx().hook(u, hook, G0(u, hook))) || G0(u, hook);
     // setup.protect: story fights Solar can't lose (her HP stops at 1).
@@ -1734,6 +1756,11 @@ window.FemcBattleEngine = (() => {
         const ch = Math.min(0.6, (t.counter || 0) + (t.taunt > 0 ? (t.veneer || 0) : 0) + (t.guard ? (t.guardCounter || 0) : 0)); // Backstop: counters while guarding
         if (ch > 0 && R() < ch) counterHit(t, src, ev);
       });
+      // Equinox Act VI crown: Held Pose (Kazuha): the first foe to hurt her, by any damaging move, takes a counter at once.
+      if (src.side === 'enemy' && !flip && sk.type === 'dmg' && !src.dead && !S.crownUsed.has('heldPose')) {
+        const kz = tgts.find(t => t.side === 'party' && t.crown === 'heldPose' && !t.dead && !helpless(t) && t.hp < hp0.get(t.id));
+        if (kz) { S.crownUsed.add('heldPose'); ev.push({ t: 'status', tgt: kz.id, label: 'HELD POSE', cls: 'buff', crown: 'heldPose' }); counterHit(kz, src, ev); }
+      }
       src.boost = 1;
       flushDeaths(ev);
       checkTriggers(ev);
@@ -1783,11 +1810,26 @@ window.FemcBattleEngine = (() => {
       if (!P || u.dead || P.dead || helpless(P) || u.th < 100 || P.th < 100) return null;
       return !X.when || X.when(u, P) ? P : null;
     }
+    /* Equinox Act VI's group attack, Six Strands (default off: D.six is set only by equinox/battle/six.js). D.six { members: [mids],
+       min, when(S) → bool, granted(S) → bool, theurgy: {…a Theurgy entry, six} }: Solar and at least `min` of the members in the
+       party, conscious and able to act, each of those members' gauges full, when() yes; once a battle. A granted fight (the
+       finale) skips when() and the gauge rule. It spends the members' gauges, not Solar's. */
+    function sixInfo(u) {
+      const X = D.six; if (!X || !u || u.side !== 'party' || S.sixUsed) return null;
+      const L = leader(), girls = party().filter(p => X.members.includes(p.mid) && !p.assistOf);
+      if (u !== L && !girls.includes(u)) return null;
+      if (!L || L.dead || helpless(L)) return null;
+      const ready = girls.filter(p => !p.dead && !helpless(p));
+      const granted = !!(X.granted && X.granted(S));
+      if (ready.length < (X.min || 2)) return null;
+      if (!granted && (ready.length !== girls.length || ready.some(p => p.th < 100) || (X.when && !X.when(S)))) return null;
+      return { solar: L, girls: ready, granted };
+    }
     function theurgy(u, ev, over) {
       const T = over || theurgyDef(u);
       u.th = 0; S.thNow = u.id;
       ev.push({ t: 'theurgy', src: u.id, mid: u.mid, name: T.name, look: T.look || T.el, img: T.img || null, video: T.video || null, unveiled: !!T.unveiled,
-        focus: T.focus || null, layers: T.layers || null, sheet: T.sheet || null, sequence: T.sequence || null, form: T.form || null, duo: T.duo || null });
+        focus: T.focus || null, layers: T.layers || null, sheet: T.sheet || null, sequence: T.sequence || null, form: T.form || null, duo: T.duo || null, six: T.six || null });
       let downs = 0;
       if (T.type === 'dmg' || T.type === 'orgia') {
         const sk = { id: 'theurgy', name: T.name, el: T.el, power: T.power, target: T.target, multi: T.multi, crit: T.crit || 10, sure: T.sure !== false, ail: T.ail, down: T.down, weakEl: T.weakEl, theurgy: true, type: 'dmg' };
@@ -1810,6 +1852,14 @@ window.FemcBattleEngine = (() => {
       // and bring the fallen back (Yunjin's The Road Home: revive, a share of max HP). Nothing in Solstice sets either.
       if (T.buffs && T.type !== 'support') T.buffs.forEach(st => alive(party()).forEach(p => buff(p, st, 1, ev)));
       if (T.revive) party().filter(p => p.dead && !p.assistOf).forEach(p => { p.dead = false; p.hp = 0; p.endured = false; ev.push({ t: 'revive', tgt: p.id }); heal(u, p, p.maxHp * T.revive, ev); });
+      // Equinox Act VI (fighters-act6.js, six.js): debuffs on every foe (Sakura's Iwato Kagura), turn order broken for a turn
+      // (Chaewon's Head Count: `slow`), every foe's buffs stripped (Six Strands), an after-hook (Six Strands cuts the Sky's links),
+      // and `finish` (the Eclipse duo): every foe still standing falls. Nothing in Solstice sets any of them.
+      if (T.debuffs) T.debuffs.forEach(st => alive(foes()).forEach(f => buff(f, st, -1, ev)));
+      if (T.slow) alive(foes()).forEach(f => { f.firstOff = 1; if (f.buffs.agi > -CAP) buff(f, 'agi', -1, ev); });
+      if (T.strip) alive(foes()).forEach(f => ['atk', 'def', 'agi'].forEach(st => { if (f.buffs[st] > 0) { f.buffs[st] = 0; f.buffT[st] = 0; ev.push({ t: 'status', tgt: f.id, label: 'STRIPPED', cls: 'debuff' }); } }));
+      if (typeof T.after === 'function') { try { T.after({ S, u, ev, party, foes, alive, kill, heal, buff }); } catch (e) {} }
+      if (T.finish) { alive(foes()).forEach(f => { const amount = f.hp; kill(f, ev); ev.push({ t: 'hit', src: u.id, tgt: f.id, el: T.el || 'almighty', aff: 'normal', amount, hp: 0, maxHp: f.maxHp, killed: true }); }); check(); }
       // Mark's Key Change: after Rise and Shine, Solar's gauge restarts at 30% and the party's next attacks hit harder.
       let kc;
       S.thNow = null;
@@ -1967,6 +2017,7 @@ window.FemcBattleEngine = (() => {
           if (r < 0.45) { ev.push({ t: 'ailSkip', tgt: u.id, id: 'fear' }); canAct = false; }
         } else if (canAct && a.id === 'charm') forced = 'charm';
         else if (canAct && a.id === 'disorient') { if (R() < 0.5) { ev.push({ t: 'ailSkip', tgt: u.id, id: 'disorient' }); canAct = false; } else u.wild = true; }
+        else if (canAct && def.wild) u.wild = true; // Equinox Act VI's Veiled: it acts, swinging wide
         // Count the turn. A charmed unit recovers after its charmed action (forcedAct); the rest right away.
         if (--a.t <= 0 && u.ail) {
           if (forced) a.endAfter = true;
@@ -1979,6 +2030,16 @@ window.FemcBattleEngine = (() => {
       if (canAct && !forced && u.side === 'party' && u.tired && R() < D.progression.tired.skip) { ev.push({ t: 'tiredSkip', tgt: u.id }); canAct = false; }
       // Back Off!: a shoved foe loses this turn.
       if (u.skipNext) { u.skipNext = false; if (canAct) { canAct = false; ev.push({ t: 'msg', text: `${u.name} is still reeling and loses its turn.`, src: u.id }); } }
+      // Equinox Act VI crown: Head Count (Chaewon): the foes' second turn of the battle is counted out (once a battle).
+      if (canAct && !forced && u.side === 'enemy') {
+        S.foeTurns = (S.foeTurns || 0) + 1;
+        let hc;
+        if (S.foeTurns === 2 && !S.crownUsed.has('headCount') && (hc = crownBy('headCount'))) {
+          S.crownUsed.add('headCount'); canAct = false;
+          ev.push({ t: 'status', tgt: u.id, label: 'HEAD COUNT', cls: 'debuff', crown: 'headCount' });
+          ev.push({ t: 'msg', text: `${hc.name} counts ${u.name} out. It loses its turn.`, src: u.id });
+        }
+      }
       return { actor: u.id, canAct, forced, events: ev };
     }
     /* A charmed unit's turn: hit someone on its own side, or heal the other side. */
@@ -2019,6 +2080,8 @@ window.FemcBattleEngine = (() => {
       if (u.dead) { endTurn(u, ev); return; }
       if (u.side === 'party') {
         const forced = S.forceOneMore; S.forceOneMore = false;
+        // Equinox Act VI crown: On the Record (Sakura): the party's first 1 MORE of the battle carries one more (the next action earns another).
+        if (downs > 0 && !S.crownUsed.has('onTheRecord') && crownBy('onTheRecord')) { S.crownUsed.add('onTheRecord'); S.forceOneMore = true; ev.push({ t: 'status', tgt: u.id, label: 'ON THE RECORD', cls: 'buff', crown: 'onTheRecord' }); }
         if (downs > 0 || forced) {
           // Crown: Undisputed (Akihiko's free jab after each One More he earns; a follow-up, so it never earns one itself).
           const jt = u.crown === 'undisputed' && !helpless(u) && U(u.lastTgt);
@@ -2086,6 +2149,11 @@ window.FemcBattleEngine = (() => {
         if (!P) { S.oneMore = wasOneMore; return [{ t: 'msg', text: 'Both Theurgy gauges have to be full.' }]; }
         P.th = 0; S.duoUsed = true;
         afterAction(u, theurgy(u, ev, Object.assign({}, D.duo.theurgy, { duo: P.mid })), ev);
+      } else if (action.type === 'six') { // Equinox Act VI only (sixInfo: null without D.six)
+        const inf = sixInfo(u);
+        if (!inf) { S.oneMore = wasOneMore; return [{ t: 'msg', text: 'Everyone’s gauge has to be full.' }]; }
+        inf.girls.forEach(p => { p.th = 0; }); S.sixUsed = true;
+        afterAction(u, theurgy(u, ev, Object.assign({}, D.six.theurgy, { six: inf.girls.map(p => p.mid) })), ev);
       } else if (action.type === 'bond') {
         const inf = bondInfo(u, action.bond);
         if (!inf.ok) { S.oneMore = wasOneMore; return [{ t: 'msg', text: inf.why }]; }
@@ -2228,6 +2296,12 @@ window.FemcBattleEngine = (() => {
       if (sewer) {
         const f = alive(foes()).filter(x => !x.unreachable && !x.scenery && !x.ail && !ailImmune(x, 'bind')).sort((a, b) => (b.boss - a.boss) || (b.maxHp * Math.max(b.st, b.ma)) - (a.maxHp * Math.max(a.st, a.ma)))[0];
         if (f) { f.ail = { id: 'bind', t: 1 }; ev.push({ t: 'ail', src: sewer.id, tgt: f.id, id: 'bind', turns: 1 }); ev.push({ t: 'status', tgt: f.id, label: 'SEWN SHUT', cls: 'debuff', crown: 'sewShut' }); }
+      }
+      // Equinox Act VI crown: Long Exposure (Eunchae): the fastest foe starts the battle Bound for a turn.
+      const expo = crownBy('longExposure');
+      if (expo) {
+        const f = alive(foes()).filter(x => !x.unreachable && !x.scenery && !x.ail && !ailImmune(x, 'bind')).sort((a, b) => b.ag - a.ag)[0];
+        if (f) { f.ail = { id: 'bind', t: 1 }; ev.push({ t: 'ail', src: expo.id, tgt: f.id, id: 'bind', turns: 1 }); ev.push({ t: 'status', tgt: f.id, label: 'LONG EXPOSURE', cls: 'debuff', crown: 'longExposure' }); }
       }
       (setup.startBuffs || []).forEach(b => alive(party()).forEach(u => { buff(u, b.stat || b, b.v || 1, ev); if (b.turns) u.buffT[b.stat || b] = Math.max(u.buffT[b.stat || b], b.turns); }));
       if ((p = perkOn('countIn'))) { perkEv(ev, 'countIn', { quiet: true }); [].concat(p.v).forEach(st => alive(party()).forEach(u => buff(u, st, 1, ev))); }
@@ -2429,10 +2503,13 @@ window.FemcBattleEngine = (() => {
       S.oneMore = false;
       const gimmicky = !!u.gimmick || u.reaper;
       // Equinox boss forms: a second form may pick its own move; `eqx: true` moves are the form's own (it plays them and the turn ends).
-      const move = (u.eqxForm && eqx() && eqx().move(u, ev)) || (!gimmicky && ailMove(u)) || (AI[u.ai] || AI.random)(u);
-      if (CLK && CLK.spend) CLK.spend(u, { type: 'enemy', skill: move.skill }, S);
+      const xm = !u.eqxForm && G0(u, 'move'); // Equinox Act VI's Sky gimmicks may pick a move too
+      const move = (u.eqxForm && eqx() && eqx().move(u, ev)) || (xm && xm(u, ev)) || (!gimmicky && ailMove(u)) || (AI[u.ai] || AI.random)(u);
+      if (CLK && CLK.spend) CLK.spend(u, Object.assign({ type: 'enemy', skill: move.skill }, u.dialCost && !u.firstOff ? { cost: u.dialCost } : {}), S);
+      if (u.firstOff) u.firstOff--;
       if (move.eqx) {
-        const downs = eqx().special(u, move, ev) || 0; afterAction(u, downs, ev);
+        const sp = u.eqxForm && eqx() ? eqx().special : G0(u, 'special');
+        const downs = (sp && sp(u, move, ev)) || 0; afterAction(u, downs, ev);
         const acts = u.acts || D.enemies[u.kind].acts || 1;
         if (++u.acted < acts && !S.outcome && !u.dead && !S.oneMore && !u.down) S.oneMore = true;
         return ev;
@@ -2625,7 +2702,7 @@ window.FemcBattleEngine = (() => {
 
     return {
       S, U, party, foes, alive, leader, act, openBuff, autoAction, forcedAct, helpless, analyze, allOut, declineAllOut, enemyAct, nextTurn, upcoming, canPay, canShiftTo,
-      canTheurgy, theurgyDef, duoPartner, shieldUp, outcome: () => S.outcome || check(), skillOf, attackSkill, known: kind => S.known[kind] || {},
+      canTheurgy, theurgyDef, duoPartner, sixInfo, shieldUp, outcome: () => S.outcome || check(), skillOf, attackSkill, known: kind => S.known[kind] || {},
       costOf, usedOnce, aggro, flanking, kitsuneOn, atkM, defM, start, perkOn: k => perkOn(k), perks: () => S.perks, bondInfo, bondsFor
     };
   }

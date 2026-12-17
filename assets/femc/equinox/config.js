@@ -84,6 +84,14 @@ window.FEMC_GAME_CONFIG = {
     'battle/art/personas/castor.webp': 'equinox/art/personas/castor-equinox.webp?v=1',
     'battle/art/personas/cerberus.webp': 'equinox/art/personas/cerberus-equinox.webp?v=1',
     'battle/art/personas/caesar.webp': 'equinox/art/personas/caesar-equinox.webp?v=1',
+    // Act VI (Dec 16 2026, art batch 248): the 3/14 awakenings' { summon } cards (scene.js artPath), the concept pictures.
+    // TODO(art): 'battle/art/personas/dalnim.webp' for { summon: 'dalnim' } stays Dalnim's own picture until his moon look exists.
+    'battle/art/personas/samseung-halmang.webp': 'equinox/art/personas/samseung-concept.webp?v=1',
+    'battle/art/personas/ame-no-uzume.webp': 'equinox/art/personas/uzume-concept.webp?v=1',
+    'battle/art/personas/benzaiten.webp': 'equinox/art/personas/benzaiten-concept.webp?v=1',
+    'battle/art/personas/gameunjang-agi.webp': 'equinox/art/personas/gameunjang-concept.webp?v=1',
+    'battle/art/personas/bari-returned.webp': 'equinox/art/personas/bari-returned.webp?v=1',
+    'battle/art/personas/haenim-ascendant.webp': 'equinox/art/personas/haenim-ascendant.webp?v=1',
     // art batch 239 (Dec 11): the four S.E.E.S. evolved Personas (Yukari, Junpei, Mitsuru, Aigis)
     'battle/art/personas/isis.webp': 'equinox/art/personas/isis-equinox.webp?v=1',
     'battle/art/personas/trismegistus.webp': 'equinox/art/personas/trismegistus-equinox.webp?v=1',
@@ -223,7 +231,12 @@ window.FEMC_GAME_CONFIG = {
     // Act IV (data/story-act4.js): each joins on her own night, with her { join } line. The battle side has no fighter data for them yet.
     { id: 'yunjin', name: 'Yunjin', joins: '11/6', flag: 'joined-yunjin' },
     { id: 'hyein', name: 'Hyein', joins: '11/22', flag: 'joined-hyein' },
-    { id: 'hanni', name: 'Hanni', joins: '11/22', flag: 'joined-hanni' }
+    { id: 'hanni', name: 'Hanni', joins: '11/22', flag: 'joined-hanni' },
+    // Act VI (data/story-act6-a.js, 3/14/2011, the calendar's extension): each joins with her { join } line (battle fighters-act6.js).
+    { id: 'chaewon', name: 'Chaewon', joins: '3/14/2011', flag: 'joined-chaewon' },
+    { id: 'sakura', name: 'Sakura', joins: '3/14/2011', flag: 'joined-sakura' },
+    { id: 'kazuha', name: 'Kazuha', joins: '3/14/2011', flag: 'joined-kazuha' },
+    { id: 'eunchae', name: 'Eunchae', joins: '3/14/2011', flag: 'joined-eunchae' }
   ],
   navigators: [{ id: 'fuuka', from: '4/6' }],
   // Act VI (Dec 16 2026): while the calendar's extension is on (core.js extCal) the words climb into the Sky; its floors (internal

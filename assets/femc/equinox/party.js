@@ -32,12 +32,18 @@
   const PSH = { solar: 'equinox/art/personas/haenim-equinox', haechan: 'equinox/art/personas/dalnim', hanni: 'equinox/art/personas/au-co',
     yunjin: 'equinox/art/personas/bari', hyein: 'equinox/art/personas/jiknyeo', minji: 'equinox/art/personas/theia-equinox', jungwon: 'equinox/art/personas/hyeonmu-equinox',
     jihoon: 'equinox/art/personas/dokkaebi-equinox', akihiko: 'battle/art/personas/polydeuces', yukari: 'battle/art/personas/io', mitsuru: 'battle/art/personas/penthesilea',
-    junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'equinox/art/personas/castor-equinox', koromaru: 'equinox/art/personas/cerberus-equinox', ken: 'battle/art/personas/nemesis' };
+    junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'equinox/art/personas/castor-equinox', koromaru: 'equinox/art/personas/cerberus-equinox', ken: 'battle/art/personas/nemesis',
+    chaewon: 'equinox/art/personas/samseung-concept', sakura: 'equinox/art/personas/uzume-concept', kazuha: 'equinox/art/personas/benzaiten-concept', eunchae: 'equinox/art/personas/gameunjang-concept' };
+  // Equinox Act VI (fighters-act6.js): Solar's and Yunjin's awakened Personas behind their cards on Act VI saves (same live gate as their art).
+  const PSH6 = { solar: 'equinox/art/personas/haenim-ascendant', yunjin: 'equinox/art/personas/bari-returned' };
   function dress(pm) {
-    const id = pm.dataset.pm, g = G(), base = (g && g.base) || '', A = W.EQX_MENU_ART || {}, PC = A.partycard;
-    if (PSH[id] && !pm.querySelector('.eqx-pa-psh')) pm.insertAdjacentHTML('afterbegin', `<span class="eqx-pa-psh" aria-hidden="true"><img src="${esc(base)}assets/femc/${PSH[id]}.webp" alt=""></span>`);
-    if (!PC || !PC.cards) return;
-    const t = id + '-' + (TAKE[id] || 1), k = PC.cards[t] ? t : PC.cards[id] ? id : null, pic = pm.querySelector('.g-pm-pic');
+    const id = pm.dataset.pm, g = G(), base = (g && g.base) || '', A = W.EQX_MENU_ART || {}, PC0 = A.partycard;
+    const al = (W.EQX_ART_ALIAS || {})[id], psh = (al && PSH6[id]) || PSH[id];
+    if (psh && !pm.querySelector('.eqx-pa-psh')) pm.insertAdjacentHTML('afterbegin', `<span class="eqx-pa-psh" aria-hidden="true"><img src="${esc(base)}assets/femc/${psh}.webp" alt=""></span>`);
+    if (!PC0 || !PC0.cards) return;
+    // Act VI's cards (the four girls, the awakened looks) sit on their own canvas: partycard.awake, same frame rules.
+    const AW = PC0.awake, ak = al || id, PC = AW && AW.cards && AW.cards[ak] ? AW : PC0;
+    const t = id + '-' + (TAKE[id] || 1), k = PC === AW ? ak : PC.cards[t] ? t : PC.cards[id] ? id : null, pic = pm.querySelector('.g-pm-pic');
     if (!k || !pic) return;
     const b = PC.box, e = PC.bot && PC.bot[k], L = k === 'koromaru' ? .015 : .07;
     let fade = '';

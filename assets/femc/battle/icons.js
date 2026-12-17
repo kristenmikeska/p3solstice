@@ -15,6 +15,11 @@ window.FemcIcons = (() => {
     // ── Weapons (all point up-right, grip bottom-left)
     // A chain whip ending in bells (Equinox: Yunjin's weapon type `chain`, equinox/battle/fighters.js)
     chain: c => `${rod('M4 28C9 22 7 16 13 13s9-1 12-6', 2.4, c || '#c9ccd6')}<circle cx="26.5" cy="6" r="3.6" fill="#d9a441" ${o}/><circle cx="21.5" cy="5" r="2.8" fill="#d9a441" ${o}/>${glint('M25.4 4.6l1 .8')}`,
+    // Equinox Act VI (equinox/battle/fighters-act6.js): Chaewon's baton, Sakura's darts, Kazuha's fans, Eunchae's parasol
+    baton: c => `${rod('M5 27L24 8', 3, c || '#f2e6c8')}<circle cx="5" cy="27" r="3.8" fill="#d9a441" ${o}/><circle cx="25.5" cy="6.5" r="2.4" fill="${c || '#f2e6c8'}" ${o}/>${glint('M9 22l11-11')}`,
+    darts: c => `<path d="M6 26l12-12" fill="none" ${ow(4.6)}/><path d="M6 26l12-12" stroke="#c9ccd6" stroke-width="2" stroke-linecap="round"/><path d="M18 14l8-8-2 6 6-2-8 8z" fill="${c || '#ffb7d0'}" ${o}/><path d="M4 22l6 6" fill="none" ${ow(4)}/><path d="M4 22l6 6" stroke="${c || '#ffb7d0'}" stroke-width="2" stroke-linecap="round"/>${glint('M9 22l6-6')}`,
+    fans: c => `<path d="M16 28L3 12a17 17 0 0 1 26 0z" fill="${c || '#d8ecff'}" ${o}/>${shade('M16 28L22 8a17 17 0 0 1 7 4z')}<path d="M16 28L9 7M16 28l0-22M16 28l7-21" stroke="${INK}" stroke-width="1.2" opacity=".6"/>${glint('M7 12q9-6 18 0')}`,
+    parasol: c => `<path d="M3 15a13 11 0 0 1 26 0q-3-2-6.5 0q-3-2-6.5 0q-3-2-6.5 0q-3-2-6.5 0z" fill="${c || '#ffe3f1'}" ${o}/>${rod('M16 15v12q0 3-3 3', 2, '#5a3a2a')}${glint('M8 9q8-5 16 0')}`,
     // A weaver's shuttle blade on a thread (Equinox: Hyein's weapon type `shuttle`, equinox/battle/fighters.js)
     shuttle: c => `${rod('M3 29C8 25 9 22 12 20', 1.2, '#e6e9f2')}<path d="M10 22L22 6l8-4-4 8L14 26z" fill="${c || '#e6e9f2'}" ${o}/>${shade('M14 26L26 10l4-8-12 18z')}${glint('M15 19l8-10')}`,
     naginata: c => `${rod('M4.5 28.5L17 16', 3.6, '#a0603a')}<path d="M14.5 18.5C18 10 23 5.5 30 2c-.6 8.6-5.2 15-12.6 19.6z" fill="${c || '#eef2fa'}" ${o}/>${shade('M17.4 21.6C24 17 28.6 11 30 2c-2.4 7.4-7 13-14.2 17.6z')}${rod('M12.6 15.4l5 5', 2.6, '#ffd36b')}${glint('M19.5 13c2.2-3.4 4.6-6 7.6-8.2')}`,

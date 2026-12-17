@@ -44,24 +44,27 @@
   const BASE = 'assets/femc/equinox/battle/art/revamp/', FV = '?v=' + (R.v || 1);
   const ui = n => BASE + 'ui/' + n + '.webp' + FV;
   const hasUI = n => !!(R.ui && R.ui[n]);
-  const headSrc = w => BASE + 'heads/' + w + '.webp' + FV;
-  const hasHead = w => !!(R.heads && R.heads[w]);
-  const info = w => { const d = R.fighters[w]; return d && d.sheets && d.sheets.idle ? d : null; };
-  const frameSrc = (w, s, n) => BASE + 'fighters/' + w + '/' + s + '-' + n + '.webp' + FV;
+  // Equinox Act VI (fighters-act6.js EQX_ART_ALIAS): Solar's and Yunjin's awakened sheets and heads on Act VI saves; else the id.
+  const AL = w => (window.EQX_ART_ALIAS || {})[w] || w;
+  const headSrc = w => BASE + 'heads/' + AL(w) + '.webp' + FV;
+  const hasHead = w => !!(R.heads && R.heads[AL(w)]);
+  const info = w => { const d = R.fighters[AL(w)]; return d && d.sheets && d.sheets.idle ? d : null; };
+  const frameSrc = (w, s, n) => BASE + 'fighters/' + AL(w) + '/' + s + '-' + n + '.webp' + FV;
   // Which way each fighter was drawn (checked by eye, Dec 2); everyone faces the Shadows (left) on screen.
   const DRAWN = { solar: 'left', haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right', hanni: 'left', hyein: 'left',
-    yunjin: 'left', jihoon: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left' };
+    yunjin: 'left', jihoon: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
+    chaewon: 'left', sakura: 'left', kazuha: 'left', eunchae: 'left' }; // Act VI's four: TODO(Kat) check by eye
   const DASH_FLIP = { aigis: 1, mitsuru: 1, junpei: 1 };
   // standing heights, Solar = 1 (body-place.js's sizing targets)
   const HT = { solar: 1, haechan: 1.06, jungwon: 1.08, jihoon: 1.1, akihiko: 1.1, shinjiro: 1.14, junpei: 1.07, mitsuru: 1.04, yukari: .98, minji: 1,
-    hanni: .97, hyein: .99, yunjin: 1.01, aigis: 1, ken: .88, koromaru: 1 };
+    hanni: .97, hyein: .99, yunjin: 1.01, aigis: 1, ken: .88, koromaru: 1, chaewon: .99, sakura: .98, kazuha: 1.03, eunchae: .97 };
   const WORDS = { attack: 'word-attack', skill: 'word-skill', guard: 'word-guard', item: 'word-item', tactics: 'word-tactics', shift: 'word-pass' };
   const SAYS = { skill: 'Persona', shift: 'Pass' };
   // the picked word's own short line under its plate (161: "Strike with her glaive"); battle.js's full description stays in the
   // page for screen readers, visually hidden on wide screens
   const SHORT = { attack: 'Strike with your weapon', skill: 'Call your Persona', guard: 'Brace for the next hit', item: 'Something from your coat',
     tactics: 'Turn to a teammate', analyze: 'Read a Shadow, or a friend', escape: 'Run for the rope', theurgy: 'Your Theurgy is ready',
-    duo: 'Two of you, together', shift: 'Pass the turn on', bond: 'Solar and a partner, together' };
+    duo: 'Two of you, together', six: 'All six, on purpose', shift: 'Pass the turn on', bond: 'Solar and a partner, together' };
   const EL = { slash: 'sl', strike: 'st', pierce: 'pi', fire: 'fi', ice: 'ic', elec: 'el', electric: 'el', wind: 'wi', light: 'li', bless: 'li', dark: 'da', curse: 'da', almighty: 'al' };
   const PASS_ART = R.pass || {};
 
@@ -471,7 +474,7 @@
       const f = figs.get(o.u.id), c = o.c;
       if (!f) return;
       if (c === 'attack') pose(f, 'attack', 0);
-      else if (c === 'skill' || c === 'theurgy' || c === 'duo' || c === 'bond') pose(f, 'persona', 0);
+      else if (c === 'skill' || c === 'theurgy' || c === 'duo' || c === 'six' || c === 'bond') pose(f, 'persona', 0);
       else if (c === 'item') pose(f, 'commands', 2);
       else if (c === 'tactics') {
         pose(f, 'commands', 4);
