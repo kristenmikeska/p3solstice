@@ -388,6 +388,13 @@
       }
     }
   };
+  /* Equinox Act VI (well.js, the Sky's guardians, only on an Act VI night): D.eqxFormsExtra { forms, lines, skills } adds more
+     second forms, keyed by a Shadow's own `eqxPhaseKey` (their art is reused, so EQX_PHASE doesn't know their slugs). Unset: nothing. */
+  if (D && D.eqxFormsExtra) {
+    Object.keys(D.eqxFormsExtra.forms || {}).forEach(k => { if (!FORMS[k]) FORMS[k] = D.eqxFormsExtra.forms[k]; });
+    Object.keys(D.eqxFormsExtra.lines || {}).forEach(k => { if (!LINES[k]) LINES[k] = D.eqxFormsExtra.lines[k]; });
+    Object.keys(D.eqxFormsExtra.skills || {}).forEach(k => { if (D.skills && !D.skills[k]) D.skills[k] = D.eqxFormsExtra.skills[k]; });
+  }
 
   /* The helpers a form gets (X), built per battle from the engine's api (A). */
   function helpers(S, A) {
@@ -470,9 +477,9 @@
     if (!PH || !spec || !spec.op || !spec.boss || spec.reaper) return null;
     const k0 = String((spec.group || [])[0] || '').split('@')[0];
     const u = B.foes().find(f => f.kind === k0); if (!u) return null;
-    const d = api.foeDef(u) || {}, key = keyOfSlug(d.img);
+    const d = api.foeDef(u) || {}, key = d.eqxPhaseKey || keyOfSlug(d.img); // eqxPhaseKey: Act VI's Sky guardians (well.js)
     if (!key) return null;
-    const p2 = SA[PH.bosses[key].p2] ? PH.bosses[key].p2 : null;
+    const p2 = PH.bosses[key] && SA[PH.bosses[key].p2] ? PH.bosses[key].p2 : null;
     if (!p2 && !FORMS[key]) return null; // Dec 13: a boss with a second form changes even before its next-phase art exists
     return { u, key, p2 };
   }

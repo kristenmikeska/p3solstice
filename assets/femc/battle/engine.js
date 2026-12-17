@@ -1145,8 +1145,10 @@ window.FemcBattleEngine = (() => {
     }
 
     /* ── Boss gimmicks: hooks into the flow. init (fight start), turn (start of its turn), standup, downed, death, shield. ── */
-    // Equinox Act VI: a boss marked `linked` can't be hurt while any foe tied to it (`link`) still stands (well.js's last fight).
-    const shieldUp = u => (u.gimmick === 'hanged' && alive(foes()).some(f => f.effigy && !f.down)) || (!!u.linked && alive(foes()).some(f => f.link && f !== u));
+    // Equinox Act VI: a boss marked `linked` and the foes tied to it (`link`) can't be hurt while the tie holds (well.js's last
+    // fight; only Six Strands cuts it: six.js `before`).
+    const shieldUp = u => (u.gimmick === 'hanged' && alive(foes()).some(f => f.effigy && !f.down))
+      || (!!u.linked && alive(foes()).some(f => f.link && f !== u)) || (!!u.link && alive(foes()).some(f => f.linked && f !== u));
     const GIMMICKS = {
       priestess: {
         turn(u, ev) {
@@ -1332,6 +1334,7 @@ window.FemcBattleEngine = (() => {
       }
       tgt.hp = Math.max(0, tgt.hp - amount);
       if (tgt.hp <= 0 && guarded(tgt)) tgt.hp = 1;
+      if (tgt.hp <= 0 && tgt.holdOn) tgt.hp = 1; // Equinox Act VI: the last fight's boss can't fall to a blow before its last phase (well.js)
       let endured = false;
       if (tgt.hp <= 0 && tgt.endure && !tgt.endured) { tgt.hp = 1; tgt.endured = true; endured = true; } // Endure: once per battle
       // Guardian Bell / Loyal to the End: the first of the party who would fall stays at 1 HP (once a battle).
@@ -1428,6 +1431,7 @@ window.FemcBattleEngine = (() => {
       return false;
     }
     function kill(u, ev) {
+      if (u.holdOn && !u.dead) { u.hp = Math.max(1, u.hp); return; } // Equinox Act VI's last boss (well.js): only Eclipse ends it
       if (u.side === 'party' && !u.dead && u !== leader() && !u.assistOf) {
         if (perkOn('resurrect') && onceOk('resurrect') && !S.reviveNow) S.reviveNow = u.id;
         const L = leader();
@@ -1547,6 +1551,7 @@ window.FemcBattleEngine = (() => {
     function useSkill(src, skId, target, ev, { flip = false } = {}) {
       const sk = skId === 'attack' ? attackSkill(src) : Object.assign({ id: skId }, skillOf(skId));
       payCost(src, sk);
+      if (src.side === 'party' && !src.assistOf && skId !== 'attack' && sk.type === 'dmg') S.lastPartySkill = skId; // read by Act VI's mirrors (well.js)
       if (sk.once) S.once.add(src.side + ':' + skId);
       const ev0 = ev.length, lead = isLead(src) && !flip;
       let pk;
@@ -1617,7 +1622,8 @@ window.FemcBattleEngine = (() => {
       else if (sk.type === 'insta') tgts.forEach(t => { if (!t.dead && hits(src, t, sk)) instaKill(src, t, sk, ev); else if (!t.dead) ev.push({ t: 'miss', src: src.id, tgt: t.id }); });
       else if (sk.type === 'ailment') tgts.forEach(t => {
         if (t.dead || hidden(t)) return;
-        if (t.ail || ailImmune(t, sk.ail.id) || !inflict(src, t, sk.ail, ev)) ev.push({ t: 'miss', src: src.id, tgt: t.id, ail: sk.ail.id, immune: ailImmune(t, sk.ail.id), has: !!t.ail });
+        const deeper = t.ail && t.ail.id === sk.ail.id && (D.ailments[sk.ail.id] || {}).stack; // Equinox Act VI's Stilled stacks
+        if ((t.ail && !deeper) || ailImmune(t, sk.ail.id) || !inflict(src, t, sk.ail, ev)) ev.push({ t: 'miss', src: src.id, tgt: t.id, ail: sk.ail.id, immune: ailImmune(t, sk.ail.id), has: !!t.ail });
         // Haechan's Bait and Punish: an ailment tried on the party gets countered.
         if (src.side === 'enemy' && !flip && t.side === 'party' && !t.dead && !src.dead && (pk = perkOn('baitPunish')) && R() < pk.chance) { perkEv(ev, 'baitPunish', { quiet: true }); counterHit(t, src, ev); }
       });
@@ -1831,6 +1837,7 @@ window.FemcBattleEngine = (() => {
       ev.push({ t: 'theurgy', src: u.id, mid: u.mid, name: T.name, look: T.look || T.el, img: T.img || null, video: T.video || null, unveiled: !!T.unveiled,
         focus: T.focus || null, layers: T.layers || null, sheet: T.sheet || null, sequence: T.sequence || null, form: T.form || null, duo: T.duo || null, six: T.six || null });
       let downs = 0;
+      if (typeof T.before === 'function') { try { T.before({ S, u, ev, party, foes, alive }); } catch (e) {} } // Equinox Act VI (six.js)
       if (T.type === 'dmg' || T.type === 'orgia') {
         const sk = { id: 'theurgy', name: T.name, el: T.el, power: T.power, target: T.target, multi: T.multi, crit: T.crit || 10, sure: T.sure !== false, ail: T.ail, down: T.down, weakEl: T.weakEl, theurgy: true, type: 'dmg' };
         const pool = alive(foes()), spread = T.target !== 'one';
@@ -1859,7 +1866,7 @@ window.FemcBattleEngine = (() => {
       if (T.slow) alive(foes()).forEach(f => { f.firstOff = 1; if (f.buffs.agi > -CAP) buff(f, 'agi', -1, ev); });
       if (T.strip) alive(foes()).forEach(f => ['atk', 'def', 'agi'].forEach(st => { if (f.buffs[st] > 0) { f.buffs[st] = 0; f.buffT[st] = 0; ev.push({ t: 'status', tgt: f.id, label: 'STRIPPED', cls: 'debuff' }); } }));
       if (typeof T.after === 'function') { try { T.after({ S, u, ev, party, foes, alive, kill, heal, buff }); } catch (e) {} }
-      if (T.finish) { alive(foes()).forEach(f => { const amount = f.hp; kill(f, ev); ev.push({ t: 'hit', src: u.id, tgt: f.id, el: T.el || 'almighty', aff: 'normal', amount, hp: 0, maxHp: f.maxHp, killed: true }); }); check(); }
+      if (T.finish) { alive(foes()).forEach(f => { f.holdOn = false; const amount = f.hp; kill(f, ev); ev.push({ t: 'hit', src: u.id, tgt: f.id, el: T.el || 'almighty', aff: 'normal', amount, hp: 0, maxHp: f.maxHp, killed: true }); }); check(); }
       // Mark's Key Change: after Rise and Shine, Solar's gauge restarts at 30% and the party's next attacks hit harder.
       let kc;
       S.thNow = null;

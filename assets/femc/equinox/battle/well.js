@@ -280,6 +280,199 @@
     op('eqx-0218', 'The Rotten Rope', 'Full Moon · February', 'The Well', 8, ['eqb_rope@53', 'wn_harvester@50', 'wn_harvester@50'], 53),
     op('eqx-0305', 'The Golden Rope', 'The Last Night', 'The Well', 8, ['eqb_tiger@58', 'eqb_hill_r@54'], 58));
 
+  /* ── Act VI: the Sky's five operations (Dec 17 2026; EQUINOX-TECH.md "Act VI fighters") ──
+     Only on an Act VI night (skyOn). Each plays from its dated story event's { battle: { op, kind: 'operation' } } (battle.js
+     hoOperation → fullMoon). Existing Shadow art only: every guardian wears an existing Shadow's sheet under its own name, the
+     arena is the Well's deepest backdrop. TODO(art): the Sky backdrops (bg/eqx-sky-<block>.webp, then op arenas), the guardians'
+     and the Usher's own art, the three Solars' escort art, Eclipse's cut-in. TODO(music): each op plays the full-moon boss theme.
+     Gimmicks run through engine.js's default-off D.eqxGimmicks hook; second forms through phase.js (D.eqxFormsExtra, keyed by
+     each guardian's eqxPhaseKey). The Usher (the Sky's stalker) waits for its art: no hook beyond this note. */
+  if (skyOn) {
+    Object.assign(D.skills, {
+      e_stilling: { name: 'Stay', el: 'distress', type: 'ailment', target: 'one', ail: { id: 'stilled', chance: 0.6 }, desc: 'Something gentle asks one of you to stay where you are.' },
+      e_hush: { name: 'Hush', el: 'distress', type: 'ailment', target: 'all', ail: { id: 'stilled', chance: 0.32 }, desc: 'The whole room goes still, and asks you to.' },
+      e_veil: { name: 'The Veil', el: 'light', type: 'ailment', target: 'all', ail: { id: 'veiled', chance: 1 }, desc: 'Light that shows each of you what you want most.' },
+      e_ovation: { name: 'Ovation', el: 'almighty', type: 'dmg', target: 'all', power: 64, sure: true, desc: 'Applause that hits like weather.' },
+      e_pruning: { name: 'Pruning', el: 'slash', type: 'dmg', target: 'one', power: 58, desc: 'One clean cut, where it thinks you’ve grown too much.' },
+      e_approved: { name: 'Approved', el: 'almighty', type: 'dmg', target: 'one', power: 66, sure: true, desc: 'A stamp, very hard.' }
+    });
+    // An operation's boss: a guardian's shape at about Horangi's bulk (hp ×1.9 over a guardian; tuned in a jsc sim, Dec 17).
+    const base = (b, lvl, name, note, o) => { const g = guard(b, lvl, name, note); g.hp = Math.round(g.hp * 1.9); return Object.assign(g, { boss: true }, o); };
+    Object.assign(E, {
+      sg_encore: base('dancer', 60, 'The Encore', 'A stage that won’t let the show end. Its audience is seats with coats on them, and the coats clap.',
+        { aff: { light: 'null', dark: 'weak', charm: 'null', wind: 'resist' }, skills: ['e_ovation', 'e_sexy_dance', 'e_magarula', 'e_tarukaja'], gimmick: 'sky_encore', eqxPhaseKey: 'sky-encore', crowd: ['gr_applause@57', 'gr_applause@57', 'gr_seat@57'] }),
+      sg_moon: base('sx_moon_rabbit', 64, 'The Moon That Doesn’t Set', 'A moon held up in the sky so the night never has to end. Every pane of glass in it is a face looking back.',
+        { aff: { light: 'resist', dark: 'null', elec: 'weak', ice: 'resist' }, skills: ['e_mabufula', 'e_bufudyne', 'e_marin_karin', 'e_marakunda'], gimmick: 'sky_mirror', eqxPhaseKey: 'sky-moon' }),
+      sg_gardener: base('mother', 68, 'The Gardener', 'It keeps the West Heaven Garden exactly as it was wished. It cuts back anything that grows.',
+        { aff: { fire: 'weak', wind: 'resist', light: 'null', dark: 'resist' }, skills: ['e_pruning', 'e_magarula', 'e_mediarama', 'e_matarunda'], gimmick: 'sky_prune', eqxPhaseKey: 'sky-gardener' }),
+      sg_clerk: base('sx_red_ink', 72, 'The Clerk of Answers', 'Every wish ever made, filed and stamped YES. It will get to yours.',
+        { aff: { ice: 'weak', elec: 'resist', light: 'null', dark: 'null' }, skills: ['e_approved', 'e_mazionga', 'e_ominous', 'e_masukunda'], gimmick: 'sky_stamp', eqxPhaseKey: 'sky-clerk' }),
+      sg_solar: Object.assign(worn('sx_compact', 'Her Wish', 'A Solar that was wished for. It smiles exactly right.'),
+        Object.assign(S(77, { hp: 1.6, ma: 1.15 }), { skills: ['e_megidola', 'e_marin_karin', 'e_mediarama'], aff: { light: 'null', dark: 'null' }, ai: 'exploit', gimmick: 'sky_strand', cls: 'guardian' })),
+      sg_answer: Object.assign(S(76, { hp: 6.8, st: 1.15, ma: 1.2, en: 1.25, ag: 1.15, lu: 1.2 }), {
+        name: 'The Answer', arcana: 'Sun', aff: { light: 'null', dark: 'resist', almighty: 'normal' },
+        skills: ['e_megidola', 'e_hush', 'e_stilling', 'e_marin_karin', 'e_sexy_dance'], ai: 'exploit', acts: 2, gimmick: 'sky_answer',
+        img: E.sx_black_sun.img, svg: E.sx_black_sun.svg, idle: E.sx_black_sun.idle, h: Math.round((E.sx_black_sun.h || 300) * 1.25), cls: 'superboss', boss: true,
+        exp: Math.round(P.expFor(78) * 10), yen: P.yenFor(78) * 12, drop: 'guardian_crest', dropChance: 1,
+        ailImmune: ['charm', 'fear', 'bind', 'freeze', 'shock', 'poison', 'distress', 'stilled', 'veiled'], alloutResist: 0.5,
+        note: 'Everything everyone ever wished for, answered at once. It is very kind. It would like you to stay.' })
+    });
+    ['sg_encore', 'sg_moon', 'sg_gardener', 'sg_clerk'].forEach(k => { E[k].ailImmune = E[k].ailImmune.concat(['stilled', 'veiled']); });
+    const sky = n => `${BG}eq-well-8.webp`; // TODO(art): bg/eqx-sky-<block>.webp once Kat's Sky backdrops exist
+    D.ops.push(
+      Object.assign(op('eqx-s6-0314', 'The Encore', 'Act VI · White Day', 'The Noon Side', 8, ['sg_encore@60'], 60), { arena: sky('noon') }),
+      Object.assign(op('eqx-s6-0320', 'The Moon That Doesn’t Set', 'Full Moon · March', 'The Night Side', 8, ['sg_moon@64', 'sx_moon_rabbit@61'], 64), { arena: sky('night') }),
+      Object.assign(op('eqx-s6-0326', 'The Gardener', 'Act VI · The Garden', 'The West Heaven Garden', 8, ['sg_gardener@68', 'gr_bloom@65'], 68), { arena: sky('garden') }),
+      Object.assign(op('eqx-s6-0402', 'The Clerk of Answers', 'Act VI · The Hall', 'The Answering Hall', 8, ['sg_clerk@72', 'gr_stamp@69'], 72), { arena: sky('hall') }),
+      Object.assign(op('eqx-s6-0409', 'The Answer', 'Act VI · The Summit', 'The Summit', 8, ['sg_answer@76'], 76), { arena: sky('summit') }));
+    // The first climb (story-act6-a, kind 'story'): battle.js hoScripted reads D.scripts before its generic fight.
+    D.scripts = Object.assign(D.scripts || {}, {
+      'eqx-s6-first-climb': () => [{ group: ['gr_applause@56', 'gr_seat@56', 'gr_return@56'], bg: sky('noon'), name: 'The Noon Side' }]
+    });
+
+    /* Gimmicks (engine.js D.eqxGimmicks.attach(S, A) → hooks by name; init(u), turn(u, ev), move(u, ev) → { skill, target } or
+       { eqx: true, … } played by special(u, mv, ev)). */
+    const pct = u => u.hp / u.maxHp;
+    D.eqxGimmicks = {
+      attach(S, A) {
+        const say = (ev, text, u) => ev.push({ t: 'msg', text, src: u && u.id });
+        const tag = (ev, t, label, cls) => ev.push({ t: 'status', tgt: t.id, label, cls: cls || 'debuff' });
+        const summon = (u, kinds, each, ev) => {
+          const ids = kinds.map(k => { const e = A.makeEnemy(k, 'e' + S.uid++, 0); if (each) each(e); S.units.push(e); return e.id; });
+          if (ev && ids.length) ev.push({ t: 'summon', src: u.id, ids, kind: u.kind });
+          return ids;
+        };
+        const def = u => D.enemies[u.kind] || {};
+        return {
+          // The Encore heals while its crowd is up: break the crowd first. Its second form (phase.js): the crowd stands and joins it.
+          sky_encore: {
+            init(u) { summon(u, def(u).crowd || [], e => { e.crowd = true; }); },
+            turn(u, ev) {
+              const n = A.alive(A.foes()).filter(f => f.crowd).length;
+              if (n && u.hp < u.maxHp) { A.heal(u, u, u.maxHp * 0.04 * n, ev); if (!u.encoreSaid) { u.encoreSaid = true; say(ev, 'The coats clap. The Encore drinks it in and stands taller.', u); } }
+            }
+          },
+          // The mirrors copy the party's last damaging skill back at them, every other turn.
+          sky_mirror: {
+            move(u, ev) {
+              u.mirN = (u.mirN || 0) + 1;
+              const id = S.lastPartySkill, sk = id && A.skillOf(id);
+              if (u.mirN % 2 === 0 && sk && sk.type === 'dmg') { const t = A.pick(A.alive(A.party())); if (t) { tag(ev, u, 'MIRRORED', 'buff'); return { skill: id, target: t.id }; } }
+              return null;
+            }
+          },
+          // Pruning: one party buff cut back at the start of each of its turns.
+          sky_prune: {
+            turn(u, ev) {
+              const c = A.alive(A.party()).map(p => ({ p, st: ['atk', 'def', 'agi'].filter(s => p.buffs[s] > 0).sort((a, b) => p.buffs[b] - p.buffs[a])[0] })).filter(x => x.st);
+              if (!c.length) return;
+              const x = A.pick(c); x.p.buffs[x.st] = 0; x.p.buffT[x.st] = 0; tag(ev, x.p, 'PRUNED');
+            }
+          },
+          // Stamped: every other turn one member is marked; their next action doesn't happen (engine skipNext).
+          sky_stamp: {
+            turn(u, ev) {
+              u.stampN = (u.stampN || 0) + 1;
+              if (u.stampN % 2) return;
+              const t = A.pick(A.alive(A.party()).filter(p => !p.skipNext)); if (!t) return;
+              t.skipNext = true; tag(ev, t, 'STAMPED'); say(ev, `The Clerk stamps ${t.name}’s next move. It’s already been answered.`, u);
+            }
+          },
+          sky_strand: { init(u) { u.link = true; } },
+          /* The Answer. Phase 1 (Lv 76): answers first (a 1-hour dial cost, two actions), Hush / Stay / Charm. Below 66%: phase 2
+             (Lv 77), three of her own wishes tied to it (shieldUp: nothing hurts any of them while the tie holds; only Six Strands
+             cuts it, granted here with full gauges). Below 33% with the ties cut: phase 3 (Lv 78), the Veil every turn; after two of
+             its turns Haechan's cover (the story's beat), the Veil stops and the duo becomes Eclipse (six.js), which ends it.
+             It can't fall to a blow before then (holdOn). */
+          sky_answer: {
+            init(u) { u.dialCost = 1; u.holdOn = true; u.ansPh = 1; u.ansN = 0; },
+            turn(u, ev) {
+              if (u.ansPh === 1 && pct(u) <= 0.66) {
+                u.ansPh = 2; u.lvl = 77; u.acts = 1; u.dialCost = null; u.linked = true;
+                summon(u, ['sg_solar@77', 'sg_solar@77', 'sg_solar@77'], e => { e.link = true; }, ev);
+                say(ev, 'Three of her step out of the light, each tied to it by a thread. Nothing touches any of them while it holds.', u);
+                S.sixGrant = true; A.party().filter(p => !p.dead && !p.assistOf).forEach(p => { p.th = 100; });
+                A.party().filter(p => !p.dead && !p.assistOf).forEach(p => tag(ev, p, 'SIX STRANDS', 'buff'));
+              }
+              if (u.ansPh === 2 && !u.linked && pct(u) <= 0.33) {
+                u.ansPh = 3; u.lvl = 78; u.veilN = 0;
+                say(ev, 'The Answer opens all the way. The light is total.', u);
+              }
+              if (u.ansPh === 3 && !D.eclipseNow && u.veilN >= 2) {
+                D.eclipseNow = true; S.duoUsed = false;
+                A.party().forEach(p => { if (!p.dead && p.ail && p.ail.id === 'veiled') p.ail = null; if (!p.dead && (p.mid === 'solar' || p.mid === 'haechan')) p.th = 100; });
+                say(ev, 'Something passes in front of the light. For the first time tonight, you can look at it.', u);
+                A.party().filter(p => p.mid === 'haechan' && !p.dead).forEach(p => tag(ev, p, 'ECLIPSE', 'buff'));
+              }
+            },
+            move(u, ev) {
+              u.ansN++;
+              if (u.ansPh === 1) {
+                const k = u.ansN % 3, t = A.pick(A.alive(A.party()));
+                if (k === 1) return { skill: 'e_hush', target: t && t.id };
+                if (k === 2 && t) return { skill: 'e_stilling', target: t.id };
+                return null;
+              }
+              if (u.ansPh === 3 && !D.eclipseNow) { u.veilN++; return { skill: 'e_veil', target: (A.alive(A.party())[0] || {}).id }; }
+              return null;
+            }
+          }
+        };
+      }
+    };
+    D.eclipseNow = false;
+
+    /* Second forms (phase.js D.eqxFormsExtra): at half HP, after the cut-scene. Levels as the bible's 60 / 64 / 68 / 72. */
+    D.eqxFormsExtra = {
+      lines: {
+        'sky-encore': 'Everybody up. Everybody. Nobody leaves before the encore.',
+        'sky-moon': 'All of me, all at once. Look at us. Don’t look away.',
+        'sky-gardener': 'There. Isn’t that pretty? Hold still and I’ll make you pretty too.',
+        'sky-clerk': 'Approved. Approved. Approved. Approved. Approved.'
+      },
+      forms: {
+        // The audience stands up and becomes it: the crowd is gone into it (stronger per head), two actions.
+        'sky-encore': { nav: 'eqxForm_skyEncore', aff: { light: 'null', dark: 'weak', charm: 'null', wind: 'resist', strike: 'weak' }, skills: ['e_ovation', 'e_sexy_dance', 'e_magarula', 'e_heat_wave'], acts: 2, stats: { st: 1.08, ma: 1.08 },
+          turn(u, ev, X) {
+            if (u.eqx.stood) return; u.eqx.stood = true;
+            const crowd = X.A.alive(X.A.foes()).filter(f => f.crowd);
+            crowd.forEach(f => { X.A.kill(f, ev); }); X.A.check();
+            if (crowd.length) { u.st *= 1 + 0.05 * crowd.length; u.ma *= 1 + 0.05 * crowd.length; X.msg(`The audience stands up, all ${crowd.length} of them, and walks into the Encore.`, u); }
+          } },
+        // The reflections merge: it copies every turn now.
+        'sky-moon': { nav: 'eqxForm_skyMoon', aff: { light: 'resist', dark: 'null', elec: 'weak', ice: 'drain' }, skills: ['e_mabufula', 'e_bufudyne', 'e_marin_karin', 'e_megidola'], stats: { ma: 1.1 },
+          move(u, ev, X) {
+            const id = X.S.lastPartySkill, sk = id && X.A.skillOf(id), t = X.pickOpen();
+            if (sk && sk.type === 'dmg' && t) { X.status(u, 'MIRRORED', 'buff'); return { skill: id, target: t.id }; }
+            return null;
+          } },
+        // A crown of white flowers: every third turn it plants two more of its blooms (three times at most).
+        'sky-gardener': { nav: 'eqxForm_skyGardener', aff: { fire: 'weak', wind: 'null', light: 'null', dark: 'resist' }, skills: ['e_pruning', 'e_magarula', 'e_mediarama', 'e_matarunda'], stats: { en: 1.1 },
+          init(u) { u.eqx.n = 0; },
+          move(u, ev, X) { if (u.eqx.n++ % 3 === 0 && (u.eqx.waves || 0) < 3 && X.A.alive(X.A.foes()).length < 4) { u.eqx.waves = (u.eqx.waves || 0) + 1; return { eqx: true, skill: 'e_mediarama' }; } return null; },
+          special(u, mv, ev, X) { X.summon(u, ['gr_bloom@66', 'gr_bloom@66'], null, 'BLOOM', 'It plants two more.'); return 0; } },
+        // It comes apart into stamps: many weak bodies, and it keeps stamping.
+        'sky-clerk': { nav: 'eqxForm_skyClerk', aff: { ice: 'weak', elec: 'resist', light: 'null', dark: 'null', pierce: 'weak' }, skills: ['e_approved', 'e_mazionga', 'e_ominous', 'e_approved'],
+          init(u) { u.eqx.split = false; },
+          turn(u, ev, X) {
+            if (u.eqx.split) return; u.eqx.split = true;
+            X.summon(u, ['gr_stamp@68', 'gr_stamp@68', 'gr_stamp@68', 'gr_stamp@68'], null, 'APPROVED', 'It comes apart into stamps.', null, e => { e.maxHp = e.hp = Math.round(e.maxHp * 0.35); });
+          } }
+      }
+    };
+    Object.assign(D.nav, {
+      'eqx-s6-0314': ['A stage, up here? The seats are all full, and none of them are people. Break up the crowd first. It’s feeding on them.', 'surprised'],
+      'eqx-s6-0320': ['It’s copying you. Whatever you throw, it learns. Think before you show it something big.', 'serious'],
+      'eqx-s6-0326': ['It cuts away anything that helps you. Don’t lean on buffs here.', 'neutral'],
+      'eqx-s6-0402': ['It marks one of you and that turn just… doesn’t happen. Watch who it stamps.', 'surprised'],
+      'eqx-s6-0409': ['It answers before you can ask. Hold on to each other. Whatever it shows you, it isn’t real.', 'sad'],
+      eqxForm_skyEncore: ['The audience is standing up! They’re all going into it!', 'surprised'],
+      eqxForm_skyMoon: ['All the reflections just became one. It copies everything now!', 'surprised'],
+      eqxForm_skyGardener: ['Flowers… it’s wearing them. More are coming up around you!', 'surprised'],
+      eqxForm_skyClerk: ['It came apart! There are dozens of them now. Find the real one!', 'surprised']
+    });
+  }
+
   /* ── Fuuka, from the top of the rope ── */
   Object.assign(D.nav, {
     block_mouth: ['The Mouth. I can hear you fine from up here. It gets harder the further down you go.', 'neutral'],
@@ -376,6 +569,7 @@
   // Tartarus's own: out where they only fit a tower going up (or say "the Dark Hour"), reworded where one word was wrong.
   const OUT = ['echo', 'tiny', 'yuka-arrow', 'phone'];
   for (let i = TT.EVENTS.length - 1; i >= 0; i--) if (OUT.includes(TT.EVENTS[i].id)) TT.EVENTS.splice(i, 1);
+  const SHARED = new Set(TT.EVENTS); // Tartarus's own (the Act VI Sky filter at the end leaves these be)
   TT.EVENTS.forEach(e => {
     if (e.id === 'bag') e.choices.forEach(x => { if (x.v === 'take') x.run = (c, f) => `You find a ${item(c, f)} and leave the rest. It’ll be by the wall when the red hour ends.`; });
     if (e.id === 'radio') e.body = e.body.replace('counting up', 'counting down');
@@ -733,9 +927,11 @@
      gives him the map, room and fight lines below that floor; a key he has no line for stays Fuuka's, from the top of the rope.
      Faces: config.js faces chenle → portraits/chenle-equinox (flustered, happy, neutral, sad, serious, surprised). ── */
   const CHENLE_FROM = 96, CHENLE_DATE = '7/26';
-  const navOn = (c, f) => (f.gameFloor || 0) >= CHENLE_FROM && since(c, CHENLE_DATE);
+  // Act VI (an Act VI night past the year's end, skyOn): Chenle navigates 3/10-3/19/2011 only; else null (the year's rule).
+  const skyWin = d => { const iso = String((d && d.iso) || ''); return skyOn && iso >= '2011-03-07' ? iso >= '2011-03-10' && iso <= '2011-03-19' : null; };
+  const navOn = (c, f) => (f.gameFloor || 0) >= CHENLE_FROM && (c.HO && c.HO.date && skyWin(c.HO.date) != null ? skyWin(c.HO.date) : since(c, CHENLE_DATE));
   D.navigator2 = { id: 'chenle', name: 'Chenle', from: CHENLE_FROM,
-    on: ho => !!(ho && ho.date && ho.date.md) && (lateYear(ho.date) || ord(ho.date.md) >= ord(CHENLE_DATE)),
+    on: ho => !!(ho && ho.date && ho.date.md) && (skyWin(ho.date) != null ? skyWin(ho.date) : (lateYear(ho.date) || ord(ho.date.md) >= ord(CHENLE_DATE))),
     lines: {
       block_thirdhill: ['Chenle here. Fuuka-noona hands you over at the static. Left side’s loud, right side’s louder. Go down the middle.', 'serious'],
       block_roadhome: ['The Road Home. It’s a straight line on my map and it is not a straight line. Walk, don’t run. Running’s loud.', 'serious'],
@@ -1293,6 +1489,9 @@
   /* Event choices follow the game's rule (Kat): plain text = Solar speaks, (parentheses) = she acts, no wrapping quotes. Tartarus's
      buttons were imperatives and quoted speech; in the Well a quoted line loses its quotes and an action goes in brackets (a price
      stays outside). The few unquoted ones that are things Solar says are listed. Runs last, once, on every event in the Well. */
+  // Act VI: the Well's own events (everything this file added) stay off the Sky's floors (floor.sky); Tartarus's shared ones may
+  // happen up there. Only on an Act VI night.
+  if (skyOn) TT.EVENTS.forEach(e => { if (SHARED.has(e) || e.eqxSky) return; const w = e.when; e.eqxSky = true; e.when = (c, f) => !(f && f.sky) && (!w || w(c, f)); });
   const SAID = ['Neither', 'Don’t', 'Don’t ask', 'Exit, stage left', 'Leave. Fast.', 'The warm one', 'The cold one'];
   TT.EVENTS.forEach(e => (Array.isArray(e.choices) ? e.choices : []).forEach(x => {
     const l = x.label;
