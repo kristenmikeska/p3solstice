@@ -447,6 +447,10 @@ for _src,_n in (('eq-aigis-reflection.png','aigis'),('eq-koromaru-reflection.png
 # Batch 186 (Nov 24): the other fourteen returned sheets, saved loose at the top of Equinox/ (find() looks there; sources not moved). Ken's came Dec 13 (batch 244).
 for _n in 'solar aigis akihiko haechan hanni hyein jihoon jungwon junpei koromaru minji mitsuru shinjiro yukari yunjin ken'.split():
  ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Art batch 248 (Dec 16): the awakened girls' reflection and returned sheets (EQUINOX-ART-TODO 82; not used by well.js yet)
+for _n in 'chaewon sakura kazuha eunchae'.split():
+ ALPHA_GRIDS[f'eq-reflection-{_n}.png']={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+ ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Jihoon's returned idle fades at the waist: a lower solid cut keeps his legs in the body so the baseline sits at his feet.
 ALPHA_GRIDS['eq-returned-jihoon.png']['solid']=0.2
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.

@@ -40,7 +40,8 @@ OUT = ROOT / 'assets/femc/equinox/art/saferoom'
 WALK = ROOT / 'assets/femc/equinox/art/walk'
 POSES = ROOT / 'assets/femc/equinox/art/poses'
 IDS = ['solar', 'haechan', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'ken', 'koromaru', 'shinjiro', 'jungwon',
-       'jihoon', 'minji', 'yunjin', 'hyein', 'hanni']
+       'jihoon', 'minji', 'yunjin', 'hyein', 'hanni',
+       'chaewon', 'sakura', 'kazuha', 'eunchae']   # art batch 248 (Dec 16): the awakened girls' sitters (45AA / 45AB); no one reads them yet
 
 
 def find(name):

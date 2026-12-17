@@ -1540,6 +1540,76 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 514
  },
+ "eqx-reflection-chaewon": {
+  "h": 522,
+  "poses": {
+   "frames": [
+    "eqx-reflection-chaewon-pose-0",
+    "eqx-reflection-chaewon-pose-1",
+    "eqx-reflection-chaewon-pose-2",
+    "eqx-reflection-chaewon-pose-3",
+    "eqx-reflection-chaewon-pose-4",
+    "eqx-reflection-chaewon-pose-5"
+   ],
+   "scale": 1.0524,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 476
+ },
+ "eqx-reflection-eunchae": {
+  "h": 460,
+  "poses": {
+   "frames": [
+    "eqx-reflection-eunchae-pose-0",
+    "eqx-reflection-eunchae-pose-1",
+    "eqx-reflection-eunchae-pose-2",
+    "eqx-reflection-eunchae-pose-3",
+    "eqx-reflection-eunchae-pose-4",
+    "eqx-reflection-eunchae-pose-5"
+   ],
+   "scale": 1.0502,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 394
+ },
  "eqx-reflection-haechan": {
   "h": 530,
   "poses": {
@@ -1750,6 +1820,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 526
  },
+ "eqx-reflection-kazuha": {
+  "h": 534,
+  "poses": {
+   "frames": [
+    "eqx-reflection-kazuha-pose-0",
+    "eqx-reflection-kazuha-pose-1",
+    "eqx-reflection-kazuha-pose-2",
+    "eqx-reflection-kazuha-pose-3",
+    "eqx-reflection-kazuha-pose-4",
+    "eqx-reflection-kazuha-pose-5"
+   ],
+   "scale": 1.0595,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 516
+ },
  "eqx-reflection-ken": {
   "h": 532,
   "poses": {
@@ -1889,6 +1994,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 610
+ },
+ "eqx-reflection-sakura": {
+  "h": 526,
+  "poses": {
+   "frames": [
+    "eqx-reflection-sakura-pose-0",
+    "eqx-reflection-sakura-pose-1",
+    "eqx-reflection-sakura-pose-2",
+    "eqx-reflection-sakura-pose-3",
+    "eqx-reflection-sakura-pose-4",
+    "eqx-reflection-sakura-pose-5"
+   ],
+   "scale": 1.0416,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 564
  },
  "eqx-reflection-shinjiro": {
   "h": 526,
@@ -2100,6 +2240,76 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 548
  },
+ "eqx-returned-chaewon": {
+  "h": 516,
+  "poses": {
+   "frames": [
+    "eqx-returned-chaewon-pose-0",
+    "eqx-returned-chaewon-pose-1",
+    "eqx-returned-chaewon-pose-2",
+    "eqx-returned-chaewon-pose-3",
+    "eqx-returned-chaewon-pose-4",
+    "eqx-returned-chaewon-pose-5"
+   ],
+   "scale": 1.075,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 482
+ },
+ "eqx-returned-eunchae": {
+  "h": 494,
+  "poses": {
+   "frames": [
+    "eqx-returned-eunchae-pose-0",
+    "eqx-returned-eunchae-pose-1",
+    "eqx-returned-eunchae-pose-2",
+    "eqx-returned-eunchae-pose-3",
+    "eqx-returned-eunchae-pose-4",
+    "eqx-returned-eunchae-pose-5"
+   ],
+   "scale": 1.0556,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 544
+ },
  "eqx-returned-haechan": {
   "h": 526,
   "poses": {
@@ -2310,6 +2520,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 600
  },
+ "eqx-returned-kazuha": {
+  "h": 516,
+  "poses": {
+   "frames": [
+    "eqx-returned-kazuha-pose-0",
+    "eqx-returned-kazuha-pose-1",
+    "eqx-returned-kazuha-pose-2",
+    "eqx-returned-kazuha-pose-3",
+    "eqx-returned-kazuha-pose-4",
+    "eqx-returned-kazuha-pose-5"
+   ],
+   "scale": 1.0818,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 498
+ },
  "eqx-returned-ken": {
   "h": 542,
   "poses": {
@@ -2449,6 +2694,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 666
+ },
+ "eqx-returned-sakura": {
+  "h": 416,
+  "poses": {
+   "frames": [
+    "eqx-returned-sakura-pose-0",
+    "eqx-returned-sakura-pose-1",
+    "eqx-returned-sakura-pose-2",
+    "eqx-returned-sakura-pose-3",
+    "eqx-returned-sakura-pose-4",
+    "eqx-returned-sakura-pose-5"
+   ],
+   "scale": 1.0532,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 420
  },
  "eqx-returned-shinjiro": {
   "h": 612,

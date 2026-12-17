@@ -50,7 +50,9 @@ FACE = {
 PACKS = [('solar', 3, 3), ('haechan', 3, 3), ('jungwon', 3, 3), ('minji', 3, 3), ('jihoon', 3, 3),
          # 72D (art batch 237, Dec 11): the rest of the cast
          ('hanni', 3, 3), ('yunjin', 3, 3), ('hyein', 3, 3), ('akihiko', 3, 3), ('shinjiro', 3, 3), ('yukari', 3, 3), ('junpei', 3, 3),
-         ('mitsuru', 3, 3), ('aigis', 3, 3), ('koromaru', 3, 3)]
+         ('mitsuru', 3, 3), ('aigis', 3, 3), ('koromaru', 3, 3),
+         # 82 (art batch 248, Dec 16): the awakened girls; cut only, NOT in phone.js's FEMC_STICKERS list until their act is built
+         ('chaewon', 3, 3), ('sakura', 3, 3), ('kazuha', 3, 3), ('eunchae', 3, 3)]
 PHOTOS = ['crane', 'recorder', 'baduk', 'seawall', 'gulls', 'mannequin', 'stampcard', 'tomatoes', 'stopwatch',
           'koromaru', 'dinner', 'rain-strip', 'cat', 'vending', 'snacks', 'monorail']   # 66P10-16 (batches 236-237)
 

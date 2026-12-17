@@ -8,7 +8,8 @@
       or ready.js. Both sheets are required (battle.js never mixes a look's sheet 1 with another sheet 2).
       Solar's sheet 1 is the batch-1 eq-solar-posesheet.png (equinox portraits:sheets/eq-solar/).
   Then the ids go into equinox/battle/fighters.js EQX_BODIES (scale, hands) so battle.js reads them (D.fighterArt.dir).
-Sources are looked up in Femc Mode Images/Equinox/equinox battle/, then Equinox/, then New Adds / Added to Game.
+Sources are looked up in Femc Mode Images/Equinox/equinox battle/, then Equinox/, then New Adds / Added to Game; the awakened
+fighters' eq-<id>-posesheet(-2).png (art batch 248) anywhere under Equinox/.
 """
 import importlib.util, sys
 from pathlib import Path
@@ -25,16 +26,25 @@ def tool(name, file):
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
-def find(name):
+def find(name, need=True):
     for d in (IMAGES / 'Equinox/equinox battle', IMAGES / 'Equinox', IMAGES / 'New Adds', IMAGES / 'Added to Game'):
         if (d / name).exists(): return d / name
-    raise SystemExit('missing source: ' + name)
+    if need: raise SystemExit('missing source: ' + name)
+
+
+# Art batch 248 (Dec 16): the awakened fighters' sheets are named eq-<id>-posesheet.png / eq-<id>-posesheet-2.png (EQUINOX-ART-TODO
+# 80; ids chaewon sakura kazuha eunchae solar-awakened yunjin-awakened) and filed in Kat's subfolders: looked up anywhere under
+# Equinox/ (equinox-walk.py src_one: the top first, then the subfolders), read only
+def eq_named(who, tail):
+    ew = tool('equinox_walk', 'equinox-walk.py')
+    return ew.src_one(f'eq-{who}-posesheet{tail}.png')
 
 
 def cut(who):
     W = tool('femc_wardrobe', 'femc-wardrobe.py'); SP = tool('femc_shadow_poses', 'femc-shadow-poses.py')
-    s1 = IMAGES / 'Equinox' / SHEET1[who] if who in SHEET1 else find(f'{who}-equinox-posesheet.png')
-    s2 = find(f'{who}-equinox-posesheet-2.png')
+    s1 = IMAGES / 'Equinox' / SHEET1[who] if who in SHEET1 else (find(f'{who}-equinox-posesheet.png', False) or eq_named(who, ''))
+    s2 = find(f'{who}-equinox-posesheet-2.png', False) or eq_named(who, '-2')
+    if not s1 or not s2: raise SystemExit(f'{who}: missing pose sheet(s)')
     if not W.transparent(s1) or not W.transparent(s2): raise SystemExit(f'{who}: expected transparent sheets')
     OUT.mkdir(parents=True, exist_ok=True)
     frames, idle_h = W.alpha_frames(SP, s1)

@@ -77,6 +77,10 @@ PIECES = {
     'eq-lvup-aigis.png': ('levelup', 'one', ['aigis'], False),   # 72B (art batch 237, Dec 11)
     'eq-lvup-shinjiro.png': ('levelup', 'one', ['shinjiro'], False),   # 72B (art batch 237, Dec 11)
     'eq-lvup-koromaru.png': ('levelup', 'one', ['koromaru'], False),   # 72B (art batch 237, Dec 11)
+    'eq-lvup-chaewon.png': ('levelup', 'one', ['chaewon'], False),   # 81 (art batch 248, Dec 16)
+    'eq-lvup-sakura.png': ('levelup', 'one', ['sakura'], False),   # 81 (art batch 248, Dec 16)
+    'eq-lvup-kazuha.png': ('levelup', 'one', ['kazuha'], False),   # 81 (art batch 248, Dec 16)
+    'eq-lvup-eunchae.png': ('levelup', 'one', ['eunchae'], False),   # 81 (art batch 248, Dec 16)
     'eq-menu-date-plate.png': ('menu', ('rows', 2), ['date-plate', 'date-plate-time'], False),  # 67K
     'eq-menu-sink.png': ('menu', 'one', ['menu-sink'], True),             # 67Q (drawn upright; the page turns it over)
     'eq-menu-sink-open.png': ('menu', 'one', ['menu-sink-open'], True),  # 67U (the same picture, eyes open: the blink's rest frame)
@@ -92,7 +96,11 @@ PANELS = {'eq-menu-underwater.png': ('menu', 'menu-underwater'), 'eq-hub-backdro
 OVERLAYS = {'eq-hub-cracks.png': ('hub', 'cracks')}                                                           # 68F
 ANIMS = {'eq-menu-splash.png': ('menu', 'menu-splash')}                                                       # 67R (3 x 2)
 PARTY = ['solar', 'haechan-1', 'haechan-2', 'jungwon', 'minji', 'jihoon-1', 'jihoon-2', 'hanni', 'yunjin', 'hyein', 'hyein-1', 'akihiko',
-         'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken', 'haechan', 'jihoon']          # 70: eq-partycard-<name>.png
+         'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken', 'haechan', 'jihoon',          # 70: eq-partycard-<name>.png
+         'chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened']                    # 81 (art batch 248, Dec 16)
+# batch 248: the awakened cards go on a canvas of their OWN (partycard.awake = {canvas, box, cards, bot}, same Solar frame and
+# face scale), so the year's shared canvas, and every card already in the game, stays exactly as it was
+AWAKE_PC = {'chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened'}
 PC_RES = 0.75
 FACE_SET = {'koromaru': (470, 425, 240)}   # Dec 2: Koromaru's head (dog: Vision finds no face), measured on eq-partycard-koromaru.png
 PATTERNS = {'eq-menu-pattern.png': 'pattern', 'eq-menu-pattern-2.png': 'pattern-2'}   # 67D (two takes)
@@ -167,6 +175,13 @@ def party_cards(index):
         if f[-1] == 'NOFACE' or len(f) < 7: problems.append(f'{got[n].name}: no face found (not cut)'); continue
         W, H, x, y, w, h = map(float, f[-6:]); face[n] = (W, H, x + w / 2, y + h / 2, w)
     SW, SH, scx, scy, sw = face['solar']
+    index['partycard'] = place_cards({n: v for n, v in face.items() if n not in AWAKE_PC}, got, SW, SH, scx, scy, sw)
+    aw = {n: v for n, v in face.items() if n in AWAKE_PC}
+    if aw: index['partycard']['awake'] = place_cards(aw, got, SW, SH, scx, scy, sw)
+
+
+def place_cards(face, got, SW, SH, scx, scy, sw):
+    """the cards in `face` lined up on Solar's face, on one canvas that holds them all (never cropped)"""
     placed, U = {}, None
     for n in face:
         W, H, cx, cy, w = face[n]; k = sw / w * (SW / W)          # source px -> Solar-frame px
@@ -189,8 +204,8 @@ def party_cards(index):
         bui.save(c, OUT['partycard'] / f'{n}.webp'); cards[n] = round(k, 3)
         ys = np.nonzero(c[..., 3] > 20)[0]; bot[n] = round(float(ys.max() + 1) / CH, 4)   # where the source's picture ends (its cut edge, for the fade)
         print(f'  partycard/{n}.webp: x{k:.3f} on the shared {CW} x {CH} canvas')
-    index['partycard'] = {'canvas': [CW, CH], 'box': [round(x0 / SW, 4), round(y0 / SH, 4), round(x1 / SW, 4), round(y1 / SH, 4)],
-                          'face': [round(scx / SW, 4), round(scy / SH, 4), round(sw / SW, 4)], 'cards': cards, 'bot': bot}
+    return {'canvas': [CW, CH], 'box': [round(x0 / SW, 4), round(y0 / SH, 4), round(x1 / SW, 4), round(y1 / SH, 4)],
+            'face': [round(scx / SW, 4), round(scy / SH, 4), round(sw / SW, 4)], 'cards': cards, 'bot': bot}
 
 
 def rect(mask):
@@ -343,6 +358,7 @@ def main():
         for folder in ('menu', 'levelup', 'hub'):
             if index[folder]: contact(folder, list(index[folder]), pv / f'menu-art-{folder}.png')
         if index['partycard']: contact('partycard', list(index['partycard']['cards']), pv / 'menu-art-partycard.png')
+        if index['partycard'].get('awake'): contact('partycard', list(index['partycard']['awake']['cards']), pv / 'menu-art-partycard-awake.png')
         if index['anim']: contact('menu', [f'{n}-{k}' for n in index['anim'] for k in range(6)], pv / 'menu-art-anim.png')
     if problems:
         print('\nPROBLEMS'); [print(' -', x) for x in problems]

@@ -5,8 +5,8 @@ moved, renamed or rewritten): the eq-bui-*, eq-bui2-* and eq-big-* PNGs in ~/Doc
 Equinox/ (the top first, then its subfolders: equinox-walk.py's src_files). Re-run any time; a missing source is skipped.
 
   python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [pass] [fx] [allout] [skill] [strike] [cards] [theurgy] [finish]
-        [WHO ...] [--preview DIR]
-        default: all eleven; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
+        [six] [WHO ...] [--preview DIR]
+        default: all twelve; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
         --preview writes contact sheets of every piece and frame into DIR (frames over a red ground line)
 
 OUT  assets/femc/equinox/battle/art/revamp/
@@ -30,6 +30,9 @@ OUT  assets/femc/equinox/battle/art/revamp/
        onemore/<who>.webp, entrance/<who>.webp   71J eye strips (1800 x 360), 71K entrance cards (1600 x 900)
        theurgy/bg.webp, <who>-char.webp, <who>-persona.webp   71G layers on the 1600 x 900 cut-in canvas
        finish/<who>.webp + card-front, card-back, break-0..5, thread-0..5, hand-hour, hand-minute, strip   71A / 71B
+       Art batch 248 (Dec 16): the awakened ids (AWAKE) in heads / fighters / strike / cards / theurgy / finish / skill;
+       theurgy/<who>-persona-evolved.webp (index.theurgy.persona_evolved); `six` (83): six/bg, team, personas, title.webp
+       (index.six), strike/six-0..2, entrance/six, finish/six
        index.js                 window.EQX_REVAMP = { ui: {piece: [w, h]}, heads: {who: [w, h]}, fighters: {who: {canvas: [W, H],
                                   baseline: y (px from the top: the ground line), cx: the centre line x, fig: idle frame 0's
                                   head-to-heel px, sheets: {sheet: 6}, scale: {sheet: the size it was drawn at vs idle}}},
@@ -100,6 +103,10 @@ HEADS = ['solar', 'haechan', 'jungwon', 'minji', 'akihiko', 'yukari', 'junpei', 
          'jihoon', 'yunjin', 'hyein', 'hanni', 'ken']                                             # 64P1-64P16
 FIGHTERS = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon', 'akihiko', 'mitsuru', 'yukari',
             'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken']                                     # 65B1-65B16
+# Art batch 248 (Dec 16): the awakened fighters (EQUINOX-ART-TODO 79-83): four new fighters and Solar's / Yunjin's awakened
+# looks (their own ids, so their year-long art is untouched). Cut only; nothing in the game reads these ids yet.
+AWAKE = ['chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened']
+HEADS += AWAKE; FIGHTERS += AWAKE
 SHEETS = ['idle', 'attack', 'persona', 'commands', 'hurt', 'moves']                               # 65B?a-f
 PAD = 6
 problems = []
@@ -583,7 +590,8 @@ def cut_allout(index, pv):
 # in the shared folders since Nov 19 and stays there), the finish cut-outs for all sixteen, and every skill-effect sheet.
 B71 = ['solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro',
        'koromaru', 'ken']
-FINISH_WHO = B71 + ['hanni', 'yunjin', 'hyein']
+FINISH_WHO = B71 + ['hanni', 'yunjin', 'hyein'] + AWAKE + ['six']   # six: 83's Six Strands (art batch 248)
+KIT_WHO = B71 + AWAKE                # strike sheets, strips, entrance cards, Theurgy layers (+ 'six' for the strike / entrance)
 ELEMS = ['fire', 'ice', 'elec', 'wind', 'light', 'dark', 'almighty', 'slash', 'strike', 'pierce']
 SKILL_SOLO = ['heal', 'cure', 'revive', 'buff', 'debuff', 'hama', 'mudo',
               'bind', 'charm', 'disorient', 'distress', 'fear', 'freeze', 'poison', 'shock']
@@ -618,7 +626,9 @@ def cut_skill(index, pv):
     # not the `equinox ui` folders: its eq-fx-light.png is the Well walk's lantern light, not a skill sheet (71C has no base light)
     fx_src = {}
     for q in ew.src_files('eq-fx-*.png'):
-        if not any(part.lower().startswith('equinox ui') for part in q.relative_to(ew.SRC).parts[:-1]): fx_src.setdefault(q.name[6:-4], q)
+        # Dec 16 (batch 248): Kat has since filed every skill sheet into `equinox ui:assets/` too, so only the lantern is skipped there
+        if q.name == 'eq-fx-light.png' and any(part.lower().startswith('equinox ui') for part in q.relative_to(ew.SRC).parts[:-1]): continue
+        fx_src.setdefault(q.name[6:-4], q)
     names = sorted(set(fx_src) - set(FX))
     for n in [x for x in names if skill_name_ok(x)]:
         p = fx_src[n]; a, frac = load_soft(p)
@@ -661,7 +671,7 @@ def cut_strike(index, pv):
     """71H: eq-<who>-strikesheet.png (three effect panels in a row, transparent) -> strike/<who>-0..2.webp, as Hanni's were cut
     (Nov 19): split at the two emptiest columns, each panel trimmed to its ink and centred on one shared canvas."""
     got = {}
-    for who in B71:
+    for who in KIT_WHO + ['six']:
         p = ew.src_one(f'eq-{who}-strikesheet.png')
         if not p: continue
         a, frac = load_soft(p); ink = a[..., 3] > 24
@@ -705,7 +715,7 @@ def cut_cards(index, pv):
     """71J / 71K: the eye strips (femc-wardrobe.py onemore: bands cut off, centre-cropped to 5:1, 1800 x 360) and the entrance
     cards (16:9, 1600 x 900), as Hanni's, Yunjin's and Hyein's were cut, into onemore/<who>.webp and entrance/<who>.webp"""
     om, en = {}, {}
-    for who in B71:
+    for who in KIT_WHO + ['six']:
         p = ew.src_one(f'eq-{who}-onemore.png')
         if p:
             im = unband(p); W, H = im.size; r = 5
@@ -734,7 +744,7 @@ def cut_theurgy(index, pv):
     (4:5 cut-outs) laid onto the same 16:9 canvas, as data.js's layers expect (battle.css covers the screen with each):
     the fighter from 3% below the top to the bottom edge, centred at CHAR_X; the Persona a little taller than the frame,
     centred at PER_X behind. index.theurgy = { bg, char: { who: focus [x%, y%] (the face) }, persona: [who …] }."""
-    got = {'char': {}, 'persona': []}
+    got = {'char': {}, 'persona': [], 'persona_evolved': []}
     p = ew.src_one('eq-theurgy-bg.png')
     if p:
         out = OUT / 'theurgy' / 'bg.webp'; out.parent.mkdir(parents=True, exist_ok=True)
@@ -744,7 +754,7 @@ def cut_theurgy(index, pv):
         im = Image.fromarray(c).resize((w, h), Image.LANCZOS); can = Image.new('RGBA', (TH_W, TH_H), (0, 0, 0, 0))
         x0 = round(cx * TH_W - w / 2); can.paste(im, (x0, top))   # onto an empty canvas: a plain copy keeps the alpha as drawn
         return np.asarray(can).copy(), (x0, top, w, h)
-    for who in B71:
+    for who in KIT_WHO:
         p = ew.src_one(f'eq-theurgy-{who}-char.png')
         if not p: continue
         c, edge, frac = cutout(p)
@@ -761,6 +771,13 @@ def cut_theurgy(index, pv):
             if edge: problems.append(f'{q.name}: the Persona runs into the edge of the picture')
             arr, _ = lay(c, round(TH_H * 1.04), -round(TH_H * 0.02), PER_X)
             arr[arr[..., 3] <= 8, 3] = 0; save(arr, OUT / 'theurgy' / f'{who}-persona.webp'); got['persona'].append(who)
+        # batch 248: a Persona's evolved form (the four new fighters), laid the same way: swapped in once it evolves
+        q2 = ew.src_one(f'eq-theurgy-{who}-persona-evolved.png')
+        if q2:
+            c, edge, _ = cutout(q2)
+            if edge: problems.append(f'{q2.name}: the Persona runs into the edge of the picture')
+            arr, _ = lay(c, round(TH_H * 1.04), -round(TH_H * 0.02), PER_X)
+            arr[arr[..., 3] <= 8, 3] = 0; save(arr, OUT / 'theurgy' / f'{who}-persona-evolved.webp'); got['persona_evolved'].append(who)
         print(f'  {who}: fighter{" + Persona" if q else " only"} (face at {got["char"][who]})')
     index['theurgy'] = got
     if pv:
@@ -768,7 +785,7 @@ def cut_theurgy(index, pv):
         tiles = []
         for who in got['char']:
             t = bg.copy()
-            for part in ('persona', 'char'):
+            for part in ('persona-evolved' if who in got['persona_evolved'] else 'persona', 'char'):
                 f = OUT / 'theurgy' / f'{who}-{part}.webp'
                 if f.exists(): t.alpha_composite(Image.open(f).convert('RGBA'))
             tp = pv / f'theurgy-{who}.png'; t.convert('RGB').resize((800, 450)).save(tp); tiles.append((who, tp))
@@ -833,6 +850,39 @@ def cut_finish(index, pv):
                  [f'{s}-{i}' for s in ('break', 'thread') for i in range(6)] if (OUT / 'finish' / f'{n}.webp').exists()], pv / 'revamp-finish-pieces.png', 220)
 
 
+def cut_six(index, pv):
+    """83 (art batch 248, Dec 16): Six Strands, the group attack, laid like a Theurgy: eq-six-sky.png (opaque 16:9) ->
+    six/bg.webp 1600 x 900; eq-six-personas.png and eq-six-team.png (transparent 16:9 layers) -> six/personas.webp and
+    six/team.webp, each kept whole on the 1600 x 900 canvas (haze cleared) so the three stack as drawn; eq-six-title.png ->
+    six/title.webp, trimmed to its ink (the game stamps SIX STRANDS on it). The strike sheet, finish cut-out and entrance card
+    go through strike / finish / cards as `six`. index.six = {name: [w, h]}."""
+    got = {}
+    p = ew.src_one('eq-six-sky.png')
+    if p:
+        out = OUT / 'six' / 'bg.webp'; out.parent.mkdir(parents=True, exist_ok=True)
+        fit_rgb(p, TH_W, TH_H).save(out, 'WEBP', quality=86, method=6); got['bg'] = [TH_W, TH_H]
+    for name in ('personas', 'team'):
+        p = ew.src_one(f'eq-six-{name}.png')
+        if not p: continue
+        a, frac = load(p); H, W = a.shape[:2]
+        if abs(W / H - 16 / 9) > 0.02: problems.append(f'{p.name}: {W} x {H} is not 16:9 (stretched onto the canvas)')
+        if touches_edge(a, a[..., 3] > 40): problems.append(f'{p.name}: the art runs into the edge of the picture')
+        c = np.asarray(Image.fromarray(a).resize((TH_W, TH_H), Image.LANCZOS)).copy(); c[c[..., 3] <= 8, 3] = 0
+        save(c, OUT / 'six' / f'{name}.webp'); got[name] = [TH_W, TH_H]
+        print(f'  {p.name}: whole canvas -> six/{name}.webp (haze {frac * 100:.1f}%)')
+    p = ew.src_one('eq-six-title.png')
+    if p:
+        c, edge, frac = cutout(p); save(c, OUT / 'six' / 'title.webp'); got['title'] = [c.shape[1], c.shape[0]]
+        if edge: problems.append(f'{p.name}: the title runs into the edge of the picture')
+        print(f'  {p.name}: trimmed {c.shape[1]} x {c.shape[0]}')
+    index['six'] = got
+    if pv and 'bg' in got:
+        t = Image.open(OUT / 'six' / 'bg.webp').convert('RGBA')
+        for name in ('personas', 'team'):
+            if name in got: t.alpha_composite(Image.open(OUT / 'six' / f'{name}.webp').convert('RGBA'))
+        t.convert('RGB').resize((800, 450)).save(pv / 'revamp-six.png')
+
+
 def contact(items, path, th, ground=None):
     if not items: return
     ims = [(n, Image.open(p).convert('RGBA')) for n, p in items]
@@ -859,7 +909,7 @@ def main():
     if '--preview' in a: i = a.index('--preview'); pv = Path(a[i + 1]); del a[i:i + 2]; pv.mkdir(parents=True, exist_ok=True)
     only = [x for x in a if x in FIGHTERS]; a = [x for x in a if x not in FIGHTERS]
     if only and 'fighters' not in a: a.append('fighters')
-    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx', 'allout', 'skill', 'strike', 'cards', 'theurgy', 'finish']
+    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx', 'allout', 'skill', 'strike', 'cards', 'theurgy', 'finish', 'six']
     idx_path = OUT / 'index.js'
     index = ew.read_js(idx_path, 'EQX_REVAMP') if idx_path.exists() else {}
     if 'ui' in what: print('UI'); cut_ui(index, pv)
@@ -873,6 +923,7 @@ def main():
     if 'cards' in what: print('Eye strips and entrance cards (71J, 71K)'); cut_cards(index, pv)
     if 'theurgy' in what: print('Theurgy layers (71G)'); cut_theurgy(index, pv)
     if 'finish' in what: print('Finish (71A, 71B)'); cut_finish(index, pv)
+    if 'six' in what: print('Six Strands (83)'); cut_six(index, pv)
     index['v'] = REV
     OUT.mkdir(parents=True, exist_ok=True)
     idx_path.write_text('// Equinox battle revamp art (EQUINOX-ART-TODO 64 / 65), written by tools/equinox-battle-ui.py: do not edit by hand.\n'

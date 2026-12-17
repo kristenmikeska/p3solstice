@@ -183,15 +183,16 @@ def src_one(name):
 
 def sources():
     """{id: {kind: Path or [Path, ...]}} from Kat's eq-*.png files (src_files: the top of Equinox/, then its subfolders)"""
+    # art batch 248 (Dec 16): an awakened look has its own id, `<id>-awakened` (solar-awakened, yunjin-awakened: EQUINOX-ART-TODO 82)
     got, lists, over = {}, {}, {}
     for p in sorted(src_files(), key=lambda q: q.name):
-        m = re.match(r'eq-(\w+)-([a-z]+)-(\d+)$', p.stem)
+        m = re.match(r'eq-(\w+)-([a-z]+(?:-awakened)?)-(\d+)$', p.stem)
         if m and m.group(1) in SHEETS:
             lists.setdefault((m.group(2), SHEETS[m.group(1)]), []).append((int(m.group(3)), p)); continue
         # Kat's redo saved beside the original as eq-<sheet>-<id>-edit.png or -v2.png wins over it (Nov 27: Solar's edits)
-        m = re.match(r'eq-(\w+)-([a-z]+)-(edit|v2)$', p.stem)
+        m = re.match(r'eq-(\w+)-([a-z]+(?:-awakened)?)-(edit|v2)$', p.stem)
         if m and m.group(1) in SHEETS: over[(m.group(2), SHEETS[m.group(1)])] = p; continue
-        m = re.match(r'eq-(\w+)-([a-z]+)$', p.stem)
+        m = re.match(r'eq-(\w+)-([a-z]+(?:-awakened)?)$', p.stem)
         if not m: continue
         a, b = m.groups()
         if a in SHEETS: got.setdefault(b, {})[SHEETS[a]] = p

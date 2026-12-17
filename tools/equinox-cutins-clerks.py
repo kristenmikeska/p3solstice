@@ -13,6 +13,7 @@ CUTINS eq-cutin-<who>-<mood>.png (3:2, opaque) -> art/cutins/<who>-<mood>.webp: 
        its height (portraits.js shows it object-position 50% 42%), scaled to 1800 x 450, WebP q88; and art/cutins/index.js
        (EQX_CUTINS, '<who>-<mood>': version; a version already listed is kept, bump it by hand when a picture is replaced).
        EYES below holds each picture's eye line in source px (read off a contact sheet; change a number and rerun to adjust).
+       HOLD: ids cut but left out of the index (art batch 248: the awakened girls, until their act is built).
 CLERKS eq-clerk-<shop>.png (3 x 2, transparent, waist-up; neutral, happy, thanks, surprised, sorry, serious) ->
        art/clerks/<shop>-<face>.webp (q92 alpha) on ONE canvas per sheet: no rescale; each cell's flat bottom cut on the canvas
        bottom, x by its head template-matched to the neutral cell's head (the bow and the wave don't shift her); the canvas is the
@@ -33,7 +34,11 @@ su = _load('equinox_statup', 'tools/equinox-statup.py')   # clean(), cells(), gr
 ART = ROOT / 'assets/femc/equinox/art'
 
 WHO = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon',
-       'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru']   # 72A (art batch 237, Dec 11)
+       'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru',   # 72A (art batch 237, Dec 11)
+       'chaewon', 'sakura', 'kazuha', 'eunchae']                         # 82 (art batch 248, Dec 16)
+# cut but NOT listed in EQX_CUTINS (portraits.js shows any listed strip whenever that speaker has a mood): the awakened girls'
+# strips wait for the extra act (Kazuha and Eunchae already talk in the year, in other clothes). Drop an id here to list it.
+HOLD = {'chaewon', 'sakura', 'kazuha', 'eunchae'}
 MOODS = ['surprised', 'flustered', 'angry']
 # eye line (y of the pupils' centre, source px of the 1536 x 1024 picture), measured Dec 1 2026
 EYES = {
@@ -52,6 +57,11 @@ EYES = {
     'aigis-angry': 431, 'aigis-flustered': 419, 'aigis-surprised': 394,
     'mitsuru-angry': 467, 'mitsuru-flustered': 420, 'mitsuru-surprised': 400,
     'yunjin-angry': 436, 'yunjin-flustered': 380, 'yunjin-surprised': 412,
+    # 82 (art batch 248), measured Dec 16 2026 off a contact sheet
+    'chaewon-angry': 400, 'chaewon-flustered': 400, 'chaewon-surprised': 370,
+    'sakura-angry': 450, 'sakura-flustered': 425, 'sakura-surprised': 418,
+    'kazuha-angry': 428, 'kazuha-flustered': 415, 'kazuha-surprised': 420,
+    'eunchae-angry': 428, 'eunchae-flustered': 418, 'eunchae-surprised': 415,
 }
 EYE_AT = 0.42
 SHOPS = ['aohige', 'bebluev', 'mayoido']
@@ -108,7 +118,7 @@ def cutins(pv):
             band.save(out / f'{key}.webp', 'WEBP', quality=88, method=6)
             done.append(key); tiles.append((key, band, top))
             print(f'{key}: band y {top}-{top + bh} (eyes {EYES[key]})')
-    have.update({k: have.get(k, '1') for k in done})
+    have.update({k: have.get(k, '1') for k in done if k.split('-')[0] not in HOLD})
     body = ',\n  '.join(f"'{k}': {have[k]}" for k in sorted(have, key=lambda k: (WHO.index(k.split('-')[0]) if k.split('-')[0] in WHO else 99, k)))
     new = 'window.EQX_CUTINS = {\n  ' + body + '\n};' if have else 'window.EQX_CUTINS = {};'
     s = s.replace(m.group(0), new) if m else s + '\n' + new + '\n'

@@ -76347,6 +76347,3722 @@
         "assets/femc/cg/eqx-chagall-receipt.webp"
       ],
       "placement": "jobs-eerie-a.js jb-ch-5 { cg } on the receipt line, cleared after"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-samseung-concept.png",
+      "size": 2921042,
+      "sha256": "4f279c7a51b1dadee4eecf96153dc7d0379831aabe3c1d875a5857edb9d4bd8b",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/samseung-concept.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-samseung-evolved.png",
+      "size": 3241751,
+      "sha256": "b2fa12a30892ff5ee6bfb47473077eabd5c28672ca9261ced6f0c4f5d5cadeaa",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/samseung-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-uzume-concept.png",
+      "size": 2804624,
+      "sha256": "313aea3f56c046513b2a19d6467b60bf90a17108d2f73905d349b96aea3478a9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/uzume-concept.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-uzume-evolved.png",
+      "size": 3426445,
+      "sha256": "ef58d2e5c9e93d640d62b7441d95c45469abd7b5cff587815bde1ee29ec2a9db",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/uzume-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-benzaiten-concept.png",
+      "size": 2940433,
+      "sha256": "a610243a87bd569c915f3f8b78e0da4d2593abbeebce521a01ca60207ef34a12",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/benzaiten-concept.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-benzaiten-evolved.png",
+      "size": 3510819,
+      "sha256": "cd04def9e41a97b3982e61ce00c33533ffe292ecda4604cee51d5daeaab6cf9a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/benzaiten-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-gameunjang-concept.png",
+      "size": 2383220,
+      "sha256": "9c5c0bd6fc7e4ad96a495f89a0b0b943969cff270e11c17cf00293996ba1e7f0",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/gameunjang-concept.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-gameunjang-evolved.png",
+      "size": 2705403,
+      "sha256": "6358a672f0833af98773fce3e7f73df709b00e3f87d62718ba238003879414c3",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/gameunjang-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-haenim-ascendant.png",
+      "size": 3608039,
+      "sha256": "82c7f62b573efb8c84ce8a598743510204d34fffd8aead4498dc4b2a10d4cde6",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/haenim-ascendant.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-persona-bari-returned.png",
+      "size": 3171418,
+      "sha256": "4276e5f85fa6ed04f7d65bbb58aebfc7828bf7aee545a13c4c56574826da3004",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/bari-returned.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-chaewon-posesheet.png",
+      "size": 2139232,
+      "sha256": "19d2a818df7b75ef183d2b76daf63f750b7615288bf03a63c8c7a519780b1617",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/chaewon-pose-0.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose-1.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose-2.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose-3.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose-4.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-chaewon-posesheet-2.png",
+      "size": 2163440,
+      "sha256": "99011c94bad12ae67ab8d01d32ed1fee947b7cd9c2e1ba604e66bb880cfd0a96",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/chaewon-pose2-0.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose2-1.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose2-2.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose2-3.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose2-4.webp",
+        "assets/femc/equinox/art/poses/chaewon-pose2-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-big-chaewon-idle.png",
+      "size": 1054590,
+      "sha256": "1ad4c8fdfd9fd48a3aea462e99984ab08a0344093d3c6977f8318b69408ea4d8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/chaewon",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-big-chaewon-attack.png",
+      "size": 2168330,
+      "sha256": "59dd324e011786000095094c75294ee53bed3eab4948b04d97039072471a90f4",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/chaewon",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/attack-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-chaewon-persona.png",
+      "size": 2243243,
+      "sha256": "4f1ee6ceed4932b26febc50858b5c67544540d17c304983c056dd744d534b842",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/chaewon",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/persona-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-big-chaewon-commands.png",
+      "size": 1207027,
+      "sha256": "7c455b11d605aa4e511dd591c2955f9c469a502598487b2f110843c705ddd37a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/chaewon",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/commands-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-big-chaewon-hurt.png",
+      "size": 1005126,
+      "sha256": "164bf5bacfadbb3f48454d558f82fe3a05b2f7742eb4d019d18e12ca0b5fa9ee",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/chaewon",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-big-chaewon-moves.png",
+      "size": 898304,
+      "sha256": "52121d1bc2048d22c2da047331720ac2bdd245a1f24f4378f4e4c30921ccb132",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/chaewon",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/chaewon/moves-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-bui-head-chaewon.png",
+      "size": 1511186,
+      "sha256": "ed46fe7038be6e3f1595bc61ca82126715a987a0a6a2668c301b131f947fc3e2",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-theurgy-chaewon-char.png",
+      "size": 2206448,
+      "sha256": "c005a3795f6d50c40e6e458ce6129466ae06dbb4952b2ffad2aeeb4e2b183f61",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/chaewon-char.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-chaewon-persona.png",
+      "size": 3319150,
+      "sha256": "e14856ec67b4faa164de861f3cab01a5c382cb8c6b8c7645e1632cc0d6f7122b",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/chaewon-persona.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-chaewon-persona-evolved.png",
+      "size": 3298596,
+      "sha256": "91da3ca307aa5eacebdf03904612b91016c7b87be97ae41fe3a8dec5d7e0e563",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/chaewon-persona-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-chaewon-strikesheet.png",
+      "size": 380432,
+      "sha256": "f27d88c449460da064cb5263e5aebc0338f96d003661e4c70263a683f8ebc969",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/chaewon-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/chaewon-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/chaewon-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-finish-cut-chaewon.png",
+      "size": 2176418,
+      "sha256": "f28f94e13c138f0198a0f73b5149560b981cf5706bde6021e03285d5b648a1e4",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-chaewon-onemore.png",
+      "size": 1289243,
+      "sha256": "ea6901329963c3903b9d503ae664e1f908c381204b53ddc88478acc55ff4104f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-chaewon-entrance.png",
+      "size": 2430021,
+      "sha256": "598f47c9e7ec8387c0afffc8a844be8353501b73ffc710dda2d261468cf15771",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-chaewon/eq-partycard-chaewon.png",
+      "size": 729734,
+      "sha256": "5e5b9599c75e24fc88307d9109ae647bb65f4bc2efcb34c7384fad0637c779d0",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-walk-chaewon.png",
+      "size": 1866943,
+      "sha256": "ec95098b4ee9b1672344d07b3c66443949aa1a208ca6f279946739bb059e28d2",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-walk-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-walk-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-walk-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-walk-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-walk-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-walk-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-idle-chaewon.png",
+      "size": 1805981,
+      "sha256": "b16380e083e13ec34887b15e8ab0b7381eed9854d25592f195641ecfd75bd69f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-idle-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-idle-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-idle-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-idle-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-idle-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-jump-chaewon.png",
+      "size": 1859134,
+      "sha256": "60dfde2d8a3b056609ca40d39460bc3ce576808c961abe57b83a32742e32a8dc",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-jump-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-jump-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-jump-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-jump-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-jump-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-jump-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-run-chaewon.png",
+      "size": 2151941,
+      "sha256": "2615f0f9a20e21759794058415da7cff95b7dba3199ee1e8aee6e02492e2ce90",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-run-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-run-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-run-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-run-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-run-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-run-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-ladder-chaewon.png",
+      "size": 1641148,
+      "sha256": "4fda4d48a5ce42828cc3419859d2648421296944ef87f9d31bdc848391711725",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-climb-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-climb-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-climb-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-climb-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-climb-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-climb-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stairs-chaewon.png",
+      "size": 1934845,
+      "sha256": "97c610e8888a69664a3e7ab06ee93381f84e52f036dd0ac87a960a37f4d26858",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-stairs-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-stairs-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-stairs-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-stairs-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-stairs-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-stairs-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-drop-chaewon.png",
+      "size": 2011307,
+      "sha256": "f3c7483c6dd6260435d080f878a9711297ebef91f2d45bab62efe1b91055c7ed",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-drop-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-drop-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-drop-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-drop-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-drop-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-drop-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sneak-chaewon.png",
+      "size": 1953183,
+      "sha256": "1d5ce633032aa09071f237ad95712b32672af739a02829737d7ad117e360ddd4",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-sneak-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-sneak-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-sneak-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-sneak-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-sneak-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-sneak-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hurt-chaewon.png",
+      "size": 1982732,
+      "sha256": "07d21c8de7a8142ed7fa22f427b375474ee939f6e2435d139469bc0ca61b4442",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-hurt-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-hurt-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-hurt-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-hurt-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-hurt-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-scared-chaewon.png",
+      "size": 1834211,
+      "sha256": "53c3364fc0867fe737cafa9c26fb69d023a3f87b67ca1608802fe579be208306",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-scared-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-scared-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-scared-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-scared-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-scared-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-scared-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-act-chaewon.png",
+      "size": 1878173,
+      "sha256": "5e3f681b722689decefaeaa76967bed4056d3c56e75db6fb6cb3af35a0ed7b4e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-act-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-act-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-act-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-act-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-act-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-act-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-turn-chaewon.png",
+      "size": 1741552,
+      "sha256": "0bf8cb009029692d378e59bfcb90b764f11c755546b005e02bd1cf44fa8b1570",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-turn-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-turn-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-turn-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-turn-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-turn-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-turn-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-startle-chaewon.png",
+      "size": 1965135,
+      "sha256": "d1ff9a276eff6459caa5ec6b627e0db830cbfcf329f1194b3621b9ada647d2e5",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-startle-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-startle-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-startle-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-startle-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-startle-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-startle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-phone-chaewon.png",
+      "size": 1707951,
+      "sha256": "29720e70a3fba58c0839ae6551b0d2641b9e894b301a07f6cca831f8b83b3f61",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-phone-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-phone-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-phone-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-phone-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-phone-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-phone-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hide-chaewon.png",
+      "size": 1762347,
+      "sha256": "dd2bf6e3bbf974bf481e6f7b39d08fac49150bf8b26ba83146d14be54c43aa6c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/chaewon-hide-0.webp",
+        "assets/femc/equinox/art/walk/chaewon-hide-1.webp",
+        "assets/femc/equinox/art/walk/chaewon-hide-2.webp",
+        "assets/femc/equinox/art/walk/chaewon-hide-3.webp",
+        "assets/femc/equinox/art/walk/chaewon-hide-4.webp",
+        "assets/femc/equinox/art/walk/chaewon-hide-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-sakura-posesheet.png",
+      "size": 2519351,
+      "sha256": "9a7c0d67f549747a134f4929769abcddc8efc3056214bb883ab483337325bdb0",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/sakura-pose-0.webp",
+        "assets/femc/equinox/art/poses/sakura-pose-1.webp",
+        "assets/femc/equinox/art/poses/sakura-pose-2.webp",
+        "assets/femc/equinox/art/poses/sakura-pose-3.webp",
+        "assets/femc/equinox/art/poses/sakura-pose-4.webp",
+        "assets/femc/equinox/art/poses/sakura-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-sakura-posesheet-2.png",
+      "size": 2625031,
+      "sha256": "087fe1551a81263d93eaf2289f6ae546367707a783f6bd3088fb240d4375d9ac",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/sakura-pose2-0.webp",
+        "assets/femc/equinox/art/poses/sakura-pose2-1.webp",
+        "assets/femc/equinox/art/poses/sakura-pose2-2.webp",
+        "assets/femc/equinox/art/poses/sakura-pose2-3.webp",
+        "assets/femc/equinox/art/poses/sakura-pose2-4.webp",
+        "assets/femc/equinox/art/poses/sakura-pose2-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-big-sakura-idle.png",
+      "size": 2092777,
+      "sha256": "e91423343cfd84ca5f26eedbf80d7af6bcae71fd7146b452a06b05262d48fb92",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/sakura",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-big-sakura-attack.png",
+      "size": 1768792,
+      "sha256": "cbb8646b2b9b7ccb71748657354024a9d5c39490d2f2f6d5a0d7220a4e1ec037",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/sakura",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/attack-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-big-sakura-persona.png",
+      "size": 2625825,
+      "sha256": "3cfc9473b26cebca41bbc50524d5a4aa7f62db7bd36a4bb9981236e9ff0ed641",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/sakura",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/persona-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-big-sakura-commands.png",
+      "size": 2128048,
+      "sha256": "9fc4a7a07982d327b380c838c744390c490175c6603bf3916f2637f38d9bee08",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/sakura",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/commands-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-big-sakura-hurt.png",
+      "size": 1340907,
+      "sha256": "8254a06330ce76f739343293bf7a5daaaba4f14c7c540811acda174eca5f14d6",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/sakura",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-big-sakura-moves.png",
+      "size": 1331515,
+      "sha256": "f587f6a820456032fbdd355fd8d52609998f13b3d523d6ddf79ee950fb17ed38",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/sakura",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/sakura/moves-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-bui-head-sakura.png",
+      "size": 1609579,
+      "sha256": "cb13b3821a58de067a72b13cd087c25cce4e5594e30aecf0a3e4c7e1351b1c4d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-sakura-char.png",
+      "size": 2348723,
+      "sha256": "5857a49f3387c69c4fd7fc811f0d549f75f2987ee8d67fb513d4892cbb8d9c29",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/sakura-char.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-sakura-persona.png",
+      "size": 3273294,
+      "sha256": "dfcf51c3641c328b2fcbf778ad36b2cc414de294040124aa554874c8f1f5d537",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/sakura-persona.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-sakura-persona-evolved.png",
+      "size": 3543012,
+      "sha256": "0a826f72a84cae5dff4f46e20ab33987ed29d83d3638023b0ae56b923a1f9617",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/sakura-persona-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-sakura-strikesheet.png",
+      "size": 565285,
+      "sha256": "bd08b4e886adfeab796bc996775f1e666d3be018e8743d3d31b637943540db4e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/sakura-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/sakura-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/sakura-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-finish-cut-sakura.png",
+      "size": 2454525,
+      "sha256": "6c1434255e2284ebb640d4f69f143c06ba753d05dbd9505fa73cdeb1656711be",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-sakura-onemore.png",
+      "size": 1087757,
+      "sha256": "7a764541591827aac641b0a06a55f3ea70ca2e1f5f013780992c3ab74aefad78",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-sakura-entrance.png",
+      "size": 2289812,
+      "sha256": "dbac072b82bf40fbbdbb9c06faa299e41836953b611afbf3ca165fb53581bfba",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-sakura/eq-partycard-sakura.png",
+      "size": 891845,
+      "sha256": "792ba0d5efd6c7347bb2249449b6d5dbd0121142ce15b24f3976f4dd79e43a8c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-walk-sakura.png",
+      "size": 2072473,
+      "sha256": "cc5374e8fa1cdf4dbef4c956fd01a2ca9e5b26cd5134e31f2d6f84518e5a4385",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-walk-0.webp",
+        "assets/femc/equinox/art/walk/sakura-walk-1.webp",
+        "assets/femc/equinox/art/walk/sakura-walk-2.webp",
+        "assets/femc/equinox/art/walk/sakura-walk-3.webp",
+        "assets/femc/equinox/art/walk/sakura-walk-4.webp",
+        "assets/femc/equinox/art/walk/sakura-walk-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-idle-sakura.png",
+      "size": 1919199,
+      "sha256": "903b22db3e6fe7b54b197ff20a5add0532742881bd57de910bca464d81a4d853",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-idle-0.webp",
+        "assets/femc/equinox/art/walk/sakura-idle-1.webp",
+        "assets/femc/equinox/art/walk/sakura-idle-2.webp",
+        "assets/femc/equinox/art/walk/sakura-idle-3.webp",
+        "assets/femc/equinox/art/walk/sakura-idle-4.webp",
+        "assets/femc/equinox/art/walk/sakura-idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-jump-sakura.png",
+      "size": 1943982,
+      "sha256": "f9652e58d28bd64ced4d195b7df937a8b0a94852d723a36071eab2cf05549d94",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-jump-0.webp",
+        "assets/femc/equinox/art/walk/sakura-jump-1.webp",
+        "assets/femc/equinox/art/walk/sakura-jump-2.webp",
+        "assets/femc/equinox/art/walk/sakura-jump-3.webp",
+        "assets/femc/equinox/art/walk/sakura-jump-4.webp",
+        "assets/femc/equinox/art/walk/sakura-jump-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-run-sakura.png",
+      "size": 2021455,
+      "sha256": "467593fbf6b330048f6b8ac587bfb6ee9d5cba51477380cb2239d335e7816123",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-run-0.webp",
+        "assets/femc/equinox/art/walk/sakura-run-1.webp",
+        "assets/femc/equinox/art/walk/sakura-run-2.webp",
+        "assets/femc/equinox/art/walk/sakura-run-3.webp",
+        "assets/femc/equinox/art/walk/sakura-run-4.webp",
+        "assets/femc/equinox/art/walk/sakura-run-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-ladder-sakura.png",
+      "size": 1840305,
+      "sha256": "d64be11636f16fd06c52708c99014ff11e8bd2331f2bbc6e7e6a18bb640a03c7",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-climb-0.webp",
+        "assets/femc/equinox/art/walk/sakura-climb-1.webp",
+        "assets/femc/equinox/art/walk/sakura-climb-2.webp",
+        "assets/femc/equinox/art/walk/sakura-climb-3.webp",
+        "assets/femc/equinox/art/walk/sakura-climb-4.webp",
+        "assets/femc/equinox/art/walk/sakura-climb-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stairs-sakura.png",
+      "size": 1981358,
+      "sha256": "70393095b7dbeed560872c9264ecc5721a2af357220747b3fd5415a56ebdc139",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-stairs-0.webp",
+        "assets/femc/equinox/art/walk/sakura-stairs-1.webp",
+        "assets/femc/equinox/art/walk/sakura-stairs-2.webp",
+        "assets/femc/equinox/art/walk/sakura-stairs-3.webp",
+        "assets/femc/equinox/art/walk/sakura-stairs-4.webp",
+        "assets/femc/equinox/art/walk/sakura-stairs-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-drop-sakura.png",
+      "size": 2124614,
+      "sha256": "b2a5876691daed27f31e924b6fc410cdf2d95a1a4ceaa7dd5fbbd417bef7c023",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-drop-0.webp",
+        "assets/femc/equinox/art/walk/sakura-drop-1.webp",
+        "assets/femc/equinox/art/walk/sakura-drop-2.webp",
+        "assets/femc/equinox/art/walk/sakura-drop-3.webp",
+        "assets/femc/equinox/art/walk/sakura-drop-4.webp",
+        "assets/femc/equinox/art/walk/sakura-drop-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sneak-sakura.png",
+      "size": 2222986,
+      "sha256": "c4d9944ba01885461478dae6095995c302c85c53d639cb35a1eec698699e5b83",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-sneak-0.webp",
+        "assets/femc/equinox/art/walk/sakura-sneak-1.webp",
+        "assets/femc/equinox/art/walk/sakura-sneak-2.webp",
+        "assets/femc/equinox/art/walk/sakura-sneak-3.webp",
+        "assets/femc/equinox/art/walk/sakura-sneak-4.webp",
+        "assets/femc/equinox/art/walk/sakura-sneak-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hurt-sakura.png",
+      "size": 1994824,
+      "sha256": "b55ebb55b90e3560161c7ea9a06471f193053f0667c69cac7e712415ebe479f6",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-hurt-0.webp",
+        "assets/femc/equinox/art/walk/sakura-hurt-1.webp",
+        "assets/femc/equinox/art/walk/sakura-hurt-2.webp",
+        "assets/femc/equinox/art/walk/sakura-hurt-3.webp",
+        "assets/femc/equinox/art/walk/sakura-hurt-4.webp",
+        "assets/femc/equinox/art/walk/sakura-hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-scared-sakura.png",
+      "size": 2112726,
+      "sha256": "148a11b0bcfd2e82f2f42959d3ad01c22f1fd4d7f3efc7ce8ac24c5a1f866b56",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-scared-0.webp",
+        "assets/femc/equinox/art/walk/sakura-scared-1.webp",
+        "assets/femc/equinox/art/walk/sakura-scared-2.webp",
+        "assets/femc/equinox/art/walk/sakura-scared-3.webp",
+        "assets/femc/equinox/art/walk/sakura-scared-4.webp",
+        "assets/femc/equinox/art/walk/sakura-scared-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-act-sakura.png",
+      "size": 2028691,
+      "sha256": "974604095955c2a04d788af9ba1072f8fcec178df3304383f0bff9c091531381",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-act-0.webp",
+        "assets/femc/equinox/art/walk/sakura-act-1.webp",
+        "assets/femc/equinox/art/walk/sakura-act-2.webp",
+        "assets/femc/equinox/art/walk/sakura-act-3.webp",
+        "assets/femc/equinox/art/walk/sakura-act-4.webp",
+        "assets/femc/equinox/art/walk/sakura-act-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-turn-sakura.png",
+      "size": 1958763,
+      "sha256": "4196e38e18d6063f0d2223abcec1582ba6a43a6e99450734faff7e19c30d5ea5",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-turn-0.webp",
+        "assets/femc/equinox/art/walk/sakura-turn-1.webp",
+        "assets/femc/equinox/art/walk/sakura-turn-2.webp",
+        "assets/femc/equinox/art/walk/sakura-turn-3.webp",
+        "assets/femc/equinox/art/walk/sakura-turn-4.webp",
+        "assets/femc/equinox/art/walk/sakura-turn-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-startle-sakura.png",
+      "size": 2049939,
+      "sha256": "77043eceecac80f37d590e6193c8b430becc697ad981683553512d931aea451b",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-startle-0.webp",
+        "assets/femc/equinox/art/walk/sakura-startle-1.webp",
+        "assets/femc/equinox/art/walk/sakura-startle-2.webp",
+        "assets/femc/equinox/art/walk/sakura-startle-3.webp",
+        "assets/femc/equinox/art/walk/sakura-startle-4.webp",
+        "assets/femc/equinox/art/walk/sakura-startle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-phone-sakura.png",
+      "size": 2064096,
+      "sha256": "d1e30b31c3a943d9ea074cde9d97673eef45d71e5210d996031c0872a3b99aa9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-phone-0.webp",
+        "assets/femc/equinox/art/walk/sakura-phone-1.webp",
+        "assets/femc/equinox/art/walk/sakura-phone-2.webp",
+        "assets/femc/equinox/art/walk/sakura-phone-3.webp",
+        "assets/femc/equinox/art/walk/sakura-phone-4.webp",
+        "assets/femc/equinox/art/walk/sakura-phone-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hide-sakura.png",
+      "size": 1897757,
+      "sha256": "66f26f4ac74ba61c49b50aa55d7a552230570052367c7a37b991d46d34f52135",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/sakura-hide-0.webp",
+        "assets/femc/equinox/art/walk/sakura-hide-1.webp",
+        "assets/femc/equinox/art/walk/sakura-hide-2.webp",
+        "assets/femc/equinox/art/walk/sakura-hide-3.webp",
+        "assets/femc/equinox/art/walk/sakura-hide-4.webp",
+        "assets/femc/equinox/art/walk/sakura-hide-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-kazuha-posesheet.png",
+      "size": 2494978,
+      "sha256": "a557bc607caa5b8d767a0c6e41ed738f32bdb5702a6acda01bd80472a16729c9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/kazuha-pose-0.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose-1.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose-2.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose-3.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose-4.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-kazuha-posesheet-2.png",
+      "size": 2516316,
+      "sha256": "55baaa10f6956d2aa094d1658f689f604c2c333183c5f723d0725ec88221455a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/kazuha-pose2-0.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose2-1.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose2-2.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose2-3.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose2-4.webp",
+        "assets/femc/equinox/art/poses/kazuha-pose2-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-big-kazuha-idle.png",
+      "size": 1262699,
+      "sha256": "18c2507d2911ee8b2d4ac21f96a4a6a9cbceb529181e4aca3e83a5d9a6a713af",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/kazuha",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-big-kazuha-attack.png",
+      "size": 1455945,
+      "sha256": "0b857915645244c31aea6ee87591aabab5fc2c0f53197d29dc56471bdb415b24",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/kazuha",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/attack-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-big-kazuha-persona.png",
+      "size": 2715410,
+      "sha256": "c2314e59518e29448b3126c969b0218cc515a4a9d683e44501e41f9c92020c03",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/kazuha",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/persona-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-big-kazuha-commands.png",
+      "size": 2363950,
+      "sha256": "0479d21e9f28351b6f526ad4acf260616d7529cbb745692495e647964f0dcf4c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/kazuha",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/commands-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-big-kazuha-hurt.png",
+      "size": 1160179,
+      "sha256": "328afa8176675a3a2860b89517feab39adc74dbe158067263c4f3d4aebf594aa",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/kazuha",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-big-kazuha-moves.png",
+      "size": 1346303,
+      "sha256": "45baf319a1ebad6667250f100c2ba6aeb537c838e37095c6246d3625021fc48c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/kazuha",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/kazuha/moves-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-bui-head-kazuha.png",
+      "size": 1540112,
+      "sha256": "e076d075285cf0da3625fe567e8672cac9d47dd8832b1c8ad54690a7c66a7580",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-kazuha-char.png",
+      "size": 2163713,
+      "sha256": "11f8a68dbd89c302f39e6ed741729a85fa344d4604df220254f2b17eb1e922b8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/kazuha-char.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-kazuha-persona.png",
+      "size": 3348555,
+      "sha256": "67ab9208d6b4db57ac750702e57812ac2b177640412dcdd808ceb34a869dc1b3",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/kazuha-persona.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-kazuha-persona-evolved.png",
+      "size": 3601378,
+      "sha256": "110651ac7edc756a74d0df252c9da0b70fa1024bbc3f7fcb752b7ea5e5fb13fb",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/kazuha-persona-evolved.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-kazuha-strikesheet.png",
+      "size": 447891,
+      "sha256": "2a94b1a54df227ff7ac2eaef723700e4642a99a399ba4e83d0cf1592458579ef",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/kazuha-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/kazuha-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/kazuha-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-finish-cut-kazuha.png",
+      "size": 2463271,
+      "sha256": "7a9715609672ef31aa4478c081a7e1b02b652193c3b2163817bbce38cb19ade8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-kazuha-onemore.png",
+      "size": 1214684,
+      "sha256": "0fcad918a88ebeb32487ae79742c8e5e30cc87443c3e0444721bb6aa20ee22d1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-kazuha-entrance.png",
+      "size": 2363646,
+      "sha256": "813692ca61b382f18124d75dfaec2b6266dc8577addf56acb69f991d3ce9f1cf",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-kazuha/eq-partycard-kazuha.png",
+      "size": 776511,
+      "sha256": "80ff18de595305d65e527c83f35be377d1762abfee9346b997f36adba8554875",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-walk-kazuha.png",
+      "size": 1014433,
+      "sha256": "69333c4eba6d8013edaf345b02ab146e104b148a549252ccf4ad3ee8e7e2941e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-walk-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-walk-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-walk-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-walk-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-walk-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-walk-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-idle-kazuha.png",
+      "size": 875385,
+      "sha256": "7cdc4fc1d41d8427a60143651b97a8c99f65d4be465bc1b5c85b95b7b05ca05f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-idle-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-idle-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-idle-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-idle-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-idle-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-jump-kazuha.png",
+      "size": 882159,
+      "sha256": "226b8c44cf3faab89f8e24c24bfdc1812e709fa4897348adc8dc1182dbea17e9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-jump-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-jump-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-jump-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-jump-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-jump-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-jump-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-run-kazuha.png",
+      "size": 966816,
+      "sha256": "9982321819a2790247484df0b934e6dc3508e835a126246e78bf52dab88a34a2",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-run-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-run-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-run-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-run-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-run-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-run-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-ladder-kazuha.png",
+      "size": 749926,
+      "sha256": "6557c7c83878f99bfff9a12c67e0ce1739f5e1958d06b8cffca0c80ecf17cacc",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-climb-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-climb-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-climb-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-climb-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-climb-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-climb-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stairs-kazuha.png",
+      "size": 1974242,
+      "sha256": "e2fa85ebf99b0b41cca82bde0678f6b5891eabd6827aa211386f19976a31ac11",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-stairs-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-stairs-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-stairs-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-stairs-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-stairs-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-stairs-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-drop-kazuha.png",
+      "size": 2113576,
+      "sha256": "61663eefde887b129f234e6f2b5f165a827b0daa67afd30a8747966d2787109f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-drop-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-drop-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-drop-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-drop-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-drop-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-drop-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sneak-kazuha.png",
+      "size": 1919453,
+      "sha256": "d238ccf148686427e3b6e528d4a56a68c39ebd1930280a3c14a0f19e8b228c70",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-sneak-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-sneak-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-sneak-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-sneak-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-sneak-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-sneak-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hurt-kazuha.png",
+      "size": 2069115,
+      "sha256": "7970e7a4d904a6cc51ba944268ff29051facc9ccd14deae11b8265c213090f99",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-hurt-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-hurt-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-hurt-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-hurt-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-hurt-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-scared-kazuha.png",
+      "size": 2076114,
+      "sha256": "c0dd9bcf30eebaf51eeba5648f0fff3c88cc74735f7ee084b17ae01b7012f17a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-scared-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-scared-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-scared-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-scared-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-scared-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-scared-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-act-kazuha.png",
+      "size": 1852555,
+      "sha256": "4cc185202681dda31403444f9ae5fdc8fb7834f80bf480685a290782570b4b1e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-act-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-act-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-act-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-act-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-act-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-act-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-turn-kazuha.png",
+      "size": 1787637,
+      "sha256": "b66e8f8568149b788704525a74d7b040217074cd17921afaca91fd716b18dd1d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-turn-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-turn-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-turn-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-turn-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-turn-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-turn-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-startle-kazuha.png",
+      "size": 1956814,
+      "sha256": "6c2de2e0afba41505841585e258175293abf55a010d69ece23ff9ac0f9745196",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-startle-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-startle-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-startle-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-startle-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-startle-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-startle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-phone-kazuha.png",
+      "size": 1835374,
+      "sha256": "70ed92944d0e55c7e221ca5372b428b0f81c098040548806425c627cfb6e13cb",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-phone-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-phone-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-phone-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-phone-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-phone-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-phone-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hide-kazuha.png",
+      "size": 1849882,
+      "sha256": "65d3410e09b4859ef285aeaaacd675a7698537279b90460e36f74d0a29a42e05",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/kazuha-hide-0.webp",
+        "assets/femc/equinox/art/walk/kazuha-hide-1.webp",
+        "assets/femc/equinox/art/walk/kazuha-hide-2.webp",
+        "assets/femc/equinox/art/walk/kazuha-hide-3.webp",
+        "assets/femc/equinox/art/walk/kazuha-hide-4.webp",
+        "assets/femc/equinox/art/walk/kazuha-hide-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-eunchae/eq-eunchae-posesheet.png",
+      "size": 2443681,
+      "sha256": "64840f8965f25c0639be35c80234e751ff61473fc46cc2f912c45653c0587d46",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/eunchae-pose-0.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose-1.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose-2.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose-3.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose-4.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-eunchae/eq-eunchae-posesheet-2.png",
+      "size": 2667374,
+      "sha256": "9386410d0464188052f9d84c103b7ae647d1490c5a7996ccc2b7ed971dac38cf",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/eunchae-pose2-0.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose2-1.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose2-2.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose2-3.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose2-4.webp",
+        "assets/femc/equinox/art/poses/eunchae-pose2-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-eunchae-idle.png",
+      "size": 2414338,
+      "sha256": "b3acdae43928babea3ef469df92e109f9303fcdeac42e4c621bc2dc37bcf351c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/eunchae",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-eunchae-attack.png",
+      "size": 2451750,
+      "sha256": "f3acc034e395df9fffd7898d233d140115ceab8bf5d300355510ca49c22bcfcf",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/eunchae",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/attack-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-eunchae-persona.png",
+      "size": 2416076,
+      "sha256": "682e2dafad1c0909fd1abb3470741d902ab34328beddeb9e1089ac4c5ea181de",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/eunchae",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/persona-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-eunchae-commands.png",
+      "size": 2598276,
+      "sha256": "5ac8f66391bbef2388d52ca40dba68887fe56f55e847e1fbdf810232886155c1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/eunchae",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/commands-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-eunchae-hurt.png",
+      "size": 2391553,
+      "sha256": "767082eb1b14032722a95affcbc534f7b3f2a4402983f5a3f546030d6c7458d5",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/eunchae",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-eunchae-moves.png",
+      "size": 1087467,
+      "sha256": "28af810b9fdc4995552ca60599942794743019ad11b9ca146e0f874f6a5ef3fb",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/eunchae",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/eunchae/moves-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-bui-head-eunchae.png",
+      "size": 1627040,
+      "sha256": "61199b4fd62554faf2fee3fbe1ea1970a1b53824b794ee3b974626b38bc1fa1c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-eunchae-char.png",
+      "size": 2194143,
+      "sha256": "9b45d43f5a62ac8e43bc7d5d9265886bf11e3aa8450efc9f7bd08b1d0ef6aae9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/eunchae-char.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-eunchae-persona.png",
+      "size": 2928342,
+      "sha256": "b503a34fe61180f8c0919cee903a4c487ff5fd30048ca4cb7ac956b41e886d25",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/eunchae-persona.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-eunchae-strikesheet.png",
+      "size": 1025527,
+      "sha256": "666deec9b57d1da39867ce6125a47e64d7e4ea4baef6e0d799ab230b140caf1f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/eunchae-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/eunchae-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/eunchae-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-finish-cut-eunchae.png",
+      "size": 2367353,
+      "sha256": "ac1df45c90a55d0373ec647c4395846283effdd9e40eb8b1522a677e341efba7",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-eunchae-onemore.png",
+      "size": 1415805,
+      "sha256": "81b6519cdef8a737c0914700f5af574b53a4cdbb41b387b63fc6db5b413d252a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-eunchae-entrance.png",
+      "size": 2483003,
+      "sha256": "ab3bf58504d2965c9353a45197f14f1162c3f475fec3d65367eb335cf3af6183",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-partycard-eunchae.png",
+      "size": 1766070,
+      "sha256": "18c2b3d7acf91eb2a315e95ac5e570fffc2db992f6c43fd6dd379c4a9ea11766",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-walk-eunchae.png",
+      "size": 2034330,
+      "sha256": "87a9bf00f3302c1b76aff4de3bea1798ae67983519145d663cd8be9dc141b09f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-walk-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-walk-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-walk-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-walk-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-walk-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-walk-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-idle-eunchae.png",
+      "size": 1969347,
+      "sha256": "fd703748af40ecb1d72dbe2c5ec8bc6eca32f97a01cea9cf92dd2abd3cc15ff6",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-idle-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-idle-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-idle-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-idle-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-idle-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-jump-eunchae.png",
+      "size": 2162105,
+      "sha256": "36f3a493643f7a9d7bcb5a30e632a20aaba729a6ad2584a7f08fb3ce95a80e7c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-jump-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-jump-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-jump-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-jump-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-jump-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-jump-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-run-eunchae.png",
+      "size": 2234765,
+      "sha256": "d9b37873739f4ce8e06659a640f8cfb015e316d4268b11367788da274520c5dc",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-run-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-run-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-run-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-run-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-run-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-run-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-ladder-eunchae.png",
+      "size": 1987712,
+      "sha256": "6c53f03b580a25ffa65c79e807570f489703f375e5031b17671b14d86864ad0a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-climb-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-climb-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-climb-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-climb-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-climb-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-climb-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stairs-eunchae.png",
+      "size": 2156063,
+      "sha256": "3be7918142163d093d56024d327681921d3ee919fc453be58f246b7b0d53086c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-stairs-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-stairs-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-stairs-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-stairs-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-stairs-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-stairs-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-drop-eunchae.png",
+      "size": 2138888,
+      "sha256": "6ba28c621ec51765e2bf362b12b9de2ea6b502b9334d545c57050cbdc03e7b0e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-drop-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-drop-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-drop-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-drop-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-drop-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-drop-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sneak-eunchae.png",
+      "size": 2090729,
+      "sha256": "bad63107bfe6f9cb941a9d7ffe7b0e94b2a67821d92e0490ccf3cabcab1ec98d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-sneak-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-sneak-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-sneak-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-sneak-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-sneak-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-sneak-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hurt-eunchae.png",
+      "size": 2202498,
+      "sha256": "4604c1164a21129915c373e346b44f5ccfda3dbd0d3dad0120672368e78b31b0",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-hurt-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-hurt-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-hurt-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-hurt-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-hurt-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-scared-eunchae.png",
+      "size": 1807897,
+      "sha256": "5e70074cc99c2df3ce4391ff070595225446be3538aa796f3fc4a36fc689823f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-scared-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-scared-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-scared-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-scared-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-scared-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-scared-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-act-eunchae.png",
+      "size": 2012443,
+      "sha256": "36d531933811004cb1c16647a7cbb10f6e69fdec3c17487dd7d8300cbd03eb58",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-act-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-act-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-act-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-act-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-act-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-act-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-turn-eunchae.png",
+      "size": 1951060,
+      "sha256": "c5c7fe845ee12aa679f6c47b465141a429d1a8d484e9e2389dd79ff83128d355",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-turn-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-turn-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-turn-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-turn-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-turn-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-turn-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-startle-eunchae.png",
+      "size": 2288949,
+      "sha256": "dfdead513d4f127c9f77464811afbf1622cfbc4818f386bc65a2565855144b01",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-startle-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-startle-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-startle-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-startle-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-startle-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-startle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-phone-eunchae.png",
+      "size": 2029147,
+      "sha256": "0018c4410e1f57427c8b0c605215d789ecc47ced671073411e9b4eba8902fa3c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-phone-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-phone-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-phone-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-phone-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-phone-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-phone-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hide-eunchae.png",
+      "size": 1983872,
+      "sha256": "7ffb30935dbf07afef11cb8885fee6c20de8a3689a3db52656097a7088dfdcd7",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/eunchae-hide-0.webp",
+        "assets/femc/equinox/art/walk/eunchae-hide-1.webp",
+        "assets/femc/equinox/art/walk/eunchae-hide-2.webp",
+        "assets/femc/equinox/art/walk/eunchae-hide-3.webp",
+        "assets/femc/equinox/art/walk/eunchae-hide-4.webp",
+        "assets/femc/equinox/art/walk/eunchae-hide-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-solar-awakened-posesheet.png",
+      "size": 2824491,
+      "sha256": "4655305c5c151bdf3ca6d96642c2df4202613d3ee57ad0da21495982325f063d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/solar-awakened-pose-0.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose-1.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose-2.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose-3.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose-4.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-solar-awakened-posesheet-2.png",
+      "size": 2679388,
+      "sha256": "d26abc1d3bfa9605e45dd1b6d604e0e27f836e3244e1c655787cfdcbeaa6ef1b",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/solar-awakened-pose2-0.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose2-1.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose2-2.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose2-3.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose2-4.webp",
+        "assets/femc/equinox/art/poses/solar-awakened-pose2-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-big-solar-awakened-idle.png",
+      "size": 2623059,
+      "sha256": "d315a9545a10359a015ed5ffa886261787c4533a181b818f4bb46f1158c110df",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-big-solar-awakened-attack.png",
+      "size": 2526746,
+      "sha256": "a9c45c2ba5b4ba75895f0d8629fc1980a2f2c17b1ac90398015cc06c55642263",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/attack-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-solar-awakened-persona.png",
+      "size": 2676587,
+      "sha256": "e555e621511bb624d1957acd74befca3da9c871049cde4c148b9eba2d4b36c8c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/persona-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-big-solar-awakened-commands.png",
+      "size": 2776885,
+      "sha256": "e602051b4408f5525ad789138d5716dd91b8eb0e36860328e7c1bb2fb3e37c93",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/commands-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-big-solar-awakened-hurt.png",
+      "size": 1428371,
+      "sha256": "51fb23571b2fb1984f11723bf274a9a25ca2d35ef0f8c886bf1d56d0abeeeb63",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-big-solar-awakened-moves.png",
+      "size": 2597647,
+      "sha256": "dfd48fc7ef0d509caf9fcb2c7ab7d6c867b821944878df68e1cc4fd038b3ff9d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/solar-awakened/moves-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-bui-head-solar-awakened.png",
+      "size": 1780898,
+      "sha256": "e97ca5c58d90ff56be498b4a259f0f7f87e51b1c672decdefcc691a6d3914015",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/solar-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-theurgy-solar-awakened-char.png",
+      "size": 2507026,
+      "sha256": "48258608726fe5de59bd822fb8da3f952b56fa4d262366b814fcde51c79b214f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/solar-awakened-char.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-solar-awakened-persona.png",
+      "size": 3749897,
+      "sha256": "6548b2140b2764cd15a62491d4aab2fd6f4a239e887602b23bfed2640c5ee1e6",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/solar-awakened-persona.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-solar-awakened-strikesheet.png",
+      "size": 1857268,
+      "sha256": "b168fecd2e6792af35dcc46b586c997a474c8fae225a0290d7c8cb2bfc727161",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/solar-awakened-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/solar-awakened-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/solar-awakened-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-finish-cut-solar-awakened.png",
+      "size": 2597670,
+      "sha256": "169bacf066686e03f00f310b01e92f8e57d84c4ada2ba9fc4d71aebedb7627e8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/solar-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-solar-awakened-onemore.png",
+      "size": 1034530,
+      "sha256": "88cdb5bfe450e975c2a2e402182a25aaa8570f57370a4168e8da600fd3b04b42",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/solar-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-solar-awakened-entrance.png",
+      "size": 2335375,
+      "sha256": "59f56c65b583bd505d50929b62ac1e8ddd0df1d415cee5f2954e1dcf8da243b8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/solar-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-solar/eq-partycard-solar-awakened.png",
+      "size": 973388,
+      "sha256": "d88bd46ea44c5ce0af74c1f2f5a80b6c9a7f013e8d2818e0f62228c30d6f6b67",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/solar-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-walk-solar-awakened.png",
+      "size": 2302963,
+      "sha256": "20092af81ab976d1d5a0ff3ecefa37783df3ffe03f13ad03a6aaac7fddfa96de",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-walk-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-walk-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-walk-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-walk-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-walk-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-walk-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-idle-solar-awakened.png",
+      "size": 1462812,
+      "sha256": "b729dac5635558042b356bd1e98ff6f0defb6119c7539e12f02219ae1781bb8b",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-idle-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-idle-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-idle-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-idle-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-idle-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-jump-solar-awakened.png",
+      "size": 2077426,
+      "sha256": "d24316e0638f776b843a597b381c6cd8e78174c142b2dc86f9c48821b1662ec2",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-jump-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-jump-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-jump-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-jump-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-jump-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-jump-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-run-solar-awakened.png",
+      "size": 2262608,
+      "sha256": "fff7fe39156d440b1614f79512cc5a20d297dcd2d9d7ab47b3e2d97204c9e243",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-run-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-run-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-run-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-run-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-run-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-run-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-ladder-solar-awakened.png",
+      "size": 1882945,
+      "sha256": "909d5c7c928d9d7ea3f1bf445a4205b8bc3b0df5bb6efc078b4ff68c128162e7",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-climb-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-climb-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-climb-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-climb-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-climb-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-climb-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stairs-solar-awakened.png",
+      "size": 1886882,
+      "sha256": "050009ae765baddcd2ddb75ca76d30ccbcd8d7343be7a083ecbb4dca2ea89f78",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-stairs-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-stairs-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-stairs-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-stairs-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-stairs-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-stairs-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-drop-solar-awakened.png",
+      "size": 1876229,
+      "sha256": "bcd511c0736b935cf7b5d42afb6dab3ee91ccf307048fb2d900776110a37f9cc",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-drop-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-drop-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-drop-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-drop-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-drop-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-drop-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sneak-solar-awakened.png",
+      "size": 1238698,
+      "sha256": "d2713df0f85b9836d90bdb3b384241295ffe356d423258f6498ed338ba44e43f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-sneak-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-sneak-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-sneak-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-sneak-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-sneak-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-sneak-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hurt-solar-awakened.png",
+      "size": 2245610,
+      "sha256": "36ef13982fbf9a5272d016e56d6a0b08ae7187e77b1361d4637ce4386fa8926e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-hurt-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-hurt-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-hurt-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-hurt-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-hurt-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-scared-solar-awakened.png",
+      "size": 2327218,
+      "sha256": "cbbe4a319e0b5f9423ced78e8f36965c7176615fe04b58fe2b1dea22dfc0bbfb",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-scared-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-scared-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-scared-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-scared-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-scared-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-scared-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-act-solar-awakened.png",
+      "size": 2109561,
+      "sha256": "e605e0c9a63716ca91a973a47602d18d846e912146749b53e80c7c0cf61157ef",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-act-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-act-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-act-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-act-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-act-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-act-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-turn-solar-awakened.png",
+      "size": 2225989,
+      "sha256": "6b30d5d77619a0024ee70736635f585d97baf424f9188e91f4f81f14a1fb14a7",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-turn-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-turn-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-turn-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-turn-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-turn-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-turn-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-startle-solar-awakened.png",
+      "size": 2170387,
+      "sha256": "ffb30aa3c779cafb537a283de073ab07c799330bba9a86a86a79234824c7e6aa",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-startle-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-startle-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-startle-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-startle-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-startle-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-startle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-light-solar-awakened.png",
+      "size": 2063044,
+      "sha256": "59fc1ccd97eb42607322e5ffbce8c07f2127efb24dca1d822d59e542926cf0b8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-light-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-light-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-light-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-light-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-light-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-light-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-signal-solar-awakened.png",
+      "size": 2075931,
+      "sha256": "fabf6c85a776e00384094ff8929a147565088f028bc44ce440cf87b39d5aaeb7",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-awakened-signal-0.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-signal-1.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-signal-2.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-signal-3.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-signal-4.webp",
+        "assets/femc/equinox/art/walk/solar-awakened-signal-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-yunjin battle anims/eq-yunjin-awakened-posesheet.png",
+      "size": 2893761,
+      "sha256": "6db70f8c9811c6188b73a858b14f00bdef20b04e03175425db0ef515c4dd9e19",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose-0.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose-1.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose-2.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose-3.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose-4.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-yunjin battle anims/eq-yunjin-awakened-posesheet-2.png",
+      "size": 2653612,
+      "sha256": "ce6515d605e50fd4117d3dffd33074b1415e9dfb16ff86baf1b813ecfbb3df23",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose2-0.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose2-1.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose2-2.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose2-3.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose2-4.webp",
+        "assets/femc/equinox/art/poses/yunjin-awakened-pose2-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-big-yunjin-awakened-idle.png",
+      "size": 2039648,
+      "sha256": "25a22f4512791e0375a49f304d7dcc07c56e221e3c12f6839b5f614726aea026",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-big-yunjin-awakened-attack.png",
+      "size": 2089118,
+      "sha256": "79d101247a17bd25c80933db3059a55a19c2c0df1f20137c8dcb6c5e690aa666",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/attack-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-big-yunjin-awakened-persona.png",
+      "size": 1781282,
+      "sha256": "f3404cc17f8ad24a3d2e2fd4bb42edfd33bd7e3118c6773425d5e1c4f1c90bc1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/persona-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-big-yunjin-awakened-commands.png",
+      "size": 2675858,
+      "sha256": "6d6a8b1c053858c8d0425199e87ac02f54bb831c88c77bcc2eeb687a9729df1a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/commands-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-big-yunjin-awakened-hurt.png",
+      "size": 1695960,
+      "sha256": "908ba67cbe3a0c4caed9e17d22f712a75326a62e84a53d76aa456dc3f2f4e3c6",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-big-yunjin-awakened-moves.png",
+      "size": 2305350,
+      "sha256": "8cb92419e8dd09097545e7016d3602d9916beae17ac7ab68ddabc3966960f400",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/yunjin-awakened/moves-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-bui-head-yunjin-awakened.png",
+      "size": 1879012,
+      "sha256": "0704b8577476ea45c0c6563084c22079e3bef0ee9397f90bd0fa6f1d9c609692",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/yunjin-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-theurgy-yunjin-awakened-char.png",
+      "size": 2403821,
+      "sha256": "b2187c1ae01cf284c43e3ede67a46a33d09ee9924c15afa24ec1f49ccffb92e1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/yunjin-awakened-char.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox personas/eq-theurgy-yunjin-awakened-persona.png",
+      "size": 3305966,
+      "sha256": "cea09ef99d74d6851909a8d658b86289db13395a01d6d2015aae62f2d8431727",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/yunjin-awakened-persona.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-yunjin battle art/eq-yunjin-awakened-strikesheet.png",
+      "size": 504229,
+      "sha256": "b37223905bcf8c7efff86680aea4b3dc65f46f1a2dc8454e231db00af5637127",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/yunjin-awakened-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/yunjin-awakened-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/yunjin-awakened-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-finish-cut-yunjin-awakened.png",
+      "size": 2331363,
+      "sha256": "7c7ef64e4a94c2062ae10ec29f57f84ea92dbc8adad766a054ae8e8e15abf31e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/yunjin-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-yunjin battle art/eq-yunjin-awakened-onemore.png",
+      "size": 1041781,
+      "sha256": "c36b440ddf2153be2fb7ebef7ddc0c3f0a053582fc38acfaa5f0bd5dc869e19d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/yunjin-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-yunjin battle art/eq-yunjin-awakened-entrance.png",
+      "size": 2445803,
+      "sha256": "b18e51bd0c06ee639d240a91f71e407b728ae2634f6e6fc3aa180537f62afe12",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/yunjin-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox portraits:sheets/eq-yunjin/eq-partycard-yunjin-awakened.png",
+      "size": 1992931,
+      "sha256": "9bfbb3b7b51682191ddbe4d6fcd8a72332886727c4230880b494c4483e8ea4d1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/yunjin-awakened.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-walk-yunjin-awakened.png",
+      "size": 1754244,
+      "sha256": "54406fc5fa1dc53d9ca0c8cbdc4b323ec950fe26c4ef0f9cf766bdeb0cb0d9db",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-walk-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-walk-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-walk-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-walk-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-walk-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-walk-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-idle-yunjin-awakened.png",
+      "size": 1111732,
+      "sha256": "51c388f2e14ff6834206e3eb2428906dbc746305d40037d171c0c6a1928a7353",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-idle-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-idle-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-idle-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-idle-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-idle-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-idle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-jump-yunjin-awakened.png",
+      "size": 1210634,
+      "sha256": "83b3969827ba90875fcd0a3ab8e32f8b7540deecca093686b74479020ff4f562",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-jump-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-jump-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-jump-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-jump-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-jump-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-jump-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-run-yunjin-awakened.png",
+      "size": 1724426,
+      "sha256": "3e42b76d17a4d6088aef672b0860c7050624c31415d85bdfbbc7737ccda3effa",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-run-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-run-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-run-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-run-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-run-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-run-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-ladder-yunjin-awakened.png",
+      "size": 655293,
+      "sha256": "7f76dc7be26683ac1331c9dda296f3f25814b8a5596e61e0f11384b31bccf290",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-climb-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-climb-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-climb-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-climb-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-climb-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-climb-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stairs-yunjin-awakened.png",
+      "size": 1994004,
+      "sha256": "11b2a6a0140a48fc93e9a7a88cdf0f470d09b97ae11d41f534fb7ed866eb0cbb",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-stairs-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-stairs-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-stairs-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-stairs-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-stairs-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-stairs-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-drop-yunjin-awakened.png",
+      "size": 2150290,
+      "sha256": "a9bfcaa08030ea853a4ff26235c1b9d8144bc6c2967e5d5b0e301e70d72a6d63",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-drop-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-drop-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-drop-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-drop-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-drop-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-drop-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sneak-yunjin-awakened.png",
+      "size": 1852644,
+      "sha256": "68d1e732dc27995f9e33bf49935dfe2b76d9aed7551515ef1705156d81e46e96",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-sneak-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-sneak-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-sneak-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-sneak-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-sneak-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-sneak-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hurt-yunjin-awakened.png",
+      "size": 2120962,
+      "sha256": "402135efb87c34babbc8f5a55acaf97d24505efad142362fd81356f709862613",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-hurt-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hurt-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hurt-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hurt-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hurt-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hurt-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-scared-yunjin-awakened.png",
+      "size": 2162552,
+      "sha256": "2c776828e4da0558b3ca332d84efe760af4dc136ff9e40b6663d0f0aafc04717",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-scared-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-scared-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-scared-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-scared-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-scared-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-scared-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-act-yunjin-awakened.png",
+      "size": 2013962,
+      "sha256": "13e8370b57cdf2f3d8543d875801bc3ab728a46ff120ac37054e65d42ad90ab5",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-act-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-act-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-act-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-act-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-act-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-act-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-turn-yunjin-awakened.png",
+      "size": 2078006,
+      "sha256": "2a9928656a5ff4cdbb054a923b750510a23611205ef224e18b62c4dcf039744c",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-turn-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-turn-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-turn-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-turn-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-turn-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-turn-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-startle-yunjin-awakened.png",
+      "size": 2141058,
+      "sha256": "6e3165ab35df871fbaec556e664c7e14dfde309fc31bfe0eda08de179327f777",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-startle-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-startle-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-startle-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-startle-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-startle-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-startle-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-phone-yunjin-awakened.png",
+      "size": 1979924,
+      "sha256": "43ff490ab269ec604c1bdaa819c4fd137bd4efd0faa8c42f0fd6ac20c250a952",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-phone-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-phone-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-phone-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-phone-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-phone-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-phone-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-hide-yunjin-awakened.png",
+      "size": 1896775,
+      "sha256": "34f58597f9e7c9acbc8de7e498837c85dcb3075265e17da30e979c551c6f7868",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/yunjin-awakened-hide-0.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hide-1.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hide-2.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hide-3.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hide-4.webp",
+        "assets/femc/equinox/art/walk/yunjin-awakened-hide-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-fx-wind-chaewon.png",
+      "size": 741249,
+      "sha256": "70081114f05e9f593155699cd60e6e99d414ea07ea4b4fdfcb92ba4df5d40516",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/wind-chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-lvup-chaewon.png",
+      "size": 2185340,
+      "sha256": "c6c0c941c47025c49e66c0809a10fdd3701839bb813a9bf0314709122c24e263",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/levelup",
+      "outputs": [
+        "assets/femc/equinox/art/levelup/chaewon.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-reflection-chaewon.png",
+      "size": 2247477,
+      "sha256": "62a6ab7798d42f55837081911fdd64b5a493155786cced5a7a42a3ae1dad708a",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-reflection-chaewon-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-chaewon-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-chaewon-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-chaewon-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-chaewon-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-chaewon-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-returned-chaewon.png",
+      "size": 2520330,
+      "sha256": "c67fc3e0a98367c3e73010a8c20bcc497f2cbe71c51cb7541ab2c38b77623134",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-returned-chaewon-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-chaewon-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-chaewon-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-chaewon-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-chaewon-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-chaewon-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-lantern-chaewon.png",
+      "size": 1262018,
+      "sha256": "77f6184e4fa97d7cb84d1eca1d9b6c84ebf6be631584b2f23cfeccbcf44b1703",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/chaewon-lantern.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-wall-chaewon.png",
+      "size": 1070441,
+      "sha256": "865d866bde8ca15d563b4654ed25920dbc2c550ab0e1b0b73eefc6f69fb0edda",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/chaewon-wall.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-chaewon-surprised.png",
+      "size": 2343278,
+      "sha256": "8a3d8e369bd9cdf6acfa8b3c0ce27fbbf23ce2eddf856587e02d5a9ca4fab0cc",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/chaewon-surprised.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-chaewon-flustered.png",
+      "size": 2509255,
+      "sha256": "2690f73209d6674e1d8982d77296b35c680a15ef9c055a9b3ceccf256e0191ca",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/chaewon-flustered.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-chaewon-angry.png",
+      "size": 2424251,
+      "sha256": "d5b645ece8134057de32a3cef6c4bd98265dd9971934079864c00e62341d12d2",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/chaewon-angry.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stickers-chaewon.png",
+      "size": 1692063,
+      "sha256": "faab39c1c9769c7e6cdd611b0a805f408a1781673816d7f57dc3f55505555c10",
+      "status": "cut",
+      "destination": "assets/femc/game/art/stickers",
+      "outputs": [
+        "assets/femc/game/art/stickers/eqchaewon-1.webp",
+        "assets/femc/game/art/stickers/eqchaewon-2.webp",
+        "assets/femc/game/art/stickers/eqchaewon-3.webp",
+        "assets/femc/game/art/stickers/eqchaewon-4.webp",
+        "assets/femc/game/art/stickers/eqchaewon-5.webp",
+        "assets/femc/game/art/stickers/eqchaewon-6.webp",
+        "assets/femc/game/art/stickers/eqchaewon-7.webp",
+        "assets/femc/game/art/stickers/eqchaewon-8.webp",
+        "assets/femc/game/art/stickers/eqchaewon-9.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-fx-elec-sakura.png",
+      "size": 1847798,
+      "sha256": "451b39a1d1c7861751a0febf06b6efbc31d2b314270b112c209ee0d50afd50a4",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/elec-sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-lvup-sakura.png",
+      "size": 1907442,
+      "sha256": "bafdc195f9f96c9b91c09976dfad8d6f600ca3789856bb7402183b3cd0ff2b3d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/levelup",
+      "outputs": [
+        "assets/femc/equinox/art/levelup/sakura.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-reflection-sakura.png",
+      "size": 2729680,
+      "sha256": "33ddde4c68a52684b6c822243e9587e07ca8281dd8192125f340e8d72e845c12",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-reflection-sakura-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-sakura-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-sakura-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-sakura-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-sakura-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-sakura-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-returned-sakura.png",
+      "size": 2503586,
+      "sha256": "e3a7593427aa1e6a933e134ccda3e4cd1fdf7fcdd1243bf9aa7fb4f3e05f96fb",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-returned-sakura-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-sakura-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-sakura-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-sakura-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-sakura-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-sakura-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-lantern-sakura.png",
+      "size": 1256428,
+      "sha256": "393b0846da575d470a552df8d6c6ba79bcffa740eb6bd4a5bf9f75f5e5e5bfdf",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/sakura-lantern.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-wall-sakura.png",
+      "size": 991038,
+      "sha256": "9d65978c4d5fcb6db4e1c265428f893d75553d2ca3a60ba2eb47aff002d68921",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/sakura-wall.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-sakura-surprised.png",
+      "size": 2327149,
+      "sha256": "4e375ac068e77dac0e402fd19743b71a4b875d605723c6c4e1f3db3f1e84eb5d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/sakura-surprised.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-sakura-flustered.png",
+      "size": 2153360,
+      "sha256": "87159d8445f5f065b0b145b72bfe96e8bb800cf964145056966818e9771f188f",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/sakura-flustered.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-sakura-angry.png",
+      "size": 2335052,
+      "sha256": "8681f03494ba64401c0b31d9125fa3c6ef24d9d3b4da88c06f3da76045f616b9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/sakura-angry.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stickers-sakura.png",
+      "size": 1921410,
+      "sha256": "651ac145a6f65d8aab8b9e97022b70b536aa3c16bc43a69878b0d7f780877898",
+      "status": "cut",
+      "destination": "assets/femc/game/art/stickers",
+      "outputs": [
+        "assets/femc/game/art/stickers/eqsakura-1.webp",
+        "assets/femc/game/art/stickers/eqsakura-2.webp",
+        "assets/femc/game/art/stickers/eqsakura-3.webp",
+        "assets/femc/game/art/stickers/eqsakura-4.webp",
+        "assets/femc/game/art/stickers/eqsakura-5.webp",
+        "assets/femc/game/art/stickers/eqsakura-6.webp",
+        "assets/femc/game/art/stickers/eqsakura-7.webp",
+        "assets/femc/game/art/stickers/eqsakura-8.webp",
+        "assets/femc/game/art/stickers/eqsakura-9.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-fx-ice-kazuha.png",
+      "size": 1668214,
+      "sha256": "085a7bbe22b6eea091b1468a38eae0cfc623ba7af801ec0f583f542aeea6e725",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/ice-kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/equinox ui:assets/eq-lvup-kazuha.png",
+      "size": 2258399,
+      "sha256": "e21892866cf9c9acac23c7d06aec535ce4eb48e5ce57756fff4dedc63a1397d0",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/levelup",
+      "outputs": [
+        "assets/femc/equinox/art/levelup/kazuha.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-reflection-kazuha.png",
+      "size": 2957643,
+      "sha256": "695d5706c7b9d93bed4392bb93aff0157dbfa4a811525486bffe130846feb09a",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-reflection-kazuha-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-kazuha-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-kazuha-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-kazuha-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-kazuha-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-kazuha-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-returned-kazuha.png",
+      "size": 2925868,
+      "sha256": "f11a30ae6f80a6ac973f379ee7eb8501a89bd2a5fc5157ba058b2a95f9dc82dd",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-returned-kazuha-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-kazuha-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-kazuha-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-kazuha-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-kazuha-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-kazuha-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-lantern-kazuha.png",
+      "size": 1236620,
+      "sha256": "f3a4dafdd492ba29738cb7ddb8c4e06e23053b6fce4d94fedd97750cd3177284",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/kazuha-lantern.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-wall-kazuha.png",
+      "size": 1079485,
+      "sha256": "118351c9b345157b269906f2a9af9119d0569c3a2663938e58574a224a324025",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/kazuha-wall.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-kazuha-surprised.png",
+      "size": 2046715,
+      "sha256": "0dd02a57a0d7884615fbceb0ce3a0bb47c376f0f633fed2504d0a808bbd1ff60",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/kazuha-surprised.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-kazuha-flustered.png",
+      "size": 1986406,
+      "sha256": "7639d36f436bc2c2232eeed7e0a72ba477603f231936cc0290748feace0cde7e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/kazuha-flustered.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-kazuha-angry.png",
+      "size": 1919341,
+      "sha256": "c18663383331366d46f547817e6436a10f47178ebb09e476e98ba25fb87874eb",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/kazuha-angry.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stickers-kazuha.png",
+      "size": 2033067,
+      "sha256": "1828815d0d645adae1286a6ae9ef9faa939a65774e3e50e2969dcafad4c425f7",
+      "status": "cut",
+      "destination": "assets/femc/game/art/stickers",
+      "outputs": [
+        "assets/femc/game/art/stickers/eqkazuha-1.webp",
+        "assets/femc/game/art/stickers/eqkazuha-2.webp",
+        "assets/femc/game/art/stickers/eqkazuha-3.webp",
+        "assets/femc/game/art/stickers/eqkazuha-4.webp",
+        "assets/femc/game/art/stickers/eqkazuha-5.webp",
+        "assets/femc/game/art/stickers/eqkazuha-6.webp",
+        "assets/femc/game/art/stickers/eqkazuha-7.webp",
+        "assets/femc/game/art/stickers/eqkazuha-8.webp",
+        "assets/femc/game/art/stickers/eqkazuha-9.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-fx-light-eunchae.png",
+      "size": 528474,
+      "sha256": "bb32d8f57a9306a0d23941e798a160158de8e5df8282ac1146c4ea761804c195",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/light-eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-lvup-eunchae.png",
+      "size": 2255540,
+      "sha256": "4e8aa850534f67eebef9b39f47c210372052686d2c05319fc0d5621a87d79df4",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/levelup",
+      "outputs": [
+        "assets/femc/equinox/art/levelup/eunchae.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-reflection-eunchae.png",
+      "size": 2169852,
+      "sha256": "14395d936e3c522e4e52b8c06aef921326b9c1ab80fb193bcb55f8d31f7bcef1",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-reflection-eunchae-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-eunchae-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-eunchae-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-eunchae-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-eunchae-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-reflection-eunchae-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-returned-eunchae.png",
+      "size": 2638878,
+      "sha256": "9c42642d763bc07cb7c9df1ad73c28c16853e08ce1f87eb7160c64f2e0d3a712",
+      "status": "cut",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-returned-eunchae-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-eunchae-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-eunchae-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-eunchae-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-eunchae-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-returned-eunchae-pose-5.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-lantern-eunchae.png",
+      "size": 1374945,
+      "sha256": "7e1d05537577427c844779c5883fd315e5c1fb5f56bbb33151f87da0506bdf4e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/eunchae-lantern.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-sit-wall-eunchae.png",
+      "size": 1248077,
+      "sha256": "661c8b35ca6170eed806d402a485c1647c2a4e54cf606697b0e85e10ccf25839",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/saferoom/sit",
+      "outputs": [
+        "assets/femc/equinox/art/saferoom/sit/eunchae-wall.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-eunchae-surprised.png",
+      "size": 2708814,
+      "sha256": "ce72fed527475780af877121e02c91c85f3326fa1ee7178152bd4a708c653a21",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/eunchae-surprised.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-eunchae-flustered.png",
+      "size": 2533645,
+      "sha256": "51f3d5d43bcab4d6f1f0b232d1f92de44623397d3a5a3670ef91ce6834eceab1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/eunchae-flustered.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-cutin-eunchae-angry.png",
+      "size": 2861587,
+      "sha256": "2804401134af3fb24df37c55e8083c2f6692b2782b5b3662f88ba73d6fd78e0a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/cutins",
+      "outputs": [
+        "assets/femc/equinox/art/cutins/eunchae-angry.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-stickers-eunchae.png",
+      "size": 2368552,
+      "sha256": "2b6e6814012f83ca814b82ddef2fce1c9535f6806e2e20426a8a458a83258700",
+      "status": "cut",
+      "destination": "assets/femc/game/art/stickers",
+      "outputs": [
+        "assets/femc/game/art/stickers/eqeunchae-1.webp",
+        "assets/femc/game/art/stickers/eqeunchae-2.webp",
+        "assets/femc/game/art/stickers/eqeunchae-3.webp",
+        "assets/femc/game/art/stickers/eqeunchae-4.webp",
+        "assets/femc/game/art/stickers/eqeunchae-5.webp",
+        "assets/femc/game/art/stickers/eqeunchae-6.webp",
+        "assets/femc/game/art/stickers/eqeunchae-7.webp",
+        "assets/femc/game/art/stickers/eqeunchae-8.webp",
+        "assets/femc/game/art/stickers/eqeunchae-9.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-six-sky.png",
+      "size": 2031035,
+      "sha256": "1710b1799b9f7a7757037746f72eab4f6ab4edffa064059bf5543ea96dabe431",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/six",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/six/bg.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-six-team.png",
+      "size": 2661335,
+      "sha256": "9f9509c56498b3c409ed45b4dddf100c85abacee025ef3d90b440b72392a14b9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/six",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/six/team.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-six-title.png",
+      "size": 880253,
+      "sha256": "5831602fc8983a32640f15a914684dc1a94e38db3d22997babf44bb4b89806c8",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/six",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/six/title.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-six-strikesheet.png",
+      "size": 825386,
+      "sha256": "92bd7753b93f6ba257d9de6e3e4daebe7e1eee7e79a625cae5e1153380769378",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/strike",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/strike/six-0.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/six-1.webp",
+        "assets/femc/equinox/battle/art/revamp/strike/six-2.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-finish-cut-six.png",
+      "size": 3179274,
+      "sha256": "c1c18f7630a2639c938fdcea87b58a6a204431e22759a52812b34b23b1fd0e54",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/six.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 248,
+      "source": "Femc Mode Images/Equinox/eq-six-entrance.png",
+      "size": 2731319,
+      "sha256": "32ba37f8be87c5b823d1c69670c76e33f106d6e7128449a6dff79918aa0e8c62",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/six.webp"
+      ],
+      "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
     }
   ],
   "batch1Validation": {
