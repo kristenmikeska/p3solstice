@@ -1109,6 +1109,12 @@
           { s: 'yunjin', f: 'neutral', t: "Send it to all of us. Then go put it in the books. Every one. On the last page." },
           { s: 'eunchae', f: 'neutral', t: "Solar's is full. Solar's last page is me." },
           { s: 'yunjin', f: 'happy', t: "...Then she gets two last pages. Get the glue, maknae." },
+          // Act VI tell (Dec 16 2026): no gap among the five and nobody kept: eqx-lsf-five (read by the 3/5 gate) and two beats.
+          { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae', 'eqx-kept-yunjin'], max: 0 }, then: [
+            { flag: 'eqx-lsf-five' },
+            { n: "Chaewon counted once more, under her breath, the way she did when she didn't trust a number. Six. She looked down at her own hand as if it had done it without asking her." },
+            { s: 'yunjin', f: 'happy', t: "See you in spring." }
+          ], else: [] },
           { flag: 'eqx-lsf-together' }
         ] }
       ] },

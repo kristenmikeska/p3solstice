@@ -39,6 +39,16 @@
     'parents-strangers', 'jihoon', 'cherry', 'hateclub', 'parents-hoax', 'chaewon', 'sakura', 'kazuha', 'eunchae', 'unknown'];
   const STRANDS = STRAND_IDS.map(id => `eqx-strand-${id}`);
   window.FEMC_EQX_STRANDS = STRAND_IDS.slice(); // the Thread meter (equinox/thread.js) draws this same list and rule
+  // Act VI tell (Dec 16 2026; EQUINOX-TECH.md "Act VI groundwork"): the five, "eligible so far" (the 12/21 answer, nobody dead,
+  // nobody asked, none of the five kept, all five asks answered 'choose'), and the 3/5 gate on top of it (all five at rank 10,
+  // the group beat played whole: eqx-lsf-five). FEMC_EQX_SPRING.eligible(then, else) builds the nested condition for any file
+  // that loads after this one (links/*.js); `gate` is read below in eqx-0305.
+  const FIVE = ['chaewon', 'sakura', 'kazuha', 'eunchae', 'yunjin'];
+  const ELIGIBLE = [{ ifChoice: { red: 'equinox' } }, { ifCount: { of: DEAD, max: 0 } }, { ifCount: { of: ASKED, max: 0 } },
+    { ifCount: { of: FIVE.map(id => `eqx-kept-${id}`), max: 0 } }, ...FIVE.map(id => ({ ifChoice: { [`asks.${id}`]: 'choose' } }))];
+  const SPRING_GATE = [...FIVE.map(id => ({ ifRank: { [id]: 10 } })), { ifCount: { of: FIVE.map(id => `eqx-kept-${id}`), max: 0 } },
+    ...FIVE.map(id => ({ ifChoice: { [`asks.${id}`]: 'choose' } })), { ifFlag: 'eqx-lsf-five' }];
+  window.FEMC_EQX_SPRING = { eligible: (then, els) => all(ELIGIBLE, then, els), gate: (then, els) => all(SPRING_GATE, then, els) };
 
   const strands = () => STRAND_IDS.map(id => ({ ifRank: { [id]: 7 }, then: [{ flag: `eqx-strand-${id}` }], else: [] }));
   // Names the three new Personas answer to (as story-act4.js; change both together).
@@ -1024,6 +1034,7 @@
     ] },
     { n: "Everyone. Every person left in the house, and the guesthouse, and the girls, and the parents, at three tables pushed end to end down the dining room and out through the lounge door, mismatched chairs, the stools from the kitchen, Koromaru underneath on everyone's feet." },
     ...chairs({}),
+    all(ELIGIBLE, [{ n: "At the girls' end of the table there were six cups, not five. Chaewon slid one across in front of Solar without looking up, and went on talking." }]), // Act VI tell
     { n: "It was loud. It was the loudest the dorm had ever been. People talked over each other in three languages and nobody minded. Mr. Kim made a speech that no one could hear. Hyein laughed so hard at something Haechan said that juice came out of her nose and she had to leave the room." },
     { n: "Solar sat in the middle of it and looked down the long table at all of them. At the faces lit by the cheap overhead light. At who was there, and who wasn't." }, // Dec 12 2026 (review)
     { n: "It came up in her like a tide. It always had. Since she was small, in three lives. The thing that knew exactly who each of them needed her to be, and how to be it, and how easy it would be, how easy, to just say the word." },
@@ -1139,6 +1150,8 @@
     { ifChoice: { red: 'equinox' }, then: [
       all([{ ifCount: { of: DEAD, max: 0 } }, { ifCount: { of: ASKED, max: 0 } }, { ifRank: { unknown: 10 } }, { ifCount: { of: STRANDS, min: 14 } }], [{ flag: 'eqx-end-equinox' }])
     ] },
+    // Act VI tell (the gate): only when the true check above passed.
+    { ifFlag: 'eqx-end-equinox', then: [all(SPRING_GATE, [{ flag: 'eqx-spring-open' }])] },
     { place: 'Gekkoukan High · Courtyard', time: 'The Red Hour', bg: 'eqx-courtyard-well-night', music: 'darkhour' },
     { dark: true },
     { n: "The last red hour came at midnight on Saturday, the way all of them had, and they were already standing round the well when it did." },

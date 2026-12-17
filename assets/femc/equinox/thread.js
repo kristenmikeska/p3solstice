@@ -33,6 +33,13 @@
     });
   }
   const countOf = list => list.filter(x => x.full).length;
+  // Act VI tell (Dec 16 2026): when all five of these are at rank 10, none lost and none kept (eqx-kept-<id>), their five
+  // strands are drawn as one thicker braided strand. The count and the tooltip don't change.
+  const FIVE = ['chaewon', 'sakura', 'kazuha', 'eunchae', 'yunjin'];
+  function braided(list) {
+    let f = {}; try { f = (G().S && G().S.flags) || {}; } catch (e) { return false; }
+    return FIVE.every(id => { const x = list.find(y => y.id === id); return x && x.rank >= 10 && !x.dead; }) && !FIVE.some(id => f[`eqx-kept-${id}`]);
+  }
 
   // One strand: a sine round the rope's centre line; the rope's radius grows with the strands it holds.
   function path(W, cy, amp, k, ph) {
@@ -50,11 +57,13 @@
       const a = amp * 0.5 + 3 + (i % 5) * 1.1, ph = i * 2.39;
       s += `<path class="fib" style="--o:${(0.12 + 0.5 * x.rank / ROPE_AT).toFixed(2)}" d="${path(W, cy, a, k * 0.7, ph)}"/>`;
     });
+    const br = braided(list), drawn = br ? full.filter(x => !FIVE.includes(x.id)) : full;
     // lost strands first, so the living ones lie over them
-    [...full.filter(x => x.dead), ...full.filter(x => !x.dead)].forEach((x, i) => {
+    [...drawn.filter(x => x.dead), ...drawn.filter(x => !x.dead)].forEach((x, i) => {
       const ph = (i / Math.max(n, 1)) * Math.PI * 2;
       s += `<path class="st${x.dead ? ' lost' : ''}${opts.fresh && opts.fresh.includes(x.id) ? ' new' : ''}" d="${path(W, cy, amp, k, ph)}"/>`;
     });
+    if (br) [0, 1.2].forEach(o => { s += `<path class="st braid${opts.fresh && FIVE.some(id => opts.fresh.includes(id)) ? ' new' : ''}" style="stroke-width:${o ? 1.4 : 3.4}px" d="${path(W, cy, amp * 0.8, k, 0.9 + o)}"/>`; });
     return s + '</svg>';
   }
   function meter(cls, opts = {}) {

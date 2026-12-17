@@ -1130,6 +1130,12 @@
           { n: "Solar watched from the offering hall's steps with her hands round her knees. At the end of the row, beside the last stone, there was a little room left, a stone's width of black earth and a maple a hand high. Kazuha, on the last count, turned her head and looked at it, and then at Solar, and then away, smiling, and didn't say anything at all." },
           { s: 'kazuha', f: 'neutral', t: "...Not yet. But we'll leave room. We always leave room." },
           { n: "When it was too dark to see their feet they stopped, and stood on their stones breathing, five girls or fewer and a cat, and the priest's lamp came on in the house behind the hall, and somebody's phone buzzed in a pocket, and nobody took it out." },
+          // Act VI tell (Dec 16 2026): no gap among the five and nobody kept: eqx-lsf-five (read by the 3/5 gate) and two beats.
+          { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae', 'eqx-kept-yunjin'], max: 0 }, then: [
+            { flag: 'eqx-lsf-five' },
+            { n: "Chaewon counted once more, under her breath, the way she did when she didn't trust a number. Six. She looked down at her own hand as if it had done it without asking her." },
+            { s: 'yunjin', f: 'happy', t: "See you in spring." }
+          ], else: [] },
           { cg: null },
           { flag: 'eqx-lsf-together' }
         ] }

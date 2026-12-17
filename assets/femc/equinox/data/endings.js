@@ -242,7 +242,17 @@
     { ifFlag: 'xmas-shinjiro', then: [{ n: "And on the first night of spring, in a dorm kitchen by the sea, a pot on a low flame, and a bowl laid for her." }] },
     { n: "She couldn't stay anywhere for good. She never had to. She'd lost the light that let her shine so bright nobody could look at her." },
     { n: "On the last page, everybody did. All of them, at once, in every world, looking. And she let them." },
-    card('sun and moon')
+    card('sun and moon'),
+    // Act VI tell / the handoff (Dec 16 2026; EQUINOX-TECH.md "Act VI groundwork"): on a save the 3/5 gate opened, three lines
+    // follow the card, then eqx-s6-begun (the calendar's extension: END() moves to its own last night) and { end: null }
+    // (the run is no longer ending), so the game sleeps on instead of the end screen. Every other save: the card ends it.
+    { ifFlag: 'eqx-spring-open', then: [
+      { n: "The card stayed up a long time. Long enough to notice the light on it hadn't changed." },
+      { n: "She woke a fourth time." },
+      { n: "In a room at the end of a second-floor hall, with the curtains open, and the sun exactly where it had been." },
+      { flag: 'eqx-s6-begun' },
+      { end: null }
+    ] }
   ];
 
   // ── Bad · it's only me ──
@@ -272,6 +282,10 @@
     { n: "The latch." },
     card("it's only me")
   ];
+
+  // For data/endings-act6.js (Act VI's endings, built from these): the card, the roll and the "sun and moon" lines.
+  // (`equinox` without its last line, the handoff.)
+  window.FEMC_EQX_ENDINGS = { card, roll, equinox: equinox.slice(0, -1) };
 
   (window.FEMC_GAME_EVENTS ||= []).push(
     { id: 'eqx-ending', date: '3/6', slot: 'late', title: 'the last minutes', place: 'The Well · The Bottom', time: 'The Red Hour',

@@ -323,6 +323,26 @@ window.FEMC_GAME_FLAGS = {
     'umb.jihoon.last', 'umb.jihoon.v', 'umb.jihoon.walks', 'umb.jihoon.close', 'umb.hanni.last', 'umb.hanni.v', 'umb.hanni.walks',
     'umb.hyein.last', 'umb.hyein.v', 'umb.hyein.walks', 'umb.yunjin.last', 'umb.yunjin.v', 'umb.yunjin.walks'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
-  endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
-    : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
+  // Act VI (Dec 16 2026; EQUINOX-TECH.md "Act VI groundwork"): the act's flags. Gate and engine, endings, party, deaths,
+  // walks and story markers; the per-scene `eqx-s6-b-*` colour flags are cosmetic and aren't listed one by one.
+  act6: ['eqx-lsf-five', 'eqx-spring-open', 'eqx-s6-begun',
+    'eqx-end-turning', 'eqx-end-held', 'eqx-s6-refused',
+    'joined-chaewon', 'joined-sakura', 'joined-kazuha', 'joined-eunchae', 'eqx-s6-awakened', 'eqx-s6-sixstrands', 'eqx-s6-moon',
+    'dead.mitsuru', 'eqx-s6-mitsuru-woke', 'eqx-s6-mitsuru-seen', 'eqx-s6-mitsuru-with', 'eqx-s6-mitsuru-visit',
+    'eqx-s6-walks-open', 'eqx-bari-hata', 'eqx-bari-tanabe', 'eqx-bari-nozomi', 'eqx-bari-ishida', 'eqx-bari-kubo', 'eqx-bari-sakai',
+    'eqx-bari-edogawa', 'eqx-bari-ueda', 'eqx-bari-kanda', 'eqx-bari-bunkichi', 'eqx-s6-apron-down',
+    'eqx-s6-day1', 'eqx-s6-over', 'eqx-s6-theo-tea', 'eqx-s6-fortune-read', 'eqx-s6-seam', 'eqx-s6-climbed', 'eqx-s6-stilled-seen',
+    'eqx-s6-apron', 'eqx-s6-remember', 'eqx-s6-hc-watching', 'eqx-s6-briefed', 'eqx-s6-nightside', 'eqx-s6-mutatsu',
+    'eqx-s6-sakura-bday', 'eqx-s6-hc-remembers', 'eqx-s6-first-dark', 'eqx-s6-equinox-day', 'eqx-s6-garden', 'eqx-s6-gardener',
+    'eqx-s6-hall', 'eqx-s6-doors-seen', 'eqx-s6-solars-broken', 'eqx-s6-theo-gone', 'eqx-s6-clerk', 'eqx-s6-gold-ends',
+    'eqx-s6-named', 'eqx-s6-third-rope', 'eqx-s6-packed', 'eqx-s6-turned', 'eqx-s6-solar-first'],
+  // Act VI: the endings past "sun and moon" are tested first (eqx-end-equinox stays set on those saves).
+  endingName: f => f['eqx-end-turning'] ? 'the turning' : f['eqx-end-held'] ? 'the first night of spring'
+    : f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
+    : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again',
+  // The end screen's kicker (game/ui.js endScreen) for Act VI's two endings; null = the engine's own line. [INVENTED — confirm]
+  endKicker: f => f['eqx-end-turning'] ? 'the last minutes of the longest day' : f['eqx-end-held'] ? 'a noon that didn’t end' : null,
+  // Endings seen: a small loose knot beside 'sun and moon' until one of Act VI's endings is in the list (ui.js endScreen).
+  endingMark: (name, seen) => name === 'sun and moon' && !(seen || []).some(n => n === 'the turning' || n === 'the first night of spring')
+    ? ' <svg class="g-knot" viewBox="0 0 16 10" width="16" height="10" aria-hidden="true" style="vertical-align:middle;opacity:.7"><path d="M1 7c3 0 4-5 7-5s3 4 1 5-3-2-1-4 5-1 7 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>' : ''
 };

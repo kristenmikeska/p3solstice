@@ -1299,6 +1299,8 @@
       { s: 'kim-mom', f: 'neutral', t: "Still four." },
       { s: 'kim-dad', f: 'neutral', t: "Still four. I counted too. I count it every time she does. She doesn't know." },
       { s: 'kim-mom', f: 'neutral', t: "I know." },
+      // Act VI tell (Dec 16 2026): eligible-so-far saves only (story-act5.js FEMC_EQX_SPRING, loaded before this file).
+      ...(window.FEMC_EQX_SPRING ? [window.FEMC_EQX_SPRING.eligible([{ s: 'kim-mom', f: 'neutral', t: "It's still tied. I think it's waiting for spring." }])] : []),
       { n: "Her mother put her finger, very lightly, on the third knot. Her own. Not untying it: just touching it, the way you'd touch a sleeping animal to see if it was warm." },
       { s: 'kim-mom', f: 'neutral', t: "*A long journey. A safe return.* That's what mine said. I read it out at New Year, in front of everybody, and laughed. Too loud. Mrs. Lee from Incheon looked at me." },
       { s: 'kim-mom', f: 'neutral', t: "It doesn't say whose. I've been reading it for two months. A long journey, a safe return. It never once says whose." },

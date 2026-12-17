@@ -71,15 +71,47 @@ window.FemcGame = (() => {
   function calBase() {
     const c = D.cal;
     if (CALC && CALC.c === c) return CALC;
-    const [m, d] = String(c.start || '4/6').split('/').map(Number), y = c.year || 2009;
-    return (CALC = { c, y, m, start: new Date(y, m - 1, d) });
+    const [m, d] = String(c.start || '4/6').split('/').map(Number), y = c.year || 2009, start = new Date(y, m - 1, d);
+    // y1: the first day of the calendar's second year (day 365 or 366): past it, a date needs its year to be told apart.
+    return (CALC = { c, y, m, start, y1: Math.round((new Date(y + 1, m - 1, d) - start) / 86400000), memo: new Map(), ext: null });
   }
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const dayOf = md => { const [m, d] = String(md).split('/').map(Number), B = calBase(); return Math.round((new Date(m >= B.m ? B.y : B.y + 1, m - 1, d) - B.start) / 86400000); };
+  /* Year-aware dates (Dec 16 2026, Equinox Act VI groundwork; EQUINOX-TECH.md "Act VI groundwork"). A date string may carry its
+     year: 'M/D/YYYY' is that exact day; a bare 'M/D' keeps the old rule (a month at or after the start month is in the first
+     year, an earlier one in the next), so every existing date means what it always did. dayOf is memoised per calendar.
+     keyOf(d): the key a dated table uses for day d ('M/D' inside the first twelve months, 'M/D/YYYY' after). onDay(s, d): the
+     date string s is day d (dated events, ops and rank dates match through it, never by comparing strings with mdOf).
+     keyed(tbl, d): a by-date table's entry for day d ('M/D/YYYY' first, then a bare 'M/D' only inside the first year).
+     mdOf(d) stays 'M/D' for display. */
+  const dayOf = md => {
+    const B = calBase(), k = String(md), hit = B.memo.get(k);
+    if (hit !== undefined) return hit;
+    const [m, d, y] = k.split('/').map(Number);
+    const yr = y ? (y < 100 ? 2000 + y : y) : (m >= B.m ? B.y : B.y + 1);
+    const v = Math.round((new Date(yr, m - 1, d) - B.start) / 86400000);
+    B.memo.set(k, v);
+    return v;
+  };
   const dateOf = d => { const t = calBase().start; return new Date(t.getFullYear(), t.getMonth(), t.getDate() + d); };
   const mdOf = d => { const t = dateOf(d); return `${t.getMonth() + 1}/${t.getDate()}`; };
-  const END = () => dayOf(D.cal.end);
+  const ymdOf = d => { const t = dateOf(d); return `${t.getMonth() + 1}/${t.getDate()}/${t.getFullYear()}`; };
+  const keyOf = d => (d < calBase().y1 ? mdOf(d) : ymdOf(d));
+  const onDay = (s, d) => s != null && s !== '' && dayOf(s) === d;
+  const keyed = (tbl, d) => { if (!tbl) return undefined; const v = tbl[ymdOf(d)]; return v !== undefined ? v : d < calBase().y1 ? tbl[mdOf(d)] : undefined; };
+  /* The calendar's extension (Equinox Act VI: calendar.js `extension`, inert unless S.flags[extension.flag] is set). extCal():
+     the extension when it's on. calOf(k): the calendar's field k with the extension's added (arrays appended, tables merged),
+     cached per calendar while it's on; without the extension it is D.cal[k] itself. END(): the extension's `end` when it's on,
+     else the calendar's. Solstice and the epilogue worlds have no extension, so all of this is the old behaviour there. */
+  const extCal = () => { const x = D.cal && D.cal.extension; return x && x.flag && S && S.flags && S.flags[x.flag] ? x : null; };
+  function calOf(k) {
+    const x = extCal();
+    if (!x || x[k] == null) return D.cal[k];
+    const B = calBase(), m = B.ext || (B.ext = {});
+    if (!(k in m)) { const base = D.cal[k]; m[k] = Array.isArray(x[k]) ? [...(base || []), ...x[k]] : { ...(base || {}), ...x[k] }; }
+    return m[k];
+  }
+  const END = () => { const x = extCal(); return dayOf(x && x.end ? x.end : D.cal.end); };
   const inRange = (d, from, to) => d >= dayOf(from) && d <= dayOf(to);
   function seeded(n) { let x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); }
   /* Weather (calendar.js weather, weatherLevels, climate, spells, persist). Each day has a kind (clear, cloudy, rain, storm,
@@ -87,17 +119,20 @@ window.FemcGame = (() => {
      storm, light, heavy). Fixed dates win; every other day rolls from its month's chances (or a spell's: the rainy season,
      typhoon season) with a seed, and a grey or wet day sometimes carries on into the next, so weather comes in spells and
      never changes for a day once the calendar is set. The whole year is worked out once (WX) and kept. */
-  let WX = null, WXC = null; // the worked-out weather and the calendar it was worked out for (an epilogue world has its own)
+  let WX = null, WXC = null, WXE = null; // the worked-out weather, the calendar it was worked out for (an epilogue world has its own), and the extension it had
   function wxYear() {
-    if (WX && WXC === D.cal) return WX;
-    WXC = D.cal;
-    const C = D.cal, out = [], days = dayOf(C.end) + 8;
+    const xc = extCal();
+    if (WX && WXC === D.cal && WXE === xc) return WX;
+    WXC = D.cal; WXE = xc;
+    // Fixed days are read by keyed() (Dec 16 2026: a 'M/D' key never answers for the same date a year later; an extension's
+    // 'M/D/YYYY' days join the table while it's on).
+    const C = D.cal, out = [], days = END() + 8, FIX = calOf('weather') || {}, LEV = calOf('weatherLevels') || {};
     const kindOk = (k, c) => !!(c[k] || (k === 'storm' && c.rain));
     for (let d = 0; d <= days; d++) {
-      const md = mdOf(d), m = dateOf(d).getMonth() + 1;
+      const m = dateOf(d).getMonth() + 1;
       const spell = (C.spells || []).find(sp => inRange(d, sp.from, sp.to));
       const c = { ...(C.climate[m] || {}), ...(spell || {}) };
-      let kind = C.weather[md];
+      let kind = keyed(FIX, d);
       if (!kind) {
         const prev = out[d - 1]?.kind;
         // A spell of weather: yesterday's grey or wet day carries on (a storm passes, leaving rain behind).
@@ -109,7 +144,7 @@ window.FemcGame = (() => {
         }
       }
       const lr = seeded(d + 77);
-      let level = (C.weatherLevels || {})[md];
+      let level = keyed(LEV, d);
       if (!level) level = kind === 'rain' ? (lr < (spell?.drizzle ?? C.drizzle ?? 0.4) ? 'drizzle' : 'rain')
         : kind === 'snow' ? (lr < (C.heavySnow ?? 0.35) ? 'heavy' : 'light')
         : kind === 'cloudy' ? ((C.fogMonths || []).includes(m) && lr < (C.fog ?? 0.2) ? 'fog' : 'overcast')
@@ -125,14 +160,14 @@ window.FemcGame = (() => {
     return { ...w, d, md: mdOf(d), name: (D.cal.levelNames || {})[w.level] || D.cal.weatherNames[w.kind] || w.kind, wet: w.kind === 'rain' || w.kind === 'storm' };
   }
   // The next n days' weather from d (the phone's forecast).
-  function forecast(n = 5, d = S?.day || 0) { const last = dayOf(D.cal.end); return Array.from({ length: n }, (_, i) => d + i).filter(x => x <= last).map(x => ({ ...wx(x), day: DAYS[dateOf(x).getDay()] })); }
+  function forecast(n = 5, d = S?.day || 0) { const last = END(); return Array.from({ length: n }, (_, i) => d + i).filter(x => x <= last).map(x => ({ ...wx(x), day: DAYS[dateOf(x).getDay()] })); }
   // Gates: a storm is rain too ({ weather: ['rain'] } plays on a storm day; ['storm'] only on one).
   const wxIn = (list, w) => !list || list.includes(w) || (w === 'storm' && list.includes('rain'));
   // A by-weather table's entry for today (activities' `weather`): a storm uses the rain one when it has none of its own.
   const wxPick = (o, w) => o?.[w] || (w === 'storm' ? o?.rain : null) || null;
   const wet = (d = S.day) => wxIn(['rain'], weather(d));
   function moon(d) {
-    const fulls = D.cal.fullMoons.map(dayOf).sort((a, b) => a - b);
+    const fulls = calOf('fullMoons').map(dayOf).sort((a, b) => a - b);
     const next = fulls.find(f => f >= d), prev = [...fulls].reverse().find(f => f <= d);
     if (next === d) return { phase: 0.5, full: true, name: 'Full Moon', days: 0 };
     // An epilogue calendar with no full moon on one side of the day (true's coda has none at all; Runners' only one): the real
@@ -150,8 +185,8 @@ window.FemcGame = (() => {
   }
   function dayInfo(d = S.day) {
     const t = dateOf(d), md = mdOf(d), dow = t.getDay();
-    const holiday = D.cal.holidays[md] || null;
-    const brk = D.cal.breaks.find(b => inRange(d, b.from, b.to)) || null;
+    const holiday = keyed(calOf('holidays'), d) || null;
+    const brk = calOf('breaks').find(b => inRange(d, b.from, b.to)) || null;
     const trip = (D.cal.trips || []).find(b => inRange(d, b.from, b.to)) || null;
     const exam = examOn(d);
     let type = 'school';
@@ -159,8 +194,8 @@ window.FemcGame = (() => {
     if (exam) type = 'exam';
     if (trip) type = 'trip';
     if (d < dayOf(D.cal.firstFree)) type = 'prologue';
-    return { d, date: t, md, dow, day: DAYS[dow], dayName: DAY_NAMES[dow], type, holiday, brk, trip, exam, label: holiday || D.cal.events[md] || (brk ? brk.name : '') || (exam ? 'Exams' : ''),
-      weather: weather(d), wx: wx(d), moon: moon(d), ops: D.cal.ops.filter(o => o.date === md), shown: shownOf(md) };
+    return { d, date: t, md, dow, day: DAYS[dow], dayName: DAY_NAMES[dow], type, holiday, brk, trip, exam, label: holiday || keyed(calOf('events'), d) || (brk ? brk.name : '') || (exam ? 'Exams' : ''),
+      weather: weather(d), wx: wx(d), moon: moon(d), ops: calOf('ops').filter(o => onDay(o.date, d)), shown: shownOf(md), key: keyOf(d) };
   }
   // The true ending's coda (epilogue batch 8): a day can wear another world's date (calendar `shown[md] = { date: 'YYYY-MM-DD',
   // place }`), for the date card and the HUD only; every rule still reads the calendar's own day. Iwatodai's calendar has none.
@@ -645,7 +680,8 @@ window.FemcGame = (() => {
     // link they name; a link file can carry the same fields itself.
     Object.entries(W.FEMC_GAME_LINK_EXTRAS || {}).forEach(([id, x]) => {
       const l = LINKS[id]; if (!l) return;
-      Object.entries(x).forEach(([k, v]) => { l[k] = Array.isArray(v) ? [...(l[k] || []), ...v] : { ...(l[k] || {}), ...v }; });
+      // extMax (Equinox Act VI, Dec 16 2026) is a number, so it's set, not merged; the highest wins across files.
+      Object.entries(x).forEach(([k, v]) => { if (k === 'extMax') { l.extMax = Math.max(+l.extMax || 0, +v || 0); return; } l[k] = Array.isArray(v) ? [...(l[k] || []), ...v] : { ...(l[k] || {}), ...v }; });
     });
     Object.values(packs()).forEach(j => Object.assign(CAST, j.cast || {})); // job and club scene packs (job-scenes*, clubs)
     D.runIns.forEach(e => Object.assign(CAST, e.cast || {}));
@@ -666,9 +702,11 @@ window.FemcGame = (() => {
   // Where a link spends its free time today: summerHome / winterHome on those breaks, otherwise home.
   function homeOf(l, d = S.day) {
     if (stretchOn(l, d)) return l.stretch.home;
-    const brk = D.cal.breaks.find(b => inRange(d, b.from, b.to));
+    const brk = calOf('breaks').find(b => inRange(d, b.from, b.to));
     if (brk?.id === 'summer' && l.summerHome) return l.summerHome;
     if (brk?.id === 'winter' && l.winterHome) return l.winterHome;
+    // Equinox Act VI's spring break (calendar.js extension, Dec 16 2026): a link's springHome, else its summerHome.
+    if (brk?.id === 'spring' && (l.springHome || l.summerHome)) return l.springHome || l.summerHome;
     // homes: [{ from: 'M/D', home }] (Nov 16, Equinox): someone who moves during the year (Shinjiro out of hospital); the
     // latest entry whose `from` has come wins over `home`. Breaks and the stretch still come first.
     const moved = (l.homes || []).filter(h => d >= dayOf(h.from)).pop();
@@ -678,7 +716,15 @@ window.FemcGame = (() => {
      comeback (stretch) is on today. afterList: the afterMax entries this save can play (flags / noFlags). afterGap: at rank
      10+, time together is afterMax right now (the link is at its top, or the next rank isn't open yet: its date, its gate,
      the stretch), not a rank scene; a meter a rank scene left short (p.ready) is never the gap (hangouts fill it). */
-  const maxOf = l => Math.max(10, +(l?.maxRank) || 10);
+  /* Equinox Act VI (Dec 16 2026): while the calendar's extension is on, a link's top is its `extMax` (a link field or an extras
+     file's), or the extension's `ranks[id]`, whichever is higher, never below maxRank. Off (every other save, Solstice): maxRank,
+     so MAX badges, isMaxed and every rank check stay where they were. baseMax: the top without the extension. */
+  const baseMax = l => Math.max(10, +(l?.maxRank) || 10);
+  const maxOf = l => { const b = baseMax(l), x = l && extCal(); return x ? Math.max(b, +l.extMax || 0, +((x.ranks || {})[l.id]) || 0) : b; };
+  // A rank past the old top, in the extension: needs no points (ready from its `after` date) and closes after the extension's
+  // rankUntil (or its own `until`).
+  const extRank = (l, r) => !!extCal() && r >= baseMax(l);
+  const rankClosed = (l, r, d = S.day) => { const n = l.ranks?.[r], x = extCal(), u = n?.until || (x && r >= baseMax(l) ? x.rankUntil : null); return !!u && d > dayOf(u); };
   const isMaxed = (l, p = progress(l.id)) => (p.rank || 0) >= maxOf(l);
   function stretchOn(l, d = S.day) { return !!(l.stretch && (S.links[l.id]?.rank || 0) >= 10 && d >= dayOf(l.stretch.from)); }
   const entryOk = e => !!e && (e.flags || []).every(flag) && !(e.noFlags || []).some(flag);
@@ -687,7 +733,7 @@ window.FemcGame = (() => {
     const p = progress(l.id), r = p.rank || 0;
     if (r < 10) return false;
     const next = r < maxOf(l) ? l.ranks?.[r] : null;
-    if (!next?.scene) return true;
+    if (!next?.scene || rankClosed(l, r, d)) return true;
     if (p.ready === r) return false;
     return !((!next.after || d >= dayOf(next.after)) && fragGateMet(next.gate) && (!l.stretch || stretchOn(l, d)));
   }
@@ -721,6 +767,7 @@ window.FemcGame = (() => {
     }
     const next = l.ranks[p.rank];
     if (!next?.scene) return { ok: false, reason: 'unwritten' };
+    if (rankClosed(l, p.rank, d)) return { ok: false, reason: 'closed' };
     if (d < dayOf(l.starts || '4/8') || !fragGateMet(l.gate)) return { ok: false, reason: 'away' };
     if (l.storyEvents && !l.storyEvents.every(id => S.events.includes(id))) return { ok: false, reason: 'away' };
     if (l.closes && d >= dayOf(l.closes) && !stretchOn(l, d)) return { ok: false, reason: 'closed' };
@@ -799,7 +846,7 @@ window.FemcGame = (() => {
     if (p.push >= 2 && l.reversible && !p.reversed) { p.reversed = true; S.flags[`reversed-${l.id}`] = true; delete p.ready; save(); return { reversed: true, rank: p.rank }; }
     // Aigis's Learning Mode: every hangout (not a rank scene) is +1 Kindness.
     if (kind === 'hangout') perkVal('learningMode').forEach(o => addStats(o));
-    const story = l.ranks[r]?.story || l.forced?.includes(r + 1);
+    const story = l.ranks[r]?.story || l.ranks[r]?.ready || extRank(l, r) || l.forced?.includes(r + 1);
     if (story && kind === 'hangout') { p.hung = (p.hung || 0) + 1; p.xp = (p.xp || 0) + gained; save(); return { up: false, req: 0 }; }
     // A link that closes (Shinjiro, 10/4) with no home day left before it: this rank scene is the last chance, so it ranks up
     // whatever the answers (otherwise a short meter could never be filled and the link would stay a rank short for good).
@@ -917,6 +964,8 @@ window.FemcGame = (() => {
     if (line.register) { if (!S.registered.includes(line.register)) { S.registered.push(line.register); if (!line.quiet) toast('register', `Registered to the Compendium: ${CAST[line.register] || line.register}`); } did = true; }
     if (line.join) { if (!S.joined.includes(line.join)) { S.joined.push(line.join); S.flags[`joined-${line.join}`] = true; toast('join', `${CAST[line.join] || line.join} joined S.E.E.S.`); } did = true; }
     if (line.end) { S.flags['the-end'] = line.end; did = true; }
+    // { end: null } un-ends the run (Equinox Act VI's handoff, Dec 16 2026): the ending set earlier no longer jumps to the end.
+    else if ('end' in line && line.end === null) { delete S.flags['the-end']; did = true; }
     if (line.unlock) { S.unlocked[line.unlock] = true; if (line.unlock === 'tartarus') toast('unlock', `${CFG.dungeon?.name || 'Tartarus'} is open at night.`); did = true; }
     if (did) save();
     return did;
@@ -1531,8 +1580,7 @@ window.FemcGame = (() => {
     if (j.offDaysOnly && info.type !== 'off') return { key: 'closed', why: 'Days off only' };
     if (j.closedIn && wxIn(j.closedIn, info.weather)) return { key: 'closed', why: `Closed: ${(D.cal.weatherNames[info.weather] || info.weather).toLowerCase()}` };
     if (slot === 'evening' && info.moon.full) return { key: 'busy', why: 'Full moon tonight' };
-    const md = info.md;
-    if (D.events.some(e => e.date === md && SLOT_FOR[e.slot || 'evening'] === slot && !S.events.includes(e.id) && (!e.flag || flag(e.flag))))
+    if (D.events.some(e => onDay(e.date, info.d) && SLOT_FOR[e.slot || 'evening'] === slot && !S.events.includes(e.id) && (!e.flag || flag(e.flag))))
       return { key: 'busy', why: slot === 'evening' ? 'Busy that evening' : 'Busy that afternoon' };
     if (d === S.day) {
       const sp = S.spent[`${d}-${slot}`];
@@ -1545,7 +1593,7 @@ window.FemcGame = (() => {
   function jobsAhead(n = 4, d0 = S.day) {
     const keep = new Set(Object.keys(S.links));
     try {
-      const last = dayOf(D.cal.end), out = [];
+      const last = END(), out = [];
       const known = D.jobs.filter(j => jobVisibleOn(j, d0) || S.jobs[j.id]);
       for (let d = d0; d < d0 + n && d <= last; d += 1) {
         const info = dayInfo(d), rows = [];
@@ -1687,26 +1735,27 @@ window.FemcGame = (() => {
   function hasBattle(lines) { return (lines || []).some(l => l.battle || hasBattle(l.then) || hasBattle(l.else) || (l.choose || []).some(o => hasBattle(o.then))); }
   function dueEvent(slot = S.slot, d = S.day) {
     const md = mdOf(d);
-    const ev = D.events.find(e => (e.unlock ? d >= dayOf(e.date) && unlockMet(e.unlock, d) : e.date === md) && SLOT_FOR[e.slot || 'evening'] === slot && !S.events.includes(e.id) && (!e.flag || flag(e.flag)));
+    const ev = D.events.find(e => (e.unlock ? d >= dayOf(e.date) && unlockMet(e.unlock, d) : onDay(e.date, d)) && SLOT_FOR[e.slot || 'evening'] === slot && !S.events.includes(e.id) && (!e.flag || flag(e.flag)));
     if (ev) return { kind: 'event', ev };
     // Door scenes (data/flags.js doorScenes, written in story-act5.js): one a night, late, once a world's 3rd/6th/9th
     // memory fragment has made it due.
     if (slot === 'late' && S.phase === 'play') { const key = doorDue(d); if (key) return { kind: 'door', key }; }
     // Full-moon operations with no event of their own.
-    const opTonight = D.cal.ops.some(o => o.date === md && !S.tartarus.bosses.includes(o.op) && !S.flags[`op-${o.op}`]);
+    const opTonight = calOf('ops').some(o => onDay(o.date, d) && !S.tartarus.bosses.includes(o.op) && !S.flags[`op-${o.op}`]);
     if (slot === 'evening') {
-      const ops = D.cal.ops.filter(o => o.date === md && !S.tartarus.bosses.includes(o.op) && !(S.flags[`op-${o.op}`]));
-      const covered = D.events.some(e => e.date === md && hasBattle(e.scene));
+      // An op marked `story` (Equinox Act VI's) only ever plays from its own dated event: no stand-in scene.
+      const ops = calOf('ops').filter(o => onDay(o.date, d) && !o.story && !S.tartarus.bosses.includes(o.op) && !(S.flags[`op-${o.op}`]));
+      const covered = D.events.some(e => onDay(e.date, d) && hasBattle(e.scene));
       if (ops.length && !covered) return { kind: 'op', ops };
     }
     // Christmas Eve: the story event on 12/24 is the picker (see `christmas` in the header). This engine pick is the fallback
     // for a 12/24 with no playable story event (12/24 evening; on the late slot if something else took the evening).
-    if (md === XMAS && ['evening', 'late'].includes(slot) && !S.route.choices.xmas && S.phase === 'play' && (slot === 'evening' || S.spent[`${d}-evening`])
+    if (md === XMAS && d < calBase().y1 && ['evening', 'late'].includes(slot) && !S.route.choices.xmas && S.phase === 'play' && (slot === 'evening' || S.spent[`${d}-evening`])
       && !D.events.some(e => e.date === XMAS && (!e.flag || flag(e.flag)))) return { kind: 'christmas' };
     // A link that closed before rank 10 says goodbye the morning after (see `farewell`).
     if (slot === 'early') { const l = farewellDue(d); if (l) return { kind: 'farewell', link: l }; }
     // Story ranks that happen on a date (a link's `forced`; see the header for storySlot / slot / storyEvents).
-    const lateTaken = slot === 'late' && D.events.some(e => e.date === md && SLOT_FOR[e.slot || 'evening'] === 'late' && S.events.includes(e.id));
+    const lateTaken = slot === 'late' && D.events.some(e => onDay(e.date, d) && SLOT_FOR[e.slot || 'evening'] === 'late' && S.events.includes(e.id));
     for (const l of Object.values(LINKS)) {
       const p = progress(l.id);
       if (!l.forced?.includes(p.rank + 1)) continue;
@@ -1763,7 +1812,7 @@ window.FemcGame = (() => {
     const normalOk = d - (state.lastDay ?? -99) >= 2 && state.lowDay !== d;
     const lowOk = state.lastDay !== d && d - (state.lowDay ?? -99) >= 2;
     if (info.type === 'trip' || (!normalOk && !lowOk) ||
-      D.events.some(e => e.date === info.md && S.events.includes(e.id))) return null;
+      D.events.some(e => onDay(e.date, info.d) && S.events.includes(e.id))) return null;
     if (['after', 'evening'].includes(slot) && S.spent[`${d}-${slot}`]) return null;
     if (holidayDue(slot, d)) return null;
     // A morning-after crush moment (glow) has only today: a routine waits for it.
@@ -1901,7 +1950,7 @@ window.FemcGame = (() => {
     // every free day of a busy window and sp-hc-first-touch (11/6-11/18) never played.
     const spaced = d - c.lastDay >= crushGap(d) && !(S.dailyLife?.lastDay === d && slot !== 'late');
     if (!spaced && !glowing(d)) return null;
-    if (D.events.some(e => e.date === info.md && S.events.includes(e.id))) return null;
+    if (D.events.some(e => onDay(e.date, info.d) && S.events.includes(e.id))) return null;
     if (['after', 'evening'].includes(slot) && S.spent[`${d}-${slot}`]) return null;
     if (holidayDue(slot, d)) return null;
     // Late: a link's own late night (lateNightDue) goes first; a crush moment only takes a night nobody else has.
@@ -2282,9 +2331,10 @@ window.FemcGame = (() => {
      comes, the invitations are the choice (ui.js holidayPicker): spend the day with one of them, which plays that link's holiday
      scene (its only chance this playthrough), or make your own plans. The others get `sorry` from Solar and their `no`. A day
      with them spends the slot; its ♪ go toward their next rank. S.holiday is today's invitations; S.holidays[md] the answer. ── */
-  function holidayOf(l, md) { return l.holidays?.[md] || null; }
+  // md is a day's keyOf ('M/D' in the first year, 'M/D/YYYY' after); a link's holiday may be keyed either way (Dec 16 2026).
+  function holidayOf(l, md) { const H = l.holidays; if (!H) return null; return H[md] || keyed(H, dayOf(md)) || null; }
   function holidayInvites(d = S.day) {
-    const md = mdOf(d);
+    const md = keyOf(d);
     return Object.values(LINKS).filter(l => {
       const h = holidayOf(l, md); if (!h || l.status === 'stub' || !isMet(l.id)) return false;
       const p = progress(l.id);
@@ -2298,10 +2348,10 @@ window.FemcGame = (() => {
     });
   }
   function sendHolidayInvites() {
-    if (S.slot !== 'early' || S.phase !== 'play' || (S.holiday && S.holiday.d === S.day) || S.holidays?.[mdOf(S.day)]) return;
+    if (S.slot !== 'early' || S.phase !== 'play' || (S.holiday && S.holiday.d === S.day) || S.holidays?.[keyOf(S.day)]) return;
     const list = holidayInvites();
     if (!list.length) return;
-    const md = mdOf(S.day);
+    const md = keyOf(S.day);
     S.holiday = { d: S.day, md, links: list.map(l => l.id), pick: null };
     list.forEach(l => {
       const h = holidayOf(l, md);
@@ -2379,7 +2429,7 @@ window.FemcGame = (() => {
     // Every third night at most; a phone call can come a night sooner (2026-11-01: calls a little more often).
     const gap = d - (st.lastDay ?? -99);
     if (S.phase !== 'play' || info.type === 'trip' || info.moon.full || S.tonight === 'rest' || gap < 2) return null;
-    if (D.events.some(e => e.date === info.md && SLOT_FOR[e.slot || 'evening'] === 'late' && S.events.includes(e.id))) return null;
+    if (D.events.some(e => onDay(e.date, info.d) && SLOT_FOR[e.slot || 'evening'] === 'late' && S.events.includes(e.id))) return null;
     const all = [];
     Object.values(LINKS).forEach(l => (l.lateNights || []).forEach(e => { if (!(st.seen || []).includes(e.id) && (gap >= 3 || e.kind === 'call') && lateNightFits(l, e, d)) all.push({ link: l, e }); }));
     if (!all.length) return null;
@@ -2533,10 +2583,9 @@ window.FemcGame = (() => {
   const goneLink = (l, d = S.day) => !!(deadLink(l.id) || (l.closes && d >= dayOf(l.closes) && !stretchOn(l, d)) || (progress(l.id).rank >= 10 && leavesAtMax(l) && l.closes && d > dayOf(l.closes)));
   // A story beat today (a dated story event, a full-moon operation, or a link's story rank on its date): no ordinary invites.
   function storyDay(d = S.day) {
-    const md = mdOf(d);
-    if (D.events.some(e => e.date === md && (!e.flag || flag(e.flag)))) return true;
-    if (D.cal.ops.some(o => o.date === md)) return true;
-    return Object.values(LINKS).some(l => { const p = progress(l.id), n = l.ranks?.[p.rank]; return l.forced?.includes(p.rank + 1) && n?.after === md; });
+    if (D.events.some(e => onDay(e.date, d) && (!e.flag || flag(e.flag)))) return true;
+    if (calOf('ops').some(o => onDay(o.date, d))) return true;
+    return Object.values(LINKS).some(l => { const p = progress(l.id), n = l.ranks?.[p.rank]; return l.forced?.includes(p.rank + 1) && onDay(n?.after, d); });
   }
   /* Rank signposts (P5X-style): what time with them does right now. { key, label, note }:
      'ready' (their next rank scene can play), 'fill' (a hangout fills a short meter; 'ready' once banked ♪ cover it),
@@ -2564,7 +2613,7 @@ window.FemcGame = (() => {
   /* Who's free (the phone app): today and the next few days, met links at their spot in their slot. Unmet people, secret links
      not yet found, story-only links and story ranks are never listed. rows[] = { link, slot, area, spot, now, spent, hint }. */
   function whoFree(n = 4, d0 = S.day) {
-    const last = dayOf(D.cal.end), out = [];
+    const last = END(), out = [];
     const met = Object.values(LINKS).filter(l => isMet(l.id) && !l.storyOnly && !l.hidden && l.status !== 'stub' && !(l.secret && !flag(l.secret.flag)));
     for (let d = d0; d < d0 + n && d <= last; d += 1) {
       const info = dayInfo(d), rows = [];
@@ -2890,7 +2939,9 @@ window.FemcGame = (() => {
      a config roster, Junpei needs no { join } line like everyone else; Solstice (unset) is unchanged. */
   const partyDef = () => CFG.party || D.stats.party;
   function available(d = S.day) {
-    return partyDef().filter(m => !deadLink(m.id) && d >= dayOf(m.joins) && (!m.leaves || d <= dayOf(m.leaves)) && (m.leader || S.joined.includes(m.id) || (!m.flag && (CFG.party || m.id !== 'junpei')) || (m.flag && flag(m.flag)))).map(m => m.id);
+    // away: { from, to, unless } (Equinox Act VI, Dec 16 2026): out of the party for a stretch, unless that flag is set.
+    const away = m => !!(m.away && d >= dayOf(m.away.from) && d <= dayOf(m.away.to) && !(m.away.unless && flag(m.away.unless)));
+    return partyDef().filter(m => !deadLink(m.id) && !away(m) && d >= dayOf(m.joins) && (!m.leaves || d <= dayOf(m.leaves)) && (m.leader || S.joined.includes(m.id) || (!m.flag && (CFG.party || m.id !== 'junpei')) || (m.flag && flag(m.flag)))).map(m => m.id);
   }
   // The dungeon is open at night: an { unlock: 'tartarus' } line, or (another game's dungeon, CFG.dungeon) once the calendar's
   // floorCaps open its first floors (Equinox's Well).
@@ -2906,7 +2957,7 @@ window.FemcGame = (() => {
     return { ok: true };
   }
   // New Game+ adds calendar.js ngpFloorCaps (the climb past Monad, 255-400F; battle climb.js).
-  function floorCap(d = S.day) { let cap = 0; D.cal.floorCaps.concat(S.ngp > 0 ? D.cal.ngpFloorCaps || [] : []).forEach(([md, f]) => { if (d >= dayOf(md)) cap = Math.max(cap, f); }); return cap; }
+  function floorCap(d = S.day) { let cap = 0; calOf('floorCaps').concat(S.ngp > 0 ? D.cal.ngpFloorCaps || [] : []).forEach(([md, f]) => { if (d >= dayOf(md)) cap = Math.max(cap, f); }); return cap; }
   function makeHandoff(kind, req) {
     const info = dayInfo();
     const id = `h${S.day}-${Date.now().toString(36)}`;
@@ -2962,7 +3013,9 @@ window.FemcGame = (() => {
       // Night-only items from the life sim (Shinjiro's Kitchen Duty leftovers); battle.js adds them on a Tartarus night.
       kits: kind === 'tartarus' && S.leftovers ? { night_leftovers: 1 } : null,
       social: { stats: { ...S.stats }, statPerks: statPerkList(), ranks: Object.fromEntries(Object.entries(S.links).filter(([, p]) => p.rank > 0).map(([k, p]) => [k, p.rank])), reversed: Object.entries(S.links).filter(([, p]) => p.reversed).map(([k]) => k), romance: Object.entries(S.links).filter(([, p]) => p.route === 'romance').map(([k]) => k) },
-      difficulty: null, trial: req.trial || null
+      difficulty: null, trial: req.trial || null,
+      // Equinox Act VI (Dec 16 2026): the calendar's extension is on (the battle frame's well.js opens the Sky's blocks).
+      ext: !!extCal()
     };
   }
   const readHandoff = () => S.handoff || null;
@@ -3161,7 +3214,7 @@ window.FemcGame = (() => {
   indexLinks();
   return {
     KEY, CFG, HANDOFF_KEY, knownTick, base, D, get S() { return S; }, save, saveQuiet, newGame, onChange, settings, setSetting, setSettings, DEFAULTS, textDelay, sfx,
-    dayOf, dateOf, mdOf, dayInfo, seasonal, dressed, slotsFor, slotName, weather, wx, forecast, wxIn, wet, rainSale, moon, END, SLOT_ORDER,
+    dayOf, dateOf, mdOf, ymdOf, keyOf, onDay, keyed, extCal, calOf, baseMax, dayInfo, seasonal, dressed, slotsFor, slotName, weather, wx, forecast, wxIn, wet, rainSale, moon, END, SLOT_ORDER,
     statRank, statRankName, statProgress, statId, statReward, statRewards, statPerkList, statJobBonus, jobStatOf, examBonus, knowsAnswer, sumStats, gainText, addStat, addStats, lacking, addYen, takeToasts, toast, migrateStats,
     LINKS, progress, isMet, linkStatus, linkScene, finishLink, linksAt, linkPlace, linkName, need, written, areaById, isHome,
     homeOf, leavesAtMax, maxOf, isMaxed, stretchOn, afterGap, afterList, tracesAt, nextTrace, farewellDue, farewellScene, christmasOptions, pickChristmas, christmasChoices, christmasLines,

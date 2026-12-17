@@ -1367,6 +1367,12 @@
             { n: "Chaewon counted the hands. Five. She counted them twice, and then, because she was Chaewon, a third time, and her voice went at *five* on the third, and Kazuha leaned over and put her head on her shoulder and Eunchae climbed over two futons to get to her, and Sakura said *on the record* to nobody, and Yunjin didn't move from the door, only smiled with her eyes shut." }
           ] },
           { n: "Solar stood in the doorway and didn't put her hand up. It wasn't her rule. It was theirs. She stood in the door with her shoulder on the frame and watched them make it, and Chaewon, last, turned round and counted her, standing in the doorway, outside the number, where she belonged tonight, and nodded, once, and looked away." },
+          // Act VI tell (Dec 16 2026): no gap among the five and nobody kept: eqx-lsf-five (read by the 3/5 gate) and two beats.
+          { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae', 'eqx-kept-yunjin'], max: 0 }, then: [
+            { flag: 'eqx-lsf-five' },
+            { n: "Chaewon counted once more, under her breath, the way she did when she didn't trust a number. Six. She looked down at her own hand as if it had done it without asking her." },
+            { s: 'yunjin', f: 'happy', t: "See you in spring." }
+          ], else: [] },
           { flag: 'eqx-lsf-together' }
         ] }
       ] },

@@ -12,9 +12,12 @@
      6/8/2009, 9/5/2009 and 11/3/2009 are JST dates). 9/23 is the full moon on Autumnal Equinox Day itself, and 12/21 is the
      total lunar eclipse on the winter solstice. The last real full moon in range is 2/18; any finale moon in March is a
      plot decision (Solstice's 3/6 was invented), so none is listed.
-   - `end`: in the first week of March 2011 and must stay well before 3/11/2011 (the Tohoku earthquake and tsunami: never in
-     range, never mentioned). The end date, graduation and the final stretch may move once the plot writer decides (the
-     private plot file decides; this file doesn't read it).
+   - `end`: 3/6/2011, the year's last night. Kat's ruling (Dec 14 2026): real dates, and no date gets special handling; the
+     calendar may run past it (`extension` below).
+   - `extension` (Dec 16 2026; EQUINOX-TECH.md "Act VI groundwork"): more days after `end`, inert unless the save has the
+     extension's `flag`. core.js reads it through extCal() / calOf() / END(): its `end` replaces `end`, its lists and tables
+     join the calendar's. Every date in it carries its year ('M/D/YYYY'; core.js dayOf), so none of them can be mistaken for
+     the same day of April 2010. On every other save the year ends on `end`, exactly as before.
    - `ops`: the full-moon operations written so far (Act I: 4/28, 5/28; Act II: 6/26, 7/26; Act III: 8/25, 9/23, both in town; Act IV: 10/23, 11/22, 12/21, the Well's reserved ids; Act V: 1/20, 2/18, 3/5). `trips`, `ngpFloorCaps`: empty until the story
      batches. `floorCaps`: the Well's (battle side 1). */
 window.FEMC_GAME_CALENDAR = {
@@ -117,6 +120,31 @@ window.FEMC_GAME_CALENDAR = {
     '6/25': 'rain', '1/8': 'rain', '1/11': 'snow', '2/9': 'clear',
     '2/18': 'clear', '3/1': 'cloudy', '3/3': 'clear', '3/4': 'clear', '3/5': 'clear', '3/6': 'clear' },
   weatherLevels: {},
+  // The extension (see the header). Read only while S.flags[flag] is set; dates carry their year. ranks: link tops while it's
+  // on (core.js maxOf; a link's own extMax wins if higher); rankUntil: ranks past a link's old top close after this day.
+  // Ops are `story: true`: each plays from its dated story event; core.js never stands in its own full-moon scene for one.
+  // The Sky's floor caps (battle well.js: internal floors 233-313). Weather: the sky holds still, so every day is fixed clear.
+  extension: {
+    flag: 'eqx-s6-begun',
+    end: '4/11/2011',
+    breaks: [{ id: 'spring', from: '3/7/2011', to: '4/11/2011', name: 'Spring Break' }],
+    holidays: { '3/21/2011': 'Vernal Equinox Day' },
+    events: { '3/14/2011': 'White Day' },
+    // Real, JST (3/20/2011 ~03:10). The next one (4/18) is after the last day.
+    fullMoons: ['3/20/2011'],
+    ops: [
+      { date: '3/14/2011', op: 'eqx-s6-0314', name: 'The Encore', kind: 'operation', scripted: true, story: true },
+      { date: '3/20/2011', op: 'eqx-s6-0320', name: 'The Moon That Doesn’t Set', kind: 'operation', scripted: true, story: true },
+      { date: '3/26/2011', op: 'eqx-s6-0326', name: 'The Gardener', kind: 'operation', scripted: true, story: true },
+      { date: '4/2/2011', op: 'eqx-s6-0402', name: 'The Clerk of Answers', kind: 'operation', scripted: true, story: true },
+      { date: '4/9/2011', op: 'eqx-s6-0409', name: 'The Answer', kind: 'operation', scripted: true, story: true }
+    ],
+    floorCaps: [['3/10/2011', 252], ['3/15/2011', 272], ['3/22/2011', 292], ['3/28/2011', 312], ['4/9/2011', 313]],
+    weather: Object.fromEntries(Array.from({ length: 36 }, (_, i) => { const t = new Date(2011, 2, 7 + i); return [`${t.getMonth() + 1}/${t.getDate()}/2011`, 'clear']; })),
+    ranks: { chaewon: 13, sakura: 13, kazuha: 13, eunchae: 13, yunjin: 13, unknown: 12, elizabeth: 11, haechan: 18,
+      'parents-runners': 11, 'parents-strangers': 11, 'parents-hoax': 11, akihiko: 16, shinjiro: 16, jungwon: 16, jihoon: 16, minji: 16 },
+    rankUntil: '4/8/2011'
+  },
   // Chance of each weather by month (the rest is clear), as Solstice's.
   climate: {
     4: { cloudy: 0.25, rain: 0.18 }, 5: { cloudy: 0.25, rain: 0.2 }, 6: { cloudy: 0.25, rain: 0.3 }, 7: { cloudy: 0.2, rain: 0.2 },

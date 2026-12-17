@@ -1065,10 +1065,14 @@
     screenMusic('title');
     const name = G.endingName(), clears = G.recordClear(), seen = [...new Set(clears.map(c => (c.ending === 'the count' ? 'the unfated life' : c.ending)))]; // the Hoax ending's old name (before 2026-10-21)
     const met = S().met.length, frags = S().fragments.length, maxed = Object.values(G.LINKS).filter(l => G.isMaxed(l)).length;
-    show(`<section class="g-seg g-end"><p class="g-kicker">${esc(G.dayInfo(G.END()).md)} · the last minutes of the last Dark Hour</p>
+    // A game may name its own kicker and mark a seen ending (data/flags.js endKicker(flags) / endingMark(name, seen) → HTML;
+    // Equinox Act VI, Dec 16 2026). Unset (Solstice): as before.
+    const FL = window.FEMC_GAME_FLAGS || {}, kick = (typeof FL.endKicker === 'function' && FL.endKicker(S().flags || {})) || 'the last minutes of the last Dark Hour';
+    const mark = n => (typeof FL.endingMark === 'function' && FL.endingMark(n, seen)) || '';
+    show(`<section class="g-seg g-end"><p class="g-kicker">${esc(G.dayInfo(G.END()).md)} · ${esc(kick)}</p>
       <div class="g-seg-box"><p class="g-end-name">ENDING · ${esc(name)}</p>
         <p class="g-seg-sub">${frags} memory fragment${frags === 1 ? '' : 's'} · ${maxed} bond${maxed === 1 ? '' : 's'} at MAX · ${met} people met${S().ngp ? ` · New Game+ ${S().ngp}` : ''}</p>
-        <div class="g-credits"><p><b>${esc(GAME_NAME)}</b> ${esc(GAME_TAG)}</p><p>Created by Katarina Grande</p><p>Based on Persona 3 · ATLUS</p><p>Endings seen · ${seen.map(esc).join(' · ')}</p></div></div>
+        <div class="g-credits"><p><b>${esc(GAME_NAME)}</b> ${esc(GAME_TAG)}</p><p>Created by Katarina Grande</p><p>Based on Persona 3 · ATLUS</p><p>Endings seen · ${seen.map(n => esc(n) + mark(n)).join(' · ')}</p></div></div>
       <div class="g-row"><button type="button" class="g-btn pink" data-t="ngp">New Game+</button><button type="button" class="g-btn" data-t="title">Back to title</button></div></section>`, 'is-seg');
     // The album and the Theater come along into New Game+ (menu.js albumCarry: everything seen so far, in one list).
     main.querySelector('[data-t=ngp]').addEventListener('click', () => { const keep = window.FemcMenu?.albumCarry?.(); G.newGamePlus(); if (keep) { S().album = keep; G.saveQuiet(); } cardDay = null; run(); });

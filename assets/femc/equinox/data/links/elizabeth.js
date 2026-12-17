@@ -1264,6 +1264,9 @@
       { s: 'elizabeth', f: 'neutral', t: "*Sister. When the door no longer needs holding, please go outside without me, and find the first thing that is blooming, and stand in front of it for as long as it takes, and then come back and tell me what color it was.*" }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'elizabeth', f: 'neutral', t: "*You will say white. It will not be white. Look properly.*" },
       { n: "She closed the book. Her gloved hand stayed flat on the cover." },
+      // Act VI tell (Dec 16 2026): one of two lines, by eligible-so-far (story-act5.js FEMC_EQX_SPRING, loaded before this file).
+      ...(window.FEMC_EQX_SPRING ? [window.FEMC_EQX_SPRING.eligible([{ s: 'elizabeth', f: 'neutral', t: "The book has pages after the last one, this time. Uncut." }],
+        [{ s: 'elizabeth', f: 'neutral', t: "The book ends where it ends. I've checked." }])] : []),
       { s: 'elizabeth', f: 'sad', t: "...He knew. Didn't he. Not what. But he knew there'd be a day the door wouldn't need holding, and that I wouldn't know what to do with my hands." },
       { s: 'elizabeth', f: 'neutral', t: "These are the first. I asked the priest. He says the plums are always first. Before anything else in the year. They bloom in the cold, he says, because they can't wait." },
       { s: 'elizabeth', f: 'neutral', t: "I've stood here three times this week, and every time I've looked and thought *white*, and gone back in. I can't do it. I can't make it not be white. I need someone to stand here with me while I look properly. That's the request. It's his. I'm only passing it on." },

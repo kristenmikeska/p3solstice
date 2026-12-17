@@ -208,14 +208,14 @@ window.FEMC_GAME_CONFIG = {
                          assets/femc/equinox/battle/well.js. */
   party: [
     { id: 'solar', name: 'Solar', joins: '4/6', leader: true },
-    { id: 'haechan', name: 'Haechan', joins: '4/8' },
+    { id: 'haechan', name: 'Haechan', joins: '4/8', away: { from: '3/7/2011', to: '3/19/2011', unless: 'eqx-s6-moon' } }, // away: Act VI (core.js available)
     { id: 'akihiko', name: 'Akihiko', joins: '4/8' },
     { id: 'mitsuru', name: 'Mitsuru', joins: '4/8' },
     { id: 'yukari', name: 'Yukari', joins: '4/8' },
     { id: 'junpei', name: 'Junpei', joins: '4/8' },
     { id: 'aigis', name: 'Aigis', joins: '4/8' },
     { id: 'ken', name: 'Ken', joins: '4/8' },
-    { id: 'koromaru', name: 'Koromaru', joins: '4/8' },
+    { id: 'koromaru', name: 'Koromaru', joins: '4/8', away: { from: '3/7/2011', to: '3/19/2011' } },
     { id: 'jungwon', name: 'Jungwon', joins: '4/8' },
     { id: 'jihoon', name: 'Jihoon', joins: '4/8' },
     { id: 'minji', name: 'Minji', joins: '4/8' },
