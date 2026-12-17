@@ -95,6 +95,10 @@
    The hook: four boys who came here for nothing and found the one friend they'd been afraid for. The group's ask, unspent:
    stay together, here, where nobody's posting about him.
    Reads: ifEvent eqx-last-grain (7/27 morning).
+   Dec 16 2026 (Kat's play notes): nobody in the group says "the Hate Club" (the chat is bestay central, sometimes renamed
+   park jihoon hate club as a joke); Nana is male; Cherry drops in on ranks 2, 3, 4, 8, 9, 10 and the first afterMax scene,
+   always behind { ifFlag: 'dead.cherry', else } (her sleeves / wrist marks only with eqx-reached-cherry). She never joins a
+   vote, the booth or the walk in fours.
    Flags this file sets: eqx-hc-plush (rank 1: Solar takes the white dog plush), eqx-hc-cousin (rank 2: Solar deletes Hyunsuk's
    cousin's number), eqx-hc-strip (rank 2: she helps draw over the last frame, keeps it), eqx-asked-hateclub (rank 3, hidden
    ask; not yet in story-act4.js's ASKED list). Nothing reads the cosmetic ones yet. Tallies: asks.hateclub, cakes, choose,
@@ -164,7 +168,7 @@
       { s: 'jaehyuk', f: 'serious', t: "I've apologized. I've apologized to him twice. He said it was funny. He laughed." },
       { s: 'hyunsuk', f: 'neutral', t: "He laughed. That's what I mean. He always laughs. At home we joke about it because that's what we do. That's how we're allowed to say anything about it at all. The joke's the only door in." },
       { s: 'hyunsuk', f: 'neutral', t: "Here there's no forum. Nobody's posting about him. Nobody's screenshotting anything. We could just... be his friends. Without the joke. Without the whole school watching us do it." },
-      { s: 'junkyu', f: 'neutral', t: "At home we're the Hate Club. We named it as a joke. Here we could just be the club." },
+      { s: 'junkyu', f: 'neutral', t: "At home the group chat's called park jihoon hate club half the time. Somebody renames it. As a joke. Here we could just be the club." }, // Dec 16 2026 (Kat): play notes (the name is only a chat-name joke)
       { n: "He said it like it had just occurred to him. It hadn't. Solar could see it in the way all four of them went still at once, the way the girls had gone still in the atrium: a thing they'd all been carrying separately, set down on the floor in the middle of them where they could all see it." },
       { choose: [
         { t: "You can be the club at home too.", notes: 2, then: [
@@ -189,7 +193,7 @@
       { s: 'asahi', f: 'neutral', t: "I was waiting for it to be the right time." },
       { n: "He bent and took the dog out of the chute and held it out to Solar. Not looking at her. Looking at the machine." },
       { s: 'asahi', f: 'neutral', t: "It looks like Nana. A bit. Junkyu kept saying. It doesn't. Nana's fatter. But you should have it." },
-      { s: 'junkyu', f: 'sad', t: "...I miss Nana so much. I miss her six-thirty walks. I miss her face. I miss her stupid little feet." },
+      { s: 'junkyu', f: 'sad', t: "...I miss Nana so much. I miss his six-thirty walks. I miss his face. I miss his stupid little feet." }, // Dec 16 2026 (Kat): play notes (Nana is a boy)
       { choose: [
         { t: "(Take it. Thank him.)", notes: 3, flag: 'eqx-hc-plush', then: [
           { n: "She took it. It was warm from the machine's lights and smelled of new plastic and arcade, and she held it against her chest, and said thank you to Asahi, and he nodded once at the crane machine as if the crane had been thanked." },
@@ -236,6 +240,12 @@
       { s: 'junkyu', f: 'happy', t: "Don't. Don't say anything. I know. I know. It's jam. I'm working up to it." },
       { s: 'jaehyuk', f: 'neutral', t: "It's the first condiment since July. We had a short meeting about it. There were minutes. Hyunsuk wanted a parade; the motion failed." },
       { s: 'hyunsuk', f: 'happy', t: "I still think there should be a parade. Small one. Just us. Down the escalator." },
+      { ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes (Cherry at the hangouts)
+        { n: "Cherry was there too, which was new. She'd come up from the bakery on her break with flour to the elbows and a bag of yesterday's cream buns, and she stood at the end of the bench with her arms folded, not sitting, the way she stood at a door." },
+        { s: 'cherry', f: 'neutral', t: "It's the shop's jam. I gave him the jar on Monday and told him it goes off in a week, which it does, which is the only reason he opened it. Nobody clap. He'll stop." },
+        { s: 'junkyu', f: 'flustered', t: "She counted us when she came in. Out loud. I heard a four." },
+        { s: 'cherry', f: 'neutral', t: "Four. All there. I've got ten minutes and then I'm back on the till, so nobody do anything stupid for ten minutes." }
+      ] },
       { choose: [
         { t: "I'm proud of you, Junkyu. Jam.", notes: 3, then: [
           { s: 'junkyu', f: 'flustered', t: "Okay, that's— you can't just say *proud* in an arcade. People are looking." },
@@ -251,6 +261,9 @@
           { s: 'junkyu', f: 'happy', t: "That's how I know you're really here. You always stole crusts. Every lunch, first year. Nobody else would dare. I used to cut mine off and leave them on the edge of the tray for you like a tax." },
           { s: 'jaehyuk', f: 'neutral', t: "He did. I have notes." }
         ] }
+      ] },
+{ ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes
+        { n: "Cherry left at ten minutes exactly, because Jihoon was waiting at the escalator to walk her back and she'd told him ten, and on her way out she counted them again from the doorway with one finger, Solar too, and took the empty bun bag with her." }
       ] },
       { n: "Hyunsuk let his character die on the fighting cabinet and came over and sat on the back of the bench, his feet on the seat, and looked down at them all with the expression he wore when he was about to say something he'd been rehearsing." },
       { s: 'hyunsuk', f: 'neutral', t: "Okay. I have a proposal. Not a joke. I'm three for three on not-jokes this month and I'd like to keep the streak." },
@@ -280,7 +293,7 @@
       ] },
       { n: "Four flashes. Four frames. Then the decorating screen, where you could draw on them with a plastic pen, and Hyunsuk wanted lightning and Jaehyuk wanted nothing and Asahi wanted to put a small dog in the corner of every frame, and in the end it was Junkyu who took the pen and wrote across the top of all four, in his big round hand, in English, two words." },
       { n: "*THE CLUB.*" },
-      { s: 'hyunsuk', f: 'neutral', t: "...Not the Hate Club?" },
+      { s: 'hyunsuk', f: 'neutral', t: "...Not the chat name? Not even bestay central?" }, // Dec 16 2026 (Kat): play notes
       { s: 'junkyu', f: 'neutral', t: "Just the club. We said. We said here we'd be just the club." },
       { n: "Hyunsuk looked at the screen. Then he reached over and took the pen out of Junkyu's hand and drew, very small, very carefully, under the words, a heart. The kind a little kid draws. Lopsided. And gave the pen back, and didn't look at anybody." },
       { place: 'Paulownia Mall · Game Panic', time: 'Evening', bg: 'gamepanic-inside', music: 'city', soft: true },
@@ -492,6 +505,12 @@
       { s: 'junkyu', f: 'happy', t: "That's twelve. I'm going to get to a hundred. I told you. Don't stop, okay? Don't stop before I get there." },
       { s: 'solar', f: 'serious', t: "Before what?" },
       { s: 'junkyu', f: 'neutral', t: "...Before nothing. Before we're old. Go home, it's raining." },
+      { ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes (Cherry at the hangouts)
+        { n: "Cherry was in the back hall already, in her coat, with the bakery keys looped round her wrist and an hour of sleep still creased into one cheek, and she counted them off the bottom stair under her breath as they came, one, two, three, four, and then Solar, and didn't say what the count was for." },
+        { s: 'cherry', f: 'neutral', t: "Half past ten. The rule's eleven-thirty. I don't know who you are or what you did with them, but keep doing it." },
+        { s: 'hyunsuk', f: 'neutral', t: "We adjourned. There was a motion." },
+        { s: 'cherry', f: 'neutral', t: "I don't care if there was a parade. Walk her home. All four. I'm counting you back in." }
+      ] },
       { place: 'Iwatodai · Station Road', time: 'Night', bg: 'iwatodai-strip-rain', music: 'rain', soft: true },
       { n: "They walked her home in fours, under two umbrellas, which didn't work. At the dorm corner the others went on ahead to the gate, arguing about whose umbrella it was, and Asahi stopped under the streetlamp beside her with his hands in his pockets, the rain coming down between them in the orange light in long straight lines." },
       { s: 'asahi', f: 'neutral', t: "...I care." },
@@ -630,6 +649,10 @@
       { place: 'Iwatodai · Station Road', time: 'Night', bg: 'iwatodai-strip-night', music: 'night', soft: true },
       { n: "The others were waiting at the guesthouse turning under the streetlight, still in costume, Junkyu with Asahi's hood up, Jaehyuk with Hyunsuk's gel melting down his forehead. Junkyu saw them coming and waved both arms, from the shoulder." },
       { s: 'junkyu', f: 'happy', t: "Where did you GO. We trick-or-treated the konbini. The night guy gave us a pudding. One. For four people. It was very moving." },
+      { ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes (Cherry at the hangouts)
+        { n: "Cherry was with them under the light, the only one not dressed as anybody, in her bakery coat with a tray of unsold pumpkin buns against her hip, and she had the look of someone who'd counted three where there should have been five and stood in the cold about it." },
+        { s: 'cherry', f: 'neutral', t: "Five. That's everybody. You two are why I've gone gray, I looked this morning. Take a bun. They're pumpkin. Nobody bought one. Nobody in this town knows what a pumpkin bun is for." }
+      ] },
       { s: 'junkyu', f: 'neutral', t: "Say thank you for something. It's Halloween. It counts double on holidays, I've decided." },
       { s: 'solar', f: 'neutral', t: "Thank you for the costumes, Junkyu." },
       { s: 'junkyu', f: 'happy', t: "Thirteen. Fourteen, because it's a holiday. I'm getting there. I'm going to get to a hundred and then I'm going to start again." },
@@ -1058,7 +1081,8 @@
         { n: "The rolls came out wrong. They put them in the window anyway. At six exactly Junkyu pulled the shutter up, and stood there with his hand still on the cord, and said, very quietly, to nobody, to the empty platform and the dark and the first lit train coming in across the bay, *we're open*." },
         { cg: null }
       ], else: [
-        { n: "In the morning she went at twenty past five, and the four of them were already there, and so was Cherry, at the counter with her sleeves over her wrists, counting them in as they came through the shutter. One, two, three, four. And then, when Solar ducked under, five, and a look, as if to say she'd been expected and was late." } // Dec 12 2026 (review) (she never said she would on this branch)
+        { n: "In the morning she went at twenty past five, and the four of them were already there, and so was Cherry, at the counter with her sleeves over her wrists, counting them in as they came through the shutter. One, two, three, four. And then, when Solar ducked under, five, and a look, as if to say she'd been expected and was late." }, // Dec 12 2026 (review) (she never said she would on this branch)
+        { s: 'cherry', f: 'neutral', t: "Twenty past. They were here at quarter past, all four. I'm not saying anything. I'm saying it with my face." } // Dec 16 2026 (Kat): play notes (Cherry at the hangouts)
       ] },
       { n: "Afterward Junkyu walked her to the station steps with flour still on his eyebrows. The first train was in. He didn't watch its windows anymore. He'd stopped in January." },
       { s: 'junkyu', f: 'serious', t: "Sol. Can I ask you a thing. A real one." },
@@ -1116,7 +1140,7 @@
       { s: 'hyunsuk', f: 'sad', t: "I'm sorry. I know. I know what it is here. I know about the field and the stones and all of it. But nobody posts. Nobody posts here, Sol. I sleep. I sleep the whole night. I haven't slept the whole night since I was fifteen. I'm so tired. That's my reason. It isn't him. It's me. I'm just tired." },
       { s: 'jaehyuk', f: 'neutral', t: "Noted. It's a reason. It's yours. Junkyu." },
       { s: 'junkyu', f: 'neutral', t: "Home." },
-      { s: 'junkyu', f: 'sad', t: "Nana. Her six-thirty walk. Somebody's walking her wrong. I know they are. They're letting her eat things off the pavement. That's my reason. It's a dog. It's a stupid reason. It's a dog." },
+      { s: 'junkyu', f: 'sad', t: "Nana. His six-thirty walk. Somebody's walking him wrong. I know they are. They're letting him eat things off the pavement. That's my reason. It's a dog. It's a stupid reason. It's a dog." }, // Dec 16 2026 (Kat): play notes (Nana is a boy)
       { s: 'asahi', f: 'neutral', t: "It's the best reason anybody's going to say tonight." },
       { s: 'jaehyuk', f: 'neutral', t: "Asahi." },
       { s: 'asahi', f: 'neutral', t: "Home." },
@@ -1176,6 +1200,16 @@
         ] }
       ] },
       { place: 'Kirijo Guesthouse · Lobby', time: 'Night', bg: 'kirijo-guesthouse-lobby', music: 'tender', soft: true },
+{ ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes (Cherry at the hangouts; her sleeves only if she was reached)
+        { ifFlag: 'eqx-reached-cherry', then: [
+          { n: "Cherry was on the lobby stairs with the dough book open on her knee and her sleeves pulled down to the knuckles, though the roots had been out for days, and she counted them off the last flight without looking up from the page." }
+        ], else: [
+          { n: "Cherry was on the lobby stairs with the dough book open on her knee and a pencil behind her ear, and she counted them off the last flight without looking up from the page." }
+        ] },
+        { s: 'cherry', f: 'neutral', t: "Four. And an hour on a roof in February. I don't want to know what you voted. I can see it on Hyunsuk." },
+        { s: 'hyunsuk', f: 'flustered', t: "You can't see anything on me." },
+        { s: 'cherry', f: 'neutral', t: "I can see everything on you. Zip your coat." }
+      ] },
       { n: "In the lobby Junkyu was waiting by the door with his coat on, to walk her, and the others behind him, five with the coat. He held up his hand before she could say anything." },
       { s: 'junkyu', f: 'happy', t: "Valentine's is Monday. If you give anybody chocolate, I'm counting it as a thank-you. Even if it's not to me. Any chocolate in my sight line is a thank-you. That's the new rule." },
       { s: 'solar', f: 'happy', t: "Thank you for the rule, Junkyu." },
@@ -1199,7 +1233,11 @@
       { ifFlag: 'dead.cherry', then: [
         { n: "They'd opened the bakery at six every morning for a month. Tomorrow was the last. Jaehyuk had written to Mr. Bakery in Osaka, a proper letter, with the key in it, and the dough book, and a line he wouldn't show anybody. The milk bread had come out right on the fourteenth. Once. They didn't know what they'd done differently. Junkyu thought it was the weather. Jaehyuk thought it was her." }
       ], else: [
-        { n: "Cherry had told them on Sunday that they were fired. All four. From a job nobody'd given them. She'd said it at the counter with her arms folded and her sleeves pushed up, finally, past the wrists, the marks there going pale; she'd said she could lift her own trays and she'd been opening at six since before any of them could spell *bakery* in Japanese. Then she'd given them each a bun in a bag and pushed them out and pulled the shutter down, and through the glass they'd seen her stand there a minute with her hands flat on the counter, not crying." }
+        { ifFlag: 'eqx-reached-cherry', then: [ // Dec 16 2026 (Kat): play notes (the marks on her wrists only if she was reached)
+          { n: "Cherry had told them on Sunday that they were fired. All four. From a job nobody'd given them. She'd said it at the counter with her arms folded and her sleeves pushed up, finally, past the wrists, the marks there going pale; she'd said she could lift her own trays and she'd been opening at six since before any of them could spell *bakery* in Japanese. Then she'd given them each a bun in a bag and pushed them out and pulled the shutter down, and through the glass they'd seen her stand there a minute with her hands flat on the counter, not crying." }
+        ], else: [
+          { n: "Cherry had told them on Sunday that they were fired. All four. From a job nobody'd given them. She'd said it at the counter with her arms folded and flour to the elbows; she'd said she could lift her own trays and she'd been opening at six since before any of them could spell *bakery* in Japanese. Then she'd given them each a bun in a bag and pushed them out and pulled the shutter down, and through the glass they'd seen her stand there a minute with her hands flat on the counter, not crying." }
+        ] }
       ] },
       { s: 'jaehyuk', f: 'neutral', t: "Good evening. You're in time. It's the last meeting. Before March. Not the last meeting. The last meeting before March, which the chair is choosing to see as a different thing." },
       { s: 'hyunsuk', f: 'neutral', t: "He's been saying that all day. He said it to the vending machine." },
@@ -1255,6 +1293,13 @@
           { s: 'junkyu', f: 'neutral', t: "...Okay. I'll keep it. I won't add any. I'll just keep it. Like the strip." }
         ] }
       ] },
+      { ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes (Cherry at the hangouts)
+        { n: "Cherry was waiting at the mouth of the arcade when they came out, under the nail where the rabbit had hung, with four paper bags lined up on the change machine and a fifth in her hand." },
+        { s: 'cherry', f: 'neutral', t: "You're still fired. This is severance. It's the milk bread. Don't say anything about the salt, I know about the salt." },
+        { s: 'junkyu', f: 'happy', t: "You came to the last meeting!" },
+        { s: 'cherry', f: 'neutral', t: "I came to count. There's a difference. Four. And her. Good." },
+        { n: "She gave Solar the fifth bag herself, warm through the paper, and walked with them as far as the fountain, and sat down on its edge with everybody's bags in her lap like a coat check, because she wasn't getting into a booth with four boys and she'd said so before anyone asked." }
+      ] },
       { place: 'Paulownia Mall · Atrium', time: 'Night', bg: 'paulownia-atrium-evening', music: 'tender', soft: true },
       { n: "The photo booth by the escalators was still there, the one from September, with its pink curtain and its sticker of a winking cat. Hyunsuk put the four hundred yen in without asking anybody. They went in, all five, and it didn't fit five, and they did it anyway, squashed, Jaehyuk's glasses knocked crooked, Junkyu on Asahi's knee." },
       { ifFlag: 'eqx-asked-hateclub', then: [
@@ -1266,6 +1311,9 @@
         { n: "Nothing. The curtain shut. Five people, pink, squashed, Junkyu mid-word, Asahi almost smiling. Nobody holding anything open." },
         { s: 'hyunsuk', f: 'happy', t: "...Clean. It's clean. Look. Look at it. We're just in it. It's just us." },
         { cg: null }
+      ] },
+{ ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes
+        { n: "Cherry left them at the guesthouse turning with the empty bags folded under her arm, and counted them once more from the gate, moving her lips, and for once didn't say the number out loud." }
       ] },
       { n: "At the dorm corner under the lamp Junkyu stopped and turned round the way he always did, and opened his mouth, and shut it again, and laughed at himself, and waved instead, the whole arm, from the shoulder." },
       { s: 'asahi', f: 'neutral', t: "...I care. About all of it. You can tell them. They know." },
@@ -1281,6 +1329,9 @@
       { n: "Junkyu was on the drum game, alone, on Hard, losing badly and loudly. The other three were on the bench being his audience, which mostly meant Hyunsuk doing commentary and Asahi saying *no* at every miss." },
       { s: 'junkyu', f: 'happy', t: "Sol! Watch! I'm going to full combo this. I can feel it. I've never felt it before. This is the night." },
       { n: "He missed the fourth note. Hyunsuk called it like a horse race. Jaehyuk, without looking up from the paper he was reading, said *noted*." },
+      { ifFlag: 'dead.cherry', else: [ // Dec 16 2026 (Kat): play notes (Cherry at the hangouts)
+        { n: "Cherry was behind the bench with the day's unsold buns in a bag, not sitting, counting heads, and at the next miss she said *no* in Asahi's exact voice before Asahi could, and Asahi turned round and looked at her as if she'd lifted his wallet." }
+      ] },
       { s: 'junkyu', f: 'neutral', t: "...That's not the night. Okay. Next one's the night." },
       { n: "When she got up to go he looked over from the drums, sticks in his hands, and she saw it come up in him, the old habit, *say thank you*, and saw him catch it, and grin at himself for catching it, and play on instead." },
       { s: 'junkyu', f: 'happy', t: "Bye, Sol! Same time Tuesday! It's on the list! The other list! The meetings one, that one I'm allowed!" }

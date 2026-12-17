@@ -497,7 +497,7 @@
         { from: 'jihoon', t: 'the hate club is here. all four' },
         { from: 'jihoon', t: "they made a sign. i'm fine. this is fine" }
       ], reply: [
-        { t: 'what does the sign say', link: 'jihoon', notes: 2, then: [{ from: 'jihoon', t: 'it says PARK JIHOON HATE CLUB (PERSONAVERSE CHAPTER)' }, { from: 'jihoon', t: "it's laminated" }] },
+        { t: 'what does the sign say', link: 'jihoon', notes: 2, then: [{ from: 'jihoon', t: 'it says bestay central (personaverse chapter). all lowercase' }, { from: 'jihoon', t: "it's laminated" }] }, // Dec 16 2026 (Kat): play notes (their sign is the chat name)
         { t: "you're happy", link: 'jihoon', notes: 3, then: [{ from: 'jihoon', t: '...shut up' }] }
       ] },
       { id: 'eq-0728-ken', thread: 'ken', date: '7/28', events: ['eqx-last-grain'], msgs: [
@@ -1264,7 +1264,8 @@
         { from: 'eunchae', t: 'who wants to learn a dance in the boarding house hallway at 10pm' }, { from: 'kazuha', t: 'me. barefoot' }, { from: 'sakura', t: "mrs. oka said we can. she said 'stay up as late as you like, girls'" }
       ], reply: [{ t: 'me', then: [{ from: 'chaewon', t: 'six. good. 10pm' }] }, { t: 'we should practice at the dorm', then: [{ from: 'yunjin', t: 'yeah. dorm. the hallway there is better' }, { from: 'chaewon', t: 'dorm then. counting everyone at the door' }] }] },
       { id: 'eqa-trio', from: '8/1', to: '9/20', slot: 'evening', thread: 'jungwon', msgs: [
-        { from: 'jungwon', t: "Hagakure. Jay, Niki, Sunghoon and me. Three bowls and one argument." }, { from: 'jungwon', t: 'The argument is about you. Come and settle it.' }
+        { from: 'jungwon', t: "Hagakure. Jay, Niki and Sunghoon. Three bowls and one argument. I'm the fourth stool." }, // Dec 16 2026 (Kat): play notes (the trio is three; Jungwon is beside them)
+        { from: 'jungwon', t: 'The argument is about you. Come and settle it.' }
       ], reply: [{ t: "what's the argument", link: 'jungwon', notes: 2, then: [{ from: 'jungwon', t: "Whether you'd order the extra egg. I said yes. Niki has money on it." }] }, { t: 'coming. extra egg', link: 'jungwon', notes: 2, then: [{ from: 'jungwon', t: 'I won.' }] }] },
       { id: 'eqa-parents-r', from: '9/2', to: '9/20', thread: 'lees', msgs: [
         { from: 'jaesang-runners', t: 'Your mother and I walked to the fountain. We saw the girl from your class with the bow.' }, { from: 'solji-runners', t: 'yukari!! she bowed to us. your father bowed back too low' }

@@ -20,7 +20,7 @@
      eqx-sd-music-room   7/8  Thu after     Gekkoukan High · Music Room              Mark plays requests; never the station song
      eqx-sd-column       7/16 Fri lunch     Gekkoukan High · Stairwell               Danielle's rumours don't stick
      eqx-sd-first-last   7/20 Tue morning   Gekkoukan High · Gymnasium               the trio's first day is the closing ceremony
-     eqx-sd-club-form    9/2  Thu lunch     Gekkoukan High · Fire Stairs             the Hate Club registers as just "Club"
+     eqx-sd-club-form    9/2  Thu lunch     Gekkoukan High · Fire Stairs             the four register as just "Club" (no chat-name joke)
      eqx-sd-corner       9/7  Tue lunch     Gekkoukan High · Library                 the Hanlim corner table; chairs turned from the well
      eqx-sd-second-years 9/16 Thu after     Gekkoukan High · Classroom 2-B           Eunchae and Niki; the second-years' wishes
      eqx-sd-bread-stall  9/28 Tue lunch     Gekkoukan High · Hallway                 after the bridge: Jaemin gives the bread away; Chenle listens
@@ -457,7 +457,7 @@
     scene: [
     { bg: 'gekkoukan-fire-stairs', music: 'joy' },
     // BG: gekkoukan-fire-stairs — the outside fire stairs on the back of Gekkoukan's main building, gray-painted steel steps zigzagging down the wall in September sun, a view over the bike sheds and the playing field to the bay.
-    { n: "The Hate Club had been at Gekkoukan for two days, and on the second day at lunch they took the fire stairs." },
+    { n: "Junkyu, Jaehyuk, Asahi and Hyunsuk had been at Gekkoukan for two days, and on the second day at lunch they took the fire stairs." }, // Dec 16 2026 (Kat): play notes (9/2 rewritten: they never called themselves the hate club; that's only what the chat gets renamed)
     { n: "Nobody had told them about the fire stairs. That was the remarkable part. Nobody in their class had said *the fire stairs at the back of the main building are where you go to eat if you don't want to be found*; they'd simply walked out of their classroom at the bell in a line, four boys, and followed some instinct older than any school, down the corridor and round a corner and through a door marked *emergency use only* that wasn't locked, onto the gray steel landing on the outside of the building, two floors up, with the playing field below them and the bay beyond it and the September sun coming down like a hand." },
     { n: "Solar came out of the same door five minutes later because Junkyu had texted her *FIRE STAIRS. URGENT. BRING A PEN*, with nine exclamation marks." },
     { s: 'junkyu', f: 'happy', t: "She came. She came! I said she'd come. Asahi said she'd come too but I said it first. Sit. Sit on that step. That's the treasurer's step." },
@@ -467,14 +467,14 @@
     { s: 'hyunsuk', f: 'neutral', t: "Jungwon gave us the form. This morning. At the gate. He was standing there with the armband on handing out flyers about bicycle safety and I said, hey, how do you start a club here, as a joke, and he just *had one*. In his bag. Already filled in at the top. School name. Date." },
     { s: 'jaehyuk', f: 'neutral', t: "He's had it in his bag since April. Waiting. Like a sniper." },
     { s: 'hyunsuk', f: 'neutral', t: "Name of club. That's where we're stuck." },
-    { n: "At Hanlim they'd been the Hate Club, which was a joke, which had started as a joke and stayed one long after it stopped being funny to anyone outside it, and which they'd defended with the absolute seriousness of four boys who'd needed something to be in together. Solar remembered the sign on their door. Somebody's little sister had drawn a skull on it." },
-    { s: 'asahi', f: 'neutral', t: "We can't put *Hate Club*. It's in Japanese. It's going to a teacher. It's going to a teacher in Japanese." },
+    { n: "They'd never had a name at Hanlim. They'd had a lunch table, and a group chat, and the chat was called bestay central and had been since first year, except for the weeks when somebody got bored and renamed it park jihoon hate club, all lowercase, and Jihoon found out and changed it back and sulked about it for exactly as long as it took someone to do it again. Nobody had ever said either one out loud. Solar had been in that chat long enough to know neither was the kind of name you handed to a teacher." }, // Dec 16 2026 (Kat): play notes
+    { s: 'asahi', f: 'neutral', t: "We can't put the chat name. Either one. It's going to a teacher. It's going to a teacher in Japanese." }, // Dec 16 2026 (Kat): play notes
     { s: 'junkyu', f: 'neutral', t: "The teachers don't read anything. Hyunsuk could put *Satan's Club*. They'd stamp it." },
     { s: 'hyunsuk', f: 'serious', t: "...I'm not putting *Satan's Club*." },
     { s: 'jaehyuk', f: 'neutral', t: "Put just *Club*. *The Club.* It's mysterious. It's like a band." },
     { n: "Hyunsuk looked at the form for a long time. Then he wrote, very carefully, in a Japanese that he'd been practicing on the backs of receipts all summer, the characters for *club*, and nothing in front of them, and looked at it again, and his face did a small thing Solar hadn't seen it do before, almost shy." }, // Dec 13 2026 (Kat's answers) (American spelling)
-    { s: 'hyunsuk', f: 'neutral', t: "Just Club. Okay. Without the— without the first part. Just to see what it's like." },
-    { s: 'junkyu', f: 'surprised', t: "We're dropping *Hate*? Hyung. We're dropping *Hate*? That's our whole— that's our *brand*—" },
+    { s: 'hyunsuk', f: 'neutral', t: "Just Club. Okay. Without the— without a joke on it. Just to see what it's like." }, // Dec 16 2026 (Kat): play notes
+    { s: 'junkyu', f: 'surprised', t: "No joke? Hyung. Not even one? Not even *bestay*? The joke's our whole— that's our *brand*—" }, // Dec 16 2026 (Kat): play notes
     { s: 'asahi', f: 'neutral', t: "It's still us. It's just us without the joke in front. Write the members." },
     { n: "He wrote them. Four names, in katakana, the long ones squeezed into their boxes. There was a fifth box." },
     { choose: [
@@ -490,8 +490,8 @@
         { n: "Hyunsuk wrote it. *Yang Jungwon.* In the fifth box. Then he looked at it there and laughed, once, surprised, and didn't cross it out." }
       ] },
       { t: "What does the club do?", then: [
-        { s: 'junkyu', f: 'neutral', t: "We hate things." },
-        { s: 'asahi', f: 'neutral', t: "We used to hate things." },
+        { s: 'junkyu', f: 'neutral', t: "We rename the group chat." }, // Dec 16 2026 (Kat): play notes
+        { s: 'asahi', f: 'neutral', t: "We used to rename the group chat. He's down the hall now. It's less funny to his face." }, // Dec 16 2026 (Kat): play notes
         { s: 'jaehyuk', f: 'neutral', t: "We eat lunch on the stairs and nobody comes looking for us. That's it. That's the activity." },
         { n: "He said it to the sky. Nobody argued. A plane went over the bay, very high, silver, going somewhere." }
       ] }

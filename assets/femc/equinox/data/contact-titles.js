@@ -42,7 +42,7 @@
     trio: { 1: "Jungwon's boys · Hagakure", 4: 'Jay, Niki & Sunghoon', 8: 'My dinner table', max: 'The brothers I picked' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     cherry: { 1: "Cherry · Don't tell her anything", 4: 'Practice-cake supplier', 8: 'Official taster: me', max: 'Sweetest friend' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     'rio-saori': { 1: 'Tennis courts & library', 4: 'Serve & study', 8: 'Courtside company', max: 'My quiet corner' },
-    hateclub: { 1: 'The Hate Club (their name)', 4: 'Loud at Game Panic', 8: 'Four to a strip', max: 'Honorary member' },
+    hateclub: { 1: 'bestay central', 4: 'Loud at Game Panic', 8: 'Four to a strip', max: 'Honorary member' }, // Dec 16 2026 (Kat): play notes (the group chat's name)
 
     // ── The parents ──
     'parents-runners': { 1: 'Mom & Dad', 4: 'Fountain walkers', 8: 'Dad plans, Mom laughs', max: 'Home, wherever' },

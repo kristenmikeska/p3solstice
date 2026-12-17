@@ -575,8 +575,8 @@ window.FEMC_GAME_PROLOGUE = {
       { s: 'junpei', f: 'sad', t: "I don't care. I'm telling her anyway. We kept the room." }
     ] },
     { ifFlag: 'eqx-from-hoax-council', then: [
-      { n: "Jihoon's phone buzzed on his chest. He looked at it and laughed out loud, a short helpless sound, and held it up." },
-      { s: 'jihoon', f: 'happy', t: "Heeseung's at the guesthouse. He's on the phone to the faculty advisor. There *is* no faculty advisor. He's leaving voicemails for a man in another universe." },
+      { n: "Jihoon looked across the room at Jungwon in his straight chair and laughed out loud, a short helpless sound." }, // Dec 16 2026 (Kat): play notes (Heeseung isn't here; of the council only Jungwon came through)
+      { s: 'jihoon', f: 'happy', t: "He called the faculty advisor. Before you came in. Twice. There *is* no faculty advisor. He left voicemails for a man in another universe." },
       { s: 'cherry', f: 'neutral', t: "Let him. It's how he prays." }
     ] },
     { n: "Nobody could stop talking and nobody could start. That was what it was like. Every few minutes somebody would open their mouth to say a whole thing, and get three words into it, and stop, and look at her, and somebody else would start, and stop. It was the happiest she had ever seen any of them. It was the happiest she had ever been looked at, and it was too much, and it was not nearly enough." },

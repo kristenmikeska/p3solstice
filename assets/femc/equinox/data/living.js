@@ -772,12 +772,13 @@
 
   put('hateclub', {
     invite: {
-      ask: ["SOLAR. are u free. the arcade. we're losing and we need someone to lose WITH", "hate club emergency meeting. agenda: you come here", "we got out of class and came straight here. like adults. come", "are you free. hyunsuk says don't be needy. are you free"],
+      ask: ["SOLAR. are u free. the arcade. we're losing and we need someone to lose WITH", "emergency meeting. agenda: you come here", "we got out of class and came straight here. like adults. come", "are you free. hyunsuk says don't be needy. are you free"],
       ok: ["SHE SAID YES. guys. guys", "ok!! we'll save you a machine"],
       no: ["ok. meeting postponed. tragic", "ok. text us u got home. hyunsuk's asking. we're all asking"]
     },
     dayInvite: {
-      ask: ["tonight. arcade. the hate club has a new member. it's you. you didn't get a vote", "free tonight?? we found a game nobody can beat. we need to not beat it together", "tonight? arcade. asahi is going to try the dance machine. you have to see it"],
+      ask: ["tonight. arcade. the club has a new member. it's you. you didn't get a vote", // Dec 16 2026 (Kat): play notes (they don't call themselves the hate club)
+            "free tonight?? we found a game nobody can beat. we need to not beat it together", "tonight? arcade. asahi is going to try the dance machine. you have to see it"],
       ok: ["YES", "ok!! we'll be loud. louder"],
       no: ["ok", "tragic. ok"],
       sad: ["three no's. junkyu is writing a song about it. it's bad", "we still save you a machine. it's the broken one. it's tradition now"]
@@ -788,7 +789,7 @@
                   hint: 'Winter break: most evenings in the arcade, four of them and a pile of coats on the floor.' },
     holidays: {
       '1/3': { rank: 4, slot: 'evening', title: 'first game', place: 'Paulownia Mall · Game Panic', time: 'Evening', bg: 'gamepanic-inside', music: 'joy',
-        ask: "the hate club's first meeting of the year. first game of the year. we're five with jihoon. you're six. come", yes: 'im six. coming', ok: "SHE'S SIX. ok. seven o'clock. jihoon's walking you. he's pretending he isn't", sorry: "can't tonight. sorry", no: "ok. we'll play the first game in your honor. we'll lose in your honor",
+        ask: "the club's first meeting of the year. first game of the year. we're five with jihoon. you're six. come", yes: 'im six. coming', ok: "SHE'S SIX. ok. seven o'clock. jihoon's walking you. he's pretending he isn't", sorry: "can't tonight. sorry", no: "ok. we'll play the first game in your honor. we'll lose in your honor",
         scene: [
           { n: "The arcade had just opened again after the holiday, and was nearly empty, and the four of them were standing in a row in front of the old fighting cabinet in the corner with their coats in a pile on the floor and Jihoon a little apart, hood up, pretending he'd come by accident." },
           { s: 'junkyu', f: 'happy', t: "First game of the year decides the year. We all agreed. It's in the minutes. Hyunsuk wrote the minutes." },
