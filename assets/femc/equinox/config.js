@@ -197,7 +197,7 @@ window.FEMC_GAME_CONFIG = {
   },
   loading(kind, req) {
     const id = (req && (req.script || (req.op && (req.op.id || req.op)))) || '';
-    const well = kind === 'tartarus' || /^eqx-(well|first-hill|second-hill|third-hill|1023|1122|1221|0120|0218|0305)/.test(String(id)); // the Well's own fights (the Hills' full moons: 5/28, 6/26, 7/26; Act IV's 10/23, 11/22, 12/21; Act V's 1/20, 2/18, 3/5)
+    const well = kind === 'tartarus' || /^eqx-(well|first-hill|second-hill|third-hill|1023|1122|1221|0120|0218|0305|s6-0314|s6-0320|s6-0326|s6-0402|s6-0409)/.test(String(id)); // the Well's own fights (the Hills' full moons: 5/28, 6/26, 7/26; Act IV's 10/23, 11/22, 12/21; Act V's 1/20, 2/18, 3/5)
     return `assets/femc/equinox/art/loading-${well ? 'well' : 'between'}.webp?v=1`;
   },
   /* Battle side 1 (Nov 15; EQUINOX-TECH.md "Battle side 1: party and the Well"):
@@ -226,8 +226,16 @@ window.FEMC_GAME_CONFIG = {
     { id: 'hanni', name: 'Hanni', joins: '11/22', flag: 'joined-hanni' }
   ],
   navigators: [{ id: 'fuuka', from: '4/6' }],
-  dungeon: { name: 'The Well', from: 'the Well', go: 'Go down tonight.', ask: 'Go down tonight?', enter: 'Go down the Well',
-    explore: 'Go down, fight, find what\'s in the chests, come back up before the hour ends.', floor: n => (n ? `B${n}F` : 'none yet') },
+  // Act VI (Dec 16 2026): while the calendar's extension is on (core.js extCal) the words climb into the Sky; its floors (internal
+  // 233+) read ↑1F… (battle well.js floorLabel). Every other save: the Well's words, unchanged.
+  dungeon: { name: 'The Well',
+    get from() { return window.FEMC_GAME_CONFIG.skyOn() ? 'the Sky' : 'the Well'; },
+    get go() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Go up tonight.' : 'Go down tonight.'; },
+    get ask() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Go up tonight?' : 'Go down tonight?'; },
+    get enter() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Climb into the Sky' : 'Go down the Well'; },
+    get explore() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Climb, fight, find what\'s in the chests, come back down before the hour ends.' : 'Go down, fight, find what\'s in the chests, come back up before the hour ends.'; },
+    floor: n => (n ? (n > 232 ? `\u2191${n - 232}F` : `B${n}F`) : 'none yet') },
+  skyOn() { try { return !!(window.FemcGame && window.FemcGame.extCal && window.FemcGame.extCal()); } catch (e) { return false; } },
   // Go Out map pins for Equinox's own areas (data/places-extra.js), in % of the map art.
   mapPins: { okahouse: { x: 24, y: 24, l: 1, n: 'Oka House' } }, // n: the map's short label (Nov 27, Kat: the long name ran off the map)
   titlePage: '../p3equinox/femc-equinox.html', // its own site (Nov 17): the page's <base> points at /p3solstice

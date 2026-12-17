@@ -199,6 +199,50 @@
       pool: [['wn_harvester', 'sx_drift_jelly'], ['castle', 'tower'], ['sx_snow_globe', 'wn_harvester'], ['giant', 'basalt', 'machine'], ['sx_joya_bell', 'wn_harvester', 'castle'], ['dancer', 'pot', 'turret'], ['wn_harvester', 'seeker'], ['sx_black_sun'], ['sx_joya_bell', 'sx_drift_jelly', 'wn_harvester']],
       strong: [['seeker', 'wn_harvester', 'wn_harvester'], ['castle', 'tower', 'knight']] })
   ];
+  /* ── Act VI groundwork: the Sky (Dec 16 2026; EQUINOX-TECH.md "Act VI groundwork") ──
+     Four blocks climbed above the Well and one last floor, internal floors 233-313 (labels ↑1F-↑81F through floorLabel; the
+     Well keeps B1F-B232F, and New Game+'s descent, built later, must take internal 314 onward and label them itself). Added
+     only when the night's request says the life sim's calendar extension is on (core.js yearRequest `ext`, read from the
+     parent's FemcBridge at load), so no other save, the life-sim page or practice ever lists them. Opening: the calendar
+     extension's floorCaps (a block opens when the cap reaches its last floor; its last floor waits for its op).
+     Not built yet, waiting for Kat's art (no placeholders): the four guardians and their second forms, the five operations'
+     fights (D.ops), the Usher (the stalker), the side-on layer sets and the backdrops (bg/eqx-sky-<block>.webp, the names
+     the art will take; until then the walker falls back to the node map and the backdrop is empty). Regulars are re-skins
+     of existing Shadows under Sky names, as the Worn are ([names: confirm]). */
+  const SKY_FROM = 232;
+  const floorLabel = n => (n > SKY_FROM ? `\u2191${n - SKY_FROM}F` : `B${n}F`);
+  const skyOn = (() => { try { const B = W.parent !== W ? W.parent.FemcBridge : null, h = B && B.handoff && B.handoff(); return !!(h && h.request && h.request.ext); } catch (e) { return false; } })();
+  if (skyOn) {
+    Object.assign(E, {
+      gr_applause: worn('twins', 'Granted Applause', 'An ovation with nobody clapping. It was wished for, and it got it, and it can’t stop.'),
+      gr_seat: worn('magus', 'Granted Seat', 'The best seat, kept warm for ever for someone who isn’t coming.'),
+      gr_return: worn('giant', 'Granted Return', 'Somebody came home, exactly as asked. Nobody is inside the coat.'),
+      gr_bloom: worn('venus', 'Granted Bloom', 'A flower that was asked never to wilt, and didn’t, and can’t.'),
+      gr_stamp: worn('balance', 'Granted Stamp', 'A stamp that says yes to everything. It says it very hard.')
+    });
+    const sky = (id, name, a, b, step, o) => { const fl = span(a, b, step); return Object.assign({ id, name, bg: `${BG}eqx-sky-${id}.webp`, floors: fl.floors, landings: fl.landings, up: true }, o); };
+    well.push(
+      sky('noon', 'The Noon Side', 233, 252, 4, { color: '#f4f1ea', tint: '#5a5650', op: 'eqx-s6-0314', lvl: 59,
+        rooms: { event: 1.3, chest: 1.2, rest: 1.1, puzzle: 1.1, trap: 0.8 },
+        pool: [['gr_applause', 'sx_drift_jelly'], ['gr_seat', 'twins'], ['gr_applause', 'gr_seat', 'magus'], ['sx_snow_globe', 'gr_applause'], ['gr_seat', 'sx_joya_bell']],
+        strong: [['gr_applause', 'gr_applause', 'gr_seat'], ['sx_joya_bell', 'sx_snow_globe', 'magus']] }),
+      sky('night', 'The Night Side', 253, 272, 4, { color: '#e8e8f0', tint: '#2a2a34', op: 'eqx-s6-0320', lvl: 63,
+        rooms: { trap: 1.3, vault: 1.2, event: 1.2, rest: 1, crack: 1.1 },
+        pool: [['gr_return', 'sx_drift_jelly'], ['gr_seat', 'pesce'], ['gr_return', 'gr_applause'], ['sx_black_sun', 'gr_return'], ['gr_return', 'gr_seat', 'sx_snow_globe']],
+        strong: [['gr_return', 'gr_return', 'giant'], ['sx_black_sun', 'gr_seat', 'gr_applause']] }),
+      sky('garden', 'The West Heaven Garden', 273, 292, 4, { color: '#f6f6ee', tint: '#3a4038', op: 'eqx-s6-0326', lvl: 67,
+        rooms: { rare: 1.3, event: 1.3, altar: 1.1, rest: 1, trap: 1 },
+        pool: [['gr_bloom', 'venus'], ['gr_bloom', 'gr_return'], ['seeker', 'gr_bloom'], ['gr_bloom', 'gr_bloom', 'sx_joya_bell'], ['gr_return', 'seeker']],
+        strong: [['gr_bloom', 'gr_bloom', 'seeker'], ['seeker', 'gr_return', 'sx_black_sun']] }),
+      sky('hall', 'The Answering Hall', 293, 312, 4, { color: '#eef2ea', tint: '#2e3a32', op: 'eqx-s6-0402', lvl: 71,
+        rooms: { strong: 1.4, vault: 1.3, puzzle: 1.2, event: 1.2, rest: 1 },
+        pool: [['gr_stamp', 'balance'], ['gr_stamp', 'gr_seat'], ['gr_stamp', 'gr_bloom', 'castle'], ['tower', 'gr_stamp'], ['gr_stamp', 'gr_stamp', 'gr_return']],
+        strong: [['gr_stamp', 'gr_stamp', 'tower'], ['castle', 'tower', 'gr_stamp']] }),
+      // The summit: the last operation's floor only (cap 313 from 4/9); the pool is never walked, it's there so the builder has one.
+      sky('summit', 'The Summit', 313, 313, 1, { color: '#ffffff', tint: '#4a4a4a', op: 'eqx-s6-0409', lvl: 75,
+        rooms: { rest: 1 }, pool: [['gr_stamp', 'gr_return']], strong: [['gr_stamp', 'gr_stamp', 'gr_return']] })
+    );
+  }
   // Levels: an entry without @ gets max(its own level, the block's − 3), plus up to 4 going down; strong groups block + 2.
   const lv = (k, n) => (k.includes('@') || !E[k] ? k : `${k}@${Math.max(E[k].lvl || 1, n)}`);
   well.forEach(b => { b.strong = b.strong.map(g => g.map(k => lv(k, b.lvl + 2))); });
@@ -213,7 +257,7 @@
       const at = N > 1 ? Math.round(fi * (Pn - win) / (N - 1)) : 0, t = N > 1 ? fi / (N - 1) : 0;
       const top = fi === N - 1, landing = lands.includes(n), gate = gates.includes(n);
       const pool = b.pool.slice(at, at + win).map(g => g.map(k => lv(k, b.lvl - 3 + Math.round(t * 4))));
-      floors.push({ id: 'f' + n, label: `B${n}F`, gameFloor: n, block: b.name, blockId: b.id, bi, fi, t, bg: b.bg, color: b.color, tint: b.tint,
+      floors.push({ id: 'f' + n, label: floorLabel(n), gameFloor: n, sky: !!b.up, block: b.name, blockId: b.id, bi, fi, t, bg: b.bg, color: b.color, tint: b.tint,
         pool, strong: b.strong, nav: fi === 0 ? 'block_' + b.id : 'floor', top, op: top ? b.op : null, landing, gate,
         access: fi === 0 || gate ? 1 : landing ? 0.3 : 0.55, layers: landing ? 3 : 5 + Math.min(2, Math.floor(bi / 2)), rooms: b.rooms || {}, lvl: b.lvl,
         guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false });
@@ -276,7 +320,7 @@
   D.events.lines.forEach(l => { l[3] = 'fuuka'; });
 
   // battle.js: the hub, the barrier and the stairs (unset = Tartarus's words).
-  D.dungeon = { name: 'The Well', caps: 'THE WELL', up: 'down', higher: 'deeper', climb: 'Go on down', top: 'Bottom', hint: 'Go as deep as you like', entrance: 'The mouth of the Well', tonight: 'Tonight’s descent', floor: n => `B${n}F`, keep: 'Keep going down', atStairs: 'At the bottom of the stairs',
+  D.dungeon = { name: 'The Well', caps: 'THE WELL', up: 'down', higher: 'deeper', climb: 'Go on down', top: 'Bottom', hint: 'Go as deep as you like', entrance: 'The mouth of the Well', tonight: 'Tonight’s descent', floor: floorLabel, keep: 'Keep going down', atStairs: 'At the bottom of the stairs',
     reaper: STALKER, reaperWord: 'Mother', reaperIntro: 'two knocks, and the door opens' };
   // Nov 22 (Kat: the Well still said Tartarus): the key, Fuuka's lines that named the tower, two events' wording.
   if (D.items && D.items.tartarus_key) Object.assign(D.items.tartarus_key, { name: 'Well Key', desc: 'An old iron key on a wet string. Opens one locked chest in the Well.' });
@@ -308,7 +352,9 @@
   const TT = W.FemcTartarus;
   if (!TT || !TT.EVENTS) return;
   const ord = md => { const [m, d] = String(md).split('/').map(Number); return (m >= 4 ? m - 4 : m + 8) * 100 + d; }; // the year runs April → March
-  const since = (c, md) => !!(c.HO && c.HO.date && c.HO.date.md) && ord(c.HO.date.md) >= ord(md);
+  // Dec 16 2026 (Act VI): a night in April 2011 or later (the calendar extension) is past every bare 'M/D' of the year.
+  const lateYear = h => { const y = +String((h && h.iso) || '').slice(0, 4), m = +String((h && h.iso) || '').slice(5, 7); return y > 2011 || (y === 2011 && m >= 4); };
+  const since = (c, md) => !!(c.HO && c.HO.date && c.HO.date.md) && (lateYear(c.HO.date) || ord(c.HO.date.md) >= ord(md));
   const one = (c, a) => a[Math.floor(c.rand() * a.length)];
   const team = c => c.roster().map(m => m.id);
   const has = (c, ...ids) => { const t = team(c); return ids.every(id => t.includes(id)); };
@@ -689,7 +735,7 @@
   const CHENLE_FROM = 96, CHENLE_DATE = '7/26';
   const navOn = (c, f) => (f.gameFloor || 0) >= CHENLE_FROM && since(c, CHENLE_DATE);
   D.navigator2 = { id: 'chenle', name: 'Chenle', from: CHENLE_FROM,
-    on: ho => !!(ho && ho.date && ho.date.md) && ord(ho.date.md) >= ord(CHENLE_DATE),
+    on: ho => !!(ho && ho.date && ho.date.md) && (lateYear(ho.date) || ord(ho.date.md) >= ord(CHENLE_DATE)),
     lines: {
       block_thirdhill: ['Chenle here. Fuuka-noona hands you over at the static. Left side’s loud, right side’s louder. Go down the middle.', 'serious'],
       block_roadhome: ['The Road Home. It’s a straight line on my map and it is not a straight line. Walk, don’t run. Running’s loud.', 'serious'],
