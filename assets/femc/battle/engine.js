@@ -530,6 +530,8 @@ window.FemcBattleEngine = (() => {
   }
   /* The list's NEW mark goes once she's looked at it. */
   function seenSkill(save, id) { if (save.fresh && Array.isArray(save.fresh.solar)) save.fresh.solar = save.fresh.solar.filter(r => r !== rootOf(id)); }
+  // Party members the engine's own lines call "his" (everyone else in a party is "her"; Shadows stay "its").
+  const HIS_TURN = new Set(['akihiko', 'junpei', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'jihoon', 'mark', 'jaemin', 'chenle', 'jaehyun', 'jay', 'niki', 'sunghoon', 'ryoji']);
   const SEES = ['akihiko', 'yukari', 'junpei', 'mitsuru', 'aigis', 'ken', 'koromaru', 'shinjiro'];
   function statsFor(mid, save, lvl = lvlOf(save, mid), fx = treeFx(save.nodes, save.rad), opts = {}) {
     const D = DATA(), m = member(mid), L = lvl - D.progression.startLevel, s = {};
@@ -2036,7 +2038,7 @@ window.FemcBattleEngine = (() => {
       // Tired members sometimes lose a turn.
       if (canAct && !forced && u.side === 'party' && u.tired && R() < D.progression.tired.skip) { ev.push({ t: 'tiredSkip', tgt: u.id }); canAct = false; }
       // Back Off!: a shoved foe loses this turn.
-      if (u.skipNext) { u.skipNext = false; if (canAct) { canAct = false; ev.push({ t: 'msg', text: `${u.name} is still reeling and loses its turn.`, src: u.id }); } }
+      if (u.skipNext) { u.skipNext = false; if (canAct) { canAct = false; ev.push({ t: 'msg', text: `${u.name} is still reeling and loses ${u.side === 'party' ? (HIS_TURN.has(u.mid) ? 'his' : 'her') : 'its'} turn.`, src: u.id }); } }
       // Equinox Act VI crown: Head Count (Chaewon): the foes' second turn of the battle is counted out (once a battle).
       if (canAct && !forced && u.side === 'enemy') {
         S.foeTurns = (S.foeTurns || 0) + 1;
