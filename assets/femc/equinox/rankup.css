@@ -122,3 +122,7 @@
 .gs-rank.eqx-rk .eqx-rk-me.lf img { position: absolute; max-width: none; object-fit: fill; transform: none; }
 .gs-rank.eqx-rk .eqx-rk-thread { z-index: 1; }
 .gs-rank.eqx-rk .eqx-rk-face { z-index: 3; }
+
+/* Dec 18 2026 (art section 86): a group link's own picture, 3:2 in place of the square portrait box */
+.gs-rank.eqx-rk .eqx-rk-face.grp { aspect-ratio: 3 / 2; height: 70cqh; right: -4cqw; }
+@container (max-width: 720px) { .gs-rank.eqx-rk .eqx-rk-face.grp { height: auto; width: 96cqw; right: -6cqw; } }

@@ -136,6 +136,24 @@
       (ln ? `<div class="eqx-rk-line${ln.note ? ' note' : ''}"><b>${esc(G().name(speaker) || l.short)}</b><p>${esc(ln.t)}</p></div>` : ''));
     fitMe(inner.querySelector('.eqx-rk-me'));
     thread(box, n, top);
+    groupArt(box, inner, l);
+  }
+
+  // Dec 18 2026 (art section 86): a group or parents link shows its own group picture (3:2, transparent) in place of the
+  // borrowed first member's face; the thread is redrawn to end at it. No picture (or it fails to load): today's face stays.
+  const GROUPS = ['ken-koromaru', 'fuuka-chenle', 'rio-saori', 'jaemin-sunoo', 'parents-runners', 'trio', 'parents-strangers', 'hateclub', 'parents-hoax'];
+  function groupArt(box, inner, l) {
+    if (!l || GROUPS.indexOf(l.id) < 0) return;
+    const im = new Image();
+    im.onload = () => {
+      if (!box.isConnected) return;
+      let wrap = inner.querySelector('.eqx-rk-face');
+      if (!wrap) { inner.querySelector('.eqx-rk-me').insertAdjacentHTML('beforebegin', '<div class="eqx-rk-face"><img alt=""></div>'); wrap = inner.querySelector('.eqx-rk-face'); }
+      wrap.classList.add('grp');
+      wrap.querySelector('img').src = im.src;
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+    };
+    im.src = ART + 'group/eq-group-' + l.id + '.webp?v=1';
   }
 
   // A, Kat's crack pictures over the card: the last rank's stage underneath, this rank's fading in over it.

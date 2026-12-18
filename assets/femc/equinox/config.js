@@ -70,7 +70,7 @@ window.FEMC_GAME_CONFIG = {
     'jaesang-runners': 'jaesang-equinox', 'solji-runners': 'solji-equinox', 'taesang-strangers': 'taejoon-equinox',
     'miyeon-strangers': 'miseon-equinox', 'kim-dad': 'kimdad-equinox', 'kim-mom': 'kimmom-equinox',
     /* Nov 20: Kat's Equinox remakes of four Solstice faces */
-    jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox',
+    jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', junkyu: 'junkyu-equinox', hyunsuk: 'hyunsuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox',
     /* art batch 16 (Nov 23): Jay, Sunghoon and Niki's Equinox faces */
     jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox' },
   /* art (art batch 3): Equinox's own picture for a Solstice one, keyed by the path under assets/femc/. Read by battle/data.js

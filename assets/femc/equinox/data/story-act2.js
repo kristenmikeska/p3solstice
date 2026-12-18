@@ -1106,6 +1106,8 @@
     // CG: eqx-last-grain — gray dawn light through paper screens onto a long low wooden table, a lamp still lit; seen from behind, a heavy-set boy in an untucked school shirt sitting upright alone at the far end with his head bowed, a clean empty plate and a neatly folded napkin in front of him, a small boy frozen in the doorway with a dog's lead in his hand.
     { cg: 'eqx-last-grain' },
     { n: "There was no blood. Not a drop. Not on the shirt, not on the cushion, not on the table." },
+    // CG: eqx-last-grain-plate — (84A, Dec 18) the plate in front of him, close
+    { cg: 'eqx-last-grain-plate' },
     { n: "In front of him on the table there was a plate. White, clean, empty, wiped. The chopsticks laid across it, together, neat. And beside the plate his napkin, folded in four, a perfect square, and on the top fold, faint, a thumbprint in flour." },
     { n: "His eyes were open. They were looking at the plate. He looked, Ken said afterward, to the police, to Mitsuru, to nobody, for a month, over and over, like he was still hungry." },
     { n: "Ken didn't scream. He told Solar that later, as if it mattered, as if it were something he'd done wrong. He backed out of the room without turning round, the way you're supposed to with a bear, and out of the door, and sat down on the step next to Koromaru, and got his phone out of his shorts, and his hands were steady, and he called the dorm, and when Akihiko answered on the second ring he said, in a perfectly clear voice, *Akihiko-senpai, I need you to come to the boarding house, please. Nozomi-senpai's dead. Please bring Solar-senpai. Please don't bring Junpei-senpai. Please hurry.*" },
@@ -1139,8 +1141,11 @@
     { n: "Not at the front room. Not at the stretcher. At the landlady, at the stove, with the kettle." },
     { s: 'aigis', f: 'neutral', t: "...Mrs. Oka. Your heart rate is very—" },
     { s: 'mrsoka', f: 'neutral', t: "Oh, you're cold, child. Look at your hands. Here. Here, hold this. Hold it till you're warm." },
+    // CG: eqx-last-grain-tea — (84B, Dec 18) the tea pressed into Aigis's hands
+    { cg: 'eqx-last-grain-tea' },
     { n: "She put a cup of tea into Aigis's hands, both of them, and closed Aigis's fingers round it with her own gloved ones, gently, and held them there a moment, and smiled up into her face, wet-eyed, and patted her hands, twice, and turned back to the stove." },
     { n: "Aigis stood holding the cup. She didn't drink from it. She didn't finish her sentence. She stood in the doorway holding the hot cup in both hands for a long time without moving, the way a machine stands when it's waiting for a process to finish, and then she looked at Solar, across the kitchen, and her face did something Solar had never seen it do." },
+    { cg: null },
     { n: "Later, on the walk back up the hill, behind the others, Aigis said, very quietly, without turning her head, *I would like to take that reading again. I was interrupted.* And then, a few steps later, *I think I was interrupted on purpose.*" },
     { n: "Ken didn't drink his tea. He left it on the step, full, and Koromaru, when nobody was looking, knocked it over with his nose, and stood in the spill, and growled at it." },
     { place: 'Iwatodai Dorm · Dining Room', time: 'Morning', bg: 'iwatodaidorm-diningroom', music: 'tender', soft: true },
@@ -1166,9 +1171,12 @@
     { s: 'akihiko', f: 'neutral', t: "Sixty-three twenty-one, the twenty-fifth. Tonight it'll be over sixty-four. I'd bet anything. Forty seconds. In a night that was mostly a full moon." },
     { s: 'akihiko', f: 'serious', t: "It did that in April. Thirteen seconds the night after the guesthouse. I said something got fed. I said it like a joke." },
     { n: "Haechan was on the floor by the stereo with Minji's silver recorder in his hand. He'd taped the red last night, like every night, from the laundry room, a meter from the yard door. He'd listened to it this afternoon. He hadn't said anything about it all day. Now he put it on the coffee table, in the middle, among the cups, and pressed play, and turned it up." },
+    // CG: eqx-hunted — (84C, Dec 18) the lounge round the player
+    { cg: 'eqx-hunted' },
     { n: "The hum of the red. Nothing else, for a long time. Then, under it, far off, through a wall, the way it had been in April: a woman humming. The lullaby. Three up, two down, a long one. Happy. Unhurried." },
     { n: "And under the humming, keeping time with it, a sound. Soft. Wet. Rhythmic. Over and over, patient, the slap and push of something heavy and pale being worked with both hands on a wooden board." },
     { n: "Kneading." },
+    { cg: null },
     { n: "Hyein got up and went out of the room very fast and they heard her in the downstairs bathroom. Hanni went after her. Haechan pressed stop." },
     { s: 'haechan', f: 'neutral', t: "...That's from the boarding house side. It's always from the boarding house side. I didn't want to say. In April. I thought it was the river." },
     { n: "Nobody in the room looked at the four girls from the boarding house. Everybody in the room was very careful not to." },
@@ -1227,6 +1235,8 @@
       ] }
     ] },
     { n: "At twelve the town went red." },
+    // CG: eqx-hunted-red — (84D, Dec 18) the town gone red from the roof
+    { cg: 'eqx-hunted-red' },
     { n: "The coffins came up in every bed in Iwatodai, the way they had every night since April, and Solar, on the roof, without meaning to, looked down the hill to where she knew the river street was. She couldn't see it. She didn't need to. Minji would have it on the camera in the morning, from the guesthouse roof, and Solar knew already what it would show." },
     { n: "Every coffin in the town. Every one, in every bed, in every window, that had faced the island and the school every night since spring." },
     { n: "Turned in the night, very slightly, all together, the way a crowd turns when somebody walks into a room. Not toward the island. Not toward their own front doors." },

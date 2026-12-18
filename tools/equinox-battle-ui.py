@@ -604,6 +604,7 @@ CHAR_X, PER_X = 0.36, 0.67           # where the fighter and the Persona stand o
 def skill_name_ok(n):
     """an eq-fx-<n>.png that fx.js can play: an element (+ -heavy or -<member id>), a heal / support / instant kill, an ailment"""
     if n in ELEMS or n in SKILL_SOLO: return True
+    if n.startswith('boss-'): return True  # Dec 18: section 77, the bosses' second-form signature moves (phase.js eqxFx)
     e, _, s = n.partition('-')
     return e in ELEMS and (s == 'heavy' or s in FINISH_WHO)
 

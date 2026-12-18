@@ -1470,6 +1470,111 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 398
  },
+ "eqx-home-anonymous": {
+  "h": 522,
+  "poses": {
+   "frames": [
+    "eqx-home-anonymous-pose-0",
+    "eqx-home-anonymous-pose-1",
+    "eqx-home-anonymous-pose-2",
+    "eqx-home-anonymous-pose-3",
+    "eqx-home-anonymous-pose-4",
+    "eqx-home-anonymous-pose-5"
+   ],
+   "scale": 1.0675,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 520
+ },
+ "eqx-home-mudwader": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-home-mudwader-pose-0",
+    "eqx-home-mudwader-pose-1",
+    "eqx-home-mudwader-pose-2",
+    "eqx-home-mudwader-pose-3",
+    "eqx-home-mudwader-pose-4",
+    "eqx-home-mudwader-pose-5"
+   ],
+   "scale": 1.1981,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 574
+ },
+ "eqx-home-snow-angel": {
+  "h": 482,
+  "poses": {
+   "frames": [
+    "eqx-home-snow-angel-pose-0",
+    "eqx-home-snow-angel-pose-1",
+    "eqx-home-snow-angel-pose-2",
+    "eqx-home-snow-angel-pose-3",
+    "eqx-home-snow-angel-pose-4",
+    "eqx-home-snow-angel-pose-5"
+   ],
+   "scale": 1.0617,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 530
+ },
  "eqx-reflection-aigis": {
   "h": 532,
   "poses": {

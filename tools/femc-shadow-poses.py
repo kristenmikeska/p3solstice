@@ -436,6 +436,9 @@ for _n in ('eqx-boss-knock eqx-boss-first-hill eqx-boss-second-hill eqx-boss-thi
 for _n in ('worn-glove-scar-burn worn-glove-scar-bolt worn-mask-scar-crack worn-mask-scar-frost worn-net-scar-cut '
   'worn-uniform-scar-holes worn-audience-scar-burn worn-glove-grown worn-mask-grown').split():
  ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Equinox home floors' Shadows (EQUINOX-ART-TODO 78D-F, Dec 18 2026): cut ahead of the home floors' build (EQUINOX-HOME-FLOORS-PLAN.md).
+for _n in 'home-snow-angel home-mudwader home-anonymous'.split():
+ ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Equinox's reflection Shadows (EQUINOX-ART-TODO 34 / 35, manifest batch 184, Nov 23 2026): eq-reflection-<fighter id>.png ->
 # eqx-reflection-<id>, eq-returned-<id>.png -> eqx-returned-<id>, same 3x2 BOSS_STATES sheets, kept in Equinox/equinox portraits:sheets/ (Kat, Nov 24).
 # Drawn mirror-reversed on purpose: never flip them in code. Wired in equinox/battle/well.js "Reflection rooms".
