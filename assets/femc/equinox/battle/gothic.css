@@ -247,7 +247,10 @@
 .gx .gx-stamp .sa { position: relative; display: inline-block; transform: rotate(7deg); }
 .gx .gx-stamp img { display: block; width: 54vw; height: auto; max-width: none; }
 .gx .gx-stamp.critical { top: 30%; left: 62%; } .gx .gx-stamp.critical img { width: 26vw; }
-.gx .gx-stamp b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%) rotate(-6deg); font: italic 900 calc(7.4 * var(--u))/1 var(--gx-loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--gx-ink); }
+.gx .gx-stamp b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); font: italic 900 calc(7.4 * var(--u))/1 var(--gx-loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--gx-ink); }
+/* Victory sits on the middle of its own box (the paper strip left of the clock), along its slant, not on the middle of the
+   picture (measured on the art; same fix as demo 166, commit a0909956) */
+.gx .gx-stamp.victory b { left: 43.3%; top: 55.8%; transform: translate(-50%, -46%) rotate(-3.4deg); }
 @keyframes gx-slam { from { transform: translate(-50%, -50%) rotate(-24deg) scale(2.4); opacity: 0; } to { transform: translate(-50%, -50%) rotate(-7deg) scale(1); opacity: 1; } }
 @keyframes gx-unslam { from { transform: translate(-50%, -50%) rotate(-7deg) scale(1); opacity: 1; } to { transform: translate(-30%, -50%) rotate(-7deg) scale(1.05); opacity: 0; } }
 /* the fight's start: the turn-change slash (64T) and Fight! (64R) over today's floor line */
@@ -255,8 +258,10 @@
 .gx .bt-intro.gx-intro b { top: 66%; font-size: calc(2.6 * var(--u)); letter-spacing: .3em; color: var(--gx-bone); text-shadow: .25vh .25vh 0 var(--gx-ink); }
 .gx .bt-intro.gx-intro b small { color: var(--gx-red2); }
 .gx .gx-start { position: absolute; left: 50%; top: 44%; z-index: 3; transform: translate(-50%, -50%); animation: gx-slam .32s var(--gx-tick) .22s both; }
-.gx .gx-start img { display: block; width: 54vw; height: auto; max-width: none; transform: rotate(7deg); }
-.gx .gx-start b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%); font: italic 900 calc(7.4 * var(--u))/1 var(--gx-loud); color: var(--gx-bone); text-shadow: .3vh .3vh 0 var(--gx-red); text-transform: uppercase; letter-spacing: .04em; }
+.gx .gx-start .sa { position: relative; display: inline-block; transform: rotate(7deg); }
+.gx .gx-start img { display: block; width: 54vw; height: auto; max-width: none; }
+/* Fight! sits on the middle of its black band, along the band's slant (measured on the art; demo 166, commit a0909956) */
+.gx .gx-start b { position: absolute; left: 57.4%; top: 51.9%; transform: translate(-50%, -46%) rotate(-5.5deg); font: italic 900 calc(7.4 * var(--u))/1 var(--gx-loud); color: var(--gx-bone); text-shadow: .3vh .3vh 0 var(--gx-red); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
 .gx .gx-wipe { position: absolute; z-index: 51; left: 0; top: 34vh; width: 130vw; pointer-events: none; animation: gx-wipe .75s cubic-bezier(.6, 0, .3, 1) forwards; }
 .gx .gx-wipe img { display: block; width: 100%; height: auto; max-width: none; }
 @keyframes gx-wipe { from { transform: translateX(-105%); } to { transform: translateX(80%); opacity: .2; } }

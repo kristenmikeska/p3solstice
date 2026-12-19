@@ -597,8 +597,16 @@
     },
     intro(o) {
       const el = o.el; el.classList.add('gx-intro');
+      // demo 117 take G (encounter.js): the cut into the fight, played over the battle screen; battle.js waits for it.
+      // Rush or cut-ins Off, or nothing to draw it with: the turn-change slash and Fight! as before.
+      const EN = window.FemcEqxEncounter;
+      if (EN && !A.rush() && A.cutins() !== 'off') {
+        let p = null;
+        try { p = EN.play({ host: root, floor: o.floor, group: o.group, speed: spd(), reduced: still(), perf: A.perf(), calm: A.calm(), shake: A.shake(), sfx: A.sfx, mark: A.mark }); } catch (e) { p = null; }
+        if (p) { el.style.visibility = 'hidden'; return p; }
+      }
       wipe();
-      if (hasUI('start')) el.insertAdjacentHTML('beforeend', '<span class="gx-start"><img alt="" src="' + ui('start') + '"><b>Fight!</b></span>');
+      if (hasUI('start')) el.insertAdjacentHTML('beforeend', '<span class="gx-start"><span class="sa"><img alt="" src="' + ui('start') + '"><b>Fight!</b></span></span>');
     },
     allout(o) { const f = o.u && figs.get(o.u.id); if (f) seq(f, [['moves', 0]], 700); },
     win(o) {

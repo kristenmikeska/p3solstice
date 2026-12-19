@@ -1,0 +1,83 @@
+/* Persona 3: Equinox · the cut into a fight (demo 117 take G, "Pounce in panels", Kat's pick Dec 19 2026). encounter.js builds
+   it over the battle screen (.eqn on the battle root), then a black-and-red band whips across and the fight is behind it.
+   Copied from mockups/equinox-ideas/encounter.html (.nx-*), scoped to .eqn. Oxblood, bone and near-black only. */
+.eqn { --ink: #0a0304; --bone: #f6efe9; --red: #d7102c; --crim: #8f0b1f; --clot: #4a0a12;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --tick: cubic-bezier(.3, 1.9, .45, 1);
+  position: absolute; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; container-type: size; background: var(--ink); }
+.eqn.fought { background: transparent; }
+.eqn img { max-width: none; }
+.eqn .nx-cam { position: absolute; inset: 0; transform-origin: 50% 70%; }
+.eqn .nx-bg { position: absolute; left: -4%; top: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; filter: brightness(.55) saturate(.75); }
+.eqn .nx-act { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.eqn .nx-act img { position: absolute; max-width: none; pointer-events: none; }
+.eqn .nx-fbox { position: absolute; left: 0; bottom: 0; width: 0; }
+.eqn .nx-sh { left: 0; bottom: 0; width: auto; transform: translateX(-50%); }
+.eqn .nx-ghost img { filter: brightness(.35) sepia(1) hue-rotate(-50deg) saturate(6); }
+/* a P5 freeze frame: the room drops away to red halftone and a black band, the figures go to ink */
+.eqn .nx-frz { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(10, 3, 4, .92) 0 31%, transparent 34%) 0 0 / 1.5cqh 1.5cqh, linear-gradient(112deg, var(--red) 0 44%, var(--ink) 44% 57%, var(--crim) 57%); }
+.eqn .nx-frz.amb { background: radial-gradient(circle, rgba(215, 16, 44, .85) 0 28%, transparent 31%) 0 0 / 1.3cqh 1.3cqh, linear-gradient(68deg, var(--ink) 0 38%, var(--clot) 38% 62%, var(--ink) 62%); }
+.eqn.frz .nx-frz { opacity: 1; }
+.eqn.frz .nx-bg { opacity: 0; }
+.eqn.frz .ink-pop img { filter: contrast(1.45) saturate(1.3) drop-shadow(.45cqh 0 0 var(--bone)) drop-shadow(-.45cqh 0 0 var(--bone)) drop-shadow(.9cqh .9cqh 0 var(--ink)); }
+.eqn.frz .ink-d img { filter: brightness(0) drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.3cqh 0 0 var(--bone)); }
+.eqn.frz .ink-b img { filter: grayscale(1) brightness(2.4) contrast(1.8) drop-shadow(.5cqh .4cqh 0 var(--ink)) drop-shadow(0 0 .4cqh var(--red)); }
+/* speed lines */
+.eqn .nx-focus { position: absolute; inset: -30%; z-index: 4; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 3deg at 50% 50%, transparent 0 2.3deg, rgba(246, 239, 233, .55) 2.3deg 2.7deg, transparent 2.7deg 4.4deg, rgba(10, 3, 4, .7) 4.4deg 5.1deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 17%, #000 40%); mask: radial-gradient(circle at 50% 50%, transparent 17%, #000 40%);
+  animation: nxjit .1s steps(2) infinite; }
+.eqn .nx-focus.on { opacity: 1; }
+@keyframes nxjit { 50% { transform: rotate(1.4deg) scale(1.02); } }
+.eqn .nx-streak { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 2.1cqh, rgba(246, 239, 233, .42) 2.1cqh 2.35cqh, transparent 2.35cqh 3.7cqh, rgba(215, 16, 44, .5) 3.7cqh 3.9cqh, transparent 3.9cqh 5.6cqh);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 14cqw, transparent 14cqw 19cqw, #000 19cqw 27cqw, transparent 27cqw 41cqw); mask: repeating-linear-gradient(90deg, #000 0 14cqw, transparent 14cqw 19cqw, #000 19cqw 27cqw, transparent 27cqw 41cqw);
+  animation: nxstreak .14s linear infinite; }
+.eqn .nx-streak.on { opacity: 1; }
+@keyframes nxstreak { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: -41cqw 0; mask-position: -41cqw 0; } }
+.eqn .nx-flash { position: absolute; inset: 0; z-index: 30; opacity: 0; pointer-events: none; background: var(--bone); }
+.eqn .nx-dark { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(10, 3, 4, .97) 0 20%, rgba(10, 3, 4, .6) 45%, transparent 75%); }
+.eqn .nx-slash { position: absolute; pointer-events: none; max-width: none; }
+.eqn .nx-lens { position: absolute; z-index: 20; pointer-events: none; max-width: none; }
+.eqn .nx-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 19; pointer-events: none; overflow: visible; }
+/* the cut-out word */
+.eqn .nx-word { position: absolute; z-index: 26; left: 50%; top: 34%; transform: translate(-50%, -50%) rotate(-7deg); pointer-events: none; text-align: center; }
+.eqn .nx-word.low { top: 64%; }
+.eqn .nx-row { white-space: nowrap; line-height: 1; margin: .04em 0; }
+.eqn .nx-word i { display: inline-block; font: normal 900 var(--fs, 10cqh)/.95 var(--loud); text-transform: uppercase; padding: .1em .1em .02em; margin: 0 .02em;
+  transform: rotate(var(--r)) scale(var(--z)); animation: nxslam calc(.34s / var(--spd, 1)) var(--tick) var(--d) both; box-shadow: .12em .12em 0 rgba(10, 3, 4, .85); }
+.eqn .nx-word i.b { background: var(--bone); color: var(--ink); }
+.eqn .nx-word i.k { background: var(--ink); color: var(--bone); outline: .05em solid var(--bone); outline-offset: -.13em; }
+.eqn .nx-word i.r { background: var(--red); color: var(--ink); }
+.eqn .nx-word i.o { background: none; color: var(--bone); -webkit-text-stroke: .04em var(--ink); text-shadow: .08em .08em 0 var(--red); box-shadow: none; }
+.eqn .nx-word i.sp { width: .35em; padding: 0; background: none; box-shadow: none; }
+.eqn .nx-word.amb i { animation: nxslam calc(.3s / var(--spd, 1)) var(--tick) var(--d) both, nxshiv .1s steps(2) calc(var(--d) + .4s / var(--spd, 1)) infinite; }
+@keyframes nxslam { from { transform: rotate(calc(var(--r) * -4)) scale(3.2); opacity: 0; } 50% { opacity: 1; } }
+@keyframes nxshiv { 50% { transform: rotate(calc(var(--r) * -1)) scale(var(--z)) translate(.03em, -.02em); } }
+.eqn .nx-sub { display: inline-block; margin-top: .5em; padding: .35em .9em .3em; background: var(--ink); color: var(--bone); font: italic 700 calc(var(--fs) * .26)/1 var(--body); letter-spacing: .24em; text-transform: uppercase;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); animation: nxsub calc(.3s / var(--spd, 1)) ease-out calc(.45s / var(--spd, 1)) both; }
+.eqn .nx-word.amb .nx-sub { background: var(--red); color: var(--ink); }
+@keyframes nxsub { from { opacity: 0; transform: translateX(-30%); } }
+/* comic panels */
+.eqn .nx-gut { position: absolute; inset: 0; z-index: 6; background: var(--ink); opacity: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(-62deg, transparent 0 3cqh, rgba(143, 11, 31, .35) 3cqh 3.4cqh); }
+.eqn .nx-pan { position: absolute; inset: 0; z-index: 7; overflow: hidden; }
+.eqn .nx-pan .nx-in { position: absolute; inset: 0; }
+.eqn .nx-tone { background: radial-gradient(circle, rgba(10, 3, 4, .9) 0 30%, transparent 33%) 0 0 / 1.3cqh 1.3cqh, var(--red); }
+.eqn .nx-tone.k { background: radial-gradient(circle, rgba(246, 239, 233, .16) 0 26%, transparent 29%) 0 0 / 1.2cqh 1.2cqh, var(--ink); }
+.eqn .nx-tone.c { background: radial-gradient(circle, rgba(10, 3, 4, .8) 0 30%, transparent 33%) 0 0 / 1.1cqh 1.1cqh, var(--crim); }
+.eqn .nx-eyes { position: absolute; max-width: none; }
+.eqn .nx-glint { position: absolute; z-index: 3; height: .7cqh; width: 0; background: linear-gradient(90deg, transparent, var(--bone) 40%, #fff 50%, var(--bone) 60%, transparent); box-shadow: 0 0 2cqh var(--bone); }
+.eqn .nx-hand { position: absolute; z-index: 9; max-width: none; pointer-events: none; }
+/* the whip into the fight */
+.eqn .nx-whip { position: absolute; z-index: 29; top: -40%; bottom: -40%; left: -20%; width: 140%; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0 6%, var(--red) 6% 10%, var(--ink) 10% 86%, var(--bone) 86% 87.5%, var(--red) 87.5% 93%, transparent 93%); }
+.eqn .nx-whip.amb { background: linear-gradient(90deg, transparent 0 6%, var(--ink) 6% 9%, var(--red) 9% 80%, var(--ink) 80% 88%, var(--red) 88% 93%, transparent 93%); }
+.eqn .nx-whip img { position: absolute; left: 20%; top: 38%; width: 60%; max-width: none; transform: rotate(-8deg); }
+/* Performance: no drop shadows on the figures */
+.eqn.perf .nx-act img { filter: none !important; }
+/* reduced motion: the held frame fades out (encounter.js still()) */
+.eqn.rm { transition: opacity .3s; }
+.eqn.rm.out { opacity: 0; }
+.eqn.rm .nx-word i, .eqn.rm .nx-sub { animation: none !important; }
