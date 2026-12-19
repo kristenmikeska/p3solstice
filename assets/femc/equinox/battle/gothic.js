@@ -66,7 +66,7 @@
     pick: [S_('persona', [6]), 100], callUp: [S_('persona', [0, 1, 2]), 170], cast: [S_('persona', [7, 3, 4, 8]), 95],
     hurt: [S_('hurt', [0, 1, 6]), 105], hurtBack: [S_('hurt', [1, 6]), 190], ko: [S_('hurt', [7, 8]), 160],
     dodge: [S_('moves', [7, 1]), 190], dash: [S_('moves', [6, 0]), 300], allout: [S_('moves', [6, 0]), 350],
-    guard: [S_('commands', [0, 1]), 150], item: [S_('commands', [2, 3, 7]), 170], point: [S_('commands', [8, 4]), 120],
+    guard: [S_('commands', [0, 1]), 150], guardHit: [S_('commands', [6, 1]), 170], item: [S_('commands', [2, 3, 7]), 170], point: [S_('commands', [8, 4]), 120],
     wave: [S_('commands', [9, 5]), 250], win: [S_('moves', [2, 8, 3, 9, 4]), 145]
   } };
   const IDLE_MS = { solar: 255 }, TICK = 85;
@@ -554,6 +554,7 @@
         const f = figs.get(o.t.id);
         if (f && e.amount > 0 && e.aff !== 'drain') {
           if (e.killed) { const k = FLOW[f.mid] && FLOW[f.mid].ko; if (k && !still()) seq(f, k[0], k[1]); else { f.tok++; f.hold = false; rest(f); } }
+          else if ((unitOf(f) || {}).guard && FLOW[f.mid] && FLOW[f.mid].guardHit) seq(f, ...FLOW[f.mid].guardHit);
           else if (f === front) { seq(f, ...fw(f, 'hurt', [['hurt', 0], ['hurt', 1]], 150), 120); if (!quietMo()) { f.el.classList.remove('recoil'); void f.el.offsetWidth; f.el.classList.add('recoil'); later(() => f.el.classList.remove('recoil'), 300); } }
           else { seq(f, ...fw(f, 'hurtBack', [['hurt', 1]], 380)); }
         }
