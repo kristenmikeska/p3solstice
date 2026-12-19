@@ -172,9 +172,9 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Red glass</button><button type="button" data-v="B" aria-pressed="false">B · The hand sweeps</button><button type="button" data-v="C" aria-pressed="false">C · Swallowed</button><button type="button" data-v="D" aria-pressed="false">D · Pounce</button><button type="button" data-v="E" aria-pressed="false">E · Comic panels</button><button type="button" data-v="F" aria-pressed="false">F · Stopped clock</button></div>
+    <button type="button" data-v="G" aria-pressed="true">G · Pounce in panels (D + E)</button><button type="button" data-v="A" aria-pressed="false">A · Red glass</button><button type="button" data-v="B" aria-pressed="false">B · The hand sweeps</button><button type="button" data-v="C" aria-pressed="false">C · Swallowed</button><button type="button" data-v="D" aria-pressed="false">D · Pounce</button><button type="button" data-v="E" aria-pressed="false">E · Comic panels</button><button type="button" data-v="F" aria-pressed="false">F · Stopped clock</button></div>
   <div class="ctrl" id="cK"><span class="lbl">Who struck first</span>
-    <button type="button" data-v="first" aria-pressed="true">Solar (first strike)</button><button type="button" data-v="even" aria-pressed="false" disabled title="D, E and F only">Nobody (even)</button><button type="button" data-v="amb" aria-pressed="false">It did (ambushed)</button></div>
+    <button type="button" data-v="first" aria-pressed="true">Solar (first strike)</button><button type="button" data-v="even" aria-pressed="false" title="D to G only">Nobody (even)</button><button type="button" data-v="amb" aria-pressed="false">It did (ambushed)</button></div>
 </main>
 <section class="notes">
   <div>
@@ -185,6 +185,8 @@
       <li><b class="opt">C</b><strong>Swallowed.</strong> The dark closes in from the edges to a pinhole, two red eyes open in it, then a hard red flash. The scariest; maybe only for ambushes.</li>
     </ul>
     <p><strong>First strike</strong> gets a bone "First strike!" and a white flash; <strong>ambushed</strong> a red "Ambushed" with a shake and faster timing, so you feel caught.</p>
+    <h2>New, Dec 18 night: G, your D + E mix</h2>
+    <p><b class="opt">G</b><strong>Pounce in panels.</strong> It's the first look now. D's choreography with E's comic panels woven in. First strike: she creeps in, then the build-up slams in as slanted manga panels over the scene (her eyes with the glint crossing them, her boots pushing off with speed lines) while she drops into the wind-up underneath; she leaps, the panels shatter away and the hit plays full screen as D's freeze (red halftone, the slash, a piece of the mask knocked off, FIRST STRIKE!), then she skids past and the band tears into the fight. Even: E's split stare-down with the clock hand between them, then both launch, the panels shatter and they clash full screen as in D. Ambushed: a mask lit red in the dark and Solar turning too late slam in as panels, then it comes through them at the camera, the lens cracks and bleeds, and she's knocked off her feet.</p>
     <h2>New, Dec 18: the Persona 5 takes</h2>
     <p>You said A-C felt tacky and awkward. These three make the two of them actually fight: anticipation, a hit that freezes the frame for a beat (hit-stop) with shake and a flash, a follow-through, then a whip into the battle. Each has all three versions: <strong>Solar (first strike)</strong>, <strong>Nobody (even)</strong> and <strong>It did (ambushed)</strong>. Click the stage or press Enter to replay.</p>
     <ul>
@@ -215,7 +217,7 @@
 <script>
 (function () {
   var F = document.getElementById('F'), fx = document.getElementById('fx'), kk = document.getElementById('kk'), fl = document.getElementById('fl'), go = document.getElementById('go'), sol = document.getElementById('sol'), dr = document.getElementById('dr');
-  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'A', kind = 'first', busy = false, tick;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'G', kind = 'first', busy = false, tick;
   var W = '../../assets/femc/equinox/art/walk/';
   function anim(el, name, n) { var i = 0; clearInterval(el._t); el._t = setInterval(function () { el.style.backgroundImage = 'url(' + W + name + '-' + (i++ % n) + '.webp)'; }, 110); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, RM.matches ? Math.min(ms, 80) : ms); }); }
@@ -251,7 +253,7 @@
   }
   go.addEventListener('click', function () {
     if (busy) { reset(); return; } busy = true; go.textContent = 'Reset';
-    if (/[DEF]/.test(look) && window.EncNew) { EncNew.play(look, kind); return; } // Dec 18: the P5-style takes (second script)
+    if (/[DEFG]/.test(look) && window.EncNew) { EncNew.play(look, kind); return; } // Dec 18: the P5-style takes (second script)
     anim(sol, 'solar-walk', 6);
     var meet = kind === 'first' ? [46, 54] : [40, 46];
     sol.style.transition = dr.style.transition = 'left .7s linear';
@@ -260,7 +262,7 @@
   });
   function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); reset(); }); }
   var evenB = document.querySelector('#cK [data-v="even"]');
-  function evenOk() { var ok = /[DEF]/.test(look); evenB.disabled = !ok; if (!ok && kind === 'even') { kind = 'first'; document.querySelectorAll('#cK button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === 'first'); }); } }
+  function evenOk() { var ok = /[DEFG]/.test(look); evenB.disabled = !ok; if (!ok && kind === 'even') { kind = 'first'; document.querySelectorAll('#cK button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === 'first'); }); } }
   group('cL', function (v) { look = v; evenOk(); }); group('cK', function (v) { kind = v; });
   window.EncReplay = function () { reset(); go.click(); };
   reset();
@@ -736,6 +738,137 @@
     }
   };
 
+
+  // ─────────────────────────── G · Pounce in panels (D + E, Kat's mix, Dec 18 night) ───────────────────────────
+  // D's choreography with E's framing: the anticipation beats slam in as slanted manga panels over the scene, then the hit
+  // breaks out of the panels full screen into D's freeze (red halftone, slash, ink, the word), the follow-through and the whip.
+  var Gk = {
+    bg: 'eq-well-5.webp', slug: 'eqx-worn-mask', field: 'wander-mask',
+    first: async function () {
+      var c = S.cam, g = S.g, fh = S.fh;
+      var sol = walker(c, 'solar', W * .06, g, fh * .86).kind('sneak', 120);
+      var sh = walker(c, Gk.field, W * .74, g, fh * .74).kind('wander', 170);
+      sh.to({ x: W * .7 }, 1500, E.io).catch(function () {});
+      await sol.to({ x: W * .22 }, 700, E.lin);
+      sol.halt();                                              // no gutters: the scene stays live under the panels
+      // panel 1 (E): her eyes, a glint crosses them
+      var p1 = panel(TALL ? '0 0, 100% 0, 100% 22%, 0 28%' : '0 0, 55% 0, 49% 40%, 0 45%', 7, 'nx-tone');
+      var ey = pic('nx-eyes', p1.inn, RV + 'onemore/solar.webp'); ey.style.width = (TALL ? W * 1.5 : W * .76) + 'px'; ey.style.top = (TALL ? H * .01 : H * .06) + 'px';
+      tween(1400, function (k) { ey.style.left = (-W * .12 - k * W * .05) + 'px'; }).catch(function () {});
+      await slamIn(p1, -W * .3, 0, 150);
+      var gl = mk('i', 'nx-glint', p1.inn); gl.style.top = (TALL ? H * .12 : H * .24) + 'px';
+      tween(240, function (k) { gl.style.left = (W * .05 + k * W * .3) + 'px'; gl.style.width = W * .18 * Math.sin(k * Math.PI) + 'px'; }).catch(function () {});
+      await wait(280);
+      // panel 2 (E): her boots push off, speed lines
+      var p2 = panel(TALL ? '0 29%, 100% 23%, 100% 46%, 0 51%' : '57% 0, 100% 0, 100% 36%, 51% 42%', 8, 'nx-tone k');
+      var st = mk('i', 'nx-streak on', p2.inn); st.style.zIndex = 0;
+      var dx = fighter(p2.inn, W * (TALL ? .1 : .56), TALL ? H * .45 : H * .36, TALL ? H * .18 : H * .3, 'right').act('dash'); dx.set({ s: 1.1 });
+      await slamIn(p2, W * .3, 0, 140);
+      var dt = trail(dx, p2.inn, 36);
+      // meanwhile, under the panels (D): she drops into the wind-up
+      sol.gone(); var fx = fighter(c, W * .22, g, fh, 'right').act('windup');
+      await dx.to({ x: W * 1.06 }, 260, E.in); unloop(dt);
+      // the leap breaks out of the panels: they shatter away and the frame is hers, full screen
+      shatterOut([p1, p2]).catch(function () {});
+      fx.act('dodge'); lines(false, true); zoom(c, 1.1, .4, .72, 200).catch(function () {}); var tr = trail(fx, c, 34);
+      var leap = fx.to({ x: W * .55, r: 4 }, 250, E.in, H * .2);
+      await wait(130); fx.act('lunge'); await leap; unloop(tr); lines(false, false);
+      // impact (D): the freeze in red halftone, the slash, the mask piece, ink, the word; any panel still flying is gone
+      p1.remove(); p2.remove(); fx.act('strike').set({ r: 0 }); sh.gone();
+      var foe = shadow(c, Gk.slug, W * .72, g, fh * 1.02).pose(4);
+      fx.cls('ink-pop'); foe.cls('ink-d'); freeze(true); flash('var(--bone)', 1, 120);
+      var sl = pic('nx-slash', null, RV + 'allout/slash.webp'); c.insertBefore(sl, S.dark); sl.style.width = W * 1.05 + 'px'; sl.style.left = -W * .02 + 'px'; sl.style.top = H * .18 + 'px'; sl.style.transform = 'rotate(-14deg)';
+      sl.style.clipPath = 'inset(0 100% 0 0)'; tween(90, function (k) { sl.style.clipPath = 'inset(0 ' + (100 - 100 * k) + '% 0 0)'; }).catch(function () {});
+      fxAt(c, 'hit', W * .68, g - fh * .62, H * .38, 55);
+      var mask = shard(c, W * .7, g - fh * .82, fh * .16);
+      ink(c, 1, W * .76, g - fh * .6, H * .42, 20); ink(c, 3, W * .82, g - fh * .75, H * .3, 0);
+      word(NX, 'first', TALL ? [50, 24] : [29, 27]); shake(c, H * .035, 420);
+      await hitstop(240);
+      freeze(false); fx.cls(''); foe.cls(''); sl.style.transition = 'opacity .3s'; sl.style.opacity = 0;
+      mask.fly(W * .28, -H * .5, 540);
+      fx.act('follow'); fx.to({ x: W * .6 }, 260, E.out).catch(function () {});
+      zoom(c, 1, .5, .7, 500).catch(function () {});
+      await foe.to({ x: W * .8, r: 10 }, 300, E.out);
+      await wait(360);
+      await whip('first', Gk.slug);
+    },
+    even: async function () {
+      var c = S.cam, g = S.g, fh = S.fh;
+      // the stare-down in two panels (E), the clock hand between them
+      gutters(true);
+      var pL = panel(TALL ? '0 0, 100% 0, 100% 46%, 0 54%' : '0 0, 56% 0, 44% 100%, 0 100%', 7, 'nx-tone');
+      var pR = panel(TALL ? '0 55%, 100% 47%, 100% 100%, 0 100%' : '57% 0, 100% 0, 100% 100%, 45% 100%', 7, 'nx-tone k');
+      var gyL = TALL ? H * .5 : H * .96, fhh = TALL ? H * .4 : H * .6;
+      var px = fighter(pL.inn, TALL ? W * .45 : W * .21, gyL, fhh, 'right').act('ready');
+      var pf = shadow(pR.inn, Gk.slug, TALL ? W * .55 : W * .79, H * .96, fhh * 1.05).pose(1);
+      var hand = pic('nx-hand', NX, RV + 'finish/hand-hour.webp'); hand.style.height = (TALL ? W * 1.2 : H * 1.15) + 'px'; hand.style.left = W / 2 + 'px'; hand.style.top = H / 2 + 'px';
+      var hr = TALL ? 80 : 12; hand.style.transform = 'translate(-50%,-50%) rotate(' + hr + 'deg) scaleY(0)';
+      await Promise.all([slamIn(pL, TALL ? 0 : -W * .4, TALL ? -H * .3 : 0, 170), slamIn(pR, TALL ? 0 : W * .4, TALL ? H * .3 : 0, 170)]);
+      await tween(120, function (k) { hand.style.transform = 'translate(-50%,-50%) rotate(' + hr + 'deg) scaleY(' + k + ')'; }, E.out);
+      await Promise.all([px.to({ s: 1.12 }, 380, E.out), pf.to({ s: 1.12 }, 380, E.out)]);
+      // both launch: the panels shatter and the charge plays out full screen (D)
+      var fx = fighter(c, W * .3, g, fh, 'right').act('dash'), foe = shadow(c, Gk.slug, W * .7, g, fh * 1.02).pose(2);
+      gutters(false); hand.style.transition = 'opacity .15s'; hand.style.opacity = 0; shatterOut([pL, pR]).catch(function () {});
+      lines(false, true); zoom(c, 1.08, .5, .7, 200).catch(function () {});
+      var t1 = trail(fx, c, 40), t2 = trail(foe, c, 40);
+      await Promise.all([fx.to({ x: W * .44 }, 200, E.in), foe.to({ x: W * .58 }, 200, E.in)]);
+      unloop(t1); unloop(t2); lines(true, false); hand.remove(); pL.remove(); pR.remove();
+      fx.act('strike');
+      fx.cls('ink-pop'); foe.cls('ink-d'); freeze(true); flash('var(--bone)', 1, 140);
+      fxAt(c, 'hit', W * .51, g - fh * .6, H * .7, 50);
+      sparks(c, W * .51, g - fh * .6, 14);
+      word(NX, 'even', [50, 20]); shake(c, H * .03, 360);
+      await hitstop(200);
+      freeze(false); fx.cls(''); foe.cls(''); lines(false, false);
+      fx.act('follow'); foe.pose(0);
+      zoom(c, 1, .5, .7, 400).catch(function () {});
+      await Promise.all([fx.to({ x: W * .28 }, 320, E.out), foe.to({ x: W * .74, r: 4 }, 320, E.out)]);
+      fx.act('ready');
+      await wait(400);
+      await whip('even', Gk.slug);
+    },
+    amb: async function () {
+      var c = S.cam, g = S.g, fh = S.fh;
+      var sol = walker(c, 'solar', W * .3, g, fh * .86).kind('walk', 130);
+      var foe = shadow(c, Gk.slug, W * .2, g + fh * .4, fh * 1.02).pose(1); foe.set({ o: 0 }); foe.img.style.filter = 'brightness(.45) drop-shadow(0 0 2cqh var(--red))';
+      tween(900, function (k) { S.dark.style.opacity = k; }).catch(function () {});
+      await sol.to({ x: W * .44 }, 700, E.lin);
+      sol.halt();
+      // panel 1 (E): the dark, a mask in it, lit red
+      var p1 = panel(TALL ? '0 0, 100% 0, 100% 30%, 0 36%' : '0 0, 100% 0, 100% 32%, 0 42%', 7, 'nx-tone k');
+      var m = shadow(p1.inn, Gk.slug, W * .5, TALL ? H * 1.05 : H * 1.8, TALL ? H * .9 : H * 2).pose(0); m.img.style.filter = 'brightness(.5) contrast(1.4) drop-shadow(0 0 3cqh var(--red))';
+      tween(1200, function (k) { m.set({ s: 1 + k * .12 }); }).catch(function () {});
+      await slamIn(p1, 0, -H * .3, 160);
+      foe.to({ y: g, o: 1 }, 600, E.out).catch(function () {});
+      await wait(340);
+      // panel 2 (E): she turns, too late
+      var p2 = panel(TALL ? '0 37%, 100% 31%, 100% 58%, 0 64%' : '0 43%, 44% 37%, 38% 100%, 0 100%', 8, 'nx-tone c');
+      walker(p2.inn, 'solar', TALL ? W * .45 : W * .21, TALL ? H * 1.15 : H * 1.7, TALL ? H * .85 : H * 1.4).kind('startle', 60, true);
+      await slamIn(p2, -W * .3, 0, 140);
+      flash('var(--red)', .5, 160);
+      sol.kind('startle', 60, true);
+      await wait(300);
+      // it comes through the panels at the camera (D): they shatter, the lens cracks and bleeds
+      shatterOut([p1, p2]).catch(function () {});
+      foe.pose(2); foe.img.style.filter = '';
+      await foe.to({ x: W * .5, y: H * 1.55, s: TALL ? 2.6 : 3.2 }, 210, E.in);
+      p1.remove(); p2.remove(); freeze(true, true); foe.cls('ink-b'); sol.cls('ink-pop');
+      flash('var(--red)', 1, 260);
+      cracks(NX, W * .5, H * .44);
+      ink(NX, 0, W * .36, H * .3, H * .45, -10, 21); ink(NX, 2, W * .66, H * .22, H * .4, 0, 21);
+      word(NX, 'amb', true); shake(NX, H * .06, 560);
+      await hitstop(320);
+      freeze(false); foe.cls(''); sol.cls('');
+      sol.gone(); var fx = fighter(c, W * .44, g, fh, 'right').act('hit');
+      foe.to({ x: W * .2, y: g, s: 1 }, 300, E.out).catch(function () {});
+      await fx.to({ x: W * .58, r: -6 }, 260, E.out);
+      fx.act('low');
+      await wait(300);
+      [].slice.call(NX.querySelectorAll('.nx-svg, .nx-lens')).forEach(function (n) { n.remove(); });
+      await whip('amb', Gk.slug);
+    }
+  };
+
   // ─────────────────────────── F · Stopped clock ───────────────────────────
   // Equinox's own hit-stop: at the moment of the hit the clock stops. The world goes grey, a clock face hangs behind the two of them,
   // the second hand ticks (forward for her, backward for it), the blood hangs in the air; then time snaps back all at once.
@@ -855,7 +988,7 @@
     }
   };
 
-  var TAKES = { D: D, E: Ep, F: Fk };
+  var TAKES = { D: D, E: Ep, F: Fk, G: Gk };
   // reduced motion: one held frame of the hit and the word, then the fight
   async function still(T, mode) {
     var c = S.cam, g = S.g, fh = S.fh;

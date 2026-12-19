@@ -155,8 +155,12 @@
 .stamp.art img { display: block; width: 54cqw; height: auto; }
 .stamp.onemore img { width: 44cqw; }
 .stamp.start .sa, .stamp.victory .sa { transform: rotate(7deg); }
-.stamp.art b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%) rotate(-6deg); font: italic 900 calc(7.4 * var(--u))/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.stamp.art b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); font: italic 900 calc(7.4 * var(--u))/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 .stamp.start b { color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--red); } .stamp.victory b { color: var(--ink); }
+/* each word sits on the middle of its own box, along the box's slant (measured on the art: Fight!'s black band, Victory's
+   paper strip left of the clock), not on the middle of the picture */
+.stamp.start b { left: 57.4%; top: 51.9%; transform: translate(-50%, -46%) rotate(-5.5deg); }
+.stamp.victory b { left: 43.3%; top: 55.8%; transform: translate(-50%, -46%) rotate(-3.4deg); }
 .wipe2 { position: absolute; left: 0; width: 130cqw; animation: wipe2 .75s cubic-bezier(.6, 0, .3, 1) forwards; }
 .wipe2 img { display: block; width: 100%; height: auto; }
 @keyframes wipe2 { from { transform: translateX(-105%); } to { transform: translateX(80%); opacity: .2; } }
@@ -165,6 +169,15 @@
 .ao { position: absolute; z-index: 17; left: 50%; top: 50%; width: min(66cqw, 112cqh); aspect-ratio: 1578 / 833; padding: 0 6cqw; display: flex; flex-direction: column; justify-content: center; gap: calc(1.4 * var(--u));
   background: url(../../assets/femc/equinox/battle/art/revamp/ui/allout.webp) center / contain no-repeat; transform: translate(-50%, -50%) rotate(-3deg) scale(0); transition: transform .3s var(--tick); }
 .ao.on { transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+/* while the plate asks: it sits left of the big fighter with its words in the middle, the field drops back behind it,
+   the HUD heads (the plate shows the party) and the DOWN tags step aside */
+.ao { left: 41%; align-items: center; padding: 0 8cqw 0 5cqw; }
+.ao .row, .ao .yn { justify-content: center; }
+.cam { transition: transform .45s cubic-bezier(.45, 0, .2, 1), filter .3s; }
+.frame.plate .cam { filter: brightness(.42) saturate(.7); }
+.frame.plate .heads { opacity: 0; }
+.foe .dn { transition: opacity .2s; } .frame.plate .foe .dn { opacity: 0; }
+.tall .ao { left: 50%; }
 .ao .row { display: flex; gap: .6cqw; }
 .ao .row span { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
 .ao .row img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(.3cqh .3cqh 0 rgba(10, 3, 4, .6)); }
@@ -456,6 +469,17 @@ img.rs { object-fit: cover; }
 .e5.rm .e5b { --rr: -12deg; } .e5.rm .e5nm { --rr: -5deg; }
 .e5.rm .e5ln .rw, .e5.rm .e5ln .rw i, .e5.rm .e5crk polygon, .e5.rm .e5sh { opacity: 1; } .e5.rm .e5sl { opacity: .3; } .e5.rm .e5seam { display: none; }
 .e5.rm .e5crk path { stroke-dashoffset: 0; } .e5.rm .e5ink, .e5.rm .e5dr { transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
+/* F (Dec 18 night): E's layers played into D's card: D's dark pinstriped plate and your red slash, the big fighter as a
+   sticker on the right, the line in the left third; the clock, cracked glass, thread, ink and the thrown card still move. */
+.e5.dc .e5base { background: radial-gradient(ellipse at 66% 40%, var(--blood), var(--ink) 70%); }
+.e5.dc .e5base::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-58deg, rgba(246, 239, 233, .05) 0 2px, transparent 2px 24px); }
+.e5.dc .e5clk { opacity: .34; }
+.e5.dc .e5dsl { position: absolute; inset: 0; }
+.e5.dc .e5dsl .rs { animation-delay: .12s; }
+.e5.dc .e5fig .fg img { filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(0 .5cqh 0 var(--bone)) drop-shadow(0 -.5cqh 0 var(--bone)) drop-shadow(1.6cqh 1.6cqh 0 var(--red)) contrast(1.12); }
+.e5.dc .e5real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.e5.dc .e5ln { left: 9cqw; top: 50cqh; width: 30cqw; transform: rotate(-6deg); }   /* clear of the edge once the camera has pushed in (scale 1.07 from 60%) */
+.tall .e5.dc .e5ln { left: 5cqw; top: 8cqh; width: 84cqw; transform: rotate(-4deg); }
 .e5.rm .e5whip { transform: rotate(-11deg) scale(1, .42); } .e5.rm .e5cc { transform: translate(-50%, -50%) rotate(-24deg); } .e5.rm .e5clk .toll { display: none; }
 @media (prefers-reduced-motion: reduce) { .rc.e5boil, .rc.e5boil.on, .rc.e5boil.boom { animation: none; transform: translate(-50%, -50%); transition: opacity .3s; } .e5w { display: none; } }
 
@@ -485,6 +509,7 @@ img.rs { object-fit: cover; }
   <h1>All-Out, <span>Equinox</span></h1>
   <p>The All-Out Attack in the battle screen you're building (demo 161, look A): the same Well, the same big fighters and heads, the same All-Out plate. Every Shadow goes down, the plate asks, you say Go, and the party finishes it, four ways. Press Enter or click the screen to knock them down, then Enter for Go (Esc for Not yet).</p>
   <p>Pick who's in the party and who lands the last hit under the screen. This takes over from demo 144's All-Out looks.</p>
+  <p class="nowart"><strong>New, Dec 18 night: F</strong> is what you asked for: E's Persona 5 motion (the clock striking midnight, red thread, broken glass, every layer moving on its own) playing into D's card, so it lands on the big fighter on your red slash with the line whole in the left third. No guide boxes. It's the first look now. Also fixed: the All-Out plate (the ALL DOWN stamp clears before the plate, the plate sits left of the big fighter with its words centred, the field drops back behind it, the HUD heads and DOWN tags step aside) and the Fight! and Victory words now sit in the middle of their boxes.</p>
   <p class="nowart"><strong>New, Dec 18: E</strong> is D animated the Persona 5 way: the card comes in as separate layers that each move on their own, with the clock striking midnight, red thread and broken glass. It's the first look now. Click or Enter skips it.</p>
   <p class="nowart"><strong>Now with your art (Dec 2):</strong> A's brawl cloud is your boiling ink-and-blood cloud, and your big red slash tears behind the finisher in A and behind the card in D. In B, your clock glass sits over the clock, cracks a little more as the strikes land, and bursts at midnight.</p>
 </header>
@@ -513,7 +538,7 @@ img.rs { object-fit: cover; }
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cV"><span class="lbl">Look</span>
-    <button type="button" data-v="e" aria-pressed="true">E · D animated (P5)</button><button type="button" data-v="a" aria-pressed="false">A · The red cloud</button><button type="button" data-v="b" aria-pressed="false">B · The clock strikes</button><button type="button" data-v="c" aria-pressed="false">C · The baton finisher</button><button type="button" data-v="d" aria-pressed="false">D · Finish card (mock)</button><button type="button" data-v="x" aria-pressed="false">Before (in the game today)</button></div>
+    <button type="button" data-v="f" aria-pressed="true">F · E's motion, D's card</button><button type="button" data-v="e" aria-pressed="false">E · D animated (P5)</button><button type="button" data-v="a" aria-pressed="false">A · The red cloud</button><button type="button" data-v="b" aria-pressed="false">B · The clock strikes</button><button type="button" data-v="c" aria-pressed="false">C · The baton finisher</button><button type="button" data-v="d" aria-pressed="false">D · Finish card (mock)</button><button type="button" data-v="x" aria-pressed="false">Before (in the game today)</button></div>
   <div class="ctrl" id="cP"><span class="lbl">Party</span></div>
   <div class="ctrl" id="cW"><span class="lbl">Last hit</span></div>
   <div class="ctrl"><span class="lbl">Try</span><button type="button" id="bAgain">Start over</button><button type="button" id="bGo">Skip to the plate</button></div>
@@ -527,6 +552,7 @@ img.rs { object-fit: cover; }
       <li><b class="opt">B</b><strong>The clock strikes.</strong> The party dashes past as black silhouettes, and the screen turns into your clock face with the Shadows pinned under its glass. Every tick of the minute hand is one fighter's strike. At midnight everything stops, the clock tolls, the glass cracks and the Shadows shatter.</li>
       <li><b class="opt">C</b><strong>The baton finisher.</strong> Like Persona 5: the camera whips from fighter to fighter, each lands one big strike, and your pass hands slap the turn along (the sweet ones when Solar passes to a romance). Then a full-screen cut-in: the last hitter's head and big figure on red and black, their line across the bottom.</li>
       <li><b class="opt">D</b><strong>The finish card (mock).</strong> A short red-cloud brawl, then the card wipes in full screen the way the game does it now. The card here is a stand-in made from the fighter's big frame: the real cards need new art. The line goes in the left third, set by the game, so one card picture works for any line. Hanni, Yunjin and Hyein already have Equinox cards, so D shows theirs as they are.</li>
+      <li><b class="opt">F</b><strong>E's motion, D's card (Dec 18 night).</strong> E's brawl, hit-stop and layered build, but the card it builds is D's: the dark pinstriped plate with your red slash wiping across, the clock behind it striking midnight, cracked glass, the red thread whipping through, ink and blood, the thrown calling card, and the big fighter slamming in as a sticker on the right; the line punches in word by word in the left third. Then it's slashed in two into the results. Hanni, Yunjin and Hyein bring their real cards (their line is in the art).</li>
       <li><b class="opt">E</b><strong>D, animated (Dec 18).</strong> A short brawl in the boiling cloud, the last hit freezes for a beat and the screen shakes, a black-and-red slash wipes across, then the finish card builds itself in layers like Persona 5's: the background (halftone, slanted red and bone bands, a clock whose hands snap to midnight, cracked glass, red thread) zooms in, your finish cut-out slams in with a camera push, ink, blood, glass and a thrown calling card fly in front, and the line punches in word by word in cut-out letters on the left. It holds with each layer drifting on its own, then a slash cuts the card in two and it falls away into the win screen.</li>
       <li><b class="opt">×</b><strong>Before.</strong> What Equinox does today: the pink-outlined dust cloud and Solstice's pink finish cards (Hanni, Yunjin and Hyein excepted).</li>
       <li><b class="opt">+</b><strong>In all of them.</strong> Not yet (Esc) closes the plate and the Shadows stay down, as in the game. The finish lines are the real ones from the game's data. Everyone stands in Equinox red, near-black and bone; no pink anywhere.</li>
@@ -579,7 +605,7 @@ img.rs { object-fit: cover; }
   var FOES = [{ n: "Twelve O'Clock", img: 'sx-twelve-oclock' }, { n: 'Candle Mass', img: 'sx-candle-mass' }];
   function has(w) { return !!(FIG[w] && FIG[w].sheets && FIG[w].sheets.idle); }
   var POOL = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro'].filter(has);
-  var picks = ['haechan', 'jungwon', 'minji'].filter(has), fin = 'solar', look = 'e';
+  var picks = ['haechan', 'jungwon', 'minji'].filter(has), fin = 'solar', look = 'f';
   function party() { return ['solar'].concat(picks); }
   function fsrc(w, f) { return RV + 'fighters/' + w + '/' + f + '.webp' + (REV && REV.v ? '?v=' + REV.v : ''); }
   var keep = [];
@@ -732,7 +758,7 @@ img.rs { object-fit: cover; }
   function reset() {
     clearLater(); camRest(0); mode = 'ready'; skipE = null; F.classList.remove('e5hs');
     $('cut').innerHTML = ''; $('fx').innerHTML = ''; $('fxw').innerHTML = ''; $('stamp').className = 'stamp'; $('ao').classList.remove('on'); $('handx').className = 'handx';
-    F.classList.remove('inkdim', 'show');
+    F.classList.remove('inkdim', 'show', 'plate');
     buildFoes(); paintFoes(); buildStage(); buildHeads(); hint();
     var w = fxAdd('<img alt="" src="' + RV + 'ui/wipe.webp">', 0, F.clientHeight * .34, 800, 'wipe2'); w.style.left = '0';
     later(function () { stampArt('start', 'Fight!', '', 900); }, 260);
@@ -764,15 +790,15 @@ img.rs { object-fit: cover; }
   }
   function allDown() {
     mode = 'busy'; hint();
-    stamp('All down', '', 'bone', 900);
-    later(function () { $('ao').classList.add('on'); mode = 'ao'; hint(); }, 760);
+    stamp('All down', '', 'bone', 620);                                                        // gone before the plate comes in
+    later(function () { $('ao').classList.add('on'); F.classList.add('plate'); mode = 'ao'; hint(); }, 900);
   }
   function answer(go) {
     if (mode !== 'ao') return;
-    $('ao').classList.remove('on');
+    $('ao').classList.remove('on'); F.classList.remove('plate');
     if (!go) { mode = 'held'; hint(); stampArt('onemore', '', '', 900); return; }
     mode = 'busy'; hint(); camRest(300); F.classList.add('show');
-    ({ a: lookA, b: lookB, c: lookC, d: lookD, e: lookE })[look](finale);
+    ({ a: lookA, b: lookB, c: lookC, d: lookD, e: lookE, f: function (done) { lookE(done, true); } })[look](finale);
   }
   function finale() {
     $('cut').innerHTML = ''; F.classList.remove('inkdim', 'show');
@@ -1013,14 +1039,14 @@ img.rs { object-fit: cover; }
     ['card-back', 'hand-hour', 'hand-minute'].forEach(function (n) { if (FN[n]) l.push(FNP + n + '.webp' + FNV); });
     l.forEach(function (s) { if (!s) return; var im = new Image(); im.src = s; keep.push(im); });
   }
-  function lookE(done) {
+  function lookE(done, dc) {
     var L = $('cut'), who = order(), tall = F.classList.contains('tall'), over = false;
     function end() { if (over) return; over = true; skipE = null; F.classList.remove('e5hs'); done(); }
     skipE = function () { clearLater(); L.innerHTML = ''; $('fx').innerHTML = ''; $('stage').classList.remove('e5shk'); L.classList.remove('e5shk'); end(); };
     F.classList.add('inkdim');
     L.innerHTML = '<div class="rc e5boil" id="rc">' + cloudArt() + '</div><div class="rcf" id="rcf"></div><div class="rcs" id="rcs"></div>';
     var cl = $('rc'); void cl.offsetWidth; cl.classList.add('on'); flash(true); shake();
-    if (RM.matches) { later(function () { cardE(end); }, 700); return; }
+    if (RM.matches) { later(function () { cardE(end, dc); }, 700); return; }
     var c = tall ? [50, 46] : [24, 52], N = Math.min(5, Math.max(4, who.length + 1)), t = 160;
     function punch(k) {
       var w = who[k % who.length], s = SPOTS[k % SPOTS.length], nf = tall ? 22 : 30;
@@ -1051,12 +1077,12 @@ img.rs { object-fit: cover; }
           [L, $('stage')].forEach(function (e) { e.classList.remove('e5shk'); void e.offsetWidth; e.classList.add('e5shk'); });
           cl.classList.add('boom');
         }, 150);
-        later(function () { cardE(end); }, 330);
+        later(function () { cardE(end, dc); }, 330);
       }, 90);
     }, t + 40);
   }
-  function cardE(end) {
-    var L = $('cut'), tall = F.classList.contains('tall'), rm = RM.matches, src = cutSrc(fin), line = LINE[fin] || '';
+  function cardE(end, dc) {
+    var L = $('cut'), tall = F.classList.contains('tall'), rm = RM.matches, real = dc && REAL_CARD[fin], src = dc ? null : cutSrc(fin), line = real ? '' : LINE[fin] || '';
     var i, k, h = '', r = function (a, b) { return a + Math.random() * (b - a); };
     // (1) the plate
     var ticks = ''; for (i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, m = i % 5 === 0, r1 = m ? 39 : 41.5; ticks += '<line class="tk' + (m ? ' m' : '') + '" x1="' + (Math.sin(a) * r1).toFixed(2) + '" y1="' + (-Math.cos(a) * r1).toFixed(2) + '" x2="' + (Math.sin(a) * 43).toFixed(2) + '" y2="' + (-Math.cos(a) * 43).toFixed(2) + '"/>'; }
@@ -1065,16 +1091,16 @@ img.rs { object-fit: cover; }
     var ix = tall ? 92 : 98, iy = tall ? 50 : 40, crk = '';                                 // the glass cracks from the impact point
     for (i = 0; i < 11; i++) { var an = i / 11 * Math.PI * 2 + r(-.2, .2), x = ix, y = iy, d = 'M' + x + ' ' + y; for (k = 0; k < 5; k++) { an += r(-.3, .3); var Ln = r(7, 16); x += Math.cos(an) * Ln; y += Math.sin(an) * Ln * .8; d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1); } crk += '<path d="' + d + '"/>'; }
     for (i = 0; i < 4; i++) { var a1 = r(0, 6.28), a2 = a1 + r(.4, .9); crk += '<polygon points="' + ix + ',' + iy + ' ' + (ix + Math.cos(a1) * 30).toFixed(1) + ',' + (iy + Math.sin(a1) * 24).toFixed(1) + ' ' + (ix + Math.cos(a2) * 30).toFixed(1) + ',' + (iy + Math.sin(a2) * 24).toFixed(1) + '"/>'; }
-    h += '<div class="e5L e5bg"><div class="e5d"><div class="e5z"><i class="e5base"></i><i class="e5ht"></i><i class="e5ht b"></i>' +
+    h += '<div class="e5L e5bg"><div class="e5d"><div class="e5z"><i class="e5base"></i>' + (dc ? '' : '<i class="e5ht"></i><i class="e5ht b"></i>') +
       (FN.thread ? '<img class="e5thr" alt="" src="' + FNP + 'thread-0.webp' + FNV + '">' : '') +
       '<div class="e5clk"><svg viewBox="-48 -48 96 96" aria-hidden="true"><circle class="rg" r="47"/><circle class="rr" r="44.5"/><circle class="rg" r="37"/>' + ticks + '<text x="0" y="-29" text-anchor="middle">XII</text><text x="29" y="2.5" text-anchor="middle">III</text><text x="0" y="34" text-anchor="middle">VI</text><text x="-29" y="2.5" text-anchor="middle">IX</text></svg><i class="toll"></i>' +
       hand('minute', 40, 220) + hand('hour', 27, 150) + '</div>' +
-      '<i class="e5b b3"></i><i class="e5b b1"></i><i class="e5b b2"></i><i class="e5b b4"></i>' +
+      (dc ? '<div class="e5dsl">' + SLASH + '</div>' : '<i class="e5b b3"></i><i class="e5b b1"></i><i class="e5b b2"></i><i class="e5b b4"></i>') +
       '<svg class="e5crk" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">' + crk + '</svg>' +
-      '<i class="e5pn r"></i><i class="e5pn k"></i></div></div></div>';
+      (dc ? '' : '<i class="e5pn r"></i><i class="e5pn k"></i>') + '</div></div></div>';
     h += '<div class="e5L e5sl"><i></i></div>';
     // (2) the fighter: Kat's finish cut-out; anyone without one gets their big strike frame
-    h += '<div class="e5L e5fig"><div class="e5in"><div class="e5d">' + (src ? '<img class="e5cut" alt="' + esc(NM[fin]) + ': All-Out finish" src="' + src + '">' : '') + '</div></div></div>';
+    h += '<div class="e5L e5fig"><div class="e5in"><div class="e5d">' + (src ? '<img class="e5cut" alt="' + esc(NM[fin]) + ': All-Out finish" src="' + src + '">' : real ? '<img class="e5real" alt="' + esc(NM[fin]) + ': All-Out finish" src="../../assets/femc/battle/art/finish/' + fin + '.webp?v=61">' : '') + '</div></div></div>';
     // (3) foreground: ink and blood, glass shards, the thrown calling card, the thread whip
     var fx = '';
     if (XA.hasFx && XA.hasFx('ink')) [[36, 30, 15, .4], [86, 22, 12, .42], [80, 80, 19, .46], [30, 88, 11, .5], [96, 58, 9, .44]].forEach(function (p, j) {
@@ -1088,12 +1114,12 @@ img.rs { object-fit: cover; }
     h += '<div class="e5L e5fx"><div class="e5d">' + fx + '</div></div>';
     // (4) the line, left third, and the name plate
     var fs = line.length > 24 ? 7.6 : line.length > 14 ? 9 : 10.4; if (tall) fs *= 1.55; else fs = Math.min(fs, 60 / (.8 * Math.max.apply(null, line.split(' ').map(function (w) { return w.length; }).concat([1]))));   // the longest word fits the left third
-    h += '<div class="e5L e5txt"><div class="e5d"><div class="e5ln" style="--fs:' + fs + '">' + rn(line) + '</div><div class="e5nm">' + esc(NM[fin]) + ' <small>· finish · XII</small></div></div></div>';
+    if (line) h += '<div class="e5L e5txt"><div class="e5d"><div class="e5ln" style="--fs:' + fs + '">' + rn(line) + '</div>' + (dc ? '' : '<div class="e5nm">' + esc(NM[fin]) + ' <small>· finish · XII</small></div>') + '</div></div>';
     var H = '<div class="e5c">' + h + '</div>';
-    L.innerHTML = '<div class="e5' + (rm ? ' rm' : '') + '" id="e5"><div class="e5h h1">' + H + '</div><div class="e5h h2">' + H + '</div>' +
+    L.innerHTML = '<div class="e5' + (dc ? ' dc' : '') + (rm ? ' rm' : '') + '" id="e5"><div class="e5h h1">' + H + '</div><div class="e5h h2">' + H + '</div>' +
       '<svg class="e5seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 -6L42 106"/></svg></div>' + (rm ? '' : '<div class="e5w"><div class="mv"><i class="k"></i><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div></div>');
     var E = $('e5'); F.classList.add('inkdim');
-    if (!src) Array.prototype.forEach.call(E.querySelectorAll('.e5fig .e5d'), function (b) { b.appendChild(fg(fin, 'attack-3', { x: 62, b: -16, nf: 104, face: 'left' })); });
+    if (!src && !real) Array.prototype.forEach.call(E.querySelectorAll('.e5fig .e5d'), function (b) { b.appendChild(fg(fin, 'attack-3', dc ? { x: tall ? 58 : 66, b: -16, nf: tall ? 70 : 104, face: 'left' } : { x: 62, b: -16, nf: 104, face: 'left' })); });
     // the letters of each word count up (--li) so they pop in one after another
     var halves = [E.querySelector('.h1'), E.querySelector('.h2')];
     halves.forEach(function (hv) { Array.prototype.forEach.call(hv.querySelectorAll('.e5ln .rw'), function (w) { Array.prototype.forEach.call(w.children, function (c, n) { c.style.setProperty('--li', n); }); }); });
@@ -1165,7 +1191,7 @@ img.rs { object-fit: cover; }
   function advance() {
     if (mode === 'ready') knock();
     else if (mode === 'ao') answer(true);
-    else if (mode === 'held') { mode = 'ao'; $('ao').classList.add('on'); hint(); }
+    else if (mode === 'held') { mode = 'ao'; $('ao').classList.add('on'); F.classList.add('plate'); hint(); }
     else if (mode === 'over') reset();
   }
   F.addEventListener('keydown', function (e) {
