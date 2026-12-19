@@ -28,7 +28,8 @@
   pool('romance', 'signs-of-love-reincarnation', 'mayas-theme-rearrange');
   pool('battle', 'p2-battle', 'ill-face-myself-battle');
   pool('fullmoon', 'p2-boss-battle');
-  M['sky-fall'] = 'eqx-sky-fall'; // Act VI's battle theme (Dec 18), first heard in story-act6-a's 3/14 scene; battles: well.js 'eqx-sky'
+  M['sky-fall'] = 'eqx-sky-fall'; // Act VI's final-fight song (Dec 18, "MAKE THE SKY FALL"); battles: well.js 'eqx-sky' (the 4/9 op only)
+  M['core'] = 'eqx-core'; // Act VI's everyday battle theme (Dec 18, "core to myself"), first heard in story-act6-a's 3/14 scene; battles: well.js 'eqx-core'
   pool('trip', 'time-to-make-history-special');
   pool('hopeful', 'fate-is-in-our-hands'); pool('awakening', 'fate-is-in-our-hands');
   pool('late', 'snowflakes');

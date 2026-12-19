@@ -59,7 +59,7 @@
      MINIGAME the booth game with Kat's chart for the six's dance (opts.song 'eqx-six' is a placeholder id)
      ENGINE { end: null } (the handoff), "The Still Hour" as a time label, year-aware dates
      SPEAKERS without portraits (cast names only): hata, nozomi, kanda, mutatsu, barman (kubo, ishida, bunkichi, mitsuko exist)
-     MUSIC moods used are existing ones; the battle theme's debut on 3/14 is wired (Dec 18: mood 'sky-fall', battles 'eqx-sky')
+     MUSIC moods used are existing ones; the battle theme's debut on 3/14 is wired (Dec 18: mood 'core', battles 'eqx-core'; the final op plays 'eqx-sky')
 
    [INVENTED — confirm] (small things this file made up to fill the bible's beats):
      Mitsuru's board line "SUN: 61° OVER THE BRIDGE. UNCHANGED." and her protractor; Junpei's new page "ODDS ON SUNSET";
@@ -1267,7 +1267,7 @@
     N("She said it to herself. One word. As if she'd turned a page and found her own handwriting."),
     N("She didn't have an Evoker. None of them did. She had a counter with a cracked glass, and she held it out in front of her at arm's length and pressed the lever down, once, and the thing that had been standing behind her all her life, patiently, with a ledger, stepped forward and was counted."),
     { summon: 'samseung-halmang', name: 'Samseung Halmang', sub: 'She who counts every one in.' }, // NEEDS: summon art samseung-halmang
-    { music: 'sky-fall' }, // the Act VI battle theme debuts from here (Dec 18: "MAKE THE SKY FALL"; places-extra 'sky-fall', battles well.js 'eqx-sky')
+    { music: 'core' }, // the Act VI battle theme debuts from here (Dec 18: "core to myself"; places-extra 'core', battles well.js 'eqx-core'; "MAKE THE SKY FALL" is saved for the final fight)
     N("Sakura put the dead pink microphone to her mouth and didn't narrate. She shouted. No words in it. Just her own voice, cracking in the middle, the first sound she'd made in a year that wasn't about somebody else. Something laughed back from over her shoulder, bare-armed and stamping."),
     { summon: 'ame-no-uzume', name: 'Ame-no-Uzume', sub: 'She who made them open the door by laughing.' }, // NEEDS: summon art ame-no-uzume
     N("Kazuha didn't raise her arm. She put both feet flat on the end mark and bent her knees and held. Just held, the way a stone holds. Behind her there was the sound of water, and of strings."),
