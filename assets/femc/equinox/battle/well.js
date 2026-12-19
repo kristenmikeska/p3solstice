@@ -1533,6 +1533,68 @@
   // Act VI: the Well's own events (everything this file added) stay off the Sky's floors (floor.sky); Tartarus's shared ones may
   // happen up there. Only on an Act VI night.
   if (skyOn) TT.EVENTS.forEach(e => { if (SHARED.has(e) || e.eqxSky) return; const w = e.when; e.eqxSky = true; e.when = (c, f) => !(f && f.sky) && (!w || w(c, f)); });
+  /* Act VI: the Sky's own event rooms (Dec 19 2026), only on its floors (onSky by blockId: noon, night, garden, hall). Over-lit and
+     kind and wrong: everything up here is a wish already granted. The Usher is the stalker, so steps() moves the Usher, not the
+     Mother. eqxSky marks them so the filter above leaves them be. Choice labels follow the rule (quotes = Solar speaks). */
+  const onSky = (...ids) => (c, f) => !!(f && f.sky) && (!ids.length || ids.includes(f.blockId));
+  const SKY_EVENTS = [
+    /* ── The Noon Side: rooftops hanging as clouds, birds stopped mid-wing, every window lit by the same noon ── */
+    { id: 'sk-bird', when: onSky('noon'), title: 'A BIRD, STOPPED', body: 'A sparrow hangs in the air at head height, wings up, mid-beat, a crumb in its beak. It isn’t dead. Its eye follows Solar when she moves. It has been about to land for a very long time.',
+      choices: [
+        { v: 'nudge', label: 'Nudge it on its way', run: c => { steps(c, 2); th(c, 12); return 'It doesn’t move. Your finger comes away warm. Everyone’s Theurgy gauge rises, and the Usher’s lantern shows a little closer.'; } },
+        { v: 'crumb', label: 'Leave a crumb of your own beside it', run: c => { heal(c, 0.1, 0.06); return 'Solar breaks off a corner of something from her bag and sets it in the air. It stays there too. It feels like a small, stubborn kindness: 10% HP and 6% SP back.'; } }] },
+    { id: 'sk-window', when: onSky('noon'), title: 'EVERY WINDOW', body: 'A row of lit windows hangs overhead, upside down, one for every room in Iwatodai. In each one somebody is sitting at a table with the lunch they always wanted, smiling at nothing, not eating it.',
+      choices: [
+        { v: 'wave', label: 'Wave up at them', run: (c, f) => `One of them waves back without looking away from the plate. A ${item(c, f)} drops out of the window, very slowly, into Solar’s hands.` },
+        { v: 'away', label: 'Don’t look up again', run: c => { toStairs(c); return 'Eyes on the stone, nobody counting windows. The way up is marked on the map.'; } }] },
+    { id: 'sk-shadow', when: onSky('noon'), title: 'NO SHADOWS', body: 'The noon is straight overhead, and nobody in the party has a shadow. Then Solar notices one on the stone, a little way off, exactly her shape. It is waiting for her to come and stand in it.',
+      choices: [
+        { v: 'stand', label: '(Stand in it) That’s mine.', run: c => { ward(c); steps(c, 1); return 'It fits. It’s cold. For a second she weighs more than she should. The next fight starts with Defense up, and the Usher is a step nearer.'; } },
+        { v: 'leave', label: 'Leave it there', run: c => { steps(c, -2); return 'It stays where it is, patient. Everyone walks a little faster: the Usher is 2 steps further off.'; } }] },
+
+    /* ── The Night Side: the moon enormous and caged, still black water for a floor, stars like nail heads ── */
+    { id: 'sk-reflect', when: onSky('night'), title: 'THE FLOOR', body: 'The floor here is still black water, and it holds the party up. In it, underneath, the party walks along upside down, a step behind. The reflection of Solar is smiling. Solar isn’t.',
+      choices: [
+        { v: 'kneel', label: 'Kneel and look closer', run: c => { th(c, 15); steps(c, 2); return 'The reflection kneels too, a moment late, and puts its palm flat to the underside of the water, waiting for hers. Nobody lets her. Everyone’s Theurgy gauge rises, and the Usher comes 2 steps sooner.'; } },
+        { v: 'walk', label: 'Keep walking, don’t look down', run: c => { steps(c, -2); return 'Six pairs of eyes on the moon, nobody on the floor. The Usher is 2 steps further off.'; } }] },
+    { id: 'sk-nail', when: onSky('night'), title: 'A LOOSE STAR', body: 'One of the stars is low enough to reach: a nail head in the black, silver and warm, already half pulled out, as if somebody tried before you and gave up.',
+      choices: [
+        { v: 'pull', label: 'Pull it the rest of the way', run: async (c, f) => (c.rand() < 0.55 ? `It comes out with a sound like a held note ending. Behind it, in the hole, wrapped in white paper: ${cash(c, f, 70)}.` : ambush(c, f)) },
+        { v: 'push', label: 'Push it back in', run: c => { edge(c); return 'It goes in easily, as if it wanted to. Everyone feels the sky hold a little tighter, and wants to hit something: the next fight starts with Attack up.'; } }] },
+    { id: 'sk-cage', when: onSky('night'), title: 'THE BARS', body: 'Up close the cage round the moon is made of white ribbon, hundreds of lengths of it, every one tied in a careful bow. Someone has written a name on each ribbon. The ones within reach are all names you know.',
+      choices: [
+        { v: 'read', label: 'Read them', run: c => { look(c, 2); return 'Nobody reads them out. Afterwards everyone is very quiet and very awake, and the rooms nearby show on the map.'; } },
+        { v: 'untie', label: 'Untie one', run: c => { heal(c, 0, 0.12); steps(c, 1); return 'The bow comes loose. The ribbon floats up and ties itself again, a little higher. Solar’s hands are steadier for having tried: 12% SP back, and the Usher is a step nearer.'; } }] },
+
+    /* ── The West Heaven Garden: a flower for every life, the year’s dead bloomed back white, the living pruned to keep ── */
+    { id: 'sk-shears', when: onSky('garden'), title: 'THE SHEARS', body: 'A pair of garden shears lies open on the white path, clean and oiled, the way a gardener leaves them when they’ve only stepped away for a moment. A tag on the handle says, in neat writing: FOR YOU. YOU DON’T HAVE TO.',
+      choices: [
+        { v: 'take', label: 'Take them', run: c => { edge(c, 2); steps(c, 2); return 'They’re heavier than they look and lighter than they should be. The next two fights start with Attack up, and the Usher comes 2 steps sooner.'; } },
+        { v: 'close', label: 'Close them and leave them', run: c => { ward(c); return 'Solar snaps them shut and lays them in the grass, blades away from the path. The next fight starts with Defense up.'; } }] },
+    { id: 'sk-bloom', when: onSky('garden'), title: 'A WHITE BLOOM', body: 'One flower in the bed is wrong for the garden: not white yet. A plain red camellia, a bit ragged, leaning toward the party as if it has been waiting a long time for somebody it knew.',
+      choices: [
+        { v: 'shade', label: 'Stand between it and the light', run: c => { heal(c, 0.12, 0.08); return 'Everyone does, without being asked, shoulder to shoulder in the noon. It stays red a little longer. Everyone gets 12% HP and 8% SP back.'; } },
+        { v: 'pick', label: 'Pick it and keep it', run: (c, f) => `It comes away easily. It doesn’t wilt. Tucked among the roots where it stood: a ${item(c, f, 1)}.` }] },
+    { id: 'sk-watering', when: onSky('garden'), title: 'THE WATERING CAN', body: 'A watering can stands full at the end of a row. The water inside is perfectly clear and perfectly still and it isn’t water. Every flower in the row is turned toward it.',
+      choices: [
+        { v: 'pour', label: 'Pour it out on the path', run: c => { steps(c, -3); return 'The flowers all turn away at once with a sound like a sigh. Nothing up here likes you much now. The Usher is 3 steps further off.'; } },
+        { v: 'leave', label: 'Leave it full', run: c => { favour(c); return 'The row seems to relax. The next fight gives 25% more EXP.'; } }] },
+
+    /* ── The Answering Hall: endless jade rooms, each a granted prayer, stamped paper falling like snow ── */
+    { id: 'sk-stamp', when: onSky('hall'), title: 'A FORM', body: 'A single form sits on a jade desk with a pen beside it. NAME. WHAT YOU WANT. Below that, already stamped in white before anything is written: GRANTED.',
+      choices: [
+        { v: 'blank', label: 'Hand it in blank', run: c => { look(c, 2); steps(c, -1); return 'Somewhere a long way off something pauses, confused. In the pause the rooms nearby show on the map, and the Usher is a step further off.'; } },
+        { v: 'tear', label: 'Tear it up', run: async (c, f) => (c.rand() < 0.5 ? `The pieces fall with the rest of the paper snow. One of them is heavier: ${cash(c, f, 80)}, folded small.` : ambush(c, f)) }] },
+    { id: 'sk-room', when: onSky('hall'), title: 'A ROOM WITH SOMEONE IN IT', body: 'Through one doorway, a granted prayer: a small kitchen, warm, a family at the table laughing at the same joke forever. The joke never quite reaches the end. The youngest keeps looking at the door as if expecting someone.',
+      choices: [
+        { v: 'knock', label: 'Knock on the doorframe', run: c => { th(c, 18); steps(c, 2); return 'The youngest looks right at Solar, delighted, and starts to get up. The joke reaches the end. Everyone at the table goes still. Everyone’s Theurgy gauge rises, and the Usher comes 2 steps sooner.'; } },
+        { v: 'pass', label: 'Walk past quietly', run: c => { heal(c, 0.06, 0.06); return 'Nobody says anything until the next corner. It helps to be six: 6% HP and SP back.'; } }] },
+    { id: 'sk-ledger', when: onSky('hall'), title: 'THE LEDGER', body: 'A ledger the size of a door lies open on a lectern, every line a prayer and a date and a white stamp. Near the bottom of the page, the ink still wet: a line in handwriting every one of the six recognises as their own.',
+      choices: [
+        { v: 'cross', label: 'Cross it out', run: c => { ward(c); edge(c); return 'Six hands on one pen. It takes all of them. The next fight starts with Attack and Defense up.'; } },
+        { v: 'turn', label: 'Turn the page', run: (c, f) => `The next page is blank, waiting. Pressed flat between the pages like a flower: a ${item(c, f, 1)}.` }] },
+  ];
+  if (skyOn) { SKY_EVENTS.forEach(e => { e.eqxSky = true; }); TT.EVENTS.push(...SKY_EVENTS); }
   const SAID = ['Neither', 'Don’t', 'Don’t ask', 'Exit, stage left', 'Leave. Fast.', 'The warm one', 'The cold one'];
   TT.EVENTS.forEach(e => (Array.isArray(e.choices) ? e.choices : []).forEach(x => {
     const l = x.label;
