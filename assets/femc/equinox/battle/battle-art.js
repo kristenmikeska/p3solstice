@@ -54,7 +54,9 @@
     // Act VI's girls: the evolved Persona layer once evolved (fighters-act6.js evolved(), rank 13), where Kat's art has one.
     const evo = A6 && A6.girls.includes(m.id) && A6.evolved(m.id) && (T.persona_evolved || []).includes(cid);
     const layers = (T.persona || []).includes(cid) ? { bg: sky.bg, persona: src('theurgy/' + cid + (evo ? '-persona-evolved' : '-persona') + '.webp'), char: sky.char } : sky;
-    const sheet = R.strike && R.strike[cid] ? { frames: [0, 1, 2].map(i => src('strike/' + cid + '-' + i + '.webp')) } : null;
+    // a look with no strike sheet of its own keeps the fighter's (Dec 18: Haechan's moon look uses his own strike sheet)
+    const sid = R.strike && (R.strike[cid] ? cid : R.strike[m.id] ? m.id : null);
+    const sheet = sid ? { frames: [0, 1, 2].map(i => src('strike/' + sid + '-' + i + '.webp')) } : null;
     th.layers = layers; th.focus = face.slice(0, 2);
     if (sheet) th.sheet = sheet;
     Object.values(th.forms || {}).forEach(f => { f.layers = Object.assign({}, sky); f.focus = face.slice(0, 2); if (sheet) f.sheet = sheet; });

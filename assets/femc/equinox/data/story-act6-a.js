@@ -115,7 +115,7 @@
     N("She opened them and it was a ceiling with a water stain shaped like a boot and the sound of the sea being dragged back over stones somewhere below the window, before light, and that wasn't it either. That one she held on to for a second longer than she should have."),
     N("She opened them a third time and got glass, a front door's worth, and a small white dog's breath fogging the bottom of it, and then the dog was gone and the glass was only her own window with the curtains open, and a desk, and a blazer on the back of a chair, and the room stayed."),
     // CG: eqx-s6-fourth-waking — Solar sitting up in her narrow dorm bed in a wash of flat white noon light from the open curtains, one hand in her hair, the blazer on the chair, the alarm clock on the desk reading 6:02; everything in the room has a short hard shadow under it except her. Equinox style, quiet, wrong.
-    { cg: 'eqx-s6-fourth-waking' }, // NEEDS: CG eqx-s6-fourth-waking
+    { cg: 'eqx-s6-fourth-waking' }, // art wired Dec 18
     N("The alarm clock said two minutes past six. The light on the wall said noon. It lay across the desk in a hard white bar with no gold in it at all, the kind of light that belonged to the top of a day, to lunch, to the hour when the courtyard had no shade and everybody ate standing up; and it was on her wall at six in the morning as if it had been there all night, which, she understood slowly, sitting up, it had."),
     N("She'd gone to sleep with it there. She remembered that now. She remembered thinking she ought to get up and close the curtains and not doing it, because Saturday had taken everything she had and there'd been nothing left over for curtains."),
     N("Saturday. The field. The rope. Two lights going up it past everything, hers and his, and then the long way back with her hands empty and every person she loved alive at the top of a well. She waited for the rest of it. The door. The goodbyes at the gate, forty people and three directions, the part where she'd woken somewhere else."),
@@ -305,7 +305,7 @@
         ] },
         { t: "(The station steps, with Haechan. There's music.)", flag: 'eqx-s6-saw-hanne', then: [
           // BG: eqx-station-steps-day — the wide stone steps outside Iwatodai Station in flat white noon light, no shadows longer than a hand, commuters standing rather than walking, a small figure in a blue coat halfway up with a viola.
-          { place: 'Iwatodai Station · Steps', time: 'Daytime', bg: 'eqx-station-steps-overhang', music: 'mystery', soft: true }, // NEEDS: BG eqx-station-steps-day (stand-in used)
+          { place: 'Iwatodai Station · Steps', time: 'Daytime', bg: 'eqx-station-steps-day', music: 'mystery', soft: true }, // art: eqx-station-steps-day (Act VI art, wired Dec 18)
           N("They heard it from the overpass. Haechan heard it first. He stopped walking in the middle of a sentence about the bread and turned his head like a dog."),
           T('haechan', 'serious', "That's in tune."),
           N("It was. That was what was wrong with it. A viola, on the station steps, playing the long slow thing she'd played on those steps every night since the autumn, the piece that had always come out of her like water out of a cracked jug, a note and then a gap where a finger wasn't, a slide where a joint wouldn't bend. It came down the stairs now whole. Every note in the middle of itself. No gaps. It was beautiful, and Solar's stomach turned over."),
@@ -485,7 +485,7 @@
     N("She was the clearest thing in the shot. Clearer than the dishes. Every hair. The stitching on her collar. She was telling a story with her hands, and the hands didn't blur either, and the tape had no sound, but you could see the whole table hanging on her, see exactly the moment the joke landed, see her wait for it, and smile, with her eyes going round every face to be sure each one had got what it came for."),
     N("She had Solar's face. She had it the way a perfect forgery has a signature."),
     // CG: eqx-s6-fourth-fortune — close on a small flip-out camcorder screen held in a middle-aged man's hands under white plum blossom: on the screen, a long low dinner table with six parents caught mid-laugh, and at its head a girl with Solar's face, sharper and brighter than anything else in the frame, smiling straight into the lens. Reflected faintly in the screen's glass, the real Solar looking down at it. Equinox style, sunlit, cold.
-    { cg: 'eqx-s6-fourth-fortune' }, // NEEDS: CG eqx-s6-fourth-fortune
+    { cg: 'eqx-s6-fourth-fortune' }, // art wired Dec 18
     T('kim-dad', 'happy', "There. See? Clear as anything. So it's the daylight. It's something about you and the daylight."),
     N("Her mouth had gone dry all the way down. She was aware of Solji's head, heavy and warm on her knees, and of Miseon beside her, who had stopped peeling."),
     C(O("Where was this?", [
@@ -525,7 +525,7 @@
     cast: { solar: 'Solar', elizabeth: 'Elizabeth', ken: 'Ken' },
     scene: [
     // BG: eqx-courtyard-seam — the Gekkoukan courtyard and its old stone well in flat white noon light; the golden rope rises out of the well straight up into the sky and vanishes into a thin bright seam like a join in paper; a persimmon tree in full leaf; a white Shiba lying across the rope's foot. No shadows longer than a hand.
-    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-courtyard-well-day', music: 'mystery' }, // NEEDS: BG eqx-courtyard-seam (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-s6-courtyard-rope', music: 'mystery' }, // art: eqx-s6-courtyard-rope (Act VI art, wired Dec 18)
     N("The school was open and nobody was in it. She came through the gate past a caretaker's hut with a kettle steaming on its sill and a newspaper folded to the crossword, and a thin, long-necked old man inside it who lifted his cup to her as she passed. Mr. Ueda. She lifted a hand back. She was getting good at it."),
     N("The courtyard was white. The persimmon tree had come into leaf since Saturday, all of it, big glossy summer leaves. Under it, on a folding chair she'd brought from somewhere, with her back perfectly straight and a book shut on her knee, sat Elizabeth."),
     N("She wasn't wearing the blue. She had on a gray school cardigan over it, somebody's, too short in the sleeve. She'd been out of the Room five days. She looked like a woman who'd been told about weather and had now had some."),
@@ -571,7 +571,7 @@
     place: 'Gekkoukan High · Courtyard', time: 'The Still Hour',
     cast: { solar: 'Solar', yunjin: 'Yunjin', akihiko: 'Akihiko', aigis: 'Aigis', fuuka: 'Fuuka', chenle: 'Chenle', haechan: 'Haechan', ken: 'Ken' },
     scene: [
-    { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-courtyard-well-day', music: 'tender' }, // NEEDS: BG eqx-courtyard-seam (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-s6-courtyard-rope', music: 'tender' }, // art: eqx-s6-courtyard-rope (Act VI art, wired Dec 18)
     N("Ken did it at half past eleven, on the stone, with a paper plate."),
     N("He'd carried the tin up from the dorm inside his blazer. It was the good one, the one with the gold lid from the pet shop in Paulownia that cost fourteen hundred and eighty yen, that he'd stood in front of every week since January doing sums. He'd bought it on Friday with his own money, in coins. He had the receipt folded in his notebook."),
     T('ken', 'neutral', "I checked it. I want to say that. Everybody's getting things. Yukari-san's bowstring doesn't cut her fingers anymore. Junpei-san's shoes fit. I looked in the cupboard this morning in case there was a tin in there I hadn't bought."),
@@ -602,7 +602,7 @@
     T('haechan', 'neutral', "That looks high."),
     N("His voice, in her ear, on the headset, flat and close. She laughed, with her cheek against the rope, forty feet over a school. It was the first time in five days her chest had moved like that."),
     // BG: eqx-sky-noon-1 — The Sky, the Noon Side, first floor up: the Well's stone landing and wooden ladder but bone-white, hung in open white sky; Iwatodai's rooftops float overhead upside down like clouds, every window lit by the same noon; birds stopped mid-wing; white figures standing on balconies. No gold anywhere but the rope.
-    { place: 'The Sky · The Noon Side ↑1', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'darkhour', soft: true }, // NEEDS: BG eqx-sky-noon-1 (stand-in used)
+    { place: 'The Sky · The Noon Side ↑1', time: 'The Still Hour', bg: 'eqx-sky-noon', music: 'darkhour', soft: true }, // art: eqx-sky-noon (Act VI art, wired Dec 18)
     N("It was the Well. That was what turned her stomach. She came up through a lip of stone onto a landing she knew: the same worn flags, the same iron ring, the same ladder going on from the far corner with the third rung split. She'd rested on this landing in April with her hands shaking. It had been black then, and wet, and it had smelled of the earth."),
     N("It was white. The stone had gone the color of a bone left on a beach. There were no walls. The landing hung in open sky, and so did the next one, above, and the one above that, a staircase of little stone rafts going up a rope. Overhead, where the dark had been, were the roofs of Iwatodai. The right way up to themselves, the wrong way up to her. The strip, the station, the hospital block, hung in the white like clouds with their windows all lit."),
     N("A bird was stopped in the air an arm's length from the landing. A swallow, wings out, mid-turn. Yunjin put a finger near it and took the finger back."),
@@ -644,7 +644,7 @@
     cast: { solar: 'Solar', akihiko: 'Akihiko', shinjiro: 'Shinjiro', kanda: 'Kanda-san' },
     scene: [
     // BG: eqx-gym-door-day — the door of the small boxing gym under the Port Island monorail in flat white noon light: a steel shutter rolled up, a hand-painted sign, a strip of worn pavement, the monorail's concrete legs; an old man in a good dark overcoat standing in the doorway, bone-white.
-    { place: 'Port Island · Boxing Gym', time: 'Daytime', bg: 'eqx-gym-door-night', music: 'eerie' }, // NEEDS: BG eqx-gym-door-day (stand-in used)
+    { place: 'Port Island · Boxing Gym', time: 'Daytime', bg: 'eqx-gym-door-day', music: 'eerie' }, // art: eqx-gym-door-day (Act VI art, wired Dec 18)
     N("Akihiko asked her to come. He asked Shinjiro too, which was how she knew it wasn't a small thing. He didn't say why on the train. He stood the whole way with one hand through the strap, and at Port Island he walked a half step ahead of them down the stairs and under the monorail, where the pavement ran in a strip between the concrete legs, and the pigeons should have been, and weren't."),
     T('akihiko', 'neutral', "I've been coming every day. Since Tuesday. I want you to know that going in. I didn't keep it from anybody. I just didn't bring it up."),
     N("The shutter was up. The sign over it was the same hand-painted board, the red gone pink. The light inside was on, the long fluorescent tubes, and she could see the ring from the street, and the heavy bag, and Shinjiro's dented bench."),
@@ -672,7 +672,7 @@
     N("One clean note, high, from under his palm. A line ran out from his fingers across the dark wool of the overcoat, and it wasn't in the wool. It was under it. The shoulder dropped. It came away inside the coat, whole, in a curved piece, and the sleeve hung wrong, and from the cuff, over that loose half-open hand, something began to pour."),
     N("White. Fine as flour and dry as sand, in a thin steady stream that hissed on the pavement. It ran out of the sleeve and it kept running. It made a little cone on the concrete beside his shoe, and the cone grew, and slid, and grew."),
     // CG: eqx-s6-salt — under the monorail in flat white light: an old man in a dark overcoat standing in a gym doorway, bone-white and smiling, one shoulder collapsed inside the coat, a thin stream of white salt pouring from his cuff into a cone on the pavement; Akihiko in front of him with his hand still raised where the shoulder was; Shinjiro a step behind, one arm out. No blood. Equinox style, bright, terrible.
-    { cg: 'eqx-s6-salt' }, // NEEDS: CG eqx-s6-salt
+    { cg: 'eqx-s6-salt' }, // art wired Dec 18
     N("Akihiko didn't move. His hand was still up, where a shoulder had been. The old man was still smiling at the street. The crack went on by itself, unhurried, the way ice goes on a pond: up the side of the neck in a branching line, across the cheek, through the smile. A piece the size of a saucer slid off his jaw and broke on the step. It was the same white all the way through. There was nothing in him that had ever been red."),
     N("Behind it, where the face had been, he was packed. Salt, pressed hard, holding the shape of the inside of a man for one second longer. Then that went too. It slumped, and ran, and the overcoat folded down onto the doorstep with a sigh and lay there, buttoned to the neck, full of white to the collar and spilling it from both sleeves."),
     N("One hand was left on top of the coat. Whole, to the wrist. Half open, loose. Never closed."),
@@ -733,7 +733,7 @@
     N("It was an apron. The long white one, with the pocket. It hung in the air in front of the stove at the height a small woman would wear it, filled out, rounded at the shoulder straps, nipped where a waist would be. The strings were tied behind it in a neat bow, on nothing. Below the hem there was the floor. Above the bib there was the wall, and the calendar from the rice merchant, turned to March."),
     N("And beside it, level with where the ends of sleeves would come, a pair of gloves. White cotton, floured to the wrist. One held a spatula. They were turning rice cakes on the black griddle, one at a time, in a row, with a short practiced flick. Each landed exactly where it had lifted from."),
     // CG: eqx-s6-apron — the Oka kitchen in warm lamplight: a long white apron hanging in the air before the stove as if worn, strings tied in a bow behind nothing, a pair of floured white cotton gloves turning six rice cakes on a black griddle; in the doorway, six girls in shoes, Solar in the middle, a camera half raised. No figure in the apron, no face anywhere. Equinox style.
-    { cg: 'eqx-s6-apron' }, // NEEDS: CG eqx-s6-apron
+    { cg: 'eqx-s6-apron' }, // art wired Dec 18
     N("The gloves had gone missing on the twenty-second. She remembered that. The apron had been left on the well's lip, and the gloves gone, and Aigis had stopped counting things that morning."),
     T('eunchae', 'sad', "There's nobody in it."),
     T('sakura', 'neutral', "No."),
@@ -1100,7 +1100,7 @@
     place: 'Gekkoukan High · Courtyard', time: 'The Still Hour',
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', haechan: 'Haechan', chenle: 'Chenle', fuuka: 'Fuuka' },
     scene: [
-    { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-courtyard-well-day', music: 'tension' }, // NEEDS: BG eqx-courtyard-seam (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-s6-courtyard-rope', music: 'tension' }, // art: eqx-s6-courtyard-rope (Act VI art, wired Dec 18)
     N("Chenle had it on a speaker. A small one, clipped to the persimmon's lowest branch, hissing. He'd run a cable up the rope on Friday as high as his nerve went, with a microphone on the end of it, and all weekend it had brought him back the one note. That afternoon it had brought him something else."),
     N("Eight counts. A drum machine and a synth line and a girl's shout on the four. The end of the song they'd done at the culture festival in October, on a plywood stage in the gym, the eight counts everybody always got wrong: somebody's arm up when everyone's went down. It came out of the little speaker clean. No arm was wrong in it. It finished, and there was a breath, the length of five people breathing, and it began again."),
     T('chenle', 'serious', "It's twenty floors up. I can tell you that 'cause of the delay. It's been looping since two o'clock. I counted three hundred times and then I stopped counting 'cause it was making me feel sick."),
@@ -1121,7 +1121,7 @@
     T('chenle', 'neutral', "Eighteen. Nineteen. You're on it. It's right above your heads. I can't hear the note anymore, it's just the song."),
     T('haechan', 'neutral', "That looks high."),
     // BG: eqx-sky-stage — The Sky ↑20: a vast white plywood stage hung in open white sky, footlights along its lip, six marks of blue tape in formation at center; beyond the lights, rows and rows of theater seats going back into brightness, each with a coat folded on it; on the center mark a bone-white girl in rehearsal clothes with Solar's face. The golden rope comes up through a trapdoor at the back.
-    { place: 'The Sky · ↑20', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'eerie', soft: true }, // NEEDS: BG eqx-sky-stage (stand-in used)
+    { place: 'The Sky · ↑20', time: 'The Still Hour', bg: 'eqx-s6-stage', music: 'eerie', soft: true }, // art: eqx-s6-stage (Act VI art, wired Dec 18)
     N("They came up through a trapdoor."),
     N("It was a stage. It was the gym stage, the plywood one, with the scuffed black paint and the screw heads showing and the strip of white tape along the lip so you didn't walk off it in the dark. It had been twelve feet wide. It was the size of a field now. It went out to left and right until the white took it, and the boards were bone-colored, and warm underfoot, and didn't creak."),
     N("There were footlights. There was, beyond the footlights, a house: seats, row behind row behind row, going back and up into brightness, more seats than there were people in Iwatodai. Every one had a coat on it. Folded, laid over the back, the way you keep a place for somebody who's only stepped out."),
@@ -1198,7 +1198,7 @@
     N("She turned her head the other way. Past the white girl. To Solar, standing off the tape with her heart going like a fist on a door."),
     T('yunjin', 'serious', "On purpose. You hear me, wifey? You. The one who leaves. The one I have to go and find. Get over here."),
     // CG: eqx-s6-on-purpose — the white stage in the sky seen from the wings: five girls in rehearsal clothes standing on five crosses of blue tape, all turned toward the sixth, where a bone-white copy of Solar smiles out at rows of coat-draped seats; the real Solar walking toward the center mark with her hand out, lit brighter than the footlights, the only figure on the stage with no shadow. Equinox style, wide, the act's key image.
-    { cg: 'eqx-s6-on-purpose' }, // NEEDS: CG eqx-s6-on-purpose
+    { cg: 'eqx-s6-on-purpose' }, // art wired Dec 18
     N("Five of them on five marks. All turned to her. The song came round, eight counts, and the breath."),
     N("She walked onto the stage. Her legs were not good. She walked across the white boards, past Kazuha at the end and Chaewon with her cracked counter and Eunchae wiping her face on her sleeve, to the middle, and stopped in front of herself."),
     N("They were the same height. Of course they were. Up close the white girl had no pores. Her eyelashes were one piece. She was warm; Solar could feel it on her own face, a dry even heat, like standing at a window. She was still smiling. She'd smile like that if you hit her. She'd smile like that if the house burned down, at each person running out of it, so that every one of them felt seen."),
@@ -1239,7 +1239,7 @@
       ] }
     ] },
     // CG: eqx-s6-six-dance — six girls mid-step in formation on a white stage in the sky, white dust flying up from their feet, Solar at the center mark burning brighter than the footlights with her head thrown back; behind her, across the back of the stage, a single long shadow falling the wrong way, as if someone were crossing between her and the light. Motion, joy, something older than joy.
-    { cg: 'eqx-s6-six-dance' }, // NEEDS: CG eqx-s6-six-dance
+    { cg: 'eqx-s6-six-dance' }, // art wired Dec 18
     N("It wasn't eight counts. It had never been eight counts. Eight counts was the last corner of a thing as long as a year, and they'd been dancing the corner over and over on a gym floor because it was all that had come through. Now the rest of it came, and came, and the stage was the right size after all."),
     N("And things fell into her. Not memories. Smaller than that, and with no order to them."),
     N("Kazuha had a shore. Solar got it off her like a smell: wet sand, packed hard, cold under bare feet, and six sets of prints going round and round in the same figure while a tide that should have come in stood and waited. Kazuha was at the end of the line. She had always been at the end of the line."),
@@ -1298,7 +1298,7 @@
     T('chaewon', 'serious', "Six. Count off. Don't lose anybody. I'll know."),
     T('haechan', 'neutral', "Sol. I don't know what I'm looking at. I can see it from here. Whatever that was, do it again."),
     { battle: { id: 'eqx-s6-0314', op: 'eqx-s6-0314', kind: 'operation', title: 'The Still Hour · The Encore', desc: 'A stage in the sky, and a house that will not let the show end: ten thousand white seats, standing up, with their hands raised.', forced: true } }, // NEEDS: op eqx-s6-0314 (The Encore, Lv 60; second form: the audience stands up and becomes it; Six Strands usable)
-    { place: 'The Sky · ↑20', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'tender', soft: true }, // NEEDS: BG eqx-sky-stage (stand-in used)
+    { place: 'The Sky · ↑20', time: 'The Still Hour', bg: 'eqx-s6-stage', music: 'tender', soft: true }, // art: eqx-s6-stage (Act VI art, wired Dec 18)
     N("Afterward it was a plywood stage. Twelve feet wide. Scuffed black paint, screw heads, a strip of white tape along the lip. It hung in the open sky on nothing, with white dust all over it, and six crosses of blue tape, and no house. The song had stopped. Nobody missed it. They knew how it went."),
     N("They sat on the edge with their legs over. Six in a row. Under their feet, a long way down, the roofs of Iwatodai lay the right way up, and every chimney and aerial had a shadow, a short clear one, pointing away from where she sat."),
     N("Her own lay behind her on the boards. She kept turning round to look at it."),
@@ -1533,7 +1533,7 @@
     cast: { solar: 'Solar', haechan: 'Haechan', chenle: 'Chenle', yunjin: 'Yunjin', kazuha: 'Kazuha' },
     scene: [
     // BG: eqx-sky-night-21 — The Sky, the Night Side, ↑21: the Well's stone landing hung over still black water that goes to every horizon; a black sky with stars like nail heads, none twinkling; an enormous full moon, far too close, stopped, held inside a cage of its own white rays like bars. The golden rope the only warm thing.
-    { place: 'The Sky · The Night Side ↑21', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'night' }, // NEEDS: BG eqx-sky-night-21 (stand-in used)
+    { place: 'The Sky · The Night Side ↑21', time: 'The Still Hour', bg: 'eqx-sky-night', music: 'night' }, // art: eqx-sky-night (Act VI art, wired Dec 18)
     N("Above the stage the rope went through the boards and on. They climbed it on Wednesday, in the white hour, past the trapdoor and the six crosses of tape. One landing further, the sky turned over."),
     N("It was like putting her head through the surface of a lake from underneath. White, white, and then black. She hung on the rope with her eyes useless and her heart going and felt, on her face, for the first time in eleven days, cool air."),
     N("It was night. A whole one, laid out to every edge. Black sky, and under it black water, so flat it doubled every star. The stars didn't flicker. They were small and hard and fixed, like nail heads in a board. The landing stood up out of the water on nothing, the same worn stone, and when Kazuha stepped onto it the sound of her foot went out across the flat and didn't come back."),

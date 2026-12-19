@@ -505,6 +505,9 @@
       await play(api, { u, key, p2 });
       return;
     }
+    // Act VI (Dec 18 2026): the Answer changes on its own phases (well.js sky_answer, u.ansPh), not at half HP
+    const ans = api.B.foes().find(f => f.kind === 'sg_answer' && !f.dead);
+    if (ans) { await answerArt(api, ans, st); return; }
     if (st.done || !st.plan) return;
     const u = st.plan.u;
     if (u.dead || u.hp > u.maxHp * 0.5) return;
@@ -512,6 +515,28 @@
     if (api.B.foes().every(f => f.dead)) return;
     st.done = true;
     await play(api, st.plan);
+  }
+
+  /* Act VI's last fight (Dec 18 2026, Act VI art S6C40-42, S6B6): phase 2 (u.ansPh 2, its three wishes) plays the cut-scene into
+     eqx-sky-answer-p2; phase 3 swaps in -p3 with no cut-scene (the story's beat carries it); once Eclipse is up (D.eclipseNow) the
+     field's backdrop becomes the Summit in eclipse. Each happens once a fight; art that isn't there is skipped. */
+  async function answerArt(api, u, st) {
+    const SA = W.FEMC_SHADOW_ART || {}, ph = u.ansPh || 1;
+    if (ph >= 2 && !st.ans2) {
+      st.ans2 = st.done = true;
+      const p2 = SA['eqx-sky-answer-p2'] ? 'eqx-sky-answer-p2' : null;
+      if (p2) api.preload(p2);
+      await play(api, { u, key: 'sky-answer', p2 });
+    }
+    if (ph >= 3 && !st.ans3) {
+      st.ans3 = true;
+      if (SA['eqx-sky-answer-p3'] && api.reskin(u, 'eqx-sky-answer-p3')) api.release(u);
+    }
+    if (D && D.eclipseNow && !st.ecl) {
+      st.ecl = true;
+      const bg = api.BT.root && api.BT.root.querySelector('.bt-bg');
+      if (bg) bg.style.backgroundImage = "url('assets/femc/bg/eqx-sky-summit-eclipse.webp')";
+    }
   }
 
   /* ── The cut-scene ── */

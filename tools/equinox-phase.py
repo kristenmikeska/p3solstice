@@ -38,6 +38,12 @@ BOSSES = {
     'sower': ('The Sower', 'January', 'eqx-boss-sower'),
     'rotten-rope': ('The Rotten Rope', 'February', 'eqx-boss-rotten-rope'),
     'horangi': ('Horangi', 'March', 'climb-horangi'),
+    # Act VI, the Sky (Dec 18 2026): keyed like well.js's eqxPhaseKey; the Answer's p2 is its second phase (its p3 is swapped by well.js)
+    'sky-encore': ('The Encore', 'March', 'eqx-sky-guard-encore'),
+    'sky-moon': ('The Moon That Doesn’t Set', 'March', 'eqx-sky-guard-moon'),
+    'sky-gardener': ('The Gardener', 'March', 'eqx-sky-guard-gardener'),
+    'sky-clerk': ('The Clerk of Answers', 'April', 'eqx-sky-guard-clerk'),
+    'sky-answer': ('The Answer', 'April', 'eqx-sky-answer'),
 }
 problems = bu.problems
 

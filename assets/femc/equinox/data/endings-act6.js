@@ -87,7 +87,7 @@
 
   /* ── the first night of spring ── eqx-end-held: she said yes on 4/8. Short, quiet, kind. That's what's wrong with it. */
   const held = [
-    { place: 'Iwatodai', time: 'Noon', bg: 'eqx-courtyard-well-day', music: 'tender' }, // NEEDS: BG eqx-courtyard-seam (Packet A's; stand-in used)
+    { place: 'Iwatodai', time: 'Noon', bg: 'eqx-s6-courtyard-rope', music: 'tender' }, // art: eqx-s6-courtyard-rope (wired Dec 18)
     N("It was noon on the eleventh of April. It had been noon on the tenth. Nobody in Iwatodai noticed which was which, and after a while nobody tried."),
     N("There was a rope in the school courtyard that six girls had made on a Monday out of what they had in their pockets. It went up past the roofs. On the Saturday they were to climb it, they'd come up the hill after lunch, the six of them and forty more, and stood about the well in the white light."),
     N("Nobody could remember what for."),
@@ -155,7 +155,7 @@
     N("Thirty seconds."),
     N("She had it developed at the place in the strip mall. The man slid it across the counter to her in its paper sleeve and said it was the sharpest one he'd seen all year."),
     // CG: eqx-s6-thirty-seconds — a color photograph, slightly overexposed: six girls standing in a row on six flat stones behind a shrine under a white noon sky, every hair and eyelash perfectly sharp, no blur anywhere, no shadows under them; all six smiling; the girl in the middle brightest. Equinox style.
-    { cg: 'eqx-s6-thirty-seconds' }, // NEEDS: CG eqx-s6-thirty-seconds
+    { cg: 'eqx-s6-long-exposure' }, // art: S6D22, the long exposure (wired Dec 18; drafted as eqx-s6-thirty-seconds)
     N("Six girls. Every hair. Every eyelash. A leaf on the fifth stone with its veins showing. The cloud behind the shrine roof had an edge you could have cut yourself on."),
     N("Thirty seconds, and nothing in it had blurred."),
     { cg: null },
@@ -164,7 +164,7 @@
 
   /* ── the turning ── eqx-end-turning: the new true ending. The courtyard, at the door, the night it opens. */
   const turning = [
-    { place: 'The Temple · Cemetery', time: 'Evening', bg: 'eqx-temple-cemetery-winter', music: 'tender' }, // NEEDS: BG eqx-temple-cemetery-spring (Packet B's; stand-in used)
+    { place: 'The Temple · Cemetery', time: 'Evening', bg: 'eqx-temple-cemetery-spring', music: 'tender' }, // art: eqx-temple-cemetery-spring (wired Dec 18)
     N("The rope had run all Sunday night. Up out of the well, over something that turned, and down again into the dark, hand over hand, with nobody on it. At some hour of Monday morning it stopped."),
     N("Ken found them. He had gone up the hill at six with the blue bowl, out of habit, though the dog was asleep on the lounge rug. They were lying along the courtyard flagstones under the persimmon, in a row, in the early sun. On their backs. Somebody had crossed their hands. There was dew on them, and on each one, at the head, a white flower that didn't point anywhere."),
     N("People had said all year that the field gave nothing back. It gave these back. It gave them as what they were."),
@@ -274,6 +274,7 @@
     T('yunjin', 'neutral', "See you in autumn, wifey. Whichever one you're in. I'll be on your left."),
     N("Five of them went through. Chaewon counted them through, under her breath, and counted herself, and then turned round, half in the dark, and looked back at the one who was left."),
     T('chaewon', 'neutral', "Six. I'm not closing it at five. I'm leaving it open till you're through."),
+    { cg: 'eqx-s6-turning' }, // art: S6D21, the turning's last picture (wired Dec 18)
     N("And then it was the courtyard, and a door, and Elizabeth reading with her back half turned, and him."),
     N("He was sitting on the rim of the well with a black duffel between his feet. He'd been there the whole time. He had watched forty people go through a door and said something rude to about half of them."),
     T('haechan', 'neutral', "So. Which."),
@@ -293,6 +294,7 @@
       T('haechan', 'smirk', "And if you do pick the one with the dog, the class president'll look after you. He'll make you a list. You'll hate it.")
     ]),
     T('haechan', 'neutral', "I'm not telling you which. Don't look at me like that. I've gone a whole year without asking you for one thing, and I'm not wrecking a streak like that at the door."),
+    { cg: null },
     N("He walked into it with his hands in his pockets. He didn't look back. The green light and the white both flickered; and his voice came down the corridor from a long way off, bored, saying that somebody should really get a light fixed in here."),
     N("She stood in front of the door."),
     N("Three lights. A radiator, banging. A ship's horn. A dog barking at nothing. One bag hung from her hand by its string, with a hair tie in it, and a photograph, and a soybean."),

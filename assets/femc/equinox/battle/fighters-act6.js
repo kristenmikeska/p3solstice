@@ -15,12 +15,13 @@
      from the life sim (this page's FemcGame, or the battle frame's parent's): Solar's and Yunjin's awakened Personas once the
      story's `eqx-s6-awakened` flag is set, each new girl's evolved Persona at her link rank 13. Nothing is written to the
      battle save (no save.evo), so New Game+ and every other save keep their Personas.
-   - window.EQX_ART_ALIAS: { solar: 'solar-awakened', yunjin: 'yunjin-awakened' } on the same Act VI saves (else {}): the file
+   - window.EQX_ART_ALIAS: { solar: 'solar-awakened', yunjin: 'yunjin-awakened' } on the same Act VI saves (else {}), plus
+     haechan: 'haechan-awakened' once eqx-s6-moon is set (his moon look, art HM, Dec 18): the file
      names battle.js posedFrames, battle-art.js, gothic.js, walk.js and party.js use for those two fighters' art.
    - D.fighterArt rows (pose sheets in equinox/art/poses/, both sheets, finish cards).
    - window.FemcEqxAct6: the live gates (on, awake, rank, flags) for six.js, well.js and tests.
-   Not built here (see EQUINOX-TECH.md): Solar's Echo standing in for her Persona 3/7-3/13; Haechan's moon look and kit (hook:
-   D.personaSwap is where a 'dalnim-moon' swap would go once its art exists). */
+   Not built here (see EQUINOX-TECH.md): Solar's Echo standing in for her Persona 3/7-3/13; a new kit for Haechan's moon look
+   (his look and Dalnim, Umbra are art only: same skills, same Persona). */
 (function () {
   const W = window;
   let cfg = W.FEMC_GAME_CONFIG;
@@ -38,12 +39,15 @@
   const rank = id => { const g = game(), l = g && g.S && g.S.links && g.S.links[id]; return l && !l.reversed ? (l.rank || 0) : 0; };
   const evolved = id => on() && rank(id) >= 13;
   W.FemcEqxAct6 = { on, awake, rank, evolved, flags, girls: GIRLS.slice() };
-  try { Object.defineProperty(W, 'EQX_ART_ALIAS', { configurable: true, get: () => (awake() ? { solar: 'solar-awakened', yunjin: 'yunjin-awakened' } : {}) }); } catch (e) {}
+  // Dec 18 2026 (Act VI art HM1-30): Haechan wears his moon look (haechan-awakened) from the story's eqx-s6-moon flag (3/20).
+  const moon = () => on() && !!flags()['eqx-s6-moon'];
+  W.FemcEqxAct6.moon = moon;
+  try { Object.defineProperty(W, 'EQX_ART_ALIAS', { configurable: true, get: () => Object.assign(awake() ? { solar: 'solar-awakened', yunjin: 'yunjin-awakened' } : {}, moon() ? { haechan: 'haechan-awakened' } : {}) }); } catch (e) {}
   D.personaSwap = mid => {
     if (mid === 'solar') return awake() ? 'haenim-ascendant' : null;
     if (mid === 'yunjin') return awake() ? 'p-yunjin-returned' : null;
     if (GIRLS.includes(mid)) return evolved(mid) ? `p-${mid}-evolved` : null;
-    return null; // TODO(art): Haechan's moon look ('dalnim-moon') swaps in here once its art and kit exist.
+    return null; // Haechan keeps Dalnim (his moon look swaps the art only: config.js's live 'dalnim.webp' getter, Dalnim, Umbra)
   };
 
   /* ── Ailments (only the Sky's last fight inflicts them) ── */

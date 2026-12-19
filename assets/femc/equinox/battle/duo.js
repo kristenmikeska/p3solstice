@@ -19,13 +19,22 @@
   const D = W.FEMC_BATTLE_DATA;
   if (!D || !cfg || cfg.id !== 'equinox' || D.duo) return;
   const TA = 'assets/femc/equinox/art/theurgy/', PA = 'assets/femc/equinox/art/personas/', V = '?v=1';
-  const ART = {
+  const ART0 = {
     whole: TA + 'equinox-duo.webp' + V, dial: TA + 'duo-dial.webp' + V, sun: TA + 'duo-sun.webp' + V, glow: TA + 'duo-sun-glow.webp' + V,
     moon: TA + 'duo-moon.webp' + V, handS: TA + 'duo-hand-solar.webp' + V, handH: TA + 'duo-hand-haechan.webp' + V,
     haenim: PA + 'haenim.webp?v=1', dalnim: PA + 'dalnim.webp?v=1'
   };
   // The red knots on the little fingers, measured on the cut hands (fractions of each image's width / height).
   const KNOT = { s: [0.868, 0.093], h: [0.134, 0.234] };
+  /* Eclipse (Act VI's finale, six.js, while D.eclipseNow; Act VI art S6E1-4 + HM15, Dec 18 2026): the same cut-in with its own
+     pieces: the moon crossing the sun (eclipse moon), the corona as the glow, both awakened hands (knots measured on the cuts),
+     Haenim, Ascendant and Dalnim, Umbra behind, the whole frame for the short cut. Missing pieces fall back like the duo's. */
+  const ECL = {
+    whole: TA + 'duo-eclipse.webp' + V, dial: ART0.dial, sun: ART0.sun, glow: TA + 'duo-corona.webp' + V, moon: TA + 'duo-eclipse-moon.webp' + V,
+    handS: TA + 'duo-hand-solar-awakened.webp' + V, handH: TA + 'duo-hand-haechan-awakened.webp' + V,
+    haenim: PA + 'haenim-ascendant.webp?v=1', dalnim: PA + 'dalnim-umbra.webp?v=1'
+  };
+  const KNOT_E = { s: [0.8635, 0.0937], h: [0.1826, 0.2213] }, HAND_E = { s: 593 / 657, h: 711 / 743 };
 
   function gameFlags() {
     try { const G = W.parent !== W ? W.parent.FemcGame : W.FemcGame; return (G && G.S && G.S.flags) || null; } catch (e) { return null; }
@@ -72,6 +81,8 @@
 .eqx-duo .hand { opacity: 0; height: auto; }
 .eqx-duo .hand.s { left: 0; width: var(--hw); top: calc(var(--ty) - var(--hw) * ${(KNOT.s[1] * 592 / 654).toFixed(4)}); }
 .eqx-duo .hand.h { right: 0; width: var(--hh); top: calc(var(--ty) - var(--hh) * ${(KNOT.h[1] * 381 / 700).toFixed(4)}); }
+.eqx-duo.ecl .hand.s { top: calc(var(--ty) - var(--hw) * ${(KNOT_E.s[1] * HAND_E.s).toFixed(4)}); }
+.eqx-duo.ecl .hand.h { top: calc(var(--ty) - var(--hh) * ${(KNOT_E.h[1] * HAND_E.h).toFixed(4)}); }
 .eqx-duo svg.th { inset: 0; width: 100%; height: 100%; overflow: visible; }
 .eqx-duo svg.th path { fill: none; stroke: var(--red2); stroke-width: 2.4; stroke-linecap: round; }
 .eqx-duo svg.th path.glow { stroke: var(--red); stroke-width: 9; opacity: 0; filter: blur(4px); }
@@ -137,13 +148,14 @@
     const hs = el.querySelector('.hand.s'), hh = el.querySelector('.hand.h');
     const spd = o.speed || 1, t0 = performance.now(), T = 6300 / spd;
     let raf = 0, stop = false;
+    const K = el.classList.contains('ecl') ? KNOT_E : KNOT;
     const knot = (img, k) => { const r = img.getBoundingClientRect(); return [r.left + r.width * k[0], r.top + r.height * k[1]]; };
     const lerp = (a, b, x) => a + (b - a) * Math.max(0, Math.min(1, x));
     function frame(now) {
       if (stop) return;
       const R = el.getBoundingClientRect(), p = (now - t0) / T;
       svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
-      const [ax, ay] = knot(hs, KNOT.s), [bx, by] = knot(hh, KNOT.h);
+      const [ax, ay] = knot(hs, K.s), [bx, by] = knot(hh, K.h);
       const x1 = ax - R.left, y1 = ay - R.top, x2 = bx - R.left, y2 = by - R.top;
       // the mockup's slack curve: 1.2 → 1 → .75 → 1 → .6 → taut at 61%
       const k = p < .14 ? 1.2 : p < .19 ? lerp(1.2, 1, (p - .14) / .05) : p < .30 ? lerp(1, .75, (p - .19) / .11) : p < .42 ? lerp(.75, 1, (p - .30) / .12)
@@ -166,15 +178,16 @@
     o = o || {};
     css();
     const spd = o.speed || 1, held = o.reduced || o.style === 'short';
+    const ecl = !!(D.eclipseNow || e.name === 'Eclipse'), ART = ecl ? ECL : ART0;
     const names = ['dial', 'sun', 'glow', 'moon', 'handS', 'handH'];
     const ok = held ? [] : await Promise.all(names.map(n => load(ART[n])));
     const layers = !held && ok.every(Boolean);
     const wholeOk = layers ? true : await load(ART.whole);
     if (!layers) (o.mark || (() => {}))('duo-whole');
     const el = document.createElement('div');
-    el.className = `eqx-duo ${layers ? 'go' : 'held'}${o.calm ? ' calm' : ''}`;
+    el.className = `eqx-duo ${layers ? 'go' : 'held'}${ecl ? ' ecl' : ''}${o.calm ? ' calm' : ''}`;
     el.style.setProperty('--spd', spd);
-    const title = `<div class="name"><small>Duo Theurgy · Haenim &amp; Dalnim</small><b>${String(e.name || 'Equinox').replace(/[&<>"]/g, '')}</b></div>`;
+    const title = `<div class="name"><small>Duo Theurgy · ${ecl ? 'Haenim, Ascendant &amp; Dalnim, Umbra' : 'Haenim &amp; Dalnim'}</small><b>${String(e.name || 'Equinox').replace(/[&<>"]/g, '')}</b></div>`;
     el.innerHTML = layers
       ? `<div class="bg"></div><img class="dial" src="${ART.dial}" alt=""><img class="per hn" src="${ART.haenim}" alt="" onerror="this.remove()"><img class="per dn" src="${ART.dalnim}" alt="" onerror="this.remove()">
          <div class="disc sun"><img src="${ART.sun}" alt=""><img class="gl" src="${ART.glow}" alt=""></div><div class="disc moon"><img src="${ART.moon}" alt=""></div>

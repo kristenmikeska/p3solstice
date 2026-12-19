@@ -105,7 +105,7 @@ FIGHTERS = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 
             'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken']                                     # 65B1-65B16
 # Art batch 248 (Dec 16): the awakened fighters (EQUINOX-ART-TODO 79-83): four new fighters and Solar's / Yunjin's awakened
 # looks (their own ids, so their year-long art is untouched). Cut only; nothing in the game reads these ids yet.
-AWAKE = ['chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened']
+AWAKE = ['chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened', 'haechan-awakened']   # haechan-awakened: Act VI's moon look (HM, Dec 18)
 HEADS += AWAKE; FIGHTERS += AWAKE
 SHEETS = ['idle', 'attack', 'persona', 'commands', 'hurt', 'moves']                               # 65B?a-f
 PAD = 6
@@ -604,7 +604,8 @@ CHAR_X, PER_X = 0.36, 0.67           # where the fighter and the Persona stand o
 def skill_name_ok(n):
     """an eq-fx-<n>.png that fx.js can play: an element (+ -heavy or -<member id>), a heal / support / instant kill, an ailment"""
     if n in ELEMS or n in SKILL_SOLO: return True
-    if n.startswith('boss-'): return True  # Dec 18: section 77, the bosses' second-form signature moves (phase.js eqxFx)
+    if n.startswith('boss-'): return True
+    if n.startswith('sky-'): return True   # Dec 18: Act VI, the Sky guardians' and the Answer's moves (well.js)  # Dec 18: section 77, the bosses' second-form signature moves (phase.js eqxFx)
     e, _, s = n.partition('-')
     return e in ELEMS and (s == 'heavy' or s in FINISH_WHO)
 
@@ -875,6 +876,12 @@ def cut_six(index, pv):
     if p:
         c, edge, frac = cutout(p); save(c, OUT / 'six' / 'title.webp'); got['title'] = [c.shape[1], c.shape[0]]
         if edge: problems.append(f'{p.name}: the title runs into the edge of the picture')
+        print(f'  {p.name}: trimmed {c.shape[1]} x {c.shape[0]}')
+    # Dec 18 (S6E5): the six's team emblem (eq-six-emblem.png, a square icon) -> six/emblem.webp, trimmed
+    p = ew.src_one('eq-six-emblem.png')
+    if p:
+        c, edge, frac = cutout(p); save(c, OUT / 'six' / 'emblem.webp'); got['emblem'] = [c.shape[1], c.shape[0]]
+        if edge: problems.append(f'{p.name}: the emblem runs into the edge of the picture')
         print(f'  {p.name}: trimmed {c.shape[1]} x {c.shape[0]}')
     index['six'] = got
     if pv and 'bg' in got:

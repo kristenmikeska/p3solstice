@@ -218,8 +218,16 @@
       gr_seat: worn('magus', 'Granted Seat', 'The best seat, kept warm for ever for someone who isn’t coming.'),
       gr_return: worn('giant', 'Granted Return', 'Somebody came home, exactly as asked. Nobody is inside the coat.'),
       gr_bloom: worn('venus', 'Granted Bloom', 'A flower that was asked never to wilt, and didn’t, and can’t.'),
-      gr_stamp: worn('balance', 'Granted Stamp', 'A stamp that says yes to everything. It says it very hard.')
+      gr_stamp: worn('balance', 'Granted Stamp', 'A stamp that says yes to everything. It says it very hard.'),
+      // Dec 18 2026 (Act VI art S6C7-22): the second Granted of the Night Side, the Garden and the Hall
+      gr_lullaby: worn('pesce', 'Granted Lullaby', 'A lullaby sung for ever so somebody never has to wake up.'),
+      gr_keepsake: worn('venus', 'Granted Keepsake', 'Something kept exactly as it was, under glass, for good. It keeps you too, if you let it.'),
+      gr_file: worn('balance', 'Granted File', 'A wish, filed. It is very sure it has been answered.')
     });
+    /* Their own art (Act VI art S6C7-22, Dec 18 2026: tools/femc-shadow-poses.py eqx-granted-<slug>), dressed like the Worn. */
+    [['gr_applause', 'eqx-granted-applause', 230], ['gr_seat', 'eqx-granted-seat', 220], ['gr_return', 'eqx-granted-return', 250],
+      ['gr_lullaby', 'eqx-granted-lullaby', 230], ['gr_bloom', 'eqx-granted-bloom', 230], ['gr_keepsake', 'eqx-granted-keepsake', 220],
+      ['gr_stamp', 'eqx-granted-stamp', 220], ['gr_file', 'eqx-granted-file', 230]].forEach(([id, img, h]) => dress(id, img, h));
     /* Act VI's two battle themes (Kat, Dec 18 2026). "core to myself" (assets/femc/music/eqx-core.mp3) is the act's everyday
        battle theme: it debuts in the 3/14 scene (story-act6-a's hook), then the Sky's own fights play it (battle.js fight()
        reads floor.tune once floor.tuneAfter's op is cleared: the Noon Side waits for 3/14's op, so before it keeps the usual
@@ -236,16 +244,16 @@
         strong: [['gr_applause', 'gr_applause', 'gr_seat'], ['sx_joya_bell', 'sx_snow_globe', 'magus']] }),
       sky('night', 'The Night Side', 253, 272, 4, { color: '#e8e8f0', tint: '#2a2a34', op: 'eqx-s6-0320', lvl: 63,
         rooms: { trap: 1.3, vault: 1.2, event: 1.2, rest: 1, crack: 1.1 },
-        pool: [['gr_return', 'sx_drift_jelly'], ['gr_seat', 'pesce'], ['gr_return', 'gr_applause'], ['sx_black_sun', 'gr_return'], ['gr_return', 'gr_seat', 'sx_snow_globe']],
-        strong: [['gr_return', 'gr_return', 'giant'], ['sx_black_sun', 'gr_seat', 'gr_applause']] }),
+        pool: [['gr_return', 'sx_drift_jelly'], ['gr_lullaby', 'pesce'], ['gr_return', 'gr_lullaby'], ['sx_black_sun', 'gr_return'], ['gr_lullaby', 'gr_seat', 'sx_snow_globe']],
+        strong: [['gr_return', 'gr_return', 'gr_lullaby'], ['sx_black_sun', 'gr_lullaby', 'gr_applause']] }),
       sky('garden', 'The West Heaven Garden', 273, 292, 4, { color: '#f6f6ee', tint: '#3a4038', op: 'eqx-s6-0326', lvl: 67,
         rooms: { rare: 1.3, event: 1.3, altar: 1.1, rest: 1, trap: 1 },
-        pool: [['gr_bloom', 'venus'], ['gr_bloom', 'gr_return'], ['seeker', 'gr_bloom'], ['gr_bloom', 'gr_bloom', 'sx_joya_bell'], ['gr_return', 'seeker']],
-        strong: [['gr_bloom', 'gr_bloom', 'seeker'], ['seeker', 'gr_return', 'sx_black_sun']] }),
+        pool: [['gr_bloom', 'venus'], ['gr_bloom', 'gr_keepsake'], ['seeker', 'gr_bloom'], ['gr_bloom', 'gr_keepsake', 'sx_joya_bell'], ['gr_keepsake', 'seeker']],
+        strong: [['gr_bloom', 'gr_bloom', 'gr_keepsake'], ['seeker', 'gr_keepsake', 'sx_black_sun']] }),
       sky('hall', 'The Answering Hall', 293, 312, 4, { color: '#eef2ea', tint: '#2e3a32', op: 'eqx-s6-0402', lvl: 71,
         rooms: { strong: 1.4, vault: 1.3, puzzle: 1.2, event: 1.2, rest: 1 },
-        pool: [['gr_stamp', 'balance'], ['gr_stamp', 'gr_seat'], ['gr_stamp', 'gr_bloom', 'castle'], ['tower', 'gr_stamp'], ['gr_stamp', 'gr_stamp', 'gr_return']],
-        strong: [['gr_stamp', 'gr_stamp', 'tower'], ['castle', 'tower', 'gr_stamp']] }),
+        pool: [['gr_stamp', 'balance'], ['gr_stamp', 'gr_file'], ['gr_file', 'gr_bloom', 'castle'], ['tower', 'gr_stamp'], ['gr_stamp', 'gr_file', 'gr_return']],
+        strong: [['gr_stamp', 'gr_file', 'tower'], ['castle', 'tower', 'gr_file']] }),
       // The summit: the last operation's floor only (cap 313 from 4/9); the pool is never walked, it's there so the builder has one.
       sky('summit', 'The Summit', 313, 313, 1, { color: '#ffffff', tint: '#4a4a4a', op: 'eqx-s6-0409', lvl: 75,
         rooms: { rest: 1 }, pool: [['gr_stamp', 'gr_return']], strong: [['gr_stamp', 'gr_stamp', 'gr_return']] })
@@ -290,11 +298,11 @@
 
   /* ── Act VI: the Sky's five operations (Dec 17 2026; EQUINOX-TECH.md "Act VI fighters") ──
      Only on an Act VI night (skyOn). Each plays from its dated story event's { battle: { op, kind: 'operation' } } (battle.js
-     hoOperation → fullMoon). Existing Shadow art only: every guardian wears an existing Shadow's sheet under its own name, the
-     arena is the Well's deepest backdrop. TODO(art): the Sky backdrops (bg/eqx-sky-<block>.webp, then op arenas), the guardians'
-     and the Usher's own art, the three Solars' escort art, Eclipse's cut-in. Music: the first four ops play 'eqx-core' ("core to myself"); the final op at the Summit plays 'eqx-sky' ("MAKE THE SKY FALL"), Dec 18.
+     hoOperation → fullMoon). Art (Act VI art, wired Dec 18 2026): the arenas are Kat's Sky backdrops (bg/eqx-sky-<block>.webp),
+     the guardians, the Answer (three phases) and its three escorts wear their own sheets, the Answer's last beat swaps in the
+     eclipse backdrop (phase.js). Still to build: the Usher on the side-on walk (its sheets are cut: walk index `usher`). Music: the first four ops play 'eqx-core' ("core to myself"); the final op at the Summit plays 'eqx-sky' ("MAKE THE SKY FALL"), Dec 18.
      Gimmicks run through engine.js's default-off D.eqxGimmicks hook; second forms through phase.js (D.eqxFormsExtra, keyed by
-     each guardian's eqxPhaseKey). The Usher (the Sky's stalker) waits for its art: no hook beyond this note. */
+     each guardian's eqxPhaseKey). The Usher (the Sky's stalker): art cut, no walk hook yet (the Sky has no side-on walk). */
   if (skyOn) {
     Object.assign(D.skills, {
       e_stilling: { name: 'Stay', el: 'distress', type: 'ailment', target: 'one', ail: { id: 'stilled', chance: 0.6 }, desc: 'Something gentle asks one of you to stay where you are.' },
@@ -304,6 +312,14 @@
       e_pruning: { name: 'Pruning', el: 'slash', type: 'dmg', target: 'one', power: 58, desc: 'One clean cut, where it thinks you’ve grown too much.' },
       e_approved: { name: 'Approved', el: 'almighty', type: 'dmg', target: 'one', power: 66, sure: true, desc: 'A stamp, very hard.' }
     });
+    /* Their own effect sheets (Act VI art, Dec 18 2026; equinox-battle-ui.py skill -> revamp/skill/sky-*): battle.js fxHit plays a
+       skill's eqxFx once the sheet is cut. The Moon's second form and the Answer get their own copies of Bufudyne / Megidola, so
+       the shared skills elsewhere keep their usual look. */
+    Object.assign(D.skills.e_ovation, { eqxFx: 'sky-encore' }); Object.assign(D.skills.e_pruning, { eqxFx: 'sky-gardener' });
+    Object.assign(D.skills.e_approved, { eqxFx: 'sky-clerk' }); Object.assign(D.skills.e_veil, { eqxFx: 'sky-answer-veil' });
+    Object.assign(D.skills.e_stilling, { eqxFx: 'sky-answer-stilled' }); Object.assign(D.skills.e_hush, { eqxFx: 'sky-answer-stilled' });
+    D.skills.e_bufudyne_moon = Object.assign({}, D.skills.e_bufudyne, { eqxFx: 'sky-moon' });
+    D.skills.e_megidola_answer = Object.assign({}, D.skills.e_megidola, { eqxFx: 'sky-answer-every-prayer' });
     // An operation's boss: a guardian's shape at about Horangi's bulk (hp ×1.9 over a guardian; tuned in a jsc sim, Dec 17).
     const base = (b, lvl, name, note, o) => { const g = guard(b, lvl, name, note); g.hp = Math.round(g.hp * 1.9); return Object.assign(g, { boss: true }, o); };
     Object.assign(E, {
@@ -319,14 +335,21 @@
         Object.assign(S(77, { hp: 1.6, ma: 1.15 }), { skills: ['e_megidola', 'e_marin_karin', 'e_mediarama'], aff: { light: 'null', dark: 'null' }, ai: 'exploit', gimmick: 'sky_strand', cls: 'guardian' })),
       sg_answer: Object.assign(S(76, { hp: 6.8, st: 1.15, ma: 1.2, en: 1.25, ag: 1.15, lu: 1.2 }), {
         name: 'The Answer', arcana: 'Sun', aff: { light: 'null', dark: 'resist', almighty: 'normal' },
-        skills: ['e_megidola', 'e_hush', 'e_stilling', 'e_marin_karin', 'e_sexy_dance'], ai: 'exploit', acts: 2, gimmick: 'sky_answer',
+        skills: ['e_megidola_answer', 'e_hush', 'e_stilling', 'e_marin_karin', 'e_sexy_dance'], ai: 'exploit', acts: 2, gimmick: 'sky_answer',
         img: E.sx_black_sun.img, svg: E.sx_black_sun.svg, idle: E.sx_black_sun.idle, h: Math.round((E.sx_black_sun.h || 300) * 1.25), cls: 'superboss', boss: true,
         exp: Math.round(P.expFor(78) * 10), yen: P.yenFor(78) * 12, drop: 'guardian_crest', dropChance: 1,
         ailImmune: ['charm', 'fear', 'bind', 'freeze', 'shock', 'poison', 'distress', 'stilled', 'veiled'], alloutResist: 0.5,
         note: 'Everything everyone ever wished for, answered at once. It is very kind. It would like you to stay.' })
     });
     ['sg_encore', 'sg_moon', 'sg_gardener', 'sg_clerk'].forEach(k => { E[k].ailImmune = E[k].ailImmune.concat(['stilled', 'veiled']); });
-    const sky = n => `${BG}eq-well-8.webp`; // TODO(art): bg/eqx-sky-<block>.webp once Kat's Sky backdrops exist
+    /* Their own art (Act VI art S6C23-49, Dec 18 2026; tools/femc-shadow-poses.py). The guardians' second forms are <img>-p2
+       (phase.js swaps them in through EQX_PHASE's sky-* entries); the Answer's -p2 / -p3 follow its own phases (phase.js reads
+       u.ansPh, the eclipse backdrop too); the three escorts each wear their own city's sheet. */
+    E.sg_solar_syr = Object.assign({}, E.sg_solar); E.sg_solar_inc = Object.assign({}, E.sg_solar); E.sg_solar_seo = Object.assign({}, E.sg_solar);
+    [['sg_encore', 'eqx-sky-guard-encore', 320], ['sg_moon', 'eqx-sky-guard-moon', 330], ['sg_gardener', 'eqx-sky-guard-gardener', 320],
+      ['sg_clerk', 'eqx-sky-guard-clerk', 320], ['sg_answer', 'eqx-sky-answer', 380], ['sg_solar', 'eqx-sky-solar-syracuse', 250],
+      ['sg_solar_syr', 'eqx-sky-solar-syracuse', 250], ['sg_solar_inc', 'eqx-sky-solar-incheon', 250], ['sg_solar_seo', 'eqx-sky-solar-seoul', 250]].forEach(([id, img, h]) => dress(id, img, h));
+    const sky = n => `${BG}eqx-sky-${n}.webp`; // Kat's Sky backdrops (Act VI art S6B1-S6B5, Dec 18 2026)
     D.ops.push(
       Object.assign(op('eqx-s6-0314', 'The Encore', 'Act VI · White Day', 'The Noon Side', 8, ['sg_encore@60'], 60), { arena: sky('noon'), music: 'eqx-core' }),
       Object.assign(op('eqx-s6-0320', 'The Moon That Doesn’t Set', 'Full Moon · March', 'The Night Side', 8, ['sg_moon@64', 'sx_moon_rabbit@61'], 64), { arena: sky('night'), music: 'eqx-core' }),
@@ -397,7 +420,7 @@
             turn(u, ev) {
               if (u.ansPh === 1 && pct(u) <= 0.66) {
                 u.ansPh = 2; u.lvl = 77; u.acts = 1; u.dialCost = null; u.linked = true;
-                summon(u, ['sg_solar@77', 'sg_solar@77', 'sg_solar@77'], e => { e.link = true; }, ev);
+                summon(u, ['sg_solar_syr@77', 'sg_solar_inc@77', 'sg_solar_seo@77'], e => { e.link = true; }, ev);
                 say(ev, 'Three of her step out of the light, each tied to it by a thread. Nothing touches any of them while it holds.', u);
                 S.sixGrant = true; A.party().filter(p => !p.dead && !p.assistOf).forEach(p => { p.th = 100; });
                 A.party().filter(p => !p.dead && !p.assistOf).forEach(p => tag(ev, p, 'SIX STRANDS', 'buff'));
@@ -448,7 +471,7 @@
             if (crowd.length) { u.st *= 1 + 0.05 * crowd.length; u.ma *= 1 + 0.05 * crowd.length; X.msg(`The audience stands up, all ${crowd.length} of them, and walks into the Encore.`, u); }
           } },
         // The reflections merge: it copies every turn now.
-        'sky-moon': { nav: 'eqxForm_skyMoon', aff: { light: 'resist', dark: 'null', elec: 'weak', ice: 'drain' }, skills: ['e_mabufula', 'e_bufudyne', 'e_marin_karin', 'e_megidola'], stats: { ma: 1.1 },
+        'sky-moon': { nav: 'eqxForm_skyMoon', aff: { light: 'resist', dark: 'null', elec: 'weak', ice: 'drain' }, skills: ['e_mabufula', 'e_bufudyne_moon', 'e_marin_karin', 'e_megidola'], stats: { ma: 1.1 },
           move(u, ev, X) {
             const id = X.S.lastPartySkill, sk = id && X.A.skillOf(id), t = X.pickOpen();
             if (sk && sk.type === 'dmg' && t) { X.status(u, 'MIRRORED', 'buff'); return { skill: id, target: t.id }; }

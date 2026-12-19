@@ -6,6 +6,8 @@
      prop / open: { n, w, h, v }                prop-0..5 / open-0..5 share ONE canvas w x h, base on its bottom edge
      build / ev: { n, wh: [[w, h], ...], v }    each cell trimmed to itself
      waydown: { w, h, v }                       Lights Out's way down, front-on, trimmed (art batch 207)
+   Act VI's Sky blocks are keyed by id (noon night garden hall: eq-sky-<id>-* sources); their waydown is one shared
+   picture, `file: 'eq-sky-waydown'` (the Usher's offer, S6C6).
    } }   v = the source's hash (cache version). */
 window.EQX_WELL_LAYERS = {
  "1": {
@@ -816,6 +818,270 @@ window.EQX_WELL_LAYERS = {
    "h": 903,
    "v": "5cd3ea87",
    "w": 1307
+  }
+ },
+ "garden": {
+  "build": {
+   "n": 6,
+   "v": "cfb69f06",
+   "wh": [
+    [
+     90,
+     511
+    ],
+    [
+     343,
+     392
+    ],
+    [
+     458,
+     349
+    ],
+    [
+     446,
+     195
+    ],
+    [
+     184,
+     422
+    ],
+    [
+     518,
+     210
+    ]
+   ]
+  },
+  "far": {
+   "h": 822,
+   "v": "289d8a66",
+   "w": 1914
+  },
+  "floor": {
+   "h": 523,
+   "top": 0,
+   "v": "8c018e10",
+   "w": 1536
+  },
+  "open": {
+   "h": 498,
+   "n": 6,
+   "v": "a34c2450",
+   "w": 482
+  },
+  "prop": {
+   "h": 498,
+   "n": 6,
+   "v": "579295a7",
+   "w": 482
+  },
+  "title": {
+   "h": 941,
+   "v": "d9fb384e",
+   "w": 1671
+  },
+  "waydown": {
+   "file": "eq-sky-waydown",
+   "h": 573,
+   "v": "af23a06f",
+   "w": 1005
+  }
+ },
+ "hall": {
+  "build": {
+   "n": 6,
+   "v": "a7fca6d3",
+   "wh": [
+    [
+     80,
+     506
+    ],
+    [
+     396,
+     395
+    ],
+    [
+     416,
+     293
+    ],
+    [
+     472,
+     195
+    ],
+    [
+     126,
+     410
+    ],
+    [
+     497,
+     186
+    ]
+   ]
+  },
+  "far": {
+   "h": 822,
+   "v": "28a5c64a",
+   "w": 1914
+  },
+  "floor": {
+   "h": 511,
+   "top": 0,
+   "v": "5defcad2",
+   "w": 1536
+  },
+  "open": {
+   "h": 489,
+   "n": 6,
+   "v": "66ea4b4f",
+   "w": 497
+  },
+  "prop": {
+   "h": 489,
+   "n": 6,
+   "v": "62df9b2b",
+   "w": 497
+  },
+  "title": {
+   "h": 941,
+   "v": "37a2a0c2",
+   "w": 1671
+  },
+  "waydown": {
+   "file": "eq-sky-waydown",
+   "h": 573,
+   "v": "af23a06f",
+   "w": 1005
+  }
+ },
+ "night": {
+  "build": {
+   "n": 6,
+   "v": "304aec2b",
+   "wh": [
+    [
+     75,
+     506
+    ],
+    [
+     333,
+     386
+    ],
+    [
+     444,
+     298
+    ],
+    [
+     442,
+     192
+    ],
+    [
+     125,
+     382
+    ],
+    [
+     482,
+     154
+    ]
+   ]
+  },
+  "far": {
+   "h": 822,
+   "v": "9dcaf6ba",
+   "w": 1914
+  },
+  "floor": {
+   "h": 660,
+   "top": 0,
+   "v": "9b6c3ae7",
+   "w": 1536
+  },
+  "open": {
+   "h": 496,
+   "n": 6,
+   "v": "ffb05d11",
+   "w": 508
+  },
+  "prop": {
+   "h": 496,
+   "n": 6,
+   "v": "4c8a2883",
+   "w": 508
+  },
+  "title": {
+   "h": 941,
+   "v": "bc0aa06b",
+   "w": 1671
+  },
+  "waydown": {
+   "file": "eq-sky-waydown",
+   "h": 573,
+   "v": "af23a06f",
+   "w": 1005
+  }
+ },
+ "noon": {
+  "build": {
+   "n": 6,
+   "v": "5c4a689f",
+   "wh": [
+    [
+     76,
+     511
+    ],
+    [
+     331,
+     383
+    ],
+    [
+     413,
+     275
+    ],
+    [
+     463,
+     165
+    ],
+    [
+     124,
+     401
+    ],
+    [
+     412,
+     184
+    ]
+   ]
+  },
+  "far": {
+   "h": 822,
+   "v": "a35fe979",
+   "w": 1914
+  },
+  "floor": {
+   "h": 525,
+   "top": 0,
+   "v": "23232834",
+   "w": 1536
+  },
+  "open": {
+   "h": 510,
+   "n": 6,
+   "v": "5095f5c5",
+   "w": 449
+  },
+  "prop": {
+   "h": 510,
+   "n": 6,
+   "v": "defee434",
+   "w": 449
+  },
+  "title": {
+   "h": 941,
+   "v": "5b2a376c",
+   "w": 1672
+  },
+  "waydown": {
+   "file": "eq-sky-waydown",
+   "h": 573,
+   "v": "af23a06f",
+   "w": 1005
   }
  }
 };

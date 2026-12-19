@@ -213,7 +213,7 @@
     place: 'Gekkoukan High · Courtyard', time: 'The Still Hour',
     cast: { solar: 'Solar', haechan: 'Haechan', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', chenle: 'Chenle', fuuka: 'Fuuka', koromaru: 'Koromaru' },
     scene: [
-    { place: 'Gekkoukan High · Courtyard', time: 'The Still Hour', bg: 'eqx-courtyard-well-day', music: 'tension' }, // NEEDS: BG eqx-courtyard-seam (Packet A's; stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'The Still Hour', bg: 'eqx-s6-courtyard-rope-night', music: 'tension' }, // art: eqx-s6-courtyard-rope-night (Act VI art, wired Dec 18)
     N("The moon had been full at ten past three that morning. Fuuka had read it out of the almanac at breakfast with her finger under the line: the nearest it had come to the earth in eighteen years, the biggest moon any of them would see until they were old. Nobody in Iwatodai had seen it. At ten past three that morning it had been noon."),
     N("It was noon now, at twenty to seven in the evening, in the courtyard, with the rope going up out of the well into the white seam overhead and Koromaru lying across the foot of it like a draft stopper. He'd lain there since the seventh. He ate there. He hadn't once come in."),
     N("Chenle sat against the well's rim with the laptop on his knees and one side of the headphones off. He had the look he'd had for ten days, of a boy listening to a refrigerator."),
@@ -245,7 +245,7 @@
     T('chaewon', 'neutral', "—beside it. I don't have a column for beside. I'll draw one."),
     T('haechan', 'smirk', "Story of my life. Draw it wide."),
     N("He stepped over Koromaru to get to the rope. The dog lifted his head. He had let everyone step over him for two weeks without opening an eye. He looked at Haechan, steadily, with his ears forward; and his tail hit the flagstones, once."),
-    { place: 'The Sky · The Night Side', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'darkhour', soft: true }, // NEEDS: BG eqx-sky-night-21 (Packet A's; stand-in used)
+    { place: 'The Sky · The Night Side', time: 'The Still Hour', bg: 'eqx-sky-night', music: 'darkhour', soft: true }, // art: eqx-sky-night (Act VI art, wired Dec 18)
     N("He climbed well. That annoyed her obscurely. He climbed like a boy who'd spent his childhood getting onto roofs he'd been told to stay off, all arms and no wasted reach, and he talked the whole way: about the rope, which he said was made of something that had never met a hand; about Sakura's shoes above his face; about how nobody had told him the Sky had stairs in it, he'd assumed it was rope all the way, he'd trained for rope."),
     N("Above the twentieth landing the white went out. It was the held night up here, the one Mitsuru had drawn on the board on Tuesday with a ruler: black still water for a floor, a thumb deep, stretched between the well-stone walkways; stars over it like the heads of nails; and far up at the end of the climb, growing as they climbed toward it, a moon the size of a building."),
     N("The Granted on these floors were tall white things with nobody in them. A wish, standing up. One of them came round a pillar on the thirty-third with its arms open and went for him, of all of them, unerringly, like water finding the low place."),
@@ -255,7 +255,7 @@
     T('haechan', 'neutral', "...Okay. That's new. That's a lot brighter than it was in February."),
     N("He'd rolled onto his back on the wet stone. He was looking up at her with his arm thrown over his eyes, like a man who'd walked out of a cinema at midday. He wasn't smiling. It was the look he'd had at the foot of the rope, the clock-reading one."),
     T('haechan', 'neutral', "You should see yourself. Actually, you can't. That's the whole problem with you, isn't it. Nobody can."),
-    { place: 'The Sky · ↑40', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'fullmoon', soft: true }, // NEEDS: BG eqx-sky-water-40 (stand-in used)
+    { place: 'The Sky · ↑40', time: 'The Still Hour', bg: 'eqx-s6-still-water', music: 'fullmoon', soft: true }, // art: eqx-s6-still-water (Act VI art, wired Dec 18)
     N("The fortieth floor had no walls. The last stair came up through a ring of well-stone the size of the courtyard's, and past the ring in every direction there was the water, black, flat, lying on nothing, out to a horizon that curved the wrong way. It didn't lap. It didn't reflect the stars. It reflected one thing."),
     N("The moon hung over the middle of it, so low that its bottom edge was nearly in the water, and so large that she had to turn her head to see both sides. It wasn't shining. All its light had been bent back. It stood round it in bars, hundreds, white and close and curved inward, each one a beam the moon had been about to throw and hadn't been let; and inside them, small against that enormous stopped face, something sat with its back to the stair."),
     N("She knew the set of its shoulders. She'd fought beside it from June to the fifth of March."),
@@ -300,7 +300,7 @@
     T('haechan', 'neutral', "I remember a lot of things as of about a minute ago, Yunjin. Left's the easy one."),
     N("Behind him, out on the black, the reflections were running together. They slid across the water like mercury on a tilted tray, a dozen and then all of them, into one tall white round thing that stood up off its own surface and had no real moon over it to be the reflection of."),
     { battle: { id: 'eqx-s6-0320', op: 'eqx-s6-0320', kind: 'operation', title: "Full Moon · The Moon That Doesn't Set", desc: "A moon caged in its own light over still black water, and its reflections standing up. He's come on in his socks. Dalnim is back.", forced: true } }, // NEEDS: BATTLE op eqx-s6-0320 (Lv 64, second form; Haechan in the party from the first turn)
-    { place: 'The Sky · ↑40', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'tender', soft: true }, // NEEDS: BG eqx-sky-water-40 (stand-in used)
+    { place: 'The Sky · ↑40', time: 'The Still Hour', bg: 'eqx-s6-still-water', music: 'tender', soft: true }, // art: eqx-s6-still-water (Act VI art, wired Dec 18)
     N("The last of it went into the water without a ripple. Then there was the ring of stone, and seven people breathing on it, and the moon, loose, riding a little above the black with its light going wherever it liked."),
     N("Haechan was sitting on the edge putting his shoes back on over his wet socks. He made a face at the feel of it."),
     T('eunchae', 'surprised', "Oppa. Your shoulder. There's a thing on your shoulder."),
@@ -310,7 +310,7 @@
     T('haechan', 'neutral', "You're kind of a lot. You always were. It's not a complaint. It's just that nobody down there's shut their eyes in two weeks."),
     T('haechan', 'smirk', "Give me a second. I've got exactly one job."),
     // CG: eqx-s6-first-cover — seen from the well-stone ring on the black water: a boy in black and silver with his hand lifted, and overhead the full moon sliding across the white sun, a thin gold ring just closing round a black disc; six girls on the stone with their faces turned up, the one in the middle lit from behind.
-    { cg: 'eqx-s6-first-cover' }, // NEEDS: CG eqx-s6-first-cover
+    { cg: 'eqx-s6-first-cover' }, // art wired Dec 18
     N("He didn't raise his arms. He didn't say a word of anything. He lifted one hand, lazily, the way you'd wave a car through, and the moon went."),
     N("It crossed the sky in the time it takes to cross a room. The edge of it touched the edge of the white. A bite; a half; a thin hot fingernail. The birds that had hung mid-wing over the Noon Side since the seventh dropped an inch, all together, and caught themselves, and flew. Then the last sliver went under, and where the sun had been there was a black disc with one hair-thin ring of gold burning round it, and it was the thing on his shoulder, exactly, to the width of the rim."),
     { dark: true },
@@ -461,7 +461,7 @@
     ] },
     N("It was Vernal Equinox Day. A public holiday; the day you went to your family's stones with a bucket and a brush. Mitsuru had it on the board in ruled capitals with the minute beside it. *EQUINOX 08:21.* She'd underlined it twice, which wasn't like her, and then stood back from it as if it were a train time and she hadn't decided whether to be on the platform."),
     T('mitsuru', 'neutral', "The cemetery first. I'd like to see what a town does with this holiday when the people it's for are standing about. We'll be in the courtyard by eight."),
-    { place: 'Iwatodai · Temple Cemetery', time: 'Morning', bg: 'eqx-temple-cemetery-winter', music: 'eerie', soft: true }, // NEEDS: BG eqx-temple-cemetery-spring (stand-in used)
+    { place: 'Iwatodai · Temple Cemetery', time: 'Morning', bg: 'eqx-temple-cemetery-spring', music: 'eerie', soft: true }, // art: eqx-temple-cemetery-spring (Act VI art, wired Dec 18)
     // BG: eqx-temple-cemetery-spring — the hillside cemetery behind the Iwatodai temple in flat white noon light, plum and early cherry out together, families with buckets and ladles in the rows, incense smoke going straight up; here and there a figure standing beside a stone that nobody is praying to, because they're talking to it.
     N("The stall at the temple gate was doing the best trade of its life. Chrysanthemums, white and yellow, in buckets; bundles of anise branches tied with straw; incense in paper bands. Two women ran it, sisters, broad and gray-haired and alike. One was wrapping. The other stood at the front with a bunch of white chrysanthemums held out at the height of a customer's hands."),
     N("She was white. Solar saw it from the road and her feet slowed by themselves. It wasn't pallor. It was white, the white of an unglazed bowl, face and throat and the hand round the stems, even and matte and without a pore in it. She was smiling. She was warm, too; standing in front of her was like standing in front of a kettle."),
@@ -481,7 +481,7 @@
     T('mitsuru', 'serious', "The dark was a change. I think that's all it is. Everyone who's been given something has been getting worse at changes for two weeks, at putting one moment down and taking up the next, and last night the whole town was handed a very large one at once. Most got across it. Two were too far gone to try."),
     T('mitsuru', 'neutral', "Which means every night he gives us will find the ones who can't. I'd rather know that than not. I'll put it on the board."),
     N("She wrote it in the notebook then and there, standing, with the pen quite steady. Solar thought afterward that it was the last time she'd watched Mitsuru write something down as though it were going to be needed."),
-    { place: 'Iwatodai · Temple Cemetery', time: 'Morning', bg: 'eqx-temple-cemetery-winter', music: 'mystery', soft: true }, // NEEDS: BG eqx-temple-cemetery-spring (stand-in used)
+    { place: 'Iwatodai · Temple Cemetery', time: 'Morning', bg: 'eqx-temple-cemetery-spring', music: 'mystery', soft: true }, // art: eqx-temple-cemetery-spring (Act VI art, wired Dec 18)
     N("Inside the gate it was a holiday. The plum was out and the first cherry with it, a month early, both at once, like guests who'd got the date wrong. Families went up the rows with buckets. Smoke stood over the stones in straight gray threads. And the dead were there, as she had known they would be, each one standing beside his own stone with the mild, gratified look of a man at his retirement party."),
     N("Mr. Hata had walked up from the ward in his pale blue pajamas with his frame. A daughter and two grandchildren were washing a new gray stone with his name on it. He was holding the ladle for them. Every time the daughter turned for it he put it into her hand, and she poured, and gave it back, and bowed to the stone, and he bowed with her."),
     T('hata', 'happy', "They've spelled it right! Look at that. It's a good stone. I'd never have paid for it, but it's a good stone."),
@@ -508,7 +508,7 @@
         N("He poured the last of the bucket along the top of the stone, and the water ran down over the one name and darkened it. He put his palms together. She stood behind him and counted, without meaning to, the stones on that hillside with someone standing next to them, and stopped at ten."),
         T('ken', 'neutral', "Hers is the only one that's still just a grave. I didn't think I'd be glad about that. I'm really glad.")
       ])),
-    { place: 'Gekkoukan High · Courtyard', time: 'Morning', bg: 'eqx-courtyard-well-day', music: 'mystery', soft: true }, // NEEDS: BG eqx-courtyard-seam (Packet A's; stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Morning', bg: 'eqx-s6-courtyard-rope', music: 'mystery', soft: true }, // art: eqx-s6-courtyard-rope (Act VI art, wired Dec 18)
     N("They were in the courtyard by eight, as she'd said. Mr. Ueda lifted his cup to them from the hut at the gate. The persimmon was in full summer leaf, and under it Elizabeth sat on her folding chair in the borrowed gray cardigan, very straight, with the book shut on her knee and a man's wristwatch laid face-up on top of it."),
     T('elizabeth', 'neutral', "You're in good time. I've been ready since six. I wasn't sure what one wears."),
     N("The rope stood up out of the well into the seam. Koromaru had slept in the dorm for the first time in two weeks and had walked up with Ken, and lay now in the shade with his chin on Ken's shoe. It was white, and still. Somewhere down the hill a temple bell was going, slowly, for the holiday."),
@@ -596,7 +596,7 @@
     cast: { solar: 'Solar', akihiko: 'Akihiko', fuuka: 'Fuuka', kazuha: 'Kazuha', eunchae: 'Eunchae', haechan: 'Haechan' },
     scene: [
     // BG: eqx-sky-garden — a garden with no walls under a held white sky: long raised beds edged in well-stone running to the horizon, one flower to a stem, a paper luggage tag on red thread tied to each; here and there a bone-white figure kneeling or standing among the beds with a flower growing out of its open mouth.
-    { place: 'The Sky · The West Heaven Garden ↑41', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'mystery' }, // NEEDS: BG eqx-sky-garden (stand-in used)
+    { place: 'The Sky · The West Heaven Garden ↑41', time: 'The Still Hour', bg: 'eqx-sky-garden', music: 'mystery' }, // art: eqx-sky-garden (Act VI art, wired Dec 18)
     N("Above the water the stair came up into earth. She smelled it before she saw it, real earth, turned and wet. After forty floors of stone and light it was like a hand on the back of the neck."),
     N("It was a garden. It had no walls and no end. Raised beds ran away from the stairhead in rows, edged in the well's own stone, as far as the white went; and in the beds there were flowers, one to a stem, each stem standing by itself in a hand's width of soil. No two were alike. Each one had a tag on it, a paper luggage tag on a loop of red thread, with a name."),
     T('fuuka', 'happy', "There's one for everybody. I can hear them. Each one's like a breath. There are, oh, I can't count them, it's the whole town, it's further than the town. Please be careful where you put your feet."),
@@ -631,11 +631,11 @@
     T('eunchae', 'neutral', "Morita Shun. It says Morita Shun."),
     T('akihiko', 'neutral', "Morita Shun."),
     N("He said it carefully, twice, the way Mitsuru would have. Then he took the red flower, which lay unbruised in the salt with a foot of stem on it, and laid it across what was left of the green uniform, and tied the tag back on. Haechan had taken his jacket off. He didn't say anything. He spread it over the man's knees and the broken jaw, and stood up in his shirt."),
-    { place: 'The Sky · The West Heaven Garden ↑41', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'tender', soft: true }, // NEEDS: BG eqx-sky-garden (stand-in used)
+    { place: 'The Sky · The West Heaven Garden ↑41', time: 'The Still Hour', bg: 'eqx-sky-garden', music: 'tender', soft: true }, // art: eqx-sky-garden (Act VI art, wired Dec 18)
     N("It was Eunchae who found the other thing. She'd gone on up the bed because she couldn't stand still by the jacket, and they heard her stop, and say *oh*, as she'd said it at Game Panic."),
     N("It stood by itself at the head of the row, in a square of soil with a stone edging of its own. One stem, as thick as a wrist, and green, a strong plain green. At the top it divided. Five heads stood in a ring, each a different flower, none of them a kind she could have named. In the middle of the ring was a sixth."),
     // CG: eqx-s6-garden — a single thick green stem in a small stone-edged bed, dividing at the top into a ring of five different flowers with a sixth in the middle, the middle one too bright to see the shape of; no tag; beside it, rooted a foot away, one dark, nearly black stalk with a closed bud, bent over the bright one like a hand shading a candle; at the four corners of the bed, four low plain green shoots.
-    { cg: 'eqx-s6-garden' }, // NEEDS: CG eqx-s6-garden
+    { cg: 'eqx-s6-garden' }, // art wired Dec 18
     N("She couldn't look straight at the sixth. None of them could. It was open, wide, turned straight up, and it was bright, like a window in a dark hall. If she looked to one side of it she could tell that it had petals. If she looked at it, it had none; it was only the place the light in that part of the garden was coming from."),
     T('kazuha', 'neutral', "There's no tag."),
     T('eunchae', 'happy', "It doesn't need one. Look. That's me. I'm the little one, on the left. That's Yunjin-unnie, it's the one with thorns. That's Sakura-unnie, it's got its mouth open."),
@@ -669,7 +669,7 @@
     place: 'The Sky · The West Heaven Garden ↑60', time: 'The Still Hour',
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', haechan: 'Haechan', fuuka: 'Fuuka' },
     scene: [
-    { place: 'Gekkoukan High · Courtyard', time: 'The Still Hour', bg: 'eqx-courtyard-well-day', music: 'tension' }, // NEEDS: BG eqx-courtyard-seam (Packet A's; stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'The Still Hour', bg: 'eqx-s6-courtyard-rope-night', music: 'tension' }, // art: eqx-s6-courtyard-rope-night (Act VI art, wired Dec 18)
     N("By Saturday the town had forty-one of them. Chaewon had the number. She'd walked it, twice, with the counter, and got forty-one both times, which she said was the first time all month a count of anything in Iwatodai had agreed with itself. Forty-one people standing where the dark had found them, white, warm, smiling, with chalk circles round their feet and their names written beside the circles in a dozen different hands."),
     N("That had been the instruction. *DO NOT LIFT THEM. SIT WITH THEM. SAY THEIR NAMES.* It was on a printed sheet now, on every lamp post from the station to the shrine."),
     T('chaewon', 'neutral', "Here?"),
@@ -679,7 +679,7 @@
     T('fuuka', 'sad', "A boy on the monorail was going to say something to the girl beside him. He's sat down again. There are so many. They're so small."),
     T('haechan', 'neutral', "So it's not killing anybody."),
     T('yunjin', 'serious', "No. It's keeping them. That's worse. Up."),
-    { place: 'The Sky · The West Heaven Garden ↑60', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'badfeeling', soft: true }, // NEEDS: BG eqx-sky-garden (stand-in used)
+    { place: 'The Sky · The West Heaven Garden ↑60', time: 'The Still Hour', bg: 'eqx-s6-garden-bed', music: 'badfeeling', soft: true }, // art: eqx-s6-garden-bed (Act VI art, wired Dec 18)
     N("The top of the garden was tidy. That was the first wrong thing. Below, on the forties, the beds had been crowded and various, a whole town's worth of stems leaning into each other. Up here every one stood straight, tied to a white cane with white thread, a hand apart, in rows you could have laid a ruler along."),
     N("None of them had a flower. Each stem ended, at the same height, in a clean slanting cut, sealed over with a bead of something white like candle wax. The tags were still on. *MAEDA, HARUKO. 3 WISTERIA LANE.* *OGAWA, T.* A thousand names, each on a neat green stick that was never going to do anything else."),
     N("The buds were on the ground. She was walking on them before she understood. They lay ankle-deep over all the paths, green and shut and hard, thousands, tens of thousands, like the floor of an orchard after hail. Each one was something somebody in Iwatodai had been about to do."),
@@ -700,7 +700,7 @@
     T('sakura', 'happy', "AND I'VE FOUND IT, it's a pruning metaphor and I refuse to do it, we're LIVE from the top of the garden—"),
     N("The shears opened. They were very clean. In the bright flat of each blade, as it came round, she saw her own face. It wasn't a reflection. It was a still, the best she had ever looked, held there."),
     { battle: { id: 'eqx-s6-0326', op: 'eqx-s6-0326', kind: 'operation', title: 'The Still Hour · The Gardener', desc: "A white bonnet with nothing in it, an old woman's hands, and shears as long as an arm, taking every bud in town before it opens. It thinks it's being kind.", forced: true } }, // NEEDS: BATTLE op eqx-s6-0326 (Lv 68; second form: the crown of the dead's white flowers)
-    { place: 'The Sky · The West Heaven Garden ↑60', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'tender', soft: true }, // NEEDS: BG eqx-sky-garden (stand-in used)
+    { place: 'The Sky · The West Heaven Garden ↑60', time: 'The Still Hour', bg: 'eqx-s6-garden-bed', music: 'tender', soft: true }, // art: eqx-s6-garden-bed (Act VI art, wired Dec 18)
     N("It folded up like washing. The apron went down first, emptying, and then the bonnet settled on top of it with the frill still crisp; and the two old hands lay for a moment on the white cloth, palms up, the plain ring catching the light, before they were only gloves, and then only the shape gloves had left."),
     N("The shears stuck upright in the bed where they'd fallen, open, and rusted while she looked at them. A year of rust in the time it took to breathe out."),
     T('fuuka', 'happy', "Oh. The crepe stand. She's taking her apron off again. She's looking at the train times. Solar, the boy on the monorail's stood back up."),
@@ -755,7 +755,7 @@
         N("The command room door was open and the green lamp was on, uselessly, in a room full of white morning. She heard it before she got to the door. It was a small dry regular sound, and she stood on the landing a second with her hand on the rail, placing it."),
         N("A pen. A pen on paper, moving."),
         // CG: eqx-s6-mitsuru-desk — the command room in flat white morning light with a green desk lamp still on: Mitsuru at her desk writing in a black notebook, very upright, two fingers of her writing hand bone-white round the pen; Akihiko asleep in a chair by the door; a cup of tea steaming at her elbow.
-        { cg: 'eqx-s6-mitsuru-desk' }, // NEEDS: CG eqx-s6-mitsuru-desk
+        { cg: 'eqx-s6-mitsuru-desk-woke' }, // art: S6D9 (wired Dec 18)
         N("Mitsuru was at the desk. She was in yesterday's blouse, with her hair coming down on one side, and she was writing. She didn't look up. The pen went along the line and stopped and went on. In the chair by the door Akihiko was asleep sitting up, with his arms folded and his chin on his chest and the stopwatch still in his hand."),
         T('mitsuru', 'neutral', "Don't wake him. He sat there from one until the light came back. I told him at one not to wait up, and I gather I said it in a voice he didn't care for."),
         N("It was her own voice. It was hoarse, and tired to the bone, and at exactly the pitch where it lived."),
@@ -786,7 +786,7 @@
         T('akihiko', 'neutral', "She said goodnight to me. At one. I looked in and she said, *don't wait up, Akihiko, you don't have to.* And I went to bed. I heard the voice she said it in and I went to bed."),
         N("He moved his shoulder. She saw past it."),
         // CG: eqx-s6-mitsuru-desk-salt — the command room in flat white morning light with a green desk lamp still on: Mitsuru at her desk, very upright, bone-white to the ends of her hair and smiling a little, a pen in her hand a finger's width over a blank ruled page; nothing in the room has moved.
-        { cg: 'eqx-s6-mitsuru-desk-salt' }, // NEEDS: CG eqx-s6-mitsuru-desk-salt
+        { cg: 'eqx-s6-mitsuru-desk-dead' }, // art: S6D10 (wired Dec 18)
         N("Mitsuru was at the desk. Her back was as straight as a ruler. The notebook was open under the lamp, and the pen was in her hand with the cap off, a finger's width over the page. She was smiling a little, like somebody listening to music in another room."),
         N("She was white. Her face, her throat, the hand. The blouse had been white already and now there was no telling where it stopped. Her hair had gone last. It was white to the ends, every strand, and it still fell over her eye the way she had trained it to fall."),
         N("Solar's knees did something. She found she had hold of the door frame under Akihiko's hand. The room was warm. It was as warm as a kitchen. That was her, at the desk, giving it off."),
@@ -838,7 +838,7 @@
     cast: { solar: 'Solar', sakura: 'Sakura', chaewon: 'Chaewon', junpei: 'Junpei', yukari: 'Yukari', haechan: 'Haechan' },
     scene: [
     // BG: eqx-sky-hall — a court of pale green stone with no ceiling: galleries of identical doors rising out of sight, walls of small brass-handled drawers, sheets of stamped paper drifting down like slow snow; far overhead a great spindle of sky, stopped.
-    { place: 'The Sky · The Answering Hall ↑61', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'mystery' }, // NEEDS: BG eqx-sky-hall (stand-in used)
+    { place: 'The Sky · The Answering Hall ↑61', time: 'The Still Hour', bg: 'eqx-sky-hall', music: 'mystery' }, // art: eqx-sky-hall (Act VI art, wired Dec 18)
     N("Past the garden the earth stopped and the stone began again, and it was green. A pale, cold, soapy green, polished, with a grain in it like the grain of a river. The stair came up into a court as wide as the school's field. It had no ceiling. Far up, where one should have been, a thing like a great spindle hung in the white with the sky wound on it, and it wasn't turning."),
     N("It was snowing paper. Single sheets, coming down slowly out of the height, turning over. They lay on the green floor in a drift to the ankle, and every one had a red square on it."),
     N("Junpei caught one out of the air. He read it, and read it again, with his cap pushed back."),
@@ -925,7 +925,7 @@
     N("The hall smelled of floor wax and of rice, and underneath, still, faintly, of flour. The apron hung on its hook by the kitchen door. She didn't look at it. She went up the stairs on the outside edge of each tread, where they didn't speak, as she had learned to in this house in the summer when there had been a reason."),
     N("She knew the upstairs landing. She'd stood on it in July with a tray. It was a short passage with a window at the end, and it had two doors: the linen cupboard, and the room where the long-stay boarders slept."),
     // BG: eqx-oka-three-doors — the upstairs landing of an old wooden boarding house at night: a short passage, a dark window at the end, and three identical sliding doors side by side where there should be two; under the first a line of blue-white light, under the second no light at all, under the third a line of yellow.
-    { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-upstairs', music: 'badfeeling', soft: true }, // NEEDS: BG eqx-oka-three-doors (stand-in used)
+    { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-three-doors', music: 'badfeeling', soft: true }, // art: eqx-oka-three-doors (Act VI art, wired Dec 18)
     N("There were three doors."),
     N("They were side by side along the left wall, where the linen cupboard had been. Three plain doors, the same wood, the same brass pull, a hand's width apart. They were so alike that her eye kept trying to make them one door and its two reflections. The floorboards in front of them were worn pale, in three places, by three weeks of slippers."),
     N("There was a line of light under each. Under the first it was blue-white, and cold, like light off snow. Under the second there wasn't any; there was a line of deeper dark, and a smell of salt and wet rope came from it. Under the third it was yellow, like a porch lamp."),
@@ -992,7 +992,7 @@
 
       const SNOW = pos => [
         // BG: eqx-s6-room-snow — a plain bedroom in winter lamplight: a single bed with a quilt, a desk, a window with four inches of snow on the outside sill and big flakes hanging motionless in the dark beyond the glass. No posters, no books, nothing that names a place.
-        { place: 'A Room · Snow on the Sill', time: 'One Instant', bg: 'eqx-oka-upstairs', music: 'eerie', soft: true }, // NEEDS: BG eqx-s6-room-snow (stand-in used)
+        { place: 'A Room · Snow on the Sill', time: 'One Instant', bg: 'eqx-s6-held-syracuse', music: 'eerie', soft: true }, // art: eqx-s6-held-syracuse (Act VI art, wired Dec 18)
         N("It wasn't a room in a boarding house. It was deeper than the landing could have had behind it, and it was cold, the dry clean cold of a house with the heating on and a hard winter outside the glass. A single bed with a quilt. A desk, a lamp. A window, and on the sill outside it, four inches of snow."),
         N("More was coming down. The window was full of it, big soft flakes in the lamplight, and none of them were falling. They hung. Each was where it had been when this door first opened on the seventh, a whole sky of them stopped an inch apart, like a bead curtain."),
         N("She was sitting on the bed."),
@@ -1054,7 +1054,7 @@
 
       const SEA = pos => [
         // BG: eqx-s6-room-sea — a low dark room in a house by the sea in the quarter hour before dawn: a turned-down lamp, a low table, a shelf of cups, a window showing gray-black water and gray-black sky with no line between them. Nothing that names a place.
-        { place: 'A House · By the Sea, Before Light', time: 'One Instant', bg: 'eqx-oka-upstairs', music: 'eerie', soft: true }, // NEEDS: BG eqx-s6-room-sea (stand-in used)
+        { place: 'A House · By the Sea, Before Light', time: 'One Instant', bg: 'eqx-s6-held-incheon', music: 'eerie', soft: true }, // art: eqx-s6-held-incheon (Act VI art, wired Dec 18)
         N("It was dark in there. It wasn't night. It was the quarter of an hour before light, when the window is gray-black and you can tell the sea from the sky only because one of them is moving. Neither of them was moving. The room smelled of salt and wet rope and cold floorboards. There was a low table, a lamp turned down, a shelf of cups."),
         N("She was kneeling behind her mother at the low table, pinning up her hair."),
         N("It was her. It was white, matte and even to the fingertips, and it was beautiful at it. Seven pins lay in a row on the table. The white fingers took them one at a time and set each where it went, without searching, and the hair went up smooth. Then the long one, last, the old one with the worn head. It went in straight, first time. Then the hands drew every pin out again, and laid them in their row, and began again."),
@@ -1105,7 +1105,7 @@
 
       const STEP = pos => [
         // BG: eqx-s6-room-step — a front step under a yellow porch lamp on a cold clear city evening: three concrete steps, a front door standing open, a glass panel beside it with a dog up on its hind legs behind the glass, paws on the pane, caught mid-wag and not moving. No house number, no nameplate.
-        { place: 'A Front Step · A Dog at the Glass', time: 'One Instant', bg: 'eqx-oka-upstairs', music: 'eerie', soft: true }, // NEEDS: BG eqx-s6-room-step (stand-in used)
+        { place: 'A Front Step · A Dog at the Glass', time: 'One Instant', bg: 'eqx-s6-held-seoul', music: 'eerie', soft: true }, // art: eqx-s6-held-seoul (Act VI art, wired Dec 18)
         N("The door opened outward, onto evening. She was standing in a lane, at the foot of three concrete steps, under a yellow porch lamp, in the thin cold of a big city in winter. A front door stood open at the top. Beside it was a tall glass panel, and behind the glass was a dog."),
         N("He was up on his hind legs with both front paws on the pane and his mouth open. His tail was a blur. It was a blur as it would be in a photograph; it had been moving when it was stopped. He didn't bark. He didn't come down. Somewhere beyond the wall a bus had braked, and the squeal of it hung in the air on one note and didn't end."),
         N("Her parents were in the doorway. Her father had the camcorder up to his eye. Her mother stood beside him with her arms folded and her sleeves pushed to the elbow, and both her wrists were bare and smooth. On a hook inside the door, where Solar had never once seen them hang, were the car keys."),
@@ -1153,7 +1153,7 @@
       ];
 
       const HALL_A = [
-        { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-upstairs', music: 'night', soft: true }, // NEEDS: BG eqx-oka-three-doors (stand-in used)
+        { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-three-doors', music: 'night', soft: true }, // art: eqx-oka-three-doors (Act VI art, wired Dec 18)
         N("They went down ahead of her. She heard them on the stairs, and then in the kitchen, and a cupboard, and a tap. She stood on the landing with her hand on the wall. Her hand was lit. There was a faint clear brightness in the skin that hadn't been there when she went in."),
         N("The door she'd come out of was a linen cupboard. It had sheets in it."),
         T('haechan', 'neutral', "One."),
@@ -1161,7 +1161,7 @@
         T('haechan', 'smirk', "You're worse. Brighter, I mean. I'm going to need a bigger plate.")
       ];
       const HALL_B = [
-        { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-upstairs', music: 'night', soft: true }, // NEEDS: BG eqx-oka-three-doors (stand-in used)
+        { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-three-doors', music: 'night', soft: true }, // art: eqx-oka-three-doors (Act VI art, wired Dec 18)
         N("Two sets of feet on the stairs, going down. Two more voices in the kitchen. She heard one mother say something to another about the stove, and be answered."),
         N("She was shaking. It had started in her knees in the second room and it was in her hands now. She held them out and watched them. They threw a light on the floorboards, like two lamps being carried."),
         T('haechan', 'neutral', "Two. Last one."),
@@ -1173,7 +1173,7 @@
       ];
       const order = (a, b, c, tag) => [...a('first'), ...HALL_A, ...b('mid'), ...HALL_B, ...c('last'), { flag: 'eqx-s6-solar-first-' + tag }];
       return [
-        { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-upstairs', music: 'badfeeling' }, // NEEDS: BG eqx-oka-three-doors (stand-in used)
+        { place: 'The Oka Boarding House · Upstairs', time: "The Moon's Hour", bg: 'eqx-oka-three-doors', music: 'badfeeling' }, // art: eqx-oka-three-doors (Act VI art, wired Dec 18)
         N("She was on the landing before them. She sat on the sill of the end window with the dark at her back and the three doors in front of her, and waited for ten o'clock. Haechan had the top stair. He sat with his shoulders against the newel post and the black disc across his knees like a tray he'd been told to mind."),
         T('haechan', 'neutral', "I'll be in the door. Whichever one you're in. If it gets too bright in there, that's you. If it goes dark, that's me. Dark means you're done and you can come out."),
         T('solar', 'neutral', "And if I don't come out?"),
@@ -1185,7 +1185,7 @@
         N("They said it together, the three of them. Three hands came out for her elbow. None of the three seemed to hear the other two or see the other hands. Her fathers stood behind, benign, holding things. Mr. Kim nodded pleasantly at the boy on the top stair, and said the handsome one was up late."),
         N("Then each of them turned to her own door, and slid it open."),
         // CG: eqx-s6-three-solars — the upstairs landing of the boarding house at night, three doors standing open side by side: through the first a girl on a bed under a window of hanging snow; through the second a girl kneeling in the dark before dawn with pins in her fingers; through the third a girl on a lamplit front step with a dog at the glass. All three are Solar, bone-white and perfect. The real one stands on the landing with her back to us, and she is the only one who isn't white.
-        { cg: 'eqx-s6-three-solars' }, // NEEDS: CG eqx-s6-three-solars
+        { cg: 'eqx-s6-three-solars' }, // art wired Dec 18
         N("She saw all three at once. There was that much mercy in it: she got it in one look, as you get a fall."),
         N("Three rooms that couldn't have been behind that wall. In the first it was snowing and the snow wasn't falling. In the second it was the gray before morning, and no morning. In the third a lamp burned over a step. And in each one, turning her head toward the door as it opened, with her face ready, there was Solar."),
         N("She was white. All three of her. She was perfect. She was every photograph that had ever come out well. Solar felt her own face trying to do what theirs were doing, from habit, and couldn't make it."),
@@ -1225,7 +1225,7 @@
     N("He meant it as a joke. He laughed at it himself, and reached for the soy sauce and began reading the label aloud, and didn't see what it did to her."),
     N("There was a chair against the wall by the kitchen door. A plain wooden one, the kind a house keeps for when a bulb needs changing. She fetched it. She carried it round to the foot of the table, where there was no place laid at all, and set it down, and sat. From there she could see all six of them, and they could all see her."),
     // CG: eqx-s6-fourth-chair — a long low dining table in an old boarding house under one still lamp, real night at the windows: three couples seated along it, each with an empty laid place at their elbow; at the foot of the table, on a plain wooden chair that doesn't match the cushions, Solar, with six faces turned to her. A camcorder on the table by one bowl, its lens cap on.
-    { cg: 'eqx-s6-fourth-chair' }, // NEEDS: CG eqx-s6-fourth-chair
+    { cg: 'eqx-s6-fourth-chair' }, // art wired Dec 18
     N("Nobody said anything about it. Her mother got up and brought her a bowl from the nearest of the three places. Her other mother brought the chopsticks from the second. The cup came down the table from the third, hand to hand, past both her fathers."),
     N("They were six ordinary people. She looked at them one after another in the lamplight and it went through her like cold water. Not one of them had ever stood on a floor with six marks on it. They'd each had a daughter, in a hospital, on a date they could tell you. They would grow old. They would never know there had been anything to be kept from, and that was the whole point of them. It was what the six marks were for."),
     T('solji-runners', 'neutral', "You were so quiet this month. I kept thinking you were coming down with something. You'd say you were home and go straight up."),

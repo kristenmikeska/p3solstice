@@ -49,7 +49,8 @@ PHOTOS = ['gamepanic-inside', 'port-island-seaside-park', 'port-island-pier', 'i
 # op id -> splash slug (EQUINOX-ART-WIRING 45, idea 20)
 FM_OPS = {'eqx-knock': 'knock', 'eqx-first-hill': 'first-hill', 'eqx-second-hill': 'second-hill', 'eqx-third-hill': 'third-hill',
           'eqx-table-op': 'long-table', 'eqx-equinox': 'equinox', 'eqx-1023': 'hill', 'eqx-1122': 'tree', 'eqx-1221': 'red-moon',
-          'eqx-0120': 'sower', 'eqx-0218': 'rotten-rope', 'eqx-0305': 'horangi'}
+          'eqx-0120': 'sower', 'eqx-0218': 'rotten-rope', 'eqx-0305': 'horangi',
+          'eqx-s6-0320': 'sky-moon'}   # Act VI (Dec 18 2026): the act's one full-moon op
 STATIC_GAIN = 4
 # Late Night room boxes in px of the 1672 x 941 pictures (measured Nov 30 on the near-black walls of the lit twins; the dark and lit
 # pictures line up to the pixel). roof = the strip above the top floor the game lights for the roof.

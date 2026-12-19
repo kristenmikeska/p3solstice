@@ -35,7 +35,7 @@
     junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'equinox/art/personas/castor-equinox', koromaru: 'equinox/art/personas/cerberus-equinox', ken: 'battle/art/personas/nemesis',
     chaewon: 'equinox/art/personas/samseung-concept', sakura: 'equinox/art/personas/uzume-concept', kazuha: 'equinox/art/personas/benzaiten-concept', eunchae: 'equinox/art/personas/gameunjang-concept' };
   // Equinox Act VI (fighters-act6.js): Solar's and Yunjin's awakened Personas behind their cards on Act VI saves (same live gate as their art).
-  const PSH6 = { solar: 'equinox/art/personas/haenim-ascendant', yunjin: 'equinox/art/personas/bari-returned' };
+  const PSH6 = { solar: 'equinox/art/personas/haenim-ascendant', yunjin: 'equinox/art/personas/bari-returned', haechan: 'equinox/art/personas/dalnim-umbra' };   // haechan: his moon look (Dec 18)
   function dress(pm) {
     const id = pm.dataset.pm, g = G(), base = (g && g.base) || '', A = W.EQX_MENU_ART || {}, PC0 = A.partycard;
     const al = (W.EQX_ART_ALIAS || {})[id], psh = (al && PSH6[id]) || PSH[id];

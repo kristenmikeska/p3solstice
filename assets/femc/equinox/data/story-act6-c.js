@@ -199,7 +199,7 @@
     N("Nothing happened. The velvet didn't stir. Theodore reached for the pot."),
     T('theodore', 'happy', "There. That's done. You'll have a cup first, though. Both of you. I warmed it twice."),
     // CG: eqx-s6-theodore-chair — the Velvet Room, deep blue: a tall silver-haired young man in a bellhop's coat seated on a small chair at a side table, bone-white from hair to shoes, smiling, a teapot tilted in his hand over the third of three cups, the stream of tea standing unbroken between spout and cup like a twist of amber glass; a young woman in a gray school cardigan over blue beside him with a blue book under one arm and her other hand raised, not touching; a girl at her shoulder; a tall clock behind with no hands. Equinox style.
-    { cg: 'eqx-s6-theodore-chair' }, // NEEDS: CG eqx-s6-theodore-chair
+    { cg: 'eqx-s6-theodore-chair' }, // art wired Dec 18
     N("He poured the first. He poured the second. He tilted the pot over the third, the one nearest his sister, and the tea came out of the spout in a thin brown rope and reached for the cup."),
     N("It didn't arrive."),
     N("It stood. A twist of amber between the spout and the china, as still as glass, with the lamp shining through it. His wrist held the angle. His head was bent a little, attending, and he was smiling at the cup, pleased, as if it were about to be exactly full."),
@@ -239,7 +239,7 @@
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', haechan: 'Haechan', fuuka: 'Fuuka', elizabeth: 'Elizabeth' },
     scene: [
     // BG: eqx-courtyard-seam (Packet A's): the courtyard with the rope going up into a seam in the sky.
-    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-courtyard-well-day', music: 'tension' }, // NEEDS: BG eqx-courtyard-seam (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-s6-courtyard-rope', music: 'tension' }, // art: eqx-s6-courtyard-rope (Act VI art, wired Dec 18)
     N("Elizabeth was on her folding chair under the persimmon with two books. One was on her knee, shut. The other was under her arm, and she kept it there while she drank barley tea out of the flask lid with the hand that was left, which took some managing. She nodded to Solar across the courtyard. Solar nodded back. That was all either of them did about last night."),
     N("The board in the command room had said EIGHTY in capitals for five days, and under it, in Fuuka's small round hand, *something is stamping.*"),
     T('fuuka', 'neutral', "It's still going. I've had it in my ears since Monday. Thump. Thump. Thump. It doesn't speed up and it doesn't slow down, and every time it lands, somebody in town gets a little quieter. I've stopped being able to tell which is which."),
@@ -255,7 +255,7 @@
     N("The dog got up off the foot of the rope to let them on. He did it every night, stiffly, with a sigh, and lay down again in exactly the same place the moment the last shoe had left the stone."),
     T('elizabeth', 'neutral', "If there should be a door up there, I'd be obliged if somebody would describe it to me. Not the color. The hinges."),
     T('yunjin', 'neutral', "If there's a door up there I'm going to be so annoyed."),
-    { place: 'The Sky · The Answering Hall', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'darkhour', soft: true }, // NEEDS: BG eqx-sky-hall (Packet B's; stand-in used)
+    { place: 'The Sky · The Answering Hall', time: 'The Still Hour', bg: 'eqx-sky-hall', music: 'darkhour', soft: true }, // art: eqx-sky-hall (Act VI art, wired Dec 18)
     N("The light went up at six and they went up with it. Past the stage, a plywood rectangle with six blue crosses on it and dust. Past the water. Past the garden, where the beds had been dug over and one stem stood in the middle with six heads on it, and a dark stalk leaning in beside. Then the Hall, and the paper."),
     N("It fell all the time there. Slips the size of a hand, white, stamped, coming down past the rope in a slow steady drift from somewhere above, so that climbing through the Hall was like climbing through the inside of a snow globe that somebody was holding still. One stuck to Solar's sleeve. *Let him not hurt in the mornings.* A woman's hand, in pencil. Across it, in a vermilion block: GRANTED. She peeled it off and let it go on down."),
     N("At sixty-one the rope passed the wall of drawers. Green stone, a brass pull on each, and a name. Haechan put two fingers out as he went by and tapped one, in passing, as you'd knock on the door of a friend who was never in."),
@@ -271,7 +271,7 @@
     N("Under all of it, steady, there was the other thing. It came down the stone into the soles of their feet. Thump. Solar found she had been climbing to it for ten floors, a hand to every stroke, and she made herself go off the beat."),
     N("Above the paper, a long way above, where the Hall's ceiling ought to have been, something hung in the white. Solar had seen it on Monday and taken it for a cloud. It wasn't a cloud. It was a shaft. Pale, upright, as thick as the clock tower, narrowing at both ends, with the sky wound on it in a few loose turns like the last of the thread on a bobbin. It wasn't moving. She had the idea, looking at it, that it was supposed to be."),
     // BG: eqx-sky-registry — The Sky ↑80: a vast bone-white registry hall under open sky, pigeonhole shelves to the vanishing point stuffed with paper slips, a high clerk's desk at its center under a brass chute mouth, stamped slips drifting down like snow; behind the desk a tall open arch with nothing beyond it but white, and standing in the arch the top end of a golden rope, frayed like a brush, tied to nothing. Equinox style, white, never gold in the architecture.
-    { place: 'The Sky · ↑80', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'eerie', soft: true }, // NEEDS: BG eqx-sky-registry (stand-in used)
+    { place: 'The Sky · ↑80', time: 'The Still Hour', bg: 'eqx-s6-hall-court', music: 'eerie', soft: true }, // art: eqx-s6-hall-court (Act VI art, wired Dec 18)
     N("Eighty was one room."),
     N("It was the size of the station concourse and it was made of shelves. Pigeonholes, floor to a ceiling that wasn't there, each one stuffed with slips, and between the shelves, aisles, and at the end of every aisle the same desk. One desk. However they turned, it was in front of them: high, slant-topped, the kind you stand at, with a brass mouth in the air above it that the paper came out of."),
     N("Something stood at the desk. It had a robe on, white, with sleeves that hung to the floor, and a tall stiff hat, and where the face went there was a slip of paper pinned, blank. It had a good many arms. Solar counted as far as nine and lost them. They worked in order, without hurry: one took a slip from the brass mouth, one smoothed it, one inked the block, one brought it down."),
@@ -320,7 +320,7 @@
     T('yunjin', 'serious', "On me. Sol, middle. Nobody want anything for ten minutes."),
     T('haechan', 'smirk', "Easy. I've had the practice."),
     { battle: { id: 'eqx-s6-0402', op: 'eqx-s6-0402', kind: 'operation', title: 'The Still Hour · The Clerk of Answers', desc: 'A desk at the top of everything, and something at it with a stamp in every hand. It has never once said no.', forced: true } }, // NEEDS: op eqx-s6-0402 (The Clerk of Answers, Lv 72; second form: the Clerk comes apart into the stamps)
-    { place: 'The Sky · ↑80', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'tender', soft: true }, // NEEDS: BG eqx-sky-registry (stand-in used)
+    { place: 'The Sky · ↑80', time: 'The Still Hour', bg: 'eqx-s6-hall-court', music: 'tender', soft: true }, // art: eqx-s6-hall-court (Act VI art, wired Dec 18)
     N("At the end there hadn't been anything in the robe. It had come apart at the shoulders, sleeve from sleeve, and each arm had gone on for a while by itself, a stamp hopping across the floor on its own handle, bringing itself down on tile, on shelf, on Sakura's shoe. GRANTED. GRANTED. Kazuha had put her heel through the last one."),
     N("They lay where they'd stopped. Thirty, forty wooden blocks, split down the grain, and in the split of each a little spill of white, fine as table salt. The robe was a heap. The hat had rolled under the desk. The brass mouth hung in the air above with nothing coming out of it, and for the first time since Monday, Fuuka's voice in their ears had no thump under it."),
     T('fuuka', 'happy', "It's stopped. Oh, it's stopped. You can't hear what I can hear, there's— people are coughing. In town. Somebody's just dropped a plate and sworn. I've never been so pleased to hear anybody swear."),
@@ -384,7 +384,7 @@
     place: 'Gekkoukan High · Courtyard', time: 'Evening',
     cast: { solar: 'Solar', elizabeth: 'Elizabeth', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae' },
     scene: [
-    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-courtyard-well-day', music: 'mystery' }, // NEEDS: BG eqx-courtyard-seam (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-s6-courtyard-rope', music: 'mystery' }, // art: eqx-s6-courtyard-rope (Act VI art, wired Dec 18)
     N("She'd asked for all six. She had written it on a card, in the slanting hand, and left it on the dorm's front step under a stone: *The courtyard, at five. The six of you. I have been wrong about something and I should like to be put right in front of everyone it concerns.*"),
     N("So they sat on the flagstones in the white noon of five o'clock, in a half ring, with the well behind them and the dog across the rope's foot. Elizabeth stayed standing. She had both books. She set her own down on the folding chair, open, and kept her brother's under her arm."),
     N("Sakura had the dictaphone on the stone between her feet with the red light on. Kazuha sat on her heels. Chaewon had counted them in at the gate, under her breath, and counted again once they were down, as you check a pocket for keys. Yunjin had brought six cans from the machine and put one in front of each of them, and a seventh on the well's lip, where it stood sweating with nobody near it."),
@@ -469,7 +469,7 @@
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', hyein: 'Hyein', hanni: 'Hanni', junpei: 'Junpei', yukari: 'Yukari', akihiko: 'Akihiko', mitsuru: 'Mitsuru', ken: 'Ken', fuuka: 'Fuuka', haechan: 'Haechan', chenle: 'Chenle', shinjiro: 'Shinjiro', aigis: 'Aigis' },
     scene: [
     // BG: eqx-courtyard-stage — the Gekkoukan courtyard at the held noon set out like a stage: six crosses of blue tape on the flagstones in formation round the old well, folding chairs and upturned crates in a loose ring with coats on them, the golden rope rising from the well into a thin bright seam, a persimmon in full leaf, a viola case open on the well's lip. No people. Equinox style.
-    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-courtyard-well-day', music: 'tender' }, // NEEDS: BG eqx-courtyard-stage (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-s6-courtyard-stage', music: 'tender' }, // art: eqx-s6-courtyard-stage (Act VI art, wired Dec 18)
     N("Nobody had sent out word. That was what she noticed first. Chaewon had gone up to the school at four with a roll of blue tape, and by five there were chairs."),
     N("Folding ones, from the gym store. Two benches dragged out of the entry hall. Upturned crates. They made a loose ring round the well, three and four deep in places, and the whole household was on them: the dorm, the guesthouse, the club that met on a roof. Junpei had his cap in his lap. Shinjiro had brought a pot of something with a lid on it and was sitting with it between his feet like a man minding a bag at a station. Ken was on the ground at the front with his back against Akihiko's shins."),
     N("They'd come to watch six girls make a rope. Nobody had told them that either. Somebody had said *the courtyard, after five*, and it had gone down two buildings like a draft under doors."),
@@ -544,7 +544,7 @@
     T('yunjin', 'serious', "Five, six, seven, eight."),
     N("They moved."),
     // CG: eqx-s6-third-rope — a school courtyard under a white noon: six girls in rehearsal clothes mid-step in a ring round an old stone well, each holding one strand (blue tape, black cord, gray cable, shell-pink ribbon, cream camera strap, red thread) that rise and twist together above the head of a seventh girl kneeling at the center with a knot in her fists; the braid climbs straight up beside a golden rope and past the roofs; Solar nearest the well, brighter than the day; on the well's lip a woman in a blue coat playing a viola, a white dog at her feet; a ring of people on folding chairs; at the four corners of the yard, small, four young men standing apart. Equinox style.
-    { cg: 'eqx-s6-third-rope' }, // NEEDS: CG eqx-s6-third-rope
+    { cg: 'eqx-s6-third-rope' }, // art wired Dec 18
     N("It was the figure. The whole of it, the long one, that had come through all their lives as eight wrong counts. But they'd danced it on a stage with their hands free. With a strand in each right hand, and Hyein in the middle holding the place where six became one, the reason for every step came up through the floor at once. You went in front of the one on your left because your strand had to go over hers. You turned there because it had to come back under. The cross Solar had never understood, where the five passed round her and she stood, was so that hers ran straight, the whole length, and theirs wound on it."),
     N("It wasn't a dance. It never had been. It was what your feet did while your hands were braiding."),
     N("The first pass nearly took Hyein's ear off. Sakura's cable came over low; Hyein ducked it without letting go, and said a word, and Kazuha, going by, said sorry for all of them."),
@@ -847,7 +847,7 @@
     N("In the courtyard the well was a well at night. No water at the brim, no sky in it; a throat of stone, and the old landings going down, and the two ropes hanging into it side by side, the gold and the other."),
     T('yunjin', 'neutral', "We'll take turns. A landing each. Zuha first, she folded it."),
     // BG: eqx-rows-spring-night — the field at the bottom of the Well on a spring night under real stars: long straight rows of last year's sorghum stubble running to the dark, new green coming up between the dead stalks, the earth at the head of each row bare and raked; two ropes hanging down out of the sky at the field's edge, one gold, one of six colors. No people. Equinox style.
-    { place: 'The Well · The Sorghum Field', time: "The Moon's Hour", bg: 'eq-well-8', music: 'tender', soft: true }, // NEEDS: BG eqx-rows-spring-night (stand-in: eq-well-8, Packet B's field)
+    { place: 'The Well · The Sorghum Field', time: "The Moon's Hour", bg: 'eqx-s6-rows-spring', music: 'tender', soft: true }, // art: eqx-s6-rows-spring (Act VI art, wired Dec 18)
     N("It took an hour. Kazuha carried it against her chest with her chin on it, one-handed on the rope. On the first landing she passed it to Sakura, who took it as she'd have taken somebody's baby, appalled and careful. Sakura to Chaewon. Chaewon to Eunchae, who held her breath for the whole of her stretch. Eunchae to Yunjin. And above the last drop Yunjin stopped, and waited, and put it into Solar's arms."),
     N("It was still warm on one side from five people's ribs."),
     N("The field had changed. She hadn't been down since the fifth of March, and then it had been the end of winter: stubble, the stalks cut or trampled, black. It was spring down here too. Between the dead rows a green was coming, fine as hair, and it moved, a little, in an air that the town above hadn't felt in a month."),
@@ -899,7 +899,7 @@
     N("*You did. You've had it all year. You just never rang.*"),
         N("It was. She had heard it on a tape of Sakura's and through a paper door in a house by the river, and out of three white mouths in three rooms last week. Never this near. It was the voice she used. Not the one she heard in her own skull; the one other people got. Each word set down exactly where the listener would want it."),
         // CG: eqx-s6-offer — a dorm room at night, one lamp: a girl sitting on the edge of her bed in profile with a red flip phone at her ear, her hair half tied, tomorrow's clothes laid out on the chair beside her; in the black window glass, where her reflection should be, the same girl faces out, smiling straight at the viewer, perfectly lit. Equinox style.
-        { cg: 'eqx-s6-offer' }, // NEEDS: CG eqx-s6-offer
+        { cg: 'eqx-s6-offer' }, // art wired Dec 18
         N("*I know what you've got on the chair. I know about the bag on the door. One bag. I thought that was sweet.*"),
         N("*You've been trying to work out which. Haven't you. All week, in the bath, on the stairs. Which house. Which two you say not yet to. Who has the room made up and nobody in it till autumn.*"),
         N("*You don't have to choose.*"),
@@ -964,7 +964,7 @@
     place: 'Gekkoukan High · Courtyard', time: 'Daytime',
     cast: { solar: 'Solar', haechan: 'Haechan', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', eunchae: 'Eunchae', hyein: 'Hyein', hanni: 'Hanni', mitsuru: 'Mitsuru', akihiko: 'Akihiko', yukari: 'Yukari', junpei: 'Junpei', fuuka: 'Fuuka', aigis: 'Aigis', ken: 'Ken', shinjiro: 'Shinjiro', minji: 'Minji', jihoon: 'Jihoon', jaehyun: 'Jaehyun', mark: 'Mark', danielle: 'Danielle', cherry: 'Cherry', chenle: 'Chenle', jaehyuk: 'Jaehyuk', jungwon: 'Jungwon', elizabeth: 'Elizabeth' },
     scene: [
-    { place: 'Gekkoukan High · Courtyard', time: 'Daytime', bg: 'eqx-courtyard-well-day', music: 'tender' }, // NEEDS: BG eqx-courtyard-stage (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Daytime', bg: 'eqx-s6-courtyard-stage', music: 'tender' }, // art: eqx-s6-courtyard-stage (Act VI art, wired Dec 18)
     N("The dark had lasted until eighteen minutes to five. Nine hours, to the minute. Somebody had written it on the command-room board in a hand that got smaller toward the end of the line, and under it, the date, and under that, nothing. There wasn't a plan to write. There was a rope, and six people, and everybody else."),
     N("Everybody else came up the hill after lunch."),
     N("Nobody had been told to. The chairs from Monday were still stacked against the gym wall and nobody unstacked them. They stood. Forty people in a school courtyard at one in the afternoon, under a noon that had been one in the afternoon for thirty-four days, round a well with two ropes going up out of it, a gold one and an ugly one."),
@@ -1050,7 +1050,7 @@
     place: 'The Sky · The Third Rope', time: 'The Still Hour',
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', hyein: 'Hyein', haechan: 'Haechan', fuuka: 'Fuuka', chenle: 'Chenle' },
     scene: [
-    { place: 'The Sky · ↑80', time: 'Evening', bg: 'eqx-well-shaft', music: 'tension' }, // NEEDS: BG eqx-sky-registry (C2's; stand-in used)
+    { place: 'The Sky · ↑80', time: 'Evening', bg: 'eqx-s6-hall-court', music: 'tension' }, // art: eqx-s6-hall-court (Act VI art, wired Dec 18)
     N("It was five hours to eighty on a rope with nothing beside it to stand on. They did it in silence, mostly, a body's length apart: Yunjin first, then Chaewon, Sakura, Solar in the middle, Kazuha, Eunchae, and at the bottom, with her bag bumping on her hip, a girl with a pair of scissors round her neck who swore steadily in two languages and never once asked to stop."),
     N("You learned the rope by the yard. There was a stretch where the tape lay outermost and your palms stuck and came away with a small sound. A stretch of cable, slick, that you had to grip with your knees. Ribbon, which was kind. The strap, which was the best hold of all, woven, with a grain to it. The cord burned. And all the way up, in the heart of the braid where your fingers closed, the thread, which was thin, and cut a little, and never once gave."),
     N("At nine they went up through a plywood stage. Six crosses of blue tape, and dust, and a water bottle somebody had left on the fourteenth of March with an inch still in it. Sakura told the tape so. At forty the rope passed through the black water without a ripple, and for the length of that floor they climbed in their own reflections."),
@@ -1079,7 +1079,7 @@
     T('yunjin', 'neutral', "Leave it where it is. It's held a year. It'll hold tonight."),
     T('chaewon', 'neutral', "Six in."),
     N("She said it from the middle of the registry, to an empty hall, with nobody at the bottom to hear it. She said it as she'd said it at a nightclub door for a year when the number was a lie and she'd known. Her voice didn't shake. It hadn't shaken since the fourteenth."),
-    { place: 'The Sky · The Third Rope', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'darkhour', soft: true }, // NEEDS: BG eqx-sky-summit (below; stand-in used)
+    { place: 'The Sky · The Third Rope', time: 'The Still Hour', bg: 'eqx-s6-summit', music: 'darkhour', soft: true }, // art: eqx-s6-summit (Act VI art, wired Dec 18)
     N("They went past the end of the gold one at a time, and it took each of them the same way. You climbed beside a thing as warm as a wrist for eighty floors. Then it frayed out into a brush of bright hair, and stopped, and there was a ribbon; and after that the only thing in the sky with you was something you had made on a Monday."),
     T('kazuha', 'neutral', "It's colder."),
     T('yunjin', 'neutral', "It's ours. It's the temperature we are."),
@@ -1092,7 +1092,7 @@
     N("There wasn't any wind. There hadn't been wind in Iwatodai for thirty-four days, and there was none up here; the rope hung as still as a plumb line. That was worse. She'd have liked something to lean into."),
     N("She looked for a boy in shirt sleeves walking away from it. Then she looked up, and climbed."),
     // BG: eqx-sky-summit — The Sky ↑81: no floor; open bone-white sky in every direction; a rope braided of six colors rising from below and ending in mid-air, six crosses of blue tape set on nothing around its top; far overhead a vast pale spindle, upright, with the sky wound on it in a few loose turns, stopped; hanging at the spindle's foot a brightness too white to have an outline. Equinox style.
-    { place: 'The Sky · ↑81', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'eerie', soft: true }, // NEEDS: BG eqx-sky-summit (stand-in used)
+    { place: 'The Sky · ↑81', time: 'The Still Hour', bg: 'eqx-s6-summit', music: 'eerie', soft: true }, // art: eqx-s6-summit (Act VI art, wired Dec 18)
     N("The rope ended."),
     N("It didn't fray. It stopped in a knot. A walnut of six colors, ugly, pulled down hard, the twin of the one in the courtyard; and above the knot there was sky. Yunjin had got her arm through a loop of the braid and hung there with her hood back, looking up."),
     N("The shaft was over them. Close, now. Upright in the white like the trunk of something, pale, grained along its length, wider than the school. The sky was wound on it. You could see the turns: a few loose coils of blue so faint it was nearly not a color, the last of a bobbin. It was meant to go round. It had been stopped so long that the coils had sagged."),
@@ -1182,7 +1182,7 @@
     T('chaewon', 'serious', "Again."),
     { battle: { id: 'eqx-s6-0409', op: 'eqx-s6-0409', kind: 'operation', title: 'The Third Rope', desc: 'At the top of the sky, under a wheel that has stopped: the thing that says yes. It answers before you ask. It has three of her on strings.', forced: true } }, // NEEDS: op eqx-s6-0409 (The Answer, Lv 76 / 77 / 78, three phases; the scripted cover in phase 3 and the one-off duo finisher "Eclipse", build §7 and §9)
     // ── PHASE 3 (story block): the Veil and the eclipse, told whole ──
-    { place: 'The Sky · ↑81', time: 'The Still Hour', bg: 'eqx-well-shaft', music: 'eerie', soft: true }, // NEEDS: BG eqx-sky-summit (stand-in used)
+    { place: 'The Sky · ↑81', time: 'The Still Hour', bg: 'eqx-s6-summit', music: 'eerie', soft: true }, // art: eqx-s6-summit (Act VI art, wired Dec 18)
     N("It ended in the dark. It took about four minutes. This is what was in them."),
     N("The three were gone by then. The strands had parted, one and two and three, and each white girl had hung a moment longer on nothing, smiling, and then come apart along her mended places and gone down past the marks in a long soft pour. Salt, for a while, falling on a town."),
     N("What was left had no more to put in front of itself. So it let them see it."),
@@ -1210,7 +1210,7 @@
     N("He stopped in front of Solar. Between her and it. With his back to the brightest thing in the sky and his face to her."),
     { dark: true },
     // CG: eqx-s6-eclipse — total eclipse at the top of the sky: a young man in shirt sleeves seen from behind as a pure black shape, hands in his pockets, standing on nothing; all round his outline a thin fierce ring of white-gold light, flaring at one shoulder like the diamond of a ring; the ring's light is the only light there is, and it falls on five girls on crosses of blue tape with their faces lifted and their eyes open, and on the one girl he faces, whom we see only as the source of it. Stars behind. A vast stopped spindle overhead, dark. Equinox style.
-    { cg: 'eqx-s6-eclipse' }, // NEEDS: CG eqx-s6-eclipse
+    { cg: 'eqx-s6-eclipse' }, // art wired Dec 18
     N("It went dark."),
     N("Not his dark, the one that came at eighteen minutes to eight like a shutter. This went from the middle outward. One moment there was a white she couldn't open her eyes in, and the next there was a boy's head and shoulders, black, cut out of it; and then the black had spread to the edges of everything, and there were stars."),
     N("She had forgotten stars. There were a great many. They were behind him, and behind the shaft, and under her feet."),
@@ -1267,7 +1267,7 @@
     N("The spindle stood in the dark above them with nothing round its foot. It was plain. A pale shaft with the sky wound on it. It had never been the thing they fought, and it hadn't been on its side. It was only what the thing had been standing in front of."),
     { cg: null },
     // CG: eqx-s6-veil — close, in the ring's light: a girl bare-faced and tired, hair half tied, holding in one hand a folded square of pale gauze with a brow band and a row of tiny bells; facing her, an arm's length away, a young man in shirt sleeves with his back to a blaze of light and his eyes narrowed against her, one hand held out, palm up, for the cloth. Stars. Equinox style.
-    { cg: 'eqx-s6-veil' }, // NEEDS: CG eqx-s6-veil
+    { cg: 'eqx-s6-veil' }, // art wired Dec 18
     N("He had his hand out. Palm up, flat. She hadn't seen him take it from his pocket."),
     T('haechan', 'neutral', "Give it here. You'll lose it. You lose everything, you lost a shoe in a canal."),
     N("She put the folded thing in his palm. He looked at it. He put it in his back pocket, where there was already a slip of blank paper folded in four."),
@@ -1293,7 +1293,7 @@
     place: 'The Sky · ↑81', time: 'Late Night',
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae', hyein: 'Hyein', haechan: 'Haechan', hanni: 'Hanni', akihiko: 'Akihiko', mitsuru: 'Mitsuru', junpei: 'Junpei', yukari: 'Yukari', ken: 'Ken', fuuka: 'Fuuka', shinjiro: 'Shinjiro', jaehyun: 'Jaehyun', danielle: 'Danielle' },
     scene: [
-    { place: 'The Sky · ↑81', time: 'Late Night', bg: 'eqx-well-shaft', music: 'tender' }, // NEEDS: BG eqx-sky-summit (stand-in used)
+    { place: 'The Sky · ↑81', time: 'Late Night', bg: 'eqx-s6-summit', music: 'tender' }, // art: eqx-s6-summit (Act VI art, wired Dec 18)
     N("Hyein came over the last of the rope on her stomach, like someone getting out of a swimming pool. She lay across the knot with her cheek on it and her legs hanging over a town and said nothing for a full minute."),
     T('hyein', 'neutral', "Don't talk to me. I've been up a string in the dark. I thought you'd all died. Somebody's elbow was in front of the sun."),
     T('haechan', 'neutral', "Shoulder."),
@@ -1324,7 +1324,7 @@
     T('yunjin', 'neutral', "You weigh nothing. Do they not feed you in that dorm?"),
     T('hyein', 'neutral', "Shinjiro-oppa feeds me constantly. Hold still."),
     // CG: eqx-s6-spindle — the top of the sky in soft evening light: a girl in a sweatshirt lifted on two others' linked hands, reaching a wet-pointed rope of six colors into a tall needle's-eye slot in the foot of a vast pale wooden spindle wound with a few loose turns of faint blue; behind her shoulder, faint as breath, a second girl in a robe woven with stars throwing a shining shuttle through the same eye; five girls and a young man on crosses of blue tape below, looking up; Solar the light source. Equinox style.
-    { cg: 'eqx-s6-spindle' }, // NEEDS: CG eqx-s6-spindle
+    { cg: 'eqx-s6-spindle' }, // art wired Dec 18
     N("She didn't push. She held the point of the rope out, quite still, at the mouth of the slot, a hand's width off the white. Her tongue was between her teeth."),
     N("Something stood behind her. Solar saw it for as long as a blink lasts. A girl's shape, in a robe the color of a night sky with the stars woven in, with her arm drawn back; and from her hand, across Hyein's shoulder, a shuttle went. It was the size of a sparrow. It went through the eye of the spindle with a sound like a page turning, and it had the rope's end in its beak."),
     N("The white in the slot didn't break. It parted, like a bead curtain, and hung to either side."),
@@ -1338,7 +1338,7 @@
     N("Sakura had the microphone up."),
     T('sakura', 'neutral', "Hyein Lee. Eighteen. From Syracuse, New York. Has tied the sky on. I'd like that in the record with her age."),
     T('hyein', 'flustered', "Don't. I've got spit on my chin."),
-    { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-courtyard-well-day', music: 'tender', soft: true }, // NEEDS: BG eqx-courtyard-stage (stand-in used)
+    { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-s6-courtyard-stage', music: 'tender', soft: true }, // art: eqx-s6-courtyard-stage (Act VI art, wired Dec 18)
     N("Going down, the town came up at them the size of a plate, and then of a tray, and then it was a town. Solar's arms had stopped being arms somewhere about sixty. At forty Eunchae fell asleep on the rope for the length of one breath, hanging by her elbows, and Kazuha set a foot on her shoulder and said her name."),
     T('fuuka', 'happy', "I can hear your shoes. I can hear every one of your shoes."),
     N("It was nearly one by the tower when their feet found the flagstones. Nobody had let go. Forty people had stood for twelve hours with their hands on the foot of a rope, in shifts that no one had organized, eating what Shinjiro put into their mouths; and when the first sneaker came down past the persimmon the noise they made wasn't a cheer. It was lower than that. It was the noise a house makes when the last person is in and the door's been locked."),
@@ -1500,7 +1500,7 @@
       N("A man gave his. Then a woman. In the end there were eleven coats on the roadway in the red light, and a thermos standing upright on the walkway, square to the curb.")
     ] },
     // CG: eqx-s6-first-sunset — Moonlight Bridge from the rail: the sun a deep orange disc touching the bay, its road of light coming straight across the water to the viewer; both rails lined with townspeople in silhouette, phones raised, long shadows thrown back across the roadway; in the foreground Solar from behind, looking straight into it, her own shadow the longest. A thin pale half moon high on the left. Equinox style.
-    { cg: 'eqx-s6-first-sunset' }, // NEEDS: CG eqx-s6-first-sunset
+    { cg: 'eqx-s6-first-sunset' }, // art wired Dec 18
     N("Ten past six."),
     N("It touched the water. It flattened a little where it met it, the way a drop does on a table. A road came off it straight across the bay to the rail under her hands, red, broken up by the chop, and everything on the bridge had a shadow that went back the whole width of the roadway and up the far side."),
     N("She had made that. Not the going down. She'd only said *go on*. But it was hers, the thing going under, and it went as she'd told it, without hurry, an arc and then a rim and then a place on the water that was brighter than the rest."),
@@ -1647,7 +1647,7 @@
     T('haechan', 'neutral', "...Yeah. Okay. That's the best thing anybody's said to me all month."),
     N("They went down by the third rope. She chose it. She put her hand on the gold first, and took it off again, and wiped the palm on her coat."),
     N("Elizabeth held the lamp out over the well's mouth for as long as there was anyone to see by it, and then a good while longer."),
-    { place: 'The Well · The Sorghum Field', time: 'Night', bg: 'eq-well-8', music: 'tender', soft: true }, // NEEDS: BG eqx-rows-spring-night (C6's; stand-in: eq-well-8)
+    { place: 'The Well · The Sorghum Field', time: 'Night', bg: 'eqx-s6-rows-spring', music: 'tender', soft: true }, // art: eqx-s6-rows-spring (Act VI art, wired Dec 18)
     N("They went down slowly, three on one rope. Yunjin lowest, with the flower in her teeth, holding the braid steady. Then Hanne, with the case slung across her back. Then Solar, a hand's reach above, so that whenever Hanne's left hand came up for a new hold it found Solar's wrist beside the rope, and took that as well."),
     N("The well breathed cold up at them. Sixty feet down the lamp was a coin, and then a star, and then they were climbing by the feel of six kinds of string."),
     N("At the bottom the rope ended in a fray. Six ends, hanging a foot above the earth: tape, cord, cable, ribbon, strap. The longest was the thread. It touched the ground. Hanne took hold of that one, the last strand, and stepped down onto the field with it in one fist and Solar's wrist in the other."),
@@ -1666,7 +1666,7 @@
     T('yunjin', 'neutral', "What are you going to play?"),
     N("*Something I was told at twelve I played like a person showing off. I was. I should like to show off.*"),
     // CG: eqx-s6-hanne-down — a field at the bottom of a well on a spring night, real stars: a young woman in a blue coat standing among green shoots and broken stalks, playing a viola with her whole body, head back, all ten fingers on it, the bow at full stretch; beside her two girls, one with a white flower in her buttonhole, one bright enough to light the scene softly; in the rows behind, small and still, figures lying with their eyes closed. Equinox style.
-    { cg: 'eqx-s6-hanne-down' }, // NEEDS: CG eqx-s6-hanne-down
+    { cg: 'eqx-s6-hanne-down' }, // art wired Dec 18
     N("She played wide."),
     N("Solar hadn't known what the word meant. She had only ever heard the other thing: the one note under a rope, the floor under six people's feet. This went everywhere. It went up and broke and came down in pieces and gathered itself. It did things in the top of the instrument that took all four fingers of the left hand at once and then wanted a fifth. It was fast, and it was greedy, and it was what an eleven-year-old had been able to do in a hall in a foreign country with her eyes shut, before anyone had begun to use her for anything."),
     N("It went down the rows. Nobody in them stirred."),

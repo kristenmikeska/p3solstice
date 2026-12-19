@@ -97,10 +97,10 @@ OVERLAYS = {'eq-hub-cracks.png': ('hub', 'cracks')}                             
 ANIMS = {'eq-menu-splash.png': ('menu', 'menu-splash')}                                                       # 67R (3 x 2)
 PARTY = ['solar', 'haechan-1', 'haechan-2', 'jungwon', 'minji', 'jihoon-1', 'jihoon-2', 'hanni', 'yunjin', 'hyein', 'hyein-1', 'akihiko',
          'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken', 'haechan', 'jihoon',          # 70: eq-partycard-<name>.png
-         'chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened']                    # 81 (art batch 248, Dec 16)
+         'chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened', 'haechan-awakened']  # 81 (+ HM14, Dec 18) (art batch 248, Dec 16)
 # batch 248: the awakened cards go on a canvas of their OWN (partycard.awake = {canvas, box, cards, bot}, same Solar frame and
 # face scale), so the year's shared canvas, and every card already in the game, stays exactly as it was
-AWAKE_PC = {'chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened'}
+AWAKE_PC = {'chaewon', 'sakura', 'kazuha', 'eunchae', 'solar-awakened', 'yunjin-awakened', 'haechan-awakened'}
 PC_RES = 0.75
 FACE_SET = {'koromaru': (470, 425, 240)}   # Dec 2: Koromaru's head (dog: Vision finds no face), measured on eq-partycard-koromaru.png
 PATTERNS = {'eq-menu-pattern.png': 'pattern', 'eq-menu-pattern-2.png': 'pattern-2'}   # 67D (two takes)

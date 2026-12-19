@@ -85,7 +85,8 @@ window.FEMC_GAME_CONFIG = {
     'battle/art/personas/cerberus.webp': 'equinox/art/personas/cerberus-equinox.webp?v=1',
     'battle/art/personas/caesar.webp': 'equinox/art/personas/caesar-equinox.webp?v=1',
     // Act VI (Dec 16 2026, art batch 248): the 3/14 awakenings' { summon } cards (scene.js artPath), the concept pictures.
-    // TODO(art): 'battle/art/personas/dalnim.webp' for { summon: 'dalnim' } stays Dalnim's own picture until his moon look exists.
+    // Dec 18 2026 (Act VI art HM31): 'battle/art/personas/dalnim.webp' becomes Dalnim, Umbra once eqx-s6-moon is set (a live
+    // getter below this object), for { summon: 'dalnim' } and the battle's Persona art; before that, Dalnim's own picture.
     'battle/art/personas/samseung-halmang.webp': 'equinox/art/personas/samseung-concept.webp?v=1',
     'battle/art/personas/ame-no-uzume.webp': 'equinox/art/personas/uzume-concept.webp?v=1',
     'battle/art/personas/benzaiten.webp': 'equinox/art/personas/benzaiten-concept.webp?v=1',
@@ -291,3 +292,10 @@ window.FEMC_GAME_CONFIG = {
     G.save();
   }
 };
+// Act VI (Dec 18 2026, art HM31): Dalnim's art follows Haechan's moon look (story flag eqx-s6-moon, set 3/20), read live from the
+// life sim (this page's FemcGame, or the battle frame's parent's), so every other save keeps Dalnim's own picture.
+(function () {
+  const A = window.FEMC_GAME_CONFIG.art, K = 'battle/art/personas/dalnim.webp', OWN = A[K];
+  const moon = () => { try { const G = window.FemcGame || (window.parent !== window ? window.parent.FemcGame : null); return !!(G && G.S && G.S.flags && G.S.flags['eqx-s6-moon']); } catch (e) { return false; } };
+  try { Object.defineProperty(A, K, { configurable: true, enumerable: true, get: () => (moon() ? 'equinox/art/personas/dalnim-umbra.webp?v=1' : OWN) }); } catch (e) {}
+})();

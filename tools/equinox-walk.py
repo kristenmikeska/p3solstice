@@ -71,15 +71,17 @@ SHEETS = {'walk': 'walk', 'idle': 'idle', 'jump': 'jump', 'run': 'run', 'ladder'
           'turn': 'turn', 'startle': 'startle', 'phone': 'phone', 'hide': 'hide',
           'settings': 'settings'}   # Solar's Settings idle (EQUINOX-ART-TODO 87, Dec 18 2026; equinox/settings.js plays it)
 DREAD = ['walk', 'close', 'reach', 'vanish', 'appear', 'peek']
+# Act VI's Usher (the Sky's stalker, Dec 18 2026): eq-usher-<kind>.png, kinds walk wait appear offer vanish (walk.js plays them)
+USHER = ['walk', 'wait', 'appear', 'offer', 'vanish']
 KIND_ORDER = ['walk', 'idle', 'jump', 'run', 'climb', 'stairs', 'drop', 'sneak', 'hurt', 'scared', 'act', 'light', 'signal',
-              'turn', 'startle', 'phone', 'hide', 'settings', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
+              'turn', 'startle', 'phone', 'hide', 'settings', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander', 'wait', 'offer']
 STAND = {'idle': [0, 1], 'scared': [0, 5], 'act': [3, 4, 5], 'light': [0, 1, 2], 'signal': [0, 1, 2, 3, 4, 5], 'hurt': [5],
          'drop': [5], 'stairs': [0, 1, 2, 3, 4, 5], 'climb': [0, 1, 2, 3, 4, 5],
          'turn': [0, 1, 2, 3, 4], 'startle': [0, 5], 'phone': [0, 1, 2, 3],
          'hide': [0, 1, 5], 'settings': [0, 1, 2, 3, 4, 5]}   # frames standing up (for the scale)
 # per (id, kind) where a sheet's standing frames differ from the kind's (Dec 13: Koromaru's hiding sheet has him low until
 # cell 5, where he's up on all fours again, as in his walk)
-STAND_ID = {('koromaru', 'hide'): [5]}
+STAND_ID = {('koromaru', 'hide'): [5], ('usher', 'wait'): [0, 1, 2, 3, 4, 5]}
 AIR = {'jump': [2, 3, 4], 'run': [2, 5], 'drop': [1, 2]}                          # frames drawn with the feet off the ground
 HIPS = {'stairs', 'climb'}                                                         # aligned on the hips, not the feet
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
@@ -87,11 +89,13 @@ SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by 
 # frames: 0.73, drawn ~20% small) or sitting (act 3 / 5: head up, 0.86); both set from body area (sqrt of median area vs the walk)
 SCALE_FIX.update({('koromaru', 'climb'): 0.92, ('koromaru', 'act'): 0.94})
 AS_DRAWN = {'dread'}   # the follower's legs fade into smoke: no feet to find, so its cells keep their drawn heights
-S_FIX = {'jungwon': 1.03, 'dread': 1.5, 'koromaru': 0.37, 'wander-harvester': 1.4, 'wander-windfall': 0.55}   # Koromaru: about 14% of the stage to Solar's 38% (art wiring 38). s not measurable: Jungwon's frames are separate big pictures; the follower's spec
+S_FIX = {'jungwon': 1.03, 'dread': 1.5, 'usher': 1.33, 'koromaru': 0.37, 'wander-harvester': 1.4, 'wander-windfall': 0.55}   # Koromaru: about 14% of the stage to Solar's 38% (art wiring 38). s not measurable: Jungwon's frames are separate big pictures; the follower's spec
 # the follower's one-shot sheets (Nov 26): wisps that are nearly empty (appear / vanish), an arm that reaches (would drag the
 # torso centre), a pillar that must stay put (peek): every cell is kept where it sits in its grid cell of the sheet, the
 # ground line from the full-figure cells. Drawn at the walk sheet's own scale (same 1254 px sheets).
 GRID_DRAWN = {('dread', k) for k in ('appear', 'vanish', 'reach', 'peek')}
+# the Usher's one-shot sheets (Dec 18): it rises / unrolls / offers its lantern in place, so cells keep where they sit, like the follower's
+GRID_DRAWN |= {('usher', k) for k in ('appear', 'vanish', 'offer')}
 SCALE_FIX.update({k: 1.0 for k in GRID_DRAWN})   # their area can't be compared (wisps, a pillar, an arm out): sheet scale
 PAD = 6
 
@@ -198,6 +202,7 @@ def sources():
         a, b = m.groups()
         if a in SHEETS: got.setdefault(b, {})[SHEETS[a]] = p
         elif a == 'dread' and b in DREAD: got.setdefault('dread', {})[b] = p
+        elif a == 'usher' and b in USHER: got.setdefault('usher', {})[b] = p
         elif a == 'wander': got.setdefault('wander-' + b, {})['wander'] = p
     # a frame list in its own folder at the top of Equinox/ (Nov 26: `eq-jungwon-run/01-contact-near.png ... 06-...`):
     # eq-<id>-<sheet>/ or eq-<sheet>-<id>/, frames in the order of the number their names start with (only read, never moved)
@@ -398,6 +403,7 @@ def cells_trimmed(path):
     return out
 
 
+SKY_KEYS = ['noon', 'night', 'garden', 'hall']
 OPEN_FIX = {3: 1.21, 5: {0: 1.36, 1: 1.36, 2: 1.36}, 7: {0: 1.12, 1: 1.12, 2: 1.12}}   # a number = every open cell; a dict = cell -> scale (block 5: only the doors came out small, Nov 27); per block: scale the open sheet's cells to the props sheet's size (checked by the door overlay)
 
 def cut_layers(blocks, pv):
@@ -405,10 +411,14 @@ def cut_layers(blocks, pv):
     idx_path = LAY / 'index.js'
     if idx_path.exists(): idx = read_js(idx_path, 'EQX_WELL_LAYERS')
     found = sorted({int(m.group(1)) for p in SRC.glob('eq-well-*-*.png') if (m := re.match(r'eq-well-(\d+)-', p.name))})
+    # Act VI (Dec 18 2026): the Sky's four blocks, Kat's eq-sky-<key>-<part>.png -> eq-well-<key>-<part>.webp, index key = the
+    # block id (noon night garden hall), so walk.js (numbered blocks) doesn't walk them until its going-up variants exist
+    found += [k for k in SKY_KEYS if (SRC / f'eq-sky-{k}-far.png').exists()]
     for n in found:
-        if blocks and n not in blocks: continue
+        if blocks and n not in blocks and str(n) not in {str(b) for b in blocks}: continue
+        src_pre = f'eq-sky-{n}' if n in SKY_KEYS else f'eq-well-{n}'
         # Kat's newer redo of a layer is saved beside the old one as eq-well-<n>-<part>-v2.png: the v2 wins (Nov 26)
-        P = lambda part: next((q for q in (SRC / f'eq-well-{n}-{part}-v2.png', SRC / f'eq-well-{n}-{part}.png') if q.exists()), SRC / f'eq-well-{n}-{part}.png')
+        P = lambda part: next((q for q in (SRC / f'{src_pre}-{part}-v2.png', SRC / f'{src_pre}-{part}.png') if q.exists()), SRC / f'{src_pre}-{part}.png')
         e = idx.get(str(n), {}); pre = f'eq-well-{n}'
         if P('far').exists():
             im = Image.open(P('far')).convert('RGB')
@@ -474,6 +484,9 @@ def cut_layers(blocks, pv):
           '     floor: { w, h, top, v }                    the strip, cropped: its top surface is row `top` (on the 82% line)\n'
           '     prop / open: { n, w, h, v }                prop-0..5 / open-0..5 share ONE canvas w x h, base on its bottom edge\n'
           '     build / ev: { n, wh: [[w, h], ...], v }    each cell trimmed to itself\n'
+          '     waydown: { w, h, v }                       Lights Out\'s way down, front-on, trimmed (art batch 207)\n'
+          '   Act VI\'s Sky blocks are keyed by id (noon night garden hall: eq-sky-<id>-* sources); their waydown is one shared\n'
+          '   picture, `file: \'eq-sky-waydown\'` (the Usher\'s offer, S6C6).\n'
           '   } }   v = the source\'s hash (cache version). */\n')
     idx_path.write_text(js + 'window.EQX_WELL_LAYERS = ' + json.dumps(idx, indent=1, sort_keys=True) + ';\n')
 
@@ -538,7 +551,7 @@ def main():
     what = a[0] if a and a[0] in ('walk', 'layers', 'fx', 'waydown') else None; rest = a[1:] if what else a
     if what == 'waydown': return cut_waydown({int(x) for x in rest}, pv)
     if what in (None, 'walk'): cut_walk(set(rest) if what else set(), pv, only)
-    if what in (None, 'layers'): cut_layers({int(x) for x in rest} if what else set(), pv)
+    if what in (None, 'layers'): cut_layers({int(x) if x.isdigit() else x for x in rest} if what else set(), pv)
     if what in (None, 'fx'): cut_fx(set(rest) if what else set(), pv)
 
 

@@ -1225,6 +1225,286 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 610
  },
+ "eqx-granted-applause": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-granted-applause-pose-0",
+    "eqx-granted-applause-pose-1",
+    "eqx-granted-applause-pose-2",
+    "eqx-granted-applause-pose-3",
+    "eqx-granted-applause-pose-4",
+    "eqx-granted-applause-pose-5"
+   ],
+   "scale": 1.0502,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 496
+ },
+ "eqx-granted-bloom": {
+  "h": 488,
+  "poses": {
+   "frames": [
+    "eqx-granted-bloom-pose-0",
+    "eqx-granted-bloom-pose-1",
+    "eqx-granted-bloom-pose-2",
+    "eqx-granted-bloom-pose-3",
+    "eqx-granted-bloom-pose-4",
+    "eqx-granted-bloom-pose-5"
+   ],
+   "scale": 1.0495,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 564
+ },
+ "eqx-granted-file": {
+  "h": 490,
+  "poses": {
+   "frames": [
+    "eqx-granted-file-pose-0",
+    "eqx-granted-file-pose-1",
+    "eqx-granted-file-pose-2",
+    "eqx-granted-file-pose-3",
+    "eqx-granted-file-pose-4",
+    "eqx-granted-file-pose-5"
+   ],
+   "scale": 1.0629,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 536
+ },
+ "eqx-granted-keepsake": {
+  "h": 494,
+  "poses": {
+   "frames": [
+    "eqx-granted-keepsake-pose-0",
+    "eqx-granted-keepsake-pose-1",
+    "eqx-granted-keepsake-pose-2",
+    "eqx-granted-keepsake-pose-3",
+    "eqx-granted-keepsake-pose-4",
+    "eqx-granted-keepsake-pose-5"
+   ],
+   "scale": 1.0739,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 538
+ },
+ "eqx-granted-lullaby": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-granted-lullaby-pose-0",
+    "eqx-granted-lullaby-pose-1",
+    "eqx-granted-lullaby-pose-2",
+    "eqx-granted-lullaby-pose-3",
+    "eqx-granted-lullaby-pose-4",
+    "eqx-granted-lullaby-pose-5"
+   ],
+   "scale": 1.048,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 524
+ },
+ "eqx-granted-return": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-granted-return-pose-0",
+    "eqx-granted-return-pose-1",
+    "eqx-granted-return-pose-2",
+    "eqx-granted-return-pose-3",
+    "eqx-granted-return-pose-4",
+    "eqx-granted-return-pose-5"
+   ],
+   "scale": 1.0449,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 512
+ },
+ "eqx-granted-seat": {
+  "h": 486,
+  "poses": {
+   "frames": [
+    "eqx-granted-seat-pose-0",
+    "eqx-granted-seat-pose-1",
+    "eqx-granted-seat-pose-2",
+    "eqx-granted-seat-pose-3",
+    "eqx-granted-seat-pose-4",
+    "eqx-granted-seat-pose-5"
+   ],
+   "scale": 1.2558,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 562
+ },
+ "eqx-granted-stamp": {
+  "h": 468,
+  "poses": {
+   "frames": [
+    "eqx-granted-stamp-pose-0",
+    "eqx-granted-stamp-pose-1",
+    "eqx-granted-stamp-pose-2",
+    "eqx-granted-stamp-pose-3",
+    "eqx-granted-stamp-pose-4",
+    "eqx-granted-stamp-pose-5"
+   ],
+   "scale": 1.2414,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 516
+ },
  "eqx-guard-front-row": {
   "h": 530,
   "poses": {
@@ -2974,6 +3254,496 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 604
+ },
+ "eqx-sky-answer": {
+  "h": 520,
+  "poses": {
+   "frames": [
+    "eqx-sky-answer-pose-0",
+    "eqx-sky-answer-pose-1",
+    "eqx-sky-answer-pose-2",
+    "eqx-sky-answer-pose-3",
+    "eqx-sky-answer-pose-4",
+    "eqx-sky-answer-pose-5"
+   ],
+   "scale": 1.0526,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 506
+ },
+ "eqx-sky-answer-p2": {
+  "h": 462,
+  "poses": {
+   "frames": [
+    "eqx-sky-answer-p2-pose-0",
+    "eqx-sky-answer-p2-pose-1",
+    "eqx-sky-answer-p2-pose-2",
+    "eqx-sky-answer-p2-pose-3",
+    "eqx-sky-answer-p2-pose-4",
+    "eqx-sky-answer-p2-pose-5"
+   ],
+   "scale": 1.0524,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 474
+ },
+ "eqx-sky-answer-p3": {
+  "h": 496,
+  "poses": {
+   "frames": [
+    "eqx-sky-answer-p3-pose-0",
+    "eqx-sky-answer-p3-pose-1",
+    "eqx-sky-answer-p3-pose-2",
+    "eqx-sky-answer-p3-pose-3",
+    "eqx-sky-answer-p3-pose-4",
+    "eqx-sky-answer-p3-pose-5"
+   ],
+   "scale": 1.1376,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 526
+ },
+ "eqx-sky-guard-clerk": {
+  "h": 498,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-clerk-pose-0",
+    "eqx-sky-guard-clerk-pose-1",
+    "eqx-sky-guard-clerk-pose-2",
+    "eqx-sky-guard-clerk-pose-3",
+    "eqx-sky-guard-clerk-pose-4",
+    "eqx-sky-guard-clerk-pose-5"
+   ],
+   "scale": 1.0873,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 528
+ },
+ "eqx-sky-guard-clerk-p2": {
+  "h": 492,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-clerk-p2-pose-0",
+    "eqx-sky-guard-clerk-p2-pose-1",
+    "eqx-sky-guard-clerk-p2-pose-2",
+    "eqx-sky-guard-clerk-p2-pose-3",
+    "eqx-sky-guard-clerk-p2-pose-4",
+    "eqx-sky-guard-clerk-p2-pose-5"
+   ],
+   "scale": 1.2331,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 522
+ },
+ "eqx-sky-guard-encore": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-encore-pose-0",
+    "eqx-sky-guard-encore-pose-1",
+    "eqx-sky-guard-encore-pose-2",
+    "eqx-sky-guard-encore-pose-3",
+    "eqx-sky-guard-encore-pose-4",
+    "eqx-sky-guard-encore-pose-5"
+   ],
+   "scale": 1.0625,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 536
+ },
+ "eqx-sky-guard-encore-p2": {
+  "h": 498,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-encore-p2-pose-0",
+    "eqx-sky-guard-encore-p2-pose-1",
+    "eqx-sky-guard-encore-p2-pose-2",
+    "eqx-sky-guard-encore-p2-pose-3",
+    "eqx-sky-guard-encore-p2-pose-4",
+    "eqx-sky-guard-encore-p2-pose-5"
+   ],
+   "scale": 1.044,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 526
+ },
+ "eqx-sky-guard-gardener": {
+  "h": 496,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-gardener-pose-0",
+    "eqx-sky-guard-gardener-pose-1",
+    "eqx-sky-guard-gardener-pose-2",
+    "eqx-sky-guard-gardener-pose-3",
+    "eqx-sky-guard-gardener-pose-4",
+    "eqx-sky-guard-gardener-pose-5"
+   ],
+   "scale": 1.0531,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 556
+ },
+ "eqx-sky-guard-gardener-p2": {
+  "h": 496,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-gardener-p2-pose-0",
+    "eqx-sky-guard-gardener-p2-pose-1",
+    "eqx-sky-guard-gardener-p2-pose-2",
+    "eqx-sky-guard-gardener-p2-pose-3",
+    "eqx-sky-guard-gardener-p2-pose-4",
+    "eqx-sky-guard-gardener-p2-pose-5"
+   ],
+   "scale": 1.0598,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 514
+ },
+ "eqx-sky-guard-moon": {
+  "h": 566,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-moon-pose-0",
+    "eqx-sky-guard-moon-pose-1",
+    "eqx-sky-guard-moon-pose-2",
+    "eqx-sky-guard-moon-pose-3",
+    "eqx-sky-guard-moon-pose-4",
+    "eqx-sky-guard-moon-pose-5"
+   ],
+   "scale": 1.3286,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 474
+ },
+ "eqx-sky-guard-moon-p2": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-sky-guard-moon-p2-pose-0",
+    "eqx-sky-guard-moon-p2-pose-1",
+    "eqx-sky-guard-moon-p2-pose-2",
+    "eqx-sky-guard-moon-p2-pose-3",
+    "eqx-sky-guard-moon-p2-pose-4",
+    "eqx-sky-guard-moon-p2-pose-5"
+   ],
+   "scale": 1.0579,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 536
+ },
+ "eqx-sky-solar-incheon": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-sky-solar-incheon-pose-0",
+    "eqx-sky-solar-incheon-pose-1",
+    "eqx-sky-solar-incheon-pose-2",
+    "eqx-sky-solar-incheon-pose-3",
+    "eqx-sky-solar-incheon-pose-4",
+    "eqx-sky-solar-incheon-pose-5"
+   ],
+   "scale": 1.0492,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 498
+ },
+ "eqx-sky-solar-seoul": {
+  "h": 518,
+  "poses": {
+   "frames": [
+    "eqx-sky-solar-seoul-pose-0",
+    "eqx-sky-solar-seoul-pose-1",
+    "eqx-sky-solar-seoul-pose-2",
+    "eqx-sky-solar-seoul-pose-3",
+    "eqx-sky-solar-seoul-pose-4",
+    "eqx-sky-solar-seoul-pose-5"
+   ],
+   "scale": 1.0465,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 478
+ },
+ "eqx-sky-solar-syracuse": {
+  "h": 520,
+  "poses": {
+   "frames": [
+    "eqx-sky-solar-syracuse-pose-0",
+    "eqx-sky-solar-syracuse-pose-1",
+    "eqx-sky-solar-syracuse-pose-2",
+    "eqx-sky-solar-syracuse-pose-3",
+    "eqx-sky-solar-syracuse-pose-4",
+    "eqx-sky-solar-syracuse-pose-5"
+   ],
+   "scale": 1.0678,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 478
  },
  "eqx-stalker": {
   "h": 520,

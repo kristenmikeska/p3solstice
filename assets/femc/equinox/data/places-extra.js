@@ -215,4 +215,8 @@
   // just left of centre.
   add('outdoor', 'eqx-shrine-torii-dawn', 'eqx-pier-zero-');
   P.cgFocus['eqx-chagall-receipt'] = '46% 55%';
+  // Dec 18 2026 (wiring): Act VI art (S6A, S6B): the courtyard (rope, stage) and the gym door by day are outdoors; the Sky's own
+  // places and the three held rooms take no weather (eqx-station-steps-day and eqx-temple-cemetery-spring already match above).
+  add('outdoor', 'eqx-s6-courtyard-', 'eqx-gym-door-day');
+  add('none', 'eqx-sky-', 'eqx-s6-stage', 'eqx-s6-still-water', 'eqx-s6-garden-bed', 'eqx-s6-hall-court', 'eqx-s6-summit', 'eqx-s6-held-', 'eqx-s6-rows-spring');
 })();

@@ -454,6 +454,13 @@ for _n in 'solar aigis akihiko haechan hanni hyein jihoon jungwon junpei koromar
 for _n in 'chaewon sakura kazuha eunchae'.split():
  ALPHA_GRIDS[f'eq-reflection-{_n}.png']={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
  ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Act VI, the Sky (Dec 18 2026): the eight Granted regulars, the four guardians and their second forms, the last fight's three
+# phases and its three escorts, same 3x2 BOSS_STATES sheets, saved loose at the top of Equinox/ (sources not moved). Read by
+# equinox/battle/well.js (img), phase.js (<p1>-p2) and the last fight's phase swaps.
+for _n in ['granted-'+x for x in 'applause seat return lullaby bloom keepsake stamp file'.split()] + \
+  [f'sky-guard-{x}{p}' for x in 'encore moon gardener clerk'.split() for p in ('', '-p2')] + \
+  'sky-answer sky-answer-p2 sky-answer-p3 sky-solar-syracuse sky-solar-incheon sky-solar-seoul'.split():
+ ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Jihoon's returned idle fades at the waist: a lower solid cut keeps his legs in the body so the baseline sits at his feet.
 ALPHA_GRIDS['eq-returned-jihoon.png']['solid']=0.2
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.

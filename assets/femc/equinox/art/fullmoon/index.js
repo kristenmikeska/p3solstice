@@ -15,6 +15,7 @@ window.EQX_FULLMOON = {
   "eqx-1221": "eq-fm-red-moon.webp",
   "eqx-0120": "eq-fm-sower.webp",
   "eqx-0218": "eq-fm-rotten-rope.webp",
-  "eqx-0305": "eq-fm-horangi.webp"
+  "eqx-0305": "eq-fm-horangi.webp",
+  "eqx-s6-0320": "eq-fm-sky-moon.webp"
  }
 };

@@ -80087,6 +80087,2256 @@
         "assets/femc/equinox/battle/art/revamp/entrance/six.webp"
       ],
       "placement": "not in the game yet: the extra act that uses the awakened fighters is not built (EQUINOX-ART-WIRING 79-83)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-courtyard-rope.png",
+      "size": 2755486,
+      "sha256": "cfa6bfc0bf586d640bdca1f0a047e929a171611b8058f9c199b924be62eea0ea",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-courtyard-rope.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-courtyard-rope-night.png",
+      "size": 2421037,
+      "sha256": "8528449ff4e415f9ceb973901397834d72c1f12f82cefac3180f5ad74e1b90e8",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-courtyard-rope-night.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-courtyard-stage.png",
+      "size": 2714888,
+      "sha256": "46f211d06cbee17ed75f3a7c577b6e1373bcc1b9c898d160f431bbe7093df772",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-courtyard-stage.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-station-steps-day.png",
+      "size": 3291800,
+      "sha256": "487ad728446b0bb4e799ac80b907e673289d2b2baaf02cb9b9db1fab065fe3a7",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-station-steps-day.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-gym-door-day.png",
+      "size": 3216525,
+      "sha256": "d5d3f4c363c888f993c5259113eb580b293e9659515307bcbc65783456ff5f28",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-gym-door-day.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-temple-cemetery-spring.png",
+      "size": 3379139,
+      "sha256": "447c9dba2d7996ad3eb214eeedae685e3c9a0610b1cdb166cc8cfafad9e376dd",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-temple-cemetery-spring.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-oka-three-doors.png",
+      "size": 1970614,
+      "sha256": "12f4425dfddc6c2cdb5d3fa6afa80abeff43a94d71e4b75aef2e6a29ea95bdf3",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-oka-three-doors.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-held-syracuse.png",
+      "size": 2643586,
+      "sha256": "334731a8fb27928789629c3577ecf243f834633c54afa37254758b6bace3d2c3",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-held-syracuse.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-held-incheon.png",
+      "size": 2449193,
+      "sha256": "4c1fda4389a9105eaae73d18f5a31db123101f82da17b98ef2b15f313b6bea50",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-held-incheon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-held-seoul.png",
+      "size": 2743501,
+      "sha256": "8e3520c6a60856ac321be7e479005ed874f0809e40ea2d388e625f445ced47d2",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-held-seoul.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-rows-spring.png",
+      "size": 2358964,
+      "sha256": "9b2aa58304b9bbf594ee5c685b28e06061c0174e1bcb96e02cfc6ace1384ab2a",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-rows-spring.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-stage.png",
+      "size": 2929139,
+      "sha256": "051d32403e7d0bef108303a5c7e51bdc0a56ea269767ad603c42d9a79355ab30",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-stage.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-still-water.png",
+      "size": 1754555,
+      "sha256": "9ce0ef1543e30b9e17fb02e73533612ef23580f8f18f8ea5fa16680f238930e1",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-still-water.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-garden-bed.png",
+      "size": 3427243,
+      "sha256": "b74d1ca8738b7ea86f5f03cd7a5c10c6eb9b90bb268a1a5db9391b9bb5e2984f",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-garden-bed.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-hall-court.png",
+      "size": 3045011,
+      "sha256": "9ac56548f67cb95a27d78db7cd19c9902ca16208bff4a84f2dd0794654339576",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-hall-court.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-summit.png",
+      "size": 1625559,
+      "sha256": "cf421f34184cfede0fd0e3392a9b129c2a459e1e1b4bb008f7b7059739e98fad",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-s6-summit.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-noon.png",
+      "size": 3276895,
+      "sha256": "4fb7a03c0958a066729f2c6b65a90fb83e4cda2ae151e6d9258080c99c1dfd0f",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-sky-noon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-night.png",
+      "size": 2403907,
+      "sha256": "feac44d95c50107635f1861b87e46d26b8788b588a9bf34240807542561fd164",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-sky-night.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-garden.png",
+      "size": 3228089,
+      "sha256": "2e03512d3eaa17458d9e6ed27ddf83bb07ac02ca05bc136edf42bd8d454ff8f8",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-sky-garden.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-hall.png",
+      "size": 3160622,
+      "sha256": "567ae8d701f5579e203e1ac00a70412b908e7dbbfc8e9ee57bce4290e0e80d22",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-sky-hall.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-summit.png",
+      "size": 1817763,
+      "sha256": "e4b75be760fb3e5c7335a79284e8202829eb3fbf333b8d2df015e0fde00d2506",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-sky-summit.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-summit-eclipse.png",
+      "size": 1898245,
+      "sha256": "aea9e2baf56fea541b10ee44b92a95087cab00d400452465745f42d616d21864",
+      "status": "wired",
+      "destination": "assets/femc/bg",
+      "outputs": [
+        "assets/femc/bg/eqx-sky-summit-eclipse.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-apron.png",
+      "size": 2501283,
+      "sha256": "14864f7bb6e5cf2a1c3576eb707749273e78caf13896e20a6d16a433efe8a116",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-apron.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-eclipse.png",
+      "size": 2365802,
+      "sha256": "156d3ad116046d8fa9ca4333a1397717772be276a0d34b3e52efb63256644a88",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-eclipse.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-first-cover.png",
+      "size": 2280182,
+      "sha256": "47a81d69936061fe984218508b816d7ed0cb71e441693b12bf58b6df3085c341",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-first-cover.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-first-sunset.png",
+      "size": 2248950,
+      "sha256": "d975ab12656fe5dfd7e9955c245dedc76c5371cc488412929c980cf0b6aa05a6",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-first-sunset.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-fourth-chair.png",
+      "size": 2405793,
+      "sha256": "7ac214ee7f08187ffd08aadd6bdeb771273ab168c25982c44d7426676a50b049",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-fourth-chair.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-fourth-fortune.png",
+      "size": 2780699,
+      "sha256": "3340cdec18727132de40dbfeb28d1659a7f8301950a5273559edc9007816863d",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-fourth-fortune.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-fourth-waking.png",
+      "size": 2421427,
+      "sha256": "0efb165439836e202af600f6d219c4a49d2f4495a32e07c46e218773cbc82162",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-fourth-waking.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-garden.png",
+      "size": 3300560,
+      "sha256": "bf411e5c93ec9f0f2bda78c2147a4ff168a098a213388b96e86e58da20d152be",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-garden.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-hanne-down.png",
+      "size": 2430636,
+      "sha256": "2c177ed34cb2880ea6f65962f50920a583c9315589572937d5fbeb0a96238c77",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-hanne-down.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-long-exposure.png",
+      "size": 2789867,
+      "sha256": "08cb5b34fd2a5eefceb7a0aae869640de828dea1803980c93d87405785b8bd7d",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-long-exposure.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-mitsuru-desk-dead.png",
+      "size": 2137900,
+      "sha256": "bbe3c3c5804dfd83ca08537d45029ceded98daa21767936fa5bfc6f7fef047ef",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-mitsuru-desk-dead.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-mitsuru-desk-woke.png",
+      "size": 2012734,
+      "sha256": "1332c02fb694b71553dbb2e23ea5d92fc1748f8da716d7679f8be82f84055638",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-mitsuru-desk-woke.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-offer.png",
+      "size": 1778958,
+      "sha256": "82ad3f8fd347cf1ee872aa3726e1ebdeb7335529d6d351c62c0d77a6d5daedc7",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-offer.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-on-purpose.png",
+      "size": 2630486,
+      "sha256": "dced28b8fa1e626397fea73abfd2fd5da418fc96eb6ecda03df81ecf6ca3776f",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-on-purpose.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-salt.png",
+      "size": 2613069,
+      "sha256": "71e45030d8edaf530bb5fa4985c06f96e002cdb731ba802d8aa024bbf9a5435a",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-salt.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-six-dance.png",
+      "size": 3053555,
+      "sha256": "f6422ab056603850552ce3096227e3e4a995a6154960fb79de9b6636b525d524",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-six-dance.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-spindle.png",
+      "size": 2371676,
+      "sha256": "0d08c9377bc34558b4e9e768eb3a42a3d7f24103a20f947d9a690b23e43664ba",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-spindle.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-theodore-chair.png",
+      "size": 2005717,
+      "sha256": "a8a19cc1de9017ea8ce806ac184c85bcbbaf071d7bd0ebe5dba1d55b182f1980",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-theodore-chair.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-third-rope.png",
+      "size": 2531802,
+      "sha256": "40db3be8728ac4c545535382be36578d6240341fc500cdc1d80b1213c022dd68",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-third-rope.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-three-solars.png",
+      "size": 2385087,
+      "sha256": "ee28d166d235b5387a1f1358237f204cf4644c05bacf18fcb12a0f555631caf1",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-three-solars.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-turning.png",
+      "size": 2433786,
+      "sha256": "d324c658ba08f6e8034bd83ba9d1d0fd60a7a5102d616a3d206c51b2cc36274d",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-turning.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-s6-veil.png",
+      "size": 2450167,
+      "sha256": "2ea948af55ad0384879d01b99b1044e93e0941d533e831bd0d1710289d6fb63a",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-s6-veil.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-noon-far.png",
+      "size": 2607400,
+      "sha256": "a35fe9794f40bebb0fa1bd9d16d3bf6a5ee2bd208935e3fa332bf72300c402ab",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-noon-far.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-noon-floor.png",
+      "size": 2501718,
+      "sha256": "23232834ca7220f7ad0b7ff405f28cc40ec57eaf601ec5b44467e4a21fd44848",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-noon-floor.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-noon-props.png",
+      "size": 2548234,
+      "sha256": "defee434998299ee6d238b8d84d4bb6fce47dce9ab31b705ca5bba413799e175",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-noon-prop-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-prop-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-prop-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-prop-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-prop-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-prop-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-noon-open.png",
+      "size": 2414665,
+      "sha256": "5095f5c591815218dd88d019b2ea23ba4e7f250f723c7a71cb7301e589b089c2",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-noon-open-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-open-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-open-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-open-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-open-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-open-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-noon-build.png",
+      "size": 1822391,
+      "sha256": "5c4a689fe5acb2b79ecaa5a719f34419fe513c6a5eaf1de68a1009da93199d47",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-noon-build-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-build-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-build-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-build-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-build-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-noon-build-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-noon-title.png",
+      "size": 1152262,
+      "sha256": "5b2a376c01fba4c3318c572366422e0021466dc0adbb7854371c3c35450b9c31",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-noon-title.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-night-far.png",
+      "size": 2104506,
+      "sha256": "9dcaf6bacb19bd3880ebdb83d20b32814f0c55a54b67d26a20bc7ac1f64562d5",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-night-far.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-night-floor.png",
+      "size": 1744898,
+      "sha256": "9b6c3ae7a66ff330eef96a779abd88b0301dbe1ca0000d036c83579c6d631d3b",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-night-floor.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-night-props.png",
+      "size": 2360366,
+      "sha256": "4c8a2883efb160f1135c4f7dfcd5b3f8e56a76c2397952e32cf77f0968f6084e",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-night-prop-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-prop-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-prop-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-prop-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-prop-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-prop-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-night-open.png",
+      "size": 2356692,
+      "sha256": "ffb05d116a0f4f6a8a8b7c68b9ecafdb9c035c03100ab1c75a561d3ed4278cc1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-night-open-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-open-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-open-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-open-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-open-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-open-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-night-build.png",
+      "size": 1785305,
+      "sha256": "304aec2b9404547bd03c7ad3cd779c5d1e91c47304b3815bc63891e7b5089c15",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-night-build-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-build-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-build-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-build-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-build-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-night-build-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-night-title.png",
+      "size": 1050855,
+      "sha256": "bc0aa06bb9a5fb100f7016945345738c37f4fa41935450a0dc3d289d91672bc1",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-night-title.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-garden-far.png",
+      "size": 2377689,
+      "sha256": "289d8a66ba99d7cb72d4e3ba09fa02aec22e77e541e1bcf95ce7d3218d0f7b96",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-garden-far.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-garden-floor.png",
+      "size": 2394951,
+      "sha256": "8c018e10fa987d255a60965cc64cd89c2597cd8449b6e4af0b2270bdc7a5c3f9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-garden-floor.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-garden-props.png",
+      "size": 2596262,
+      "sha256": "579295a7deee45f6a84288ebf3733e3a1e67d42c97dfe95c417cc1244d70713d",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-garden-prop-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-prop-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-prop-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-prop-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-prop-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-prop-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-garden-open.png",
+      "size": 2246670,
+      "sha256": "a34c2450dd901ec5f9423da9af000c29b36052b268417f91b3c4818ef45fbf85",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-garden-open-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-open-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-open-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-open-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-open-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-open-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-garden-build.png",
+      "size": 2010313,
+      "sha256": "cfb69f06cdd5d2bd1b8c1368dd9dedea249559c0a85aae4300e4026159292cf9",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-garden-build-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-build-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-build-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-build-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-build-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-garden-build-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-garden-title.png",
+      "size": 965368,
+      "sha256": "d9fb384e432c5968df6984a2d43f6eee4b5c583f1eb1e35ad4b0e714d7b4d577",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-garden-title.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-hall-far.png",
+      "size": 2490170,
+      "sha256": "28a5c64ad3ffa8c24abd6822b12f90c05d4dadd3b9ecdb364e4a275dadc2df89",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-hall-far.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-hall-floor.png",
+      "size": 1837786,
+      "sha256": "5defcad2bbc611d98deec48a833275c9cc8c5eaf53692ec10621c488446a37c5",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-hall-floor.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-hall-props.png",
+      "size": 2320509,
+      "sha256": "62df9b2b419ec66b244828a49ebc224f54034699cfe207c93edc024e9f0db7ca",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-hall-prop-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-prop-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-prop-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-prop-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-prop-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-prop-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-hall-open.png",
+      "size": 2144983,
+      "sha256": "66ea4b4f3f3ed2c534308a5563ca901d7b367d6c68f50c166786018c6032ad65",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-hall-open-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-open-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-open-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-open-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-open-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-open-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-hall-build.png",
+      "size": 1804212,
+      "sha256": "a7fca6d31baa18eb5e0a1d11963dbc0e791e5a5be7e2600a212e0a275fd7f260",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-hall-build-0.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-build-1.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-build-2.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-build-3.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-build-4.webp",
+        "assets/femc/equinox/art/well-layers/eq-well-hall-build-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-hall-title.png",
+      "size": 1135959,
+      "sha256": "37a2a0c23bf61ab339bd4efdf1f959dfbcecf67d1deaf8f173d5dbbb2e0f6c49",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-well-hall-title.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sky-waydown.png",
+      "size": 1843189,
+      "sha256": "af23a06f60a21c0ae4df7d9e20c14549236f7f5235da49367fd577520c088d63",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/well-layers",
+      "outputs": [
+        "assets/femc/equinox/art/well-layers/eq-sky-waydown.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-usher-wait.png",
+      "size": 1984217,
+      "sha256": "ebf45566e23441c8fbf1824a50128cd02f45a000c734e05c4e551813b405cf82",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/usher-wait-0.webp",
+        "assets/femc/equinox/art/walk/usher-wait-1.webp",
+        "assets/femc/equinox/art/walk/usher-wait-2.webp",
+        "assets/femc/equinox/art/walk/usher-wait-3.webp",
+        "assets/femc/equinox/art/walk/usher-wait-4.webp",
+        "assets/femc/equinox/art/walk/usher-wait-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-usher-appear.png",
+      "size": 1732138,
+      "sha256": "6d12f0e1467a4672be873c43087f2baec025daa21bbe0036a636e4bbf12ff5ec",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/usher-appear-0.webp",
+        "assets/femc/equinox/art/walk/usher-appear-1.webp",
+        "assets/femc/equinox/art/walk/usher-appear-2.webp",
+        "assets/femc/equinox/art/walk/usher-appear-3.webp",
+        "assets/femc/equinox/art/walk/usher-appear-4.webp",
+        "assets/femc/equinox/art/walk/usher-appear-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-usher-offer.png",
+      "size": 2152043,
+      "sha256": "8a8766e1033344e0f4f48113decc1fa311c763ac1a324b1ee3a7018a6a08da53",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/usher-offer-0.webp",
+        "assets/femc/equinox/art/walk/usher-offer-1.webp",
+        "assets/femc/equinox/art/walk/usher-offer-2.webp",
+        "assets/femc/equinox/art/walk/usher-offer-3.webp",
+        "assets/femc/equinox/art/walk/usher-offer-4.webp",
+        "assets/femc/equinox/art/walk/usher-offer-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-usher-vanish.png",
+      "size": 1701750,
+      "sha256": "89001404f0dd9cb299e332838736685577e4c9148d599dd949b60a8420c10c4a",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/usher-vanish-0.webp",
+        "assets/femc/equinox/art/walk/usher-vanish-1.webp",
+        "assets/femc/equinox/art/walk/usher-vanish-2.webp",
+        "assets/femc/equinox/art/walk/usher-vanish-3.webp",
+        "assets/femc/equinox/art/walk/usher-vanish-4.webp",
+        "assets/femc/equinox/art/walk/usher-vanish-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-usher-walk.png",
+      "size": 1432464,
+      "sha256": "a5cbea64b8c777893a28e65a9e77dd52df59d8d6478975d1a00596da74346954",
+      "status": "cut",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/usher-walk-0.webp",
+        "assets/femc/equinox/art/walk/usher-walk-1.webp",
+        "assets/femc/equinox/art/walk/usher-walk-2.webp",
+        "assets/femc/equinox/art/walk/usher-walk-3.webp",
+        "assets/femc/equinox/art/walk/usher-walk-4.webp",
+        "assets/femc/equinox/art/walk/usher-walk-5.webp"
+      ],
+      "placement": "cut, not in the game yet: the Sky has no side-on walk (its layers, the Usher and the way down wait for it)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-applause.png",
+      "size": 2735543,
+      "sha256": "fb4751913bdd6094525673d48ae46faaffdc1398c6e9860fcc11e403ec44f1f2",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-applause-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-applause-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-applause-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-applause-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-applause-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-applause-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-applause.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-applause.png",
+      "size": 2474504,
+      "sha256": "140463f55ea042a326cfc5b61f18289cc02285d421cc4474c9037a66effd161d",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-applause-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-applause-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-applause-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-applause-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-applause-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-applause-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-seat.png",
+      "size": 2496404,
+      "sha256": "87da175c4ee1ddd6a58942edb90173cca4b6e9eb83a6221478d395cfb3813383",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-seat-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-seat-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-seat-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-seat-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-seat-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-seat-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-seat.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-seat.png",
+      "size": 2269152,
+      "sha256": "9ddbd23a94c29305b2122d1c641364e6f497fb8e75cc5982805ccc9d7c09c3b5",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-seat-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-seat-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-seat-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-seat-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-seat-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-seat-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-return.png",
+      "size": 2623626,
+      "sha256": "b6a6007fd3ba3ecf3904247808ae7ad74b0fc7eb6fae21d23f7dac4bdd95de25",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-return-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-return-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-return-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-return-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-return-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-return-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-return.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-return.png",
+      "size": 2169218,
+      "sha256": "4bdb8da67fa1cae38bc67fa5c741c96dacc275e99c542e04b95cbacd44280b68",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-return-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-return-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-return-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-return-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-return-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-return-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-lullaby.png",
+      "size": 2657841,
+      "sha256": "92792a0f9987c0929c896aa473f341e8344f398319ebb859fe8882a7de67f615",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-lullaby.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-lullaby.png",
+      "size": 2296486,
+      "sha256": "28507cf7fd4cd0a7d19f1d175f448ea5e0237494f17ffb1dbd9f9b3a9aa6197b",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-lullaby-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-lullaby-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-lullaby-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-lullaby-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-lullaby-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-lullaby-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-bloom.png",
+      "size": 2644357,
+      "sha256": "f7617788df8b03991078126579496ffb14672b4d51dd2cb4f0c35c7aa83a5185",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-bloom-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-bloom-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-bloom-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-bloom-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-bloom-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-bloom-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-bloom.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-bloom.png",
+      "size": 2646743,
+      "sha256": "fd50f116efef9081c09c650efe38c7fd0a9a89f433b29161258118a42df58f36",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-bloom-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-bloom-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-bloom-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-bloom-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-bloom-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-bloom-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-keepsake.png",
+      "size": 2538433,
+      "sha256": "c34db3f92fdf00c0a4d258f752c1139de7aaf66cd3d31972b5b0ee48dc2c754a",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-keepsake.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-keepsake.png",
+      "size": 2189639,
+      "sha256": "9b211fb2b7554a2a5f954363074823a138622f82ee65f0c836e6932b28d816e4",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-keepsake-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-keepsake-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-keepsake-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-keepsake-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-keepsake-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-keepsake-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-stamp.png",
+      "size": 2595778,
+      "sha256": "c5020c9628d3711adf551e5b114a1ce6873077b6a1054f2e2b39fa971b7cdc27",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-stamp-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-stamp-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-stamp-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-stamp-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-stamp-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-stamp-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-stamp.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-stamp.png",
+      "size": 2319508,
+      "sha256": "691bad6e45c5576765794c71940289ab4eeac852937a064e2c73b555279a5760",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-stamp-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-stamp-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-stamp-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-stamp-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-stamp-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-stamp-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-granted-file.png",
+      "size": 2806738,
+      "sha256": "218edc2e20410d4b900a5877296c3cd3d6b0d1dff3564bacbabfdacc48bccea2",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-granted-file-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-file-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-file-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-file-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-file-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-file-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-granted-file.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-wander-file.png",
+      "size": 2489273,
+      "sha256": "756000be390789b97ea4804d3516ccadfa5c1acb8bca210688da4f3cd001093a",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/wander-file-wander-0.webp",
+        "assets/femc/equinox/art/walk/wander-file-wander-1.webp",
+        "assets/femc/equinox/art/walk/wander-file-wander-2.webp",
+        "assets/femc/equinox/art/walk/wander-file-wander-3.webp",
+        "assets/femc/equinox/art/walk/wander-file-wander-4.webp",
+        "assets/femc/equinox/art/walk/wander-file-wander-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-encore.png",
+      "size": 2647519,
+      "sha256": "69283bfe71fcb3c86e863c3d0b9bfe60d3f24a404e2e6980a9f2dc4d12b38c90",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-pose-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-encore-p2.png",
+      "size": 2842593,
+      "sha256": "23de2028c203d36ef872202155fdc3bfc5300f214e38d694aca8e449e7b42404",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-encore-p2.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-encore.png",
+      "size": 2554812,
+      "sha256": "f94951b099aaf096840eb1c9bfa95390d3a892e227eb18c9c50ee3899d24c560",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-encore.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-moon.png",
+      "size": 2333403,
+      "sha256": "ac8d123fff0508fd91a1a8ac1750669ed35925ceda2411f51fe6e876e0a3b78e",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-pose-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-moon-p2.png",
+      "size": 2507892,
+      "sha256": "cba46f3ebe03e1699a0a356055747e65f7997fc324bdddcc0c14f71d8a0d9d26",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-moon-p2.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-moon.png",
+      "size": 2272206,
+      "sha256": "a2d965828b81a06aa6227b06531374c7c6c63c9729a9815446997cc404f0e785",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-moon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-gardener.png",
+      "size": 2737164,
+      "sha256": "6da1af4ea881620631fe2f1246c30419cc32affec3fd1d2e704c33df89bd5de3",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-pose-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-gardener-p2.png",
+      "size": 2873636,
+      "sha256": "06afac79d4df9515ebd994596a6413716bbf1c708cd3c96e919c1da0c4051f54",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-gardener-p2.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-gardener.png",
+      "size": 2190581,
+      "sha256": "59835965f77012bc0bf185cf9e0ed31efdab391ff88f05b159d8ceb6fa047bef",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-gardener.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-clerk.png",
+      "size": 2646289,
+      "sha256": "cd9757e76725720e960545ec3b1aec8135ad23c1da387635b32134b1608bc079",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-pose-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-guard-clerk-p2.png",
+      "size": 2870153,
+      "sha256": "f1f9b0cb1f0e28bbce2351945a5d52a0d2fe1360dae6d3c8fde279b5982b572d",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-guard-clerk-p2.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-clerk.png",
+      "size": 2386176,
+      "sha256": "c630d8f9fc782aefc79cd706157c44ee2779ae1976c41cdb6a9015ec6d932447",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-clerk.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-phase-face-sky-encore.png",
+      "size": 2786988,
+      "sha256": "aa14aefa3672c000d43e4623e882ecc58cc5eb2da23faf1f048bc1acedd36f41",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/phase/faces",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/phase/faces/sky-encore.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-phase-face-sky-moon.png",
+      "size": 2402967,
+      "sha256": "d18bd608c94fc8c39ab6ea34c63c9c78511c3504cbbc15e17ea1cc64e0db587c",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/phase/faces",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/phase/faces/sky-moon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-phase-face-sky-gardener.png",
+      "size": 2981759,
+      "sha256": "85231a273b5cc61cc214a659bdf9539fc14332a56f6e72b6a6819e339d2625f7",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/phase/faces",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/phase/faces/sky-gardener.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-phase-face-sky-clerk.png",
+      "size": 2832179,
+      "sha256": "393d69c4a613aeb4b2061c2fda9af7d9192cc00a1cee50f6a4448e7eef95d06d",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/phase/faces",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/phase/faces/sky-clerk.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-phase-face-sky-answer.png",
+      "size": 2875940,
+      "sha256": "1596b66ba451ed738747a0bc75f76fe05509e8cb241b27e8b294c7a110bd7249",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/phase/faces",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/phase/faces/sky-answer.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fm-sky-moon.png",
+      "size": 2527109,
+      "sha256": "20c1b658777e49f24f5831741ef635a17a25f71e78e8febf534176319f8c76c6",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/fullmoon",
+      "outputs": [
+        "assets/femc/equinox/art/fullmoon/eq-fm-sky-moon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-answer.png",
+      "size": 2780155,
+      "sha256": "335a49498fd95ab321e73b1b6bb901c1ecb089ee6081b47d386cd3602f5b2b34",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-answer.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-pose-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-answer-p2.png",
+      "size": 2971668,
+      "sha256": "aca93b3604407a2de827c02de1b5ba0b2bd5a9a9f4747cb0a763fd5c451d1bee",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p2.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-answer-p3.png",
+      "size": 2594344,
+      "sha256": "d961ea4730d3de796deb436d54fd47a96b3cae02eefe54ed2421e52324328385",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-answer-p3.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-answer-stilled.png",
+      "size": 2630019,
+      "sha256": "fcd3600294cb62816af4cf150d01756e667771d6e60d90222cb06d1727769c93",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-answer-stilled.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-answer-every-prayer.png",
+      "size": 2332635,
+      "sha256": "a110d0f23ae0bb27f84d0494aada38cd32a8f5654129a1be567399e061fe450b",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-answer-every-prayer.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-fx-sky-answer-veil.png",
+      "size": 2297528,
+      "sha256": "773c7b6de95755649d687a61bb818b3e591b9390637c004e81f43b0fe8241397",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/skill",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/skill/sky-answer-veil.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-solar-syracuse.png",
+      "size": 2382089,
+      "sha256": "56beb2d445b771581c355ca9ce4759aa502d09d8546352cecd7d509a69a3a447",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-syracuse.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-solar-incheon.png",
+      "size": 2457665,
+      "sha256": "5c329b7d3d9126a17966ee4f2b3b687340823159db00e487411c67018a490cd1",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-incheon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eqx-sky-solar-seoul.png",
+      "size": 2525750,
+      "sha256": "9b8fa4597234e82a1860e1b09125a2be89481a7f012ae6dcc9fdf4e1818fa490",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/shadows",
+      "outputs": [
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul-pose-0.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul-pose-1.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul-pose-2.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul-pose-3.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul-pose-4.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul-pose-5.webp",
+        "assets/femc/battle/art/shadows/eqx-sky-solar-seoul.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-duo-eclipse.png",
+      "size": 2083994,
+      "sha256": "cfc3b7bba3b65b0b0e6b852a04b45883e6cb4b96c184ab1f959fa9f12d4acf9e",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/theurgy",
+      "outputs": [
+        "assets/femc/equinox/art/theurgy/duo-eclipse.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-duo-corona.png",
+      "size": 1695140,
+      "sha256": "9e7939889004690bd333e32ec6a74541946948ba6d1837c85b52cd4b5d6a6d64",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/theurgy",
+      "outputs": [
+        "assets/femc/equinox/art/theurgy/duo-corona.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-duo-eclipse-moon.png",
+      "size": 1082855,
+      "sha256": "d18f61836b0a01ac560a1459b52a5d1e0a0c458f3c9e89682cc1a6565247b495",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/theurgy",
+      "outputs": [
+        "assets/femc/equinox/art/theurgy/duo-eclipse-moon.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-duo-hand-solar-awakened.png",
+      "size": 463072,
+      "sha256": "31270fc3e64519f649896f635cd47e94b7236ebe468c842299d520a2e74c2ae1",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/theurgy",
+      "outputs": [
+        "assets/femc/equinox/art/theurgy/duo-hand-solar-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-duo-hand-haechan-awakened.png",
+      "size": 834726,
+      "sha256": "6ea41f01dda83887bdca6245dfe89bc673cf2ebaf8f1ee3d88c62aee727780bf",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/theurgy",
+      "outputs": [
+        "assets/femc/equinox/art/theurgy/duo-hand-haechan-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-six-emblem.png",
+      "size": 549925,
+      "sha256": "88a6042588ffbafea86397a08bebb4e0e30f3d77529309a3b239e1c587cee772",
+      "status": "cut",
+      "destination": "assets/femc/equinox/battle/art/revamp/six",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/six/emblem.webp"
+      ],
+      "placement": "cut; no screen draws the Six Strands emblem yet (revamp index six.emblem)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-status-stilled.png",
+      "size": 1100011,
+      "sha256": "f8a32161978d6b4570f76aaa5937789df8d58d42bdeefddb4be7e048c37ebeff",
+      "status": "wired",
+      "destination": "assets/femc/battle/art/icons",
+      "outputs": [
+        "assets/femc/battle/art/icons/stilled.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-persona-dalnim-umbra.png",
+      "size": 2532556,
+      "sha256": "cf8b96ba2202d63a6525b905f4c358c719aa14c18e2d15dd9222fdd845aa88ee",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/personas",
+      "outputs": [
+        "assets/femc/equinox/art/personas/dalnim-umbra.webp",
+        "assets/femc/equinox/art/personas/dalnim-umbra-concept.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-haechan-awakened-posesheet.png",
+      "size": 2090892,
+      "sha256": "48482c50d4532f0fe907c5ede81c28fd9bf9262fcefb6e83b0a48b2077072845",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/haechan-awakened-pose-0.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose-1.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose-2.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose-3.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose-4.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-haechan-awakened-posesheet-2.png",
+      "size": 2210313,
+      "sha256": "36b09f01882fc3af1759741fe297a8e7e6cd36924b92f912ca17c45bcc1e7870",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/poses",
+      "outputs": [
+        "assets/femc/equinox/art/poses/haechan-awakened-pose2-0.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose2-1.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose2-2.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose2-3.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose2-4.webp",
+        "assets/femc/equinox/art/poses/haechan-awakened-pose2-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-big-haechan-awakened-idle.png",
+      "size": 2066734,
+      "sha256": "d1ee3275728a8cc6908fd1a8981d9ecc6948a7f1943532a03b42a46d12e40821",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/idle-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/idle-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/idle-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/idle-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/idle-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/idle-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-big-haechan-awakened-attack.png",
+      "size": 2131327,
+      "sha256": "f382127d0c666aae82167dedacf525e64c45ea48b4fd9c7cc10adf6e6211de30",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/attack-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/attack-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/attack-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/attack-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/attack-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/attack-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-big-haechan-awakened-persona.png",
+      "size": 2097349,
+      "sha256": "65198622341ea3ca1bc5ec982374eeb07a619ca6cfa3453d4f24791f9a156cb0",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/persona-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/persona-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/persona-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/persona-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/persona-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/persona-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-big-haechan-awakened-commands.png",
+      "size": 2125464,
+      "sha256": "f26ba823c951891f669847c4348242958909bce092ee7a3834ebb1b181918e22",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/commands-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/commands-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/commands-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/commands-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/commands-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/commands-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-big-haechan-awakened-hurt.png",
+      "size": 2040977,
+      "sha256": "842e7a9bafcd6e0b71e9e0ab1868ceef3341ebd8e89085403d1005ae18f13288",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/hurt-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/hurt-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/hurt-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/hurt-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/hurt-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/hurt-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-big-haechan-awakened-moves.png",
+      "size": 2000975,
+      "sha256": "fbe5584b00f2e3979fe39c20976fbce0c0c80ed366e326ec25251a020ec333b0",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/moves-0.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/moves-1.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/moves-2.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/moves-3.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/moves-4.webp",
+        "assets/femc/equinox/battle/art/revamp/fighters/haechan-awakened/moves-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-bui-head-haechan-awakened.png",
+      "size": 1790436,
+      "sha256": "9e93a20a1629568b3f95b9ae1e5bfabf851d3983f323c36a93328ba8685a6aad",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/heads",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/heads/haechan-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-haechan-awakened-char.png",
+      "size": 1988414,
+      "sha256": "077a8d50f6f5dfe7c99ce999f77dc1aa7c1f20596b2d414bce617c0a879aa96b",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/haechan-awakened-char.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-theurgy-haechan-awakened-persona.png",
+      "size": 2934358,
+      "sha256": "2d24787aa4de1e3746f4a5f55bca7ee87741ce15d541ec0092421b4fdd90e723",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/theurgy",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/theurgy/haechan-awakened-persona.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-finish-cut-haechan-awakened.png",
+      "size": 2239772,
+      "sha256": "76c79be06f629930aae12cd1a7713c36acc4259be8771f754dee48ed48423d05",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/finish",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/finish/haechan-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-haechan-awakened-onemore.png",
+      "size": 1948219,
+      "sha256": "00cb14dc67ce8a46efa3892daf550c29419d2255978c73adf3b671726951f84a",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/onemore",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/onemore/haechan-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-haechan-awakened-entrance.png",
+      "size": 2267639,
+      "sha256": "d6818a775798e401b277df76eb19dafdd456301e395575df47b96cb0e4277a3f",
+      "status": "wired",
+      "destination": "assets/femc/equinox/battle/art/revamp/entrance",
+      "outputs": [
+        "assets/femc/equinox/battle/art/revamp/entrance/haechan-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-partycard-haechan-awakened.png",
+      "size": 1651134,
+      "sha256": "bbbea3cab44aad9aadc0e39e88d2d8748951e84f0e1111ad6e210a8ca90f5cdd",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/partycard",
+      "outputs": [
+        "assets/femc/equinox/art/partycard/haechan-awakened.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-walk-haechan-awakened.png",
+      "size": 1941837,
+      "sha256": "8111640e33fb47149ba473d81219b1d7345e62b25690df0fe55a17c3805a73c7",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-walk-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-walk-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-walk-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-walk-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-walk-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-walk-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-idle-haechan-awakened.png",
+      "size": 1866713,
+      "sha256": "a098dae0968eea786537645d4d8b53703b2ddf22e308151140b317d4466d08e9",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-idle-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-idle-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-idle-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-idle-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-idle-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-idle-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-jump-haechan-awakened.png",
+      "size": 2013203,
+      "sha256": "1252fce4bd7fdc6c78e8f21340f23c50286bc456d510efbed6f0fa0ca41108db",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-jump-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-jump-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-jump-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-jump-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-jump-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-jump-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-run-haechan-awakened.png",
+      "size": 2058063,
+      "sha256": "17975982d2ccc631fd549f8c1e4306bce8e85b2680ab9eb4ed722076c9d4915e",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-run-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-run-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-run-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-run-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-run-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-run-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-ladder-haechan-awakened.png",
+      "size": 1782773,
+      "sha256": "04b5af2647ae912a9db0fd77fe377fc9783f53c34695ceef0ad7166236462576",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-climb-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-climb-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-climb-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-climb-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-climb-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-climb-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-stairs-haechan-awakened.png",
+      "size": 1299399,
+      "sha256": "6f0550ae21bd85d2f064caf7d6eb32ebc369a25cffacc664da212f496ff6a442",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-stairs-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-stairs-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-stairs-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-stairs-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-stairs-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-stairs-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-drop-haechan-awakened.png",
+      "size": 1991313,
+      "sha256": "1c7aa751042480a99255e780bb1ade62339e42d4a4d132cf06f0192087e5e935",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-drop-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-drop-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-drop-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-drop-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-drop-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-drop-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-sneak-haechan-awakened.png",
+      "size": 1898374,
+      "sha256": "8f206f168d553d31edcf9445eeb68214bb1d6e754668fc2f328d430484bd918c",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-sneak-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-sneak-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-sneak-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-sneak-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-sneak-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-sneak-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-hurt-haechan-awakened.png",
+      "size": 1964585,
+      "sha256": "e986901fe63bc1a132c5c5dca0f6086a9358363d69f9c52d618d5b4450a39490",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-hurt-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hurt-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hurt-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hurt-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hurt-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hurt-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-scared-haechan-awakened.png",
+      "size": 1939023,
+      "sha256": "6ac81b1e1e4b8ed9f72ddd23b2e2ef8760db1aa15fae20f8bf719767532c3f45",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-scared-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-scared-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-scared-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-scared-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-scared-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-scared-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-act-haechan-awakened.png",
+      "size": 1949927,
+      "sha256": "ce7b890df443a0f461409d07316fdf2c9f67b0eadac1342eb5a720dc97d86ecc",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-act-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-act-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-act-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-act-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-act-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-act-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-turn-haechan-awakened.png",
+      "size": 1852920,
+      "sha256": "e9886e43cb82b2ac51c6ff39ef2354d4bd5f9ef95b310d4f48b7fca98c87897a",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-turn-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-turn-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-turn-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-turn-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-turn-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-turn-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-startle-haechan-awakened.png",
+      "size": 1987694,
+      "sha256": "a33be58adda6944c5272ffb44ac4ef015011518247efe78ab68ccfb8cec3f351",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-startle-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-startle-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-startle-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-startle-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-startle-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-startle-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-phone-haechan-awakened.png",
+      "size": 1822568,
+      "sha256": "cf328be2c9462999341ceeb7fae68d28f23b79f6827d6a3c8b5866b26669bef7",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-phone-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-phone-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-phone-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-phone-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-phone-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-phone-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-hide-haechan-awakened.png",
+      "size": 1828440,
+      "sha256": "816a0ed80643d5a050b5cc672724c2eaea1517f5f807f67c7f3b9ef10be642be",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/haechan-awakened-hide-0.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hide-1.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hide-2.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hide-3.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hide-4.webp",
+        "assets/femc/equinox/art/walk/haechan-awakened-hide-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 249,
+      "source": "Femc Mode Images/Equinox/eq-settings-solar.png",
+      "size": 1808635,
+      "sha256": "6c2d7b5245aa816f53d7e9a6c38bb9c478edfa1d70e8dd4be892f50907971e4c",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/walk",
+      "outputs": [
+        "assets/femc/equinox/art/walk/solar-settings-0.webp",
+        "assets/femc/equinox/art/walk/solar-settings-1.webp",
+        "assets/femc/equinox/art/walk/solar-settings-2.webp",
+        "assets/femc/equinox/art/walk/solar-settings-3.webp",
+        "assets/femc/equinox/art/walk/solar-settings-4.webp",
+        "assets/femc/equinox/art/walk/solar-settings-5.webp"
+      ],
+      "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
     }
   ],
   "batch1Validation": {
