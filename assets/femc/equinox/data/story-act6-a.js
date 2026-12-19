@@ -56,7 +56,7 @@
      SUMMON ids (scene.js { summon } needs art entries in config.js `art`): samseung-halmang, ame-no-uzume, benzaiten,
           gameunjang-agi, bari-returned, haenim-ascendant
      BATTLE eqx-s6-first-climb (kind 'story': three Granted, Lv 56) and op eqx-s6-0314 (The Encore, Lv 60, second form)
-     MINIGAME the booth game with Kat's chart for the six's dance (opts.song 'eqx-six' is a placeholder id)
+     MINIGAME the booth game with Kat's chart for the six's dance (opts.song 'antifragile', Kat Dec 18; chart empty until she records it)
      ENGINE { end: null } (the handoff), "The Still Hour" as a time label, year-aware dates
      SPEAKERS without portraits (cast names only): hata, nozomi, kanda, mutatsu, barman (kubo, ishida, bunkichi, mitsuko exist)
      MUSIC moods used are existing ones; the battle theme's debut on 3/14 is wired (Dec 18: mood 'core', battles 'eqx-core'; the final op plays 'eqx-sky')
@@ -1226,8 +1226,8 @@
     N("The song came round. And Solar's body, which had never been taught it, knew where to go."),
     { choose: [
       { t: "(Dance.)", then: [
-        // NEEDS: MINIGAME the booth game (minigames/sing.js) with Kat's own chart for the six's dance; song id below is a placeholder for Kat's pick.
-        { minigame: 'sing', flags: 'eqx-s6-mg-dance', opts: { song: 'eqx-six', difficulty: 'normal', bg: 'eqx-well-shaft' } },
+        // the booth game (minigames/sing.js) with Kat's own chart: ANTIFRAGILE (Kat, Dec 18); charts/antifragile.js waits for her Hard take.
+        { minigame: 'sing', flags: 'eqx-s6-mg-dance', opts: { song: 'antifragile', difficulty: 'normal', bg: 'eqx-well-shaft' } },
         { ifFlag: 'eqx-s6-mg-dance-won', then: [
           N("She didn't miss one. None of them did. Six bodies, six marks, and every arm that had ever gone up when the rest went down went where it belonged, for the first time, as if the eight counts had only ever been wrong because they'd been one short.")
         ], else: [

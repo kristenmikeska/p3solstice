@@ -120,6 +120,7 @@ window.FemcSing = (() => {
       // who sings when: [{ t, who: 'solar' | 'haechan' | 'both' }] (Kat marks it while recording: 1 / 2 / 3)
       const sing = ((REC ? (D0 || {}).singers : o.singers) || C.singers || [{ t: 0, who: C.singer || 'solar' }]).map(x => ({ t: x.t, who: x.who, pass: -1 }));
       const src = REC ? recBase : (o.chart && o.chart[level]) || C.charts[level] || C.charts.normal;
+      if (!REC && !(src && src.length)) { done({ quit: true, error: 'no chart' }); return; } // a song still waiting for Kat's take (Dec 19)
       const O = opts(), host = o.host || document.body, ART = id => `${base()}assets/femc/game/art/minigames/sing/${id}.webp`;
       const FACE = (w, f) => `${base()}assets/femc/portraits/${w}-runners/${f}.webp`;
       const BEAT = 60 / C.bpm, PRE = BEAT * 4, FROM = Math.max(0, +o.from || 0); // a bar of count-in before the song
