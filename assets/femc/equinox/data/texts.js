@@ -463,6 +463,17 @@
         { t: 'proud of you', link: 'junpei', notes: 2, then: [{ from: 'junpei', t: 'stop. ok keep going' }] },
         { t: 'i want the dollar', link: 'junpei', notes: 1, then: [{ from: 'junpei', t: "it's in the book. under 'debts (emotional)'" }] }
       ] },
+      // Dec 19 2026 (trip audit): the beach (data/trips/beach.js, Thu 7/22) is planned the Saturday before, not sprung on the day.
+      { id: 'eq-0717-dorm', thread: 'dorm', date: '7/17', slot: 'evening', msgs: [
+        { from: 'junpei', t: 'BEACH. thursday. the real one down the coast, not port island' },
+        { from: 'hanni', t: 'the noon train?? i have a new swimsuit and nowhere to put it' },
+        { from: 'akihiko', t: "I'll run there." },
+        { from: 'yukari', t: "it's two hours on the train, akihiko-senpai" },
+        { from: 'akihiko', t: 'I know.' }
+      ], reply: [
+        { t: "i'm in", then: [{ from: 'junpei', t: 'SOL IS IN. thursday. bring a towel' }] },
+        { t: '(Thumbs up.)', then: [{ from: 'hyein', t: "she means yes. i've learned the thumb" }] }
+      ] },
       { id: 'eq-0719-jungwon', thread: 'jungwon', date: '7/19', events: ['eqx-two-lives'], msgs: [
         { from: 'jungwon', t: 'Jay asked which school I go to. I said both.' },
         { from: 'jungwon', t: "He said 'same'. Niki laughed for a full minute. Sunghoon didn't, then did." }
@@ -531,6 +542,25 @@
         { t: 'me too', link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: "Don't tell him I said that." }] },
         { t: "he'd find something to fix", link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: 'The vending machines. He would write to the vending machines.' }] }
       ] },
+      // Dec 19 2026 (trip audit): lake camp (data/trips/camp.js, 8/18-8/19) is booked a week ahead; Hanni's rota covers the tents.
+      { id: 'eq-0810-rota', thread: 'rota', date: '8/10', msgs: [
+        { from: 'mitsuru', t: 'I have booked pitches at a lake in the mountains for the 18th. One night. The first bus is at seven.' },
+        { from: 'hanni', t: 'CAMP. ok tent rota. two to a tent. nobody sleeps alone. not a joke' },
+        { from: 'junpei', t: 'not with akihiko-senpai. he does push-ups at 5am' },
+        { from: 'akihiko', t: 'Six.' }
+      ], reply: [
+        { t: 'put me down', then: [{ from: 'hanni', t: "ur down. ur in my tent. hyein's in my tent. it's a big tent" }] },
+        { t: '(Leave it on read.)', silent: true }
+      ] },
+      // Dec 19 2026 (trip audit): the stalls on the last day of Obon (data/trips/lanterns.js, 8/16 afternoon); home before dark.
+      { id: 'eq-0813-dorm', thread: 'dorm', date: '8/13', slot: 'after', msgs: [
+        { from: 'ken', t: 'There are stalls along the river on Monday afternoon, for the last day of Obon. Is anyone going?' },
+        { from: 'junpei', t: 'takoyaki. say no more' },
+        { from: 'yukari', t: "afternoon only. we're home before dark. all of us" }
+      ], reply: [
+        { t: "i'll come", then: [{ from: 'ken', t: "Good. I'll make a list of the stalls." }] },
+        { t: '(Leave it on read.)', silent: true }
+      ] },
       { id: 'eq-0813-yunjin', thread: 'yunjin', date: '8/13', events: ['eqx-incheon'], msgs: [
         { from: 'yunjin', t: 'there was no house. i looked' },
         { from: 'yunjin', t: "there's a car park where the gate should be. i stood in it like an idiot" }
@@ -544,6 +574,17 @@
       ], reply: [
         { t: 'send me one', link: 'minji', notes: 2, then: [{ from: 'minji', t: "no. you'll look at yourself. look at the fireworks" }] },
         { t: "you're allowed to point it at me", link: 'minji', notes: 3, then: [{ from: 'minji', t: "i know. that's new" }] }
+      ] },
+      // Dec 19 2026 (trip audit): the river fireworks (data/trips/lanterns.js `fireworks`, Sun 8/22). Rio & Saori's rank 5 (after 7/29) has
+      // them cancelled in the paper; this brings them back, smaller and upriver, so the two agree whichever Solar saw first.
+      { id: 'eq-0819-dorm', thread: 'dorm', date: '8/19', slot: 'evening', msgs: [
+        { from: 'yukari', t: "the river fireworks are back on. sunday. they moved them upriver" },
+        { from: 'junpei', t: 'i thought they got cancelled' },
+        { from: 'yukari', t: 'they did. then the shopping street complained for three weeks. there are posters on every pole' },
+        { from: 'fuuka', t: "Paper boats at dusk, fireworks at nine. I'll find us a spot." }
+      ], reply: [
+        { t: 'save me a spot', then: [{ from: 'fuuka', t: 'One spot, saved.' }] },
+        { t: '(Leave it on read.)', silent: true }
       ] },
       { id: 'eq-0820-rota', thread: 'rota', date: '8/20', msgs: [
         { from: 'hanni', t: 'rota for the rest of summer is up' },
@@ -713,6 +754,16 @@
         { t: "she'd be so annoyed. she'd love it", link: 'parents-hoax', notes: 3, then: [{ from: 'kim-dad', t: 'Yes. Both.' }] }
       ] },
       // Glitch 3: Solji's number asks her to supper. Solji is gone.
+      // Dec 19 2026 (trip audit): the sports festival (data/trips/sports.js, Mon 10/11) is still on; Hyein's banner is the trip's red sun.
+      { id: 'eq-1005-dorm', thread: 'dorm', date: '10/5', slot: 'evening', msgs: [
+        { from: 'yukari', t: "sports festival's still on. monday. the school says it's good for morale" },
+        { from: 'junpei', t: 'whose morale' },
+        { from: 'hyein', t: "i'm painting 3-F's banner. it's a sun. that's all i'm saying" },
+        { from: 'hanni', t: 'put a bird on it' }
+      ], reply: [
+        { t: "i'll run the relay", then: [{ from: 'yukari', t: 'good. aigis wants to anchor. somebody tell her she can\'t lap them' }] },
+        { t: '(Leave it on read.)', silent: true }
+      ] },
       { id: 'eq-1008-lees', thread: 'lees', date: '10/8', slot: 'evening', events: ['eqx-shoes'], msgs: [
         { from: 'solji-runners', t: "come for supper, sweetheart. i'm making the soup. there's plenty", glitch: true },
         { from: 'jaehyun', t: "Mom's phone is in my desk drawer." },
@@ -771,6 +822,15 @@
       ], reply: [
         { t: 'i was not', then: [{ from: 'yunjin', t: 'she was. i was next to her. so was i' }] },
         { t: 'you were all so good', then: [{ from: 'chaewon', t: 'six of us. counting you. always counting you' }] }
+      ] },
+      // Dec 19 2026 (trip audit): the school trip (data/trips/school.js, 11/4-11/6): the room lists go up the Monday before.
+      { id: 'eq-1101-sisters', thread: 'sisters', date: '11/1', slot: 'after', msgs: [
+        { from: 'hanni', t: 'kyoto room lists are up on the board' },
+        { from: 'hanni', t: "we're together. i asked. ok i begged" },
+        { from: 'hyein', t: "minji, yukari, fuuka and aigis too. and yunjin says she's sneaking in from 3-B. the teacher is brave" }
+      ], reply: [
+        { t: "good. i didn't want to sleep anywhere without you two", then: [{ from: 'hanni', t: "we know. that's why i begged" }] },
+        { t: '(Leave it on read.)', silent: true }
       ] },
       { id: 'eq-1107-yunjin', thread: 'yunjin', date: '11/7', events: ['eqx-low-tide'], msgs: [
         { from: 'yunjin', t: 'i said no to it. out loud' },
@@ -901,6 +961,18 @@
         { t: 'send a photo', link: 'ken-koromaru', notes: 2, then: [{ from: 'ken', t: "He woke up. He's guarding them now. I'm not allowed near." }] },
         { t: 'merry christmas, ken', link: 'ken-koromaru', notes: 2, then: [{ from: 'ken', t: 'Merry Christmas. Koromaru says it too. He licked the phone.' }] }
       ] },
+      // Dec 19 2026 (trip audit): the hot-spring inn (data/trips/onsen.js, 1/4-1/6), booked a week ahead; Mitsuru's rule from 12/21
+      // (nobody goes anywhere in fewer than six) holds because everyone goes together.
+      { id: 'eq-1227-dorm', thread: 'dorm', date: '12/27', slot: 'evening', msgs: [
+        { from: 'mitsuru', t: 'I have taken rooms at an inn in the mountains from the fourth to the sixth. There is room for everyone. The guesthouse too.' },
+        { from: 'mitsuru', t: 'All of us together, so my rule holds.' },
+        { from: 'junpei', t: 'HOT SPRING' },
+        { from: 'yukari', t: 'is this an order, senpai' },
+        { from: 'mitsuru', t: 'It is a suggestion I have already paid for.' }
+      ], reply: [
+        { t: "i'll pack", then: [{ from: 'akihiko', t: "Good. I hear there's a table tennis room." }] },
+        { t: '(Leave it on read.)', silent: true }
+      ] },
       { id: 'eq-1228-kims', thread: 'kims', date: '12/28', msgs: [
         { from: 'kim-dad', t: "I have learned the Japanese for 'mother-in-law'. To complain to Mr. Lee." },
         { from: 'kim-mom', t: 'I am not his mother-in-law.' },
@@ -940,6 +1012,16 @@
       ], reply: [
         { t: 'coming. three pairs of socks', link: 'parents-hoax', notes: 3, then: [{ from: 'kim-mom', t: 'Four. Mrs. Lee from Incheon has cold feet and won\'t say.' }] },
         { t: "i'm asleep", link: 'parents-hoax', notes: 1, then: [{ from: 'kim-mom', t: 'You are typing.' }] }
+      ] },
+      // Dec 19 2026 (trip audit): the ski weekend (data/trips/ski.js, Sun 1/9-Mon 1/10), announced the day after the inn.
+      { id: 'eq-0107-dorm', thread: 'dorm', date: '1/7', slot: 'evening', msgs: [
+        { from: 'mitsuru', t: 'The Kirijo lodge is open for the long weekend. The bus leaves Sunday at six.' },
+        { from: 'junpei', t: 'we JUST got back' },
+        { from: 'akihiko', t: 'Snow.' },
+        { from: 'junpei', t: "that's not a sentence senpai" }
+      ], reply: [
+        { t: "i'll find my gloves", then: [{ from: 'mitsuru', t: 'There are spares at the lodge. Bring your own anyway.' }] },
+        { t: '(Leave it on read.)', silent: true }
       ] },
       { id: 'eq-0109-home-r', thread: 'home-r', date: '1/9', slot: 'late', events: ['eqx-new-year'], msgs: [RD('home-r', 'Read · 1:00 AM')], reply: [
         { t: 'happy new year. three of you tied your fortunes to one branch. you laughed' },

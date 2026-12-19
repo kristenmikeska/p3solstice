@@ -47,11 +47,11 @@
       ...L('junpei', 'Junpei', 'junpei', dead('junpei'), [
         { id: 'vm-jp-1', d: '4/16', slot: 'evening', at: '22:10', t: "Yo! Emergency. Not a real one. Do we have ramen? Asking for me. ...And Koromaru. Mostly me." },
         { id: 'vm-jp-2', d: '7/28', slot: 'after', at: '16:30', rank: 3, t: "Sol. Sol. It's Junpei. The stand by the beach has the blue shaved ice, the one that turns your tongue. I'm buying you one. It's melting. ...It's melted. Never mind." },
-        { id: 'vm-jp-3', d: '1/9', slot: 'evening', at: '21:45', until: '2/17', rank: 5, t: "Hey, it's me. I'm not calling about anything. The dorm's just really quiet tonight. Too quiet. Okay, that's a movie line. ...Call me back, okay?" }
+        { id: 'vm-jp-3', d: '1/11', slot: 'evening', at: '21:45', until: '2/17', rank: 5, t: "Hey, it's me. I'm not calling about anything. The dorm's just really quiet tonight. Too quiet. Okay, that's a movie line. ...Call me back, okay?" } // Dec 19 2026 (trip audit) (moved off 1/9: that night they're both at the ski lodge)
       ]),
       ...L('akihiko', 'Akihiko', 'akihiko', {}, [
         { id: 'vm-ak-1', d: '4/24', slot: 'early', at: '06:12', t: "It's Akihiko. I'm at the bridge. You said you might run today. ...You didn't say that. I'm going without you." },
-        { id: 'vm-ak-2', d: '8/18', slot: 'early', at: '06:05', rank: 3, t: "Akihiko. You weren't at breakfast yesterday either. Eat something. That's not a suggestion." },
+        { id: 'vm-ak-2', d: '8/17', slot: 'early', at: '06:05', rank: 3, t: "Akihiko. You weren't at breakfast yesterday either. Eat something. That's not a suggestion." }, // Dec 19 2026 (trip audit) (moved off 8/18: that morning they board the camp bus together)
         { id: 'vm-ak-3', d: '11/16', slot: 'evening', at: '22:20', romance: true, t: "It's me. I don't, uh. I don't really leave these. I wanted to say good night and it felt stupid to text it. ...Good night." }
       ]),
       ...L('mitsuru', 'Mitsuru', 'mitsuru', {}, [

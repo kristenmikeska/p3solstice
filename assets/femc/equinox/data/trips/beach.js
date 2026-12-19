@@ -1,13 +1,13 @@
 /* Persona 3: Equinox · the beach (demo 103, mockups/equinox-ideas/trip-beach.html, ported Dec 2 2026; the engine is
-   equinox/trips.js, whose header documents the data shape). Date (lead, Dec 2): Fri 7/30, a day trip down the coast, farther
+   equinox/trips.js, whose header documents the data shape). Date (Kat's trip pacing, Dec 19: late July; moved to Thu 7/22, the first full day of the summer break, so it sits before the 7/26 full moon and the week after it: 7/27's hunt, 7/31's wake): a day trip down the coast, farther
    than Port Island (Port Island's beach was Golden Week; Chaewon's birthday is there 8/1); afternoon and evening, home before
    the late night. Who comes: the dorm and the friends Solar has met, each if around (trips.js `around`), Haechan with them.
-   Declinable: the morning's invitation has "(Stay home this time.)", which gives the day back (the calendar drops the trip).
-   The day:   7/30  early    depart (title card, the invitation)
+   Set up by texts.js eq-0717-dorm (Junpei's plan in the dorm chat, the Saturday before). Declinable: the morning's invitation has "(Stay home this time.)", which gives the day back (the calendar drops the trip).
+   The day:   7/22  early    depart (title card, the invitation)
                    after    arrive + plan (the planner: midday, afternoon) + volley + melon
                    evening  dusk (the last sparkler, the rare footprints, the night train home)
                    late     the plain bedtime (nothing of the trip)
-   Ported as the demo plays, with: the date and place words (7/30, "down the coast"), the morning slot now "Midday", pick
+   Ported as the demo plays, with: the date and place words (7/22, "down the coast"), the morning slot now "Midday", pick
    lists filtered by who came, the watermelon liar (Kat, Dec 2: seeded random from who came, weighted to Junpei; a fresh roll
    each playthrough, so the rare voice can come back in NG+ too), ♪ (planner picks +1, the volleyball partner +1 on a win, the
    honest shouter +1 on a split, the sparkler pick +2 and +1 more when dating them).
@@ -26,7 +26,7 @@
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
 
-  const PLAN = { title: 'The beach · <span>day plan</span>', sub: 'Summer break · 7/30', slots: [
+  const PLAN = { title: 'The beach · <span>day plan</span>', sub: 'Summer break · 7/22', slots: [
     { k: 'Midday', q: 'The sand’s already hot.', places: [
       { n: 'The water', s: 'swim out to the buoys', bg: 'eqx-trip-beach-morning', ic: 0, who: ['haechan', 'minji', 'akihiko', 'junpei'], lines: {
         haechan: 'He swims out past the buoys and dares her to follow. She does. He pretends to drown, badly, and she lets him.',
@@ -60,7 +60,7 @@
   function depart(T, done) {
     const F = T.F, s = T.st;
     T.setBg(F, 'eqx-trip-beach-morning', 'brightness(.8)');
-    T.card(F, { k: 'Equinox · 7/30 · summer break', t: 'The <span>beach</span>', p: 'Half the dorm, plus everyone they could fit on the train.', art: T.uiSrc('ui-card') }, () => { // Dec 13 2026 (review) (Fuuka, Aigis, Mitsuru, Ken and Shinjiro are not on the beach roster)
+    T.card(F, { k: 'Equinox · 7/22 · summer break', t: 'The <span>beach</span>', p: 'Half the dorm, plus everyone they could fit on the train.', art: T.uiSrc('ui-card') }, () => { // Dec 13 2026 (review) (Fuuka, Aigis, Mitsuru, Ken and Shinjiro are not on the beach roster)
       let stay = false;
       T.scene(F, [{ t: 'The group chat has been going since seven: the beach down the coast, whoever can get away, the noon train, bring a towel. Is Solar coming?' /* NEW */, // Dec 13 2026 (review) (not the whole dorm (see the roster))
         pick: [{ t: '(Grab a towel and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }], () => {
@@ -376,8 +376,8 @@
         const open = () => { if (T.cg(`eqx-trip-beach-${DUSK_CG[w]}`) === 'cg') return; if (T.sheet(w, 'melon')) sparkle(T, w); else T.F.appendChild(Object.assign(document.createElement('img'), { className: 'dyn stand', alt: '', src: T.face(w, 'happy') })); };
         return { t: T.name(w), fn: () => { s.picks.dusk = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); }, go: [open].concat(DUSK[w], [unsparkle, () => F.querySelectorAll('.stand').forEach(n => n.remove()), T.cgLine(null)]) };
       });
-      let L = [{ k: 'Dusk · 7/30', t: 'One sparkler left in the packet. No, two. That’s one each. (Solar holds them up.) Who wants the other one?', pick }, { stand: null }];
-      if (!pick.length) L = [{ k: 'Dusk · 7/30', t: 'One sparkler left in the packet. Solar lights it herself and writes her name on the dark until it goes out.' /* NEW */ }];
+      let L = [{ k: 'Dusk · 7/22', t: 'One sparkler left in the packet. No, two. That’s one each. (Solar holds them up.) Who wants the other one?', pick }, { stand: null }];
+      if (!pick.length) L = [{ k: 'Dusk · 7/22', t: 'One sparkler left in the packet. Solar lights it herself and writes her name on the dark until it goes out.' /* NEW */ }];
       if (T.eer) {
         const f = T.only(['fuuka'], ['yukari', 'mitsuru'])[0] || 'yukari';
         L = L.concat([() => { F.classList.add('eer'); T.setBg(F, 'eqx-trip-beach-prints'); prints(T); },
@@ -393,9 +393,9 @@
 
   D.beach = {
     id: 'beach', title: 'The beach', place: 'Down the coast', music: 'trip', bg: 'eqx-trip-beach-morning', rest: 'idle',
-    cal: { from: '7/30', to: '7/30', place: 'The beach', slots: ['early', 'after', 'evening', 'late'], note: 'A day at the beach down the coast.' },
+    cal: { from: '7/22', to: '7/22', place: 'The beach', slots: ['early', 'after', 'evening', 'late'], note: 'A day at the beach down the coast.' },
     /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['junpei', 'akihiko', 'yukari', 'koromaru', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
-    days: { '7/30': { early: 'depart', after: ['plan', 'volley', 'melon'], evening: 'dusk' } },
+    days: { '7/22': { early: 'depart', after: ['plan', 'volley', 'melon'], evening: 'dusk' } },
     parts: { depart: Object.assign(depart, { noBegin: true }), plan, volley, melon, dusk }
   };
 })();

@@ -2,7 +2,7 @@
    engine is equinox/trips.js, whose header documents the data shape). Trip id 'camp' (the art's name: eqx-trip-camp-*,
    trips/camp/).
    Dates (lead, Dec 2): Wed 8/18 to Thu 8/19, the summer break, between the fixed 8/17 early scene and the 8/20 night. Both
-   summer trips are kept (the beach is 8/3). Who comes: the dorm and the friends Solar has met, each if around (trips.js
+   summer trips are kept (the beach is 7/22). Who comes: the dorm and the friends Solar has met, each if around (trips.js
    `around`). Declinable: the invitation has "(Stay home this time.)", which gives the two days back.
    The day:   8/18  early    depart (title card, the invitation, the walk in to the lake)
                     after    plan (the planner: one afternoon slot: the lake, the woods, the campsite)
