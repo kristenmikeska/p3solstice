@@ -6,6 +6,8 @@
    draws on lantern night's art through the data's `art: 'lanterns'`). Dec 6: the sports festival (108, data/trips/sports.js,
    art batch 231; 10/11, Sports Day). Dec 7: the 108 bells (109, data/trips/bells.js, art batch 232; 12/31 late and 1/1 early only,
    through the cal's new `only`, so New Year's Eve's customs and New Year's Day stay as they were).
+   Dec 19: the Golden Week outing, the white wisteria garden (data/trips/garden.js + garden.css; 5/4 early and after only,
+   through `only`; the only change here was its four group CGs in DRAWN).
 
    Loads only on femc-equinox-game.html, after the data files and core.js, before game/ui.js (its first run() must see the
    trip days). No engine file changed:
@@ -116,7 +118,12 @@
     'bells-kotatsu': ['junpei', 'yukari', 'hanni', 'hyein'],
     'bells-bell': ['mitsuru', 'aigis', 'jungwon', 'haechan'],
     'bells-fortune': ['hanni', 'junpei', 'aigis'],
-    'bells-dawn-friends': ['yukari', 'akihiko', 'hanni', 'hyein', 'yunjin'] };
+    'bells-dawn-friends': ['yukari', 'akihiko', 'hanni', 'hyein', 'yunjin'],
+    // (Dec 19: the Golden Week outing, read from the art)
+    'garden-photo': ['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'],
+    'garden-photo-red': ['haechan', 'jihoon', 'hanni', 'hyein'],
+    'garden-picnic': ['fuuka', 'junpei', 'yukari', 'aigis', 'haechan'],
+    'garden-tunnel-friends': ['hanni', 'yunjin'] };
 
   /* ── State ── */
   function all() {

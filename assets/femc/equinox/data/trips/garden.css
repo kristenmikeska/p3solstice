@@ -1,0 +1,159 @@
+/* Persona 3: Equinox · the Golden Week outing, the white wisteria garden (5/4, .eqt.t-garden): data/trips/garden.js
+   (Dec 19 2026). Its own file so trips.css stays untouched; loaded after trips.css on femc-equinox-game.html. The shared
+   pieces (CGs, sheets, the art title card, planner badges) copy the 108 bells' block; then the rowboat (.gro), the petal
+   catch (.gpc) and the self-timer (.gst). Palette: blood red, oxblood, near-black, bone and warm ash only. Sizes in
+   cqw / cqh of the trip frame; --u (set by garden.js) is Solar's height in the rowboat. */
+.eqt.t-garden .cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.eqt.t-garden .cgl.on { opacity: 1; }
+.eqt.t-garden .walkers { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.eqt.t-garden .act, .eqt.t-garden .prp { position: absolute; z-index: 11; width: 0; height: 0; pointer-events: none; }
+.eqt.t-garden .act img, .eqt.t-garden .prp img { position: absolute; max-width: none; }
+.eqt.t-garden .act img { filter: brightness(.92) sepia(.08); }
+.eqt.t-garden .act.l, .eqt.t-garden .prp.l { transform: scaleX(-1); }
+.eqt.t-garden .walkers .act::after, .eqt.t-garden .gpc .act::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; top: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .45); filter: blur(.6cqh); }
+.eqt.t-garden .tcard.art { background-size: cover; background-position: center; place-content: center start; text-align: left; padding: 0 0 0 7cqw; }
+.eqt.t-garden .tcard.art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 3, 4, .72), rgba(10, 3, 4, .2) 62%, transparent); }
+.eqt.t-garden .tcard.art p { margin: 0; max-width: 46cqw; }
+.eqt.t-garden .tcard.art .bar { margin: 1.6cqh 0 0; }
+.eqt.t-garden .plan .pl .ic { position: absolute; left: .8cqw; top: .8cqh; width: 7cqh; height: 7cqh; background: center / contain no-repeat; filter: drop-shadow(0 .3cqh .6cqh #000); }
+
+/* shared by the two games: the practice note, the little judge words */
+.eqt.t-garden .rhint { position: absolute; z-index: 6; left: 2.4cqw; top: 13cqh; max-width: 42cqw; margin: 0; padding: 1.2cqh 1.6cqw 1.1cqh; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .84); font: 500 2.1cqh/1.35 var(--body); color: #e4d6d0; pointer-events: none; }
+.eqt.t-garden .rhint b { display: block; margin-bottom: .6cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--red2); }
+.eqt.t-garden .rhint small { display: block; margin-top: .6cqh; font-size: 1.7cqh; color: var(--ash); }
+
+/* ── the rowboat ── */
+.eqt.t-garden.rowing .bgl { transform: translateX(calc(var(--row, 0) * 1cqw)) scale(1.06); transition: opacity .8s, transform .7s linear; }
+.eqt.t-garden .gro { position: absolute; inset: 0; z-index: 15; touch-action: none; cursor: pointer; }
+.eqt.t-garden .gro .wat { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; pointer-events: none; background: linear-gradient(rgba(10, 3, 4, 0), rgba(10, 3, 4, .5) 26%, rgba(18, 4, 6, .78)); }
+.eqt.t-garden .gro .wat2 { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; pointer-events: none;
+  background: repeating-linear-gradient(176deg, rgba(246, 239, 233, .07) 0 .3cqh, transparent .3cqh 2.6cqh), linear-gradient(rgba(10, 3, 4, 0), rgba(10, 3, 4, .74) 20%, rgba(10, 3, 4, .92));
+  background-size: 34cqh 100%, auto; animation: eqg-water 9s linear infinite; }
+.eqt.t-garden .gro .arch { position: absolute; z-index: 4; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: linear-gradient(90deg, rgba(10, 3, 4, .1), rgba(10, 3, 4, .86) 30%, rgba(10, 3, 4, .86) 70%, rgba(10, 3, 4, .1)); }
+.eqt.t-garden .gro.under .arch { opacity: 1; }
+.eqt.t-garden .gro .rig { position: absolute; z-index: 2; inset: 0; pointer-events: none; transform-origin: 44% 72%; }
+.eqt.t-garden .gro .rig.rock { animation: eqg-rock .7s ease-in-out; }
+.eqt.t-garden .gro .rower { z-index: 1; }
+.eqt.t-garden .gro .hull { z-index: 2; }
+.eqt.t-garden .gro .hull img { filter: brightness(.9) drop-shadow(0 .6cqh .8cqh rgba(5, 1, 2, .55)); }
+.eqt.t-garden .gro .noar { z-index: 3; transition: transform .16s ease-out; }
+.eqt.t-garden .gro .noar img { filter: brightness(.86); }
+.eqt.t-garden .gro .drow { position: absolute; z-index: 1; width: calc(var(--u) * .3); border-radius: 40% 40% 12% 12%; transform: translate(-50%, -100%); background: var(--deep); border: .3cqh solid var(--bone); }
+.eqt.t-garden .gro .dhull { position: absolute; z-index: 2; transform: translate(-50%, -100%); background: var(--clot); border: .3cqh solid var(--crim); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.eqt.t-garden .gro .pal { position: absolute; z-index: 1; width: calc(var(--u) * .3); height: calc(var(--u) * .3); margin-left: calc(var(--u) * -.15); }
+.eqt.t-garden .gro .pal i { display: block; width: 100%; height: 100%; border-radius: 50%; border: .3cqh solid var(--crim); background: 50% 16% / 165% no-repeat var(--deep); box-shadow: 0 .4cqh 1cqh rgba(5, 1, 2, .6); }
+.eqt.t-garden .gro .pal span { position: absolute; left: 50%; bottom: 108%; width: max-content; max-width: 34cqw; padding: .7cqh 1.1cqw .6cqh; transform: translateX(-50%); background: var(--bone); color: var(--ink); font: italic 800 2cqh/1.15 var(--loud); letter-spacing: .04em; opacity: 0; }
+.eqt.t-garden .gro .pal span:empty { display: none; }
+.eqt.t-garden .gro .pal span.on { animation: eqg-say 2.4s ease-out both; }
+.eqt.t-garden .gro .spl { position: absolute; z-index: 3; width: calc(var(--u) * .16); height: calc(var(--u) * .06); margin: calc(var(--u) * -.03) 0 0 calc(var(--u) * -.08); border: .25cqh solid var(--bone); border-radius: 50%; opacity: 0; animation: eqg-splash .6s ease-out; }
+.eqt.t-garden .gro .spl.l { border-color: rgba(246, 239, 233, .6); }
+.eqt.t-garden .gro .jd { position: absolute; z-index: 7; left: 44%; top: 24%; transform: translateX(-50%); font: italic 900 5cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--bone); text-shadow: .08em .08em 0 var(--clot); pointer-events: none; animation: eqg-pop .7s ease-out both; }
+.eqt.t-garden .gro .jd.p { color: var(--red2); text-shadow: .08em .08em 0 var(--ink); }
+.eqt.t-garden .gro .jd.m { color: var(--ash); font-size: 3.6cqh; }
+/* the small map: the pond, the island, the bridge, the boat's marker */
+.eqt.t-garden .gro .rmap { position: absolute; z-index: 6; right: 2.4cqw; top: 13cqh; width: 32cqh; aspect-ratio: 200 / 110; background: rgba(10, 3, 4, .84); border: .2cqh solid var(--crim); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); pointer-events: none; }
+.eqt.t-garden .gro .rmap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eqt.t-garden .gro .rmap path { fill: none; stroke: var(--bone); stroke-width: 1.6; stroke-dasharray: 3 4; opacity: .75; }
+.eqt.t-garden .gro .rmap circle { fill: var(--clot); stroke: var(--crim); stroke-width: 1.4; }
+.eqt.t-garden .gro .rmap line { stroke: var(--ash); stroke-width: 4.5; stroke-linecap: round; }
+.eqt.t-garden .gro .rmap .n { position: absolute; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.eqt.t-garden .gro .rmap .n.d { left: 9%; bottom: 4%; }
+.eqt.t-garden .gro .rmap .n.i { left: 48%; top: 42%; color: var(--bone); }
+.eqt.t-garden .gro .rmap .n.b { left: 9%; top: 7%; }
+.eqt.t-garden .gro .rmap .mk { position: absolute; width: 0; height: 0; }
+.eqt.t-garden .gro .rmap .mk b { position: absolute; left: -1cqh; top: -1cqh; width: 2cqh; height: 2cqh; border-radius: 50%; background: var(--red); box-shadow: 0 0 1.2cqh var(--red); }
+.eqt.t-garden .gro .rmap .mk.art b { left: -3cqh; top: -2.3cqh; width: 6cqh; height: 4.6cqh; border-radius: 0; background: center / contain no-repeat; box-shadow: none; filter: brightness(1.25) drop-shadow(0 0 .6cqh var(--red)); }
+.eqt.t-garden .gro .rmap .mk b.spin { animation: eqg-spin .7s ease-in-out; }
+/* the beat: two oars and the marker that swings between them */
+.eqt.t-garden .gro .beat { position: absolute; z-index: 6; left: 50%; bottom: 4cqh; width: min(78cqw, 120cqh); display: flex; align-items: center; gap: 1.4cqw; transform: translateX(-50%); }
+.eqt.t-garden .gro .oar { flex: none; display: grid; place-items: center; align-content: center; gap: .4cqh; width: 16cqh; height: 13cqh; background: rgba(18, 4, 6, .92); border: .3cqh solid var(--clot); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); color: var(--ash); transition: border-color .12s, background .12s, color .12s; }
+.eqt.t-garden .gro .oar b { font: 900 6cqh/1 var(--loud); }
+.eqt.t-garden .gro .oar small { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.eqt.t-garden .gro .oar.due { border-color: var(--bone); background: var(--blood); color: var(--bone); }
+.eqt.t-garden .gro .oar.hit { animation: eqg-hit .25s ease-out; }
+.eqt.t-garden .gro .trk { position: relative; flex: 1; height: 1cqh; background: var(--clot); }
+.eqt.t-garden .gro .trk::before, .eqt.t-garden .gro .trk::after { content: ""; position: absolute; top: -1.6cqh; width: .5cqh; height: 4.2cqh; background: var(--bone); }
+.eqt.t-garden .gro .trk::before { left: 0; }
+.eqt.t-garden .gro .trk::after { right: 0; }
+.eqt.t-garden .gro .tk { position: absolute; top: 50%; width: 3.6cqh; height: 3.6cqh; margin: -1.8cqh 0 0 -1.8cqh; border-radius: 50%; background: var(--bone); border: .4cqh solid var(--red); box-shadow: 0 0 1.6cqh rgba(215, 16, 44, .8); }
+
+/* ── the petal catch ── */
+.eqt.t-garden .gpc { position: absolute; inset: 0; z-index: 15; touch-action: none; cursor: ew-resize; background: linear-gradient(rgba(10, 3, 4, .4), rgba(10, 3, 4, .08) 42%, rgba(10, 3, 4, .42)); }
+.eqt.t-garden .gpc .catcher { z-index: 3; }
+.eqt.t-garden .gpc .dme { position: absolute; z-index: 3; width: 9cqh; transform: translate(-50%, -100%); border-radius: 45% 45% 10% 10%; background: var(--deep); border: .3cqh solid var(--bone); }
+.eqt.t-garden .gpc .hang { position: absolute; z-index: 2; top: -2cqh; aspect-ratio: 214 / 470; background: 50% 0 / contain no-repeat; transform: translateX(-50%); transform-origin: 50% 0; pointer-events: none; filter: brightness(.72) drop-shadow(0 .6cqh 1cqh rgba(5, 1, 2, .5)); animation: eqg-sway 5.5s ease-in-out infinite alternate; }
+/* (a red halo, so a white floret reads against the white tunnel) */
+.eqt.t-garden .gpc .flo { position: absolute; z-index: 4; width: 5.4cqh; height: 5.4cqh; margin: -2.7cqh 0 0 -2.7cqh; border-radius: 60% 40% 55% 45%; background: var(--bone); box-shadow: 0 0 1.2cqh var(--red); pointer-events: none; }
+.eqt.t-garden .gpc .flo.art { width: 6.4cqh; height: auto; margin: -3.2cqh 0 0 -3.2cqh; border-radius: 0; background-color: transparent; background-repeat: no-repeat; box-shadow: none; filter: brightness(1.12) drop-shadow(0 0 .5cqh rgba(215, 16, 44, .95)) drop-shadow(0 0 1.2cqh rgba(10, 3, 4, .9)); }
+.eqt.t-garden .gpc .flo.down { opacity: 0; filter: brightness(.55); transition: opacity 1.4s ease-in .1s, filter .2s; }
+.eqt.t-garden .gpc .pop { position: absolute; z-index: 5; transform: translate(-50%, -120%); font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--bone); text-shadow: .08em .08em 0 var(--clot); pointer-events: none; animation: eqg-rise .7s ease-out both; }
+.eqt.t-garden .gpc .lives { position: absolute; z-index: 6; left: 50%; bottom: 3.4cqh; display: flex; align-items: center; gap: 1.4cqh; padding: 1cqh 1.8cqw; transform: translateX(-50%); background: rgba(10, 3, 4, .84); border-bottom: .3cqh solid var(--crim); pointer-events: none; }
+.eqt.t-garden .gpc .lives::before { content: "On the path"; margin-right: .6cqw; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--ash); }
+.eqt.t-garden .gpc .lives i { width: 1.9cqh; height: 1.9cqh; transform: rotate(45deg); border: .25cqh solid var(--ash); }
+.eqt.t-garden .gpc .lives i.on { background: var(--red); border-color: var(--red); }
+
+/* ── the self-timer ── */
+.eqt.t-garden .gst { position: absolute; inset: 0; z-index: 22; display: grid; place-content: center; justify-items: center; gap: 1.4cqh; text-align: center; background: radial-gradient(ellipse at 50% 46%, rgba(10, 3, 4, .2), rgba(10, 3, 4, .82)); }
+.eqt.t-garden .gst .num { font: italic 900 30cqh/.9 var(--loud); color: var(--bone); text-shadow: .05em .05em 0 var(--clot); }
+.eqt.t-garden .gst .num.tick { animation: eqg-tick .35s var(--tick); }
+.eqt.t-garden .gst .cap { margin: 0; min-height: 3.6cqh; max-width: 72cqw; font: italic 500 2.7cqh/1.3 var(--body); color: #e4d6d0; }
+.eqt.t-garden .gst .go .fb { font-size: 3.4cqh; padding: 1.5cqh 3cqw 1.2cqh; }
+.eqt.t-garden .gst .cam { position: absolute; left: 6cqw; bottom: 6cqh; width: 17cqh; height: 30cqh; background: var(--deep); border: .3cqh solid var(--crim); }
+.eqt.t-garden .gst .cam.art { width: 18.3cqh; background-color: transparent; background-repeat: no-repeat; border: 0; filter: drop-shadow(0 .8cqh 1.2cqh rgba(5, 1, 2, .7)); }
+.eqt.t-garden .gst .cam::after { content: ""; position: absolute; left: 50%; top: 4%; width: 1.5cqh; height: 1.5cqh; margin-left: -.75cqh; border-radius: 50%; background: var(--red); box-shadow: 0 0 1.4cqh var(--red); animation: eqg-blink .8s steps(2, jump-none) infinite; }
+
+@keyframes eqg-water { to { background-position: -34cqh 0, 0 0; } }
+@keyframes eqg-rock { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.4deg); } 60% { transform: rotate(1.8deg); } }
+@keyframes eqg-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes eqg-say { 0% { opacity: 0; transform: translate(-50%, .8cqh); } 10%, 78% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+@keyframes eqg-say-still { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes eqg-splash { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes eqg-pop { 0% { opacity: 0; transform: translate(-50%, 1cqh) scale(.8); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -1.6cqh) scale(1); } }
+@keyframes eqg-pop-still { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes eqg-hit { 0% { background: var(--red); color: var(--ink); } 100% { background: rgba(18, 4, 6, .92); } }
+@keyframes eqg-sway { from { transform: translateX(-50%) rotate(-1.6deg); } to { transform: translateX(-50%) rotate(1.6deg); } }
+@keyframes eqg-rise { 0% { opacity: 0; transform: translate(-50%, -80%); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -220%); } }
+@keyframes eqg-tick { 0% { transform: scale(1.18); color: var(--red2); } 100% { transform: scale(1); } }
+@keyframes eqg-blink { 0% { opacity: 1; } 100% { opacity: .15; } }
+
+/* reduced motion (the system's, the game's Reduce motion, Performance: html.eqx-still): nothing sways, drifts, rocks or spins;
+   the words and the passenger's line appear and go without moving (garden.js slows the beat and steps the marker itself) */
+@media (prefers-reduced-motion: reduce) {
+  .eqt.t-garden.rowing .bgl { transform: none; transition: opacity .8s; }
+  .eqt.t-garden .gro .wat2, .eqt.t-garden .gro .rig.rock, .eqt.t-garden .gro .rmap .mk b.spin, .eqt.t-garden .gro .oar.hit, .eqt.t-garden .gpc .hang, .eqt.t-garden .gst .num.tick, .eqt.t-garden .gst .cam::after { animation: none; }
+  .eqt.t-garden .gro .noar, .eqt.t-garden .gro .arch { transition: none; }
+  .eqt.t-garden .gro .spl { display: none; }
+  .eqt.t-garden .gro .pal span.on { animation: eqg-say-still 2.4s linear both; }
+  .eqt.t-garden .gro .jd, .eqt.t-garden .gpc .pop { animation: eqg-pop-still .7s linear both; }
+}
+html.eqx-still .eqt.t-garden.rowing .bgl { transform: none; transition: opacity .8s; }
+html.eqx-still .eqt.t-garden .gro .wat2, html.eqx-still .eqt.t-garden .gro .rig.rock, html.eqx-still .eqt.t-garden .gro .rmap .mk b.spin, html.eqx-still .eqt.t-garden .gro .oar.hit, html.eqx-still .eqt.t-garden .gpc .hang, html.eqx-still .eqt.t-garden .gst .num.tick, html.eqx-still .eqt.t-garden .gst .cam::after { animation: none; }
+html.eqx-still .eqt.t-garden .gro .noar, html.eqx-still .eqt.t-garden .gro .arch { transition: none; }
+html.eqx-still .eqt.t-garden .gro .spl { display: none; }
+html.eqx-still .eqt.t-garden .gro .pal span.on { animation: eqg-say-still 2.4s linear both; }
+html.eqx-still .eqt.t-garden .gro .jd, html.eqx-still .eqt.t-garden .gpc .pop { animation: eqg-pop-still .7s linear both; }
+
+@media (max-width: 720px) {
+  .eqt.t-garden .tcard.art { padding-left: 5cqw; }
+  .eqt.t-garden .tcard.art p { max-width: 80cqw; }
+  .eqt.t-garden .plan .pl .ic { width: 5cqh; height: 5cqh; }
+  .eqt.t-garden .rhint { top: 11cqh; max-width: 56cqw; font-size: 1.7cqh; padding: .9cqh 2cqw; }
+  .eqt.t-garden .rhint b { font-size: 1.8cqh; }
+  .eqt.t-garden .rhint small { font-size: 1.4cqh; }
+  .eqt.t-garden .gro .rmap { top: 11cqh; width: 36cqw; }
+  .eqt.t-garden .gro .rmap .n { font-size: 1.1cqh; }
+  .eqt.t-garden .gro .rmap .mk.art b { left: -2cqh; top: -1.55cqh; width: 4cqh; height: 3.1cqh; }
+  .eqt.t-garden .gro .beat { bottom: 3cqh; width: 94cqw; gap: 2cqw; }
+  .eqt.t-garden .gro .oar { width: 26cqw; height: 13cqh; }
+  .eqt.t-garden .gro .oar b { font-size: 5cqh; }
+  .eqt.t-garden .gro .jd { top: 30%; font-size: 3.6cqh; }
+  .eqt.t-garden .gro .jd.m { font-size: 2.8cqh; }
+  .eqt.t-garden .gro .pal span { max-width: 46cqw; font-size: 1.7cqh; }
+  .eqt.t-garden .gpc .flo { width: 4cqh; height: 4cqh; margin: -2cqh 0 0 -2cqh; }
+  .eqt.t-garden .gpc .flo.art { width: 4.8cqh; height: auto; margin: -2.4cqh 0 0 -2.4cqh; }
+  .eqt.t-garden .gpc .lives { bottom: 2.4cqh; gap: 1.1cqh; }
+  .eqt.t-garden .gst .num { font-size: 22cqh; }
+  .eqt.t-garden .gst .cap { font-size: 2.2cqh; max-width: 88cqw; }
+  .eqt.t-garden .gst .cam { left: 3cqw; bottom: 3cqh; width: 11cqh; height: 19cqh; }
+  .eqt.t-garden .gst .cam.art { width: 11.6cqh; }
+}

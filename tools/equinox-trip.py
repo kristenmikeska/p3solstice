@@ -70,6 +70,9 @@ OUT
     cells lean; STAND 'fortune': the stick dropping and watching the sunrise, cells 2 and 6, as the hop is in the air), props
     bell, omikuji, newyear, effects fx-ring (its near-invisible grey checker haze, alpha 1-2, goes in clean_fx's alpha <= 8
     pass), ui-card, ui-places, and ui-beads (one transparent ring of 108 prayer beads: SINGLE + CUT_ALPHA).
+  Dec 19: the Golden Week outing, the white wisteria garden (EQUINOX-ART-TODO 89; trip id `garden`): five backgrounds (gate,
+    tunnel, pond, lawn, and the rare tunnel-red), CGS['garden'], walk sheets for the eight mains and Solar's `boat` sheet
+    (rowing cells 1-3, the petal catch cells 4-6; STAND 'boat'). props / ui-card / ui-places cut by themselves once saved.
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -87,7 +90,7 @@ BG = ROOT / 'assets/femc/bg'
 CG = ROOT / 'assets/femc/cg'
 OUT = ROOT / 'assets/femc/equinox/art/trips'
 WALK = ROOT / 'assets/femc/equinox/art/walk'
-TRIPS = ['school', 'beach', 'onsen', 'snow', 'camp', 'lanterns', 'sports', 'bells']
+TRIPS = ['school', 'beach', 'onsen', 'snow', 'camp', 'lanterns', 'sports', 'bells', 'garden']
 # the CGs per trip (EQUINOX-ART-TODO 56, by "Save as"); every other eqx-trip-<trip>-* picture is a background.
 # Any slug ending in -cg is a CG too: where a CG and a background shared a name in the list (eight in section 56), the CG's
 # "Save as" became <slug>-cg.png (Nov 29), so it can't overwrite the background in Kat's folder. School CG2 was `train` (BG20's
@@ -111,7 +114,11 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
                   'slip-minji', 'slip-jihoon', 'slip-friends', 'class', 'relay', 'cheer', 'nobody'],
        # art batch 232 (Dec 7): the 108 bells (56H-CG1..10; only dawn-haechan, dawn-jungwon and 109 are cut so far)
        'bells': ['dawn-haechan', 'dawn-jungwon', 'dawn-minji', 'dawn-jihoon', 'dawn-friends', 'bell', 'soba', 'kotatsu', 'fortune',
-                 '109']}
+                 '109'],
+       # Dec 19: the Golden Week outing (EQUINOX-ART-TODO 89-CG1..8; listed whether made or not, so none lands in bg/.
+       # tunnel-red is the rare BACKGROUND, photo-red the rare CG)
+       'garden': ['photo', 'picnic', 'tunnel-haechan', 'tunnel-jungwon', 'tunnel-minji', 'tunnel-jihoon', 'tunnel-friends',
+                  'photo-red']}
 # tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
 # -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
 SCROLL = {'snow': ['run'], 'lanterns': ['river-course']}   # art batch 228: lantern night's river (56F)
@@ -145,7 +152,10 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          # art batch 232 (Dec 7): the 108 bells. bell: praying and blowing on the hands (cells 5-6; the rope cells reach above
          # the head, the pull and the swing lean, the bow bends); fortune: the stick dropping and watching the sunrise (cells 2
          # and 6; the box is held at the face in cell 1, the hop is in the air, the slip is tied up high)
-         'bell': [4, 5], 'fortune': [1, 5]}
+         'bell': [4, 5], 'fortune': [1, 5],
+         # Dec 19: the Golden Week outing. boat (Solar only): the floret landing in her hands and held up (cells 5-6,
+         # standing straight; cells 1-3 sit at the oars, cell 4 reaches up on tiptoe)
+         'boat': [4, 5]}
 # art batch 231: sheets with no standing cell, scaled to another sheet of the same person: (trip, slug) -> (that sheet, its
 # cell, this sheet's cells), matching the median head-top height (head_top: the arms and the baton left out). The run's six
 # strides and the relay's run-with-baton (cell 3) vs the events sheet's running-with-the-slip (cell 5)
@@ -161,6 +171,9 @@ SCALE_FIX = {('onsen', 'solar', 'walk'): 1.004}   # Dec 2: her hairpin is hidden
 SCALE_FIX[('camp', 'hyein', 'dark')] = 0.884
 SCALE_FIX[('camp', 'yunjin', 'dark')] = 1.006
 SCALE_FIX[('camp', 'solar', 'dark')] = 0.987   # her hairpin shows on one standing cell only (the bent-knee laugh): her curry scale
+# Dec 19: the garden's boat sheet shows her hairpin only on a seated cell; its standing cells (5-6) are drawn 8% bigger than her
+# garden walk (head-top to heel 499 vs 462 px), so: 462 / 499 x her walk's 1.007
+SCALE_FIX[('garden', 'solar', 'boat')] = 0.93
 # sheets that aren't what their name says (left uncut; listed so a re-run doesn't cut them). Art batch 223b put Kat's first
 # eq-trip-snow-yunjin-siege.png here (a second drawing of her inn sheet); art batch 226 (Dec 4): her redo is the real siege
 # sheet (scoop, pack, wind-up, throw, duck, hit), so it's cut again

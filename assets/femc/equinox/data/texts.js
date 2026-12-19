@@ -165,6 +165,16 @@
         { t: "that's the right thing to say", link: 'jungwon', notes: 2, then: [{ from: 'jungwon', t: 'Eating?' }, { from: 'jungwon', t: '...Alright.' }] },
         { t: 'did he keep the card', link: 'jungwon', notes: 2, then: [{ from: 'jungwon', t: 'He put it in his pocket. Politely.' }] }
       ] },
+      // Dec 19 2026: the Golden Week outing (data/trips/garden.js, Tue 5/4) is set up here, on 5/2 and on 5/3 (EQUINOX-PLAN).
+      { id: 'eq-0426-dorm', thread: 'dorm', date: '4/26', slot: 'evening', msgs: [
+        { from: 'yukari', t: "the wisteria garden two stops up is free on greenery day. the 4th. who's in" },
+        { from: 'fuuka', t: "I'll make onigiri. Tell me fillings by Sunday." },
+        { from: 'junpei', t: 'is wisteria the purple one' },
+        { from: 'yukari', t: "these ones are white. you'll see" }
+      ], reply: [
+        { t: "i'm in", then: [{ from: 'hanni', t: "me too. i'll tell the guesthouse" }] },
+        { t: '(Thumbs up.)', then: [{ from: 'hyein', t: "that's a yes. i speak thumb" }] }
+      ] },
       { id: 'eq-0427-mrsoka', thread: 'mrsoka', date: '4/27', slot: 'after', msgs: [
         { from: 'mrsoka', t: 'Good afternoon, child. This is Oka. I have made too much again.' },
         { from: 'mrsoka', t: "Tell the others. There's always plenty here." }
@@ -203,6 +213,21 @@
       ], reply: [
         { t: 'leave them in', link: 'junpei', notes: 3, then: [{ from: 'junpei', t: 'ok. yeah. leaving them in' }] },
         { t: 'i can do it with you', link: 'junpei', notes: 3, then: [{ from: 'junpei', t: "nah. it's my book. but. thanks" }] }
+      ] },
+      { id: 'eq-0502-dorm', thread: 'dorm', date: '5/2', events: ['eqx-tanabe'], msgs: [ // Dec 19 2026: the Golden Week outing
+        { from: 'hanni', t: 'are we still doing the garden tuesday' },
+        { from: 'yukari', t: 'yes. especially now' },
+        { from: 'fuuka', t: "I've bought the rice." }
+      ], reply: [
+        { t: 'good. i need it', then: [{ from: 'yukari', t: 'me too' }] },
+        { t: '(Leave it on read.)', silent: true }
+      ] },
+      { id: 'eq-0503-dorm', thread: 'dorm', date: '5/3', slot: 'evening', events: ['eqx-golden-week'], msgs: [ // Dec 19 2026: the Golden Week outing
+        { from: 'junpei', t: 'tomorrow better not rain' },
+        { from: 'fuuka', t: 'Clear all day. I checked three forecasts.' }
+      ], reply: [
+        { t: "i'll bring the cards", then: [{ from: 'hanni', t: 'NO MORE CARDS' }] },
+        { t: '(Leave it on read.)', silent: true }
       ] },
       { id: 'eq-0504-dorm', thread: 'dorm', date: '5/4', events: ['eqx-golden-week'], msgs: [
         { from: 'hyein', t: 'who has the beach photos. the frisbee ones' },

@@ -310,7 +310,7 @@ window.FEMC_GAME_FLAGS = {
     // Trips (equinox/trips.js, Dec 2; only the trips read them): the rare roll per trip, once a playthrough, and the flags
     // scene.js's minigame line sets when a trip's slot closes.
     'trip.school.eerie', 'trip.beach.eerie', 'trip.onsen.eerie', 'trip.snow.eerie', 'trip.camp.eerie', 'trip.lanterns.eerie',
-    'trip.sports.eerie', 'trip.bells.eerie', 'trip.mg-played', 'trip.mg-won', 'trip.mg-lost', 'trip.mg-grade-S', 'trip.mg-grade-A',
+    'trip.sports.eerie', 'trip.bells.eerie', 'trip.garden.eerie', 'trip.garden.photo' /* its group photo is in the album */, 'trip.mg-played', 'trip.mg-won', 'trip.mg-lost', 'trip.mg-grade-S', 'trip.mg-grade-A',
     'trip.mg-grade-B', 'trip.mg-grade-C', 'trip.mg-good',
     // The album (equinox/album.js, Dec 4; only that file reads them): a photo that has gone wrong holds its painted version's
     // number (1 / 2 / 3, not true); '.seen' once its slow change has been watched.

@@ -403,8 +403,9 @@
       sad: ["three nights. the dryer misses you. i don't. i do", "i'm still down here every night. you know that. that's all"]
     },
     holidays: {
+      // Dec 19 2026: the day is the Golden Week outing now (data/trips/garden.js, the early and after slots); this is its evening, home again. The ask arrives that morning.
       '5/4': { rank: 2, slot: 'evening', title: 'greenery day', place: 'Iwatodai Dorm · Roof', time: 'Evening', bg: 'iwatodaidorm-roof-evening', music: 'tender',
-        ask: "holiday. everyone's at the mall. i'm on the roof with two ciders and nothing to do. come do nothing", yes: 'coming. dont drink mine', ok: "already opened yours. it's fine. it's better open", sorry: "can't tonight. sorry", no: "ok. i'll drink both. it's a holiday",
+        ask: "holiday. after the garden everyone's still out till late. i'll be on the roof with two ciders and nothing to do. come do nothing", yes: 'coming. dont drink mine', ok: "already opened yours. it's fine. it's better open", sorry: "can't tonight. sorry", no: "ok. i'll drink both. it's a holiday",
         scene: [
           { n: "Somebody had planted the roof's planters in April and nobody had admitted to it, and now on Greenery Day they'd come up, a row of little green shoots in each box that might be tomatoes or might be weeds, and Haechan was sitting on the edge of the biggest one with two bottles of cider sweating beside him and his feet up on the rail." },
           { s: 'haechan', f: 'neutral', t: "Greenery Day. I looked it up. You're meant to appreciate nature. I'm appreciating it. That's a plant. I think." },
@@ -466,12 +467,13 @@
     winterHome: { area: 'port', spot: 'Seaside Park', slot: 'after', days: [0, 2, 3, 4, 6],
                   hint: 'Winter break: most afternoons at Seaside Park, in gloves with the fingertips cut off, filming the cold.' },
     holidays: {
-      '5/4': { rank: 2, title: 'shadows', place: 'Port Island · Seaside Park', time: 'Daytime', bg: 'port-island-seaside-park', music: 'day',
-        ask: "greenery day. the trees in seaside park have leaves now. i want to film their shadows. come be in the shadows", yes: 'ok. in the shadows', ok: "two. don't wear white, it blows out", sorry: "cant today. sorry", no: "ok. i'll send you the tape",
+      // Dec 19 2026: moved from 5/4 to Sun 5/2 (5/4's daytime is the Golden Week outing, data/trips/garden.js)
+      '5/2': { rank: 2, title: 'shadows', place: 'Port Island · Seaside Park', time: 'Daytime', bg: 'port-island-seaside-park', music: 'day',
+        ask: "golden week. the trees in seaside park have leaves now. i want to film their shadows. come be in the shadows", yes: 'ok. in the shadows', ok: "two. don't wear white, it blows out", sorry: "cant today. sorry", no: "ok. i'll send you the tape",
         scene: [
           { n: "Seaside Park had filled with families for the holiday, picnic sheets under every tree, and Minji had found the one row of trees nobody was sitting under, along the path by the wall, and set up her camera on a little tripod facing not the trees but the ground." },
           { s: 'minji', f: 'neutral', t: "Leaf shadows. On the path. When the wind goes, they all move together. Like water. I've been filming it for a week. It's never the same twice." },
-          { s: 'minji', f: 'neutral', t: "In Syracuse the trees don't have leaves till the middle of May. I used to wait for this. I'd forgotten I used to wait for it." }, // Dec 13 2026 (review) (it is already May 4)
+          { s: 'minji', f: 'neutral', t: "In Syracuse the trees don't have leaves till the middle of May. I used to wait for this. I'd forgotten I used to wait for it." }, // Dec 13 2026 (review) (it is already May; Dec 19: the day is 5/2 now)
           { n: "She had her eye to the viewfinder. She didn't look up. She said *walk through it*, and Solar did, slowly, down the path through the moving shadows, and back, and Minji said *again*, and *slower*, and *don't look at me*, and *ok*, very softly, at the end." },
           { choose: [
             { t: "Let me film you.", notes: 3, then: [
