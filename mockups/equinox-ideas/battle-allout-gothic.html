@@ -20,6 +20,20 @@
        D  "The finish card (mock)": a short red-cloud brawl, then how a future Equinox finish card would sit: the game's wipe,
           the card full screen, the line set by the game in the left third. The fighter's big frame stands in for the art.
           Hanni, Yunjin and Hyein already have real Equinox cards: D shows those as they are (the line is in their art).
+       E  "D, animated" (Dec 18, Kat picked D: "more animation to it the way it does in Persona 5 ... with that Equinox twist";
+          now the default): a short brawl in the boiling red cloud, the finisher's last hit with a hit-stop and a heavy shake,
+          a hard black-and-red slash wipe, then the finish card built from separate layers that each move on their own:
+          (1) the plate (blood radial, red and bone halftone, slanted oxblood / bone bands, the left-third black panel, a clock
+          ring whose hands (Kat's 71A hand-hour / hand-minute) snap to midnight and toll, cracked glass drawn from the impact,
+          a red thread behind); (2) Kat's finish cut-out (71B, finish/<id>.webp) slamming in with overshoot and a camera push,
+          then a slow parallax drift; (3) foreground ink stains (65D3) and blood drops, glass shards, the calling card (71A
+          card-back) thrown in to stick, and the thread whipping through its six frames (71A thread-0..5) to the snap, all on
+          their own parallax; (4) the real finish line punched in word by word, letter by letter, in ransom-note scraps in the
+          left third, with little jolts while it's held; (5) a bone slash along a seam and the card splits in two (it is built
+          twice, one copy clipped either side of the cut) into the results. Card ~2.3-2.9 s after a ~1.4 s brawl; click or
+          Enter skips. Reduced motion: the cloud and the card fade in and out, no shake, nothing moves. Anyone without a cut-out
+          would get their big strike frame. The notes list the new art E would need (section "Take E: new art").
+          Checking frames: add ?slow=10 to the address to play everything ten times slower.
        Before / In the game: Equinox's All-Out today, copied from the game: its real stylesheet (assets/femc/equinox/css/
           battle-battle.css, loaded in a frame), battle.js allOutSequence's markup and timing (cloud sheet stepped every 170 ms,
           three 500 ms beats, then the finish card for 1500 ms), Kat's real Solstice cloud sheet (art/fx/allout-cloud.webp) and
@@ -304,6 +318,147 @@ img.rs { object-fit: cover; }
 .fc .tagx { position: absolute; z-index: 4; right: 2cqw; top: 2cqh; margin: 0; padding: .6cqh 1.2cqw; background: var(--red); color: var(--ink); font: italic 900 calc(1.8 * var(--u))/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
 .fc .who .fg, .spA .who .fg { z-index: 1; }
 
+/* E: D animated, P5-style. Boiling cloud, hit-stop, slash wipe, then the card in separate layers (plate, fighter, fx, words),
+   each moving on its own, held with parallax, then slashed in two into the results. The card is built twice (.e5h h1 / h2,
+   identical, clipped on either side of the cut) so the exit can split it. */
+.rc.e5boil.on { animation: e5boil .26s ease-in-out infinite alternate; }
+@keyframes e5boil { from { transform: translate(-50%, -50%) scale(1) rotate(-1.5deg); } to { transform: translate(-50%, -50%) scale(1.09, 1.04) rotate(1.5deg); } }
+.rc.e5boil.boom { animation: none; }
+.e5big { z-index: 4; }
+.e5big img { filter: drop-shadow(0 0 .4cqh var(--bone)) drop-shadow(1cqh 1cqh 0 var(--red)) contrast(1.1); }
+.frame.e5hs .cut *, .frame.e5hs .fx * { animation-play-state: paused !important; }
+.frame.e5hs .cut { transform: scale(1.07); filter: contrast(1.25) brightness(1.15); }
+.e5shk { animation: e5shk .36s linear; }
+@keyframes e5shk { 10% { transform: translate(-1.6cqw, .9cqh) rotate(-.7deg); } 25% { transform: translate(1.4cqw, -1cqh) rotate(.6deg); } 40% { transform: translate(-1cqw, .6cqh); } 55% { transform: translate(.8cqw, -.4cqh) rotate(.3deg); } 75% { transform: translate(-.3cqw, .2cqh); } }
+/* the wipe: one group (near-black slab, red leading and trailing edges, a bone hairline) crosses the screen */
+.e5w { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.e5w .mv { position: absolute; top: -30%; bottom: -30%; left: -25cqw; width: 150cqw; transform: skewX(-22deg) translateX(-190cqw); animation: e5w .46s cubic-bezier(.75, 0, .25, 1) forwards; }
+.e5w i { position: absolute; top: 0; bottom: 0; }
+.e5w .k { left: 0; right: 0; background: var(--ink); }
+.e5w .r1 { right: -9cqw; width: 10cqw; background: var(--red); }
+.e5w .r2 { right: -11.5cqw; width: 1cqw; background: var(--bone); }
+.e5w .r3 { left: -6cqw; width: 7cqw; background: var(--red); }
+.e5w .r4 { left: -8cqw; width: 1.4cqw; background: var(--crim); }
+@keyframes e5w { 0% { transform: skewX(-22deg) translateX(-190cqw); } 38%, 50% { transform: skewX(-22deg) translateX(0); } 100% { transform: skewX(-22deg) translateX(190cqw); } }
+/* the card */
+.e5 { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.e5h { position: absolute; inset: 0; overflow: hidden; }
+.e5h.h1 { clip-path: polygon(0 0, 58.1% 0, 44.1% 100%, 0 100%); }
+.e5h.h2 { clip-path: polygon(57.9% 0, 100% 0, 100% 100%, 43.9% 100%); }
+.e5c { position: absolute; inset: 0; transform-origin: 60% 45%; animation: e5cam 2.5s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes e5cam { 0% { transform: scale(1.22) rotate(-2deg); } 15% { transform: scale(1); } 17% { transform: scale(1.055) rotate(.4deg); } 22% { transform: scale(1.03); } 100% { transform: scale(1.07) translateX(-.8cqw); } }
+.e5L { position: absolute; inset: 0; pointer-events: none; }
+.e5d { position: absolute; inset: 0; animation: var(--dr) 2.2s .38s cubic-bezier(.25, .6, .35, 1) both; }
+.e5bg .e5d { --dr: e5d0; } .e5fig .e5d { --dr: e5d1; } .e5fx .e5d { --dr: e5d2; } .e5txt .e5d { --dr: e5d3; }
+@keyframes e5d0 { from { transform: translate(1cqw, 0) scale(1); } to { transform: translate(-1.2cqw, .5cqh) scale(1.03); } }
+@keyframes e5d1 { from { transform: none; } to { transform: translate(-2.6cqw, -.6cqh); } }
+@keyframes e5d2 { from { transform: translate(1.5cqw, 0); } to { transform: translate(-5.5cqw, -1.2cqh); } }
+@keyframes e5d3 { from { transform: none; } to { transform: translate(.8cqw, -.3cqh); } }
+/* (1) the plate */
+.e5bg .e5z { position: absolute; inset: 0; animation: e5z .38s cubic-bezier(.15, .9, .3, 1) both; }
+@keyframes e5z { from { transform: scale(1.4) rotate(-4deg); opacity: 0; } 30% { opacity: 1; } }
+.e5base { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 42%, #5a0b16, var(--blood) 38%, var(--ink) 74%); }
+.e5ht { position: absolute; inset: 0; background: radial-gradient(circle, rgba(215, 16, 44, .5) 0 32%, transparent 36%) 0 0 / 1.5cqh 1.5cqh;
+  -webkit-mask-image: linear-gradient(125deg, transparent 30%, #000 62%, transparent 92%); mask-image: linear-gradient(125deg, transparent 30%, #000 62%, transparent 92%); }
+.e5ht.b { background: radial-gradient(circle, rgba(246, 239, 233, .16) 0 30%, transparent 34%) 0 0 / 1.1cqh 1.1cqh;
+  -webkit-mask-image: radial-gradient(ellipse at 88% 88%, #000, transparent 45%); mask-image: radial-gradient(ellipse at 88% 88%, #000, transparent 45%); }
+.e5b { position: absolute; left: -30cqw; right: -30cqw; transform: rotate(-12deg) translateX(var(--fx0)); animation: e5b .28s var(--dl) cubic-bezier(.2, 1, .3, 1) forwards; }
+@keyframes e5b { to { transform: rotate(-12deg) translateX(0); } }
+.e5b.b1 { top: 63cqh; height: 25cqh; --fx0: 140cqw; --dl: .05s; background: repeating-linear-gradient(90deg, transparent 0 3cqw, rgba(10, 3, 4, .16) 3cqw 3.4cqw), var(--crim); }
+.e5b.b2 { top: 60cqh; height: 1.8cqh; --fx0: -140cqw; --dl: .1s; background: var(--bone); }
+.e5b.b3 { top: 4cqh; height: 13cqh; --fx0: 140cqw; --dl: .14s; background: var(--clot); }
+.e5b.b4 { top: 89cqh; height: 4cqh; --fx0: -140cqw; --dl: .18s; background: var(--red); }
+.e5pn { position: absolute; left: -8cqw; top: -10cqh; width: 52cqw; height: 120cqh; transform: translateX(-62cqw); animation: e5pn .26s var(--dl, .12s) cubic-bezier(.2, 1.15, .3, 1) forwards;
+  clip-path: polygon(0 0, 100% 0, 66% 100%, 0 100%); }
+.e5pn.r { width: 54.5cqw; background: var(--red); --dl: .1s; }
+.e5pn.k { background: radial-gradient(circle, rgba(143, 11, 31, .6) 0 30%, transparent 34%) 0 0 / 1.2cqh 1.2cqh, linear-gradient(170deg, #160407, var(--ink)); }
+@keyframes e5pn { to { transform: translateX(0); } }
+.e5clk { position: absolute; left: 62cqw; top: 44cqh; width: 0; height: 0; animation: e5clk .34s .08s cubic-bezier(.2, 1.3, .3, 1) both; }
+@keyframes e5clk { from { transform: scale(1.7); opacity: 0; } }
+.e5clk svg { position: absolute; left: -48cqh; top: -48cqh; width: 96cqh; height: 96cqh; overflow: visible; animation: e5rot 9s linear infinite; }
+@keyframes e5rot { to { transform: rotate(-30deg); } }
+.e5clk .rg { fill: none; stroke: var(--bone); stroke-width: .5; opacity: .4; }
+.e5clk .rr { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-dasharray: 9 3; opacity: .7; }
+.e5clk .tk { stroke: var(--bone); stroke-width: .5; opacity: .5; } .e5clk .tk.m { stroke-width: 1.4; opacity: .8; }
+.e5clk text { fill: var(--bone); font: italic 900 7px/1 var(--loud); opacity: .75; }
+.e5clk .toll { position: absolute; left: -46cqh; top: -46cqh; width: 92cqh; height: 92cqh; border-radius: 50%; border: .8cqh solid var(--red); opacity: 0; animation: e5toll .6s .38s ease-out both; }
+@keyframes e5toll { 0% { transform: scale(.7); opacity: .95; } 100% { transform: scale(1.35); opacity: 0; } }
+.e5hand { position: absolute; opacity: .9; transform: rotate(var(--a0)); animation: e5snap .26s .3s cubic-bezier(.3, 1.9, .45, 1) forwards; filter: drop-shadow(0 0 1cqh rgba(215, 16, 44, .6)); }
+@keyframes e5snap { to { transform: rotate(0deg); } }
+.e5crk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.e5crk path { fill: none; stroke: var(--bone); stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-dasharray: 300; stroke-dashoffset: 300; opacity: .55; animation: e5crk .2s .38s ease-out forwards; }
+.e5crk polygon { fill: rgba(246, 239, 233, .05); opacity: 0; animation: e5fade .2s .4s forwards; }
+@keyframes e5crk { to { stroke-dashoffset: 0; } } @keyframes e5fade { to { opacity: 1; } }
+.e5thr { position: absolute; left: -12cqw; top: 14cqh; width: 124cqw; height: auto; max-width: none; opacity: .5; transform: rotate(9deg); filter: brightness(.8); animation: e5sway 2.4s ease-in-out infinite alternate; }
+@keyframes e5sway { to { transform: rotate(7deg) translateY(1.4cqh); } }
+/* speed lines, from the fighter's chest */
+.e5sl { opacity: 0; animation: e5sl 2.2s .36s both; }
+.e5sl i { position: absolute; inset: -40%; transform-origin: 59% 45%; background: repeating-conic-gradient(from 0deg at 59% 45%, transparent 0 2.2deg, rgba(246, 239, 233, .22) 2.2deg 2.7deg, transparent 2.7deg 6.5deg, rgba(215, 16, 44, .3) 6.5deg 7.4deg, transparent 7.4deg 11deg);
+  -webkit-mask-image: radial-gradient(circle at 59% 45%, transparent 14%, #000 30%); mask-image: radial-gradient(circle at 59% 45%, transparent 14%, #000 30%); animation: e5flk .24s steps(3) infinite; }
+@keyframes e5sl { 0% { opacity: 0; } 4% { opacity: 1; } 30% { opacity: .65; } 100% { opacity: .3; } }
+@keyframes e5flk { to { transform: rotate(9deg); } }
+/* (2) the fighter */
+.e5in { position: absolute; inset: 0; animation: e5slam .32s .22s cubic-bezier(.25, .9, .3, 1) both; }
+@keyframes e5slam { 0% { transform: translate(36cqw, 5cqh) scale(1.55) skewX(-12deg); opacity: 0; filter: blur(6px) brightness(3); } 45% { transform: translate(-2.2cqw, 0) scale(.95) skewX(2deg); opacity: 1; filter: blur(0) brightness(1.4); } 72% { transform: translate(.6cqw, 0) scale(1.02); filter: none; } 100% { transform: none; } }
+.e5cut { position: absolute; left: 62cqw; bottom: -12cqh; height: 104cqh; width: auto; max-width: none; transform: translateX(-50%) rotate(-2deg);
+  filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(0 -.5cqh 0 var(--bone)) drop-shadow(1.2cqh 1cqh 0 var(--red)) drop-shadow(2.2cqh 1.8cqh 0 rgba(10, 3, 4, .85)); }
+.e5fig .fg img { filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(1.8cqh 1.4cqh 0 var(--red)); }
+/* (3) foreground fx */
+.e5ink { position: absolute; max-width: none; transform: translate(-50%, -50%) rotate(var(--r)) scale(0); animation: e5ink .2s var(--dl) cubic-bezier(.2, 1.6, .4, 1) forwards; }
+@keyframes e5ink { to { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } }
+.e5dr { position: absolute; width: calc(var(--s) * 1cqh); height: calc(var(--s) * 1cqh); border-radius: 50%; background: var(--crim); box-shadow: inset -.2cqh -.2cqh 0 rgba(10, 3, 4, .5);
+  transform: translate(-50%, -50%) scale(0); animation: e5ink .16s var(--dl) cubic-bezier(.2, 1.6, .4, 1) forwards; }
+.e5sh { position: absolute; left: var(--x); top: var(--y); width: calc(var(--sz) * 1cqh); height: calc(var(--sz) * 1cqh); clip-path: polygon(var(--p1), var(--p2), var(--p3));
+  background: linear-gradient(135deg, rgba(246, 239, 233, .95), rgba(246, 239, 233, .2) 55%, rgba(215, 16, 44, .75)); opacity: 0; animation: e5sh .5s .38s cubic-bezier(.1, .8, .3, 1) forwards; }
+@keyframes e5sh { from { transform: translate(var(--ox), var(--oy)) scale(.3) rotate(0); opacity: 1; } to { transform: rotate(var(--rot)); opacity: .9; } }
+.e5cc { position: absolute; left: 40cqw; top: 82cqh; height: 21cqh; width: auto; max-width: none; transform: translate(-50%, -50%) rotate(-24deg); animation: e5cc .34s .3s cubic-bezier(.15, .8, .3, 1.15) both;
+  filter: drop-shadow(.8cqh .8cqh 0 rgba(10, 3, 4, .85)); }
+@keyframes e5cc { from { transform: translate(60cqw, -70cqh) rotate(-620deg) scale(.6); opacity: 0; } 30% { opacity: 1; } }
+.e5whip { position: absolute; left: -16cqw; top: 40cqh; width: 132cqw; height: auto; max-width: none; transform: rotate(-11deg) scale(.1, .42); transform-origin: 0 50%; animation: e5whip .2s .3s cubic-bezier(.3, 1.4, .4, 1) forwards; filter: drop-shadow(0 .5cqh 0 rgba(10, 3, 4, .8)); }
+@keyframes e5whip { to { transform: rotate(-11deg) scale(1, .42); } }
+/* (4) the line and name, left third */
+.e5ln { position: absolute; left: 6.5cqw; top: 13cqh; width: 34cqw; font: italic 900 calc(var(--fs, 8.4) * var(--u))/1.2 var(--loud); text-transform: uppercase; transform: rotate(-8deg); transform-origin: 0 0; }
+.e5ln .rw { opacity: 0; margin-right: .26em; margin-bottom: .1em; }
+.e5ln .rw.on { opacity: 1; animation: e5wp .22s cubic-bezier(.2, 1.5, .35, 1) both; }
+@keyframes e5wp { from { transform: translate(-3cqw, -2.5cqh) rotate(-14deg) scale(1.7); } }
+.e5ln .rw i { opacity: 0; }
+.e5ln .rw.on i { animation: e5lp .18s calc(var(--li) * 16ms) cubic-bezier(.3, 1.9, .45, 1) both; }
+@keyframes e5lp { from { opacity: 0; transform: rotate(calc(var(--r) + 28deg)) scale(2.1); } to { opacity: 1; transform: rotate(var(--r)); } }
+.e5nm { position: absolute; left: 6cqw; bottom: 8cqh; display: flex; align-items: center; gap: 1cqw; padding: calc(.8 * var(--u)) calc(2.2 * var(--u)) calc(.7 * var(--u)) calc(1.2 * var(--u)); background: var(--ink); color: var(--bone);
+  border-left: .7cqh solid var(--red); box-shadow: .7cqh .7cqh 0 var(--crim); font: italic 900 calc(3 * var(--u))/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; transform: rotate(-5deg) translateX(-40cqw);
+  animation: e5nm .24s .34s cubic-bezier(.2, 1.4, .35, 1) forwards; }
+.e5nm small { font-size: .5em; letter-spacing: .3em; color: var(--red2); }
+@keyframes e5nm { to { transform: rotate(-5deg) translateX(0); } }
+/* (5) the cut out: a bone slash along the seam, then the halves fly apart */
+.e5 .e5seam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; }
+.e5 .e5seam path { fill: none; stroke: var(--bone); stroke-width: 7px; vector-effect: non-scaling-stroke; stroke-dasharray: 2000; stroke-dashoffset: 2000; filter: drop-shadow(0 0 6px var(--red)); }
+.e5.cut .e5seam path { transition: stroke-dashoffset .12s cubic-bezier(.7, 0, .3, 1); stroke-dashoffset: 0; }
+.e5.split { background: transparent; }
+.e5.split .e5seam { opacity: 0; transition: opacity .2s .05s; }
+.e5.split .e5h.h1 { animation: e5o1 .42s cubic-bezier(.5, 0, .8, .5) forwards; }
+.e5.split .e5h.h2 { animation: e5o2 .42s cubic-bezier(.5, 0, .8, .5) forwards; }
+@keyframes e5o1 { 0% { filter: brightness(2.2); } 100% { transform: translate(-14cqw, -6cqh) rotate(-6deg); opacity: 0; filter: brightness(1); } }
+@keyframes e5o2 { 0% { filter: brightness(2.2); } 100% { transform: translate(14cqw, 8cqh) rotate(5deg); opacity: 0; filter: brightness(1); } }
+/* phones (3:4): the fighter lower and centred, the line across the top */
+.tall .e5cut { left: 60cqw; bottom: -6cqh; height: 78cqh; }
+.tall .e5clk { left: 58cqw; top: 56cqh; } .tall .e5clk svg { left: -40cqw; top: -40cqw; width: 80cqw; height: 80cqw; } .tall .e5clk .toll { left: -38cqw; top: -38cqw; width: 76cqw; height: 76cqw; }
+.tall .e5pn { left: -10cqw; top: -8cqh; width: 120cqw; height: 44cqh; clip-path: polygon(0 0, 100% 0, 100% 60%, 0 100%); transform: translateY(-50cqh); }
+.tall .e5pn.r { height: 47cqh; }
+.tall .e5ln { left: 5cqw; top: 10cqh; width: 84cqw; transform: rotate(-4deg); }
+.tall .e5nm { bottom: 4cqh; }
+.tall .e5cc { left: 22cqw; top: 82cqh; height: 18cqh; }
+.tall .e5b.b3 { top: 40cqh; }
+.tall .e5sl i { transform-origin: 59% 56%; }
+/* reduced motion: crossfades only, nothing moves or shakes */
+.e5.rm, .e5.rm * { animation: none !important; }
+.e5.rm { opacity: 0; transition: opacity .3s; } .e5.rm.on { opacity: 1; } .e5.rm.split { opacity: 0; transition: opacity .35s; }
+.e5.rm .e5b, .e5.rm .e5pn, .e5.rm .e5nm, .e5.rm .e5hand { transform: rotate(var(--rr, 0deg)); }
+.e5.rm .e5b { --rr: -12deg; } .e5.rm .e5nm { --rr: -5deg; }
+.e5.rm .e5ln .rw, .e5.rm .e5ln .rw i, .e5.rm .e5crk polygon, .e5.rm .e5sh { opacity: 1; } .e5.rm .e5sl { opacity: .3; } .e5.rm .e5seam { display: none; }
+.e5.rm .e5crk path { stroke-dashoffset: 0; } .e5.rm .e5ink, .e5.rm .e5dr { transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
+.e5.rm .e5whip { transform: rotate(-11deg) scale(1, .42); } .e5.rm .e5cc { transform: translate(-50%, -50%) rotate(-24deg); } .e5.rm .e5clk .toll { display: none; }
+@media (prefers-reduced-motion: reduce) { .rc.e5boil, .rc.e5boil.on, .rc.e5boil.boom { animation: none; transform: translate(-50%, -50%); transition: opacity .3s; } .e5w { display: none; } }
+
 /* ── Before / In the game: the game's own All-Out in a frame (1440 px wide, scaled) ── */
 .realwrap { position: absolute; inset: 0; z-index: 50; overflow: hidden; background: #07030a; display: none; }
 .realwrap iframe { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
@@ -330,6 +485,7 @@ img.rs { object-fit: cover; }
   <h1>All-Out, <span>Equinox</span></h1>
   <p>The All-Out Attack in the battle screen you're building (demo 161, look A): the same Well, the same big fighters and heads, the same All-Out plate. Every Shadow goes down, the plate asks, you say Go, and the party finishes it, four ways. Press Enter or click the screen to knock them down, then Enter for Go (Esc for Not yet).</p>
   <p>Pick who's in the party and who lands the last hit under the screen. This takes over from demo 144's All-Out looks.</p>
+  <p class="nowart"><strong>New, Dec 18: E</strong> is D animated the Persona 5 way: the card comes in as separate layers that each move on their own, with the clock striking midnight, red thread and broken glass. It's the first look now. Click or Enter skips it.</p>
   <p class="nowart"><strong>Now with your art (Dec 2):</strong> A's brawl cloud is your boiling ink-and-blood cloud, and your big red slash tears behind the finisher in A and behind the card in D. In B, your clock glass sits over the clock, cracks a little more as the strikes land, and bursts at midnight.</p>
 </header>
 <main class="wrap">
@@ -357,7 +513,7 @@ img.rs { object-fit: cover; }
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cV"><span class="lbl">Look</span>
-    <button type="button" data-v="a" aria-pressed="true">A · The red cloud</button><button type="button" data-v="b" aria-pressed="false">B · The clock strikes</button><button type="button" data-v="c" aria-pressed="false">C · The baton finisher</button><button type="button" data-v="d" aria-pressed="false">D · Finish card (mock)</button><button type="button" data-v="x" aria-pressed="false">Before (in the game today)</button></div>
+    <button type="button" data-v="e" aria-pressed="true">E · D animated (P5)</button><button type="button" data-v="a" aria-pressed="false">A · The red cloud</button><button type="button" data-v="b" aria-pressed="false">B · The clock strikes</button><button type="button" data-v="c" aria-pressed="false">C · The baton finisher</button><button type="button" data-v="d" aria-pressed="false">D · Finish card (mock)</button><button type="button" data-v="x" aria-pressed="false">Before (in the game today)</button></div>
   <div class="ctrl" id="cP"><span class="lbl">Party</span></div>
   <div class="ctrl" id="cW"><span class="lbl">Last hit</span></div>
   <div class="ctrl"><span class="lbl">Try</span><button type="button" id="bAgain">Start over</button><button type="button" id="bGo">Skip to the plate</button></div>
@@ -371,6 +527,7 @@ img.rs { object-fit: cover; }
       <li><b class="opt">B</b><strong>The clock strikes.</strong> The party dashes past as black silhouettes, and the screen turns into your clock face with the Shadows pinned under its glass. Every tick of the minute hand is one fighter's strike. At midnight everything stops, the clock tolls, the glass cracks and the Shadows shatter.</li>
       <li><b class="opt">C</b><strong>The baton finisher.</strong> Like Persona 5: the camera whips from fighter to fighter, each lands one big strike, and your pass hands slap the turn along (the sweet ones when Solar passes to a romance). Then a full-screen cut-in: the last hitter's head and big figure on red and black, their line across the bottom.</li>
       <li><b class="opt">D</b><strong>The finish card (mock).</strong> A short red-cloud brawl, then the card wipes in full screen the way the game does it now. The card here is a stand-in made from the fighter's big frame: the real cards need new art. The line goes in the left third, set by the game, so one card picture works for any line. Hanni, Yunjin and Hyein already have Equinox cards, so D shows theirs as they are.</li>
+      <li><b class="opt">E</b><strong>D, animated (Dec 18).</strong> A short brawl in the boiling cloud, the last hit freezes for a beat and the screen shakes, a black-and-red slash wipes across, then the finish card builds itself in layers like Persona 5's: the background (halftone, slanted red and bone bands, a clock whose hands snap to midnight, cracked glass, red thread) zooms in, your finish cut-out slams in with a camera push, ink, blood, glass and a thrown calling card fly in front, and the line punches in word by word in cut-out letters on the left. It holds with each layer drifting on its own, then a slash cuts the card in two and it falls away into the win screen.</li>
       <li><b class="opt">×</b><strong>Before.</strong> What Equinox does today: the pink-outlined dust cloud and Solstice's pink finish cards (Hanni, Yunjin and Hyein excepted).</li>
       <li><b class="opt">+</b><strong>In all of them.</strong> Not yet (Esc) closes the plate and the Shadows stay down, as in the game. The finish lines are the real ones from the game's data. Everyone stands in Equinox red, near-black and bone; no pink anywhere.</li>
     </ul>
@@ -384,6 +541,21 @@ img.rs { object-fit: cover; }
     </ul>
     <p class="art">12 pictures left (art list 69), all finish cards. Hanni, Yunjin and Hyein's cards are done.</p>
     <p class="ask"><strong>For Kat:</strong> which look, A, B or C (or a mix: B's clock with A's splash, say)? And should the finish line be in the card art, like Hanni's, or set by the game like D?</p>
+    <h2>Take E: new art</h2>
+    <p class="art"><strong>Already used in E:</strong> your finish cut-outs, the clock hands, the calling card back and the red thread frames (71A / 71B), the brawl cloud and the ink stains. Everything else in E is drawn in code for now. These pictures would make it look finished (red, near-black and bone only, no words in any of them):</p>
+    <ul class="artlist">
+      <li><strong>E1 · Finish background plate, one per fighter (15)</strong> · Solar, Haechan, Jungwon, Minji, Jihoon, Yunjin, Hanni, Hyein, Akihiko, Mitsuru, Yukari, Junpei, Aigis, Shinjiro, Koromaru. 16:9, 1920 × 1080, not transparent. A bold graphic Persona 5-style plate with no figure in it: slanted oxblood and bone bands, halftone dots, a big cracked clock ring behind where the fighter stands (right of centre), broken glass, red thread, a touch of that fighter's own motif (Haechan's headphones cord, Mitsuru's roses, Jihoon's light, and so on). The left third stays dark and calm for the line.</li>
+      <li><strong>E2 · Second finish pose per fighter (15)</strong> · the same 15. Transparent, about 1050 × 1300 like the finish cut-outs, same size and framing. A dynamic slam-in pose: lunging toward the viewer, weapon or fist forward, clothes and hair flying. Head and body face the same way.</li>
+      <li><strong>E3 · Ink and blood burst sheet</strong> · transparent, 3 × 2, each cell 512 × 512. One splash in six frames: a dot, the burst, full spatter with flying drops, then drips running. Near-black ink, oxblood blood, a few bone highlights.</li>
+      <li><strong>E4 · Red thread whip sheet</strong> · transparent, 3 × 2, each cell 1024 × 320. One long red thread cracking like a whip across the cell: slack, an S-curve, the tip snapping, then frayed ends falling.</li>
+      <li><strong>E5 · Glass shard sheet</strong> · transparent, 4 × 2, each cell 256 × 256. Eight separate pieces of broken clock glass, bone-white edges with red reflections, a few with a sliver of a numeral or a tick mark.</li>
+      <li><strong>E6 · Speed lines</strong> · transparent, 16:9, 1920 × 1080. Bone and red radial speed lines rushing toward a point at about 60% across and 45% down, the middle clear.</li>
+      <li><strong>E7 · Slash wipe band</strong> · transparent, 2400 × 1200. A hard diagonal near-black band with a jagged red leading edge and a thin bone hairline, for the wipe in and the cut at the end.</li>
+      <li><strong>E8 · Midnight clock ring</strong> · transparent, square, 1400 × 1400. A big ornate clock ring with Roman numerals and XII at the top, cracked bezel, no hands (yours are reused), bone and oxblood line art.</li>
+      <li><strong>E9 · Card split shatter sheet</strong> · transparent, 3 × 2, each cell 960 × 540 (16:9). The whole screen's glass breaking along a diagonal cut and flying apart in big panes, laid over the card as it splits.</li>
+      <li><strong>E10 · Name plate</strong> · transparent, 1200 × 300. A torn calling-card label: near-black paper with a red edge, a tiny clock and a pin, room for the name. No words.</li>
+    </ul>
+    <p class="art">38 pictures in all for E (15 plates, 15 poses, 8 shared pieces). The plates and poses matter most; the shared pieces replace code-drawn stand-ins.</p>
   </div>
 </section>
 <script>
@@ -407,7 +579,7 @@ img.rs { object-fit: cover; }
   var FOES = [{ n: "Twelve O'Clock", img: 'sx-twelve-oclock' }, { n: 'Candle Mass', img: 'sx-candle-mass' }];
   function has(w) { return !!(FIG[w] && FIG[w].sheets && FIG[w].sheets.idle); }
   var POOL = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro'].filter(has);
-  var picks = ['haechan', 'jungwon', 'minji'].filter(has), fin = 'solar', look = 'a';
+  var picks = ['haechan', 'jungwon', 'minji'].filter(has), fin = 'solar', look = 'e';
   function party() { return ['solar'].concat(picks); }
   function fsrc(w, f) { return RV + 'fighters/' + w + '/' + f + '.webp' + (REV && REV.v ? '?v=' + REV.v : ''); }
   var keep = [];
@@ -415,7 +587,10 @@ img.rs { object-fit: cover; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var timers = [], mode = 'ready';
-  function later(fn, ms) { var t = setTimeout(fn, RM.matches ? Math.min(ms, Math.max(60, ms * .6)) : ms); timers.push(t); return t; }
+  // ?slow=N plays everything N times slower (timers and CSS animations), for checking frames by eye
+  var SLOWK = Math.max(1, +(new URLSearchParams(location.search).get('slow')) || 1);
+  if (SLOWK > 1 && document.getAnimations) (function slowLoop() { document.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / SLOWK) a.playbackRate = 1 / SLOWK; }); requestAnimationFrame(slowLoop); })();
+  function later(fn, ms) { var t = setTimeout(fn, (RM.matches ? Math.min(ms, Math.max(60, ms * .6)) : ms) * SLOWK); timers.push(t); return t; }
   function clearLater() { timers.forEach(clearTimeout); timers = []; }
 
   /* ── Lettering ── */
@@ -555,7 +730,7 @@ img.rs { object-fit: cover; }
 
   /* ── The fight up to the plate ── */
   function reset() {
-    clearLater(); camRest(0); mode = 'ready';
+    clearLater(); camRest(0); mode = 'ready'; skipE = null; F.classList.remove('e5hs');
     $('cut').innerHTML = ''; $('fx').innerHTML = ''; $('fxw').innerHTML = ''; $('stamp').className = 'stamp'; $('ao').classList.remove('on'); $('handx').className = 'handx';
     F.classList.remove('inkdim', 'show');
     buildFoes(); paintFoes(); buildStage(); buildHeads(); hint();
@@ -597,7 +772,7 @@ img.rs { object-fit: cover; }
     $('ao').classList.remove('on');
     if (!go) { mode = 'held'; hint(); stampArt('onemore', '', '', 900); return; }
     mode = 'busy'; hint(); camRest(300); F.classList.add('show');
-    ({ a: lookA, b: lookB, c: lookC, d: lookD })[look](finale);
+    ({ a: lookA, b: lookB, c: lookC, d: lookD, e: lookE })[look](finale);
   }
   function finale() {
     $('cut').innerHTML = ''; F.classList.remove('inkdim', 'show');
@@ -826,6 +1001,134 @@ img.rs { object-fit: cover; }
     later(done, 2600);
   }
 
+  /* ── E: D animated, P5-style (Dec 18). A short boiling brawl, the last hit's hit-stop and shake, the slash wipe, then the
+     finish card in layers: (1) the plate (halftone, slanted bands, the clock striking, cracked glass, red thread), (2) Kat's
+     finish cut-out (71B) slamming in, (3) foreground ink, blood, glass, the thrown calling card and the thread whip, (4) the
+     line punched in word by word in cut-out letters, then held with parallax, then (5) slashed in two into the results.
+     Click or Enter skips. Reduced motion: the cloud and the card fade in and out. ── */
+  var FN = REV && REV.finish || {}, FNP = RV + 'finish/', FNV = '?v=' + (REV && REV.v || 1), skipE = null;
+  function cutSrc(w) { return FN.cut && FN.cut[w] ? FNP + w + '.webp' + FNV : null; }
+  function finPre(w) {
+    var l = [cutSrc(w)]; for (var i = 0; i < 6; i++) if (FN.thread) l.push(FNP + 'thread-' + i + '.webp' + FNV);
+    ['card-back', 'hand-hour', 'hand-minute'].forEach(function (n) { if (FN[n]) l.push(FNP + n + '.webp' + FNV); });
+    l.forEach(function (s) { if (!s) return; var im = new Image(); im.src = s; keep.push(im); });
+  }
+  function lookE(done) {
+    var L = $('cut'), who = order(), tall = F.classList.contains('tall'), over = false;
+    function end() { if (over) return; over = true; skipE = null; F.classList.remove('e5hs'); done(); }
+    skipE = function () { clearLater(); L.innerHTML = ''; $('fx').innerHTML = ''; $('stage').classList.remove('e5shk'); L.classList.remove('e5shk'); end(); };
+    F.classList.add('inkdim');
+    L.innerHTML = '<div class="rc e5boil" id="rc">' + cloudArt() + '</div><div class="rcf" id="rcf"></div><div class="rcs" id="rcs"></div>';
+    var cl = $('rc'); void cl.offsetWidth; cl.classList.add('on'); flash(true); shake();
+    if (RM.matches) { later(function () { cardE(end); }, 700); return; }
+    var c = tall ? [50, 46] : [24, 52], N = Math.min(5, Math.max(4, who.length + 1)), t = 160;
+    function punch(k) {
+      var w = who[k % who.length], s = SPOTS[k % SPOTS.length], nf = tall ? 22 : 30;
+      var sx = tall ? 50 + (s[0] - 24) * 1.6 : s[0], sy = tall ? 46 + (s[1] - 52) * .7 : s[1];
+      var el = fg(w, 'attack-2', { x: sx, b: 100 - sy - nf / 2, nf: nf, face: s[2], cls: 'pk' });
+      el.style.setProperty('--ix', ((c[0] - sx) * .5).toFixed(1) + 'cqw'); el.style.setProperty('--iy', ((c[1] - sy) * .5).toFixed(1) + 'cqh');
+      $('rcs').appendChild(el);
+      later(function () {
+        setF(el, 'attack-3'); var p = cq(sx + (c[0] - sx) * .4, sy + (c[1] - sy) * .4);
+        popF(k % 2 ? 'crit' : 'hit', p.x, p.y, 18);
+        if (XA.hasFx && XA.hasFx('ink')) { var im = document.createElement('img'); im.alt = ''; im.src = XA.fx('ink', k % 6); im.style.cssText = 'left:' + (p.x + (k % 3 - 1) * 30) + 'px;top:' + (p.y + (k % 2 ? 20 : -20)) + 'px;height:calc(' + (8 + (k % 3) * 3) + ' * var(--u));--r:' + (k * 83 % 360) + 'deg'; $('rcf').appendChild(im); }
+        if (k === 1 || k === 3) { var d = document.createElement('div'); d.className = 'wd'; d.style.left = p.x + 'px'; d.style.top = (p.y - 40) + 'px'; d.style.setProperty('--r', (k % 4 === 1 ? -9 : 8) + 'deg'); d.innerHTML = rn(WORDS[k % WORDS.length]); $('rcs').appendChild(d); later(function () { d.remove(); }, 620); }
+        shake();
+      }, 110);
+      later(function () { setF(el, 'attack-4'); }, 240);
+      later(function () { el.remove(); }, 560);
+    }
+    for (var k = 0; k < N; k++) { (function (k) { later(function () { punch(k); }, t); })(k); t += k < 2 ? 190 : 150; }
+    // the last hit: the finisher bursts out of the middle, everything freezes for a beat, then the heavy shake
+    later(function () {
+      var nf = tall ? 34 : 50, el = fg(fin, 'attack-2', { x: c[0], b: 100 - c[1] - nf * .5, nf: nf, face: tall ? 'left' : 'right', cls: 'e5big' });
+      $('rcs').appendChild(el);
+      later(function () {
+        setF(el, 'attack-3'); var p = cq(c[0], c[1] - 4); popF('crit', p.x, p.y, 34, { ms: 50 }); slash(p.x, p.y, -24); slash(p.x, p.y, 30);
+        flash(); F.classList.add('e5hs');                                              // hit-stop
+        later(function () {
+          F.classList.remove('e5hs'); flash(true); cracks(p.x, p.y, 10); shards(p.x, p.y, 22);
+          [L, $('stage')].forEach(function (e) { e.classList.remove('e5shk'); void e.offsetWidth; e.classList.add('e5shk'); });
+          cl.classList.add('boom');
+        }, 150);
+        later(function () { cardE(end); }, 330);
+      }, 90);
+    }, t + 40);
+  }
+  function cardE(end) {
+    var L = $('cut'), tall = F.classList.contains('tall'), rm = RM.matches, src = cutSrc(fin), line = LINE[fin] || '';
+    var i, k, h = '', r = function (a, b) { return a + Math.random() * (b - a); };
+    // (1) the plate
+    var ticks = ''; for (i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, m = i % 5 === 0, r1 = m ? 39 : 41.5; ticks += '<line class="tk' + (m ? ' m' : '') + '" x1="' + (Math.sin(a) * r1).toFixed(2) + '" y1="' + (-Math.cos(a) * r1).toFixed(2) + '" x2="' + (Math.sin(a) * 43).toFixed(2) + '" y2="' + (-Math.cos(a) * 43).toFixed(2) + '"/>'; }
+    var hand = function (n, len, a0) { var d = FN['hand-' + n]; if (!d) return ''; var hh = len, ww = hh * d.size[0] / d.size[1];
+      return '<img class="e5hand" alt="" src="' + FNP + 'hand-' + n + '.webp' + FNV + '" style="width:' + ww.toFixed(2) + 'cqh;height:' + hh + 'cqh;left:' + (-d.pivot[0] * ww).toFixed(2) + 'cqh;top:' + (-d.pivot[1] * hh).toFixed(2) + 'cqh;transform-origin:' + d.pivot[0] * 100 + '% ' + d.pivot[1] * 100 + '%;--a0:' + a0 + 'deg">'; };
+    var ix = tall ? 92 : 98, iy = tall ? 50 : 40, crk = '';                                 // the glass cracks from the impact point
+    for (i = 0; i < 11; i++) { var an = i / 11 * Math.PI * 2 + r(-.2, .2), x = ix, y = iy, d = 'M' + x + ' ' + y; for (k = 0; k < 5; k++) { an += r(-.3, .3); var Ln = r(7, 16); x += Math.cos(an) * Ln; y += Math.sin(an) * Ln * .8; d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1); } crk += '<path d="' + d + '"/>'; }
+    for (i = 0; i < 4; i++) { var a1 = r(0, 6.28), a2 = a1 + r(.4, .9); crk += '<polygon points="' + ix + ',' + iy + ' ' + (ix + Math.cos(a1) * 30).toFixed(1) + ',' + (iy + Math.sin(a1) * 24).toFixed(1) + ' ' + (ix + Math.cos(a2) * 30).toFixed(1) + ',' + (iy + Math.sin(a2) * 24).toFixed(1) + '"/>'; }
+    h += '<div class="e5L e5bg"><div class="e5d"><div class="e5z"><i class="e5base"></i><i class="e5ht"></i><i class="e5ht b"></i>' +
+      (FN.thread ? '<img class="e5thr" alt="" src="' + FNP + 'thread-0.webp' + FNV + '">' : '') +
+      '<div class="e5clk"><svg viewBox="-48 -48 96 96" aria-hidden="true"><circle class="rg" r="47"/><circle class="rr" r="44.5"/><circle class="rg" r="37"/>' + ticks + '<text x="0" y="-29" text-anchor="middle">XII</text><text x="29" y="2.5" text-anchor="middle">III</text><text x="0" y="34" text-anchor="middle">VI</text><text x="-29" y="2.5" text-anchor="middle">IX</text></svg><i class="toll"></i>' +
+      hand('minute', 40, 220) + hand('hour', 27, 150) + '</div>' +
+      '<i class="e5b b3"></i><i class="e5b b1"></i><i class="e5b b2"></i><i class="e5b b4"></i>' +
+      '<svg class="e5crk" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">' + crk + '</svg>' +
+      '<i class="e5pn r"></i><i class="e5pn k"></i></div></div></div>';
+    h += '<div class="e5L e5sl"><i></i></div>';
+    // (2) the fighter: Kat's finish cut-out; anyone without one gets their big strike frame
+    h += '<div class="e5L e5fig"><div class="e5in"><div class="e5d">' + (src ? '<img class="e5cut" alt="' + esc(NM[fin]) + ': All-Out finish" src="' + src + '">' : '') + '</div></div></div>';
+    // (3) foreground: ink and blood, glass shards, the thrown calling card, the thread whip
+    var fx = '';
+    if (XA.hasFx && XA.hasFx('ink')) [[36, 30, 15, .4], [86, 22, 12, .42], [80, 80, 19, .46], [30, 88, 11, .5], [96, 58, 9, .44]].forEach(function (p, j) {
+      fx += '<img class="e5ink" alt="" src="' + XA.fx('ink', (j * 2 + fin.length) % 6) + '" style="left:' + p[0] + '%;top:' + p[1] + '%;height:' + p[2] + 'cqh;--r:' + (j * 71 % 360) + 'deg;--dl:' + p[3] + 's">'; });
+    for (i = 0; i < 9; i++) fx += '<i class="e5dr" style="left:' + (i % 2 ? r(30, 46) : r(82, 98)).toFixed(1) + '%;top:' + r(52, 94).toFixed(1) + '%;--s:' + r(.6, 2.2).toFixed(2) + ';--dl:' + r(.38, .55).toFixed(2) + 's"></i>';
+    var pt = function () { return Math.round(r(0, 100)) + '% ' + Math.round(r(0, 100)) + '%'; };
+    for (i = 0; i < 14; i++) { var sa = r(0, 6.28), sd = r(18, 52), sx = (tall ? 58 : 60) + Math.cos(sa) * sd * (tall ? .9 : .8), sy = 44 + Math.sin(sa) * sd * .7;
+      fx += '<i class="e5sh" style="--x:' + sx.toFixed(1) + 'cqw;--y:' + sy.toFixed(1) + 'cqh;--sz:' + r(2.5, 8).toFixed(1) + ';--ox:' + (-Math.cos(sa) * sd * .8).toFixed(1) + 'cqw;--oy:' + (-Math.sin(sa) * sd * .7).toFixed(1) + 'cqh;--rot:' + Math.round(r(-200, 200)) + 'deg;--p1:' + pt() + ';--p2:' + pt() + ';--p3:' + pt() + '"></i>'; }
+    if (FN['card-back']) fx += '<img class="e5cc" alt="" src="' + FNP + 'card-back.webp' + FNV + '">';
+    if (FN.thread) fx += '<img class="e5whip" alt="" src="' + FNP + 'thread-0.webp' + FNV + '">';
+    h += '<div class="e5L e5fx"><div class="e5d">' + fx + '</div></div>';
+    // (4) the line, left third, and the name plate
+    var fs = line.length > 24 ? 7.6 : line.length > 14 ? 9 : 10.4; if (tall) fs *= 1.55; else fs = Math.min(fs, 60 / (.8 * Math.max.apply(null, line.split(' ').map(function (w) { return w.length; }).concat([1]))));   // the longest word fits the left third
+    h += '<div class="e5L e5txt"><div class="e5d"><div class="e5ln" style="--fs:' + fs + '">' + rn(line) + '</div><div class="e5nm">' + esc(NM[fin]) + ' <small>· finish · XII</small></div></div></div>';
+    var H = '<div class="e5c">' + h + '</div>';
+    L.innerHTML = '<div class="e5' + (rm ? ' rm' : '') + '" id="e5"><div class="e5h h1">' + H + '</div><div class="e5h h2">' + H + '</div>' +
+      '<svg class="e5seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 -6L42 106"/></svg></div>' + (rm ? '' : '<div class="e5w"><div class="mv"><i class="k"></i><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div></div>');
+    var E = $('e5'); F.classList.add('inkdim');
+    if (!src) Array.prototype.forEach.call(E.querySelectorAll('.e5fig .e5d'), function (b) { b.appendChild(fg(fin, 'attack-3', { x: 62, b: -16, nf: 104, face: 'left' })); });
+    // the letters of each word count up (--li) so they pop in one after another
+    var halves = [E.querySelector('.h1'), E.querySelector('.h2')];
+    halves.forEach(function (hv) { Array.prototype.forEach.call(hv.querySelectorAll('.e5ln .rw'), function (w) { Array.prototype.forEach.call(w.children, function (c, n) { c.style.setProperty('--li', n); }); }); });
+    var words = halves.map(function (hv) { return hv.querySelectorAll('.e5ln .rw'); }), nW = words[0].length;
+    function each(sel, fn) { halves.forEach(function (hv) { Array.prototype.forEach.call(hv.querySelectorAll(sel), fn); }); }
+    foes.forEach(function (f) { f.gone = true; }); paintFoes();
+    if (rm) {
+      words.forEach(function (ws) { Array.prototype.forEach.call(ws, function (w) { w.classList.add('on'); }); });
+      void E.offsetWidth; E.classList.add('on');
+      later(function () { E.classList.add('split'); }, 2000); later(end, 2400); return;
+    }
+    // the slam lands at ~380 ms: shake, flash, the thread whips through its frames and snaps
+    var SL = 380;
+    later(function () { flash(); [L].forEach(function (e) { e.classList.remove('e5shk'); void e.offsetWidth; e.classList.add('e5shk'); }); }, SL);
+    if (FN.thread) for (i = 1; i < 6; i++) (function (i) { later(function () { each('.e5whip', function (im) { im.src = FNP + 'thread-' + i + '.webp' + FNV; }); }, SL - 40 + i * (i < 3 ? 55 : 80)); })(i);
+    var W0 = SL + 40, GAP = nW > 4 ? 80 : 105;
+    for (i = 0; i < nW; i++) (function (i) { later(function () {
+      words.forEach(function (ws) { ws[i].classList.add('on'); });
+      if (i === nW - 1) flash(true);
+    }, W0 + i * GAP); })(i);
+    var wordsEnd = W0 + nW * GAP + 200, EXIT = Math.min(2350, Math.max(1950, wordsEnd + 800));
+    // little jolts while it's held: one word at a time knocks loose and settles
+    for (var tj = wordsEnd; tj < EXIT - 120; tj += 290) (function (tj, n) { later(function () {
+      if (!nW) return; var j = (n * 3 + fin.length) % nW;
+      words.forEach(function (ws) { if (ws[j].animate) ws[j].animate([{ transform: 'none' }, { transform: 'translate(.35cqw, -.5cqh) rotate(' + (n % 2 ? 4 : -4) + 'deg) scale(1.08)' }, { transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.3,1.6,.4,1)' }); });
+    }, tj); })(tj, Math.round(tj / 290));
+    // (5) the cut: a bone slash along the seam, then the halves fly apart into the results
+    later(function () { E.classList.add('cut'); }, EXIT);
+    later(function () {
+      E.classList.add('split'); flash(true); shake();
+      var p = cq(51, 50); shards(p.x, p.y, 26); popF('crit', p.x, p.y, 30, { ms: 45 });
+    }, EXIT + 130);
+    later(end, EXIT + 520);
+  }
+
   /* ── Controls ── */
   function pressed(box, attr, val) { Array.prototype.forEach.call(document.querySelectorAll('#' + box + ' button[' + attr + ']'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); }); }
   function buildPicker() {
@@ -840,7 +1143,7 @@ img.rs { object-fit: cover; }
     buildPicker(); if (look === 'x') realOpen(); else reset(); F.focus();
   });
   $('cW').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-f]'); if (!b) return; fin = b.dataset.f; buildPicker();
+    var b = e.target.closest('button[data-f]'); if (!b) return; fin = b.dataset.f; finPre(fin); buildPicker();
     if (look === 'x') realOpen(); else if (mode !== 'busy') { if (mode === 'over') reset(); } F.focus();
   });
   $('cV').addEventListener('click', function (e) {
@@ -867,10 +1170,11 @@ img.rs { object-fit: cover; }
   }
   F.addEventListener('keydown', function (e) {
     if (look === 'x') return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
+    if ((e.key === 'Enter' || e.key === ' ') && mode === 'busy' && skipE) { e.preventDefault(); skipE(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
     else if (e.key === 'Escape' && mode === 'ao') { e.preventDefault(); answer(false); }
   });
-  F.addEventListener('click', function (e) { if (look === 'x' || e.target.closest('button')) return; if (mode === 'ready' || mode === 'over' || mode === 'held') advance(); });
+  F.addEventListener('click', function (e) { if (look === 'x' || e.target.closest('button')) return; if (mode === 'ready' || mode === 'over' || mode === 'held') advance(); else if (mode === 'busy' && skipE) skipE(); });
 
   /* ── Before: Equinox's All-Out today. The game's own stylesheet in a frame and battle.js allOutSequence's markup,
      copied as it is (the theme burst is left out: it only plays for a worn outfit). BEFORE runs inside the frame. ── */
@@ -961,7 +1265,7 @@ img.rs { object-fit: cover; }
   }
   if (window.ResizeObserver) new ResizeObserver(layout).observe(F); else window.addEventListener('resize', layout);
   F.classList.toggle('tall', F.clientWidth / F.clientHeight < 1.2);
-  party().forEach(preload);
+  party().forEach(preload); finPre(fin);
   buildPicker();
   if (!has('solar')) { $('hint').textContent = 'The battle art’s index didn’t load.'; return; }
   reset();
