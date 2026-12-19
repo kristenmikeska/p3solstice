@@ -55,6 +55,23 @@
     yunjin: 'left', jihoon: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
     chaewon: 'left', sakura: 'left', kazuha: 'left', eunchae: 'left' }; // Act VI's four: TODO(Kat) check by eye
   const DASH_FLIP = { aigis: 1, mitsuru: 1, junpei: 1 };
+  // Solar's remade frames (EQUINOX-ART-TODO 90, Dec 19): her sheets hold 8-11 frames, so her moves run through these longer
+  // lists at shorter steps; slots 0-5 of each sheet keep the old meanings (rest poses, single poses), the new in-betweens sit
+  // at 6+. key: [[sheet, n] list, ms per frame]; a fighter or key missing here plays the call's own six-frame list.
+  // IDLE_MS: ms per breathing frame (the tick is TICK ms; the six-frame fighters step every 340).
+  const S_ = (s, l) => l.map(n => [s, n]);
+  const FLOW = { solar: {
+    atkUp: [S_('attack', [0, 6, 1]), 100], atkFast: [S_('attack', [2, 7, 3, 4]), 105],
+    atkHits: [[300, 2], [385, 7], [470, 3], [640, 4], [980, 5]],
+    pick: [S_('persona', [6]), 100], callUp: [S_('persona', [0, 1, 2]), 170], cast: [S_('persona', [7, 3, 4, 8]), 95],
+    hurt: [S_('hurt', [0, 1, 6]), 105], hurtBack: [S_('hurt', [1, 6]), 190], ko: [S_('hurt', [7, 8]), 160],
+    dodge: [S_('moves', [7, 1]), 190], dash: [S_('moves', [6, 0]), 300], allout: [S_('moves', [6, 0]), 350],
+    guard: [S_('commands', [0, 1]), 150], item: [S_('commands', [2, 3, 7]), 170], point: [S_('commands', [8, 4]), 120],
+    wave: [S_('commands', [9, 5]), 250], win: [S_('moves', [2, 8, 3, 9, 4]), 145]
+  } };
+  const IDLE_MS = { solar: 255 }, TICK = 85;
+  const fw = (f, key, list, ms) => { const x = FLOW[f.mid] && FLOW[f.mid][key]; return x || [list, ms]; };
+  const ATK_HITS = [[300, 2], [470, 3], [780, 4], [980, 5]];
   // standing heights, Solar = 1 (body-place.js's sizing targets)
   const HT = { solar: 1, haechan: 1.06, jungwon: 1.08, jihoon: 1.1, akihiko: 1.1, shinjiro: 1.14, junpei: 1.07, mitsuru: 1.04, yukari: .98, minji: 1,
     hanni: .97, hyein: .99, yunjin: 1.01, aigis: 1, ken: .88, koromaru: 1, chaewon: .99, sakura: .98, kazuha: 1.03, eunchae: .97 };
@@ -156,7 +173,9 @@
     figs.forEach(f => {
       if (f.hold || f.legacy) return;
       if (restOf(f)) return;
-      f.n = (f.n + 1) % 6; show(f, 'idle', f.n);
+      f.t = (f.t || 0) + TICK; const every = IDLE_MS[f.mid] || 340;
+      if (f.t < every) return; f.t = 0;
+      f.n = (f.n + 1) % ((f.d && f.d.sheets.idle) || 6); show(f, 'idle', f.n);
     });
   }
   function stop() { if (tick) { clearInterval(tick); tick = null; } timers.forEach(clearTimeout); timers = []; }
@@ -446,7 +465,7 @@
     dressCards();
     arrange(); fitFoes(); camLayers();
     watch();
-    tick = setInterval(step, 340);
+    tick = setInterval(step, TICK);
   }
 
   /* ── The moments battle.js tells us about ── */
@@ -474,13 +493,13 @@
       const f = figs.get(o.u.id), c = o.c;
       if (!f) return;
       if (c === 'attack') pose(f, 'attack', 0);
-      else if (c === 'skill' || c === 'theurgy' || c === 'duo' || c === 'six' || c === 'bond') pose(f, 'persona', 0);
+      else if (c === 'skill' || c === 'theurgy' || c === 'duo' || c === 'six' || c === 'bond') seq(f, ...fw(f, 'pick', [['persona', 0]], 100), 'hold');
       else if (c === 'item') pose(f, 'commands', 2);
       else if (c === 'tactics') {
-        pose(f, 'commands', 4);
+        seq(f, ...fw(f, 'point', [['commands', 4]], 120), 'hold');
         figs.forEach(m => { if (m !== f && !m.legacy && !(unitOf(m) || {}).dead) { m.el.classList.add('pick'); pose(m, 'attack', 0); } });
       } else if (c === 'escape') { f.flip = true; face(f); pose(f, 'idle', 0); cam(figPt(f, .5, .45), 1.3, 2, 420, .52, .5); }
-      else if (c === 'shift') pose(f, 'commands', 5);
+      else if (c === 'shift') seq(f, ...fw(f, 'wave', [['commands', 5]], 250), 'hold');
     },
     use(o) {
       const f = figs.get(o.u.id); if (!f) return null;
@@ -489,33 +508,31 @@
       if (o.kind === 'persona') {
         const t0 = o.e && o.e.tgts && o.e.tgts[0];
         f._tp = t0 && BT.enemies.has(t0) ? foePt(t0) : null; // read now, before the camera moves
-        seq(f, [['persona', 0], ['persona', 1]], 260, 'hold');
+        seq(f, ...fw(f, 'callUp', [['persona', 0], ['persona', 1]], 260), 'hold');
         if (!fast) cam(figPt(f, .45, .2), 1.45, -2.5, 520, .56, .42);
         return null;
       }
       // Attack: the camera pushes in on the wind-up, she lunges at the Shadow (the box slides over), strikes, comes back
       const tgt = o.e && o.e.tgts && o.e.tgts[0], fp = tgt && foePt(tgt);
-      if (fast || f.legacy) { if (!f.legacy) seq(f, [['attack', 2], ['attack', 3], ['attack', 4]], 140, 200); return null; }
+      if (fast || f.legacy) { if (!f.legacy) seq(f, ...fw(f, 'atkFast', [['attack', 2], ['attack', 3], ['attack', 4]], 140), 200); return null; }
       const hp = figPt(f, .5, .42);
       cam(hp, 1.35, -2, 360, .58, .5);
-      seq(f, [['attack', 0], ['attack', 1]], 150, 'hold');
+      seq(f, ...fw(f, 'atkUp', [['attack', 0], ['attack', 1]], 150), 'hold');
       return new Promise(res => {
         later(res, 470);
+        const hits = (FLOW[f.mid] && FLOW[f.mid].atkHits) || ATK_HITS;
+        hits.forEach(h => fl(f, h[0], () => show(f, 'attack', h[1])));
         fl(f, 300, () => {
-          show(f, 'attack', 2);
           if (fp && hp && wide()) { f.el.style.setProperty('--lx', Math.round(fp.x - hp.x + fp.w * .35) + 'px'); f.el.classList.add('lunge'); cam({ x: fp.x + fp.w * .2, y: fp.y }, 1.22, 1.5, 260, .5, .5); }
         });
-        fl(f, 470, () => show(f, 'attack', 3));
         later(() => f.el.classList.remove('lunge'), 780);
-        fl(f, 780, () => show(f, 'attack', 4));
         later(() => camRest(520), 980);
-        fl(f, 980, () => show(f, 'attack', 5));
         fl(f, 1300, () => rest(f));
       });
     },
     cast(o) {
       const f = figs.get(o.u.id); if (!f) return;
-      seq(f, [['persona', 2], ['persona', 3], ['persona', 4]], 110, 'hold');
+      seq(f, ...fw(f, 'cast', [['persona', 2], ['persona', 3], ['persona', 4]], 110), 'hold');
       const fp = f._tp; f._tp = null;
       if (fp && !A.rush()) cam({ x: fp.x, y: fp.y }, 1.22, 1.5, 460, .5, .5);
       else camRest(300);
@@ -536,17 +553,17 @@
       if (!o.onEnemy && o.t) {
         const f = figs.get(o.t.id);
         if (f && e.amount > 0 && e.aff !== 'drain') {
-          if (e.killed) { f.tok++; f.hold = false; rest(f); }
-          else if (f === front) { seq(f, [['hurt', 0], ['hurt', 1]], 150, 120); if (!quietMo()) { f.el.classList.remove('recoil'); void f.el.offsetWidth; f.el.classList.add('recoil'); later(() => f.el.classList.remove('recoil'), 300); } }
-          else { seq(f, [['hurt', 1]], 380); }
+          if (e.killed) { const k = FLOW[f.mid] && FLOW[f.mid].ko; if (k && !still()) seq(f, k[0], k[1]); else { f.tok++; f.hold = false; rest(f); } }
+          else if (f === front) { seq(f, ...fw(f, 'hurt', [['hurt', 0], ['hurt', 1]], 150), 120); if (!quietMo()) { f.el.classList.remove('recoil'); void f.el.offsetWidth; f.el.classList.add('recoil'); later(() => f.el.classList.remove('recoil'), 300); } }
+          else { seq(f, ...fw(f, 'hurtBack', [['hurt', 1]], 380)); }
         }
         lowCheck();
       }
     },
-    miss(o) { const f = figs.get(o.t.id); if (f) seq(f, [['moves', 1]], 380); },
+    miss(o) { const f = figs.get(o.t.id); if (f) seq(f, ...fw(f, 'dodge', [['moves', 1]], 380)); },
     guard(o) {
       const f = figs.get(o.u.id); if (!f) return;
-      seq(f, [['commands', 0], ['commands', 1]], 180, 'hold');
+      seq(f, ...fw(f, 'guard', [['commands', 0], ['commands', 1]], 180), 'hold');
       fl(f, 700, () => rest(f));
       if (!A.rush() && !quietMo()) {
         const h = figPt(f, .5, .5); if (h) fxAdd('gx-shield', h.x, h.y, SHIELD, 1350);
@@ -555,7 +572,7 @@
     },
     item(o) {
       const f = figs.get(o.u.id); if (!f) return;
-      seq(f, [['commands', 2], ['commands', 3]], 240, 300);
+      seq(f, ...fw(f, 'item', [['commands', 2], ['commands', 3]], 240), 300);
       if (!A.rush() && !quietMo()) {
         cam(figPt(f, .42, .4), 1.35, -2, 380, .55, .5);
         later(() => { const s = figPt(f, .3, .3); if (s) fxAdd('gx-vial', s.x, s.y, VIAL, 1050); }, 220);
@@ -564,12 +581,12 @@
     },
     escape(o) {
       const f = front; if (!f) return;
-      if (o.ok) { f.flip = true; seq(f, [['moves', 0]], 600, 'hold'); }
-      else { seq(f, [['moves', 1]], 380); later(() => { f.flip = false; face(f); }, 400); camRest(400); }
+      if (o.ok) { f.flip = true; seq(f, ...fw(f, 'dash', [['moves', 0]], 600), 'hold'); }
+      else { seq(f, ...fw(f, 'dodge', [['moves', 1]], 380)); later(() => { f.flip = false; face(f); }, 400); camRest(400); }
     },
     shift(o) {
       const a = figs.get(o.a.id), b = figs.get(o.b.id);
-      if (a) seq(a, [['commands', 5]], 500);
+      if (a) seq(a, ...fw(a, 'wave', [['commands', 5]], 250), 250);
       if (A.rush() || A.cutins() === 'off') return null;
       return hands(o.a, o.b);
     },
@@ -608,13 +625,13 @@
       wipe();
       if (hasUI('start')) el.insertAdjacentHTML('beforeend', '<span class="gx-start"><span class="sa"><img alt="" src="' + ui('start') + '"><b>Fight!</b></span></span>');
     },
-    allout(o) { const f = o.u && figs.get(o.u.id); if (f) seq(f, [['moves', 0]], 700); },
+    allout(o) { const f = o.u && figs.get(o.u.id); if (f) seq(f, ...fw(f, 'allout', [['moves', 0]], 700)); },
     win(o) {
       camRest(300);
       arrange();
       figs.forEach(f => {
         const u = unitOf(f); if (!u || u.dead || f.legacy) return;
-        if (f === front) seq(f, [['moves', 2], ['moves', 3], ['moves', 4]], 240, 'hold'); else pose(f, 'moves', 4);
+        if (f === front) seq(f, ...fw(f, 'win', [['moves', 2], ['moves', 3], ['moves', 4]], 240), 'hold'); else pose(f, 'moves', 4);
         f.el.classList.add('win');
       });
       stampArt('victory', 'Victory', 1500);

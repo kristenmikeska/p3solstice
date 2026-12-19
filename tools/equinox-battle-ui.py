@@ -374,6 +374,8 @@ def sheet_scale(tpl, regs):
 def cut_fighters(index, pv, only=None):
     got = index.get('fighters', {})
     for who in (only or FIGHTERS):
+        if got.get(who, {}).get('hq'):       # remade one picture per frame (tools/equinox-solar-hq.py, Dec 19): never re-cut here
+            print(f'  {who}: hq frames (tools/equinox-solar-hq.py), skipped'); continue
         # a sheet Kat had to make in tries (eq-big-yunjin-commands-1/-2/-3.png, Dec 1): the first try is the full 3 x 2 sheet
         # a redo saved beside the first try as eq-big-<who>-<sheet>-v2.png wins over it (Dec 13: Ken's Persona sheet, Evoker redo)
         srcs = [(k, ew.src_one(f'eq-big-{who}-{k}-v2.png') or ew.src_one(f'eq-big-{who}-{k}.png') or ew.src_one(f'eq-big-{who}-{k}-1.png')) for k in SHEETS]
@@ -449,7 +451,7 @@ def cut_fighters(index, pv, only=None):
 PASS = ['slap', 'haechan', 'jungwon', 'akihiko', 'jihoon', 'minji', 'shinjiro']                  # 65C0-C6: eq-pass-<who>.png
 FX = {'crit': 'anim', 'weak': 'anim', 'ink': 'decal', 'hit': 'anim'}                               # 65D1-D4: eq-fx-<name>.png
 # the frames' version: EQXArt adds ?v= to every fighter frame (a re-cut keeps the file names); bump it on any re-cut
-REV = 3
+REV = 4   # Dec 19: Solar's hq frames (equinox-solar-hq.py bumps index.v itself)
 
 
 def grid_cells(a):
@@ -932,7 +934,7 @@ def main():
     if 'theurgy' in what: print('Theurgy layers (71G)'); cut_theurgy(index, pv)
     if 'finish' in what: print('Finish (71A, 71B)'); cut_finish(index, pv)
     if 'six' in what: print('Six Strands (83)'); cut_six(index, pv)
-    index['v'] = REV
+    index['v'] = max(REV, index.get('v', 0))
     OUT.mkdir(parents=True, exist_ok=True)
     idx_path.write_text('// Equinox battle revamp art (EQUINOX-ART-TODO 64 / 65), written by tools/equinox-battle-ui.py: do not edit by hand.\n'
                         '// ui / heads: [w, h] of each trimmed piece; fighters: one canvas per fighter for every sheet, the ground line\n'

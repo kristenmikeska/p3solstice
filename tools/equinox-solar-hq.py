@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Solar's remade battle frames (EQUINOX-ART-TODO 90, Dec 19 2026): one picture per frame (Kat's eq-battle2-solar-*.png in
+~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/, only read) placed onto Solar's battle canvas with ONE transform taken
+from the master (eq-battle2-solar-master.png), so every frame shares the same scale, centre line and ground line.
+
+  python3 tools/equinox-solar-hq.py [--dry]
+
+OUT  assets/femc/equinox/battle/art/revamp/fighters/solar/<sheet>-<n>.webp (WebP q90 alpha) and index.js's fighters.solar
+     (canvas 1000 x 1100, baseline 1073, cx 500, fig 982, sheets = the counts in MAP, hq: true). equinox-battle-ui.py skips
+     fighters marked hq, so its old 3 x 2 cut never overwrites these. Slots 0-5 of each sheet keep the old sheets' meanings
+     (gothic.js picks rest poses and single poses by number); the new in-betweens are 6+. gothic.js FLOW plays them.
+A frame whose picture is missing borrows the nearest earlier one in its sheet (reported), so the counts stay fixed."""
+import sys, json, re
+from pathlib import Path
+from PIL import Image
+E = Path.home() / 'Documents/UniverseHub-Images/Femc Mode Images/Equinox'
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'assets/femc/equinox/battle/art/revamp/fighters/solar'
+IDX = ROOT / 'assets/femc/equinox/battle/art/revamp/index.js'
+W, H, BASE, FIG = 1000, 1100, 1073, 982
+P = 'eq-battle2-solar-'
+MAP = {
+ 'idle': ['master', 'idle-halfbreath', 'idle-breathin', 'idle-halfbreath', 'master', 'idle-exhale', 'idle-sway', 'idle-settle'],
+ 'attack': ['attack-anticipation', 'attack-windup', 'attack-downswing', 'attack-swing', 'attack-follow', 'attack-recover', 'attack-raise', 'attack-sweep'],
+ 'moves': ['moves-lunge', 'moves-sidestep', 'moves-gather', 'moves-thrust', 'moves-plant', 'moves-planthip', 'moves-crouch', 'moves-leanback', 'moves-spin', 'moves-extended', 'moves-rise'],
+ 'commands': ['commands-guardraise', 'commands-guard', 'commands-reach', 'commands-vial', 'commands-point', 'commands-wave', 'commands-guardhit', 'commands-use', 'commands-pointstart', 'commands-waveup'],
+ 'hurt': ['hurt-flinch', 'hurt-recoil', 'hurt-double', 'hurt-kneel', 'hurt-down', 'hurt-pushup', 'hurt-stagger', 'hurt-buckle', 'hurt-fall', 'hurt-rise'],
+ 'persona': ['persona-draw', 'persona-raise', 'persona-temple', 'persona-trigger', 'persona-command', 'persona-settle', 'persona-reach', 'persona-eyes', 'persona-commandhold'],
+}
+BORROW = {'persona-eyes': 'persona-temple', 'persona-trigger': 'persona-temple', 'persona-settle': 'persona-draw'}
+
+
+def alpha(im, t=40): return im.getchannel('A').point(lambda v: 255 if v > t else 0)
+
+
+def main():
+    dry = '--dry' in sys.argv
+    m = Image.open(E / (P + 'master.png')).convert('RGBA')
+    a = m.getchannel('A').load(); mw, mh = m.size
+    bot = alpha(m).getbbox()[3]
+    head = next(y for y in range(mh) if any(a[x, y] > 40 for x in range(int(mw * .42), int(mw * .72))))  # the blade is left of her
+    feet = [x for x in range(mw) if any(a[x, y] > 40 for y in range(bot - 30, bot))]
+    k, cx = FIG / (bot - head), (min(feet) + max(feet)) / 2
+    print(f'scale {k:.4f}, centre {cx}, feet {bot}')
+    OUT.mkdir(parents=True, exist_ok=True); notes = []
+    for st, lst in MAP.items():
+        for i, s in enumerate(lst):
+            f = E / (P + s + '.png')
+            if not f.exists():
+                b = BORROW.get(s); f = E / (P + b + '.png') if b else f
+                if not f.exists(): sys.exit(f'missing {s}')
+                notes.append(f'{st}-{i} {s}: borrows {b}')
+            im = Image.open(f).convert('RGBA')
+            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+            ox, oy = round(W / 2 - cx * k), round(BASE - bot * k)
+            bb = alpha(im).getbbox()
+            if bb[0] + ox < 0 or bb[1] + oy < 0 or bb[2] + ox > W or bb[3] + oy > H: notes.append(f'{st}-{i} {s}: clipped')
+            c = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            c.alpha_composite(im, (max(ox, 0), max(oy, 0)), (max(-ox, 0), max(-oy, 0)))
+            if not dry: c.save(OUT / f'{st}-{i}.webp', 'WEBP', quality=90, method=6)
+    for n in notes: print(' ', n)
+    if dry: return
+    src = IDX.read_text(); j = json.loads(re.search(r'window\.EQX_REVAMP = (\{.*\});', src, re.S).group(1))
+    j['fighters']['solar'] = {'canvas': [W, H], 'baseline': BASE, 'cx': W / 2, 'fig': FIG, 'res': 2, 'hq': True,
+                              'sheets': {st: len(l) for st, l in MAP.items()}}
+    j['v'] = max(4, j.get('v', 1) + 1)
+    IDX.write_text(src[:src.index('window.EQX_REVAMP = ')] + 'window.EQX_REVAMP = ' + json.dumps(j) + ';\n')
+    print('index.js: solar', j['fighters']['solar']['sheets'], 'v', j['v'])
+
+
+main()
