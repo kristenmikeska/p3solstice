@@ -64,7 +64,7 @@ window.FEMC_GAME_CALENDAR = {
     '1/15': 'Entrance Tests', '3/3': 'Hinamatsuri'
   },
   // Trips (Dec 2 2026): equinox/trips.js turns this into a getter that adds one entry per data/trips/<trip>.js (school 11/4-11/6,
-  // beach 8/3, the inn 1/4-1/6), minus a trip Solar turned down. Only femc-equinox-game.html loads it; this list stays empty.
+  // beach 7/30, the inn 1/4-1/6), minus a trip Solar turned down. Only femc-equinox-game.html loads it; this list stays empty.
   trips: [],
   // Mon-Thu of the same term weeks as Solstice's (one day earlier in 2010); results the following Monday or Saturday.
   exams: [
