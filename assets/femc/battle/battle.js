@@ -476,7 +476,10 @@
   const music = (() => {
     const VOL = () => 0.42 * Math.max(0, Math.min(100, ST().musicVol)) / 100, SOFT = 0.6, ROT = 'kg-femc-battle-music', pool = {}, fades = new Map();
     let cur = null, key = null, pending = false, world = null;
-    const get = src => pool[src] || (pool[src] = Object.assign(new Audio(src), { loop: true, preload: 'auto' }));
+    // D.musicLoop[src] (seconds): loop back to the start there, before a song's own fade-out (Equinox's tracks, well.js).
+    const get = src => pool[src] || (pool[src] = (() => { const a = Object.assign(new Audio(src), { loop: true, preload: 'auto' }), end = (D.musicLoop || {})[src];
+      if (end) a.addEventListener('timeupdate', () => { if (a.currentTime >= end) { try { a.currentTime = 0; } catch (e) {} } });
+      return a; })());
     function fade(a, to, ms, done) {
       clearInterval(fades.get(a));
       const step = (to - a.volume) / Math.max(1, ms / 40);
@@ -501,6 +504,8 @@
     }
     function play(k, { restart = false } = {}) {
       if (world) endWorld(300);
+      // A floor's own walking theme (Equinox: well.js floor.walk) stands in for 'floor' on that floor.
+      if (k === 'floor') { try { const f = run && run.fi != null ? D.floors[run.fi] : null; if (f && f.walk && D.music[f.walk]) k = f.walk; } catch (e) {} }
       if (k && k === key && cur && !cur.paused && !restart) return;
       key = k;
       const src = k && pick(k, D.music[k]);

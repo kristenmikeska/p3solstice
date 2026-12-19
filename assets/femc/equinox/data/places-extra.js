@@ -30,6 +30,9 @@
   pool('fullmoon', 'p2-boss-battle');
   M['sky-fall'] = 'eqx-sky-fall'; // Act VI's final-fight song (Dec 18, "MAKE THE SKY FALL"); battles: well.js 'eqx-sky' (the 4/9 op only)
   M['core'] = 'eqx-core'; // Act VI's everyday battle theme (Dec 18, "core to myself"), first heard in story-act6-a's 3/14 scene; battles: well.js 'eqx-core'
+  // Kat's Dec 18 songs in cutscenes (Claude's placement): they take turns with the tracks already in these moods.
+  pool('mystery', 'eqx-echo-interim'); pool('badfeeling', 'eqx-rooftop-dash'); pool('tension', 'eqx-rival');
+  M['rival'] = 'eqx-rival'; // RIVAL on its own, for a scene that wants it every time
   pool('trip', 'time-to-make-history-special');
   pool('hopeful', 'fate-is-in-our-hands'); pool('awakening', 'fate-is-in-our-hands');
   pool('late', 'snowflakes');

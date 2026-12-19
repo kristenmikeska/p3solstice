@@ -186,15 +186,15 @@
       rooms: { puzzle: 1.5, crack: 1.6, event: 1.2, rare: 1.1, trap: 1 },
       pool: [['king', 'wn_uniform'], ['sx_static_set', 'dancer'], ['wn_uniform', 'turret'], ['sx_moon_rabbit', 'wn_uniform', 'bambino'], ['pot', 'dancer'], ['sx_cranes', 'sx_static_set'], ['king', 'wn_uniform', 'bambino'], ['sx_sleepwalker', 'wn_uniform']],
       strong: [['wn_uniform', 'wn_uniform', 'king'], ['turret', 'pot', 'dancer']] }),
-    block('roadhome', 'The Road Home', 6, 131, 165, 5, { color: '#ffb36b', tint: '#5a2a0c', op: 'eqx-1122', lvl: 34, guardian: 'wg_last_step',
+    block('roadhome', 'The Road Home', 6, 131, 165, 5, { walk: 'eqx-rooftop', color: '#ffb36b', tint: '#5a2a0c', op: 'eqx-1122', lvl: 34, guardian: 'wg_last_step',
       rooms: { shadow: 1.2, strong: 1.4, vault: 1.4, altar: 1.2, puzzle: 0.8 },
       pool: [['drive', 'wn_pilgrim'], ['sx_kendo', 'beast'], ['wn_pilgrim', 'niceguy'], ['basalt', 'giant', 'wn_pilgrim'], ['sx_shishi', 'knight'], ['machine', 'wn_pilgrim'], ['castle', 'sx_overtime', 'wn_pilgrim'], ['tower', 'knight']],
       strong: [['wn_pilgrim', 'wn_pilgrim', 'giant'], ['castle', 'tower', 'basalt']] }),
-    block('tree', 'The Tree', 7, 166, 200, 5, { color: '#ff8c4a', tint: '#4a1a08', op: 'eqx-1221', lvl: 40, guardian: 'wg_old_root',
+    block('tree', 'The Tree', 7, 166, 200, 5, { walk: 'eqx-rooftop', color: '#ff8c4a', tint: '#4a1a08', op: 'eqx-1221', lvl: 40, guardian: 'wg_old_root',
       rooms: { rare: 1.6, trap: 1.3, crack: 1.3, event: 1.2, rest: 0.9 },
       pool: [['wn_fruit', 'sx_aquarium'], ['sx_herald', 'knight'], ['wn_fruit', 'tower', 'castle'], ['sx_sundial', 'wn_fruit'], ['sx_candle', 'seeker'], ['sx_torii', 'wn_fruit', 'machine'], ['sx_eclipse_moth', 'sx_candle'], ['seeker', 'wn_fruit']],
       strong: [['seeker', 'wn_fruit', 'wn_fruit'], ['sx_herald', 'sx_sundial', 'sx_candle']] }),
-    block('field', 'The Sorghum Field', 8, 201, 232, 5, { color: '#ff3b3b', tint: '#4a0808', op: 'eqx-0218', lvl: 47, guardian: 'wg_scarecrow',
+    block('field', 'The Sorghum Field', 8, 201, 232, 5, { walk: 'eqx-rooftop', color: '#ff3b3b', tint: '#4a0808', op: 'eqx-0218', lvl: 47, guardian: 'wg_scarecrow',
       rooms: { strong: 1.6, vault: 1.4, crack: 1.3, rare: 1.3, trap: 1.2, rest: 1.1, altar: 1.1, chest: 0.8 },
       pool: [['wn_harvester', 'sx_drift_jelly'], ['castle', 'tower'], ['sx_snow_globe', 'wn_harvester'], ['giant', 'basalt', 'machine'], ['sx_joya_bell', 'wn_harvester', 'castle'], ['dancer', 'pot', 'turret'], ['wn_harvester', 'seeker'], ['sx_black_sun'], ['sx_joya_bell', 'sx_drift_jelly', 'wn_harvester']],
       strong: [['seeker', 'wn_harvester', 'wn_harvester'], ['castle', 'tower', 'knight']] })
@@ -236,7 +236,16 @@
        that name their own music keep theirs. */
     D.music['eqx-core'] = 'assets/femc/music/eqx-core.mp3';
     D.music['eqx-sky'] = 'assets/femc/music/eqx-sky-fall.mp3';
-    const sky = (id, name, a, b, step, o) => { const fl = span(a, b, step); return Object.assign({ id, name, bg: `${BG}eqx-sky-${id}.webp`, floors: fl.floors, landings: fl.landings, up: true, tune: 'eqx-core', tuneAfter: id === 'noon' ? 'eqx-s6-0314' : null }, o); };
+    /* Walking themes (Kat, Dec 18 2026: "The Well new area roaming type of songs"; Claude's placement, her call to change):
+       ECHO INTERIM walks the Sky (floor.walk, read by battle.js in place of 'floor'); ROOFTOP DASH walks the Well's last three
+       blocks (set in the block list above). RIVAL is for intense story scenes (places-extra 'rival' / 'tension'). */
+    D.music['eqx-echo'] = 'assets/femc/music/eqx-echo-interim.mp3';
+    D.music['eqx-rooftop'] = 'assets/femc/music/eqx-rooftop-dash.mp3';
+    D.music['eqx-rival'] = 'assets/femc/music/eqx-rival.mp3';
+    // Loop ends in seconds, just before each song's fade-out (battle.js music.get), so a loop doesn't fade then jump back loud.
+    D.musicLoop = Object.assign(D.musicLoop || {}, { 'assets/femc/music/eqx-echo-interim.mp3': 128.5, 'assets/femc/music/eqx-rooftop-dash.mp3': 123,
+      'assets/femc/music/eqx-rival.mp3': 143, 'assets/femc/music/eqx-core.mp3': 117.5, 'assets/femc/music/eqx-sky-fall.mp3': 93 });
+    const sky = (id, name, a, b, step, o) => { const fl = span(a, b, step); return Object.assign({ id, name, bg: `${BG}eqx-sky-${id}.webp`, floors: fl.floors, landings: fl.landings, up: true, tune: 'eqx-core', tuneAfter: id === 'noon' ? 'eqx-s6-0314' : null, walk: id === 'summit' ? null : 'eqx-echo' }, o); };
     well.push(
       sky('noon', 'The Noon Side', 233, 252, 4, { color: '#f4f1ea', tint: '#5a5650', op: 'eqx-s6-0314', lvl: 59,
         rooms: { event: 1.3, chest: 1.2, rest: 1.1, puzzle: 1.1, trap: 0.8 },
@@ -276,7 +285,7 @@
       floors.push({ id: 'f' + n, label: floorLabel(n), gameFloor: n, sky: !!b.up, block: b.name, blockId: b.id, bi, fi, t, bg: b.bg, color: b.color, tint: b.tint,
         pool, strong: b.strong, nav: fi === 0 ? 'block_' + b.id : 'floor', top, op: top ? b.op : null, landing, gate,
         access: fi === 0 || gate ? 1 : landing ? 0.3 : 0.55, layers: landing ? 3 : 5 + Math.min(2, Math.floor(bi / 2)), rooms: b.rooms || {}, lvl: b.lvl,
-        guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false, tune: b.tune || null, tuneAfter: b.tuneAfter || null });
+        guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false, tune: b.tune || null, tuneAfter: b.tuneAfter || null, walk: b.walk || null });
     });
   });
   D.blocks.splice(0, D.blocks.length, ...well);
