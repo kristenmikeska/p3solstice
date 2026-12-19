@@ -205,10 +205,10 @@
      only when the night's request says the life sim's calendar extension is on (core.js yearRequest `ext`, read from the
      parent's FemcBridge at load), so no other save, the life-sim page or practice ever lists them. Opening: the calendar
      extension's floorCaps (a block opens when the cap reaches its last floor; its last floor waits for its op).
-     Not built yet, waiting for Kat's art (no placeholders): the four guardians and their second forms, the five operations'
-     fights (D.ops), the Usher (the stalker), the side-on layer sets and the backdrops (bg/eqx-sky-<block>.webp, the names
-     the art will take; until then the walker falls back to the node map and the backdrop is empty). Regulars are re-skins
-     of existing Shadows under Sky names, as the Worn are ([names: confirm]). */
+     Since built (Dec 17-19 2026, with Kat's art): the guardians and second forms, the five operations, the backdrops, and
+     the side-on walk: the four walked blocks climb in walk.js with their layer sets (EQX_WELL_LAYERS noon / night / garden /
+     hall) and the Usher as the stalker (floors carry stalker 'usher'; battle.js keeps the Reaper off them). The summit is
+     fought, never walked. Regulars are re-skins of existing Shadows under Sky names, as the Worn are ([names: confirm]). */
   const SKY_FROM = 232;
   const floorLabel = n => (n > SKY_FROM ? `\u2191${n - SKY_FROM}F` : `B${n}F`);
   const skyOn = (() => { try { const B = W.parent !== W ? W.parent.FemcBridge : null, h = B && B.handoff && B.handoff(); return !!(h && h.request && h.request.ext); } catch (e) { return false; } })();
@@ -285,7 +285,7 @@
       floors.push({ id: 'f' + n, label: floorLabel(n), gameFloor: n, sky: !!b.up, block: b.name, blockId: b.id, bi, fi, t, bg: b.bg, color: b.color, tint: b.tint,
         pool, strong: b.strong, nav: fi === 0 ? 'block_' + b.id : 'floor', top, op: top ? b.op : null, landing, gate,
         access: fi === 0 || gate ? 1 : landing ? 0.3 : 0.55, layers: landing ? 3 : 5 + Math.min(2, Math.floor(bi / 2)), rooms: b.rooms || {}, lvl: b.lvl,
-        guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false, tune: b.tune || null, tuneAfter: b.tuneAfter || null, walk: b.walk || null });
+        guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false, tune: b.tune || null, tuneAfter: b.tuneAfter || null, walk: b.walk || null, stalker: b.up ? 'usher' : null });
     });
   });
   D.blocks.splice(0, D.blocks.length, ...well);
@@ -309,9 +309,10 @@
      Only on an Act VI night (skyOn). Each plays from its dated story event's { battle: { op, kind: 'operation' } } (battle.js
      hoOperation → fullMoon). Art (Act VI art, wired Dec 18 2026): the arenas are Kat's Sky backdrops (bg/eqx-sky-<block>.webp),
      the guardians, the Answer (three phases) and its three escorts wear their own sheets, the Answer's last beat swaps in the
-     eclipse backdrop (phase.js). Still to build: the Usher on the side-on walk (its sheets are cut: walk index `usher`). Music: the first four ops play 'eqx-core' ("core to myself"); the final op at the Summit plays 'eqx-sky' ("MAKE THE SKY FALL"), Dec 18.
+     eclipse backdrop (phase.js). The Usher walks the side-on Sky (walk.js "The Usher", Dec 19 2026; floor.stalker 'usher'). Music: the first four ops play 'eqx-core' ("core to myself"); the final op at the Summit plays 'eqx-sky' ("MAKE THE SKY FALL"), Dec 18.
      Gimmicks run through engine.js's default-off D.eqxGimmicks hook; second forms through phase.js (D.eqxFormsExtra, keyed by
-     each guardian's eqxPhaseKey). The Usher (the Sky's stalker): art cut, no walk hook yet (the Sky has no side-on walk). */
+     each guardian's eqxPhaseKey). The Usher (the Sky's stalker): walk.js, Dec 19 2026 (the Sky walks side-on; battle.js keeps
+     the Reaper off floors with stalker 'usher'). */
   if (skyOn) {
     Object.assign(D.skills, {
       e_stilling: { name: 'Stay', el: 'distress', type: 'ailment', target: 'one', ail: { id: 'stilled', chance: 0.6 }, desc: 'Something gentle asks one of you to stay where you are.' },

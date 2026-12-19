@@ -1684,6 +1684,7 @@
         sel = Math.min(sel, opts.length - 1);
         // Equinox's side-on Well (equinox/battle/walk.js sets window.FemcWalk = { on(floor, map) → bool, render(api) }): it draws
         // this floor instead of the node map and moves through the same go() / act(). Unset or on() false (Solstice): the map.
+        // (api.leave ends the night like a Traesto: the Sky's Usher, Dec 19 2026; floors with stalker 'usher' never get the Reaper)
         const WK = window.FemcWalk;
         if (WK && mode !== 'roads' && WK.on(floor, map)) {
           const tpw = TP(), Rw = D.map.reaperSteps + (tpw.timetable ? tpw.timetable.v : 0), calmW = !diff().reaper && !map.reaper;
@@ -1693,7 +1694,7 @@
             units: fieldUnits(), ttSeen: () => (run && run.ttSeen) || [], goal: TT ? TT.goal(map) : null, scans: map.scans, juno: hasJuno(), items: Object.values(save.items).reduce((a, b) => a + b, 0),
             danger: map.reaperGone || calmW ? 0 : Math.min(1, map.steps / Rw), calm: calmW, stepsMax: Rw, reaperName: DUN.reaper, reaperOn: !!diff().reaper, roads: tpw.backRoads ? !map.roadsUsed : null, ticket: tpw.throughTicket && map.pos !== map.stairs ? !run.ticketUsed : null,
             navHtml: `<div class="pic fcb">${spk ? fimg(spk.id, ln[1]) : fimg(nv.id, navFace(ln[1], nv))}</div><p><b>${esc(spk ? spk.name : nv.name)}</b><span class="tx">${esc(ln[0])}</span></p>`,
-            navColor: spk ? spk.color || '' : '', line: l => { mapLine = l; }, newLine: mapLine && mapLine !== mapTyped ? (mapTyped = mapLine, true) : false, typeInto });
+            navColor: spk ? spk.color || '' : '', line: l => { mapLine = l; }, leave: () => { if (!done) { busy = false; mark('walk-leave'); finish('leave'); } }, newLine: mapLine && mapLine !== mapTyped ? (mapTyped = mapLine, true) : false, typeInto });
           animFrom = null; mark('map'); return;
         }
         const el = show(mapHtml(floor, map, opts, sel, animFrom, mode), 'bt-map');
@@ -1751,7 +1752,7 @@
         if (mode === 'roads') {
           // Back Roads: skip the room between, two steps for one, and the Reaper's counter doesn't move.
           res = { ok: true }; map.prev = map.pos; map.pos = id; MAP.visit(map, id); map.roadsUsed = true; mode = null; mark('back-roads');
-        } else res = MAP.move(map, id, { noReaper: !diff().reaper, reaperSteps: D.map.reaperSteps + (tp.timetable ? tp.timetable.v : 0) });
+        } else res = MAP.move(map, id, { noReaper: !diff().reaper || floor.stalker === 'usher', reaperSteps: D.map.reaperSteps + (tp.timetable ? tp.timetable.v : 0) });
         if (!res.ok) { busy = false; return; }
         if (tp.setlist) extraSight(map);
         if (TT) TT.afterMove(ttCtx(floor, say)); // walls noticed in passing, golden Shadows running off, Fuuka and the party talking
@@ -4140,7 +4141,7 @@
     fin.className = 'bt-finish card';
     fin.style.setProperty('--spd', speed());
     const card = finishArt(actor.mid);
-    if (!card && EQF) { // Equinox: the card spins in, flips, the thread snaps, the fighter bursts through, the line stamps in
+    if (!card && EQF) { // Equinox: the finish card in layers (demo 166 take F), the line word by word, then it splits into the hits
       mark('allout-finish'); mark('allout-finish-eqx');
       try { await EQF.play({ host: wrap, mid: actor.mid, name: actor.name, line: ((member(actor.mid) || {}).lines || {}).finish || '', speed: speed(), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, rush: rushActive() || save.cutins === 'off', sfx, flash: () => flash(false), shake: () => shake(true), mark }); } catch (x) {}
       wrap.remove();
@@ -4665,9 +4666,9 @@
       el.innerHTML = `<i style="--d:0s"></i><i style="--d:.07s"></i><i style="--d:.14s"></i><b>${esc(floor.label)} · ${esc(floor.block.toUpperCase())}<small>Shadows ahead</small></b>`;
       el.querySelectorAll('i, b').forEach(x => { x.style.animationDuration = `${1300 / speed()}ms`; });
       BT.root.appendChild(el);
-      GX('intro', { el, floor });
-      sfx('escape');
-      await sleep(1100);
+      // Equinox (gothic.js → equinox/battle/encounter.js, demo 117 take G): a promise = its own cut into the fight, waited on.
+      const gi = GX('intro', { el, floor, group });
+      if (gi && gi.then) { try { await gi; } catch (x) {} } else { sfx('escape'); await sleep(1100); }
     }
     el.remove();
   }
