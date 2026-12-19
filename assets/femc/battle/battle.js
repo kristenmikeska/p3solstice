@@ -1379,9 +1379,12 @@
      Returns 'win' | 'escaped' | 'fled' (a rare Shadow got away: rules.fleeAt) | 'over' | 'savepoint'. */
   async function fight(floor, { group, strong = false, reaper = false, rules = null, music: tune = null, nav: navKey = null, bg: arena = null }) {
     applyLooks(); // a look changed in the Dark Hour menu shows from this fight on
+    // A floor's own battle theme (Equinox's Sky: well.js floor.tune, waiting on floor.tuneAfter's op); the Reaper and a fight
+    // that names its music keep theirs. Floors without one (all of Solstice) play battle / danger as before.
+    const floorTune = floor && floor.tune && (!floor.tuneAfter || opCleared(floor.tuneAfter)) ? floor.tune : null;
     for (;;) {
       const snap = JSON.stringify({ carry: run.carry, items: save.items, th: save.th, fights: run.fights, tired: run.tired });
-      const out = await battle({ group, bg: arena || floor.bg, label: floor.label, block: floor.block, boss: reaper, reaper, strong, rules, music: tune || (reaper || strong ? 'danger' : 'battle'), nav: reaper ? 'reaper' : navKey || floor.nav, heat: reaper ? 0 : save.cycle * D.progression.heat });
+      const out = await battle({ group, bg: arena || floor.bg, label: floor.label, block: floor.block, boss: reaper, reaper, strong, rules, music: tune || (reaper ? 'danger' : floorTune || (strong ? 'danger' : 'battle')), nav: reaper ? 'reaper' : navKey || floor.nav, heat: reaper ? 0 : save.cycle * D.progression.heat });
       if (out.result === 'fled') return 'fled';
       if (out.result === 'win') {
         await afterWin(out, { title: `${floor.label} · ${floor.block}`, strong, reaper, back: 'Back to the map' });
@@ -1412,7 +1415,7 @@
         await clockScreen(op);
         await prepareBattle({ group: op.group, bg: op.arena, title: op.name });
         const snap = JSON.stringify({ items: save.items, th: save.th });
-        const out = await battle({ group: op.group, bg: op.arena, label: 'Full Moon', block: op.place, boss: true, music: 'boss', nav: D.nav[op.id] ? op.id : 'boss', heat: 0, op });
+        const out = await battle({ group: op.group, bg: op.arena, label: 'Full Moon', block: op.place, boss: true, music: op.music || 'boss', nav: D.nav[op.id] ? op.id : 'boss', heat: 0, op });
         if (out.result === 'win') {
           const first = !opCleared(op.id);
           if (first) save.ops.cleared.push(op.id);

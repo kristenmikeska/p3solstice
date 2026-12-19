@@ -28,6 +28,7 @@
   pool('romance', 'signs-of-love-reincarnation', 'mayas-theme-rearrange');
   pool('battle', 'p2-battle', 'ill-face-myself-battle');
   pool('fullmoon', 'p2-boss-battle');
+  M['sky-fall'] = 'eqx-sky-fall'; // Act VI's battle theme (Dec 18), first heard in story-act6-a's 3/14 scene; battles: well.js 'eqx-sky'
   pool('trip', 'time-to-make-history-special');
   pool('hopeful', 'fate-is-in-our-hands'); pool('awakening', 'fate-is-in-our-hands');
   pool('late', 'snowflakes');

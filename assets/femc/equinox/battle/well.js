@@ -220,7 +220,13 @@
       gr_bloom: worn('venus', 'Granted Bloom', 'A flower that was asked never to wilt, and didn’t, and can’t.'),
       gr_stamp: worn('balance', 'Granted Stamp', 'A stamp that says yes to everything. It says it very hard.')
     });
-    const sky = (id, name, a, b, step, o) => { const fl = span(a, b, step); return Object.assign({ id, name, bg: `${BG}eqx-sky-${id}.webp`, floors: fl.floors, landings: fl.landings, up: true }, o); };
+    /* Act VI's battle theme (Kat, Dec 18 2026: "MAKE THE SKY FALL", assets/femc/music/eqx-sky-fall.mp3). It debuts in the
+       3/14 operation (story-act6-a's hook); from then on the Sky's own fights play it (battle.js fight() reads floor.tune once
+       floor.tuneAfter's op is cleared: the Noon Side waits for 3/14's op, so before it keeps the usual themes; the later
+       blocks open only after 3/14), and so do the five ops (op.music,
+       read by fullMoon). The Reaper and fights that name their own music keep theirs. */
+    D.music['eqx-sky'] = 'assets/femc/music/eqx-sky-fall.mp3';
+    const sky = (id, name, a, b, step, o) => { const fl = span(a, b, step); return Object.assign({ id, name, bg: `${BG}eqx-sky-${id}.webp`, floors: fl.floors, landings: fl.landings, up: true, tune: 'eqx-sky', tuneAfter: id === 'noon' ? 'eqx-s6-0314' : null }, o); };
     well.push(
       sky('noon', 'The Noon Side', 233, 252, 4, { color: '#f4f1ea', tint: '#5a5650', op: 'eqx-s6-0314', lvl: 59,
         rooms: { event: 1.3, chest: 1.2, rest: 1.1, puzzle: 1.1, trap: 0.8 },
@@ -260,7 +266,7 @@
       floors.push({ id: 'f' + n, label: floorLabel(n), gameFloor: n, sky: !!b.up, block: b.name, blockId: b.id, bi, fi, t, bg: b.bg, color: b.color, tint: b.tint,
         pool, strong: b.strong, nav: fi === 0 ? 'block_' + b.id : 'floor', top, op: top ? b.op : null, landing, gate,
         access: fi === 0 || gate ? 1 : landing ? 0.3 : 0.55, layers: landing ? 3 : 5 + Math.min(2, Math.floor(bi / 2)), rooms: b.rooms || {}, lvl: b.lvl,
-        guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false });
+        guardian: kindAt(b.guardian, n), superboss: null, secret: false, ngp: false, last: false, tune: b.tune || null, tuneAfter: b.tuneAfter || null });
     });
   });
   D.blocks.splice(0, D.blocks.length, ...well);
@@ -284,7 +290,7 @@
      Only on an Act VI night (skyOn). Each plays from its dated story event's { battle: { op, kind: 'operation' } } (battle.js
      hoOperation → fullMoon). Existing Shadow art only: every guardian wears an existing Shadow's sheet under its own name, the
      arena is the Well's deepest backdrop. TODO(art): the Sky backdrops (bg/eqx-sky-<block>.webp, then op arenas), the guardians'
-     and the Usher's own art, the three Solars' escort art, Eclipse's cut-in. TODO(music): each op plays the full-moon boss theme.
+     and the Usher's own art, the three Solars' escort art, Eclipse's cut-in. Music: each op plays Act VI's battle theme (op.music 'eqx-sky', Dec 18).
      Gimmicks run through engine.js's default-off D.eqxGimmicks hook; second forms through phase.js (D.eqxFormsExtra, keyed by
      each guardian's eqxPhaseKey). The Usher (the Sky's stalker) waits for its art: no hook beyond this note. */
   if (skyOn) {
@@ -320,11 +326,11 @@
     ['sg_encore', 'sg_moon', 'sg_gardener', 'sg_clerk'].forEach(k => { E[k].ailImmune = E[k].ailImmune.concat(['stilled', 'veiled']); });
     const sky = n => `${BG}eq-well-8.webp`; // TODO(art): bg/eqx-sky-<block>.webp once Kat's Sky backdrops exist
     D.ops.push(
-      Object.assign(op('eqx-s6-0314', 'The Encore', 'Act VI · White Day', 'The Noon Side', 8, ['sg_encore@60'], 60), { arena: sky('noon') }),
-      Object.assign(op('eqx-s6-0320', 'The Moon That Doesn’t Set', 'Full Moon · March', 'The Night Side', 8, ['sg_moon@64', 'sx_moon_rabbit@61'], 64), { arena: sky('night') }),
-      Object.assign(op('eqx-s6-0326', 'The Gardener', 'Act VI · The Garden', 'The West Heaven Garden', 8, ['sg_gardener@68', 'gr_bloom@65'], 68), { arena: sky('garden') }),
-      Object.assign(op('eqx-s6-0402', 'The Clerk of Answers', 'Act VI · The Hall', 'The Answering Hall', 8, ['sg_clerk@72', 'gr_stamp@69'], 72), { arena: sky('hall') }),
-      Object.assign(op('eqx-s6-0409', 'The Answer', 'Act VI · The Summit', 'The Summit', 8, ['sg_answer@76'], 76), { arena: sky('summit') }));
+      Object.assign(op('eqx-s6-0314', 'The Encore', 'Act VI · White Day', 'The Noon Side', 8, ['sg_encore@60'], 60), { arena: sky('noon'), music: 'eqx-sky' }),
+      Object.assign(op('eqx-s6-0320', 'The Moon That Doesn’t Set', 'Full Moon · March', 'The Night Side', 8, ['sg_moon@64', 'sx_moon_rabbit@61'], 64), { arena: sky('night'), music: 'eqx-sky' }),
+      Object.assign(op('eqx-s6-0326', 'The Gardener', 'Act VI · The Garden', 'The West Heaven Garden', 8, ['sg_gardener@68', 'gr_bloom@65'], 68), { arena: sky('garden'), music: 'eqx-sky' }),
+      Object.assign(op('eqx-s6-0402', 'The Clerk of Answers', 'Act VI · The Hall', 'The Answering Hall', 8, ['sg_clerk@72', 'gr_stamp@69'], 72), { arena: sky('hall'), music: 'eqx-sky' }),
+      Object.assign(op('eqx-s6-0409', 'The Answer', 'Act VI · The Summit', 'The Summit', 8, ['sg_answer@76'], 76), { arena: sky('summit'), music: 'eqx-sky' }));
     // The first climb (story-act6-a, kind 'story'): battle.js hoScripted reads D.scripts before its generic fight.
     D.scripts = Object.assign(D.scripts || {}, {
       'eqx-s6-first-climb': () => [{ group: ['gr_applause@56', 'gr_seat@56', 'gr_return@56'], bg: sky('noon'), name: 'The Noon Side' }]
