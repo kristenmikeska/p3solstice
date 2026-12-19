@@ -2563,7 +2563,8 @@
 
   /* ── Start ── */
   window.FemcGameUI = { run, openStatus, openPhone, openSaves, sfxLog: () => sfxLog.slice(), SUN, openSettings, playLink, goOut, evening: () => evening(G.dayInfo()), dateCard, advance, overlay, esc, inBattle: () => !!dh,
-    segment, setBg, show, paintHud, endScreen, phoneSfx, battleCard, CREDITS_STILLS, newsAlert };
+    segment, setBg, show, paintHud, endScreen, phoneSfx, battleCard, CREDITS_STILLS, newsAlert,
+    settingRows }; // settingRows: read only, for a game's own Settings look (Equinox's equinox/settings.js, Dec 18 2026)
   // An old battle tab coming back (?from=battle): its result was taken into the save on load (core.js); carry on.
   const fromBattle = /[?&]from=battle\b/.test(location.search);
   if (fromBattle) history.replaceState(null, '', location.pathname);

@@ -68,14 +68,15 @@ LAY = ROOT / 'assets/femc/equinox/art/well-layers'
 
 SHEETS = {'walk': 'walk', 'idle': 'idle', 'jump': 'jump', 'run': 'run', 'ladder': 'climb', 'stairs': 'stairs', 'drop': 'drop',
           'sneak': 'sneak', 'hurt': 'hurt', 'scared': 'scared', 'act': 'act', 'light': 'light', 'signal': 'signal',
-          'turn': 'turn', 'startle': 'startle', 'phone': 'phone', 'hide': 'hide'}
+          'turn': 'turn', 'startle': 'startle', 'phone': 'phone', 'hide': 'hide',
+          'settings': 'settings'}   # Solar's Settings idle (EQUINOX-ART-TODO 87, Dec 18 2026; equinox/settings.js plays it)
 DREAD = ['walk', 'close', 'reach', 'vanish', 'appear', 'peek']
 KIND_ORDER = ['walk', 'idle', 'jump', 'run', 'climb', 'stairs', 'drop', 'sneak', 'hurt', 'scared', 'act', 'light', 'signal',
-              'turn', 'startle', 'phone', 'hide', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
+              'turn', 'startle', 'phone', 'hide', 'settings', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
 STAND = {'idle': [0, 1], 'scared': [0, 5], 'act': [3, 4, 5], 'light': [0, 1, 2], 'signal': [0, 1, 2, 3, 4, 5], 'hurt': [5],
          'drop': [5], 'stairs': [0, 1, 2, 3, 4, 5], 'climb': [0, 1, 2, 3, 4, 5],
          'turn': [0, 1, 2, 3, 4], 'startle': [0, 5], 'phone': [0, 1, 2, 3],
-         'hide': [0, 1, 5]}   # frames standing up (for the scale)
+         'hide': [0, 1, 5], 'settings': [0, 1, 2, 3, 4, 5]}   # frames standing up (for the scale)
 # per (id, kind) where a sheet's standing frames differ from the kind's (Dec 13: Koromaru's hiding sheet has him low until
 # cell 5, where he's up on all fours again, as in his walk)
 STAND_ID = {('koromaru', 'hide'): [5]}
