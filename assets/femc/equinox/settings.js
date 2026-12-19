@@ -37,12 +37,23 @@
   const REACT = ['signal', 4, 1400];
   // Her own settings sheet, when it exists (3 x 2; EQUINOX-ART-TODO 87): 0 / 1 winding the watch (breathing), 2 the watch at
   // her ear, 3 a smile at you, 4 sliding a bead along the thread, 5 a little wave.
-  const OWN_LOOP = [[0, 2400], [1, 900], [0, 2000], [1, 900], [2, 2200], [0, 1400], [4, 2200], [0, 1200], [3, 2200], [5, 1600]];
+  // Mostly breathing (0 / 1); after every 3-5 breaths one beat (2, 3, 4 or 5, never the same one twice running), then back
+  // to breathing. Built fresh each lap, so the beats come in a different order every time (Dec 19 2026, 87A wired).
+  const BEATS = [[2, 2200], [3, 2000], [4, 2300], [5, 1600]];
+  let lastBeat = -1;
+  function ownLap() {
+    const lap = [], breaths = 3 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < breaths; i++) lap.push(['settings', 0, 2000 + Math.floor(Math.random() * 700)], ['settings', 1, 1100]);
+    let b; do { b = Math.floor(Math.random() * BEATS.length); } while (b === lastBeat);
+    lastBeat = b;
+    lap.push(['settings', ...BEATS[b]]);
+    return lap;
+  }
   const OWN_REACT = [3, 1400];
   const idx = () => (window.EQX_WALK_INDEX || {}).solar || {};
   function plan() {
     const I = idx();
-    if (I.settings && I.settings.n >= 6) return { loop: OWN_LOOP.map(([n, t]) => ['settings', n, t]), react: ['settings', ...OWN_REACT] };
+    if (I.settings && I.settings.n >= 6) return { loop: [['settings', 0, 2400], ['settings', 1, 1100]], lap: ownLap, react: ['settings', ...OWN_REACT], pre: [...BEATS.map(([n]) => ['settings', n])] };
     const loop = LOOP.filter(([k]) => I[k]);
     return loop.length ? { loop, react: I[REACT[0]] ? REACT : loop[0] } : null;
   }
@@ -59,7 +70,7 @@
     const imgs = [...box.querySelectorAll('img')];
     let front = 0, step = 0, timer = 0, reacting = 0;
     const seen = new Set();
-    [...P.loop, P.react].forEach(([k, n]) => { const u = src(k, n); if (!seen.has(u)) { seen.add(u); const im = new Image(); im.src = u; } });
+    [...P.loop, P.react, ...(P.pre || [])].forEach(([k, n]) => { const u = src(k, n); if (!seen.has(u)) { seen.add(u); const im = new Image(); im.src = u; } });
     function put(im, [k, n]) {
       const s = I[k]; if (!s) return;
       im.style.setProperty('--w', s.w); im.style.setProperty('--ax', s.ax); im.style.setProperty('--dy', s.h - s.gy);
@@ -75,6 +86,7 @@
     function tick() {
       if (!ov.isConnected || ov.classList.contains('out')) return clearTimeout(timer);
       if (still()) { show(P.loop[0]); return; }
+      if (P.lap && !reacting && step >= P.loop.length) { P.loop = P.lap(); step = 0; }
       const f = reacting ? P.react : P.loop[step % P.loop.length];
       if (!reacting) step += 1;
       reacting = 0;
