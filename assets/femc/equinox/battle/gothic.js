@@ -60,6 +60,7 @@
   // at 6+. key: [[sheet, n] list, ms per frame]; a fighter or key missing here plays the call's own six-frame list.
   // IDLE_MS: ms per breathing frame (the tick is TICK ms; the six-frame fighters step every 340).
   const S_ = (s, l) => l.map(n => [s, n]);
+  // Haechan's remade frames (Dec 19) use the same sheet layout (tools/equinox-solar-hq.py MAP), so he shares her lists.
   const FLOW = { solar: {
     atkUp: [S_('attack', [0, 6, 1]), 100], atkFast: [S_('attack', [2, 7, 3, 4]), 105],
     atkHits: [[300, 2], [385, 7], [470, 3], [640, 4], [980, 5]],
@@ -69,7 +70,8 @@
     guard: [S_('commands', [0, 1]), 150], guardHit: [S_('commands', [6, 1]), 170], item: [S_('commands', [2, 3, 7]), 170], point: [S_('commands', [8, 4]), 120],
     wave: [S_('commands', [9, 5]), 250], win: [S_('moves', [2, 8, 3, 9, 4]), 145]
   } };
-  const IDLE_MS = { solar: 255 }, TICK = 85;
+  FLOW.haechan = FLOW.solar;
+  const IDLE_MS = { solar: 255, haechan: 255 }, TICK = 85;
   const fw = (f, key, list, ms) => { const x = FLOW[f.mid] && FLOW[f.mid][key]; return x || [list, ms]; };
   const ATK_HITS = [[300, 2], [470, 3], [780, 4], [980, 5]];
   // standing heights, Solar = 1 (body-place.js's sizing targets)

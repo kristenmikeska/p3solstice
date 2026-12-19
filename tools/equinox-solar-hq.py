@@ -22,6 +22,8 @@ FIGHTERS = {'solar': (1000, 1100, 1073, 982, (.42, .72)), 'haechan': (1152, 1246
 WHO = next((a for a in sys.argv[1:] if not a.startswith('-')), 'solar')
 if WHO not in FIGHTERS: sys.exit('who: ' + ', '.join(FIGHTERS))
 W, H, BASE, FIG, BAND = FIGHTERS[WHO]
+SNAP = WHO == 'haechan'  # each frame's lowest point on the ground line (his frames drift up to ~30 px; Solar's don't)
+FEET = {'haechan': 220}.get(WHO, 30)  # rows above the lowest sole that count as feet (Haechan's wide stance: the back shoe sits ~190 px higher)
 P = f'eq-battle2-{WHO}-'
 OUT = ROOT / f'assets/femc/equinox/battle/art/revamp/fighters/{WHO}'
 MAP = {
@@ -44,7 +46,7 @@ def main():
     a = m.getchannel('A').load(); mw, mh = m.size
     bot = alpha(m).getbbox()[3]
     head = next(y for y in range(mh) if any(a[x, y] > 40 for x in range(int(mw * BAND[0]), int(mw * BAND[1]))))  # weapons kept out of the band
-    feet = [x for x in range(mw) if any(a[x, y] > 40 for y in range(bot - 30, bot))]
+    feet = [x for x in range(mw) if any(a[x, y] > 40 for y in range(bot - FEET, bot))]
     k, cx = FIG / (bot - head), (min(feet) + max(feet)) / 2
     print(f'scale {k:.4f}, centre {cx}, feet {bot}')
     OUT.mkdir(parents=True, exist_ok=True); notes = []
@@ -57,9 +59,9 @@ def main():
                 notes.append(f'{st}-{i} {s}: borrows {b}')
             im = Image.open(f).convert('RGBA')
             im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-            ox, oy = round(W / 2 - cx * k), round(BASE - bot * k)
             bb = alpha(im).getbbox()
-            if bb[0] + ox < 0 or bb[1] + oy < 0 or bb[2] + ox > W or bb[3] + oy > H: notes.append(f'{st}-{i} {s}: clipped')
+            ox, oy = round(W / 2 - cx * k), round(BASE - (bb[3] if SNAP else bot * k))
+            if bb[0] + ox < 0 or bb[1] + oy < 0 or bb[2] + ox > W or bb[3] + oy > H: notes.append(f'{st}-{i} {s}: clipped {(-min(0, bb[0] + ox), -min(0, bb[1] + oy), max(0, bb[2] + ox - W), max(0, bb[3] + oy - H))}')
             c = Image.new('RGBA', (W, H), (0, 0, 0, 0))
             c.alpha_composite(im, (max(ox, 0), max(oy, 0)), (max(-ox, 0), max(-oy, 0)))
             if not dry: c.save(OUT / f'{st}-{i}.webp', 'WEBP', quality=90, method=6)
