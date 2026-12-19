@@ -415,6 +415,17 @@ img.rs { object-fit: cover; }
 @keyframes e5slam { 0% { transform: translate(36cqw, 5cqh) scale(1.55) skewX(-12deg); opacity: 0; filter: blur(6px) brightness(3); } 45% { transform: translate(-2.2cqw, 0) scale(.95) skewX(2deg); opacity: 1; filter: blur(0) brightness(1.4); } 72% { transform: translate(.6cqw, 0) scale(1.02); filter: none; } 100% { transform: none; } }
 .e5cut { position: absolute; left: 62cqw; bottom: -12cqh; height: 104cqh; width: auto; max-width: none; transform: translateX(-50%) rotate(-2deg);
   filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(0 -.5cqh 0 var(--bone)) drop-shadow(1.2cqh 1cqh 0 var(--red)) drop-shadow(2.2cqh 1.8cqh 0 rgba(10, 3, 4, .85)); }
+.e5anim .e5cut { opacity: 0; }
+.e5anim .f1 { animation: e5fa .36s linear forwards; }
+.e5anim .f2 { animation: e5fb .5s linear forwards; }
+.e5anim .f3 { animation: e5fc .5s linear forwards; }
+.e5anim .f4 { animation: e5br 2.8s .75s ease-in-out infinite both; }
+.e5anim .f5 { animation: e5br 2.8s 2.15s ease-in-out infinite both; }
+@keyframes e5fa { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes e5fb { 0%, 71% { opacity: 0; } 72%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes e5fc { 0%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes e5br { 0%, 100% { opacity: 0; } 38%, 52% { opacity: 1; } }
+.e5.rm .e5anim .e5cut { animation: none; opacity: 0; } .e5.rm .e5anim .f3 { opacity: 1; }
 .e5fig .fg img { filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(1.8cqh 1.4cqh 0 var(--red)); }
 /* (3) foreground fx */
 .e5ink { position: absolute; max-width: none; transform: translate(-50%, -50%) rotate(var(--r)) scale(0); animation: e5ink .2s var(--dl) cubic-bezier(.2, 1.6, .4, 1) forwards; }
@@ -510,6 +521,7 @@ img.rs { object-fit: cover; }
   <p>The All-Out Attack in the battle screen you're building (demo 161, look A): the same Well, the same big fighters and heads, the same All-Out plate. Every Shadow goes down, the plate asks, you say Go, and the party finishes it, four ways. Press Enter or click the screen to knock them down, then Enter for Go (Esc for Not yet).</p>
   <p>Pick who's in the party and who lands the last hit under the screen. This takes over from demo 144's All-Out looks.</p>
   <p class="nowart"><strong>New, Dec 18 night: F</strong> is what you asked for: E's Persona 5 motion (the clock striking midnight, red thread, broken glass, every layer moving on its own) playing into D's card, so it lands on the big fighter on your red slash with the line whole in the left third. No guide boxes. It's the first look now. Also fixed: the All-Out plate (the ALL DOWN stamp clears before the plate, the plate sits left of the big fighter with its words centred, the field drops back behind it, the HUD heads and DOWN tags step aside) and the Fight! and Victory words now sit in the middle of their boxes.</p>
+  <p class="nowart"><strong>New, Dec 18 night: Solar moves in her card.</strong> In E (and F) she winds up, swings and lands in her finish pose, then breathes: her hair and cape drift in a slow loop while the card holds a little longer. Four new frames drawn from your finish cut-out; the other fighters still slam in as one picture.</p>
   <p class="nowart"><strong>New, Dec 18: E</strong> is D animated the Persona 5 way: the card comes in as separate layers that each move on their own, with the clock striking midnight, red thread and broken glass. It's the first look now. Click or Enter skips it.</p>
   <p class="nowart"><strong>Now with your art (Dec 2):</strong> A's brawl cloud is your boiling ink-and-blood cloud, and your big red slash tears behind the finisher in A and behind the card in D. In B, your clock glass sits over the clock, cracks a little more as the strikes land, and bursts at midnight.</p>
 </header>
@@ -1099,8 +1111,11 @@ img.rs { object-fit: cover; }
       '<svg class="e5crk" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">' + crk + '</svg>' +
       (dc ? '' : '<i class="e5pn r"></i><i class="e5pn k"></i>') + '</div></div></div>';
     h += '<div class="e5L e5sl"><i></i></div>';
+    // Fighters with animation frames (Dec 18 night, Kat: "art that animates Solar smoothly in the finish card"):
+    // 1 wind-up, 2 mid-swing, 3 the finish pose (the cut-out), 4/5 breath in / out for the idle loop.
+    var ANIM = { solar: 1 };
     // (2) the fighter: Kat's finish cut-out; anyone without one gets their big strike frame
-    h += '<div class="e5L e5fig"><div class="e5in"><div class="e5d">' + (src ? '<img class="e5cut" alt="' + esc(NM[fin]) + ': All-Out finish" src="' + src + '">' : real ? '<img class="e5real" alt="' + esc(NM[fin]) + ': All-Out finish" src="../../assets/femc/battle/art/finish/' + fin + '.webp?v=61">' : '') + '</div></div></div>';
+    h += '<div class="e5L e5fig"><div class="e5in"><div class="e5d">' + (src && ANIM[fin] ? '<span class="e5anim">' + [1, 2, 3, 4, 5].map(function (n) { return '<img class="e5cut f' + n + '" alt="' + (n === 3 ? esc(NM[fin]) + ': All-Out finish' : '') + '" src="../../assets/femc/equinox/battle/art/revamp/finish/anim/' + fin + '-' + n + '.webp">'; }).join('') + '</span>' : src ? '<img class="e5cut" alt="' + esc(NM[fin]) + ': All-Out finish" src="' + src + '">' : real ? '<img class="e5real" alt="' + esc(NM[fin]) + ': All-Out finish" src="../../assets/femc/battle/art/finish/' + fin + '.webp?v=61">' : '') + '</div></div></div>';
     // (3) foreground: ink and blood, glass shards, the thrown calling card, the thread whip
     var fx = '';
     if (XA.hasFx && XA.hasFx('ink')) [[36, 30, 15, .4], [86, 22, 12, .42], [80, 80, 19, .46], [30, 88, 11, .5], [96, 58, 9, .44]].forEach(function (p, j) {
@@ -1141,6 +1156,7 @@ img.rs { object-fit: cover; }
       if (i === nW - 1) flash(true);
     }, W0 + i * GAP); })(i);
     var wordsEnd = W0 + nW * GAP + 200, EXIT = Math.min(2350, Math.max(1950, wordsEnd + 800));
+    if (E.querySelector('.e5anim')) EXIT = 3700; // an animated fighter (Solar) holds longer so her swing and breathing read
     // little jolts while it's held: one word at a time knocks loose and settles
     for (var tj = wordsEnd; tj < EXIT - 120; tj += 290) (function (tj, n) { later(function () {
       if (!nW) return; var j = (n * 3 + fin.length) % nW;
