@@ -85,7 +85,7 @@
   // Fighters whose finish animates (finish/anim/<id>-1..5.webp: 1 wind-up, 2 the swing, 3 the landing = the cut-out,
   // 4 / 5 breathing in / out, crossfaded in a loop while the card holds). Keyed by the art id (after the Act VI alias).
   // A new fighter's frames need only an entry here.
-  const ANIM = { solar: 1, haechan: 1, 'haechan-awakened': 1, jungwon: 1, minji: 1, yunjin: 1, 'yunjin-awakened': 1, hanni: 1, hyein: 1, jihoon: 1, 'solar-awakened': 1, chaewon: 1, sakura: 1, kazuha: 1, eunchae: 1, yukari: 1, junpei: 1, akihiko: 1, mitsuru: 1, aigis: 1, koromaru: 1, shinjiro: 1 };
+  const ANIM = { solar: 1, haechan: 1, 'haechan-awakened': 1, jungwon: 1, minji: 1, yunjin: 1, 'yunjin-awakened': 1, hanni: 1, hyein: 1, jihoon: 1, 'solar-awakened': 1, chaewon: 1, sakura: 1, kazuha: 1, eunchae: 1, yukari: 1, junpei: 1, akihiko: 1, mitsuru: 1, aigis: 1, koromaru: 1, shinjiro: 1, ken: 1 };
   const animSrc = (cid, n) => BASE + 'finish/anim/' + cid + '-' + n + '.webp' + V;
   const SLASH = R.allout && R.allout.slash ? src('allout/slash.webp') : null;
   const INK = R.fx && R.fx.ink ? Array.from({ length: R.fx.ink.n || 0 }, (_, i) => src('fx/ink-' + i + '.webp')) : [];
