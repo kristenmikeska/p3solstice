@@ -70,7 +70,7 @@
   add('chaewon', 'ranks', [
     { after: '3/31/2011', until: '4/8/2011', ready: true, title: '13: counted in', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'tender', scene: [
       // NEEDS: bg eqx-s6-clubescapade-noon (the club's door inside the mall at eight in the evening, white noon standing in the glass roof, the sign lit anyway); stand-in below.
-      { bg: 'eqx-clubescapade-outside' },
+      { bg: 'eqx-s6-clubescapade-noon' },
       { n: "Eight o'clock by the clock over the escalators, and noon through the glass roof, the same flat white noon it had been since the seventh of March, lying in a square on the mall tiles where it had lain all month without moving an inch. The sign over Club Escapade was lit anyway. It looked like a lamp somebody had left on in the daytime." },
       { n: "The brass posts were out and the velvet rope was hooked across, and the doorman was on his stool beside it with his arms folded, and Chaewon was standing at the rope with nothing in her hands." },
       { n: "That was what was wrong with the picture. Solar stood at the bottom of the dead escalator and looked until she had it. No chrome. No thumb going. Chaewon's right hand hung open at her side and the fingers kept closing a little, on nothing, and opening again." },
@@ -187,7 +187,7 @@
 
   add('chaewon', 'afterMax', [
     { title: 'from the middle', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'tender', flags: ['eqx-s6-r13-chaewon'], scene: [
-      { bg: 'eqx-clubescapade-outside' },
+      { bg: 'eqx-s6-clubescapade-noon' },
       { n: "The doorman had given Chaewon the door and gone to stand by the fountain with a can of coffee, where he could see the rope and pretend he couldn't. Eight o'clock. Noon in the glass. Nine people so far, and the man at the end of the counter, who made ten." },
       { n: "Chaewon had taken to keeping her hands in her pockets. It made her look like a much taller person's bodyguard." },
       { s: 'chaewon', f: 'neutral', t: "You're on. I'll do the rope. You do the number. In your head, not on that." },
@@ -224,7 +224,7 @@
   add('sakura', 'ranks', [
     { after: '3/31/2011', until: '4/8/2011', ready: true, title: '13: sign-off', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'tender', scene: [
       // NEEDS: bg eqx-s6-gamepanic-noon (the arcade with flattened boxes taped over its front glass, thin white lines of noon round the cardboard, attract screens glowing); stand-in below.
-      { bg: 'eqx-gamepanic-inside' },
+      { bg: 'eqx-s6-gamepanic-noon' },
       { n: "Game Panic at eight in the evening with the daylight standing in the doorway. The owner had taped flattened boxes over the front glass in the second week of March, so the attract screens would show, and the noon came in round the edges of the cardboard in thin white lines and lay across the carpet like string." },
       { n: "Four kids on the fighting cabinet. Kouta, who had stopped jumping; the girl in the cardigan; two Solar didn't know. Nobody was calling it. That was the first thing she heard, coming down the row. Buttons, the cabinet's own small music, and no voice over the top." },
       { n: "Sakura was on the left-hand stool at the folding table with her arms folded and her mouth shut. The pink microphone lay on the table in front of her, on its side. She was watching the match with her whole face and saying nothing, and a muscle in her jaw was going as if she had a sweet in there." },
@@ -327,7 +327,7 @@
 
   add('sakura', 'afterMax', [
     { title: 'three seconds', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'tender', flags: ['eqx-s6-r13-sakura'], scene: [
-      { bg: 'eqx-gamepanic-inside' },
+      { bg: 'eqx-s6-gamepanic-noon' },
       { n: "The prize-case step at eight, with the noon in white lines round the cardboard. Sakura had the shoebox on her knees and one earphone in. The other hung down the front of her jacket. She held it out without looking up." },
       { s: 'sakura', f: 'neutral', t: "Left ear. You're on color. Don't say anything, it's not that sort of tape." },
       { n: "Solar put it in. Hiss. The inside of a room with nobody talking in it: a heater ticking, a chair, somebody turning a page a long way from the microphone. It went on. Nothing happened in it at all." },
@@ -361,7 +361,7 @@
   add('kazuha', 'ranks', [
     { after: '4/2/2011', until: '4/8/2011', ready: true, title: '13: first position', place: 'Naganaki Shrine · Flat Stones', time: 'Daytime', music: 'tender', scene: [
       // NEEDS: bg eqx-s6-flat-stones-six (the flat stones behind the offering hall at the held noon: six stones now, the sixth pale and clean by a small maple, the white plum still in full flower a month late, the lantern's shadow in a ring round its own foot; no people); stand-in below.
-      { bg: 'eqx-naganaki-flat-stones-plum' },
+      { bg: 'eqx-s6-flat-stones-six' },
       { n: "The plum by the side gate had been in flower since February. It should have dropped in the second week of March. It hadn't. Not a petal had come down since the seventh, and the ones already on the stones lay where they had lain that morning, white, not browning, and the priest had gone back to sweeping round them." },
       { n: "Noon on the flat stones. It was always noon on them now. The lantern's shadow lay in a small dark ring round its own foot and had not moved in a month, and the stones were warm all the way through, like bread." },
       { n: "Six of them. Solar counted from the offering hall's steps without meaning to, the way you count the stairs in a house you used to live in. The sixth was at the end of the row by the maple, where the earth had been left, paler than the others and a little too clean. Nobody had set it. Kazuha had gone over it in March with the priest's spirit level, and it was true to the bubble." },
@@ -474,7 +474,7 @@
 
   add('kazuha', 'afterMax', [
     { title: 'the fourth stone', place: 'Naganaki Shrine · Flat Stones', time: 'Daytime', music: 'tender', flags: ['eqx-s6-r13-kazuha'], scene: [
-      { bg: 'eqx-naganaki-flat-stones-plum' },
+      { bg: 'eqx-s6-flat-stones-six' },
       { n: "Noon on the flat stones, and the plum still holding every petal it had. The cat had taken the sixth stone, by the maple, and sat on it very straight, like somebody keeping a seat at a concert." },
       { n: "Kazuha was at the lantern in her socks with one hand on its cap. She didn't turn round." },
       { s: 'kazuha', f: 'neutral', t: "Solar-senpai. You take it today. I'll be the one who's never done it. Go on. I'm seven and my mother's left me here and I don't want to be." },
@@ -511,7 +511,7 @@
   add('eunchae', 'ranks', [
     { after: '4/2/2011', until: '4/8/2011', ready: true, title: '13: the last page', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'tender', scene: [
       // NEEDS: bg eqx-s6-concourse-stilled (the station concourse at the held noon, a third as full as it should be, three or four bone-pale figures standing perfectly still among people hurrying past); stand-in below.
-      { bg: 'eqx-station-concourse-clock' },
+      { bg: 'eqx-s6-concourse-stilled' },
       { n: "One in the afternoon by the station clock, and noon in the curved glass roof, which for an hour a day now meant that the clock and the sky very nearly agreed. Eunchae said it was her favorite hour. She said it was like a stopped watch being right." },
       { n: "The concourse was a third as full as it should have been. People crossed it quickly, with bags, and didn't look up at the board. And here and there among them, like posts in a current, were the ones who weren't crossing." },
       { n: "A man in a gray coat under the departures board with his head back, reading it. A woman on the bench by the kiosk with a paper cup in both hands. A boy in a school blazer at the top of the north stairs with one foot on the next step. They were very clean. The man's hair had gone the color of his collar." },
@@ -599,7 +599,7 @@
 
   add('eunchae', 'afterMax', [
     { title: 'weather', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'tender', flags: ['eqx-s6-r13-eunchae'], scene: [
-      { bg: 'eqx-station-concourse-clock' },
+      { bg: 'eqx-s6-concourse-stilled' },
       { n: "One o'clock, and the clock and the roof nearly agreeing. The little crab was already on the bottom step with the phone clipped in. Eunchae had Solar by the sleeve before she'd reached the stairs." },
       { s: 'eunchae', f: 'happy', t: "Both of us this time. Thirty seconds. You have to keep moving the whole way or it doesn't work. If you stop to be polite you'll come out with a face." },
       { choose: [
@@ -631,7 +631,7 @@
   add('yunjin', 'ranks', [
     { after: '4/1/2011', until: '4/8/2011', ready: true, title: '13: ask me in spring', place: 'Port Island · Harbor', time: 'Daytime', music: 'tender', scene: [
       // NEEDS: bg eqx-s6-harbor-held-noon (the seawall at low tide under the held noon: brown flats shining out to the channel markers, every shadow directly under the thing that casts it, no people); stand-in below.
-      { bg: 'eqx-harbor-low-tide-day' },
+      { bg: 'eqx-s6-harbor-held-noon' },
       { n: "Low tide at noon. The water didn't care what the sun was doing, Yunjin said; it had never gone by that one. It went out when it went out. She had the table folded in her back pocket, as she'd had it every day for two years, and it was still right to the minute." },
       { n: "The flats lay out brown and shining to the channel markers, and the gulls walked about on them with their shadows tucked directly under their feet." },
       { n: "She was on the wall where she always was. Haechan's old jacket, both arms in it today and zipped to the neck, in a month of noon. Two cans beside her on the concrete. One was open." },
@@ -732,7 +732,7 @@
 
   add('yunjin', 'afterMax', [
     { title: 'on your right', place: 'Port Island · Harbor', time: 'Daytime', music: 'tender', flags: ['eqx-s6-r13-yunjin'], scene: [
-      { bg: 'eqx-harbor-low-tide-day' },
+      { bg: 'eqx-s6-harbor-held-noon' },
       { n: "The wall was empty. That had not happened in two years. Low tide, noon, the flats shining, the gulls walking about on their own shadows, and nobody in a jacket with two cans." },
       { n: "Solar went to the machine by the ferry terminal and bought two. They came out too hot to hold, as they always did. She carried them back in her sleeves and got up on the wall." },
       { choose: [
@@ -984,7 +984,7 @@
   // noon on the floor). Stand-in: kirijo-guesthouse-day.
   add('jungwon', 'ranks', [
     { after: '4/5/2011', until: '4/8/2011', ready: true, title: '16: the list', place: 'Kirijo Guesthouse · Room 4', time: 'Daytime', music: 'tender', scene: [
-      { bg: 'kirijo-guesthouse-day' },
+      { bg: 'eqx-s6-guesthouse-room4-noon' },
       { n: "There were bags in the upstairs hall of the guesthouse. One outside each door, zipped, with a tag. His was a navy holdall with the tag filled in in two languages, and it was holding the door of Room 4 open, flat back against the wall." },
       { n: "He was in the doorway. One shoulder on the frame, in a shirt with the sleeves turned back twice, the gray book in his hand with a finger in it to keep the place." },
       { s: 'jungwon', f: 'neutral', t: "Good afternoon. Go in. Sit anywhere. I've made tea; it's on the desk. I'd have brought it down, but I didn't want to miss you on the stairs." },
@@ -1114,7 +1114,7 @@
       { s: 'jihoon', f: 'neutral', t: "I was so angry for about a day. Then I looked at him over there. And I thought, no. I'll take the one where I have to do it again tomorrow." },
       { n: "He turned the wrist to the pink light of the drum game and read it himself, as if somebody else had written it. Then he pulled the sleeve down, not to cover it; because his arm was cold." },
       { s: 'jihoon', f: 'happy', t: "Anyway. Come outside. I've got the car. I want to show you something stupid." },
-      { place: 'Port Island Station · Kirijo Lot', time: 'Daytime', bg: 'eqx-kirijo-lot-evening', music: 'tender', soft: true },
+      { place: 'Port Island Station · Kirijo Lot', time: 'Daytime', bg: 'eqx-s6-kirijo-lot-noon', music: 'tender', soft: true },
       { n: "The gray sedan was in the end bay of the lot behind the station, and it was running. She could hear it from the barrier. Nobody in it. The windows down, the key in, the engine turning over under the white noon with a sound like something asleep." },
       { s: 'jihoon', f: 'neutral', t: "Before you say anything. I know. That car came with a list of conditions and this breaks about four. I leave it running. Not all day. When I'm in there. So it's ready." },
       { s: 'jihoon', f: 'neutral', t: "Lights off. Obviously. It's noon. It's been noon for a month; lights are a joke. At home I used to sit at the end of your street with the engine on and the lights off so nobody'd know I was there. Here they're off because there's no point. Same car, basically. Whole different guy." },

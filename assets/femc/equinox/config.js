@@ -100,7 +100,12 @@ window.FEMC_GAME_CONFIG = {
     'battle/art/personas/isis.webp': 'equinox/art/personas/isis-equinox.webp?v=1',
     'battle/art/personas/trismegistus.webp': 'equinox/art/personas/trismegistus-equinox.webp?v=1',
     'battle/art/personas/artemisia.webp': 'equinox/art/personas/artemisia-equinox.webp?v=1',
-    'battle/art/personas/athena.webp': 'equinox/art/personas/athena-equinox.webp?v=1' },
+    'battle/art/personas/athena.webp': 'equinox/art/personas/athena-equinox.webp?v=1',
+    // Dec 20 2026: the four rank-13 evolved Persona cards in links-act6-c.js use the evolved art already made
+    'battle/art/personas/chaewon-evolved.webp': 'equinox/art/personas/samseung-evolved.webp?v=1',
+    'battle/art/personas/sakura-evolved.webp': 'equinox/art/personas/uzume-evolved.webp?v=1',
+    'battle/art/personas/kazuha-evolved.webp': 'equinox/art/personas/benzaiten-evolved.webp?v=1',
+    'battle/art/personas/eunchae-evolved.webp': 'equinox/art/personas/gameunjang-evolved.webp?v=1' },
   // Dec 13 2026 (Kat's answers) (the scene time label is "The Red Hour" everywhere in Equinox. scene.js shows this word for a
   // line's `time`; the data keeps 'The Dark Hour' where the engine's night art / red wash / music / no-weather rules key on it)
   timeWords: { 'The Dark Hour': 'The Red Hour', 'Dark Hour': 'The Red Hour' },
