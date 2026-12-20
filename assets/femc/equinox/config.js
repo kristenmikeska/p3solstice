@@ -104,6 +104,14 @@ window.FEMC_GAME_CONFIG = {
   // Dec 13 2026 (Kat's answers) (the scene time label is "The Red Hour" everywhere in Equinox. scene.js shows this word for a
   // line's `time`; the data keeps 'The Dark Hour' where the engine's night art / red wash / music / no-weather rules key on it)
   timeWords: { 'The Dark Hour': 'The Red Hour', 'Dark Hour': 'The Red Hour' },
+  /* heldLight (Dec 19 2026; Act VI, core.js background()): from 3/7 through 4/9 of the extension, and 4/10 before evening, every
+     background shows its day picture in the bone-white 'held' grade (equinox/game.css .held); scenes timed The Moon's Hour keep
+     their night art. Only with the extension's flag, so no other save ever sees it. */
+  heldLight: (S, time) => {
+    const G = window.FemcGame; if (!G || !S.flags || !S.flags['eqx-s6-begun'] || /Moon/.test(time || '')) return false;
+    const d = S.day, a = G.dayOf('3/7/2011'), b = G.dayOf('4/10/2011');
+    return d >= a && (d < b || (d === b && !/evening|late/.test(S.slot || '') && !/Evening|Night/.test(time || '')));
+  },
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',

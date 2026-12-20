@@ -316,7 +316,8 @@
     <header class="g-hud" hidden></header>
     <main class="g-main" id="g-main" tabindex="-1"></main>`;
   const main = $('#g-main'), hud = $('.g-hud');
-  function setBg(slug, mood = '') { const b = $('.g-bg'); b.style.backgroundImage = slug ? `url("${bgUrl(slug)}")` : ''; b.className = `g-bg${mood ? ` ${mood}` : ''}`; window.FemcWeather?.field(slug ? G.seasonal(slug) : '', $('.g-stage')); }
+  function setBg(slug, mood = '') { if (G.heldLight && G.heldLight()) mood = 'held'; const b = $('.g-bg'); // held light: Equinox Act VI (core.js)
+     b.style.backgroundImage = slug ? `url("${bgUrl(slug)}")` : ''; b.className = `g-bg${mood ? ` ${mood}` : ''}`; window.FemcWeather?.field(slug ? G.seasonal(slug) : '', $('.g-stage')); }
   function show(html, cls = '') { main.className = `g-main ${cls}`; main.innerHTML = html; main.scrollTop = 0; return main; }
 
   function paintHud() {

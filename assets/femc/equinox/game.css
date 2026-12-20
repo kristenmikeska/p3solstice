@@ -130,3 +130,6 @@ html.eqx-calm .g-phone-ov .g-ph-msg.eqx-glitch, html.eqx-still .g-phone-ov .g-ph
 .gs-choices button small:is(.gs-why-rank, .gs-why-stat) { color: #e8b9ae; border-style: dashed; border-color: #8a5a52; }
 .gs-choices button:is(:hover, :focus-visible) small.gs-why { color: #0a0304; border-color: #0a0304; }
 @media (max-width: 600px) { .gs-choices button small.gs-why { font-size: 10.5px; margin-top: 3px; } }
+/* Held light (Dec 19 2026; Act VI, config.js heldLight → core.js background() mood 'held'): the day picture with the sky
+   stopped: bone white, drained, a little overexposed. Never gold (Kat's palette). */
+.gs-bg.held, .g-bg.held { filter: saturate(.28) brightness(1.1) contrast(.9) sepia(.06) hue-rotate(-8deg); }

@@ -1168,11 +1168,19 @@ window.FemcGame = (() => {
   // Bump BG_V whenever a background file is replaced under the same name (Kat, Nov 7: a remade Studio 4B stayed cached
   // through a hard refresh, since backgrounds are set from script). booth.js / scene.js / weather.js read slugs up to '.webp'.
   const BG_V = 3;
+  /* Held light (Dec 19 2026; Equinox Act VI, EQUINOX-TECH "Act VI groundwork"): FEMC_GAME_CONFIG.heldLight(S, time) → true
+     while that game's sky holds still: every slot picks the day picture and the 'held' look (its own CSS grade); a scene line
+     whose time it refuses (Equinox: The Moon's Hour) keeps the night art. Unset (Solstice): nothing changes. */
+  const heldNow = time => { try { return !!(CFG.heldLight && S && CFG.heldLight(S, time)); } catch (e) { return false; } };
   function background(place = '', time = '', override) {
     const rule = D.places.bg.find(([at]) => at[0] === '*' ? place.includes(at.slice(1)) : place.startsWith(at));
+    const special = /Dark Hour|Velvet|Tartarus/.test(place + time);
+    if (!special && heldNow(time)) {
+      const img = override || (rule && rule[1]);
+      return img ? { url: `${base}assets/femc/bg/${seasonal(img)}.webp?v=${BG_V}`, mood: 'held' } : null;
+    }
     // The Dark Hour is midnight: a place with night art uses it (Kat, Nov 1: the 4/6 konbini showed its sunny street).
     const late = /Evening|Night|PM|AM|Dark Hour/.test(time) && !/Morning/.test(time);
-    const special = /Dark Hour|Velvet|Tartarus/.test(place + time);
     if (override && !(late && !special && rule && rule[1] === override && !nightLit(override))) {
       const dim = late && !special && !nightLit(override) && D.places.bg.some(r => r[1] === override);
       return { url: `${base}assets/femc/bg/${seasonal(override)}.webp?v=${BG_V}`, mood: dim ? 'night' : '' };
@@ -3221,7 +3229,7 @@ window.FemcGame = (() => {
   indexLinks();
   return {
     KEY, CFG, HANDOFF_KEY, knownTick, base, D, get S() { return S; }, save, saveQuiet, newGame, onChange, settings, setSetting, setSettings, DEFAULTS, textDelay, sfx,
-    dayOf, dateOf, mdOf, ymdOf, keyOf, onDay, keyed, extCal, calOf, baseMax, dayInfo, seasonal, dressed, slotsFor, slotName, weather, wx, forecast, wxIn, wet, rainSale, moon, END, SLOT_ORDER,
+    heldLight: heldNow, dayOf, dateOf, mdOf, ymdOf, keyOf, onDay, keyed, extCal, calOf, baseMax, dayInfo, seasonal, dressed, slotsFor, slotName, weather, wx, forecast, wxIn, wet, rainSale, moon, END, SLOT_ORDER,
     statRank, statRankName, statProgress, statId, statReward, statRewards, statPerkList, statJobBonus, jobStatOf, examBonus, knowsAnswer, sumStats, gainText, addStat, addStats, lacking, addYen, takeToasts, toast, migrateStats,
     LINKS, progress, isMet, linkStatus, linkScene, finishLink, linksAt, linkPlace, linkName, need, written, areaById, isHome,
     homeOf, leavesAtMax, maxOf, isMaxed, stretchOn, afterGap, afterList, tracesAt, nextTrace, farewellDue, farewellScene, christmasOptions, pickChristmas, christmasChoices, christmasLines,
