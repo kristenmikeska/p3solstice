@@ -107,8 +107,14 @@ window.FEMC_GAME_CONFIG = {
   /* heldLight (Dec 19 2026; Act VI, core.js background()): from 3/7 through 4/9 of the extension, and 4/10 before evening, every
      background shows its day picture in the bone-white 'held' grade (equinox/game.css .held); scenes timed The Moon's Hour keep
      their night art. Only with the extension's flag, so no other save ever sees it. */
+  /* timeLabel (Dec 19 2026; Act VI, scene.js timeWord): from 3/20 of the extension a late-night label reads The Moon's Hour. */
+  timeLabel: t => {
+    const G = window.FemcGame, S = G && G.S; if (!S || !S.flags || !S.flags['eqx-s6-begun'] || !/^(Late Night|Night|Midnight)$/.test(t || '')) return null;
+    return S.day >= G.dayOf('3/20/2011') ? 'The Moon’s Hour' : null;
+  },
   heldLight: (S, time) => {
     const G = window.FemcGame; if (!G || !S.flags || !S.flags['eqx-s6-begun'] || /Moon/.test(time || '')) return false;
+    if (window.FEMC_GAME_CONFIG.timeLabel(time)) return false; // The Moon's Hour keeps its night art
     const d = S.day, a = G.dayOf('3/7/2011'), b = G.dayOf('4/10/2011');
     return d >= a && (d < b || (d === b && !/evening|late/.test(S.slot || '') && !/Evening|Night/.test(time || '')));
   },

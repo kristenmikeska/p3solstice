@@ -298,7 +298,9 @@ window.FemcScene = (() => {
       stopDateGlitch(); put();
       if (!reduced.matches) glitchT = setInterval(put, 260 + Math.floor(Math.random() * 400));
     }
-    const timeWord = t => ((window.FEMC_GAME_CONFIG || {}).timeWords || {})[t] || t; // Dec 13 2026 (Kat's answers) (see paintVis)
+    // Dec 13 2026 (Kat's answers) (see paintVis). Dec 19 2026: a game may also give timeLabel(t) → its word for today (Equinox Act VI's
+    // The Moon's Hour); it wins when it returns something, then timeWords, then the label itself.
+    const timeWord = t => { const C = window.FEMC_GAME_CONFIG || {}; let w = null; try { w = C.timeLabel ? C.timeLabel(t) : null; } catch (e) {} return w || (C.timeWords || {})[t] || t; };
     function paintVis() {
       el.classList.toggle('gs-velvet', vis.theme === 'velvet' || /^The Velvet Room/.test(vis.place));
       el.classList.toggle('gs-darkhour', /Dark Hour/.test(`${vis.place} ${vis.time}`)); // a hook only Equinox styles (equinox/game.css)
