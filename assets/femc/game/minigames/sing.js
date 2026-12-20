@@ -100,7 +100,7 @@ window.FemcSing = (() => {
   const NAME = { solar: 'Solar', haechan: 'Haechan' };
 
   // in the game the chart file isn't on the page: load minigames/charts/<song>.js on first use
-  const CHART_V = { runners: 5 };
+  const CHART_V = { runners: 5, antifragile: 3 };
   // the shared first-time tutorial (tutorial.js / .css, loaded once from this folder; null = play without one)
   const tutLib = () => window.FemcTutorial ? Promise.resolve(window.FemcTutorial) : (window.FemcTutorialLoading ||= new Promise(ok => {
     const B = `${base()}assets/femc/game/minigames/tutorial`, l = document.createElement('link'), s = document.createElement('script');
