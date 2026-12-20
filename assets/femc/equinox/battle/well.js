@@ -212,6 +212,9 @@
   const SKY_FROM = 232;
   const floorLabel = n => (n > SKY_FROM ? `\u2191${n - SKY_FROM}F` : `B${n}F`);
   const skyOn = (() => { try { const B = W.parent !== W ? W.parent.FemcBridge : null, h = B && B.handoff && B.handoff(); return !!(h && h.request && h.request.ext); } catch (e) { return false; } })();
+  // Act VI, 3/7-3/13: Solar's Echo is her Persona (engine.js buildUnit reads this; Dec 19 2026). Read from the night's request
+  // each time, so a fight on any other date (or any other save: skyOn is false) builds her as before.
+  if (skyOn) W.EQX_ECHO_PERSONA = () => { try { const h = W.parent.FemcBridge.handoff(), iso = String((h && h.request && h.request.date && h.request.date.iso) || ''); return iso >= '2011-03-07' && iso <= '2011-03-13'; } catch (e) { return false; } };
   if (skyOn) {
     Object.assign(E, {
       gr_applause: worn('twins', 'Granted Applause', 'An ovation with nobody clapping. It was wished for, and it got it, and it can’t stop.'),

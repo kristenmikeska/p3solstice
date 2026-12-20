@@ -557,11 +557,15 @@ window.FemcBattleEngine = (() => {
   /* The battle unit for a member. carry: { hp, sp, th } from the last fight; tired: true if fatigued. */
   function buildUnit(mid, save, { carry = null, tired = false, fx = treeFx(save.nodes, save.rad) } = {}) {
     const D = DATA(), m = member(mid), L = lvlOf(save, mid), bx = bonusOf(save, mid), s = statsFor(mid, save, L, fx, { tired, bx }), pid = personaId(mid, save), per = D.personas[pid], g = gearOf(save, mid);
-    const aff = Object.assign({}, per.aff);
-    [g.armor, g.acc].forEach(x => x && x.aff && Object.entries(x.aff).forEach(([el, a]) => { if (!['null', 'repel', 'drain'].includes(aff[el])) aff[el] = a; }));
-    // Tree passives: Solar's from Haenim's tree, everyone else's from their own.
     // Solar's Echo (echoes.js): its passive joins the sun's before the caps (a copy, so the shared fx stays the sun's alone).
     const ech = mid === 'solar' && window.FemcEchoes ? window.FemcEchoes.layerOf(save) : null;
+    /* The Echo as her Persona (Dec 19 2026; Equinox Act VI, 3/7-3/13: window.EQX_ECHO_PERSONA(save) → true, set only by Equinox's
+       well.js on those nights). Its affinities replace Haenim's and its skills are her only actives (the sun's actives greyed,
+       its passives kept); no Echo worn = no actives at all. Unset (Solstice, any other night): nothing changes. */
+    const asP = mid === 'solar' && typeof window.EQX_ECHO_PERSONA === 'function' && !!window.EQX_ECHO_PERSONA(save);
+    const aff = Object.assign({}, asP ? ((ech && ech.aff) || {}) : per.aff);
+    [g.armor, g.acc].forEach(x => x && x.aff && Object.entries(x.aff).forEach(([el, a]) => { if (!['null', 'repel', 'drain'].includes(aff[el])) aff[el] = a; }));
+    // Tree passives: Solar's from Haenim's tree, everyone else's from their own.
     const sunPv = mid === 'solar' ? (ech ? capPassives(addPassives(JSON.parse(JSON.stringify(fx.unit)), ech.passive)) : fx.unit) : null;
     const pf = mid === 'solar' ? null : ptreeFx(save, mid), hu = sunPv, pv = hu || pf; // pv: the passives (sun or tree)
     const resist = el => { if (!['null', 'repel', 'drain'].includes(aff[el])) aff[el] = 'resist'; };
@@ -569,20 +573,21 @@ window.FemcBattleEngine = (() => {
     if (bx && bx.resist) bx.resist.forEach(resist); // card sets' resists (build.js)
     if (pf) Object.entries(pf.aff).forEach(([el, a]) => (a === 'resist' ? resist(el) : (aff[el] = a)));
     // The Echo's resists and weaknesses only land where Haenim has no affinity at all (never past a resist).
-    const echoAff = ech ? window.FemcEchoes.layerAff(aff, ech.aff) : [];
+    const echoAff = ech && !asP ? window.FemcEchoes.layerAff(aff, ech.aff) : [];
     const nullAil = [...new Set([].concat(...[g.weapon, g.armor, g.acc].map(x => (x && x.nullAil) || []), bx ? bx.nullAil : [], pv.nullAil))];
     const w = g.weapon, kit = kitFor(mid, save, L, fx);
     const b = bx || (BLD() ? BLD().emptyBonus() : null);
     const elBoost = Object.assign({}, pv.boost);
     if (b) Object.entries(b.el).forEach(([el, v]) => { elBoost[el] = (elBoost[el] || 1) * (1 + v / 100); });
     const unit = {
-      mid, name: m.name, persona: per.name, personaId: pid, lvl: L, maxHp: s.hp, maxSp: s.sp, acc: (m.acc || 0) + (w.acc || 0) + (pf ? pf.acc : 0),
+      mid, name: m.name, persona: asP ? (ech ? ech.name : '—') : per.name, personaId: pid, lvl: L, maxHp: s.hp, maxSp: s.sp, acc: (m.acc || 0) + (w.acc || 0) + (pf ? pf.acc : 0),
       hp: carry ? Math.max(1, Math.min(carry.hp, s.hp)) : s.hp, sp: carry ? Math.min(carry.sp, s.sp) : s.sp, th: carry && carry.th != null ? carry.th : ((save.th || {})[mid] || 0),
       st: s.st, ma: s.ma, en: s.en, ag: s.ag, lu: s.lu, aff, weapon: w.el || m.weapon, atk: w.atk, whits: w.hits || null, wail: w.ail || null,
       critBonus: (w.crit || 0) + ((g.acc && g.acc.crit) || 0) + ((g.armor && g.armor.crit) || 0) + (pf ? pf.crit : 0) + pv.critUp, def: (g.armor && g.armor.def) || 0,
       nullAil, spRegen: ((g.acc && g.acc.spRegen) || 0) + pv.spRegen, hpRegen: ((g.acc && g.acc.hpRegen) || 0) + pv.hpRegen, thMult: (g.acc && g.acc.thMult) || 1, tired: !!tired,
-      skills: kit.slots.concat(kit.sig && !kit.slots.includes(kit.sig) ? [kit.sig] : []).concat(ech ? ech.skills.filter(s => !kit.slots.includes(s) && s !== kit.sig) : []), pending: kit.pending.slice(),
-      echo: ech ? { id: ech.id, name: ech.name, u: ech.inst.u, lvl: ech.inst.lvl, skills: ech.skills.filter(s => !kit.slots.includes(s) && s !== kit.sig), aff: echoAff } : null,
+      skills: asP ? (ech ? ech.skills.slice() : []) : kit.slots.concat(kit.sig && !kit.slots.includes(kit.sig) ? [kit.sig] : []).concat(ech ? ech.skills.filter(s => !kit.slots.includes(s) && s !== kit.sig) : []), pending: asP ? [] : kit.pending.slice(),
+      echoPersona: asP || undefined,
+      echo: ech && !asP ? { id: ech.id, name: ech.name, u: ech.inst.u, lvl: ech.inst.lvl, skills: ech.skills.filter(s => !kit.slots.includes(s) && s !== kit.sig), aff: echoAff } : null,
       healMult: mid === 'solar' ? fx.healMult : pf.healMult,
       counter: pv.counter, evade: pv.evade, endure: pv.endure, quick: pv.quick, firstFree: pv.firstFree, elBoost
     };
