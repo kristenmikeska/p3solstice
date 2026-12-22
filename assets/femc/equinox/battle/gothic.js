@@ -688,7 +688,14 @@
 
   window.FemcGothic = {
     on(kind, o) { const f = on[kind]; if (!f) return null; if (kind !== 'build' && !BT) return null; return f(o || {}); },
-    quiet
+    quiet,
+    // the front fighter's casting hand (the red thread's start) and her floor, in battle-root px, while mid is at the front
+    // (fx-revamp.js, the skill effects' wind-up and travel); null when someone else is at the front or nothing is built
+    hand(mid) {
+      if (!BT || !front || front.mid !== mid || !root || !root.isConnected) return null;
+      const h = figPt(front, .3, .42), top = figPt(front, .5, 0), foot = figPt(front, .5, 1);
+      return h && top && foot ? { x: h.x, y: h.y, r: Math.max(14, (foot.y - top.y) * .07), fy: foot.y, fx: foot.x } : null;
+    }
   };
   window.__eqxGothic = { state: () => ({ built, front: front && front.mid, figs: [...figs.values()].map(f => ({ mid: f.mid, slot: f.el.dataset.slot, legacy: f.legacy, src: f.cur })), cam: camOn, wide: BT ? wide() : null }) };
 })();

@@ -426,6 +426,11 @@
      true hushes a routine navigator line. Unset (Solstice, practice): these do nothing. */
   const GX = (k, o) => { const g = window.FemcGothic; if (!g || !g.on || !BT) return null; try { return g.on(k, o || {}) || null; } catch (x) { return null; } };
   const gxWait = (k, o, cap = 700) => { const p = GX(k, o); return p && p.then ? Promise.race([p.catch(() => {}), sleep(cap)]) : null; };
+  /* Equinox's skill effects (equinox/battle/fx-revamp.js, demo 173; EQUINOX-TECH.md "Skill effects revamp"): window.FemcFXRevamp =
+     { on(kind, o) }. 'plan' before a party skill's use (it looks ahead at that use's hits), 'charge' (true: the revamp's wind-up
+     replaces castCharge's), 'hit' (a Promise that resolves at that target's impact, or null for today's effect). Unset (Solstice,
+     practice): these do nothing. */
+  const RVH = (k, o) => { const g = window.FemcFXRevamp; if (!g || !g.on || !BT) return null; try { return g.on(k, o || {}) || null; } catch (x) { return null; } };
 
   /* ── Stills and clips: decode before showing (kept in a cache so the decoded image stays warm) ── */
   const stillCache = new Map();
@@ -2805,6 +2810,7 @@
   async function castCharge(u, fp, e, sup) {
     // sup: the support pose from sheet 2 (drawn with no effect, so always clean), its open hand from HAND2.
     if (!FX || !FX.charge || !fp || E.PHYS.has(e.el) || !(sup || castClean(u.mid)) || ST().skinFx === false) return;
+    if (RVH('charge', { e })) return; // Equinox: the revamp's sigil at the hand instead
     const at = handAt(fp, u.mid, sup); if (!at) return;
     const ms = FX.charge(e.el, at);
     mark('fighter-charge');
@@ -2822,13 +2828,23 @@
   const SIG_FX = new Set(['corkscrew', 'galearrow', 'fastball', 'fleche', 'salvo', 'lance', 'bite', 'haymaker', 'moonstatic', 'goblinfire', 'aperture', 'crescent', 'serpent', 'club', 'theia', 'shell']);
   /* A hit's effect; a crit also gets the crit sheet over the target when it exists, its peak on the hit's own impact. */
   function fxHit(e) {
-    const t = fxHitKind(e);
+    const rv = RVH('hit', { e }); // Equinox: a Promise (this target's impact in the revamp's cast), else today's effect
+    return rv && rv.then ? rv : fxHitNow(e);
+  }
+  function fxHitNow(e) { const t = fxHitKind(e); fxHitExtra(e, t); return t; }
+  function fxHitExtra(e, t) {
     // F: a themed look's skill hit gets the theme's sheet (Kat's theme-<id>, art/fx) small on top, a frame later. Sheet only.
     // N: the look's own effect sheet (look-<who>) in its place when it has one (marks fx-look-<who> / fx-theme-<id>).
     const src = B.U(e.src), sh = src && src.side === 'party' && D.skills[e.skill] && !e.theurgy ? fxSheetOf(src.mid) : null;
     if (sh) { fxPlay(sh, e.tgt, { small: true, delay: 0.07 + Math.max(0, t - 120) / 1000 }); mark('fx-' + sh); }
     if (e.crit && !e.insta && FX && FX.hasArt && FX.hasArt('crit') && !GX('nofx', { kind: 'crit' })) fxPlay('crit', e.tgt, { delay: Math.max(0, t - 140) / 1000 }); // Equinox: Kat's crit pop instead
-    return t;
+  }
+  /* What the revamp (RVH) may use: gxApi's live settings, plus today's hit effect for one event (sheet / extra), a unit's box, the
+     caster's hand (with fy, the bottom of her pose frame), and whether a hit is a plain skill hit (no special effect of its own). */
+  function rvApi() {
+    const hand = u => { const fp = posedFighter(u), at = fp && handAt(fp, u.mid, false); if (!at) return null; const R = BT.root.getBoundingClientRect(); at.fy = fp.querySelector('img.posed').getBoundingClientRect().bottom - R.top; return at; };
+    const plain = e => { const sg = D.skills[e.skill]; return !!(sg && sg.type === 'dmg' && e.skill !== 'attack' && !e.insta && !e.theurgy && !e.keen && !(sg.fx && SIG_FX.has(sg.fx)) && !sg.eqxFx && !String(e.skill).startsWith('bond_') && !['golden_rope', 'golden_tether', 'heavens_rope', 'kunai_flick'].includes(e.skill)); };
+    return Object.assign(gxApi(), { sheet: e => fxHitNow(e), extra: e => fxHitExtra(e, 0), fxAt, hand, plain, skinFx: () => ST().skinFx !== false });
   }
   function fxHitKind(e) {
     // heavy (5G): a -ma / -dyne / all-foe damage skill tries the element's <kind>-heavy sheet (fx.js artFor: crit, then heavy, then plain).
@@ -3738,7 +3754,7 @@
   /* ── Event playback ───────────────────────────────── */
   async function play(evs) {
     evs = withCritStrips(evs);
-    for (let i = 0; i < evs.length; i++) await playOne(evs[i], evs[i + 1]);
+    for (let i = 0; i < evs.length; i++) { if (evs[i].t === 'use' && window.FemcFXRevamp) RVH('plan', { evs, i, api: rvApi() }); await playOne(evs[i], evs[i + 1]); }
     syncAll();
     // A boss's phase change cut-scene (Equinox: equinox/battle/phase.js sets window.FemcPhase = { check(api) → Promise }; it plays
     // when an Equinox monthly boss with next-phase art first drops to half HP, then swaps its art). Unset (Solstice): nothing.
@@ -3825,7 +3841,8 @@
         if (e.shield) { fxPlay('miss', e.tgt); popup(e.tgt, { label: 'SHIELDED', lcls: 'null' }); nav('shielded', {}, { once: true }); sfx('miss'); mark('shielded'); await sleep(420); break; }
         if (e.aff === 'repel' && !e.reflected) { fxPlay(e.el, e.tgt, { small: true }); popup(e.tgt, { label: 'REPEL', lcls: 'repel' }); if (src.side === 'party') nav('repel', {}, { once: true }); sfx('miss'); await sleep(420); break; }
         const lead = e.warded ? fxPlay('suzu', e.tgt, { small: true }) : e.aff === 'null' ? fxPlay('miss', e.tgt) : fxHit(e);
-        if (lead > 40) await sleep(lead);
+        if (lead && lead.then) await Promise.race([lead.catch(() => {}), sleep(4000)]); // Equinox's revamp: wait for this target's impact, never for long
+        else if (lead > 40) await sleep(lead);
         if (e.insta && e.warded) { await sleep(420); break; }
         if (e.insta) {
           if (e.killed) { popup(e.tgt, { label: e.el === 'light' ? 'BANISHED!' : 'INSTANT KILL!', lcls: 'weak' }); flash(e.el !== 'light'); shake(true); sfx('crit'); nav('insta'); mark('insta'); paintEnemy(t, { hp: 0 }); deathFx(e.tgt); mark('kill'); }
