@@ -51,6 +51,30 @@ window.FEMC_GAME_CONFIG = {
       return Object.keys(o.tally).some(k => /^asks\./.test(k) && p.asks[k] != null && p.asks[k] === o.tally[k]) ? 'what you said last year' : '';
     }
   },
+  // Velvet Trials (game/trials.js; Dec 23 2026, EQUINOX-NGPLUS-PLAN.md §5 extra 7): New Game+ only. The Well's full moons and
+  // guardians and the descent's bosses, in rising rows; Solstice's leftover ops (kept in D.ops for old ids) never count.
+  trials: {
+    open: S => ((S && S.ngp) || 0) > 0,
+    ops: o => /^eqx-/.test(o.id),
+    list: [
+      { id: 'eqx-hills', no: 'I', name: 'The Knock and the Hills', lvl: 30, rec: 34, kit: { medicine: 4, snuff_soul: 3, revival_bead: 1, bead: 1 }, bosses: ['eqx-knock', 'eqx-first-hill', 'eqx-second-hill', 'eqx-third-hill'] },
+      { id: 'eqx-wardens1', no: 'II', name: 'The Shallow Wardens', lvl: 45, rec: 46, kit: { medicine: 4, snuff_soul: 3, revival_bead: 1, bead: 1 }, bosses: ['wg_latch', 'wg_front_row', 'wg_slack_water', 'wg_roll_call'] },
+      { id: 'eqx-moons1', no: 'III', name: 'The Autumn Moons', lvl: 55, rec: 56, kit: { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 }, bosses: ['eqx-1023', 'eqx-1122', 'eqx-1221'] },
+      { id: 'eqx-wardens2', no: 'IV', name: 'The Deep Wardens', lvl: 62, rec: 62, kit: { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 }, bosses: ['wg_last_step', 'wg_old_root', 'wg_scarecrow'] },
+      { id: 'eqx-moons2', no: 'V', name: 'The Last Moons', lvl: 68, rec: 68, kit: { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 }, bosses: ['eqx-0120', 'eqx-0218', 'eqx-0305'] },
+      { id: 'eqx-below', no: 'VI', name: 'Below the Well', lvl: 90, rec: 95, kit: { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 }, bosses: ['dsc_g_highwater', 'dsc_g_host', 'dsc_g_hour'] },
+      { id: 'eqx-bottom', no: 'VII', name: 'The Bottom', lvl: 105, rec: 99, kit: { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 }, bosses: ['dsc_super'] }
+    ],
+    ids: { 'tr-tt-challenger': 'eqx-tr-tt-challenger', 'tr-wp-checker': 'eqx-tr-wp-checker', 'tr-bui-rose': 'eqx-tr-bui-oxblood', 'tr-tt-champion': 'eqx-tr-tt-champion' },
+    pal: { eqxtrial: ['#a3121f', '#d7102c', '#e9dfd0', '#0a0304'] },
+    looks: [
+      ['eqx-tr-tt-challenger', 'title', 'Challenger Title', 'SR', 'Bone on black, a card turned face up. For a first Velvet Trial cleared.', { title: ['#e9dfd0', '#0a0304'] }],
+      ['eqx-tr-wp-checker', 'wallpaper', 'Oxblood Checker', 'SR', 'An oxblood and black floor from a room with no doors. For rank A on three Velvet Trials.',
+        { css: 'conic-gradient(from 45deg, #5a0a12 0 25%, #0a0304 0 50%, #5a0a12 0 75%, #0a0304 0) 0 0 / 56px 56px, #0a0304' }],
+      ['eqx-tr-bui-oxblood', 'battleui', 'Trial Oxblood Battle', 'UR', 'Oxblood and bone, the colours of a hard week. For rank S on a Featured Trial.', { pal: 'eqxtrial' }],
+      ['eqx-tr-tt-champion', 'title', 'Champion Title', 'UR', 'Red on midnight, every card face up. For rank S on every Velvet Trial.', { title: ['#ff5a64', '#0a0304'] }]
+    ]
+  },
   // Link ids Solstice's shared files name that are one link here (Dec 23 2026; core.js `linkOf`): Solstice's Rio and Saori are
   // Equinox's duo link 'rio-saori', so clubs.js's tennis (ifRank rio) and library (ifRank saori) lines read the duo's rank.
   linkAlias: { rio: 'rio-saori', saori: 'rio-saori' },
@@ -336,7 +360,7 @@ window.FEMC_GAME_CONFIG = {
     if (prev.extra) S.flags['eqx-prev-extra'] = true;
     prev.max.forEach(id => { S.flags[`eqx-prev-max-${id}`] = true; });
     prev.romance.forEach(id => { S.flags[`eqx-prev-rom-${id}`] = true; });
-    S.eqxDepths = (old.eqxDepths || []).concat(prev.deepest > 313 ? [{ run: old.runId, n: old.ngp || 0, deepest: prev.deepest }] : []);
+    S.eqxDepths = (old.eqxDepths || []).concat(prev.deepest > 0 ? [{ run: old.runId, n: old.ngp || 0, deepest: prev.deepest }] : []);
     if (old.eqxDsc && old.eqxDsc.bottom) S.eqxDscEver = true; else if (old.eqxDscEver) S.eqxDscEver = true;
     // The wardrobe's Velvet Plumes, its wish's Red Thread and pity carry over too (Kat's pick; core.js keeps only the looks).
     if (old.gacha && S.gacha) {

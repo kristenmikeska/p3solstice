@@ -1329,6 +1329,10 @@
           run = null; if (HO) return hoFinish('win'); hub(); return;
         }
       }
+      // Equinox New Game+ (Dec 23 2026): the descent below the Well is only reached through its hatch (equinox/battle/descent.js),
+      // never by walking on from the Well's last floor, so the floor before it ends the climb like a last floor (Solstice has no
+      // `descent` floors: unchanged).
+      { const nx = D.floors[run.fi + 1]; if (nx && nx.descent && !floor.descent) { save.cycle++; save.reached = null; persist(); await complete('top'); run = null; if (HO) return hoFinish('win'); hub(); return; } }
       // Stairs that skip mapped landings (tartarus.js skipTo) land on the floor they chose.
       if (run.skipTo > run.fi) { run.fi = run.skipTo; run.skipTo = null; } else run.fi++;
     }
@@ -4091,6 +4095,10 @@
         sizeField();
         mark('summon-adds');
         await sleep(500);
+        break;
+      }
+      case 'reskin': { // a zenith phase's own art (engine.js GIMMICKS.zenith p.img), only once it's cut in
+        const u = U(e.tgt); if (u && (window.FEMC_SHADOW_ART || {})[e.img]) { try { phaseApi().reskin(u, e.img); mark('reskin'); await sleep(300); } catch (x) {} }
         break;
       }
       case 'standup': { const u = U(e.tgt); if (u.side === 'enemy') { paintEnemy(u); log(`${u.name} got back up.`); await sleep(380); } else { paintCard(u); blogAdd(`${u.name} got back up.`); } break; }

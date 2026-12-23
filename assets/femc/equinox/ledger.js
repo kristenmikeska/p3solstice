@@ -70,6 +70,18 @@
       w: pl.w, bg: pl.bg, ink: n ? (info.prologue ? 'Before the year started.' : INK[st.slot] || '') : 'Pencil. It rubs itself out and writes itself again.' };
   }
   const label = r => (r && !r.empty ? `${r.date} · ${r.time}` : '');
+  // New Game+ (Dec 23 2026): the depth record. This year's deepest floor (S.tartarus.maxFloor), each earlier year's
+  // (config.js ngCarry S.eqxDepths) and a mark when last year's book closed on every act (S.eqxPrev.extra). First playthroughs: nothing.
+  function depthLine(st) {
+    if (!st || !(st.ngp > 0) || st.epi) return '';
+    const fl = n => { try { return CFG.dungeon.floor(n); } catch (e) { return `${n}F`; } };
+    const now = +((st.tartarus && st.tartarus.maxFloor) || 0), past = Array.isArray(st.eqxDepths) ? st.eqxDepths : [];
+    const bits = [`Deepest this year: ${now ? fl(now) : 'not yet'}`];
+    if (past.length) bits.push(`before: ${past.map(x => fl(x.deepest)).join(', ')}`);
+    if (st.eqxPrev && st.eqxPrev.extra) bits.push('last year closed on every act');
+    if (st.eqxDsc && st.eqxDsc.bottom) bits.push('the bottom, reached');
+    return bits.join(' · ');
+  }
 
   /* ── The book ── */
   function mount(ov) {
@@ -86,7 +98,7 @@
         <h3>Line <b class="eqx-dn"></b></h3>
         <div class="eqx-when"><i class="eqx-dialbox" aria-hidden="true"></i><p class="eqx-date"></p></div>
         <figure class="eqx-thumb" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
-        <p class="eqx-line"></p><p class="eqx-facts"></p><p class="eqx-struck"></p>
+        <p class="eqx-line"></p><p class="eqx-facts"></p><p class="eqx-depth"></p><p class="eqx-struck"></p>
         <div class="eqx-acts"><button type="button" class="g-btn eqx-sign" data-eqx="sign">Sign here</button><button type="button" class="g-btn eqx-turn alt" data-eqx="turn">Turn to this page</button></div>
         <p class="eqx-warn" aria-live="polite"></p></section>`;
     head.after(book);
@@ -149,6 +161,7 @@
       const i = r.info;
       $('.eqx-facts').textContent = r.empty ? '' : [i.epi ? `Epilogue · ${i.epi}` : null, i.prologue ? 'Prologue' : i.lv ? `Solar Lv ${i.lv}` : 'Solar', i.ngp ? `New Game+ ${i.ngp}` : null,
         `Play ${i.play}`, r.at ? `signed ${new Date(r.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : null].filter(Boolean).join(' · ');
+      $('.eqx-depth').textContent = r.empty ? '' : depthLine(r.st);
       const struck = sel ? readLog()[sel] || [] : [];
       $('.eqx-struck').innerHTML = struck.length ? `Crossed out: ${struck.slice(0, 6).map(s => `<s>${esc(s)}</s>`).join(' ')}${struck.length > 6 ? ` and ${struck.length - 6} more` : ''}` : '';
       $('.eqx-struck').hidden = !struck.length;

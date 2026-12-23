@@ -82,6 +82,9 @@
 .eqx-ledger .eqx-line { font: italic 600 15px/1.45 var(--lg-body); color: #5a3a30; }
 .eqx-ledger .eqx-facts { font: 600 12px/1.4 var(--lg-body); letter-spacing: .06em; color: var(--lg-faint); }
 .eqx-ledger .eqx-facts:empty { display: none; }
+/* New Game+ depth record (ledger.js depthLine, Dec 23 2026). */
+.eqx-ledger .eqx-depth { margin-top: 4px; font: 600 12px/1.4 var(--lg-body); letter-spacing: .06em; color: #c94a52; }
+.eqx-ledger .eqx-depth:empty { display: none; }
 .eqx-ledger .eqx-struck { font: italic 600 12px/1.5 var(--lg-body); color: var(--lg-faint); }
 .eqx-ledger .eqx-struck[hidden] { display: none; }
 .eqx-ledger .eqx-struck s { margin-right: 8px; text-decoration: line-through var(--eq-red, #d7102c) 2px; color: rgba(30, 13, 10, .5); }

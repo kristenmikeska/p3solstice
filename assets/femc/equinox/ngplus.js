@@ -96,7 +96,16 @@
     return true;
   }
 
-  function tick() { try { bottomCheck(); } catch (e) {} try { picker(false); } catch (e) {} }
+  /* ── Earned outfits (extra 9, a hook only: Kat designs the looks with us). Push { id, when(S) } to FemcEqxNgp.EARNED once a
+     look exists in cosmetics ITEMS; it's granted (once, with a toast) the first time when(S) holds in New Game+. Empty today. ── */
+  const EARNED = [];
+  function earnedCheck() {
+    const s = S(), C = window.FemcCosmetics; if (!s || !(s.ngp > 0) || !C || !C.byId || !EARNED.length) return;
+    const got = (s.eqxEarned ||= []);
+    EARNED.forEach(x => { if (!x || got.includes(x.id) || !C.byId(x.id)) return; let ok = false; try { ok = !!x.when(s); } catch (e) {} if (!ok) return;
+      got.push(x.id); try { C.grantItem(x.id); G().toast('perk', `New look: ${C.byId(x.id).name}`); G().saveQuiet(); } catch (e) {} });
+  }
+  function tick() { try { bottomCheck(); } catch (e) {} try { earnedCheck(); } catch (e) {} try { picker(false); } catch (e) {} }
   addTitle();
   const start = () => {
     try { G().onChange(k => { if (k !== 'toast') setTimeout(tick, 0); }); } catch (e) {}
@@ -104,6 +113,6 @@
     tick();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.FemcEqxNgp = { BURDENS, picker, bottomCheck };
+  window.FemcEqxNgp = { BURDENS, EARNED, picker, bottomCheck };
   window.__eqxNgp = { picker: () => picker(true), state: () => { const s = S() || {}; return { ngp: s.ngp || 0, burdens: s.eqxBurdens || null, dsc: s.eqxDsc || null, prev: !!s.eqxPrev }; } };
 })();

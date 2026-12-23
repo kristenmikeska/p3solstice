@@ -30,6 +30,9 @@
      [ranks] }, feat { '<runId>:<week>': { rank, score, paid } }, wk { key, duels }, looks [ids], runs, clears, last }. New Game+
      keeps it (core.js newGamePlus). A trial in progress is just the pending handoff: a reload reopens the fight, which asks to
      start over or abandon (no reward).
+   Another game's trials (Dec 23 2026, Equinox New Game+): FEMC_GAME_CONFIG.trials = { list (replaces TRIALS), looks (replaces
+   LOOKS), ids { solstice look id: its own }, pal { name: colours }, lines (merged over LINES), ops(op) (which D.ops count),
+   open(S) (whether the button shows at all) }. Unset (Solstice): everything as above.
    Tests: tests/femc_bossrush.py. */
 window.FemcTrials = (() => {
   const G = window.FemcGame;
@@ -40,7 +43,10 @@ window.FemcTrials = (() => {
   const live = () => { const s = S(); return !!(s && s.started && !s.epi && s.phase !== 'title' && GA()); };
   const HEAL = 0.25, RANKS = ['C', 'B', 'A', 'S'], DUEL_CAP = 2;
   const KIT_LOW = { medicine: 4, snuff_soul: 3, revival_bead: 1, bead: 1 }, KIT = { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 };
-  const TRIALS = [
+  const TC = (window.FEMC_GAME_CONFIG || {}).trials || null;
+  const LID = id => (TC && TC.ids && TC.ids[id]) || id;
+  const opOk = o => !TC || typeof TC.ops !== 'function' || TC.ops(o);
+  const TRIALS = (TC && TC.list) || [
     { id: 'moons1', no: 'I', name: 'The First Moons', lvl: 27, rec: 30, kit: KIT_LOW, bosses: ['priestess', 'empress', 'hierophant', 'lovers'] },
     { id: 'wardens1', no: 'II', name: 'The Lower Wardens', lvl: 48, rec: 40, kit: KIT_LOW, bosses: ['guard_thebel', 'guard_arqa', 'guard_yabbashah', 'guard_tziah'] },
     { id: 'moons2', no: 'III', name: 'The Waning Moons', lvl: 45, rec: 48, kit: KIT, bosses: ['chariot', 'hermit', 'fortune', 'hanged'] },
@@ -58,7 +64,7 @@ window.FemcTrials = (() => {
   const PAY = { C: { plumes: 1, mat: ['guardian_crest', 1] }, B: { plumes: 2, mat: ['velvet_thread', 2] }, A: { plumes: 3, card: 4 }, S: { plumes: 4, card: 5 } };
   const FEAT = { C: 1, B: 2, A: 3, S: 4 };
   // Looks only these trials give (cosmetics.js kinds; drawn in CSS, no image art).
-  const LOOKS = [
+  const LOOKS = (TC && TC.looks) || [
     ['tr-tt-challenger', 'title', 'Challenger Title', 'SR', 'Rose on black, a card held up to the light. For a first Velvet Trial cleared.', { title: ['#ff4f9e', '#14070f'] }],
     ['tr-wp-checker', 'wallpaper', 'Velvet Checker', 'SR', 'A pink and black floor from a room with no doors. For rank A on three Velvet Trials.',
       { css: 'conic-gradient(from 45deg, #ff4f9e 0 25%, #14070f 0 50%, #ff4f9e 0 75%, #14070f 0) 0 0 / 56px 56px, #14070f' }],
@@ -68,6 +74,7 @@ window.FemcTrials = (() => {
   if (window.FemcCosmetics && Array.isArray(window.FemcCosmetics.ITEMS)) {
     const C = window.FemcCosmetics;
     if (C.PAL && !C.PAL.trialrose) C.PAL.trialrose = ['#ff2a75', '#ff6fa3', '#ffd0e0', '#0d0408'];
+    if (C.PAL && TC && TC.pal) Object.keys(TC.pal).forEach(k => { if (!C.PAL[k]) C.PAL[k] = TC.pal[k]; });
     LOOKS.forEach(([id, kind, name, r, desc, more]) => { if (!C.byId(id)) C.ITEMS.push(Object.assign({ id, kind, name, r, desc, pool: false }, more)); });
   }
   const LINES = {
@@ -76,6 +83,7 @@ window.FemcTrials = (() => {
     win: ['Splendid. I shall write that down in silver.', 'You make it look like a dance. I am a little jealous.'],
     lose: ['Ah. The cards were unkind. They usually are, the first time.']
   };
+  if (TC && TC.lines) Object.assign(LINES, TC.lines);
 
   /* ── State ── */
   function tr() {
@@ -102,7 +110,7 @@ window.FemcTrials = (() => {
   function catalogue() {
     if (CAT) return CAT;
     const d = D(), out = {};
-    d.ops.forEach(o => { out[o.id] = { id: o.id, type: 'op', name: o.name, lvl: Math.max(...o.group.map(k => d.enemies[k].lvl)), group: o.group.slice(), bg: o.arena, op: { id: o.id, name: o.name, arcana: o.arcana }, par: o.group.length > 1 ? 7 : 6 }; });
+    d.ops.filter(opOk).forEach(o => { out[o.id] = { id: o.id, type: 'op', name: o.name, lvl: Math.max(...o.group.map(k => { const [kind, at] = String(k).split('@'); return at ? +at : ((d.enemies[kind] || {}).lvl || 1); })), group: o.group.slice(), bg: o.arena, op: { id: o.id, name: o.name, arcana: o.arcana }, par: o.group.length > 1 ? 7 : 6 }; });
     d.floors.forEach(f => {
       if (f.guardian && d.enemies[f.guardian] && !out[f.guardian]) { const e = d.enemies[f.guardian]; out[f.guardian] = { id: f.guardian, type: 'guard', name: e.name, lvl: e.lvl, group: [f.guardian], bg: f.bg, floor: f.gameFloor, par: f.ngp ? 10 : 5 }; }
       if (f.superboss && d.enemies[f.superboss] && !out[f.superboss]) { const e = d.enemies[f.superboss]; out[f.superboss] = { id: f.superboss, type: 'super', name: e.name, lvl: e.lvl, group: [f.superboss].concat(e.escort || []), bg: f.bg, floor: f.gameFloor, par: f.superboss === 'super_tiger' ? 16 : 9 }; }
@@ -116,7 +124,7 @@ window.FemcTrials = (() => {
   }
   function beaten() {
     const s = S(), C = catalogue(), b = bs() || {}, tt = b.tt || {}, late = b.late || {}, out = new Set(), t = tr();
-    D().ops.forEach(o => { if ((s.ngp || 0) > 0 || (s.tartarus && s.tartarus.bosses || []).includes(o.id)) out.add(o.id); });
+    D().ops.filter(opOk).forEach(o => { if ((s.ngp || 0) > 0 || (s.tartarus && s.tartarus.bosses || []).includes(o.id)) out.add(o.id); });
     (tt.guardians || []).forEach(fid => { const f = D().floors.find(x => x.id === fid); if (f && f.guardian) out.add(f.guardian); });
     const top = +late.top || 0;
     Object.values(C).forEach(x => { if (x.type === 'guard' && x.floor && top > x.floor) out.add(x.id); });
@@ -126,7 +134,7 @@ window.FemcTrials = (() => {
     out.forEach(k => { if (!t.seen.includes(k)) t.seen.push(k); });
     return out;
   }
-  const anyBeaten = () => live() && beaten().size > 0;
+  const anyBeaten = () => live() && (!TC || typeof TC.open !== 'function' || !!TC.open(S())) && beaten().size > 0;
   const solarLv = () => { const b = bs(); return (b && b.lvl) || 1; };
   function trialState(T, have = beaten()) {
     const n = T.bosses.filter(k => have.has(k)).length;
@@ -197,7 +205,7 @@ window.FemcTrials = (() => {
       const k = wkKey(), f = st.feat[k] || (st.feat[k] = { rank: null, score: 0, paid: 0 });
       if (better(rec, f.rank ? f : null)) { res.newBest = true; f.rank = rec.rank; f.score = rec.score; }
       const owe = FEAT[f.rank] - (f.paid || 0); if (owe > 0) { plumes(owe); f.paid = FEAT[f.rank]; }
-      if (res.rank === 'S') look('tr-bui-rose', got);
+      if (res.rank === 'S') look(LID('tr-bui-rose'), got);
       // Old weeks' records shrink to the last eight.
       Object.keys(st.feat).sort((a, b) => (+b.split(':').pop()) - (+a.split(':').pop())).slice(8).forEach(x => { if (x !== k) delete st.feat[x]; });
     } else if (T.duel) {
@@ -215,10 +223,10 @@ window.FemcTrials = (() => {
         if (p.mat && bb && D().materials[p.mat[0]]) { bb.mats[p.mat[0]] = (bb.mats[p.mat[0]] || 0) + p.mat[1]; got.push(`${D().materials[p.mat[0]].name} ×${p.mat[1]}`); }
         if (p.card && bb && B()) { const c = B().rollCard(Math.random, { tier, r: p.card, minR: p.card }), rr = B().addCard(bb, c); got.push(rr.card ? `${B().cardName(c)} ★${c.r}` : `Tarot Dust ×${rr.dust} (the card box was full)`); }
       });
-      look('tr-tt-challenger', got);
+      look(LID('tr-tt-challenger'), got);
       const ranked = rk => TRIALS.filter(x => st.best[x.id] && RANKS.indexOf(st.best[x.id].rank) >= RANKS.indexOf(rk)).length;
-      if (ranked('A') >= 3) look('tr-wp-checker', got);
-      if (ranked('S') === TRIALS.length) look('tr-tt-champion', got);
+      if (ranked('A') >= 3) look(LID('tr-wp-checker'), got);
+      if (ranked('S') === TRIALS.length) look(LID('tr-tt-champion'), got);
     }
     st.last = res;
     return sum;

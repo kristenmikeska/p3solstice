@@ -1236,6 +1236,9 @@ window.FemcBattleEngine = (() => {
             const ids = (p.summon || []).map(k => { const e = makeEnemy(k, 'e' + S.uid++, 0); S.units.push(e); return e.id; });
             if (ids.length) ev.push({ t: 'summon', src: u.id, ids, kind: u.kind });
             if (p.line) ev.push({ t: 'msg', text: p.line, src: u.id });
+            // p.img (Dec 23 2026, Equinox's descent superboss): the boss's art for this phase; battle.js swaps it in only once
+            // that art exists (FEMC_SHADOW_ART), else nothing changes. No Solstice phase sets it.
+            if (p.img) ev.push({ t: 'reskin', tgt: u.id, img: p.img });
           }
         }
       },

@@ -142,7 +142,7 @@
   ] });
 
   // One scene under three ids: only one of the three flags is ever set.
-  ['equinox', 'turning', 'held'].forEach(end => add(`eqx-ngp-well-quiet-${end}`, [`eqx-prev-end-${end}`], { slot: 'early', after: '9/23', until: '9/23', time: 'Morning',
+  ['equinox', 'turning', 'held'].forEach(end => add(`eqx-ngp-well-quiet-${end}`, [`eqx-prev-end-${end}`], { slot: 'early', after: '9/23', until: '9/23', pin: true, time: 'Morning',
     place: 'Gekkoukan High · Courtyard', bg: 'eqx-courtyard-well-day', music: 'tender', scene: [
     N("Fuuka said it at breakfast, to her tea, as if she were embarrassed by it. The well had gone quiet. Not at midnight: before that, at sundown, all at once, the way a fridge stops humming and you find out you'd been hearing it. She listened to it every night. She had since April. Last evening there had been nothing to listen to."),
     N("It was a holiday, the equinox, and the school gate was only open for the track club. Solar went anyway. She told the house she'd left a book in her desk."),

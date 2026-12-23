@@ -1828,14 +1828,17 @@ window.FemcGame = (() => {
     // Normal routines: one every other day. Low ones (filler, see below) keep their own spacing on the days in between.
     const normalOk = d - (state.lastDay ?? -99) >= 2 && state.lowDay !== d;
     const lowOk = state.lastDay !== d && d - (state.lowDay ?? -99) >= 2;
-    if (info.type === 'trip' || (!normalOk && !lowOk) ||
+    // `pin: true` (Dec 23 2026, Equinox New Game+'s one-day holiday moment; no Solstice routine sets it): a routine whose window
+    // is a single day ignores the every-other-day spacing (still one routine a day at most).
+    const pinOk = state.lastDay !== d && state.lowDay !== d;
+    if (info.type === 'trip' || (!normalOk && !lowOk && !(pinOk && D.dailyLife.some(e => e.pin))) ||
       D.events.some(e => onDay(e.date, info.d) && S.events.includes(e.id))) return null;
     if (['after', 'evening'].includes(slot) && S.spent[`${d}-${slot}`]) return null;
     if (holidayDue(slot, d)) return null;
     // A morning-after crush moment (glow) has only today: a routine waits for it.
     if (glowing(d) && (D.crush.moments || []).some(m => m.glow && !crushState().seen.includes(m.id) && crushFits(m, slot, d, info))) return null;
     const seen = state.seen || [];
-    const fit = D.dailyLife.map((e, i) => ({ e, i })).filter(({ e }) => !seen.includes(e.id) && (e.low ? lowOk : normalOk) && dailyFits(e, slot, d, info));
+    const fit = D.dailyLife.map((e, i) => ({ e, i })).filter(({ e }) => !seen.includes(e.id) && (e.low ? lowOk : e.pin ? pinOk : normalOk) && dailyFits(e, slot, d, info));
     fit.sort((a, b) => !!a.e.low - !!b.e.low || dailyUntil(a.e) - dailyUntil(b.e) || a.i - b.i);
     // A later slot's routine about to go stale (three days or less) keeps today free for itself, so evening and late-night
     // routines aren't crowded out by mornings that could wait (Haechan's batch made Nov-Jan busy enough to need this).

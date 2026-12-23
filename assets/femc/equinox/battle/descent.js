@@ -156,9 +156,9 @@
       skills: ['e_herculean', 'e_kill_rush', 'e_vorpal', 'e_megidola', 'e_evil_smile', 'e_tarukaja'], ai: 'exploit', acts: 2, gimmick: 'zenith',
       phases: [
         { at: 0.66, summon: hill('zn_hill_s'), aff: { ice: 'weak', fire: 'resist', strike: 'resist', slash: 'resist', light: 'null', dark: 'null' },
-          skills: ['e_herculean', 'e_vorpal', 'e_megidola', 'e_mabufula', 'e_marakunda', 'e_tarukaja'], line: null },
+          skills: ['e_herculean', 'e_vorpal', 'e_megidola', 'e_mabufula', 'e_marakunda', 'e_tarukaja'], line: null, img: own ? 'eqx-dsc-climber-2' : null },
         { at: 0.33, summon: hill('zn_hill_h'), acts: 3, aff: { fire: 'resist', ice: 'resist', elec: 'resist', wind: 'resist', strike: 'resist', slash: 'resist', pierce: 'resist', light: 'null', dark: 'null' },
-          skills: ['e_herculean', 'e_kill_rush', 'e_megidolaon', 'e_vorpal', 'e_evil_smile', 'e_matarunda'], line: null }
+          skills: ['e_herculean', 'e_kill_rush', 'e_megidolaon', 'e_vorpal', 'e_evil_smile', 'e_matarunda'], line: null, img: own ? 'eqx-dsc-climber-3' : null }
       ],
       img: own ? 'eqx-dsc-climber' : 'climb-horangi', tint: own ? null : 'grayscale(.85) brightness(.42) sepia(.55) hue-rotate(-28deg) contrast(1.25)',
       svg: (E.beast || {}).svg, idle: 'breathe', h: 390, escort: hill('zn_hill_r'),
