@@ -5,7 +5,7 @@
    Loaded after solstice-ui.css. The panels themselves keep their styles; this only adds the screen they open from. */
 
 /* The overlay becomes the whole screen while the list shows; the panel parts hide until an entry is chosen. */
-.g-fm-ov.is-home { padding: 0; background: #07030a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.g-fm-ov.is-home { padding: 0; background: #090203; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .g-fm-ov.is-home .g-panel { width: 100%; height: 100%; max-height: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--deep); overflow: hidden; display: block; }
 .g-fm-ov.is-home .g-panel::before { display: none; }
 .g-fm-ov.is-home .g-fm > :not(.g-fmh) { display: none !important; }

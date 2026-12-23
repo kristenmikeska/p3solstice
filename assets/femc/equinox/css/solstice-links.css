@@ -5,7 +5,7 @@
    the arcana and full name top right, the ghost word, the guide. Loaded after solstice-hud.css. */
 
 /* The panel goes full screen while the Links page shows; its head, tab strip and hint step aside ([ ] still switch tabs). */
-.g-fm-ov.is-links { padding: 0; background: #07030a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.g-fm-ov.is-links { padding: 0; background: #090203; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .g-fm-ov.is-links .g-panel { width: 100%; height: 100%; max-height: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--deep); overflow: hidden; display: block; }
 .g-fm-ov.is-links .g-panel::before { display: none; }
 .g-fm-ov.is-links :is(.g-fm-head, .g-fm-tabs, .g-fm-hint) { display: none !important; }

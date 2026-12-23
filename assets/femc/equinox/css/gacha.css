@@ -29,9 +29,9 @@
 .g-ga-what p { margin: 4px 0 0; font-size: 14px; color: var(--pink-3); }
 .g-ga-dup { color: var(--gold) !important; }
 .g-ga-done { color: var(--green) !important; font-weight: 700; }
-.g-ga-cardart { display: grid; place-items: center; width: 58px; height: 84px; border: 2px solid var(--rc); border-radius: 6px; background: linear-gradient(160deg, #2a1648, #3e0a0f); color: var(--rc); font-size: 30px; box-shadow: 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent); }
+.g-ga-cardart { display: grid; place-items: center; width: 58px; height: 84px; border: 2px solid var(--rc); border-radius: 6px; background: linear-gradient(160deg, #3e1216, #3e0a0f); color: var(--rc); font-size: 30px; box-shadow: 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent); }
 /* A Revelation card prize: its real face, with the rarity's glow. */
-.g-ga-art .g-ga-revcard { width: 76px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rc) 55%, transparent)) drop-shadow(3px 3px 0 rgba(5, 2, 8, .6)); }
+.g-ga-art .g-ga-revcard { width: 76px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rc) 55%, transparent)) drop-shadow(3px 3px 0 rgba(7, 2, 2, .6)); }
 @keyframes g-ga-prize { from { opacity: 0; transform: translateY(16px) scale(.94); } }
 
 /* ── The capsule machine ── */
@@ -228,7 +228,7 @@
 .g-wd-pv-title img { position: absolute; right: 0; top: 0; width: 70%; height: 100%; object-fit: cover; }
 .g-wd-pv-title b { position: absolute; z-index: 2; left: 10px; bottom: 8px; color: #fff; font: italic 900 22px/1 var(--cond); }
 .g-wd-pv-hud { position: absolute; left: 8px; right: 8px; top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; background: var(--night); border: 2px solid var(--pink); }
-.g-wd-pv-hud i { grid-column: 1 / -1; height: 8px; background: linear-gradient(90deg, #7dffc0 var(--w), rgba(255, 255, 255, .15) var(--w)); }
+.g-wd-pv-hud i { grid-column: 1 / -1; height: 8px; background: linear-gradient(90deg, #f1cf8b var(--w), rgba(255, 255, 255, .15) var(--w)); }
 .g-wd-pv-hud i.sp { background: linear-gradient(90deg, var(--pink-2) var(--w), rgba(255, 255, 255, .15) var(--w)); }
 .g-wd-pv-hud b { padding: 3px 0; background: var(--pink); color: var(--night); font: italic 900 12px/1 var(--cond); text-align: center; text-transform: uppercase; transform: skewX(-10deg); }
 .g-wd-pending { position: absolute; left: 50%; top: 50%; padding: 6px 14px; background: var(--night); border: 2px dashed var(--gold); color: var(--gold); font: italic 900 16px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; transform: translate(-50%, -50%) skewX(-8deg); }
@@ -454,11 +454,11 @@
 .g-px-get b { color: var(--gold); font: italic 900 18px/1 var(--cond); }
 /* ── Weekly requests and plumes for yen (requests.js, renewable sources, 2026-10-29) ── */
 .g-pb-ov .g-panel { width: min(760px, 100%); }
-.g-rq-card.weekly { border-color: rgba(192, 150, 255, .5); }
-.g-rq-card.weekly .g-rq-no { color: #d3b8ff; }
+.g-rq-card.weekly { border-color: rgba(225, 203, 180, .5); }
+.g-rq-card.weekly .g-rq-no { color: #eadccd; }
 .g-rq-card.weekly.ready { border-color: var(--gold); }
 .g-rq-card.weekly.done { opacity: .62; box-shadow: none; }
-.g-rq-card.weekly.done .g-ec-meter i { background: #9c7bff; }
+.g-rq-card.weekly.done .g-ec-meter i { background: #d9bda1; }
 .g-rq-week b { color: var(--gold); }
 .g-pb-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
 .g-pb-ladder li { display: grid; gap: 2px; padding: 6px 9px; background: rgba(31, 7, 10, .82); border-left: 3px solid rgba(255, 48, 69, .35); }

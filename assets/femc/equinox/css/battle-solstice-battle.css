@@ -28,7 +28,7 @@
   animation: sb-slash .26s cubic-bezier(.2, .9, .2, 1) both; }
 .bt-menu li > .bt-mi { position: relative; z-index: 1; }
 @keyframes sb-slash { from { clip-path: polygon(0 66%, 0 62%, 0 94%, 0 100%); } to { clip-path: polygon(0 66%, 100% 0, 100% 30%, 3% 100%); } }
-.bt-mi.sel.off { background: #c4d2c8; color: #56625a; }
+.bt-mi.sel.off { background: #d1cdc5; color: #56625a; }
 .bt-mi.shift { background: var(--gold); color: var(--deep); }
 .bt-mi.shift.sel { background: var(--paper); box-shadow: 6px 6px 0 var(--deep); }
 .bt-desc { background: linear-gradient(100deg, rgba(10, 4, 4, .94), rgba(33, 11, 13, .9)); border-left-color: var(--acc-2); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); color: var(--acc-3); }
@@ -47,7 +47,7 @@
 .bt-card.active .nm small { color: var(--acc-sh); }
 .bt-card.active .bt-bar b, .bt-card.active .bt-bar.sp b { color: var(--deep); }
 .bt-card.active .bt-bar .track { background: rgba(9, 3, 3, .35); }
-.bt-card.active .bt-bar.hp .track i.f { background: linear-gradient(90deg, #0c8a50, #1fbf74); }
+.bt-card.active .bt-bar.hp .track i.f { background: linear-gradient(90deg, #760a14, #a61725); }
 .bt-card.active .bt-bar.hp.low .track i.f { background: linear-gradient(90deg, #c61f1f, #ff5a3a); }
 .bt-card.active .bt-bar.sp .track i.f { background: linear-gradient(90deg, #a11725, #e12336); }
 .bt-card.active .bt-bar .track i.g { background: var(--paper); }

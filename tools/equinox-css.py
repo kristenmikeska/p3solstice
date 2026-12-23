@@ -6,7 +6,9 @@ Reads every stylesheet femc-equinox-game.html uses from assets/femc/game/ (and t
 as battle-*.css, swapped in by femc-battle.html when the fight belongs to Equinox) and writes a copy to assets/femc/equinox/css/
 with each pink / magenta / plum colour (hue 285-345 degrees, any lightness: the pinks, the pink-blacks, the paper tints)
 turned to the same lightness on the red side (hue 354, a little more saturated), and the UI's true blues too (BLUE_SKIP below
-keeps element, ailment, rarity, weather and cosmetic blues). Gold, green and the rarity colours are left alone. Relative url(...) paths are rewritten so they still point at assets/femc/game/.
+keeps element, ailment, rarity, weather and cosmetic blues), and the UI's greens and violets (Kat, Dec 23: no Solstice green or
+purple left: greens turn bone / gold, deep amber in "right / good" rules, oxblood otherwise; violets turn bone or oxblood). Gold and
+the rarity colours are left alone. Relative url(...) paths are rewritten so they still point at assets/femc/game/.
 
 Run after any change to Solstice's game CSS, then bump the ?v= of the copies in femc-equinox-game.html:
     python3 tools/equinox-css.py
@@ -47,6 +49,36 @@ BLUE_SKIP = re.compile(r'freeze|\bice\b|-ice\b|poison|data-ail|bt-pop|r-SEC|r-HI
                        r't-assist|g-good|g-cap|g-col-hidden|g-skey|superboss')
 BLUE = False  # set per rule
 
+# Greens and violets (Kat, Dec 23 2026: "map every green ... to the Equinox palette"; the quiz's right-answer button, the title
+# moon, the Tartarus night card, perks, the battle moon / complete cards were still Solstice green). Same skip list as the blues
+# (elements, ailments, rarity, weather, cosmetics, controller buttons, Shadows' own glows keep their colours). Pale greens and
+# violets → bone / gold; dark greens → deep amber in "right / good" rules (GOOD_SEL), oxblood elsewhere; dark violets → oxblood.
+GREEN_FROM, GREEN_TO, VIOLET_TO = 75 / 360, 190 / 360, 285 / 360
+GOLD, AMBER = 40 / 360, 32 / 360
+GOOD_SEL = re.compile(r'right|correct|good|heal|perk|done|complete|access|\bwin|\.own\b')
+GOOD = False  # set per rule
+
+
+def hls_rgb(h, l, s):
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return round(r * 255), round(g * 255), round(b * 255)
+
+
+def eq_green_violet(h, l, s):
+    """The Equinox palette for a UI green or violet (None if the colour is neither)."""
+    if s < 0.12:
+        return None
+    green = GREEN_FROM <= h <= GREEN_TO
+    if not green and not (BLUE_TO <= h < VIOLET_TO):
+        return None
+    if l >= 0.6:  # pale → gold (greens) or bone (violets, the palest greens)
+        bone = not green or l > 0.88
+        return hls_rgb(30 / 360 if bone else GOLD, min(l, 0.9), min(0.42 if bone else 0.78, s * 0.8))
+    if green and GOOD:
+        return hls_rgb(AMBER, l, min(0.7, s))
+    return hls_rgb(RED, l * 0.85, min(0.85, s * 1.05))
+
+
 GREEN = False  # set per rule: inside Dark Hour rules the Dark Hour's green turns red too (Kat, Nov 15: Equinox's Dark Hour is red)
 DH_SEL = re.compile(r'g-dh|gs-tint|darkhour|dark-hour|\.dh\b|g-hud\.dark|is-dark')
 
@@ -63,6 +95,10 @@ def shift(r, g, b):
     if GREEN and s >= 0.08 and 75 / 360 <= h <= 185 / 360:
         r2, g2, b2 = colorsys.hls_to_rgb(RED, l * 0.78, min(1.0, s * 1.1))
         return round(r2 * 255), round(g2 * 255), round(b2 * 255)
+    if BLUE and not (GREEN and h <= GREEN_TO):  # a Dark Hour rule's greens go red below
+        x = eq_green_violet(h, l, s)
+        if x:
+            return x
     if BLUE and s >= 0.12 and BLUE_FROM <= h < BLUE_TO:
         r2, g2, b2 = colorsys.hls_to_rgb(RED, l * 0.84 if 0.35 < l < 0.85 else l, min(1.0, s * 1.05))
         return round(r2 * 255), round(g2 * 255), round(b2 * 255)
@@ -108,11 +144,12 @@ def colours(css):
 
 
 def rule_sub(m):
-    global GREEN, BLUE
+    global GREEN, BLUE, GOOD
     GREEN = bool(DH_SEL.search(m.group(1)))
     BLUE = not BLUE_SKIP.search(m.group(1))
+    GOOD = bool(GOOD_SEL.search(m.group(1)))
     out = m.group(1) + '{' + colours(m.group(2)) + '}'
-    GREEN = BLUE = False
+    GREEN = BLUE = GOOD = False
     return out
 
 
