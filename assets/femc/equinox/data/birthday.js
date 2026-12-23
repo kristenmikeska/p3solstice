@@ -565,7 +565,7 @@
     ...byImport({
       rh: [{ s: 'haechan', f: 'serious', t: "Last thing I had of you over there was Fifth Avenue going see-through in my hands. So you'll forgive me for wanting to be first at something. I was last at that." }],
       sh: [{ s: 'haechan', f: 'serious', t: "Last time, over there, I counted you from the stairs with the lights off. Your father's rule. Every night till you weren't there to count. Today I counted you in daylight. Twice. Don't tell anyone." }],
-      r: [{ s: 'haechan', f: 'neutral', t: "Somebody else was holding your hands at the end, over there. I'm not jealous. I just wanted one thing today where I was the first one there." }],
+      r: [{ s: 'haechan', f: 'neutral', t: "Somebody else was holding your hands at the end, over there. Fine. He can have the end. Ends are overrated, ask anyone who's sat through one. I've got eleven fifty-eight, the soup and this roof. I'd check his work, though. He was holding them wrong." }], // Dec 23 2026 (Kat: Haechan secure, needles the rival)
       s: [{ s: 'haechan', f: 'neutral', t: "In that house I was always down the hall. You never needed me to come in. I made the soup so I'd be in the kitchen for once." }],
       h: [{ s: 'haechan', f: 'neutral', t: "I stayed out of Seoul. I said I would. You had a whole birthday there without me in it and it was fine. This one I'm in. Just this one. I'm taking it." }],
       stay: [{ s: 'haechan', f: 'neutral', t: "You were in this exact building and you still went. So this morning I checked the building. Twice. You were in it. Both times." }],
