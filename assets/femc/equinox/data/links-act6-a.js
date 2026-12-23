@@ -23,8 +23,6 @@
    only. Hanne speaks in italic narration. Romance beats are warm and cut away; the heat scenes are his ranks 17 and 18.
    Akihiko's hands open once here, with her, and shut again: the story scenes after 3/13 still find them shut.
 
-   // NEEDS: BG eqx-station-steps-day (Hanne's rank uses the stand-in eqx-station-steps-overhang; held light, no night yet);
-             held-light (noon at evening) reads of clubescapade / gamepanic-inside are fine as they are (no windows).
    [INVENTED — confirm]: Chaewon's lists (a school trip sheet and a kit list written out from memory, a formation sheet
      from last summer, each with five names and a ruled blank place; forty-one in the box) and her new rule; Sakura's
      cabinets calling matches in her voice once the room is quiet; Kazuha's level is a glass marble; the sixth stone is
@@ -253,7 +251,7 @@
 
   /* ── Hanne (link id 'unknown') · 11 · asked for ── she has no speaker lines; what she says is narration ── */
   add('unknown', { rank: 11, after: '3/15/2011', title: '11: asked for', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'mystery', scene: [
-    { bg: 'eqx-station-steps-overhang' }, // NEEDS: BG eqx-station-steps-day (stand-in used; held light, there's no night yet)
+    { bg: 'eqx-station-steps-day' },
     N("*Night,* Hanne had said. There wasn't one. Solar came at eight, in the white, and found the steps empty of listeners for once and the viola in its case with the lid shut."),
     N("She was sitting where she always sat, halfway up, in the blue coat. Her hands were in her lap. She was looking at them the way you'd look at two parcels left on your doorstep with no card."),
     N("Solar sat on the step below. The stone was warm. Hanne's shoe came over against her hip and pressed."),

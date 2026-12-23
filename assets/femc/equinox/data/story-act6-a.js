@@ -345,7 +345,7 @@
     place: 'Port Island · Harbor', time: 'Evening',
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae' },
     scene: [
-    { place: 'Port Island · Harbor', time: 'Evening', bg: 'eqx-harbor', music: 'eerie' }, // NEEDS: a held-light (noon at evening) version of eqx-harbor
+    { place: 'Port Island · Harbor', time: 'Evening', bg: 'eqx-s6-harbor-held-noon', music: 'eerie' },
     N("She went to the harbor because it was evening and that was where her feet took her in the evening. It wasn't evening. The clock on the customs shed said ten to seven and the sun stood over the bridge where it had stood at breakfast, and the water lay under it as flat and white as a sheet pulled tight."),
     N("The tide hadn't moved. She saw that when she sat down. The wet line on the seawall, the dark band of weed that the water climbed to twice a day, was dry. It had gone pale and stiff, and the sea sat a foot below it, not coming, not going, with a gull on it that might have been painted there."),
     N("She heard them before she saw them, five pairs of feet on the concrete, and one of them dragging its heel the way it always did. She didn't turn round. She found she knew, without turning, exactly how they'd be walking: who in front, who a half step out to the side, who last with a camera. She knew it the way she knew the stairs at home in the dark."),
