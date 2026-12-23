@@ -43,7 +43,7 @@ window.FemcSigFX = (() => {
      at the hand in the wind-up with the code mark. Six frames, 0.07 s each (the loop's dt already carries the battle speed, and
      hitstop holds them). Cut by tools/equinox-sig-fx.py. A sheet that is missing or fails to load is skipped: code only.
      setArt(false) turns them all off (the page's "Effect art" toggle). ── */
-  const ART_DIR = 'assets/femc/equinox/battle/art/revamp/skill/', ART_V = 2, FRAME = 0.07;
+  const ART_DIR = 'assets/femc/equinox/battle/art/revamp/skill/', ART_V = 3, FRAME = 0.07;
   const SHEETS = new Set(('mark-aigis mark-akihiko mark-chaewon mark-eunchae mark-haechan mark-hanni mark-hyein mark-jihoon mark-jungwon mark-junpei ' +
     'mark-kazuha mark-ken mark-koromaru mark-minji mark-mitsuru mark-sakura mark-shinjiro mark-solar mark-yukari mark-yunjin sig-aigis-missile-salvo ' +
     'sig-aigis-theurgy sig-akihiko-corkscrew sig-akihiko-theurgy sig-chaewon-baton-rap sig-chaewon-samsin-gale sig-eunchae-lucky-strike ' +
