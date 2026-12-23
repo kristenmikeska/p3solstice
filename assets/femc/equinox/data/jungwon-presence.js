@@ -453,8 +453,9 @@
         [R('is it about me', 3, "It's about knocking. You're implicated."), R('on my way', 3, "The heater's on. I remembered.", "That's two amendments in one day.")], ROMANCE),
       text('eqjw-0102', '1/2', ["First entry of the year in the good book.", "It says: everyone accounted for. I wrote it before I'd checked. I've never done that.", "Then I checked. It was true."],
         [R("that's called hope", 3, "It's called poor procedure.", "I'm going to keep doing it."), R('happy new year jungwon', 2, "Happy new year. Both calendars. I've decided to keep the lunar one as well. Twice the paperwork.")]),
-      text('eqjw-0115', '1/15', ["The school is shut for the entrance tests. Next year's first-years are sitting in our rooms.", "One of them is at my desk in the council room. I've seen him through the window. He's using a pencil. He's pressing too hard."],
-        [R('leave him a note', 3, "I have. Under the desk lid.", "It says: the third drawer sticks. Lift, then pull."), R('were you ever that small', 2, "I was never that small. I was born with a clipboard. Ask your mother.")]),
+      // Dec 23 2026 (trip spacing): was 1/15 (him at the school window), but the ski weekend now leaves that morning and he may be on the bus.
+      text('eqjw-0115', '1/14', ["The school shuts tomorrow for the entrance tests. Next year's first-years will be sitting in our rooms.", "One of them gets my desk in the council room. I've cleared it. I've left him a pencil. He'll press too hard. They all do."],
+        [R('leave him a note', 3, "I have. Under the desk lid.", "It says: the third drawer sticks. Lift, then pull."), R('were you ever that small', 2, "I was never that small. I was born with a clipboard. Ask your mother.")], { slot: 'evening' }),
       text('eqjw-0117', '1/17', ["I've found one of your hair ties in Room 4. Under the heater.", "I've logged it as lost property. The claimant must appear in person. Those are the rules. I didn't write them.", "(I wrote them.)"],
         [R("what's the fee", 3, "There's a fee now. Thank you. I hadn't thought of a fee."), R('keep it', 3, "...I was hoping you'd say that.", "It's on my wrist. It's been on my wrist since Tuesday.")], { ...ROMANCE, rank: { jungwon: 9 } }),
       text('eqjw-0123', '1/23', ["I did the doors twice today. Six and six.", "I don't think it's for the doors anymore."],
