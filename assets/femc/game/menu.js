@@ -1410,6 +1410,8 @@ window.FemcMenu = (() => {
   }
   // The Boutique's plate on the menu screen (Kat: "move the skin banner somewhere less hidden"): the banners running now.
   function boutiqueHtml() {
+    // Equinox (Dec 22 2026): its own Wardrobe and Wish (equinox/wardrobe.js) draw the plate; Solstice never loads that file.
+    if (window.FemcEqxWardrobe) return window.FemcEqxWardrobe.plate();
     const C = window.FemcCosmetics; let bs = [];
     try { bs = C && !S().epi && !HIDE_TABS.has('wardrobe') ? C.banners() : []; } catch (e) { bs = []; }
     if (!bs.length) return '';
@@ -1418,6 +1420,7 @@ window.FemcMenu = (() => {
   }
   // The Wardrobe page on its Boutique view (cosmetics.js draws and wires the view; the menu only opens it).
   function openBoutique() {
+    if (window.FemcEqxWardrobe) window.FemcEqxWardrobe.show('wish');
     choose('wardrobe');
     const b = o && o.el.querySelector('[data-wd-view="banner"]');
     if (b && !b.classList.contains('on')) b.click();
@@ -1525,7 +1528,7 @@ window.FemcMenu = (() => {
     else if (tab === 'bonds') html = bondsTab();
     else if (tab === 'items') html = itemsTab();
     else if (tab === 'collection') html = window.FemcGacha ? window.FemcGacha.collectionHtml() : '<p class="g-note">Nothing collected yet.</p>';
-    else if (tab === 'wardrobe') html = window.FemcCosmetics ? window.FemcCosmetics.html() : '<p class="g-note">Nothing to wear yet.</p>';
+    else if (tab === 'wardrobe') html = window.FemcEqxWardrobe ? window.FemcEqxWardrobe.html() : window.FemcCosmetics ? window.FemcCosmetics.html() : '<p class="g-note">Nothing to wear yet.</p>'; // Equinox: its own (equinox/wardrobe.js)
     else if (tab === 'status') html = statusTab();
     else if (tab === 'links') html = linksTab(!o.el.classList.contains('is-links'));
     else if (tab === 'journal') html = journalTab();
@@ -1543,7 +1546,7 @@ window.FemcMenu = (() => {
     if (tab === 'party') wireParty(body); else if (tab === 'personas') wirePersonas(body); else if (tab === 'equip') wireEquip(body); else if (tab === 'items') wireItems(body); else if (tab === 'skills') wireSkills(body);
     else if (tab === 'cards') wireCards(body); else if (tab === 'bonds') wireBonds(body); else if (tab === 'links') wireLinks(body);
     else if (tab === 'collection') window.FemcGacha?.wireCollection(body, render);
-    else if (tab === 'wardrobe') window.FemcCosmetics?.wire(body, render);
+    else if (tab === 'wardrobe') (window.FemcEqxWardrobe || window.FemcCosmetics)?.wire(body, render);
     else if (tab === 'album') wireAlbum(body); else if (tab === 'theater') wireTheater(body, o.el, render);
     else if (tab === 'tips') window.FemcTips?.wirePage(body, render);
     else if (tab === 'index') window.FemcIndex?.wirePage(body, render);

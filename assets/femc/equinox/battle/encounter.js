@@ -33,7 +33,7 @@
   const A = 'assets/femc/', RV = A + 'equinox/battle/art/revamp/', WK = A + 'equinox/art/walk/', SH = A + 'battle/art/shadows/';
   const FV = '?v=' + (R.v || 1);
   const rv = p => RV + p + FV;
-  const AL = w => { const a = (W.EQX_ART_ALIAS || {})[w]; return a && R.fighters[a] ? a : w; };
+  const AL = w => { const a = (W.EQX_LOOK_ALIAS || W.EQX_ART_ALIAS || {})[w]; return a && R.fighters[a] ? a : w; }; // looks.js: a worn look
   const DRAWN = { solar: 'left', haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right' };
   const E = { lin: k => k, out: k => 1 - Math.pow(1 - k, 3), in: k => k * k * k,
     io: k => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),

@@ -34,12 +34,13 @@
       tartarus: ['The Well', 'Choose who goes down with you. Access points save your progress, and you can come up to rest whenever you need.'],
       cards: [null, 'Every fighter has six card slots. Cards come from the Well and Shuffle Time; Tarot Dust levels them up.'],
       mayoido: [null, 'The dealer trades Moonlit Feathers, Arcana Fragments and odd curios from the Well for Velvet Plumes, a few a week.'],
-      wardrobe: null, boutique: null // no Solstice Wardrobe or Boutique in Equinox (Kat, Dec 5 2026)
+      wardrobe: null, boutique: null // no Solstice Wardrobe or Boutique in Equinox (Kat, Dec 5 2026); Equinox's own: eqx-wardrobe below
     },
     add: [
       ['eqx-photos', 'The album', 'Time spent with someone leaves a picture in the album by itself: where you were, who was with you, and the date. It sits in People.', '.g-phone-ov .eqx-pa[data-app=photos]'],
       ['eqx-voice', 'Voicemail', 'A call with a tape left a message. Tap it to hear it. Keep up to ten with the star.', '.g-phone-ov .eqx-pa[data-app=calls] .eqx-call-row.has-vm'],
       ['eqx-calls', 'Calls', 'Every call in and out, newest first. Calls you make from a contact card show up here too.', '.g-phone-ov .eqx-pa[data-app=calls]'],
+      ['eqx-wardrobe', 'The Wardrobe', 'Her looks, one at a time. Wear one and every screen shows it, fights too. The Wish opens a new look each month; missed ones wait in the Thread Box.', '.g-fm-ov .eqx-wd'],
       ['eqx-thread', 'The Thread', 'Every bond Solar holds, braided into one rope. A bond becomes a strand at rank 7. Lost bonds stay in it.', '.g-fm-ov .eqx-thread'],
       ['eqx-calendar', 'The calendar', 'The arrows step through the year. A star marks a birthday of someone Solar knows, and Coming up lists the next two weeks.', '.g-fm-ov .g-cal .eqx-cal-nav'],
       ['eqx-ledger', 'The sign-out book', 'Each line is a save. Pick one to see the day it was signed, then Save or Load on the right page. Overwritten lines stay crossed out.', '.g-saves-ov.eqx-ledger:not(.out)']

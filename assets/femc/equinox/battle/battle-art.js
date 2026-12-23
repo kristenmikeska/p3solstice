@@ -40,12 +40,15 @@
   /* ── 1 MORE strips and entrance cards ── */
   // Equinox Act VI (fighters-act6.js EQX_ART_ALIAS, read once: the battle frame loads fresh for every fight): on an Act VI save
   // Solar's and Yunjin's awakened art stands in for theirs (strips, cards, Theurgy, strike sheets, finish); else the id itself.
-  const ALIAS = W.EQX_ART_ALIAS || {}, AL = w => (ALIAS[w] && (R.fighters || {})[ALIAS[w]] ? ALIAS[w] : w);
+  // Dec 22 (equinox/looks.js): EQX_LOOK_ALIAS = that plus Solar's worn Equinox look (solar-<look>, -red in the Red Hour dress);
+  // R.lookBase maps a -red key to its look for pieces with no red copy (the entrance card), R.lookOwner a look to its fighter.
+  const ALIAS = W.EQX_LOOK_ALIAS || W.EQX_ART_ALIAS || {}, AL = w => (ALIAS[w] && (R.fighters || {})[ALIAS[w]] ? ALIAS[w] : w);
+  const LB = R.lookBase || {}, LO = R.lookOwner || {};
   const A6 = W.FemcEqxAct6;
   FA.onemore = {}; FA.entrance = {};
   Object.keys(R.onemore || {}).forEach(w => { FA.onemore[w] = src('onemore/' + w + '.webp'); });
   Object.keys(R.entrance || {}).forEach(w => { FA.entrance[w] = src('entrance/' + w + '.webp'); });
-  Object.keys(ALIAS).forEach(w => { const a = ALIAS[w]; if ((R.onemore || {})[a]) FA.onemore[w] = FA.onemore[a]; if ((R.entrance || {})[a]) FA.entrance[w] = FA.entrance[a]; });
+  Object.keys(ALIAS).forEach(w => { const a = ALIAS[w], b = LB[a]; if ((R.onemore || {})[a]) FA.onemore[w] = FA.onemore[a]; if ((R.entrance || {})[a]) FA.entrance[w] = FA.entrance[a]; else if (b && (R.entrance || {})[b]) FA.entrance[w] = FA.entrance[b]; });
 
   /* ── Theurgy layers and strike sheets ── */
   const T = R.theurgy || {}, thDone = [];
@@ -55,7 +58,9 @@
     const sky = { bg: src('theurgy/bg.webp'), char: src('theurgy/' + cid + '-char.webp') };
     // Act VI's girls: the evolved Persona layer once evolved (fighters-act6.js evolved(), rank 13), where Kat's art has one.
     const evo = A6 && A6.girls.includes(m.id) && A6.evolved(m.id) && (T.persona_evolved || []).includes(cid);
-    const layers = (T.persona || []).includes(cid) ? { bg: sky.bg, persona: src('theurgy/' + cid + (evo ? '-persona-evolved' : '-persona') + '.webp'), char: sky.char } : sky;
+    // a worn look (looks.js) keeps its fighter's Persona layer
+    const pid = (T.persona || []).includes(cid) ? cid : LO[cid] && (T.persona || []).includes(m.id) ? m.id : null;
+    const layers = pid ? { bg: sky.bg, persona: src('theurgy/' + pid + (evo ? '-persona-evolved' : '-persona') + '.webp'), char: sky.char } : sky;
     // a look with no strike sheet of its own keeps the fighter's (Dec 18: Haechan's moon look uses his own strike sheet)
     const sid = R.strike && (R.strike[cid] ? cid : R.strike[m.id] ? m.id : null);
     const sheet = sid ? { frames: [0, 1, 2].map(i => src('strike/' + sid + '-' + i + '.webp')) } : null;
@@ -86,6 +91,7 @@
   // 4 / 5 breathing in / out, crossfaded in a loop while the card holds). Keyed by the art id (after the Act VI alias).
   // A new fighter's frames need only an entry here.
   const ANIM = { solar: 1, haechan: 1, 'haechan-awakened': 1, jungwon: 1, minji: 1, yunjin: 1, 'yunjin-awakened': 1, hanni: 1, hyein: 1, jihoon: 1, 'solar-awakened': 1, chaewon: 1, sakura: 1, kazuha: 1, eunchae: 1, yukari: 1, junpei: 1, akihiko: 1, mitsuru: 1, aigis: 1, koromaru: 1, shinjiro: 1, ken: 1 };
+  Object.assign(ANIM, R.anim || {}); // Solar's Equinox looks (looks.js)
   const animSrc = (cid, n) => BASE + 'finish/anim/' + cid + '-' + n + '.webp' + V;
   const SLASH = R.allout && R.allout.slash ? src('allout/slash.webp') : null;
   const INK = R.fx && R.fx.ink ? Array.from({ length: R.fx.ink.n || 0 }, (_, i) => src('fx/ink-' + i + '.webp')) : [];

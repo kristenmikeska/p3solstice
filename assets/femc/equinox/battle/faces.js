@@ -55,7 +55,8 @@
     'yunjin-equinox': { x: 45.4, y: 35.7, s: 20.2, ar: 1.039 }
   };
   const MAP = {};
-  Object.entries(cfg.faces).forEach(([id, dir]) => { if (FOCUS[dir]) MAP[id] = dir; });
+  // Dec 22 (equinox/looks.js): Solar's Equinox looks' faces sit on her solar-equinox canvas, so they share its crop.
+  Object.entries(cfg.faces).forEach(([id, dir]) => { if (!FOCUS[dir] && /^solar-eqx-/.test(dir)) FOCUS[dir] = FOCUS['solar-equinox']; if (FOCUS[dir]) MAP[id] = dir; });
   Object.entries(MAP).forEach(([id, dir]) => { D.faceFocus[id] = Object.assign({}, FOCUS[dir]); });
   const have = dir => (P && P[dir]) || null;
   const pick = (dir, face) => {

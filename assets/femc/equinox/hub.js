@@ -90,7 +90,9 @@
 
     // Solar: Kat's hub figure in her own look.
     const img = scr.querySelector('.bt-hub-fig img');
-    if (img && !worn()) { img.src = H.solar ? url('solar') : OWN_FIG; scr.classList.add('eqh-own'); }
+    const look = window.FemcEqxLooks && window.FemcEqxLooks.hubFig(); // Dec 22: her worn Equinox look's HD arms-crossed (looks.js)
+    if (img && look) { img.src = look; scr.classList.add('eqh-own', 'eqh-look'); }
+    else if (img && !worn()) { img.src = H.solar ? url('solar') : OWN_FIG; scr.classList.add('eqh-own'); }
 
     // The card: its header line, then HP / SP bars on each party row (roster order, Solar first in partyNow()).
     const card = scr.querySelector('.bt-solar');

@@ -46,10 +46,12 @@
   const hasUI = n => !!(R.ui && R.ui[n]);
   // Equinox Act VI (fighters-act6.js EQX_ART_ALIAS): Solar's and Yunjin's awakened sheets and heads on Act VI saves; else the id.
   const AL = w => (window.EQX_ART_ALIAS || {})[w] || w;
+  // Dec 22 (equinox/looks.js): a worn Equinox look's frames (EQX_LOOK_ALIAS: solar → solar-<look>[-red]); heads stay hers.
+  const LA = w => { const a = (window.EQX_LOOK_ALIAS || {})[w]; return a && R.fighters[a] ? a : AL(w); };
   const headSrc = w => BASE + 'heads/' + AL(w) + '.webp' + FV;
   const hasHead = w => !!(R.heads && R.heads[AL(w)]);
-  const info = w => { const d = R.fighters[AL(w)]; return d && d.sheets && d.sheets.idle ? d : null; };
-  const frameSrc = (w, s, n) => BASE + 'fighters/' + AL(w) + '/' + s + '-' + n + '.webp' + FV;
+  const info = w => { const d = R.fighters[LA(w)]; return d && d.sheets && d.sheets.idle ? d : null; };
+  const frameSrc = (w, s, n) => BASE + 'fighters/' + LA(w) + '/' + s + '-' + n + '.webp' + FV;
   // Which way each fighter was drawn (checked by eye, Dec 2); everyone faces the Shadows (left) on screen.
   const DRAWN = { solar: 'left', haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right', hanni: 'left', hyein: 'left',
     yunjin: 'left', jihoon: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',

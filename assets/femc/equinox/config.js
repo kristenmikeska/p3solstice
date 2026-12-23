@@ -212,9 +212,10 @@ window.FEMC_GAME_CONFIG = {
   homePoses: { dir: 'assets/femc/equinox/art/solar/', v: 'd1ced3bd', poses: ['thinking', 'wave', 'peace', 'study', 'cheer', 'hair', 'ramen', 'heart',
     'arms-crossed', 'watering', 'tease', 'shy', 'phone', 'jump', 'stretch', 'lookback', 'sewing'] },
   homeFig: { src: 'assets/femc/equinox/art/solar/arms-crossed.webp?v=1', ar: .424, ht: .02, hf: .14, hx: .47 },
-  // No Solstice Wardrobe or Boutique in Equinox (Kat, Dec 5 2026; menu.js hideTabs). Solstice looks in the save are ignored here
-  // (cosmetics.js offHere), so every fighter wears their Equinox look until Equinox has its own Wardrobe.
-  hideTabs: ['wardrobe'],
+  // No Solstice Wardrobe or Boutique in Equinox (Kat, Dec 5 2026). Solstice looks in the save are ignored here (cosmetics.js
+  // offHere). Since Dec 22 the Wardrobe tab is back as Equinox's own (equinox/wardrobe.js + looks.js: Solar's Equinox looks
+  // and the Wish); menu.js draws that page instead of cosmetics.js's. hideTabs (menu.js) still hides any tab listed here.
+  hideTabs: [],
   linkFig: {
     chaewon: ['equinox/art/bodies/chaewon.webp?v=2', .291, .012, .107, .42],
     sakura: ['equinox/art/bodies/sakura.webp?v=2', .275, .013, .125, .437],

@@ -42,14 +42,16 @@
     if (psh && !pm.querySelector('.eqx-pa-psh')) pm.insertAdjacentHTML('afterbegin', `<span class="eqx-pa-psh" aria-hidden="true"><img src="${esc(base)}assets/femc/${psh}.webp" alt=""></span>`);
     if (!PC0 || !PC0.cards) return;
     // Act VI's cards (the four girls, the awakened looks) sit on their own canvas: partycard.awake, same frame rules.
-    const AW = PC0.awake, ak = al || id, PC = AW && AW.cards && AW.cards[ak] ? AW : PC0;
-    const t = id + '-' + (TAKE[id] || 1), k = PC === AW ? ak : PC.cards[t] ? t : PC.cards[id] ? id : null, pic = pm.querySelector('.g-pm-pic');
+    // Dec 22: Solar's worn Equinox look (looks.js EQX_LOOK_ALIAS) on the looks' own canvas, partycard.looks.
+    const LK = PC0.looks, lk = (W.EQX_LOOK_ALIAS || {})[id], isLk = !!(lk && LK && LK.cards && LK.cards[lk]);
+    const AW = PC0.awake, ak = al || id, PC = isLk ? LK : AW && AW.cards && AW.cards[ak] ? AW : PC0;
+    const t = id + '-' + (TAKE[id] || 1), k = isLk ? lk : PC === AW ? ak : PC.cards[t] ? t : PC.cards[id] ? id : null, pic = pm.querySelector('.g-pm-pic');
     if (!k || !pic) return;
     const b = PC.box, e = PC.bot && PC.bot[k], L = k === 'koromaru' ? .015 : .07;
     let fade = '';
     if (e && b[1] + e * (b[3] - b[1]) < .995) { const m = `linear-gradient(#000 ${((e - L) * 100).toFixed(1)}%,transparent ${((e - .005) * 100).toFixed(1)}%)`; fade = `;-webkit-mask:${m};mask:${m}`; }
     pic.classList.add('eqx-pa-pc');
-    pic.innerHTML = `<span class="eqx-pa-fr"><img src="${esc(base)}assets/femc/equinox/art/partycard/${esc(k)}.webp?v=${esc(A.v || 1)}" alt="" style="left:${(b[0] * 100).toFixed(2)}%;top:${(b[1] * 100).toFixed(2)}%;width:${((b[2] - b[0]) * 100).toFixed(2)}%${fade}"></span>`;
+    pic.innerHTML = `<span class="eqx-pa-fr"><img src="${esc(base)}assets/femc/equinox/art/partycard/${esc(k)}.webp?v=${esc((isLk && LK.v) || A.v || 1)}" alt="" style="left:${(b[0] * 100).toFixed(2)}%;top:${(b[1] * 100).toFixed(2)}%;width:${((b[2] - b[0]) * 100).toFixed(2)}%${fade}"></span>`;
   }
 
   /* ── Party ── */
