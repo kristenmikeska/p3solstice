@@ -30,6 +30,7 @@ def sources():
     got = {}
     for p in sorted(SRC.rglob('eq-fx-*.png')):
         if p.name.startswith('DO-NOT-OPEN') or any(q.startswith('DO-NOT-OPEN') for q in p.parts): continue
+        if any(q.lower().startswith(('old', 'replaced')) for q in p.relative_to(SRC).parts[:-1]): continue  # swapped-out originals
         n = p.name[6:-4]
         if n.startswith('sig-') or n.startswith('mark-'): got.setdefault(n, p)
     return got

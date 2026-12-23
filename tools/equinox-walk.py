@@ -176,7 +176,7 @@ def src_files(pat='eq-*.png'):
     seen, out = set(), []
     for p in sorted(SRC.glob(pat)) + sorted(q for q in SRC.rglob(pat) if q.parent != SRC):
         if p.name in seen or p.name.startswith('DO-NOT-OPEN') or not p.is_file(): continue
-        if any(part.lower().startswith('old') for part in p.relative_to(SRC).parts[:-1]): continue
+        if any(part.lower().startswith(('old', 'replaced')) for part in p.relative_to(SRC).parts[:-1]): continue  # + Replaced (Claude)/: swapped-out originals
         seen.add(p.name); out.append(p)
     return out
 
