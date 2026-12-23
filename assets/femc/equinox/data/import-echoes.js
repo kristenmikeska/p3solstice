@@ -9,7 +9,7 @@
      eqx-from-<world> (runners, strangers, hoax, stay, true) for anything that fits every route of that world, and
      eqx-from-<world>-<route> (runners haechan / minji / cover; strangers haechan / jungwon / family; hoax jungwon / jihoon /
      council; stay akihiko / shinjiro / sees) for the route's own. A fresh start (eqx-from-none, or no flag) gets none of
-     this file, so nothing here leaves a gap on it. Haechan is left alone (his own nods are in haechan-presence.js).
+     the world sections; since Dec 23 2026 it has its own at the end ("A fresh start"). Haechan is left alone (his own nods are in haechan-presence.js).
    Rules kept: private register only (in front of people who weren't there, it shows as habit); nothing changes a plot, an ask,
    a route, a tally or who lives; nothing decides how the year ends. Who can die never writes, or is spoken of as here, after
    their night (Shinjiro 10/23, Aigis 11/22, Cherry / Chaewon / Sakura / Kazuha / Eunchae / Mark 1/20, Junpei 2/18): those
@@ -566,4 +566,249 @@
     { n: "The Lee house kitchen in Incheon, one morning of the three days at the end. One day in each world, a whole morning with everybody in it, every one of them talking over every other one. She'd known, standing in that doorway, that it was goodbye, and they hadn't, and she'd let them not know." },
     { n: "Somebody handed her a plate. She took it, and sat down, and stayed in this kitchen on purpose, the whole breakfast, all of it, until the last person had gone to class." }
   ]);
+  /* ══ Dec 23 2026 (Kat): the three thin routes brought up to the others (ten more each, spread over the year) ══
+     Same rules as above. Dates keep off the full moons, the trips (7/22, 8/9-8/12, 11/4-11/6, 1/4-1/6) and the mothers'
+     absence where a mother would be named (none is). After 12/21 every memory is indoors or in company (Mitsuru's rule).
+     True to the epilogues: the cover (the chapter meeting and Hyein's hand on her ankle, "we smile now", the memorized
+     story, the floor that is for crises, the lamp nobody turned off, the roof in the first snow, "look at me");
+     the council (BORING WINS inside the ledger's cover, the count that matches to the won, Niki's banned accounts,
+     Sunoo's posters, the ladder, the motion that failed on 1/11); S.E.E.S. (the puzzle's sky, Koromaru choosing her feet,
+     thirsty in the kitchen at one, the lounge as a lifeboat, the dishes and the clean pot, the bucket on the roof, Fuuka
+     reaching, the wrist held under the counter at Hagakure).
+     [INVENTED — confirm]: Hyein's count of the lamp nights; Hanni's dorm binder tab; Jungwon's grocery-kitty count "to
+     the yen"; Sunoo's chore poster; Jungwon's clock habit on 1/11; Ken's tally of Koromaru's choices; Yukari's standing
+     "nobody moves" rule; the bucket still on the roof; Fuuka's nightly check. */
+
+  /* ── Runners · the cover, continued ── */
+  text('eqie-rc-0502', 'hyein', '5/2', RC,
+    [['hyein', 'i still know the whole story'], ['hyein', "the cover one. word for word. the cabin, the dates, who drove. hanni quizzed me in the car that one time and i never forgot it"], ['hyein', "it's so stupid. i can't remember my locker combination here but i can tell you who brought the pie to a trip that never happened"]],
+    [['who brought the pie', 'hyein', 3, [['hyein', 'YOU did. store bought. you felt bad about it. see? word for word']]],
+     ["you don't need it anymore", 'hyein', 2, [['hyein', "i know. i'm keeping it anyway. it's the only thing i've ever memorized on purpose"]]]]);
+  memory('eqie-rc-ankle', RC, '6/8', '6/24', 'evening', 'Iwatodai Dorm · Lounge', LOUNGE, [
+    { n: "A house meeting, the whole lounge, Mitsuru at the whiteboard with the marker uncapped, and somebody asked Solar a direct question in front of everyone. An easy one. Which nights she wanted on the rota." },
+    { n: "Before she'd opened her mouth there was a hand round her ankle. Hyein, on the floor by the couch, not looking up from her sketchbook, holding on the way she'd held on under the folding chairs in the Alpha Phi living room, with forty girls turned round and a treasurer's folder open in the front row." },
+    { n: "It wasn't that kind of room. Nobody here was waiting to write her answer down. Solar said *Tuesdays* and Mitsuru wrote *Tuesdays*, and the hand stayed where it was until the meeting ended, in case." },
+    { s: 'hyein', f: 'neutral', t: "...What. You looked like you were about to get asked something." }
+  ]);
+  text('eqie-rc-0708', 'sisters', '7/8', RC,
+    [['hyein', 'danielle is HERE'], ['hyein', "she's been here two days and she already asked me what floor everybody sleeps on. for what. FOR WHAT"], ['hanni', "nobody answer anything. we smile. we've done this before"], ['hanni', 'different house. same job']],
+    [['we smile now', 'hanni', 3, [['hyein', "my face remembers how. it's horrible"], ['hanni', "that's the job"]]],
+     ["there's nothing to cover this time", 'hanni', 2, [['hanni', "i know. i'm covering anyway. it's a reflex. let me have it"]]]]);
+  memory('eqie-rc-lamp', RC, '7/14', '7/30', 'late', 'Iwatodai Dorm · Her Room', ROOM_N, [
+    { n: "She woke in the small hours and the lamp was on. She hadn't left it on." },
+    { n: "There was a shape on her floor, in a sleeping bag talked out of somebody down the hall, with one arm out of it and a sketchbook open under the hand. And against the foot of the bed, sitting up, asleep with her chin on her chest and her phone still lit in her lap, the other one." },
+    { n: "The night after the roof in Syracuse the three of them had slept in her room with the lamp on, and nobody had turned it off, and nobody had said they'd left it. She'd thought that was one night. It turned out it was a policy." },
+    { n: "She lay back down. She didn't turn it off either." }
+  ]);
+  text('eqie-rc-0909', 'hanni', '9/9', RC,
+    [['hanni', 'i made a binder'], ['hanni', "for the dorm. don't laugh. who's an exchange student from where, what we say when a teacher asks, who covers who. it has tabs"], ['hanni', "there's a tab that's just you. it says SOL: WE SAW HER FIRST. that's the whole page"]],
+    [["that's not a cover story", 'hanni', 3, [['hanni', "no. that one's just true. i wanted one true page in there"]]],
+     ['social chair forever', 'hanni', 2, [['hanni', "it's practically in the bylaws"]]]]);
+  memory('eqie-rc-ladder', RC, '10/6', '10/21', 'late', 'Iwatodai Dorm · Roof', ROOF, [
+    { n: "They came up after her. She heard them on the stairs before the door opened: Hanni swearing quietly at the dark, and behind her Hyein, in a coat she'd made herself and still couldn't climb in." },
+    { s: 'hyein', f: 'neutral', t: "There's stairs here. Actual stairs. With a door. I just want it noted that this roof is so much easier than your last roof." },
+    { s: 'hanni', f: 'neutral', t: "Don't say last roof." },
+    { n: "The three of them stood at the railing and looked at the town. No snow. No ladder, no parapet, nobody by a vent stack with white on his shoulders. Hanni's hand found her left one and Hyein's found her right, exactly as they had, and nothing went through anything." },
+    { s: 'hyein', f: 'happy', t: "...Okay. Solid. I'm checking that off." }
+  ]);
+  text('eqie-rc-1205', 'hyein', '12/5', RC,
+    [['hyein', 'every time the sky looks like snow i check where you are'], ['hyein', "not in a big way. i just look. you're always in a normal place. the kitchen. the stairs"], ['hyein', "i'm going to keep doing it. i'm telling you so it's not creepy"]],
+    [["i'm in the kitchen", 'hyein', 3, [['hyein', 'i know. i can see you. wave'], ['hyein', 'ok good']]],
+     ["it's a little creepy", 'hyein', 2, [['hyein', "it's a LITTLE creepy. i can live with a little"]]]]);
+  memory('eqie-rc-look', RC, '1/9', '1/18', 'evening', 'Iwatodai Dorm · Hallway', HALL, [
+    { n: "She'd stopped on the landing without knowing she'd stopped, one hand on the rail, looking at nothing. It happened, some evenings. A year's worth of rooms went through her head at once and she had to stand still until they'd passed." },
+    { s: 'hanni', f: 'serious', t: "Sol. Look at me." },
+    { n: "The same three words, the same voice. *Look at me, look at me, Sol, I've got you.* On the roof in the snow it had been the last thing Hanni said before her hands closed on light. Here it was just Hanni on the stairs below her in her house slippers with a basket of laundry on her hip." },
+    { s: 'hanni', f: 'neutral', t: "There you are. You went somewhere. Carry this. It's heavy and it's mostly yours." }
+  ]);
+  text('eqie-rc-0127', 'sisters', '1/27', RC,
+    [['hanni', "floor's open tonight"], ['hanni', "no talking. nobody has to be okay. the floor is for crises and this counts"], ['hyein', "i'm already on it. i brought the good blanket. there's a you-shaped space"]],
+    [['coming', 'hanni', 3, [['hanni', "door's open a crack. like always"]]],
+     ['(Send three hearts.)', 'hyein', 2, [['hyein', "three. still correct"]]]]);
+  text('eqie-rc-0301', 'hanni', '3/1', RC,
+    [['hanni', "i'm not going to ask what you're doing after graduation"], ['hanni', "everybody's asking everybody. i'm not. hyein isn't. we talked about it"], ['hanni', "whatever it is, we were first. that doesn't get voted on and it doesn't run out"]],
+    [['you were first', 'hanni', 3, [['hanni', "by a second. hyein was ALSO first. it's a whole thing"]]],
+     ['thank you for not asking', 'hanni', 3, [['hanni', "it's killing me. you're welcome"]]]]);
+
+  /* ── HOAX · the council, continued ── */
+  text('eqie-hc-0506', 'jungwon', '5/6', HC,
+    [['jungwon', 'I wrote something inside the cover of my notebook for class here.'], ['jungwon', 'BORING WINS. Block capitals. Underlined twice.'], ['jungwon', "Heeseung isn't here to do it. Somebody has to keep the front page."]],
+    [['boring wins', 'jungwon', 3, [['jungwon', 'It did. It will again.']]],
+     ['did you initial it', 'jungwon', 2, [['jungwon', 'Once. I am not Sunoo.']]]]);
+  memory('eqie-hc-hands', HC, '5/15', '5/31', 'evening', 'Iwatodai Dorm · Lounge', LOUNGE, [
+    { n: "The lounge couldn't agree on a channel. It had been going for ten minutes, three remotes' worth of opinions, and Solar heard her own voice come out over the top of it, flat and pleasant, a voice with a clipboard in it." },
+    { s: 'solar', f: 'neutral', t: "All in favor of the cooking show." },
+    { n: "Hands went up. She counted them before she knew she was counting. The Vice President of the Hanlim student council had counted hands in a cold gym under three-week-old balloons, the night before a hearing, eight of them, and one boy holding up both of his and one of his neighbor's." },
+    { n: "Nobody here knew that was where the voice came from. Six for the cooking show. *Carried,* she said, and Junpei said *since when do we carry things,* and handed over the remote anyway." }
+  ]);
+  text('eqie-hc-0721', 'jihoon', '7/21', HC,
+    [['jihoon', 'niki has been in this universe for four days'], ['jihoon', "he's already made an account on the gekkoukan board. guess the name"], ['jihoon', "it's his name with 'real' on it. heeseung isn't even here to ban him. it's lawless"]],
+    [['somebody has to ban the ninth one', 'jihoon', 3, [['jihoon', "i nominated jungwon. he said he'd need it in writing. so i put it in writing"]]],
+     ['let him have this', 'jihoon', 2, [['jihoon', "that's what the council said the first eight times"]]]]);
+  text('eqie-hc-0805', 'jungwon', '8/5', HC,
+    [['jungwon', 'I counted the guesthouse grocery money tonight. The jar on the shelf.'], ['jungwon', 'Nobody asked me to. It matches the receipts. To the yen.'], ['jungwon', 'I counted it twice. You know why I count things twice.']],
+    [['the night we came back', 'jungwon', 3, [['jungwon', 'Yes. I had a tin and nothing else that made sense. So I counted the tin.']]],
+     ['is the tin fine', 'jungwon', 3, [['jungwon', 'The tin is fine.'], ['jungwon', 'Please do not tell Sunoo I said it like that.']]]]);
+  memory('eqie-hc-poster', HC, '9/1', '9/18', 'evening', 'Kirijo Guesthouse · Common Room', 'kirijo-guesthouse-night', [
+    { n: "There was a new chore chart on the guesthouse wall. Pink. Laminated. Hand-lettered, with a row of small round people along the bottom, each holding a small round broom, and under the title, in smaller letters and brackets, *(it will be very nice!!)*" },
+    { n: "She knew the hand. She'd held a ladder under forty of those, in a gym, the night before the whole school voted on whether to keep them. A smiling tin with little arms. A temple on a mountain. The only lie its maker had ever learned, told in bubble letters to anyone who asked." },
+    { s: 'jungwon', f: 'neutral', t: "He asked me whether to lose the parenthetical. I said to keep it." },
+    { s: 'jungwon', f: 'happy', t: "...Heeseung would have made him take it out. I find I don't want to be Heeseung about everything." }
+  ]);
+  text('eqie-hc-1001', 'cherry', '10/1', HC,
+    [['cherry', 'sunghoon told a girl at school he was on the student council'], ['cherry', 'she asked which one. he said "the acquitted one"'], ['cherry', "i hate that it worked. she's carrying his bag"]],
+    [['we WERE acquitted', 'cherry', 3, [['cherry', "don't. he'll hear u. he can hear that word through walls"]]],
+     ['does he know you know', 'cherry', 2, [['cherry', 'cherry knows everything sunghoon does. ask him. he says it himself']]]]);
+  memory('eqie-hc-chair', HC, '12/12', '12/20', 'evening', 'Kirijo Guesthouse · Common Room', 'kirijo-guesthouse-night', [
+    { n: "Somebody had decided the guesthouse was having lights this year, whatever else the year had done, and Jungwon was standing on a chair with one end of the string and a mouthful of tacks. Solar held the chair. It didn't need holding." },
+    { n: "Last winter it had been the tall ladder in the Hanlim gym, and half the string lights dead, and the council decorating for its own hearing because somebody had moved that they should and eight hands had gone up. She'd held the ladder then too. She'd been told her form was beautiful." },
+    { s: 'jungwon', f: 'neutral', t: "You're holding a chair that has four legs on a flat floor." },
+    { s: 'solar', f: 'happy', t: "I'm on the committee." },
+    { n: "He took a tack out of his mouth and pressed it in, and the lights came on along the whole wall at once, every one of them, and he looked at them for a second longer than a boy who'd only been checking the wiring." }
+  ]);
+  text('eqie-hc-1228', 'jungwon', '12/28', HC,
+    [['jungwon', 'A year ago this week the motion had two hundred and six signatures.'], ['jungwon', 'I lost sleep over signatures. I told my mother I was buying printer ink.'], ['jungwon', 'I would give a great deal to be that worried about that little again.']],
+    [['we got through that', 'jungwon', 3, [['jungwon', 'We did. In order. One item at a time.'], ['jungwon', "I'm trying to remember that we can."]]],
+     ["i'd take the forum back too", 'jungwon', 2, [['jungwon', 'Even the alts.']]]]);
+  text('eqie-hc-0111', 'jungwon', '1/11', HC,
+    [['jungwon', 'The motion failed a year ago today.'], ['jungwon', 'I looked at the clock at the same minute. I did not plan to. My head keeps the minutes whether I ask it to or not.'], ['jungwon', 'You stood up in front of the whole school. I remember exactly how straight.']],
+    [['you counted it out loud', 'jungwon', 3, [['jungwon', 'I did. I have never enjoyed arithmetic more.']]],
+     ['happy acquittal day', 'jungwon', 2, [['jungwon', 'That is not a holiday.'], ['jungwon', "...I've written it in anyway."]]]]);
+  text('eqie-hc-0224', 'jihoon', '2/24', HC,
+    [['jihoon', "if there's a vote about who stays and who goes i'm abstaining"], ['jihoon', "telling you first so it's in the minutes. i'm not doing a hearing about it. i did one hearing. i was great. i'm retired"], ['jihoon', 'you get your own vote. nobody seconds it. nobody counts it out loud']],
+    [['noted in the minutes', 'jihoon', 3, [['jihoon', "thank you madam vice president. that's the last time i'm calling you that"], ['jihoon', "it's not"]]],
+     ["there's no vote", 'jihoon', 2, [['jihoon', "there's always a vote. i'm just not coming"]]]]);
+
+  /* ── Stay · S.E.E.S., continued ── */
+  text('eqie-se-0424', 'mitsuru', '4/24', SE,
+    [['mitsuru', 'I am in the kitchen. It is nearly one.'], ['mitsuru', 'I find I am very thirsty. I thought you should know that someone is, in case you are as well.'], ['mitsuru', 'You need not come down.']],
+    [["i'm thirsty too", 'mitsuru', 3, [['mitsuru', 'Then there is a second cup on the table. It has been there for ten minutes.']]],
+     ['go to bed, senpai', 'mitsuru', 2, [['mitsuru', 'Shortly.'], ['mitsuru', 'Thank you for answering.']]]]);
+  memory('eqie-se-sky', SE, '6/20', '7/6', 'evening', 'Iwatodai Dorm · Lounge', LOUNGE, [
+    { n: "Ken had a puzzle out on the lounge floor again. A different one; the box said two thousand pieces and a lighthouse. He'd done the lighthouse. He'd done the rocks. What was left was all one color." },
+    { s: 'ken', f: 'neutral', t: "Solar-san. It's the sky again. You were good at sky." },
+    { n: "She sat down on the floor next to him. She'd sat down on this floor in March, the night she could have gone up to anyone's door and had stayed down here with all of them instead, and found him an edge piece, and somebody had brought tea that nobody needed." },
+    { n: "Nobody was good at sky. It was just blue. She found him a piece anyway, and then another, and by the time she looked up the lounge had filled in around them the way it had that night, one at a time, nobody saying why." }
+  ]);
+  text('eqie-se-0715', 'ken', '7/15', SE,
+    [['ken', 'I have been keeping count again. Koromaru chose your feet eleven times this week. Mine, four.'], ['ken', 'In the spring he chose you more as well. I thought it was because you were leaving.'], ['ken', 'You are not leaving and he still chooses you. So it was not that. I wanted to correct the record.']],
+    [['tell him i said thank you', 'ken-koromaru', 3, [['ken', 'He is on your feet now. You can tell him.']]],
+     ['four is still good', 'ken-koromaru', 2, [['ken', 'Four is respectable. I am not upset. I counted twice.']]]]);
+  memory('eqie-se-pot', SE, '8/16', '8/30', 'evening', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen-night', [
+    { n: "Dishes. Junpei washing, Solar drying, the noise of everybody else still at the table coming through the doorway behind them. He had his hands in the water and his cap on backward and he'd been scrubbing the same pot for a while." },
+    { n: "It was clean. It had been clean the last time, too. The last evening, this sink, when she'd put a plate in the rack and kept her hand on it and told the room behind her where she wanted to be at midnight, and he'd said *I'm coming, you can't make me not* to the dishwater." },
+    { s: 'junpei', f: 'neutral', t: "...What. It's got a thing on it." },
+    { s: 'solar', f: 'happy', t: "It doesn't have a thing on it." },
+    { s: 'junpei', f: 'sad', t: "Yeah, well. I like to be sure. Dry your plate." }
+  ], { noFlags: ['dead.junpei'] });
+  text('eqie-se-0902', 'yukari', '9/2', SE,
+    [['yukari', "reminder that the rule's still on"], ['yukari', "the lounge one. if anybody goes upstairs looking weird i assume they're doing something sad and i follow them"], ['yukari', 'i made it up in like two seconds that morning and now i can\'t stop. so. heads up']],
+    [['i went up for a sweater', 'yukari', 2, [['yukari', "i know. i watched you come back down with it. that's the rule working"]]],
+     ['follow me whenever', 'yukari', 3, [['yukari', "...ok don't make it nice. it's supposed to be a threat"]]]]);
+  memory('eqie-se-bucket', SE, '10/28', '11/14', 'late', 'Iwatodai Dorm · Roof', ROOF, [
+    { n: "The bucket was still on the roof. Upturned, by the door, where Junpei had sat on it with his cap pulled down, waiting for midnight. Nobody had taken it back to the laundry room. Seven months of weather had gone over it." },
+    { n: "Koromaru had come up the stairs behind her. He went past the bucket and across the roof to a place by the railing that looked like every other place by the railing, and turned round once, and lay down on it with his chin on his paws." },
+    { n: "She knew the spot. She'd been standing on it. Everybody else had been downstairs because she'd asked, and then on the stairs, and then all at once not downstairs at all." },
+    { n: "She sat down on the bucket. The dog looked at her, and thumped his tail on the concrete, once, and they kept the spot together for a while, in the cold, with nothing pulling on it." }
+  ]);
+  text('eqie-se-1202', 'fuuka', '12/2', SE,
+    [['fuuka', "I check for you every night. Before I sleep. I don't think I ever told you."], ['fuuka', 'That night on the roof I reached as far as I could and you weren\'t anywhere. I said so out loud. I wish I hadn\'t said it out loud.'], ['fuuka', "So now I look. You're always somewhere. Tonight you're two floors down, by the kettle."]],
+    [["i'm by the kettle", 'fuuka-chenle', 3, [['fuuka', "I know. It's a nice thing to know. Goodnight, Solar-chan."]]],
+     ['you found me in the end', 'fuuka-chenle', 3, [['fuuka', 'We did. All of us. I still like to check.']]]]);
+  text('eqie-se-1230', 'junpei', '12/30', SE,
+    [['junpei', "new year's resolution"], ['junpei', "same as april. not letting go. that's it that's the list"], ['junpei', "mitsuru-senpai says a resolution should be 'measurable'. i said i'll measure it in ARMS"]],
+    [['both arms', 'junpei', 3, [['junpei', "she's got the left. i've got the right. it's a system. it's been a system all year"]]],
+     ['one item is a good list', 'junpei', 2, [['junpei', "SEE. short lists get done"]]]],
+    { noFlag: ['dead.junpei'] });
+  memory('eqie-se-steam', SE, '2/1', '2/16', 'evening', 'Iwatodai · Hagakure Ramen', 'hagakure-ramen', [
+    { n: "Hagakure, six of them along the counter because nobody went anywhere in fewer now, steam going up off the bowls and fogging the glass. Solar reached for the chopsticks and somebody's hand closed round her wrist." },
+    { s: 'junpei', f: 'surprised', t: "...Whoa. Sorry. Sorry! I don't know why I did that." },
+    { n: "She knew why. This counter, last spring, the same stools: her hand going to light over a bowl in front of twenty-three people, and his hand shutting on her wrist before he'd thought about it, and keeping it, under the counter, the whole walk home." },
+    { s: 'mitsuru', f: 'neutral', t: "The steam in here is extraordinary. It always has been." },
+    { n: "Nobody had gone anywhere. Her hand was a hand. He didn't let go straight away, all the same, and she didn't ask him to, and Mitsuru paid for everyone's dinner without being asked, which was how the rest of the counter knew something had happened." }
+  ], { noFlags: ['dead.junpei'] });
+  text('eqie-se-0227', 'mitsuru', '2/27', SE,
+    [['mitsuru', 'Whatever the first week of March asks of you, I intend to be within reach of it.'], ['mitsuru', 'Last time you asked for everyone downstairs. I gave you the most I could and told you it was not a negotiation.'], ['mitsuru', 'It is still not a negotiation. I thought it kinder to say so in advance.']],
+    [["i won't ask you to go downstairs", 'mitsuru', 3, [['mitsuru', 'Thank you. I would not have gone.']]],
+     ['i know, senpai', 'mitsuru', 2, [['mitsuru', 'Good.']]]]);
+
+  /* ══ A fresh start (Dec 23 2026; Kat: the no-import year should feel chosen, not empty) ══
+     For a year begun without a Solstice save: no world flag is set (config.js sets eqx-from-none), so these read "none of
+     the five worlds", the way haechan-presence.js's `none` does; an old save without eqx-from-none still gets them.
+     What a fresh start is, on the page: the well gave everything back but the last night. She has the hands (prologue.js:
+     "a lot of hands"), and not whose were last. Nobody else can settle it either. So nobody holds a claim on her ending,
+     and she decides to count from here. Nothing names an epilogue's place, date or route. Haechan is left to his own file.
+     Nothing here decides a route, an ask or the year's end. [INVENTED — confirm]: Junpei's bracket; Minji's "first frames"
+     series; Jungwon's first-thing-each-day; Mitsuru's unreconstructed page; Fuuka's new reading. */
+  const FRESH = { noFlag: [RUN, STR, HOX, STY, TRU] }, FRESH_M = { noFlags: [RUN, STR, HOX, STY, TRU] };
+  memory('eqie-n-first', [], '4/12', '4/26', 'early', 'Iwatodai Dorm · Her Room', ROOM_D, [
+    { n: "She lay awake before the alarm and went looking for it. The last night. She had everything else: three lives, a year in this building, every face, the order things had happened in. She went to the end of it the way you run your tongue to the place a tooth was." },
+    { n: "Hands. A lot of hands, all at once, all holding as hard as they knew how. That was all the well had given back of it. She could have put names to some of them. Not to the last ones. Not where she'd been standing, or which of them had been the last to feel her go." },
+    { n: "She waited for that to frighten her, and it didn't, quite. If nobody had been last, nobody was owed. No one in this house got to look at her across the breakfast table and know they'd been the one. She could walk downstairs and it would be a morning, and it would be the first one." },
+    { n: "*Start here, then,* she thought, and got up, and did." }
+  ], FRESH_M);
+  text('eqie-n-0416', 'sisters', '4/16', undefined,
+    [['hanni', 'ok settle something'], ['hanni', "who had you last. at the end. because hyein says her and i KNOW it was me"], ['hyein', 'it was me'], ['hanni', "it was not"]],
+    [["i don't know. i really don't", 'hanni', 2, [['hanni', '...oh'], ['hyein', "ok. then it's a tie. everybody's tied. i can live with a tie"]]],
+     ["nobody. i'm starting from zero", 'hanni', 3, [['hanni', "zero's good"], ['hanni', "zero means nobody's behind"]]]], FRESH);
+  text('eqie-n-0426', 'junpei', '4/26', undefined,
+    [['junpei', "ok so NOBODY in this house can agree who was holding on last"], ['junpei', "i made a bracket. sixteen names. akihiko-senpai says it's him and won't elaborate"], ['junpei', 'who do you have']],
+    [['burn the bracket', 'junpei', 3, [['junpei', "...yeah ok. that's fair"], ['junpei', "i'm keeping the one for who gets caught first though"]]],
+     ['put me down for everyone', 'junpei', 2, [['junpei', "that's not how brackets work"], ['junpei', "i'm writing it in anyway"]]]], FRESH);
+  memory('eqie-n-street', [], '5/9', '5/26', 'evening', 'Iwatodai · The Dorm Street', STREET, [
+    { n: "Walking home at dusk she braced for it, out of habit. The others all had it: a street laid over this street, a kitchen over this kitchen, somewhere they'd been standing when she went. She saw it cross their faces at corners." },
+    { n: "Nothing came. The dorm street was the dorm street. A bicycle against a wall, somebody's dinner through a window, the first light on over a door. There was no last evening underneath it." },
+    { n: "It should have felt like a hole. It felt like a clean page somebody had left on her desk without a note. She walked the rest of the way slowly, on purpose, so that the next time she braced on this street there'd be something to remember, and it would be this." }
+  ], FRESH_M);
+  text('eqie-n-0522', 'jungwon', '5/22', undefined,
+    [['jungwon', "I've been trying to recall the last thing I said to you. Before."], ['jungwon', "I can't. I've gone over it carefully. It isn't there for me either."], ['jungwon', "I've decided the first thing I say to you each day will have to do instead. I intend to be more careful with those."]],
+    [['what was today\'s', 'jungwon', 3, [['jungwon', '"You have your shoes on the wrong feet."'], ['jungwon', "I'll do better tomorrow."]]],
+     ["i can't find it either", 'jungwon', 2, [['jungwon', "Then neither of us is behind. That's something."]]]], FRESH);
+  text('eqie-n-0615', 'minji', '6/15', undefined,
+    [['minji', "i don't have a last frame of you"], ['minji', "i went through every card i own. there's nothing. it's like i put the camera down for the one thing"], ['minji', "so i'm shooting first frames instead. you walking into rooms. it's a series now. you've been in six"]],
+    [['which room is the best one', 'minji', 3, [['minji', 'the kitchen. you always look like you forgot why you came in']]],
+     ['no last frame is fine', 'minji', 3, [['minji', "yeah. i think i'd rather not have one. means it's not cut yet"]]]], FRESH);
+  memory('eqie-n-calendar', [], '6/28', '7/14', 'late', 'Iwatodai Dorm · Roof', ROOF, [
+    { n: "Everybody in the house had a date they went quiet on. She'd learned to see them coming: a morning somebody didn't finish their rice, an evening somebody stood too long at a window. The day she went, for each of them, wherever each of them had been." },
+    { n: "She didn't have one. She sat on the roof in the warm dark and turned the year over and there wasn't a square on it that hurt to look at yet. Twelve months with no anniversaries in them." },
+    { n: "Far down, under the town, under everything, the thing that had taken that night from her presumably still had it. It could keep it. She found she didn't want it back as much as she wanted the empty squares." },
+    { n: "She'd put the dates in herself this time. She'd choose what they were for." }
+  ], FRESH_M);
+  text('eqie-n-0803', 'akihiko', '8/3', undefined,
+    [['akihiko', "There's no record of the last time. I've checked with everyone. Nobody has a clean account of it."], ['akihiko', "So there's no time to beat. I've never trained without one."], ['akihiko', "I think I like it. Pier, tomorrow, six. We'll set a first one."]],
+    [['six. i\'ll be there', 'akihiko', 3, [['akihiko', "Good. I'm not starting the watch until you are."]]],
+     ['no stopwatch tomorrow', 'akihiko', 2, [['akihiko', '...One day. I can do one day.'], ['akihiko', "I'm bringing it. I just won't look."]]]], FRESH);
+  text('eqie-n-0910', 'yunjin', '9/10', undefined,
+    [['yunjin', "everyone here has a 'last time i saw her' story"], ['yunjin', "i don't. i tried to have one so i'd fit in. i've got nothing"], ['yunjin', "i've got this morning. you had rice on your sleeve. that's my whole file on you and i like it"]],
+    [['it was a good morning', 'yunjin', 3, [['yunjin', "it was fine. it was a normal morning. that's the point"]]],
+     ['you could have told me about the rice', 'yunjin', 2, [['yunjin', 'and lose my only material? no']]]], FRESH);
+  memory('eqie-n-table', [], '10/2', '10/20', 'evening', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen-night', [
+    { n: "She set the table that night because nobody else had, one bowl after another down both sides, and somewhere around the ninth bowl she noticed she was counting them the way you count something you mean to keep." },
+    { n: "There ought to have been a last supper somewhere behind her. A table she could set this one against. People said *the last time we all ate together* in this house, lately, and each of them meant a different table, and she didn't have one to mean." },
+    { n: "So she looked at this one. Properly. Who sat where, whose chair was pulled out crooked, which bowl had the chip. If she ever needed a table to remember, it wasn't going to be one the dark had picked for her. It was going to be this one, and she was going to have picked it." }
+  ], FRESH_M);
+  text('eqie-n-1114', 'mitsuru', '11/14', undefined,
+    [['mitsuru', 'I keep records of everything. You know this.'], ['mitsuru', 'I have no record of the last night. I have a page with the date on it and nothing under the date.'], ['mitsuru', 'I had meant to reconstruct it from the others. I have decided not to. Some pages are better begun than recovered.']],
+    [['what goes on it instead', 'mitsuru', 3, [['mitsuru', 'Today, I think. You came down to breakfast. It is a start.']]],
+     ['leave it blank, senpai', 'mitsuru', 2, [['mitsuru', 'I shall. With the date. So that we know it was left on purpose.']]]], FRESH);
+  memory('eqie-n-kept', [], '12/26', '1/6', 'late', 'Iwatodai Dorm · Her Room', ROOM_N, [
+    { n: "The end of the year, and the house too quiet, and she lay in the dark and did the thing she hadn't done since April. She went looking for the last night." },
+    { n: "It still wasn't there. Hands, and then the cold stone. She understood a little more now about what lived at the bottom of that cold, and what it liked to keep, and she thought: it has that. Whose grip was last, who was crying, what she'd said. It was down there with everything else that had been taken, folded up small." },
+    { n: "It was the one thing of hers it had ever really managed to hold on to. And she had built a whole year on top of the gap without it." },
+    { n: "*Keep it,* she thought, at the floor, at whatever listened under floors. *I made my own.* It was a small thing to be savage about. She was savage about it anyway, and slept." }
+  ], FRESH_M);
+  text('eqie-n-0129', 'hyein', '1/29', undefined,
+    [['hyein', "i can't remember my last look at you"], ['hyein', "i know i had one. it's just gone. like somebody took the one page. so now every time you leave a room i look. properly. in case"], ['hyein', "sorry if it's weird. i'm not going to stop"]],
+    [["look all you want", 'hyein', 3, [['hyein', "i will. you're very easy to look at. it's annoying"]]],
+     ["none of them are going to be it", 'hyein', 3, [['hyein', "you don't know that"], ['hyein', "...say it again though"]]]], FRESH);
+  text('eqie-n-0226', 'fuuka', '2/26', undefined,
+    [['fuuka', "I don't have a reading from the last night. I've looked for it in myself all year. It isn't kept anywhere."], ['fuuka', "I used to think that meant I'd failed at something."], ['fuuka', "I'd like to take a new one instead. Could you stand still for a moment? There. That's the one I'm keeping."]],
+    [['what does it say', 'fuuka-chenle', 3, [['fuuka', "That you're here. And that you knew I was looking, and stayed still for it."]]],
+     ['take another tomorrow', 'fuuka-chenle', 3, [['fuuka', "I will. I'd like a lot of them."]]]], FRESH);
+  memory('eqie-n-chosen', [], '3/1', '3/4', 'early', 'Iwatodai Dorm · Her Room', ROOM_D, [
+    { n: "The first week of March, and for once she woke before the house did. The uniform was on the back of the door. The light on the ceiling was the light she'd counted from, eleven months ago, when she'd decided to." },
+    { n: "She'd come into this year without a last night. No one grip, no one face, nothing she owed an ending to. She had been afraid, at first, that it made her lighter than the rest of them. Easier to lift." },
+    { n: "It hadn't. It had made every single thing in the year hers: who she'd sat beside, what she'd answered, which doors. She could have named all of it, in order, and none of it had been handed to her." },
+    { n: "Whatever this week turned out to be, there would be a last night in it, and this time she would be there for it, awake, and she would know whose hands." }
+  ], FRESH_M);
 })();

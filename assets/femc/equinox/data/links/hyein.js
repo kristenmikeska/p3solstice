@@ -66,6 +66,9 @@
       { ifFlag: 'eqx-from-runners-minji', then: [
         { s: 'hyein', f: 'neutral', t: "Minji filmed all of it. I asked her not to show me. She hasn't. She's good like that, in a scary way." }
       ] },
+      { ifFlag: 'eqx-from-none', then: [ // Dec 23 2026 (Kat): a fresh start is a chosen one
+        { s: 'hyein', f: 'neutral', t: "Hanni says she had you last. I say I did. Neither of us can prove it, so I'm putting it in the dress instead. Whoever wears it was there. That's the rule now." }
+      ] },
       { s: 'hyein', f: 'neutral', t: "I haven't washed it. Hanni thinks that's gross. It's not gross, it's dry-clean only, and they don't have my dry cleaner here, and also I don't want to." },
       { s: 'hyein', f: 'sad', t: "It still smells like the party. Cold, and champagne, and that perfume you had on, the one I keep telling you is too old for you. Smell it. No. Don't. Okay, you can." },
       { choose: [

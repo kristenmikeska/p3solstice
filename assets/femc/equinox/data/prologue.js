@@ -366,7 +366,10 @@ window.FEMC_GAME_PROLOGUE = {
     ], else: [ { ifFlag: 'eqx-from-true', then: [
       { s: 'haechan', f: 'neutral', t: "All three of me held on." },
       { s: 'haechan', f: 'flustered', t: "Well. Both of me. You know what I mean." }
-    ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] },
+    ], else: [ { ifFlag: 'eqx-from-none', then: [ // Dec 23 2026 (Kat): a fresh start is a chosen one
+      { s: 'haechan', f: 'neutral', t: "Couldn't tell you whose hands were last. Nobody can. I asked." },
+      { s: 'haechan', f: 'happy', t: "Fine by me. Mine are first. Count from there." }
+    ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] },
     { choose: [
       { t: "You took your time.", then: [
         { s: 'haechan', f: 'happy', t: "I took the *stairs*. There weren't any stairs. Be impressed." }
@@ -578,6 +581,12 @@ window.FEMC_GAME_PROLOGUE = {
       { n: "Jihoon looked across the room at Jungwon in his straight chair and laughed out loud, a short helpless sound." }, // Dec 16 2026 (Kat): play notes (Heeseung isn't here; of the council only Jungwon came through)
       { s: 'jihoon', f: 'happy', t: "He called the faculty advisor. Before you came in. Twice. There *is* no faculty advisor. He left voicemails for a man in another universe." },
       { s: 'cherry', f: 'neutral', t: "Let him. It's how he prays." }
+    ] },
+    { ifFlag: 'eqx-from-none', then: [ // Dec 23 2026 (Kat): a fresh start is a chosen one
+      { n: "It came up, the way it was always going to: who'd had her last. Three people started the sentence at once, *I was the one who*, and all three stopped, and looked at each other, and found they weren't sure. Nobody in the room was sure. They had the holding on. None of them had the end of it." },
+      { s: 'yukari', f: 'neutral', t: "...Okay. So none of us knows. Great. That's not creepy at all." },
+      { s: 'mitsuru', f: 'neutral', t: "Then none of us has the better claim. I find I prefer that." },
+      { n: "Solar didn't know either. She looked round the lounge at every one of them not knowing, together, and what went through her wasn't fear. It was closer to being handed back a form with the last box left empty, and a pen." }
     ] },
     { n: "Nobody could stop talking and nobody could start. That was what it was like. Every few minutes somebody would open their mouth to say a whole thing, and get three words into it, and stop, and look at her, and somebody else would start, and stop. It was the happiest she had ever seen any of them. It was the happiest she had ever been looked at, and it was too much, and it was not nearly enough." },
     { n: "She knew every face in the room. She knew what she'd been to each of them, in which life, and what each of them had been to her. She knew that two people in this room had held her hand at the end of a year and been told goodbye, and she knew which two, and that there were others with the same claim from other years, and they all knew it too, and nobody was saying any of that either." },
