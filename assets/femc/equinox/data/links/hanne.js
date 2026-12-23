@@ -1,7 +1,8 @@
 /* Persona 3: Equinox · the Tower link (XVI). Link data for femc-equinox-game.html; replaces the stub in ../links.js. The id
    stays 'unknown' (the stub's), because story-act4.js and story-act5.js read it by that id; `name` / `short` are set here.
    Format: link fields in assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
-   Written: ranks 1-10, hangouts (3), afterMax (2). No asks, no tallies, no romance. Notes are technical on purpose.
+   Written: ranks 1-10, hangouts (3 + 6, Dec 23 2026), afterMax (2 + 4, Dec 23 2026) and seven everyday-life moments (the
+   block after the link, Dec 23 2026). No asks, no tallies, no romance. Notes are technical on purpose.
    How it's found: a `secret` (core.js secretsDue): a quiet extra option in the dorm's evening menu, every day 7/8 → 9/22.
    7/8 is the day after the third telling of the bridge story (story-act2.js eqx-ghost-junpei 6/3, eqx-ghost-minji 6/19,
    eqx-ghost-ken 7/7; all three always play, so the date stands in for the count; secretsDue has no flag gate). Found by
@@ -115,6 +116,84 @@
       { choose: [
         { t: "(Stay till the last train.)", notes: 3, then: [{ n: "She stayed till the last one. The station lights went off in rows behind them, and it was very dark, and she wasn't afraid of it." }] },
         { t: "(Say goodnight and go.)", notes: 1, then: [{ n: "She said goodnight to the street. Behind her, one note, low, held: goodnight." }] }
+      ] }
+    ],
+    // Dec 23 2026 (Kat: deepen the thinnest links): six more hangouts. Each holds on either side of eqx-pencil, as the first three do.
+    [
+      { n: "The lamp over the top step buzzed the way it always buzzed. Tonight the viola was arguing with it: one long note laid right alongside the buzz, a hair above, so that the two of them beat against each other like a slow pulse." },
+      { ifEvent: 'eqx-pencil', then: [
+        { n: "*It's a B flat,* Hanne said, without stopping. *A little under. I've been trying to bring it up to pitch since six. It won't come. It's a very stubborn lamp.*" }
+      ], else: [
+        { n: "A paper over her shoulder. *It's a B flat. A little under. I've been arguing with it since six. It doesn't listen. I like that about it.*" }
+      ] },
+      { choose: [
+        { t: "(Hum the lamp's note. Take its side.)", notes: 3, then: [{ n: "She hummed with the lamp, flat and steady. Behind her the viola stopped, and there was a sound that might have been a laugh, and then the viola came down that last hair and joined them. Three of them on one note, under a cloud of moths." }] },
+        { t: "Somebody should report it.", notes: 2, then: [{ n: "The note wavered. Nobody had reported that lamp in all the years it had buzzed. Solar thought about that on the way home: a thing could be wrong on a station's top step for years, in plain sight, and stay wrong because everybody had somewhere to be." }] },
+        { t: "(Listen to them argue.)", notes: 2, then: [{ n: "She listened. Neither of them won. At nine the lamp gave up first, the way it always did, and the note went on alone for a moment in the quiet, and sounded surprised." }] }
+      ] }
+    ],
+    [
+      { n: "She'd stopped at the bakery by the ramp on the way. One melon bread, still warm in its paper. She sat on her step and held it up over her shoulder, the way she did with the cans, and waited." },
+      { ifEvent: 'eqx-pencil', then: [
+        { n: "Hanne took it, and then for a while there was only the paper crackling. It went on too long. A thumb and one finger on each hand, and a fold of waxed paper that wanted three." },
+        { n: "*Don't,* Hanne said, before Solar had moved. And then, after another minute, smaller: *All right. Do.*" }
+      ], else: [
+        { n: "It was taken. The paper crackled. Then half of it came back over her shoulder, torn very evenly, exactly down the middle, the way you'd divide something for two children who would check." },
+        { n: "A note came with it. *Half. You have the other. I don't like to eat with someone watching, but I don't like to eat with someone not eating either.*" }
+      ] },
+      { choose: [
+        { t: "(Eat your half. Don't look.)", notes: 3, then: [{ n: "They ate. It was the first meal she'd had with her, she thought afterward, if two halves of a melon bread on a station step counted. She decided it counted." }] },
+        { t: "The bakery does a red bean one too.", notes: 2, then: [{ n: "A pause. *Bring that one,* said the step behind her, one way or the other. It was the first time Hanne had ever told her what she liked. Solar wrote it on her hand so she wouldn't forget." }] }
+      ] }
+    ],
+    [
+      { n: "Rain. Not the kind that cleared the steps; the fine kind that only made them shine. The evening crowd went by under umbrellas, and from her step Solar could see nothing of anyone above the knee." },
+      { ifEvent: 'eqx-pencil', then: [
+        { n: "They sat under the overhang at the side, the case between them standing on its end. Hanne had her bad hands tucked up inside her opposite sleeves. After a while she leaned, and the case leaned with her, and Solar had a shoulder and a viola case against her arm, and didn't move it." }
+      ], else: [
+        { n: "She had her umbrella. She opened it, and then, instead of holding it over herself, she tilted it back: over her own shoulder, over the top step, without turning her head. Her knees got wet. Behind her the rain stopped falling on something, and a bow that had been silent started up." }
+      ] },
+      { choose: [
+        { t: "(Stay until it stops.)", notes: 3, then: [{ n: "It didn't stop. She stayed anyway, until the last train's tones, and walked home with rain down the back of her collar and one dry shoulder." }] },
+        { t: "(Leave her the umbrella.)", notes: 3, then: [{ n: "She left it propped open on the top step. The next evening it was hanging from the rail by its handle, rolled, with every fold of it pressed flat and the strap done up. She had never once in her life rolled an umbrella that neatly." }] }
+      ] }
+    ],
+    [
+      { n: "She had homework. She did it on the step, with the book on her knees and the lamp for light, because the dorm was loud and the step wasn't, and the music went on above her and kept to itself." },
+      { ifEvent: 'eqx-pencil', then: [
+        { n: "Hanne read over her shoulder. Openly now, bent forward, her hair coming out of its pins. *That's wrong,* she said, at the third line, and put the tip of the bow on it, very gently, like somebody pointing with a wand." }
+      ], else: [
+        { n: "A paper slid down past her ear and settled on the open page. *Line three. The second word. Look at it again.* Solar looked at it again. It was wrong. She hadn't known anybody behind her could read." }
+      ] },
+      { choose: [
+        { t: "(Fix it.) Were you good at school?", notes: 3, then: [{ n: "*I was good at one thing,* came the answer. *They let me off the rest. It's a bad way to bring a person up. Do your line.*" }] },
+        { t: "(Fix it. Hold the page up so she can see.)", notes: 2, then: [{ n: "She fixed it and held the book up over her head, open, like a girl showing a teacher at the back of a room. A long pause. Then two notes, one up and one down. She was getting to know that one. It meant *yes, good.*" }] }
+      ] }
+    ],
+    [
+      { n: "She asked what the strings were called. She'd been listening to them for long enough that it seemed rude not to know." },
+      { ifEvent: 'eqx-pencil', then: [
+        { n: "Hanne turned the viola round on her knee and named them with her good thumb, low to high. *C. G. D. A.* She let Solar touch the lowest one. It was as thick as a bootlace and it hummed against her fingertip long after she'd taken her hand away." }
+      ], else: [
+        { n: "Four notes, one after another, low to high, each one left to ring. Then a paper: four letters down the margin, C, G, D, A, and beside the lowest one, small, *this is the one I'd keep, if I could only keep one.*" }
+      ] },
+      { choose: [
+        { t: "Why that one?", notes: 3, then: [{ n: "*Because nobody writes the tune for it. The tune's always up at the top, on somebody else's instrument. The low one just holds the floor so the tune has something to stand on.* A breath. *You can hear when it's missing. Nobody can ever say what's missing. But they hear it.*" }] },
+        { t: "(Say them back, low to high.)", notes: 2, then: [{ n: "She said them back. She got them right. The low string sounded once, by itself, pleased." }] }
+      ] }
+    ],
+    [
+      { n: "A Sunday crowd, loud and slow, shopping bags and pushchairs. Solar sat on her step and for once she counted too: the people who came up out of the stairwell and went round the top step as if there were a puddle on it." },
+      { ifEvent: 'eqx-pencil', then: [
+        { n: "*How many?* Hanne said, when the train had emptied." },
+        { s: 'solar', f: 'neutral', t: "Sixty-one. One of them looked." },
+        { n: "*Which one?* She sat up. *What did they look like?* Solar told her: a boy of about six, walking backward so he could go on looking, until his mother turned him round by the hood. Hanne thought about that for the whole of the next train." }
+      ], else: [
+        { n: "Sixty-one, off one train. One of them looked: a boy of about six, walking backward so he could go on looking, until his mother turned him round by the hood. Solar said so, out loud, to the street. The music stopped dead. A paper, the pencil pressed hard: *What did he look like. Tell me everything.*" }
+      ] },
+      { choose: [
+        { t: "(Tell her everything. The hood, the shoes, the backward walk.)", notes: 3, then: [{ n: "She told it twice, because she was asked to. Yellow hood. Shoes with lights in the heels. He'd waved, right at the end, the small flat wave of a child who isn't sure it's allowed." }] },
+        { t: "I look. That's two.", notes: 3, then: [{ n: "Nothing, for a moment. Then the note went up instead of down, and stayed up there, held, for as long as the bow lasted." }] }
       ] }
     ]
   ],
@@ -747,6 +826,133 @@
         { t: "How many?", then: [{ n: "*Enough,* Hanne said. *Enough to stop counting. I keep starting again anyway. I like the numbers now.*" }] },
         { t: "(Leave one too, on your way out.)", then: [{ n: "She left one by the rail on her way down. When she looked back from the corner Hanne was holding it up to the lamp, reading the label, as if it might say who it was from." }] }
       ] }
+    ] },
+    // Dec 23 2026 (Kat: deepen the thinnest links): four more evenings after MAX. All play after 2/19; nobody who can die is named.
+    { place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
+      { bg: 'eqx-station-steps-night' },
+      { n: "The case was open on the top step with the viola still in it, and Hanne was going through the pocket in the lid, the long flat one for spare strings. She'd never opened it in front of anyone. Solar could tell by how carefully she didn't look up." },
+      { n: "A cake of rosin worn down to a sliver. Two strings in paper envelopes. A pencil, three inches long. And a card, the kind that stands on a table at a party, cream, with a gold edge gone brown. It had a name on it in somebody's round careful handwriting. It said *Hanna.*" },
+      { n: "*They read the names out,* Hanne said. *The ones who were leaving. Mine was last. I told you they spelled it wrong. I didn't tell you I kept it for the mistake. I thought: at least it's a card. At least somebody had to sit down and write a card.*" },
+      { choose: [
+        { t: "(Take the pencil. Fix the last letter.)", then: [
+          { n: "She took the three inches of pencil and turned the *a* into an *e*. It took one stroke. Hanne watched her do it the way you'd watch somebody take a splinter out." },
+          { n: "*Oh,* she said. *It was that small. All this time it was only that small.* She held the card up to the lamp. Then she stood it on the top step, facing the street, where a place card goes." }
+        ] },
+        { t: "(Leave it. Write a new one.)", then: [
+          { n: "Solar tore a page out of her notebook and folded it so it would stand, and wrote the name on it, properly, and under it, because a place card ought to say where: *top step.*" },
+          { n: "Hanne put the two cards side by side in the lid of the case. The wrong one and the right one. *I'll keep both,* she said. *One for what it was like. One for what it's like.*" }
+        ] }
+      ] }
+    ] },
+    { place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
+      { bg: 'eqx-station-steps-night' },
+      { n: "*Sit up,* Hanne said. *Straight. No, like you're proud of something. There.*" },
+      { n: "The viola came down over Solar's left shoulder from behind and settled under her chin. It was lighter than she'd thought and warmer, the wood still holding the heat of somebody's neck. It smelled of pine and old velvet. Then the bow: Hanne's right arm along hers, the splint cold against her wrist, the blue strip between them, two hands on one stick of wood because neither of them could have held it properly alone." },
+      // CG: eqx-one-note — on the steps of Iwatodai station at night under one lamp: Solar sitting on the second step in her winter uniform and coat with a viola under her chin, and Hanne behind her on the top step in the blue coat and a green blanket, reaching round to guide the bow, her splinted hand over Solar's on the bow and a strip of blue cloth round her wrist; Hanne's face is hidden behind Solar's head and her own falling hair (EQUINOX-ART-TODO 108A).
+      { cg: 'eqx-one-note' },
+      { n: "*Don't press. Let it be heavy by itself. Now pull.*" },
+      { n: "The sound was terrible. It came out of the instrument and straight into her jawbone, a long raw scrape with a note somewhere inside it, the way there's a voice somewhere inside a shout." },
+      { choose: [
+        { t: "(Hold it anyway. As long as the bow lasts.)", then: [
+          { n: "She held it. It shook and she held it, and somewhere past the middle of the bow the scrape went out of it and there was only the note, low, level, not going anywhere." },
+          { n: "*There,* Hanne said, very quietly, against the back of her head. *That's a door, held still. You're holding one. Can you feel how much it wants to swing?*" }
+        ] },
+        { t: "That's the worst thing I've ever heard.", then: [
+          { n: "*It's the second worst,* Hanne said. *I played the worst one in September and you told me it was better than the bridge.* Her arm didn't move away. *Again. From the heel. Everybody's first one sounds like a gate.*" }
+        ] }
+      ] },
+      { cg: null },
+      { n: "Afterward there was a red line on the pad of Solar's first finger, where the thin string had been. Hanne looked at it under the lamp and didn't say sorry. She looked, if anything, a little proud." }
+    ] },
+    { place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
+      { bg: 'eqx-station-steps-night' },
+      { n: "*I took the eight-fourteen this morning,* Hanne said." },
+      { n: "She said it to her can of tea. She'd been waiting to say it, Solar thought, since before the lamp came on." },
+      { n: "*As a passenger. I paid. Somebody left coins by the rail and I counted them out and I bought a ticket from the machine like a person. I rode it to the far side of the island and I walked to the hall. They rehearse at nine. They still rehearse at nine.*" },
+      { n: "*I didn't go in. I stood in the lane at the side where the fire door is, and I listened through the wall. They were doing the slow movement. There's somebody new in my chair. She comes in late on the second entry, every time, exactly where I used to.*" },
+      { choose: [
+        { t: "How did it sound? Without you.", then: [
+          { n: "*Fine,* Hanne said. *It sounded fine. That's what I went to find out.* She turned the can round in her two good fingers. *I thought it would hurt more that it was fine. It was a relief. If it had fallen apart without me I'd have had to believe I'd mattered there, and I never did. I mattered on a step. I'd rather know which.*" }
+        ] },
+        { t: "(Don't ask. Move up beside her.)", then: [
+          { n: "Solar moved up onto the top step. Hanne made room, and shared the blanket without being asked, which was new, and went on." },
+          { n: "*I came back on the nine-forty,* she said. *I got off here. I knew which stop was mine. I didn't have to think about it.*" }
+        ] }
+      ] },
+      { n: "She played the late entry afterward. One note, a beat behind where it should have come. Then she played it on time, and looked at the bow as if it had done that on its own." }
+    ] },
+    { place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
+      { bg: 'eqx-station-steps-night' },
+      { n: "There was a child on the steps. Four or five, in a puffed coat, standing two steps below the top one with her head tipped right back, staring at the viola with her mouth open. Her mother was at the bottom with a pushchair and a phone, saying *come on* to nobody in particular." },
+      { n: "Hanne had stopped playing. She was holding very still, the way she'd once asked Solar to hold still. Her eyes kept going to the mother, to see when she'd look up, and what her face would do." },
+      { n: "*What is it?* the child said." },
+      { n: "*A viola,* Hanne said. Her voice came out hoarse. *It's like a violin that's caught a cold.*" },
+      { n: "The mother looked up. Solar watched it happen: the eyes finding the top step, the blue coat, the splint. The beat where a story about a bridge could have crossed her face. It didn't. She looked the way you look at anyone a child of yours is bothering. *Sorry,* she called. *She asks everybody everything.*" },
+      { choose: [
+        { t: "Play her something.", then: [
+          { n: "Hanne played the lullaby. Three up, two down, a long one, and on, down to the end that settled. The child listened with her whole body. When it was over she said *again,* and her mother laughed and came up and got her, right up, to the top step, and said *thank you* to Hanne's face on the way down." },
+          { n: "*She said thank you,* Hanne said, afterward. *To me. She had to come up five steps to get her and she came up all five.*" }
+        ] },
+        { t: "(Say nothing. Let Hanne do it.)", then: [
+          { n: "*Do you want to touch it?* Hanne said, and held the viola out, low, on her knee. The child put one finger on the thick string and pushed, and it hummed, and she snatched the finger back and looked at it, amazed, as if it had been the finger." },
+          { n: "Her mother came up for her. All five steps. *Say thank you to the lady,* she said, and the child did, and they went. Hanne sat for a long time with the string still faintly going under her thumb." }
+        ] }
+      ] },
+      { n: "*Forty thousand and two,* she said at last. *And then six. And then one who was four.* She didn't finish the sum. She didn't seem to need to." }
     ] }
   ]
 });
+
+/* Dec 23 2026 (Kat: deepen the thinnest links): the step, away from the step. Seven everyday-life moments (FEMC_GAME_DAILY_LIFE;
+   core.js dailyFits; each once, in its window), for a save that found her. She has no phone, so these stand where another
+   link's texts would. Gates: eqx-hanne-found plus the rank flag or event each needs; the pre-September ones end before 9/23;
+   the winter ones keep company in sight (Mitsuru's rule from 12/21). No one who can die is named. Speakers: hanni (never dies).
+   [INVENTED — confirm]: the four bars hummed from memory; the rinsed can left on the step in the mornings; the second rice
+   ball; the level note heard from the dorm in December; the hot can left on the empty step over the holidays; Hanni's
+   replacement blanket. */
+(() => {
+  const DL = (window.FEMC_GAME_DAILY_LIFE ||= []);
+  const moment = (id, after, until, slot, place, bg, music, scene, more) => DL.push({ id, slot, after, until, flags: ['eqx-hanne-found'],
+    label: 'The step', place, time: slot === 'early' ? 'Morning' : slot === 'late' ? 'Late' : 'Evening', bg, music, scene, ...more });
+  moment('eqx-hanne-m-drawer', '7/12', '8/10', 'late', 'Iwatodai Dorm · Her Room', 'solar-dormroom-night', 'night', [
+    { n: "She took the sheet out from inside the cover of her math book and looked at it under the desk lamp. Four bars in pencil. Five lines, a scatter of dots with tails, an arc over the last one. It might as well have been a map of somewhere with no names on it." },
+    { n: "She couldn't read it. But she'd heard it, or something that went the same way, from one step behind her, and she found that if she put her finger on the first dot and didn't think, her mouth knew roughly where to go. Up. Up a little more. A turn. Then the last one, under the arc." },
+    { n: "Hold it as long as you like. She held it until her breath ran out, very quietly, so nobody in the hall would hear, and then sat with the paper flat under her hand, oddly out of breath, as if she'd carried something up a flight of stairs for somebody." }
+  ], { flags: ['eqx-hanne-found', 'eqx-hanne-bars'] });
+  moment('eqx-hanne-m-longer', '8/18', '9/6', 'late', 'Iwatodai Dorm · Roof', 'iwatodaidorm-roof-night', 'mystery', [
+    { n: "*More hour, more night, more room. A long table, with everyone at it. Don't you want that. You of all people.*" },
+    { n: "She'd read it on a station step and she was still reading it on the roof at eleven, with the town laid out under her and the bridge a thin string of lights across the dark water." },
+    { n: "The trouble was that she did want it. She had three of everything and one of herself. A table long enough for all of them, with nobody left on any platform, was the exact shape of the thing she lay awake for. Somebody had found that out about her and written it on music paper in a small kind slanting hand." },
+    { n: "It was the kindness that frightened her. Hanne hadn't thought of that table on her own. Somebody had described it to her first, gently, over supper, and watched her face while they did." }
+  ], { flags: ['eqx-hanne-found', 'eqx-hanne-confessed'], noFlags: ['eqx-hanne-ten'] });
+  moment('eqx-hanne-m-morning', '9/1', '9/20', 'early', 'Iwatodai Station · Steps', 'iwatodai-station', 'city', [
+    { n: "In the morning the steps belonged to everyone else. Blazers and briefcases, the eight-fourteen crowd going up, and Solar going up with them, late, with toast in her hand." },
+    { n: "She looked, the way she always looked now. The top step, at the side, against the wall. Nobody. A dry patch the shape of a case that the street cleaner's hose had gone carefully round. And standing in the middle of it, upright, an empty can of barley tea, rinsed, with the ring-pull bent back into place." },
+    { n: "People stepped round it. Nobody picked it up. A station attendant with a litter grabber came along the top step, took a wrapper from one side of it and a cigarette end from the other, and left the can where it was, as if it had been put there by somebody with the authority to put things." },
+    { n: "She left it too. It was the only proof she'd ever seen, by daylight, that the evenings happened." }
+  ], { flags: ['eqx-hanne-found', 'eqx-hanne-tea'], schoolOnly: true });
+  moment('eqx-hanne-m-riceball', '10/1', '10/20', 'evening', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen-night', 'tender', [
+    { n: "She made two. Salmon, because there was salmon. She pressed them the way she'd been shown, wet hands, three turns, and wrapped the second one in film and then in a clean cloth, and put it in her coat pocket where it would stay warm against her side." },
+    { n: "Nobody in the kitchen asked who the second one was for. That was the thing about a house this full: an extra of anything explained itself." },
+    { n: "She'd made it small. Small enough to hold in a thumb and one finger. She hadn't decided to do that; her hands had done it, and she stood at the counter for a moment looking at them, thinking that this was how you found out you'd started to keep somebody. Not in anything you said. In the size you made the rice." }
+  ], { events: ['eqx-pencil'] });
+  moment('eqx-hanne-m-level', '12/1', '12/19', 'late', 'Iwatodai Dorm · Her Room', 'solar-dormroom-night', 'night', [
+    { n: "It came in through the gap at the top of the window, from the direction of the station. One note. Low, and long, and level, drawn out until it ought to have run out of bow and then, after a breath, drawn again." },
+    { n: "She lay and listened. In the summer that sound had gone up toward the top of a tune and turned away, and every night it had turned away the night had been a little longer for it. This one went nowhere. It sat on the dark like a hand laid flat on a table." },
+    { n: "Four fingers, a strip of coat lining and a knot. That was all there was between the town and something very wide. It was not much. It was a woman nobody had looked at for a year, sitting on a station step in December, refusing to play a tune." },
+    { n: "Solar pulled the blanket up and slept under the note as if it were a roof." }
+  ], { ranks: { unknown: 8 } });
+  moment('eqx-hanne-m-empty', '12/26', '1/7', 'evening', 'Iwatodai Station · Steps', 'eqx-station-steps-winter', 'night', [
+    { n: "The step was empty again. It had been empty for a week. The lamp buzzed over a crust of old snow and nothing, and the vending machine at the bottom glowed for nobody, and Solar stood on the second step from the top with a hot can going cold in each hand." },
+    { n: "Across the road a runner went past in a gray jacket, not fast, and didn't look over, in the careful way of somebody who had been asked a long time ago not to look over. He slowed at the corner. He was still at the corner when she turned round." },
+    { n: "She put one can on the top step, at the side, against the wall, where the dry patch would have been if there'd been anyone to keep it dry. She said the name to the street. Nothing went up instead of down." },
+    { n: "In the morning the can was gone. That could have been anyone. She decided who it had been, and went on deciding it every evening until the step had someone on it again." }
+  ], { ranks: { unknown: 8 }, ranksBelow: { unknown: 9 } });
+  moment('eqx-hanne-m-blanket', '2/21', '3/3', 'evening', 'Iwatodai Dorm · Lounge', 'iwatodaidorm-livingroom-night-winter', 'tender', [
+    { n: "There was a new blanket on the back of the lounge couch. Orange. A truly unfortunate orange, with a fringe." },
+    { s: 'hanni', f: 'neutral', t: "Don't. I know. It was the only one left and I bought it with my own money." },
+    { s: 'hanni', f: 'happy', t: "The green one lives at the station now. I said I wasn't taking it back and I'm not. She had it over her head yesterday like a tent. I'm not walking up to a person in a tent and asking for a blanket." },
+    { n: "Solar sat down under the orange one. It was scratchy and it smelled of the shop. Half a town away, on a top step, the green one was round somebody's shoulders with eleven months of this lounge in it: the television, the dog, everybody's dinners." },
+    { s: 'hanni', f: 'neutral', t: "...Does she like it? You'd know. Tell me she likes it. I'll buy her an orange one too if she doesn't. As a threat." }
+  ], { ranks: { unknown: 10 } });
+})();

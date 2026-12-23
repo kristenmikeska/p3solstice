@@ -1150,6 +1150,118 @@
       { n: "At the corner she didn't say *Thursday*. She didn't need to. She turned, and pointed at Solar with two fingers, the way you point at someone across a room so they'll know you mean them, and walked away up the guesthouse street, and Solar stood on the corner and listened to her go until there was nothing left to listen to, and then a little longer, on purpose." }
     ] }
   ],
+  // Dec 23 2026 (Kat: deepen the thinnest links): four hangouts of her own (living.js adds two more after these), a text after
+  // each even rank (living.js / rank-texts.js have 1, 3, 5, 7, 9), a holiday and two more afterMax (below). The rank-6 text's maple line holds on both of rank 6's endings (she carries it down).
+  // Hangouts hold on any date she can be met: seated or arms only (they hold on crutches), no tree named, no saucer, no house,
+  // nobody else named. Even-rank texts react to beats every branch of that rank shares: 2 the side-gate fox; 4 walking with
+  // her eyes shut, hearing herself; 6 the maple; 8 the positions, one a day. noFlag dead.kazuha on all; 8 also
+  // eqx-reached-kazuha (the ward, then crutches).
+  // Holiday 9/20 (Respect for the Aged Day, after-school slot; 9/20's story event is late): rank 1; before the equinox.
+  // [INVENTED — confirm]: arms that don't need a floor; her ankle's forecasts; the cat's chart of the sun; her grandmother's
+  // ladder stitch; three postcards to three grandmothers and the shrine's ema rack; the cat's four rules; the eight taught
+  // to Solar as a signal.
+  hangouts: [
+    [
+      { n: "Kazuha was sitting on her stone with her legs folded under her and her arms out, doing something slow with them that started in her back and arrived at her fingertips a long time later. The cat was watching her hands the way cats watch water." },
+      { s: 'kazuha', f: 'neutral', t: "Solar-ssi. Sit. Today is arms only. Arms don't need a floor. They are the one part of it you can take anywhere. A train. A bed. A very small room." },
+      { choose: [
+        { t: "(Sit facing her. Copy the arms.)", notes: 3, then: [
+          { n: "Solar copied her. Up, round, open, down. It looked like nothing and by the fourth time her shoulders were shaking. Kazuha reached across and turned Solar's wrist a few degrees with two fingers, so the palm faced in." },
+          { s: 'kazuha', f: 'happy', t: "There. Now you are holding something. Before, you were only waving at it." }
+        ] },
+        { t: "What are you holding, when you do that?", notes: 2, then: [
+          { s: 'kazuha', f: 'neutral', t: "They tell you a ball. A big one. I never liked the ball. I hold a person. Somebody about my size who is tired. It makes the arms kinder." },
+          { s: 'kazuha', f: 'happy', t: "Don't tell a teacher. They are very attached to the ball." }
+        ] }
+      ] }
+    ],
+    [
+      { n: "She had one sock off and her bare ankle in both hands, turning the foot in a small circle and frowning at it, like somebody consulting an instrument." },
+      { s: 'kazuha', f: 'neutral', t: "Solar-senpai. Rain tomorrow. After lunch. The left one says so. The left one is never wrong, it is only early sometimes." },
+      { s: 'kazuha', f: 'neutral', t: "My grandmother says the body is older than the weather report. The report has only been going since the radio. Ankles have been going much longer." },
+      { choose: [
+        { t: "I'll bring an umbrella. On the ankle's word.", notes: 3, then: [
+          { s: 'kazuha', f: 'happy', t: "Good. It likes to be believed. Most people ask it and then look at their phone anyway. It can tell." },
+          { n: "She put the sock back on with great care, as if tucking something in." }
+        ] },
+        { t: "What does the right one say?", notes: 2, then: [
+          { s: 'kazuha', f: 'neutral', t: "The right one doesn't say. The right one is from a different floor. It only knows about indoors." },
+          { n: "She said it perfectly seriously. Solar looked at the two ankles, side by side on the stone, and for a second could nearly see it: three girls' worth of feet, and only two feet to keep them in." }
+        ] }
+      ] }
+    ],
+    [
+      { n: "There was a sheet of paper on the stone beside her, held down with a pebble. Five squares in a row, drawn with a ruler, and in each one a small neat time." },
+      { s: 'kazuha', f: 'neutral', t: "It's the cat. He moves with the sun. I thought he was choosing, but he is only following the warm. Second stone until two. Third until half past three. I've checked it for a week." },
+      { s: 'kazuha', f: 'neutral', t: "In ten minutes he will want that one. It will be cold when he gets there. It always is, for the first little while." },
+      { choose: [
+        { t: "(Go and sit on it. Warm it up for him.)", notes: 3, then: [
+          { n: "Solar went and sat on the next stone. Ten minutes later, to the minute, the cat stood up, stretched one back leg at a time, walked over, and stopped in front of her. He looked at her. She got up. He stepped onto the warm place and folded himself down into it without a word of thanks." },
+          { s: 'kazuha', f: 'happy', t: "He will never know that was you. That's the best kind. My grandmother used to warm my shoes by the heater and say nothing. I found out when I was twelve." }
+        ] },
+        { t: "You could just move him.", notes: 1, then: [
+          { s: 'kazuha', f: 'surprised', t: "Solar-ssi. No." },
+          { s: 'kazuha', f: 'neutral', t: "You don't move a cat. You make the place and then he decides. It's the same as with everything. I thought you knew this." }
+        ] }
+      ] }
+    ],
+    [
+      { n: "She was sewing. A practice slipper in one hand, the needle in the other, a length of elastic held in her teeth, and her stitches going across the canvas so small and so even that from a step away they looked printed." },
+      { s: 'kazuha', f: 'neutral', t: "The elastic went. They always go at the heel. You can buy new ones. I'd rather keep these. They know my feet. New ones have to be told everything." },
+      { choose: [
+        { t: "(Thread the next needle for her.)", notes: 3, then: [
+          { n: "It took Solar three tries. Kazuha took the needle from her without comment and looked at the knot at the end of the thread, which was the size of a small pea, and didn't say anything about that either." },
+          { s: 'kazuha', f: 'happy', t: "Thank you. I'll put your knot on the inside. Then it's in there. Every time I point my foot, your terrible knot." }
+        ] },
+        { t: "Who taught you to sew like that?", notes: 2, then: [
+          { s: 'kazuha', f: 'neutral', t: "My grandmother. It's her stitch. She called it the ladder. You can't see it from the outside. You're not supposed to. It only holds." },
+          { s: 'kazuha', f: 'neutral', t: "I have it in all of me. I checked. Three different childhoods and the same stitch in the hands. So somebody taught it to me three times. Or once, very well." }
+        ] }
+      ] }
+    ]
+  ],
+  afterRank: {
+    2: { slot: 'early', noFlag: 'dead.kazuha', msgs: [{ from: 'kazuha', t: 'The fox was at the side gate this morning. Nobody had come with rice yet, so he looked at me.' }, { from: 'kazuha', t: 'I told him I am not the one with the food. I am only the one with the feet.' }, { from: 'kazuha', t: 'He is made of stone, Solar-senpai. I know. I told him anyway.' }],
+      reply: [{ t: 'what did he say', link: 'kazuha', notes: 3, then: [{ from: 'kazuha', t: 'Nothing. But his ear is chipped on the listening side. I think that is deliberate.' }] },
+        { t: 'how are the feet today', link: 'kazuha', notes: 2, then: [{ from: 'kazuha', t: 'Quiet. Both of them. I keep checking, the way you check a pocket.' }] }] },
+    4: { slot: 'evening', noFlag: 'dead.kazuha', msgs: [{ from: 'kazuha', t: 'I walked the school corridor with my eyes shut today. Eleven steps.' }, { from: 'kazuha', t: 'Then there was a teacher. I heard his shoes first. Leather, left heel worn. I opened my eyes and I was right.' }, { from: 'kazuha', t: 'I can hear everybody now. I am practicing hearing me.' }],
+      reply: [{ t: 'what do i sound like', link: 'kazuha', notes: 3, then: [{ from: 'kazuha', t: 'Quick, then a stop, then quick. Like somebody who keeps remembering something. I always know it is you.' }] },
+        { t: 'twelve steps tomorrow', link: 'kazuha', notes: 2, then: [{ from: 'kazuha', t: 'Twelve. If there is no teacher.' }] }] },
+    6: { slot: 'early', noFlag: 'dead.kazuha', msgs: [{ from: 'kazuha', t: 'I looked at the maple this morning. I did not touch it.' }, { from: 'kazuha', t: 'I only looked very hard. So it knows somebody is counting on it.' }, { from: 'kazuha', t: 'It is a hand high and thirty years old. It is in no hurry. I am trying to learn that from it.' }],
+      reply: [{ t: "i'm counting on it too", link: 'kazuha', notes: 3, then: [{ from: 'kazuha', t: 'Then that is two. It will feel the difference. Things do.' }] },
+        { t: 'you carried it all the way down', link: 'kazuha', notes: 3, then: [{ from: 'kazuha', t: 'Against my coat. So it would be out of the wind. You saw. I thought nobody saw.' }] }] },
+    8: { slot: 'evening', noFlag: ['dead.kazuha', 'eqx-reached-kazuha'], msgs: [{ from: 'kazuha', t: 'Second position today. In my room, by the window.' }, { from: 'kazuha', t: 'It is wider than first. You have to trust that the floor goes that far.' }, { from: 'kazuha', t: 'Tomorrow third. One a day. I am not going to hurry them.' }],
+      reply: [{ t: 'does the floor go that far', link: 'kazuha', notes: 3, then: [{ from: 'kazuha', t: 'It did today. I thanked it.' }] },
+        { t: "i'll come for fifth", link: 'kazuha', notes: 2, then: [{ from: 'kazuha', t: 'Fifth is the hard one. Come for fifth. Bring nothing.' }] }] }
+  },
+  holidays: {
+    '9/20': { rank: 1, slot: 'after', title: 'three postcards', place: 'Naganaki Shrine · Flat Stones', time: 'Daytime', bg: 'eqx-naganaki-flat-stones', music: 'tender',
+      ask: "solar-ssi. it's the day for old people. i have three grandmothers and no way to post anything. come to the stones? bring a pen that works", yes: 'i have a pen. coming', ok: "good. the cat is here. he is old too, i think", sorry: "i can't today. i'm sorry", no: "ok. i'll write small so there's room for you next time",
+      scene: [
+        { n: "She had three postcards laid out on her stone in a row, picture side down. The kind the stationery shop on the Strip sold from a spinning rack: the bridge, the shrine gate, the monorail. One pen, which had stopped working. The cat was sitting on the fourth card, which was blank, and which she had evidently given up on." },
+        { s: 'kazuha', f: 'neutral', t: "Respect for the Aged Day. At home you go and see her. You bring something soft that she can eat. She says you've got thin and you say you haven't." },
+        { s: 'kazuha', f: 'neutral', t: "I have three. One in each of me. They are the same grandmother. They say the same things. I can't go and see any of her. So I am writing." },
+        // CG: eqx-kazuha-postcards — the flat stones in late September: Kazuha kneeling upright on her stone writing one of three postcards laid in a row, the gray cat sitting on a fourth, blank one, Solar on the next stone with a pen held ready (EQUINOX-ART-TODO 108C).
+        { cg: 'eqx-kazuha-postcards' },
+        { n: "Solar gave her the pen. Kazuha wrote the way she stood: upright, unhurried, every character set down as if it had been waiting. She didn't hide them. The first said that her feet agreed now. The second said that there was a cat. The third she thought about for a long time." },
+        { cg: null },
+        { s: 'kazuha', f: 'neutral', t: "...I want to tell her that the body is older than the weather report. She told me that. But I'd like her to know I've started saying it to other people. That it's still going round." },
+        { choose: [
+          { t: "Tell her who you said it to.", notes: 3, then: [
+            { n: "Kazuha looked at her, and wrote. It was a short line. She turned the card so Solar could read it: *I said it to my friend Solar. She brought an umbrella.*" },
+            { s: 'kazuha', f: 'happy', t: "You haven't yet. But you will. I'm writing it in advance. Grandmothers like to be a little ahead." }
+          ] },
+          { t: "(Take the blank one out from under the cat. Write to Kazuha, for when she's eighty.)", notes: 3, then: [
+            { n: "The cat gave up the card with bad grace. Solar wrote on her knee, with her arm round it so nobody could see, and handed it over face down. Kazuha didn't turn it." },
+            { s: 'kazuha', f: 'surprised', t: "For when I'm old? Solar-senpai. That's sixty years. I'll lose it." },
+            { s: 'kazuha', f: 'neutral', t: "...No. I won't. I'll sew it into something." }
+          ] }
+        ] },
+        { n: "There was nowhere to post them. They took them round to the front of the hall instead, to the rack where people hung their wooden wishes, and Kazuha tucked the three cards in behind the bottom row, picture side out, the bridge and the gate and the monorail, where the wind couldn't get at them." },
+        { s: 'kazuha', f: 'neutral', t: "It isn't a postbox. But it's where people leave things they want somebody to read. That's close. At home we would leave a little rice with it. I don't have any rice with me." },
+        { n: "She bowed to the rack: the small exact bow, the one she gave her shoes. Then she stood a moment longer with her heels together, as if waiting to be told she'd got thin." }
+      ] }
+  },
   afterMax: [
     { title: 'class', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
       { n: "The flat stones in the late-afternoon light. The maple by the fifth stone had three leaves now, red, the size of fingernails, and the cat sat beside it as if he'd been hired to." },
@@ -1174,6 +1286,46 @@
         { t: "I'll count the trees for you.", notes: 2, then: [
           { s: 'kazuha', f: 'happy', t: "Out loud. I want to hear somebody else hear them." },
           { n: "Solar counted. Eleven trees to the corner. On eleven Kazuha stamped, once, hard, so the pavement rang." }
+        ] }
+      ] }
+    ] },
+    // Dec 23 2026 (Kat: deepen the thinnest links): two more. After 2/22; nobody else is named; the left foot is guarded.
+    { title: 'his rules', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
+      { n: "The cat was on the fifth stone, beside the maple, in the last of the sun. Kazuha was crouched a little way off from him with her hands on her knees, not close, at the distance you'd keep from somebody praying." },
+      { s: 'kazuha', f: 'neutral', t: "Solar-ssi. I have to hand him over. I've been putting it off. Somebody has to know the rules when I'm not on the stones, and he won't tell you himself. He's too proud." },
+      { s: 'kazuha', f: 'neutral', t: "One. Hand low, and you wait. Two. You never say his name, because nobody knows it, and he doesn't like guesses. Three. If he sits on your stone you say thank you and find another stone. Four." },
+      { n: "She stopped. The cat opened one eye." },
+      { s: 'kazuha', f: 'sad', t: "...Four is that you come. That's all four is. Not every day. He can count, but he's generous. Just so that when he looks up, sometimes, there's a person." },
+      { choose: [
+        { t: "I'll come. Tuesdays. He can hold me to it.", notes: 3, then: [
+          { s: 'kazuha', f: 'happy', t: "Tuesdays. He heard. Look at his ear." },
+          { n: "The ear had turned, a little, toward the two of them. Kazuha let out a breath and sat back on her heels, the way she did when a combination she'd been dreading came out clean the first time." }
+        ] },
+        { t: "(Hold your hand out. Low. Wait.)", notes: 3, then: [
+          { n: "Solar held her hand out, low, and waited. It took as long as it had ever taken. Then the cat got up off the fifth stone, came across the cold ground between, pushed his whole head into her palm, hard, and stayed there." },
+          { s: 'kazuha', f: 'surprised', t: "Oh. He's changed over. Just like that. I didn't even get to finish explaining." },
+          { s: 'kazuha', f: 'happy', t: "...Good. That's good. I'm only jealous for a week. I told you. It passes." }
+        ] }
+      ] }
+    ] },
+    { title: 'the last eight', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
+      { s: 'kazuha', f: 'neutral', t: "Solar-senpai. Stand up. I'm going to teach you eight counts and you're going to keep them." },
+      { n: "It was the end of the festival song. The last eight, the part where the five of them had come back into one line. She showed it once at full speed and it was over before Solar had seen it, a turn and an arm and a stamp." },
+      { ifFlag: 'eqx-reached-kazuha', then: [
+        { n: "Then slowly. Flat-footed, the left foot set down each time like something she was still getting news from. It didn't matter. The shape of it was all in the shoulders and the hands, and those she had." }
+      ], else: [
+        { n: "Then slowly, one count to a breath, on the third stone, with her hands doing what her feet were about to do a moment before they did it." }
+      ] },
+      { s: 'kazuha', f: 'neutral', t: "It's how I'm going to find them. At home. Whichever home. I'll do this in front of somebody and if she's one of mine, her feet will know before she does. Feet remember." },
+      { s: 'kazuha', f: 'neutral', t: "So you should have it too. Then if you ever see somebody do this, in a street, in a station, anywhere, you'll know it's one of us. And if I ever see you do it, I'll know it's you. Even if I don't know anything else." },
+      { choose: [
+        { t: "(Learn it. All eight. However long it takes.)", notes: 3, then: [
+          { n: "It took until the light went. Five, six, seven, and a stamp on eight that rang on the stone. Solar got it clean exactly once, at the very end, and Kazuha didn't say *again.* She said *there,* and put her hand flat on Solar's back between the shoulder blades, where she'd pushed the first day, and left it." },
+          { s: 'kazuha', f: 'happy', t: "It's in you now. You can't put it down. I'm sorry. That's how it works." }
+        ] },
+        { t: "You'd know me without it.", notes: 3, then: [
+          { s: 'kazuha', f: 'neutral', t: "I think so. I think my body would. Quick, then a stop, then quick. But I'd like to be sure. I've been somebody who wasn't sure which floor she was on. I don't want to do that with people." },
+          { n: "So Solar learned it anyway. Five, six, seven, and the stamp. The cat watched the whole of it from beside the maple and, at the stamp, for the first time since June, did not move one stone further away." }
         ] }
       ] }
     ] }

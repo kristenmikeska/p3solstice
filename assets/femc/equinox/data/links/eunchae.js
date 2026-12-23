@@ -1130,6 +1130,115 @@
     ] }
   ],
   // After MAX (round 5): time on the concourse. Short; she's there Wednesdays and weekends till March.
+  // Dec 23 2026 (Kat: deepen the thinnest links): four hangouts of her own (living.js adds two more after these), a text after
+  // each even rank (living.js / rank-texts.js have 1, 3, 5, 7, 9), a second holiday and two more afterMax (below).
+  // Hangouts hold on any date she can be met: the concourse only, nobody else named, no table, no house.
+  // Even-rank texts react to beats every branch of that rank shares: 2 the tiger's tour and the four-second stairwell;
+  // 4 thirty seconds on the tripod; 6 the tree from underneath; 8 the rink's long exposure. noFlag dead.eunchae on all;
+  // 8 also eqx-kept-eunchae (her fingertips: no touchscreen after 1/20 on that path).
+  // Holiday 11/3 (Culture Day, after school slot; 11/3's story event is late): rank 4, so she is taking pictures again.
+  // [INVENTED — confirm]: the pigeon with one white foot gets a name (Sock); the station clock's minute hand; Solar's count of
+  // her sorries; the Culture Day display of old station photographs and the 1989 girl on the floor; "hello" instead of sorry.
+  hangouts: [
+    [
+      { n: "Eunchae was crouched by the lockers with her phone an inch off the floor, perfectly still, in the pose of somebody defusing something. In front of her a pigeon was walking in a small circle. It had one white foot." },
+      { s: 'eunchae', f: 'neutral', t: "Don't move. That's him. That's the one. I've been looking for him for nine days. He only comes when the bakery puts the trays out." },
+      { choose: [
+        { t: "(Get down on the floor too. Slowly.)", notes: 3, then: [
+          { n: "Solar got down. The pigeon looked at both of them with one orange eye, and then the other, and went on with its circle. Eunchae took eleven pictures in the time it took him to finish it." },
+          { s: 'eunchae', f: 'happy', t: "He let us. Both of us. He's never let two people. I'm calling him Sock. Because of the foot. Sorry. That's his name now." }
+        ] },
+        { t: "What's so special about him?", notes: 2, then: [
+          { s: 'eunchae', f: 'neutral', t: "Nothing. That's the thing. There's four hundred pigeons in this station and they're all the same pigeon. And then one of them has a white foot, and now I can tell which one he is. So he's a person." },
+          { s: 'eunchae', f: 'happy', t: "It only takes one thing. One foot. Then you're somebody." }
+        ] }
+      ] }
+    ],
+    [
+      { n: "She was under the big clock, staring straight up at it with her phone raised and her thumb hovering, and she didn't say sorry to anybody for a full minute, which was how Solar knew it was serious." },
+      { s: 'eunchae', f: 'neutral', t: "The minute hand doesn't go round. It jumps. Once a minute. It just sits there and then it's somewhere else. I want the jump. I've got forty of before and forty of after." },
+      { choose: [
+        { t: "(Count her in. Fifty-eight. Fifty-nine.)", notes: 3, then: [
+          { n: "Solar watched the second hand on her own phone and counted under her breath, and on *sixty* Eunchae pressed, and they both looked. A long black hand, blurred at its tip, caught between two marks on a white face." },
+          { s: 'eunchae', f: 'happy', t: "The jump. That's the jump! That's a minute not being either minute. Oh, I'm going to look at that for a week." }
+        ] },
+        { t: "Maybe it's just not a thing you get to see.", notes: 2, then: [
+          { s: 'eunchae', f: 'neutral', t: "Maybe. I don't mind that. I like standing here anyway. Forty of before, forty of after. That's still eighty times I looked up." }
+        ] }
+      ] }
+    ],
+    [
+      { n: "The crowd broke round her the way it always did. Solar had got there early and sat on the monorail steps to watch, and without meaning to, she'd started keeping score." },
+      { s: 'eunchae', f: 'happy', t: "Sorry! Sorry. Hi! Sorry. Oh, Solar. How long have you been there? Sorry." },
+      { s: 'solar', f: 'neutral', t: "Fourteen. In about three minutes. Sixteen now." },
+      { choose: [
+        { t: "What are you sorry for? Really.", notes: 3, then: [
+          { n: "Eunchae sat up on the tiles and thought about it, properly, with her tongue between her teeth." },
+          { s: 'eunchae', f: 'neutral', t: "...For being where they wanted to walk, I think. It's not a real sorry. It's more like a bell. So they know there's somebody down here." },
+          { s: 'eunchae', f: 'neutral', t: "If I didn't say it they'd just step over. I'd rather they stepped over somebody who said something." }
+        ] },
+        { t: "(Lie down next to her and say it with her.)", notes: 3, then: [
+          { n: "They did it together for the length of one train. *Sorry. Sorry! Sorry,* in two voices, a beat apart, to forty pairs of shoes. A woman with a suitcase stopped dead, looked down at the pair of them, and went round the long way, by the lockers, very carefully, as if they might be catching. Eunchae laughed so hard she had to put the phone down on her own chest." }
+        ] }
+      ] }
+    ],
+    [
+      { n: "She held the phone out before Solar had even sat down. Not to show her something. The other way round, lens first, the way you'd hand somebody scissors." },
+      { s: 'eunchae', f: 'neutral', t: "You take one. Anything. I never get to see what somebody else thinks is worth it. I only ever see what I think." },
+      { choose: [
+        { t: "(Take her shoes. Just her shoes, on the tiles.)", notes: 3, then: [
+          { n: "Two scuffed sneakers, toes turned in, one lace undone, on a floor that a thousand people had crossed that morning. Solar handed the phone back." },
+          { s: 'eunchae', f: 'surprised', t: "...My shoes? Nobody takes my shoes. I'm always behind it. There's no pictures of my shoes anywhere. In any of them." },
+          { s: 'eunchae', f: 'happy', t: "They look like they're waiting for somebody. That's so funny. I'm keeping that one in the front." }
+        ] },
+        { t: "(Take the board. From underneath. Her angle.)", notes: 2, then: [
+          { n: "Solar lay down and took it the way she'd been taught: straight up, both hands, the flaps mid-turn. Eunchae looked at it for a long time." },
+          { s: 'eunchae', f: 'neutral', t: "That's mine. That's my picture. You took my picture exactly. So somebody else knows where to stand. Okay. Okay, that's good to know. In case." }
+        ] }
+      ] }
+    ]
+  ],
+  afterRank: {
+    2: { slot: 'evening', noFlag: 'dead.eunchae', msgs: [{ from: 'eunchae', t: '[photo: a stuffed tiger sitting on a concrete stair, looking up into the dark of a stairwell]' }, { from: 'eunchae', t: 'took him back to hear it!! he listened to all four seconds' }, { from: 'eunchae', t: "he didn't say anything. he's shy. but his ears looked different after" }],
+      reply: [{ t: 'four seconds, still?', link: 'eunchae', notes: 3, then: [{ from: 'eunchae', t: 'still four!! i counted with my fingers so i wouldn’t cheat' }] },
+        { t: "where's the tour going next", link: 'eunchae', notes: 2, then: [{ from: 'eunchae', t: 'everywhere!! he has so much to see. he’s from an amusement park' }] }] },
+    4: { slot: 'evening', noFlag: 'dead.eunchae', msgs: [{ from: 'eunchae', t: 'did thirty seconds of my own feet on the step' }, { from: 'eunchae', t: "they stayed!! they're SO sharp. everything else went and my shoes are just there" }, { from: 'eunchae', t: "i got in a picture by not going anywhere. that's a new one for me" }],
+      reply: [{ t: 'send me the shoes', link: 'eunchae', notes: 3, then: [{ from: 'eunchae', t: 'sent!! twice!! in case' }] },
+        { t: 'thirty seconds is a long time to stand', link: 'eunchae', notes: 2, then: [{ from: 'eunchae', t: 'it’s SO long. my nose itched at twelve. i left it' }] }] },
+    6: { slot: 'evening', noFlag: 'dead.eunchae', msgs: [{ from: 'eunchae', t: '[photo: a tall tree from directly underneath, no trunk, no branches, only lights going up]' }, { from: 'eunchae', t: "the underneath one. there's no tree in it. just lights" }, { from: 'eunchae', t: "you can't tell what it's hanging on. i like it better like that" }],
+      reply: [{ t: 'i can tell. i was there', link: 'eunchae', notes: 3, then: [{ from: 'eunchae', t: 'ok YOU can tell. you’re allowed' }] },
+        { t: 'put it in the album', link: 'eunchae', notes: 2, then: [{ from: 'eunchae', t: 'it’s already printed!! i went straight to the machine' }] }] },
+    8: { slot: 'evening', noFlag: ['dead.eunchae', 'eqx-kept-eunchae'], msgs: [{ from: 'eunchae', t: 'i keep looking at the rink one' }, { from: 'eunchae', t: "two hundred people and the only one in it is a man fixing his glove. he doesn't even know. he's just at home somewhere being the only one" }, { from: 'eunchae', t: 'i want to be in one like that by accident. just because i stopped' }],
+      reply: [{ t: "you stop all the time. you lie on floors", link: 'eunchae', notes: 3, then: [{ from: 'eunchae', t: 'OH' }, { from: 'eunchae', t: 'oh i’m probably in so many' }] },
+        { t: "i'll stand still with you", link: 'eunchae', notes: 3, then: [{ from: 'eunchae', t: 'thirty seconds!! no nose!!' }] }] }
+  },
+  holidays: {
+    '11/3': { rank: 4, slot: 'after', title: 'nineteen eighty-nine', place: 'Port Island Station · Central Concourse', time: 'Daytime', bg: 'station-concourse-busy', music: 'tender',
+      ask: "sol!!! culture day!!! the station put OLD PICTURES up all along the wall. of the station. from before. come look at them with me i can't look at them by myself", yes: 'on my way', ok: "by the big clock!! i'm already here. i've been here since it opened", sorry: "can't today, i'm sorry!!", no: "aw ok!! i'll look twice. once for you",
+      scene: [
+        { n: "For Culture Day the station had hung a row of boards along the west wall of the concourse: photographs, the color in them gone soft and orange, of the same hall they were standing in. The roof going up, in scaffolding. The first monorail, with a ribbon across its nose. Crowds in wide shoulders. Under each one a little card with a year." },
+        { n: "Eunchae went along them very slowly with her hands behind her back, the way you're told to walk in a museum. She had her phone in her pocket. She hadn't taken it out once." },
+        { s: 'eunchae', f: 'neutral', t: "Somebody took all of these. A person. Stood here with a camera and thought, this one. And then went home and had dinner. And now they're probably really old. Or not anything." },
+        { s: 'eunchae', f: 'neutral', t: "And it's still here. What they thought was worth it. It's on a board." },
+        { n: "She stopped at the last one. The card said 1989. The concourse, from the monorail steps, a wet day by the shine on the floor, everybody in a hurry and blurred with it. And in the middle of the tiles, small, sharp, the only thing in the picture that had stayed still: a girl of about sixteen in a sailor uniform, lying flat on her back, looking straight up at the board." },
+        // CG: eqx-eunchae-1989 — the Port Island concourse on Culture Day: Eunchae with one hand flat on the glass of an old faded photograph of the same hall, in which one small sharp schoolgirl lies on her back on the tiles looking up; Solar beside her, watching Eunchae (EQUINOX-ART-TODO 108B).
+        { cg: 'eqx-eunchae-1989' },
+        { s: 'eunchae', f: 'surprised', t: "...Solar. Solar, look. She's doing it. She's doing mine." },
+        { cg: null },
+        { choose: [
+          { t: "(Take a picture of Eunchae looking at her.)", notes: 3, then: [
+            { n: "Solar took it on her own phone: the back of Eunchae's head, and past it, on the board, the girl on the floor in 1989, the two of them the same size in the frame. Eunchae heard the click and didn't turn round." },
+            { s: 'eunchae', f: 'happy', t: "Send me that. Send it twice. That's three of us in one. Her, and me, and whoever took her. And you! Four!" },
+            { s: 'eunchae', f: 'neutral', t: "I'm going to be on a board. I've decided. Not for anything. Just because somebody thought, this one." }
+          ] },
+          { t: "Somebody stopped for her too.", notes: 3, then: [
+            { s: 'eunchae', f: 'neutral', t: "Somebody did. Somebody on those steps went, oh, look at that weird girl, and didn't walk on. Twenty-one years ago." },
+            { n: "She put her hand flat on the glass over the photograph, over the small sharp figure, and held it there. Then she went out into the middle of the concourse, to the exact place, and lay down. She didn't take her phone out. She just looked up, for a while, at what the other girl had been looking at." },
+            { s: 'eunchae', f: 'happy', t: "Sorry! Sorry. It's the same board. They changed the letters. It's the same board!" }
+          ] }
+        ] }
+      ] }
+  },
   afterMax: [
     { title: 'underneath', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'joy', scene: [
       { bg: 'station-concourse-busy' },
@@ -1172,6 +1281,45 @@
       { n: "Solar sang. A few lines, not loud. And the stairwell gave it back, four seconds later, from somewhere above them, softer, and then again, softer, and then a last time so faint it was only the shape of it." },
       { n: "Eunchae stood with her eyes shut and her hands on her pocket until the last one had gone, and then stayed a little longer, to be sure." },
       { s: 'eunchae', f: 'happy', t: "...Four. I've got it four times. Nobody else has got it four times." }
+    ] },
+    // Dec 23 2026 (Kat: deepen the thinnest links): two more. After 2/23; nobody else is named; her hands are left out of it.
+    { title: 'hello', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'joy', scene: [
+      { bg: 'station-concourse-busy' },
+      { n: "She was on the tiles under the board, the same as ever, and the weekend was breaking round her the same as ever, and it took Solar a whole minute on the monorail steps to hear what had changed." },
+      { s: 'eunchae', f: 'happy', t: "Hello! Hello. Hi. Hello! Oh, hello." },
+      { n: "Not sorry. A man with a briefcase stepped over her shins and she said *hello* to his shoe. Two schoolgirls went round her head and she said *hi, hi,* one each." },
+      { s: 'eunchae', f: 'neutral', t: "I'm trying it. Just till March. Sorry was a bell so they'd know somebody was down here. Hello's a bell too. It's the same bell. It just doesn't say I shouldn't be." },
+      { choose: [
+        { t: "Has anybody said it back?", notes: 3, then: [
+          { s: 'eunchae', f: 'happy', t: "Six! Six people. One of them was a baby, he didn't say it, but he looked like he meant it. And a station man said *good afternoon* and then looked really embarrassed." },
+          { s: 'eunchae', f: 'neutral', t: "Hardly anybody ever said anything back to sorry. You can't. What would you say? But six hellos in one train. I was ringing the wrong bell." }
+        ] },
+        { t: "(Lie down next to her.) Hello.", notes: 3, then: [
+          { n: "Solar lay down on the cool tiles and said it to the next pair of shoes, and the next. It was harder than sorry. Sorry you could say to the floor. Hello you had to mean at somebody." },
+          { n: "A grandmother with a trolley stopped dead, looked down at the two of them, and said *hello, dears,* and went on. Eunchae grabbed Solar's sleeve and shook it." }
+        ] }
+      ] }
+    ] },
+    { title: 'saved', place: 'Port Island Station · Central Concourse', time: 'After School', music: 'tender', scene: [
+      { bg: 'station-concourse-evening' },
+      { n: "There was a tote bag on the end of the bench under the departure board. Just a bag, sitting upright in a space big enough for one person, with the rush hour packed in on either side of it and three people standing who would very much have liked to sit." },
+      { n: "Eunchae was on the other end of the bench with her knees together and her chin up, guarding it. A man in a suit said something to her. She said something back, pink to the ears, and didn't move the bag." },
+      { s: 'eunchae', f: 'flustered', t: "Solar! Here. Here! Sit. Quick. I told him it was taken. I've told four people it was taken. I've never told anybody anything was taken in my life." },
+      { n: "Solar sat. The bag went onto Eunchae's knees. The man in the suit looked at the two of them and found somewhere else to stand." },
+      { s: 'eunchae', f: 'neutral', t: "People save me a seat now. Before I get there. I told you that the first day and you made a face, and I've thought about the face a lot." },
+      { s: 'eunchae', f: 'neutral', t: "I'd never done it for anyone. Not once. I only ever got the seat. So I came early. I've been here forty minutes. It's really hard. You have to keep deciding."  },
+      { choose: [
+        { t: "Thank you for saving it.", notes: 3, then: [
+          { s: 'eunchae', f: 'happy', t: "You're welcome. It's yours. It was yours the whole forty minutes. Even when you weren't in it." },
+          { n: "She took a picture of the two of them on the bench, arm out, not checking it first. Then she took one of the empty space on Solar's other side, and didn't say who that one was for." }
+        ] },
+        { t: "(Put your bag down on the other side. Save one too.)", notes: 3, then: [
+          { n: "Solar put her school bag on the bench on her other side. Eunchae looked at it, and at her, and her whole face went soft and astonished." },
+          { s: 'eunchae', f: 'happy', t: "Who's it for?" },
+          { s: 'solar', f: 'happy', t: "Whoever gets here. I've decided." },
+          { n: "They guarded both ends for twenty minutes, very fiercely, against all of Port Island. In the end a girl with a cello case asked, and they looked at each other, and let her have it." }
+        ] }
+      ] }
     ] }
   ]
 });
