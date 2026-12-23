@@ -275,6 +275,7 @@
 .eqx-thread path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .eqx-thread .core { stroke: var(--eq-clot); stroke-width: 1; stroke-dasharray: 2 4; }
 .eqx-thread .fib { stroke: var(--eq-red2); stroke-width: .8; opacity: var(--o, .3); }
+.eqx-thread .fib.ghost { stroke: #8a807c; stroke-width: .7; opacity: .32; stroke-dasharray: 3 2; } /* New Game+: last year's strands (thread.js) */
 .eqx-thread .st { stroke: var(--eq-red); stroke-width: 1.8; }
 .eqx-thread .st.lost { stroke: var(--eq-clot); stroke-width: 1.6; }
 .g-sl-head > .eqx-thread.sl { position: absolute; left: 100%; top: 4px; margin-left: 74px; width: clamp(150px, 17vw, 250px); }

@@ -96,6 +96,8 @@
 
   /* ── When the walk draws a floor ── */
   function blockOf(floor) {
+    // New Game+'s descent (descent.js, Dec 23 2026): its own layer set once cut (keyed by block id), else an older block's (fallback)
+    if (floor && floor.descent && !floor.hiddenFloor) return W.FemcDescent ? W.FemcDescent.walkKey(floor, LAY()) : 0;
     if (!floor || !floor.blockId || floor.hiddenFloor || floor.secret) return 0;
     return floor.sky ? (LAY()[floor.blockId] ? floor.blockId : 0) : (floor.bi || 0) + 1;   // the Sky's blocks by id (noon …)
   }
@@ -138,7 +140,7 @@
     const bn = blockOf(floor), lay = layout(floor, map);
     const party = (api.units || []).map(u => u.mid).filter(id => id !== 'solar' && has(id, 'walk')).slice(0, 3);
     const landing = !!floor.landing, arrive = map.steps === 0 && !RM();
-    S = { map, floor, bn, lay, party, landing, sky: !!floor.sky, ush: null, ushN: 0, t: 0, cam: { x: 0 }, shake: { t: 0, m: 0, T: 1, x: 0, y: 0 },
+    S = { map, floor, bn, lay, party, landing, sky: !!floor.sky, fb: !!floor.descent && bn !== floor.blockId,   // fb: the descent on a borrowed block's layers (no events art, no title card) ush: null, ushN: 0, t: 0, cam: { x: 0 }, shake: { t: 0, m: 0, T: 1, x: 0, y: 0 },
       P: mk('solar'), F: party.map((id, i) => Object.assign(mk(id), { i, look: 0, lookT: 2 + i * 1.7 })), crumbs: [], cBase: 0,
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
       aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
@@ -1622,7 +1624,7 @@
   function nightMd() { try { const B = W.parent !== W ? W.parent.FemcBridge : null, h = B && B.handoff(); return (h && h.date && h.date.md) || null; } catch (e) { return null; } }
   const past = md => { const t = nightMd(); return !!t && mdOrd(t) >= mdOrd(md); };
   function evOf(n) {
-    const A = EV_ART[S.bn], L = LAY()[S.bn];
+    const A = S.fb ? null : EV_ART[S.bn], L = LAY()[S.bn];
     if (!A || !L.ev || !n.known || api.look(n) !== 'event') return null;
     if (n.evPre === undefined) {
       const seen = (api.ttSeen && api.ttSeen()) || [], taken = S.map.nodes.map(m => m.evPre).filter(Boolean);
@@ -1740,7 +1742,9 @@
       if (kind === 'door') {
         const f = d.f;
         evBack(n, x, a);
-        if (!evDoor(n, x, a, d)) prop(cx, f === 0 ? layer(S.bn, 'prop', 0) : layer(S.bn, 'open', f - 1), x, ps, L.prop.w, L.prop.h, a);
+        // the descent's hatch (descent.js; a crack room with secret 'hatch'): every open sheet's cells 4 (shut) and 5 (open)
+        if (n.secret === 'hatch' && L.open.n > 5) prop(cx, layer(S.bn, 'open', n.used || f > 0 ? 5 : 4), x, ps, L.prop.w, L.prop.h, a);
+        else if (!evDoor(n, x, a, d)) prop(cx, f === 0 ? layer(S.bn, 'prop', 0) : layer(S.bn, 'open', f - 1), x, ps, L.prop.w, L.prop.h, a);
         evFront(n, x, a);
       } else if (kind === 'stairs') prop(cx, layer(S.bn, 'prop', 1), x, ps * 1.05, L.prop.w, L.prop.h, a);
       else if (kind === 'lamp') prop(cx, layer(S.bn, 'prop', 2), x, ps, L.prop.w, L.prop.h, a);
@@ -1887,7 +1891,7 @@
       <div class="wk-flash"></div><img class="wk-ban" alt="" aria-hidden="true">
       ${S.sky ? '<div class="wk-usher" hidden><p>It opens a way down. Following it ends tonight’s climb; you keep everything you found.</p><div><button type="button" data-us="stay">↑ Keep climbing</button><button type="button" data-us="follow">↓ Follow it down</button></div></div>' : ''}
       <button type="button" class="wk-hidebtn" aria-label="Hide (hold)">HIDE</button>
-      <div class="wk-title" hidden>${(LAY()[S.bn] || {}).title ? `<img alt="" src="${layer(S.bn, 'title')}">` : ''}<p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
+      <div class="wk-title" hidden>${!S.fb && (LAY()[S.bn] || {}).title ? `<img alt="" src="${layer(S.bn, 'title')}">` : ''}<p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
       </div>
       <div class="wk-low">
       <div class="wk-pad" aria-label="Controls">
@@ -2040,7 +2044,7 @@
     a.setCtl(dom.ctl);
     if (a.newLine) { const tx = el.querySelector('.wk-nav .tx'); if (tx && a.typeInto) a.typeInto(tx, tx.textContent); }
     if (WD()) WD().mount(el);
-    if (newFloor && S.title && (LAY()[S.bn] || {}).title) showTitle();   // a block without its title art yet (block 4, Nov 26) skips the card
+    if (newFloor && S.title && !S.fb && (LAY()[S.bn] || {}).title) showTitle();   // a block without its title art yet (block 4, Nov 26) skips the card
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
 

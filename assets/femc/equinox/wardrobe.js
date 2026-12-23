@@ -23,7 +23,8 @@
    - From Solstice: the looks she owned in Solstice (import.js), view only: they are drawn on her Solstice model.
    Save: S.gacha.cos.eqxw = { v, pulls, pity, kp, thread, red } (wish count, wishes since the look, since a keepsake, Red
    Thread, the Red Hour dress setting); owned ids in cos.own (eqx-look-… / eqx-kp-…), the worn look in cos.on['eqx-look:solar'].
-   New Game+ keeps cos.own (core.js newGamePlus), so owned looks and keepsakes carry; the wish's count and thread start over.
+   New Game+ keeps cos.own (core.js newGamePlus), so owned looks and keepsakes carry; since Dec 23 2026 (Kat's pick) config.js
+   ngCarry keeps cos.eqxw too (the wish's count, pity and Red Thread) and the Velvet Plumes.
    Earned looks (FemcEqxLooks.EARNED) show in the rail with how to earn them; earnCheck() runs as the page opens.
    API window.FemcEqxWardrobe: html(), wire(body, rerender), plate() (the menu screen's Wish plate), RULES, state(), wish(n)
    (rolls without the animation, for tests), openWish(). */

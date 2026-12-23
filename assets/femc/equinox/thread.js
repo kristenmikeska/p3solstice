@@ -26,10 +26,14 @@
     if (!S || !S.links) return null;
     const ids = window.FEMC_EQX_STRANDS || [];
     const flags = S.flags || {};
+    // New Game+ (Dec 23 2026, "the Thread remembers"): last year's strands (config.js S.eqxPrev.strands) show as grey fibres
+    // from the first day; each turns red again when it's earned again. The count is this year's only.
+    const prev = (S.eqxPrev && Array.isArray(S.eqxPrev.strands)) ? S.eqxPrev.strands : [];
     return ids.map(id => {
       const rank = (S.links[id] && S.links[id].rank) || 0;
       const met = (S.met || []).includes(id) || rank > 0;
-      return { id, rank, met, full: rank >= ROPE_AT || !!flags[`eqx-strand-${id}`], dead: !!flags[`dead.${id}`] };
+      const full = rank >= ROPE_AT || !!flags[`eqx-strand-${id}`];
+      return { id, rank, met, full, dead: !!flags[`dead.${id}`], ghost: !full && prev.includes(id) };
     });
   }
   const countOf = list => list.filter(x => x.full).length;
@@ -49,7 +53,7 @@
   }
   function svg(list, opts = {}) {
     const W = opts.w || 240, H = 40, cy = H / 2, k = 0.13;
-    const full = list.filter(x => x.full), loose = list.filter(x => x.met && !x.full);
+    const full = list.filter(x => x.full), loose = list.filter(x => x.met && !x.full && !x.ghost), ghost = list.filter(x => x.ghost);
     const n = full.length, amp = 3 + Math.min(n, 32) * 0.45;
     let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">`;
     s += `<path class="core" d="M0 ${cy}H${W}"/>`;
@@ -57,6 +61,7 @@
       const a = amp * 0.5 + 3 + (i % 5) * 1.1, ph = i * 2.39;
       s += `<path class="fib" style="--o:${(0.12 + 0.5 * x.rank / ROPE_AT).toFixed(2)}" d="${path(W, cy, a, k * 0.7, ph)}"/>`;
     });
+    ghost.forEach((x, i) => { s += `<path class="fib ghost" d="${path(W, cy, amp * 0.7 + 2 + (i % 4), k * 0.8, i * 1.7 + 0.6)}"/>`; });
     const br = braided(list), drawn = br ? full.filter(x => !FIVE.includes(x.id)) : full;
     // lost strands first, so the living ones lie over them
     [...drawn.filter(x => x.dead), ...drawn.filter(x => !x.dead)].forEach((x, i) => {

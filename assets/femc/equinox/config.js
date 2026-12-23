@@ -43,6 +43,12 @@ window.FEMC_GAME_CONFIG = {
       const worlds = ((S.solstice && S.solstice.epilogues) || []).map(e => e && e.world);
       Object.keys(MAP).forEach(w => { if (f[`eqx-from-${w}`]) worlds.push(w); });
       return [...new Set(worlds.flatMap(w => MAP[w] || []))];
+    },
+    // New Game+ (Dec 23 2026): an option that records the same answer to an ask as last year (S.eqxPrev.asks) says so, faintly.
+    prevMark(o) {
+      const S = (window.FemcGame && window.FemcGame.S) || {}, p = S.eqxPrev;
+      if (!p || !p.asks || !o || !o.tally || typeof o.tally !== 'object') return '';
+      return Object.keys(o.tally).some(k => /^asks\./.test(k) && p.asks[k] != null && p.asks[k] === o.tally[k]) ? 'what you said last year' : '';
     }
   },
   // Link ids Solstice's shared files name that are one link here (Dec 23 2026; core.js `linkOf`): Solstice's Rio and Saori are
@@ -274,7 +280,8 @@ window.FEMC_GAME_CONFIG = {
     get ask() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Go up tonight?' : 'Go down tonight?'; },
     get enter() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Climb into the Sky' : 'Go down the Well'; },
     get explore() { return window.FEMC_GAME_CONFIG.skyOn() ? 'Climb, fight, find what\'s in the chests, come back down before the hour ends.' : 'Go down, fight, find what\'s in the chests, come back up before the hour ends.'; },
-    floor: n => (n ? (n > 232 ? `\u2191${n - 232}F` : `B${n}F`) : 'none yet') },
+    // New Game+'s descent (Dec 23 2026, battle descent.js): internal 314+ go on down from B233F.
+    floor: n => (n ? (n > 313 ? `B${n - 81}F` : n > 232 ? `\u2191${n - 232}F` : `B${n}F`) : 'none yet') },
   skyOn() { try { return !!(window.FemcGame && window.FemcGame.extCal && window.FemcGame.extCal()); } catch (e) { return false; } },
   // Go Out map pins for Equinox's own areas (data/places-extra.js), in % of the map art.
   mapPins: { okahouse: { x: 24, y: 24, l: 1, n: 'Oka House' } }, // n: the map's short label (Nov 27, Kat: the long name ran off the map)
@@ -320,6 +327,44 @@ window.FEMC_GAME_CONFIG = {
     if (old.solstice) S.solstice = JSON.parse(JSON.stringify(old.solstice));
     S.flags = S.flags || {};
     Object.keys(old.flags || {}).forEach(k => { if (/^eqx-from-/.test(k) && old.flags[k]) S.flags[k] = true; });
+    // New Game+'s deeper descent (Dec 23 2026; EQUINOX-NGPLUS-PLAN.md §9, Kat: "trusts the picks"): last year's record, read by
+    // the descent, the life sim's New Game+ moments (data/ngplus-days.js, eqx-prev-* flags) and the sign-out book. The extra act
+    // itself starts over like the rest of the year; only that it was cleared is remembered.
+    const C = window.FEMC_GAME_CONFIG, prev = C.prevOf(old);
+    S.eqxPrev = prev;
+    S.flags[`eqx-prev-end-${prev.end}`] = true;
+    if (prev.extra) S.flags['eqx-prev-extra'] = true;
+    prev.max.forEach(id => { S.flags[`eqx-prev-max-${id}`] = true; });
+    prev.romance.forEach(id => { S.flags[`eqx-prev-rom-${id}`] = true; });
+    S.eqxDepths = (old.eqxDepths || []).concat(prev.deepest > 313 ? [{ run: old.runId, n: old.ngp || 0, deepest: prev.deepest }] : []);
+    if (old.eqxDsc && old.eqxDsc.bottom) S.eqxDscEver = true; else if (old.eqxDscEver) S.eqxDscEver = true;
+    // The wardrobe's Velvet Plumes, its wish's Red Thread and pity carry over too (Kat's pick; core.js keeps only the looks).
+    if (old.gacha && S.gacha) {
+      if (old.gacha.plumes != null) S.gacha.plumes = old.gacha.plumes;
+      if (old.gacha.cos && old.gacha.cos.eqxw) { S.gacha.cos = S.gacha.cos || { own: [], on: {}, portraits: true, pOff: [] }; S.gacha.cos.eqxw = JSON.parse(JSON.stringify(old.gacha.cos.eqxw)); }
+    }
+  },
+  // Last year in a few words: the ending's key, maxed links (rank 10+, highest first), romances, the extra act, asks, strands.
+  prevOf(old) {
+    const f = old.flags || {}, links = old.links || {};
+    const end = f['eqx-end-held'] ? 'held' : f['eqx-end-turning'] || f['eqx-s6-begun'] ? 'turning' : f['eqx-end-bad'] ? 'bad' : f['eqx-end-equinox'] ? 'equinox'
+      : f['eqx-end-R'] ? 'R' : f['eqx-end-S'] ? 'S' : f['eqx-end-H'] ? 'H' : 'none';
+    const ids = Object.keys(links).filter(k => links[k] && !links[k].reversed);
+    const max = ids.filter(k => (links[k].rank || 0) >= 10).sort((a, b) => (links[b].rank || 0) - (links[a].rank || 0));
+    const romance = ids.filter(k => links[k].route === 'romance');
+    const asks = {}; Object.keys((old.route && old.route.choices) || {}).forEach(k => { if (/^asks\./.test(k)) asks[k] = old.route.choices[k]; });
+    let ending = null; try { const FL = window.FEMC_GAME_FLAGS; ending = FL && FL.endingName ? FL.endingName(f) : null; } catch (e) {}
+    return { run: old.runId || null, n: old.ngp || 0, end, ending, max, romance, extra: !!(f['eqx-end-held'] || f['eqx-end-turning']), asks,
+      strands: ids.filter(k => (links[k].rank || 0) >= 7), deepest: +((old.tartarus && old.tartarus.maxFloor) || 0) };
+  },
+  // core.js recordClear: the clears entry carries the same record (New Game+ and the sign-out book read it).
+  clearExtra(S) { const p = window.FEMC_GAME_CONFIG.prevOf(S); return { end: p.end, max: p.max, romance: p.romance, extra: p.extra, deepest: p.deepest }; },
+  // core.js yearRequest: New Game+'s descent reads last year's record, this year's romances and the burdens (ngplus.js).
+  request(r, kind, req, S) {
+    if (!(S.ngp > 0)) return;
+    const links = S.links || {}, B = S.eqxBurdens || {};
+    r.eqx = { ngp: S.ngp, prev: S.eqxPrev || null, rom: Object.keys(links).filter(k => links[k] && links[k].route === 'romance'), burdens: B.picked ? { items: !!B.items, stalker: !!B.stalker, hour: !!B.hour, hard: !!B.hard } : null };
+    if (kind === 'tartarus' && B.items) { r.items = {}; r.kits = null; }
   }
 };
 // Act VI (Dec 18 2026, art HM31): Dalnim's art follows Haechan's moon look (story flag eqx-s6-moon, set 3/20), read live from the

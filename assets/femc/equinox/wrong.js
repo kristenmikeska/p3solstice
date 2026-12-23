@@ -53,7 +53,9 @@
     if (w.armed && w.armed.d === d) return BYID[w.armed.id] || null;
     try { if (G().storyDay(d)) return null; } catch (e) { return null; }
     const lastId = w.last && w.last.id;
-    const pool = W.list.filter(x => x.id !== lastId && inDate(x, d) && !(x.motion && still()));
+    // `need` (Dec 23 2026): a flag the save must have (New Game+'s wrongs need 'ngplus'); `needFn(S)` a test of its own.
+    const needOk = x => (!x.need || !!(s.flags || {})[x.need]) && (typeof x.needFn !== 'function' || !!x.needFn(s));
+    const pool = W.list.filter(x => x.id !== lastId && inDate(x, d) && !(x.motion && still()) && needOk(x));
     if (!pool.length) return null;
     const tot = pool.reduce((a, x) => a + (x.weight || 1), 0);
     let r = roll(s.runId || 'run', d, 'pick') * tot, pick = pool[0];

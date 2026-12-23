@@ -195,6 +195,7 @@ window.FemcTartarus = (() => {
   // Game+ blocks above it (floor.ngp, 2026-10-31) also need climb.js open(): New Game+ in the story, a finished game in practice.
   function floorOpen(c, f) {
     if (!f || !f.secret) return true;
+    if (f.descent && window.FemcDescent) return window.FemcDescent.floorOpen(c, f); // Equinox New Game+'s descent (equinox/battle/descent.js) gates its own floors
     if (f.ngp && !(window.FemcClimb && window.FemcClimb.open(c))) return false;
     return monadOpen(c) && (!c.HO || f.gameFloor <= (+c.HO.request.maxFloor || 0));
   }

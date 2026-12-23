@@ -460,8 +460,12 @@ window.FemcScene = (() => {
         const lock = o.needs && G.lacking(o.needs);
         // A stat option (hide + needs) that's open: its stat names as a tag before the words.
         const tag = o.hide && o.needs && !lock ? Object.keys(o.needs).map(k => G.D?.stats?.stats?.[G.statId ? G.statId(k) : k]?.name).filter(Boolean).join(' · ') : '';
-        const why = ANS && ANS.tags ? o.why || (o.lived ? `because you lived in ${(ANS.places || {})[o.lived] || o.lived}` : '') : '';
-        b.innerHTML = `${tag ? `<b class="gs-stat-tag">${esc(tag)}</b>` : ''}<span></span>${lock ? `<small>${esc(lock)}</small>` : ''}${why ? `<small class="gs-why gs-why-${esc(o.whyKind || (o.lived ? 'imp' : 'ch'))}">${esc(G.sub(why))}</small>` : ''}`;
+        let why = ANS && ANS.tags ? o.why || (o.lived ? `because you lived in ${(ANS.places || {})[o.lived] || o.lived}` : '') : '';
+        // Equinox New Game+ (Dec 23 2026, "second answers"): a faint mark on the answer she gave the same ask last year (config.js
+        // answers.prevMark; only her own answer, never what came of it).
+        let prevMk = ''; if (ANS && typeof ANS.prevMark === 'function' && !replay) { try { prevMk = ANS.prevMark(o) || ''; } catch (e) { prevMk = ''; } }
+        if (prevMk && !why) why = prevMk;
+        b.innerHTML = `${tag ? `<b class="gs-stat-tag">${esc(tag)}</b>` : ''}<span></span>${lock ? `<small>${esc(lock)}</small>` : ''}${why ? `<small class="gs-why gs-why-${esc(prevMk && why === prevMk ? 'prev' : o.whyKind || (o.lived ? 'imp' : 'ch'))}">${esc(G.sub(why))}</small>` : ''}`;
         b.querySelector('span').textContent = G.sub(o.t);
         if (lock) { b.disabled = true; b.classList.add('locked'); }
         // Nov 14 2026 (Kat: Solar said some choices twice): when the option's own `then` opens with Solar saying the same

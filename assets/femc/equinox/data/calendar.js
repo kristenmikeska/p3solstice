@@ -102,7 +102,10 @@ window.FEMC_GAME_CALENDAR = {
   // The Well (battle side 1; assets/femc/equinox/battle/well.js): the deepest floor open from each date (a block opens when the
   // cap reaches its last floor; going below a block also needs its full moon). The first date opens the Well at night at all.
   floorCaps: [['5/29', 60], ['6/27', 95], ['7/27', 130], ['10/24', 165], ['11/23', 200], ['12/22', 232]],
-  ngpFloorCaps: [],
+  ngpFloorCaps: [], // stays empty: New Game+'s descent (battle descent.js) opens by date itself, so the Sky's caps never leak
+  // New Game+'s deeper descent (Dec 23 2026; EQUINOX-NGPLUS-PLAN.md §9): when each part opens, New Game+ only (descent.js reads
+  // its own copy; this one is for the life sim's lines). Checked against the story days, full moons, trips and the act-six window.
+  ngpDescent: [{ id: 'drowned', from: '12/25' }, { id: 'wronghouse', from: '1/22' }, { id: 'clockworks', from: '2/7' }, { id: 'nadir', from: '2/23' }],
   // Fixed weather: only the first days for now (the story batches add the days their scenes describe).
   weather: { '4/6': 'clear', '4/7': 'clear', '4/8': 'clear',
     // Act II (story-act2.js): the days its scenes describe.

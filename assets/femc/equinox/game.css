@@ -128,6 +128,8 @@ html.eqx-calm .g-phone-ov .g-ph-msg.eqx-glitch, html.eqx-still .g-phone-ov .g-ph
 .gs-choices button small.gs-why-imp { color: #e9dfd0; border-color: #e9dfd0; }
 .gs-choices button small.gs-why-ch { color: #ff5a64; border-color: #a3121f; }
 .gs-choices button small:is(.gs-why-rank, .gs-why-stat) { color: #e8b9ae; border-style: dashed; border-color: #8a5a52; }
+/* New Game+ (Dec 23 2026): last year's answer, faint grey on a dotted line (scene.js prevMark). */
+.gs-choices button small.gs-why-prev { color: #8f8580; border-style: dotted; border-color: #4a3c3a; opacity: .8; }
 .gs-choices button:is(:hover, :focus-visible) small.gs-why { color: #0a0304; border-color: #0a0304; }
 @media (max-width: 600px) { .gs-choices button small.gs-why { font-size: 10.5px; margin-top: 3px; } }
 /* Held light (Dec 19 2026; Act VI, config.js heldLight → core.js background() mood 'held'): the day picture with the sky

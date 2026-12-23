@@ -2057,7 +2057,12 @@ window.FemcGame = (() => {
   const CLEARS_KEY = CFG.clearsKey || 'kg-femc-revamp-clears';
   function recordClear() {
     let list = []; try { list = JSON.parse(lsGet(CLEARS_KEY) || '[]') || []; } catch (e) {}
-    if (!list.some(x => x.run === S.runId)) { list.push({ run: S.runId, ending: endingName(), xmas: S.route.choices.xmas || null, at: Date.now(), ngp: S.ngp || 0 }); lsSet(CLEARS_KEY, JSON.stringify(list)); }
+    // A game's own extras for the entry (Dec 23 2026: Equinox's config.js clearExtra: the ending key, maxed links, romances, the
+    // extra act, the deepest floor; New Game+ reads them back). Merged again if this runs later in the same playthrough.
+    let ex = null; if (typeof CFG.clearExtra === 'function') { try { ex = CFG.clearExtra(S) || null; } catch (e) { ex = null; } }
+    const i = list.findIndex(x => x.run === S.runId);
+    if (i < 0) { list.push(Object.assign({ run: S.runId, ending: endingName(), xmas: S.route.choices.xmas || null, at: Date.now(), ngp: S.ngp || 0 }, ex || {})); lsSet(CLEARS_KEY, JSON.stringify(list)); }
+    else if (ex) { Object.assign(list[i], ex); lsSet(CLEARS_KEY, JSON.stringify(list)); }
     return list;
   }
   // New Game+: a fresh year that keeps Solar's social stats, half her yen, the Compendium and the books she owns. The battle
@@ -3020,7 +3025,7 @@ window.FemcGame = (() => {
   const episDone = () => { const out = new Set(); [S.epilogues, S.year1 && S.year1.epilogues, S.album && S.album.epi].forEach(r => Object.entries(r || {}).forEach(([w, x]) => { if (x && x.done) out.add(w); })); return [...out]; };
   function yearRequest(kind, req) {
     const party = (req.party || S.tartarus.lastParty || ['solar', ...available().filter(x => x !== 'solar').slice(0, 3)]).filter(x => available().includes(x));
-    return {
+    const r = {
       op: req.op || null, ops: req.ops || null, script: req.script || null, segment: req.segment || null,
       title: req.title || null, desc: req.desc || null, notes: req.notes || null, forced: !!req.forced, canRetreat: !req.forced,
       party: party.includes('solar') ? party : ['solar', ...party].slice(0, 4),
@@ -3038,6 +3043,9 @@ window.FemcGame = (() => {
       // Equinox Act VI (Dec 16 2026): the calendar's extension is on (the battle frame's well.js opens the Sky's blocks).
       ext: !!extCal()
     };
+    // A game's own additions (Dec 23 2026: Equinox's config.js request: New Game+'s descent, last year's record, the burdens).
+    if (typeof CFG.request === 'function') { try { CFG.request(r, kind, req, S); } catch (e) {} }
+    return r;
   }
   const readHandoff = () => S.handoff || null;
   function clearHandoff() { S.handoff = null; S.handoffId = null; save(); }

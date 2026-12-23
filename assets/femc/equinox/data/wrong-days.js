@@ -64,6 +64,15 @@ window.FEMC_EQX_WRONG = {
     { id: 'whisper-lights', kind: 'whisper', weight: 1, at: 'street|strip|road|bridge|station|park|beach|outside', from: '10/1',
       lines: ['Every streetlight on the block goes out at once, then comes back on, one at a time, in a line toward her.'] },
     { id: 'whisper-minute', kind: 'whisper', weight: 1, at: 'dorm|lounge|dining|kitchen|boarding house', from: '12/1',
-      lines: ['Every clock in the house is a minute behind the one in the next room, as if the minute were walking from room to room.'] }
+      lines: ['Every clock in the house is a minute behind the one in the next room, as if the minute were walking from room to room.'] },
+    // New Game+ only (Dec 23 2026, EQUINOX-NGPLUS-PLAN.md §5.3, "the game knows you're back"): `need: 'ngplus'` (wrong.js).
+    { id: 'ngp-book', kind: 'whisper', weight: 2, need: 'ngplus', at: 'dorm|lounge|boarding house|oka|hall|entry|genkan',
+      lines: ['The sign-out book by the door is open to a page from last year. Solar\'s own name is on it, struck through in someone else\'s hand. When she looks again, the page is blank.'] },
+    { id: 'ngp-forecast', kind: 'whisper', weight: 2, need: 'ngplus', at: '',
+      lines: ['A radio somewhere gives the weather for tomorrow, and reads out a date from last year. Nobody else seems to hear the date.'] },
+    { id: 'ngp-ending', kind: 'whisper', weight: 1, need: 'ngplus', at: '', from: '6/1',
+      needFn: S => !!(S.eqxPrev && S.eqxPrev.ending),
+      get lines() { let e = ''; try { e = window.FemcGame.S.eqxPrev.ending || ''; } catch (x) {} return [e ? `Behind her, close, someone says \u201c${e}\u201d quietly, the way you'd say a name you'd been keeping. There is nobody there.` : 'Behind her, close, someone says her name the way you would on a second meeting. There is nobody there.']; } },
+    { id: 'ngp-ghost', kind: 'ghost', weight: 2, need: 'ngplus', words: ['Again', 'Back', 'Once more', 'Welcome back'] }
   ]
 };

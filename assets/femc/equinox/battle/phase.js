@@ -474,8 +474,10 @@
   function keyOfSlug(slug) { const PH = W.EQX_PHASE; if (!PH || !slug) return null; return Object.keys(PH.bosses).find(k => PH.bosses[k].p1 === slug) || null; }
   function plan(api) {
     const PH = W.EQX_PHASE, SA = W.FEMC_SHADOW_ART || {}, spec = api.spec, B = api.B;
-    if (!PH || !spec || !spec.op || !spec.boss || spec.reaper) return null;
+    if (!PH || !spec || spec.reaper) return null;
     const k0 = String((spec.group || [])[0] || '').split('@')[0];
+    // New Game+'s descent (descent.js, Dec 23 2026): its guardians are map fights (no op), marked `descentPhase` on their Shadow.
+    if (!(spec.op && spec.boss) && !((D.enemies[k0] || {}).descentPhase)) return null;
     const u = B.foes().find(f => f.kind === k0); if (!u) return null;
     const d = api.foeDef(u) || {}, key = d.eqxPhaseKey || keyOfSlug(d.img); // eqxPhaseKey: Act VI's Sky guardians (well.js)
     if (!key) return null;
