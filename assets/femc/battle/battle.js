@@ -3762,7 +3762,7 @@
     for (let i = 0; i < evs.length; i++) {
       const ev = evs[i];
       if (window.FemcFXRevamp) { // Equinox's revamp (no-op elsewhere): plan a use / Theurgy; a signature's heals, buffs and misses wait for its effect (4 s cap)
-        if (ev.t === 'use' || ev.t === 'theurgy') RVH('plan', { evs, i, api: rvApi() });
+        if (ev.t === 'use' || ev.t === 'theurgy' || ev.t === 'bond') RVH('plan', { evs, i, api: rvApi() });
         else if (ev.t !== 'hit') { const w = RVH('before', { e: ev }); if (w && w.then) await Promise.race([w.catch(() => {}), sleep(4000)]); }
       }
       await playOne(ev, evs[i + 1]);
@@ -3872,6 +3872,7 @@
         }
         if (el && e.amount > 0 && e.aff !== 'drain') { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); if (onEnemy) animateShadow(el, 'hurt', 360); else { const fp = posedFighter(t); if (fp && !e.killed) { animateShadow(fp, 'hurt', 420); mark('fighter-hurt'); } } setTimeout(() => el.classList.remove('hit'), 420); }
         GX('hit', { e, t, src, onEnemy, at: anchor(e.tgt) });
+        if (e.crit || e.aff === 'weak' || e.downed) RVH('beat', { e, t, src, onEnemy, api: rvApi() }); // Equinox (fx-more.js, Dec 23): the crit tear, the cracked mask, the ink pool
         const label = e.keen ? 'CRITICAL ×3.5!' : e.crit ? 'CRITICAL!' : (AFF_WORD[e.aff] || '');
         const lcls = e.crit ? 'crit' : e.aff;
         if (e.warded) { popup(e.tgt, { label: 'WARD', lcls: 'buff' }); mark('warded'); }
@@ -4040,11 +4041,11 @@
       case 'onemore': {
         const u = U(e.src);
         sfx('onemore');
-        if (u.side === 'party') { tip('onemore'); { const om = oneMoreStrip(u); await bigWord('1 MORE!', { band: [u.mid, member(u.mid).faces.idle], strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : ONE_MORE_MS }); } { const hush = !!(curSpec && curSpec.rules && curSpec.rules.mute && u === B.leader()); if (hush) mark('epi-mute'); log(`${u.name}: “${hush ? '…' : member(u.mid).lines.onemore}”`, 'say'); } blogAdd(`${u.name} gets One More!`, 'pf'); mark('onemore'); }
+        if (u.side === 'party') { tip('onemore'); RVH('word', { kind: 'onemore', u, api: rvApi() }); { const om = oneMoreStrip(u); await bigWord('1 MORE!', { band: [u.mid, member(u.mid).faces.idle], strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : ONE_MORE_MS }); } { const hush = !!(curSpec && curSpec.rules && curSpec.rules.mute && u === B.leader()); if (hush) mark('epi-mute'); log(`${u.name}: “${hush ? '…' : member(u.mid).lines.onemore}”`, 'say'); } blogAdd(`${u.name} gets One More!`, 'pf'); mark('onemore'); }
         else { blogAdd(`${u.name} gets One More.`, 'ef'); banner('1 More', { enemy: true, sub: u.name }); await sleep(500); }
         break;
       }
-      case 'alloutReady': { tip('allout'); blogAdd('All foes are Down!', 'sys'); nav('allDown'); sfx('onemore'); const au = U(e.src), om = au && au.side === 'party' ? oneMoreStrip(au) : null; await bigWord('ALL DOWN', { sub: 'They’re wide open', strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : 900 }); break; }
+      case 'alloutReady': { tip('allout'); blogAdd('All foes are Down!', 'sys'); nav('allDown'); sfx('onemore'); const au = U(e.src), om = au && au.side === 'party' ? oneMoreStrip(au) : null; RVH('word', { kind: 'alldown', u: au, api: rvApi() }); await bigWord('ALL DOWN', { sub: 'They’re wide open', strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : 900 }); break; }
       case 'critStrip': { const u = U(e.src); const om = u ? oneMoreStrip(u) : null; if (om) { mark('crit-strip'); sfx('onemore'); await bigWord('CRITICAL!', { strip: om, ms: om.includes(' two"') ? ONE_MORE_MS2 : ONE_MORE_MS }); } break; }
       case 'allout': stat0.allout = true; await allOutSequence(e); break;
       case 'perk': await perkCut(e); break;

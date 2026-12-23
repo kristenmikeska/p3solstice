@@ -793,6 +793,10 @@ window.FemcSigFX = (() => {
     still, marks: Object.keys(MARK), acc: ACC,
     setArt: on => { artOn = !!on; }, get artOn() { return artOn; }, artOf,
     preload: (id, who) => { img(artOf(id, who)); if (who) img('mark-' + who); if (id === 'daybreak') img('mark-eunchae'); }, art: () => Object.keys(imgs).map(n => ({ n, ok: ready(imgs[n]), bad: !!imgs[n].bad })),
-    ailAt: (box, id, rope) => ailFx({ T: [box], data: { ail: id, rope: !!rope } }, 0, null)
+    ailAt: (box, id, rope) => ailFx({ T: [box], data: { ail: id, rope: !!rope } }, 0, null),
+    // Dec 23, for fx-more.js (demo 175): a fighter's mark drawn at (0, 0) of cc, her wind-up and Theurgy opening, the shapes
+    mark: (cc, who, s, u, t) => (MARK[who] || MARK.solar)(cc, s, u, t, ACC[who] || ACC.solar), hasMark: who => !!MARK[who],
+    wind, ult, ailFx: (c, i) => ailFx(c, i, c.P),
+    shapes: { fly, txt, hexPath, star4, crescent, feather, bellShape, lantern, fanShape, parasolTop, coin, shuttle, brackets, aperture, spotlight, magpie, baseball, reticle, wing, noteGlyph, heart, wave, cord, loops, jaw, axe, spear }
   };
 })();

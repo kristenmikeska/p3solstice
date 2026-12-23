@@ -9,6 +9,8 @@
      5. the Equinox Light (bone-white funeral lilies, candles, a cracked halo) for every caster, instead of the Light sheet;
      6. two takes (A / B) per element and tier, picked at random; fx-variety.js registers a third (C, demo 174) for every element.
    Signatures and Theurgies (demo 174): see "Signatures and Theurgies" near the end (signature-fx.js holds their recipes).
+   The rest (Dec 23, demo 175): fx-more.js registers planners (support, Shadow casts, MAX finals, gifts, bonds, duo, Six Strands)
+   and beats (crit / weak / Down, 1 MORE, ALL DOWN): see "Planners and beats" above the api (addPlanner / addBeat).
    Loaded only by femc-battle.html's Equinox line; does nothing unless the parent's FEMC_GAME_CONFIG.id is 'equinox'.
    ?nofxrevamp=1 turns it off.
    battle.js hooks (RVH, no-ops without this file): on('plan', { evs, i, api }) before each 'use' / 'theurgy' event (looks ahead);
@@ -790,6 +792,7 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
   // the building blocks, for the files that add takes or whole recipes (equinox/battle/fx-variety.js, signature-fx.js)
   const KIT = { TAU, rnd, pick, c01, lerp, E, rgba, bell, PAL, GRADES, S, spd, pn, fk, add, emit, wait, burst, radial, drawPart, jag, path, bolt, flame, candle, lily,
     halo, eye, clockFace, cracks, grade, flash, punch, shake, hitstop, sigil, windup, ring, travel, pillar, patch, sweep, impact, each,
+    base: el => RECIPES[el] || RECIPES.almighty, // Dec 23: an element's own recipe, for fx-more.js (Solar's gifts)
     get W() { return W; }, get H() { return H; } };
 
   /* ── The battle.js hooks ── */
@@ -802,6 +805,8 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
     if (api) A = api; // the live settings and battle speed (S(), spd()) read through it
     if (!u || !B || !BT || !u.src) return null;
     if (call(api.rush, false)) return null; // Rush keeps today's effects
+    // Dec 23: fx-more.js's planners first (MAX finals, Solar's gifts, duo / Six Strands / bonds, heals, buffs, ailments, enemy casts)
+    for (const fn of PLANNERS) { const sp = call(() => fn({ u, evs, i, api, B, BT }), null); if (sp) { const pl = planCustom(evs, i, api, sp); if (pl) return pl; } }
     const SG = window.FemcSigFX;
     if (SG && (u.t === 'theurgy' || (u.t === 'use' && !u.charmed && u.summon && SG.has(sigId(u.skill))))) return makeSig(evs, i, api, SG);
     if (u.t !== 'use' || u.charmed || !u.summon || u.skill === 'attack') return null;
@@ -846,6 +851,7 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
   }
   function on(kind, o) {
     if (kind === 'plan') { makePlan(o || {}); return null; }
+    if (kind === 'beat' || kind === 'word') return doBeat(kind, o || {});
     if (!plan) return null;
     if (kind === 'charge') return o && o.e === plan.use ? true : null;
     if (kind === 'hit' || kind === 'before') {
@@ -948,7 +954,106 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
       sheet: () => {}, onHit }) // the element sheet plays at the release (elSheet), not from kit.impact
       .catch(() => {}).then(() => pl.waits.forEach(w => w.done()));
   }
-  const api = { on, cast, attach, detach, resize, register, takes, kit: KIT, log, palettes: PAL, recipes: Object.keys(RECIPES), get count() { return parts.length; } };
+  /* ── Planners and beats from other files (Dec 23 2026, demo 175 more-fx.html: equinox/battle/fx-more.js) ──
+     addPlanner(fn): fn({ u, evs, i, api, B, BT }) → a spec or null, asked before anything else for each use / Theurgy / bond.
+     A spec: { id, run(c, kit), still?, el, tier, P?, who?, srcs?: [unit ids whose hits count, default the user], ally?: true / false
+     (default: no foes → ally), release?: 'el' (the element sheet, battle.js elSheet; default for party casters) / 'sheet' (today's
+     hit effect, fxHitNow; default for Shadows) / 'none', all?: true (a touch lets go of all of that target's planned events, not
+     the next), waitAil?: true (wait on the ailments it lands too), tail?, data?: {...} }. planCustom plans it as makeSig does, from
+     either side: a Shadow's cast starts at its own box and reaches the party's bodies / cards.
+     addBeat(fn): fn(kind, o, kit) for battle.js's beats: 'beat' { e, t, src, onEnemy } after a hit's numbers (crit, weak, Down),
+     'word' { kind: 'onemore' | 'alldown', u } before the big word. Never with Rush or reduced motion. They never hold the turn. */
+  const PLANNERS = [], BEATS = [];
+  const addPlanner = fn => { if (typeof fn === 'function') PLANNERS.push(fn); };
+  const addBeat = fn => { if (typeof fn === 'function') BEATS.push(fn); };
+  function doBeat(kind, o) {
+    const api = o.api; if (!api || !api.BT || !BEATS.length) return null;
+    A = api; if (call(api.rush, false) || call(api.reduced, false)) return null;
+    if (!live() || R.root !== api.BT.root) attach(api.BT.root);
+    resize(); BEATS.forEach(fn => call(() => fn(kind, o, KIT)));
+    return null;
+  }
+  function planCustom(evs, i, api, sp) {
+    const u = evs[i], B = api.B, BT = api.BT, src = B.U(u.src); if (!src || !sp || !sp.run) return null;
+    const mine = src.side, srcs = new Set(sp.srcs || [u.src]);
+    const onField = (id, t) => (t.side === 'enemy' ? BT.enemies.has(id) : BT.cards.has(id));
+    const foes = [], mates = [], evOf = new Map(), ails = new Map(), killed = new Set(), types = new Map();
+    const addFoe = id => { if (!foes.includes(id)) foes.push(id); }, addMate = id => { if (!mates.includes(id)) mates.push(id); };
+    const note = (id, e) => { if (!types.has(id)) types.set(id, []); types.get(id).push(e.t === 'buff' ? { t: 'buff', stat: e.stat, dir: e.dir } : { t: e.t }); };
+    for (let j = i + 1; j < evs.length; j++) {
+      const e = evs[j];
+      if (e.t === 'use' || e.t === 'round' || e.t === 'theurgy' || e.t === 'bond' || e.t === 'allout' || e.t === 'clockFlip') break;
+      const t = e.tgt != null ? B.U(e.tgt) : null; if (!t || !onField(e.tgt, t)) continue;
+      const foe = t.side !== mine;
+      if (e.t === 'hit') {
+        if (!srcs.has(e.src) || e.quiet || e.self || !foe) continue;
+        addFoe(e.tgt); note(e.tgt, e); if (e.killed) killed.add(e.tgt);
+        if (!(e.shield || e.warded || e.aff === 'null' || (e.aff === 'repel' && !e.reflected))) evOf.set(e, { side: 'foe', id: e.tgt });
+      } else if (e.t === 'miss') { if (foe) { addFoe(e.tgt); note(e.tgt, e); evOf.set(e, { side: 'foe', id: e.tgt }); } }
+      else if (e.t === 'ail') { if (srcs.has(e.src) && foe) { ails.set(e.tgt, e.id); addFoe(e.tgt); if (sp.waitAil) evOf.set(e, { side: 'foe', id: e.tgt }); } }
+      else if (PARTY_EV.has(e.t) || e.t === 'ward' || e.t === 'taunt') {
+        if (e.t === 'ailEnd' && !e.cured) continue;
+        note(e.tgt, e);
+        if (!foe) { addMate(e.tgt); evOf.set(e, { side: 'mate', id: e.tgt }); } else { addFoe(e.tgt); evOf.set(e, { side: 'foe', id: e.tgt }); }
+      }
+    }
+    (u.tgts || []).forEach(id => { const t = B.U(id); if (!t || !onField(id, t)) return; if (t.side !== mine) addFoe(id); else addMate(id); });
+    if (!evOf.size) return null;
+    const ally = sp.ally != null ? !!sp.ally : !foes.length;
+    const order = ids => ((u.tgts || []).filter(id => ids.includes(id))).concat(ids.filter(id => !(u.tgts || []).includes(id)));
+    const T = ally ? order(mates.length ? mates : [u.src]) : order(foes);
+    if (!T.length) return null;
+    if (!live() || R.root !== BT.root) attach(BT.root);
+    const waits = new Map(), queue = new Map();
+    evOf.forEach((w, e) => { let done; const p = new Promise(r => { done = r; }); waits.set(e, { p, done, side: w.side, id: w.id }); if (!queue.has(w.id)) queue.set(w.id, []); queue.get(w.id).push(e); });
+    const ailSet = new Set(T.map((id, n) => (ails.has(id) ? n : -1)).filter(n => n >= 0));
+    const hitIdx = !ally ? [...evOf].filter(([e]) => e.t === 'hit').map(([, w]) => T.indexOf(w.id)).filter(n => n >= 0) : null;
+    plan = { use: u, sig: { id: sp.id }, spec: sp, api, waits, queue, T, ally, mine, tier: sp.tier || 1, hitIdx, ailSet, ail: ails.size ? [...ails.values()][0] : null,
+      killed: new Set(T.map((id, n) => (killed.has(id) ? n : -1)).filter(n => n >= 0)), types: T.map(id => types.get(id) || []), started: false, el: sp.el || u.el || 'almighty', go: startCustom };
+    return plan;
+  }
+  function startCustom(pl) {
+    pl.started = true;
+    const api = pl.api, BT = api.BT, u = pl.use, sp = pl.spec, src = api.B.U(u.src), enemy = src.side === 'enemy';
+    const box = id => { const b = api.fxAt(id); return { x: b.x, y: b.y, w: b.w, h: b.h, fy: b.y + b.h * 0.48, id }; };
+    const mateBox = id => { const b = (api.body && call(() => api.body(id), null)) || api.fxAt(id); return { x: b.x, y: b.y, w: b.w, h: b.h, fy: b.fy != null ? b.fy : b.y + b.h * 0.48, id }; };
+    const boxOf = id => { const t = api.B.U(id); return t && t.side === 'enemy' ? box(id) : mateBox(id); };
+    const targets = pl.T.map(boxOf);
+    let from = null, foot = null;
+    if (enemy) { const b = box(u.src); from = { x: b.x, y: b.y - b.h * 0.08, r: Math.max(16, b.w * 0.12) }; foot = { x: b.x, y: b.fy }; }
+    else {
+      const G = window.FemcGothic;
+      from = (G && G.hand && call(() => G.hand(src.mid), null)) || (api.hand && api.hand(src));
+      if (from) foot = { x: from.fx != null ? from.fx : from.x, y: from.fy || from.y };
+      else {
+        const card = BT.cards.get(u.src), RR = BT.root.getBoundingClientRect(), r = card && card.getBoundingClientRect();
+        from = r ? { x: r.left + r.width / 2 - RR.left, y: r.top - RR.top, r: 18 } : { x: W * 0.25, y: H * 0.6, r: 18 };
+        foot = { x: from.x, y: Math.min(H * 0.95, from.y + 40) };
+      }
+    }
+    // the caster's side (index 0 = the caster): the party's living members with a card, or the Shadows on the field
+    const side = enemy ? [u.src].concat(api.B.foes().filter(f => f.id !== u.src && !f.dead && BT.enemies.has(f.id)).map(f => f.id)).filter(id => BT.enemies.has(id))
+      : [u.src].concat(api.B.party().filter(p => p.id !== u.src && !p.dead && BT.cards.has(p.id)).map(p => p.id)).filter(id => BT.cards.has(id));
+    const sideBoxes = side.map(boxOf);
+    const rel = sp.release || (enemy ? 'sheet' : 'el');
+    const release = (id, all) => {
+      const q = pl.queue.get(id); if (!q) return;
+      while (q.length) {
+        const e = q.shift(), w = pl.waits.get(e); if (!w) continue;
+        if (e.t === 'hit') { try { if (rel === 'el') api.elSheet(e); else if (rel === 'sheet') api.sheet(e); } catch (x) {} }
+        w.done();
+        if (!all) break;
+      }
+    };
+    const onHit = i => { const id = pl.T[i]; if (id != null) release(id, pl.ally || !!sp.all); };
+    const data = Object.assign({ party: sideBoxes, ids: side, hits: pl.hitIdx, ail: pl.ail, ailSet: pl.ailSet, killed: pl.killed, types: pl.types, afterCut: u.t === 'theurgy' || u.t === 'bond',
+      enemy, boss: !!(enemy && src.boss), mid: src.mid, sk: ((window.FEMC_BATTLE_DATA || {}).skills || {})[u.skill] || null, use: u,
+      boxOf: id => call(() => boxOf(id), null), onParty: i => { const id = side[i]; if (id != null) release(id, true); } }, sp.data || {});
+    cast({ el: pl.el, tier: pl.tier, recipe: sp.run, still: sp.still, sigId: sp.id, data, P: sp.P, from, foot, targets, by: enemy ? undefined : src.mid,
+      skill: u.skill || u.t, sheet: () => {}, onHit, tail: sp.tail })
+      .catch(() => {}).then(() => pl.waits.forEach(w => w.done()));
+  }
+  const api = { on, cast, attach, detach, resize, register, takes, addPlanner, addBeat, kit: KIT, log, palettes: PAL, recipes: Object.keys(RECIPES), get count() { return parts.length; } };
   window.__eqxFxRevamp = { state: () => ({ attached: live(), plan: plan && { skill: plan.use.skill || plan.use.t, el: plan.el, tier: plan.tier, n: plan.hits ? plan.hits.length : plan.waits.size, sig: plan.sig ? plan.sig.id : null, started: plan.started }, items: items.length, parts: parts.length, frozen, log: log.slice(-8) }) };
   return api;
 })();
