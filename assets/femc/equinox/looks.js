@@ -5,7 +5,7 @@
      Equinox list, after revamp/index.js, before battle-art.js / gothic.js / encounter.js, which read the merged art at load).
      A no-op unless FEMC_GAME_CONFIG.id === 'equinox' (the frame reads its parent's).
    - Catalog: LOOKS (Showcase looks, one per wish month; `keep` = the wish's keepsakes, collectibles for now) and EARNED (looks
-     from play, never from a wish; none drawn yet: each entry is `{ id, slug, name, line, how, earn: { flag | guardian | trials } }`, granted by earnCheck() when the Wardrobe opens). A look counts only once tools/equinox-looks.py has cut
+     from play, never from a wish; none drawn yet: each entry is `{ id, slug, name, line, how, keep, earn: { flag | event | guardian | trials } }`; its keepsakes are granted with it, granted by earnCheck() when the Wardrobe opens). A look counts only once tools/equinox-looks.py has cut
      its art (EQX_LOOKS_ART.looks[slug]).
    - Save (the shared Wardrobe save, so New Game+ keeps owned looks): S.gacha.cos.own holds the eqx-look-… / eqx-kp-… ids,
      S.gacha.cos.on['eqx-look:solar'] the worn look; the Wish's own state is S.gacha.cos.eqxw (wardrobe.js; `red` = the Red
@@ -48,10 +48,50 @@
       line: 'Porcelain black and white, red bows and a tiny top hat with a clock in its band. Sit still. Someone is rearranging the furniture.',
       keep: [['wind-key', 'Wind-Up Key', 'Brass, and warm, as if somebody was just holding it.'],
         ['glass-eye', 'Glass Eye', 'Brown, like hers. It follows you round the room.'],
-        ['house-key', 'Key to the House', 'For a front door that is only painted on.']] }
+        ['house-key', 'Key to the House', 'For a front door that is only painted on.']] },
+    // Dec 23: the seven skin-demo looks Kat approved (demo 176; EQUINOX-WARDROBE-PLAN.md section 12, art list section 111).
+    // Declared now, shown only once their art is cut (all() below), so a month with no art yet keeps the last wish open.
+    { id: 'eqx-look-weeping-season', slug: 'weeping-season', name: 'The Weeping Season', month: 6, ghost: 'Rain', kind: 'Showcase',
+      line: 'See-through black over lace, a clear umbrella with one red rib. It has rained for nine days. It rains under the umbrella too.',
+      keep: [['red-rib', 'Red Rib', 'From the clear umbrella. Somebody has been carrying the rest of it.'],
+        ['teru-teru', 'Teru Teru B\u014dzu', 'A paper charm to ask for sun. Its face has been drawn crying.'],
+        ['raindrop', 'Glass Raindrop', 'A drop that never dried. It runs uphill on a flat table.']] },
+    { id: 'eqx-look-low-tide', slug: 'low-tide', name: 'Low Tide', month: 7, ghost: 'Tide', kind: 'Showcase',
+      line: 'A black swim dress under long bone lace and a hat the size of a parasol: a widow on holiday. The sea went out and has not come back.',
+      keep: [['white-shell', 'White Shell', 'Hold it to your ear. No sea, just somebody breathing.'],
+        ['heart-shades', 'Heart Sunglasses', 'Black, heart-shaped. Through them the sea is red.'],
+        ['ankle-ribbon', 'Ankle Ribbon', 'Red, tied at the ankle. The knot is wet every morning.']] },
+    { id: 'eqx-look-other-shore', slug: 'other-shore', name: 'The Other Shore', month: 8, ghost: 'Shore', kind: 'Showcase',
+      line: 'A black yukata and red spider lilies, the flower that grows where people say goodbye. The lanterns are lit for someone coming home.',
+      keep: [['spider-lily', 'Spider Lily', 'It grows where people say goodbye. Nobody planted this one.'],
+        ['paper-fan', 'Paper Fan', 'One red lily painted on black. One side of it is always cold.'],
+        ['lantern', 'Floating Lantern', 'Her name is on it, in her own hand. She does not remember writing it.']] },
+    { id: 'eqx-look-red-corner', slug: 'red-corner', name: 'The Red Corner', month: 10, ghost: 'Bell', kind: 'Showcase',
+      line: 'Red hand wraps, a satin ring jacket and lace at the hem. She trains pretty and hits hard. The bell rings on its own.',
+      keep: [['hand-wraps', 'Red Hand Wraps', 'Wound and ready. The red comes off on everything.'],
+        ['ring-bell', 'Ring Bell', 'Brass, from a ring nobody can find. It rings for rounds no one is fighting.'],
+        ['plaster', 'Plaster', 'For the cheek. It is never where she was hurt.']] },
+    { id: 'eqx-look-dead-of-winter', slug: 'dead-of-winter', name: 'Dead of Winter', month: 1, ghost: 'Winter', kind: 'Showcase',
+      line: 'A bone-white doll coat, a black fur hood and a red bow at the throat. The one bright thing in a white street, and the footprints behind her stop.',
+      keep: [['odd-mitten', 'Odd Mitten', 'Black velvet, on a red cord. The other one was never found.'],
+        ['snow-globe', 'Snow Globe', 'A tiny dorm in the snow. Shake it and a light comes on in her window.'],
+        ['red-ribbon', 'Red Ribbon', 'From her collar. It stays warm, even outside.']] },
+    { id: 'eqx-look-devils-food', slug: 'devils-food', name: 'Devil\u2019s Food', month: 2, ghost: 'Sugar', kind: 'Showcase',
+      line: 'A black ruffled apron, a heart pocket and a wooden spoon. Sweet, and slightly worrying about what is in the bowl.',
+      keep: [['wooden-spoon', 'Wooden Spoon', 'Stained dark red to the handle. Chocolate. Probably.'],
+        ['recipe-card', 'Recipe Card', 'Devil\u2019s food cake, for one. The last line says to serve it at midnight.'],
+        ['heart-tin', 'Heart Tin', 'A tin heart for cutting biscuits. Everything it cuts comes out warm.']] }
   ];
   // Earned looks (plan idea 4): from play, never from a wish. None drawn yet; an entry here does nothing until its art is cut.
-  const EARNED = [];
+  const EARNED = [
+    // Dec 23 (plan section 12): the graduation look, earned on 3/4 (story event eqx-graduation); its keepsakes come with it.
+    { id: 'eqx-look-second-button', slug: 'second-button', name: 'The Second Button', ghost: 'Farewell', kind: 'Earned',
+      line: 'Her uniform one last time, a red-and-white corsage, and somebody\u2019s second button on a ribbon at her throat.',
+      how: 'Earned at graduation, March 4. Never wished for.', earn: { event: 'eqx-graduation' },
+      keep: [['second-button', 'The Second Button', 'Brass, from a boy\u2019s uniform: the one closest to the heart.'],
+        ['corsage', 'Graduation Corsage', 'A red rose and a white lily. Pressed, it keeps its colour.'],
+        ['diploma', 'Diploma Tube', 'Black, tied with red cord. The certificate inside has her name on it, and a date nobody has reached yet.']] }
+  ];
   LOOKS.concat(EARNED).forEach(L => { L.keep = (L.keep || []).map(k => ({ id: `eqx-kp-${L.slug}-${k[0]}`, name: k[1], line: k[2], look: L.id })); });
   const art = slug => (LA.looks || {})[slug] || null;
   const all = () => LOOKS.concat(EARNED).filter(L => art(L.slug));
@@ -97,8 +137,9 @@
       if (!art(L.slug) || owns(L.id)) return;
       const e = L.earn || {}, flags = S.flags || {}, tt = (S.battleSave || {}).tt || {};
       const ok = (e.flag && flags[e.flag]) || (e.guardian && (tt.guardians || []).includes(e.guardian)) ||
+        (e.event && (S.events || []).includes(e.event)) ||
         (e.trials && Object.keys(((S.gacha || {}).trials || {}).best || {}).length > 0);
-      if (ok && grant(L.id)) got.push(L);
+      if (ok && grant(L.id)) { got.push(L); (L.keep || []).forEach(k => grant(k.id)); }   // an earned look's keepsakes come with it
     });
     if (got.length && g.save) g.save();
     return got;

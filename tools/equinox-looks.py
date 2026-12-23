@@ -43,7 +43,9 @@ mart = _load('equinox_menu_art', 'tools/equinox-menu-art.py')
 hdp = _load('femc_hd_poses', 'tools/femc-hd-poses.py')
 ew = bui.ew
 
-LOOKS = ['funeral-lilies', 'dolls-house']
+LOOKS = ['funeral-lilies', 'dolls-house',
+         # Dec 23 (EQUINOX-WARDROBE-PLAN.md section 12, art list section 111): skipped until Kat's battle master is saved
+         'other-shore', 'dead-of-winter', 'weeping-season', 'devils-food', 'red-corner', 'low-tide', 'second-button']
 RV = ROOT / 'assets/femc/equinox/battle/art/revamp'
 ART = ROOT / 'assets/femc/equinox/art'
 PORT = ROOT / 'assets/femc/portraits'
@@ -235,6 +237,8 @@ def main():
             if slug in idx['looks']: print(slug); idx['looks'][slug]['red'] = red(slug, idx['looks'][slug])
         return write(idx)
     for slug in slugs:
+        if not ew.src_one(f'eq-look-{slug}-battle-master.png'):
+            print(slug, '(no art yet, skipped)'); continue
         print(slug)
         L = idx['looks'].get(slug, {})
         L['key'] = f'solar-{slug}'
