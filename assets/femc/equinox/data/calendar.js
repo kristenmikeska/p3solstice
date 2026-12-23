@@ -41,7 +41,10 @@ window.FEMC_GAME_CALENDAR = {
     '4/29': 'Showa Day', '5/3': 'Constitution Day', '5/4': 'Greenery Day', '5/5': "Children's Day",
     '7/19': 'Marine Day', '9/20': 'Respect for the Aged Day', '9/23': 'Autumnal Equinox Day',
     '10/11': 'Sports Day', '11/3': 'Culture Day', '11/23': 'Labor Thanksgiving Day', '12/23': "The Emperor's Birthday",
-    '1/1': "New Year's Day", '1/10': 'Coming of Age Day', '2/11': 'National Foundation Day'
+    '1/1': "New Year's Day", '1/10': 'Coming of Age Day', '2/11': 'National Foundation Day',
+    // Not a national holiday: Gekkoukan is a test venue, so school is shut on Sat 1/15 for the entrance tests (Dec 23 2026; the
+    // ski weekend's hook, data/trips/ski.js). Listed here so the day is off (no school slots) even when the trip is turned down.
+    '1/15': 'Entrance Tests'
   },
   breaks: [
     { id: 'summer', from: '7/21', to: '8/31', name: 'Summer Break' },
