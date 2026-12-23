@@ -7,17 +7,19 @@
      3. all-foe skills play once across the whole row, then hit each Shadow in a stagger (the stage dims for the wind-up);
      4. impact layers: hitstop, a brief colour grade of the stage, a lingering floor afterglow, a short camera punch;
      5. the Equinox Light (bone-white funeral lilies, candles, a cracked halo) for every caster, instead of the Light sheet;
-     6. two takes (A / B) per element and tier, picked at random.
+     6. two takes (A / B) per element and tier, picked at random; fx-variety.js registers a third (C, demo 174) for every element.
+   Signatures and Theurgies (demo 174): see "Signatures and Theurgies" near the end (signature-fx.js holds their recipes).
    Loaded only by femc-battle.html's Equinox line; does nothing unless the parent's FEMC_GAME_CONFIG.id is 'equinox'.
    ?nofxrevamp=1 turns it off.
-   battle.js hooks (RVH, no-ops without this file): on('plan', { evs, i, api }) before each 'use' event (looks ahead at its hits);
+   battle.js hooks (RVH, no-ops without this file): on('plan', { evs, i, api }) before each 'use' / 'theurgy' event (looks ahead);
+   on('before', { e }) before any other event but a hit (a signature's heals, buffs, misses wait on it, capped at 4 s);
    on('charge', { e }) true = skip castCharge's FX.charge (the sigil replaces it); on('hit', { e }) = a Promise that resolves at
    that target's impact (battle.js awaits it, capped at 4 s), or null for today's effect.
    What it takes: a party member's plain 'dmg' skill (not Attack, Theurgy, bond moves, insta, signature fx, boss-form sheets,
    ropes, kunai) whose hits all land on Shadows, one hit each, none null / repel / drain / warded / shielded. Anything else, enemy
    casts, heals, buffs and ailments keep today's effects. Crits, weakness hits and Down keep battle.js's own beats after the hit.
-   Settings: battle speed scales every beat; Rush or reduced motion = today's effects (no revamp); Reduce flashes = flashes x0.2,
-   softer grade, no white cores; Performance = 35% particles, no CSS filter grade (overlay only), no shake, no floor embers;
+   Settings: battle speed scales every beat; Rush or reduced motion = today's effects (no revamp); Reduce flashes = no full-screen
+   flash, softer grade, no white cores, skill sheets at 80%; Performance = 35% particles, no CSS filter grade (overlay only), no shake, no floor embers;
    screen shake off = no shake (the camera punch is a zoom and stays); Outfit effects off = no sigil at the hand (as castCharge).
    Its layers live in the battle root and go with it: a floor canvas under the Shadows (z 4), a grade overlay over the stage (z 8),
    the top canvas over fx.js's (z 35) and a flash (z 37). Debug: window.__eqxFxRevamp.state(). */
@@ -309,8 +311,8 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
     if (R.grade.animate) { R.grade.style.background = g.o; R.grade.style.mixBlendMode = g.b; R.grade.animate([{ opacity: 0 }, { opacity: k, offset: 0.15 }, { opacity: k * 0.8, offset: 0.55 }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }); }
   }
   function flash(col, a = 0.6, dur = 0.22) {
-    if (!R || !R.flash.animate) return;
-    a *= fk(); if (a < 0.02) return;
+    if (!R || !R.flash.animate || S().calm) return; // Reduce flashes: no full-screen flash at all
+    if (a < 0.02) return;
     R.flash.style.background = col;
     R.flash.animate([{ opacity: a }, { opacity: 0 }], { duration: dur * 1000 / spd(), easing: 'ease-out' });
   }
@@ -761,21 +763,34 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
   async function cast(o) {
     if (!live()) return null;
     resize();
-    const T = o.targets || [], P = PAL[o.el] || PAL.almighty;
-    const v = o.variant === 'A' || o.variant === 'B' ? o.variant : (Math.random() < 0.5 ? 'A' : 'B');
-    log.push({ el: o.el, tier: o.tier, v, n: T.length, skill: o.skill, mode: S().perf ? 'perf' : 'full' }); if (log.length > 30) log.shift();
+    const st = S(), T = o.targets || [], P = o.P || PAL[o.el] || PAL.almighty, avail = takes(o.el);
+    const v = o.recipe ? 'sig' : avail.includes(o.variant) ? o.variant : pick(avail); // A / B, or C once fx-variety.js has registered it
+    log.push({ el: o.el, tier: o.tier, v, n: T.length, skill: o.skill, sig: o.sigId || null, mode: st.reduced ? 'reduced' : st.perf ? 'perf' : 'full' }); if (log.length > 30) log.shift();
     const onHit = o.onHit || (() => {}), onPose = o.onPose || (() => {});
+    if (st.reduced) { // only a signature reaches here under reduced motion: its gentle still (the mark and the sheets' peak frame fade in)
+      if (o.still) await o.still({ T, P, from: o.from, onHit, by: o.by, data: o.data || null }, KIT);
+      else { T.forEach((t, i) => { add({ dur: 0.35, draw(c, u) { radial(c, t.x, t.y, Math.max(46, t.w * 0.6), P.mid, 0.7 * (1 - u)); } }); onHit(i, false); }); await wait(0.4); }
+      return v;
+    }
     const xs = T.map(t => t.x), fy = T.reduce((s, t) => s + t.fy, 0) / Math.max(1, T.length), top = Math.min(...T.map(t => t.y - t.h / 2));
     const c = {
       el: o.el, tier: o.tier, v, P, T, by: o.by, onHit, onPose, from: o.from, foot: o.foot || { x: o.from.x, y: fy }, sheet: o.sheet,
       sheetKind: SHEET[o.el], sheetOpts: o.el === 'buff' ? { dir: 1, stat: 'atk' } : null,
       row: { x0: Math.min(...xs) - 90, x1: Math.max(...xs) + 90, fy, top },
-      mid: { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: T.reduce((s, t) => s + t.y, 0) / Math.max(1, T.length) }
+      mid: { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: T.reduce((s, t) => s + t.y, 0) / Math.max(1, T.length) },
+      data: o.data || null
     };
-    await (RECIPES[o.el] || RECIPES.almighty)(c);
-    await wait(0.45);
+    if (o.recipe) await o.recipe(c, KIT);
+    else if (EXTRA[o.el] && EXTRA[o.el][v]) await EXTRA[o.el][v](c, KIT);
+    else await (RECIPES[o.el] || RECIPES.almighty)(c);
+    await wait(o.tail != null ? o.tail : 0.45);
     return v;
   }
+
+  // the building blocks, for the files that add takes or whole recipes (equinox/battle/fx-variety.js, signature-fx.js)
+  const KIT = { TAU, rnd, pick, c01, lerp, E, rgba, bell, PAL, GRADES, S, spd, pn, fk, add, emit, wait, burst, radial, drawPart, jag, path, bolt, flame, candle, lily,
+    halo, eye, clockFace, cracks, grade, flash, punch, shake, hitstop, sigil, windup, ring, travel, pillar, patch, sweep, impact, each,
+    get W() { return W; }, get H() { return H; } };
 
   /* ── The battle.js hooks ── */
   const DMG = new Set(['fire', 'ice', 'elec', 'wind', 'light', 'dark', 'almighty', 'slash', 'strike', 'pierce']);
@@ -784,8 +799,13 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
   function makePlan({ evs, i, api }) {
     settleAll(); plan = null;
     const u = evs[i], B = api && api.B, BT = api && api.BT;
-    if (!u || !B || !BT || !u.src || u.charmed || !u.summon || u.skill === 'attack') return null;
-    if (call(api.rush, false) || call(api.reduced, false)) return null; // Rush and reduced motion keep today's effects
+    if (api) A = api; // the live settings and battle speed (S(), spd()) read through it
+    if (!u || !B || !BT || !u.src) return null;
+    if (call(api.rush, false)) return null; // Rush keeps today's effects
+    const SG = window.FemcSigFX;
+    if (SG && (u.t === 'theurgy' || (u.t === 'use' && !u.charmed && u.summon && SG.has(sigId(u.skill))))) return makeSig(evs, i, api, SG);
+    if (u.t !== 'use' || u.charmed || !u.summon || u.skill === 'attack') return null;
+    if (call(api.reduced, false)) return null; // reduced motion keeps today's effects for shared skills
     const src = B.U(u.src), sg = ((window.FEMC_BATTLE_DATA || {}).skills || {})[u.skill];
     if (!src || src.side !== 'party' || !sg || sg.type !== 'dmg' || !DMG.has(u.el)) return null;
     const hits = [], seen = new Set();
@@ -803,7 +823,7 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
     const tier = sg.target === 'all' ? 3 : (sg.power || 0) >= 70 ? 2 : 1;
     const waits = new Map();
     hits.forEach(h => { let done; const p = new Promise(r => { done = r; }); waits.set(h, { p, done }); });
-    plan = { use: u, hits, api, waits, tier, started: false, el: u.el };
+    plan = { use: u, hits, api, waits, tier, started: false, el: u.el, go: start };
     return plan;
   }
   function start(pl) {
@@ -828,15 +848,107 @@ window.FemcFXRevamp = window.FemcFXRevamp || (() => {
     if (kind === 'plan') { makePlan(o || {}); return null; }
     if (!plan) return null;
     if (kind === 'charge') return o && o.e === plan.use ? true : null;
-    if (kind === 'hit') {
+    if (kind === 'hit' || kind === 'before') {
       const w = o && plan.waits.get(o.e); if (!w) return null;
-      if (!plan.started) { if (!live()) { settleAll(); plan = null; return null; } start(plan); }
+      if (!plan.started) { if (!live()) { settleAll(); plan = null; return null; } plan.go(plan); }
       return w.p;
     }
     return null;
   }
 
-  const api = { on, cast, attach, detach, resize, log, palettes: PAL, recipes: Object.keys(RECIPES), get count() { return parts.length; } };
-  window.__eqxFxRevamp = { state: () => ({ attached: live(), plan: plan && { skill: plan.use.skill, el: plan.el, tier: plan.tier, n: plan.hits.length, started: plan.started }, items: items.length, parts: parts.length, frozen, log: log.slice(-8) }) };
+  /* ── Signatures and Theurgies (Dec 22 2026, demo 174 signature-fx.html, Kat: "Signature effects look good") ──
+     equinox/battle/signature-fx.js (window.FemcSigFX) holds the recipes; this plans them against battle.js's events.
+     A party member's 'use' of a signature skill (FemcSigFX.has, aliases below) or a 'theurgy' event (not Six Strands) plans every
+     event up to the next use / round / Theurgy / bond / All-Out: her hits (each its own wait, multi-hits queued per Shadow), misses
+     on Shadows, and the heals, buffs, cures, revives and Orgia on either side (battle.js asks 'before' each of those; 'hit' for
+     hits). The recipe runs once the first planned event is reached (after the summon cut / the Theurgy cut-in, both untouched);
+     each impact on a target lets go of that target's next planned event and plays the element's sheet for a hit (battle.js
+     elSheet: Kat's red sheet, by / heavy / crit / outfit extras; never the old fx.js signature effect, which this replaces);
+     each touch on a party member (impact, onParty) lets go of all of hers. Whatever happens, the cast's end lets go of the rest,
+     and battle.js caps every wait at 4 s, so a turn is never held. Mechanics are battle.js's: popups, ailments, heals and buffs
+     play as today, only later, when the effect reaches them. Rush = today's effects; reduced motion = the signature's still. */
+  const SIG_ALIAS = { golden_tether: 'golden_rope', heavens_rope: 'golden_rope', morning_glory: 'daybreak', high_noon: 'daybreak' };
+  const sigId = id => SIG_ALIAS[id] || id;
+  const PARTY_EV = new Set(['heal', 'buff', 'revive', 'ailEnd', 'orgia']);
+  function makeSig(evs, i, api, SG) {
+    const u = evs[i], B = api.B, BT = api.BT, th = u.t === 'theurgy', src = B.U(u.src);
+    if (!src || src.side !== 'party' || (th && (u.six || u.duo))) return null;
+    const sig = th ? SG.theurgy(src.mid) : SG.get(sigId(u.skill)); if (!sig) return null;
+    const sg = th ? null : ((window.FEMC_BATTLE_DATA || {}).skills || {})[u.skill] || {};
+    const foes = [], mates = [], evOf = new Map(); // evOf: event → { side: 'foe' | 'mate', id }
+    const addFoe = id => { if (!foes.includes(id)) foes.push(id); }, addMate = id => { if (!mates.includes(id)) mates.push(id); };
+    const ails = new Map(); // foe id → ailment id that landed
+    for (let j = i + 1; j < evs.length; j++) {
+      const e = evs[j];
+      if (e.t === 'use' || e.t === 'round' || e.t === 'theurgy' || e.t === 'bond' || e.t === 'allout' || e.t === 'clockFlip') break;
+      const t = e.tgt != null ? B.U(e.tgt) : null; if (!t) continue;
+      if (e.t === 'hit') {
+        if (e.src !== u.src || e.quiet || e.self) continue;
+        if (t.side !== 'enemy' || !BT.enemies.has(e.tgt)) continue;
+        addFoe(e.tgt); // shielded / warded / null / repelled hits keep battle.js's own beat (no wait), the effect still goes there
+        if (!(e.shield || e.warded || e.aff === 'null' || (e.aff === 'repel' && !e.reflected))) evOf.set(e, { side: 'foe', id: e.tgt });
+      } else if (e.t === 'miss') { if (t.side === 'enemy' && BT.enemies.has(e.tgt)) { addFoe(e.tgt); evOf.set(e, { side: 'foe', id: e.tgt }); } }
+      else if (e.t === 'ail') { if (e.src === u.src && t.side === 'enemy') ails.set(e.tgt, e.id); }
+      else if (PARTY_EV.has(e.t) && !(e.t === 'ailEnd' && !e.cured)) {
+        if (t.side === 'party' && BT.cards.has(e.tgt)) { addMate(e.tgt); evOf.set(e, { side: 'mate', id: e.tgt }); }
+        else if (t.side === 'enemy' && BT.enemies.has(e.tgt)) { addFoe(e.tgt); evOf.set(e, { side: 'foe', id: e.tgt }); } // debuffs
+      }
+    }
+    // the skill's own targets first, in their order, so a row reads left to right as the engine chose it
+    (u.tgts || []).forEach(id => { const t = B.U(id); if (t && t.side === 'enemy' && BT.enemies.has(id)) addFoe(id); else if (t && t.side === 'party' && BT.cards.has(id)) addMate(id); });
+    if (!evOf.size) return null;
+    const ally = !foes.length || (sg && sg.type && !['dmg', 'debuff', 'orgia'].includes(sg.type) && !th);
+    const order = ids => ((u.tgts || []).filter(id => ids.includes(id))).concat(ids.filter(id => !(u.tgts || []).includes(id)));
+    const T = ally ? order(mates.length ? mates : [u.src]) : order(foes);
+    if (!T.length) return null;
+    if (!live() || R.root !== BT.root) attach(BT.root);
+    const waits = new Map(), queue = new Map(); // queue: target id → its planned events, in order
+    evOf.forEach((w, e) => { let done; const p = new Promise(r => { done = r; }); waits.set(e, { p, done, side: w.side, id: w.id }); if (!queue.has(w.id)) queue.set(w.id, []); queue.get(w.id).push(e); });
+    const tier = th ? 3 : sg.target === 'all' ? 3 : (sg.power || 0) >= 70 ? 2 : 1;
+    const hitIdx = !ally && sg && sg.target === 'rand' ? [...evOf].filter(([e, w]) => e.t === 'hit').map(([, w]) => T.indexOf(w.id)).filter(n => n >= 0) : null;
+    const ailSet = new Set(T.map((id, n) => (ails.has(id) ? n : -1)).filter(n => n >= 0));
+    const ail = ails.size ? [...ails.values()][0] : null;
+    SG.preload && SG.preload(th ? 'th-' + src.mid : sigId(u.skill), sig.who || src.mid);
+    plan = { use: u, sig, th, api, waits, queue, T, ally, tier, hitIdx, ail, ailSet, rope: !!(sg && sg.ail && sg.ail.rope) || sigId(u.skill) === 'golden_rope', started: false, el: sig.el || u.el || 'almighty', go: startSig };
+    return plan;
+  }
+  function startSig(pl) {
+    pl.started = true;
+    const api = pl.api, BT = api.BT, u = pl.use, src = api.B.U(u.src), SG = window.FemcSigFX;
+    const box = id => { const b = api.fxAt(id); return { x: b.x, y: b.y, w: b.w, h: b.h, fy: b.y + b.h * 0.48, id }; };
+    const mateBox = id => { const b = (api.body && call(() => api.body(id), null)) || api.fxAt(id); return { x: b.x, y: b.y, w: b.w, h: b.h, fy: b.fy != null ? b.fy : b.y + b.h * 0.48, id }; };
+    const targets = pl.T.map(pl.ally ? mateBox : box);
+    const G = window.FemcGothic;
+    let from = (G && G.hand && src && call(() => G.hand(src.mid), null)) || (api.hand && api.hand(src)), foot = null;
+    if (from) foot = { x: from.fx != null ? from.fx : from.x, y: from.fy || from.y };
+    else {
+      const card = BT.cards.get(u.src), RR = BT.root.getBoundingClientRect(), r = card && card.getBoundingClientRect();
+      from = r ? { x: r.left + r.width / 2 - RR.left, y: r.top - RR.top, r: 18 } : { x: W * 0.25, y: H * 0.6, r: 18 };
+      foot = { x: from.x, y: Math.min(H * 0.95, from.y + 40) };
+    }
+    // party boxes for the recipes (index 0 = the caster), the living members with a card
+    const mates = [u.src].concat(api.B.party().filter(p => p.id !== u.src && !p.dead && BT.cards.has(p.id)).map(p => p.id)).filter(id => BT.cards.has(id));
+    const partyBoxes = mates.map(mateBox);
+    // let go of a target's next planned event (a hit plays its element sheet), or all of a party member's
+    const release = (id, all) => {
+      const q = pl.queue.get(id); if (!q) return;
+      while (q.length) {
+        const e = q.shift(), w = pl.waits.get(e); if (!w) continue;
+        if (e.t === 'hit') { try { api.elSheet(e); } catch (x) {} }
+        w.done();
+        if (!all) break;
+      }
+    };
+    const onHit = i => { const id = pl.T[i]; if (id != null) release(id, pl.ally); };
+    const data = { party: partyBoxes, hits: pl.hitIdx, ail: pl.ail, ailSet: pl.ailSet, rope: pl.rope, afterCut: pl.th,
+      onParty: i => { const id = mates[i]; if (id != null) release(id, true); } };
+    const who = pl.th ? src.mid : (pl.sig.who || src.mid);
+    cast({ el: pl.el, tier: pl.tier, recipe: pl.sig.run, still: SG && SG.still(who, pl.th ? 'th-' + src.mid : pl.sig.id), sigId: pl.th ? 'th-' + src.mid : pl.sig.id, data,
+      P: SG && SG.acc && (SG.acc[who] || SG.acc.solar), from, foot, targets, by: src && src.mid, skill: u.skill || 'theurgy',
+      sheet: () => {}, onHit }) // the element sheet plays at the release (elSheet), not from kit.impact
+      .catch(() => {}).then(() => pl.waits.forEach(w => w.done()));
+  }
+  const api = { on, cast, attach, detach, resize, register, takes, kit: KIT, log, palettes: PAL, recipes: Object.keys(RECIPES), get count() { return parts.length; } };
+  window.__eqxFxRevamp = { state: () => ({ attached: live(), plan: plan && { skill: plan.use.skill || plan.use.t, el: plan.el, tier: plan.tier, n: plan.hits ? plan.hits.length : plan.waits.size, sig: plan.sig ? plan.sig.id : null, started: plan.started }, items: items.length, parts: parts.length, frozen, log: log.slice(-8) }) };
   return api;
 })();

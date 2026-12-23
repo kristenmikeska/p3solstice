@@ -2844,7 +2844,12 @@
   function rvApi() {
     const hand = u => { const fp = posedFighter(u), at = fp && handAt(fp, u.mid, false); if (!at) return null; const R = BT.root.getBoundingClientRect(); at.fy = fp.querySelector('img.posed').getBoundingClientRect().bottom - R.top; return at; };
     const plain = e => { const sg = D.skills[e.skill]; return !!(sg && sg.type === 'dmg' && e.skill !== 'attack' && !e.insta && !e.theurgy && !e.keen && !(sg.fx && SIG_FX.has(sg.fx)) && !sg.eqxFx && !String(e.skill).startsWith('bond_') && !['golden_rope', 'golden_tether', 'heavens_rope', 'kunai_flick'].includes(e.skill)); };
-    return Object.assign(gxApi(), { sheet: e => fxHitNow(e), extra: e => fxHitExtra(e, 0), fxAt, hand, plain, skinFx: () => ST().skinFx !== false });
+    // a signature's hit (demo 174): the element's own sheet (Kat's, with by / heavy / crit), never the old fx.js signature effect; Light = extras only
+    const elSheet = e => { const sk0 = D.skills[e.skill], src = B.U(e.src), el = e.el, o = { crit: e.crit && !GX('nofx', { kind: 'crit' }), heavy: !!(e.theurgy || (sk0 && sk0.type === 'dmg' && (sk0.target === 'all' || /dyne$/.test(e.skill)))), by: (src && src.side === 'party' && src.mid) || undefined, color: (D.elements[el] || {}).color };
+      const t = el === 'light' ? 0 : fxPlay(D.elements[el] ? el : 'almighty', e.tgt, o); fxHitExtra(e, t); };
+    // a party member's body on the field when she's the posed fighter (else null: her card)
+    const body = id => { const fp = posedFighter(B.U(id)), img = fp && fp.querySelector('img.posed'); if (!img) return null; const r = img.getBoundingClientRect(), R = BT.root.getBoundingClientRect(); if (!r.width || !r.height) return null; return { x: r.left + r.width / 2 - R.left, y: r.top + r.height * 0.55 - R.top, w: r.width * 0.5, h: r.height * 0.8, fy: r.bottom - R.top }; };
+    return Object.assign(gxApi(), { sheet: e => fxHitNow(e), extra: e => fxHitExtra(e, 0), elSheet, body, fxAt, hand, plain, skinFx: () => ST().skinFx !== false });
   }
   function fxHitKind(e) {
     // heavy (5G): a -ma / -dyne / all-foe damage skill tries the element's <kind>-heavy sheet (fx.js artFor: crit, then heavy, then plain).
@@ -3754,7 +3759,14 @@
   /* ── Event playback ───────────────────────────────── */
   async function play(evs) {
     evs = withCritStrips(evs);
-    for (let i = 0; i < evs.length; i++) { if (evs[i].t === 'use' && window.FemcFXRevamp) RVH('plan', { evs, i, api: rvApi() }); await playOne(evs[i], evs[i + 1]); }
+    for (let i = 0; i < evs.length; i++) {
+      const ev = evs[i];
+      if (window.FemcFXRevamp) { // Equinox's revamp (no-op elsewhere): plan a use / Theurgy; a signature's heals, buffs and misses wait for its effect (4 s cap)
+        if (ev.t === 'use' || ev.t === 'theurgy') RVH('plan', { evs, i, api: rvApi() });
+        else if (ev.t !== 'hit') { const w = RVH('before', { e: ev }); if (w && w.then) await Promise.race([w.catch(() => {}), sleep(4000)]); }
+      }
+      await playOne(ev, evs[i + 1]);
+    }
     syncAll();
     // A boss's phase change cut-scene (Equinox: equinox/battle/phase.js sets window.FemcPhase = { check(api) → Promise }; it plays
     // when an Equinox monthly boss with next-phase art first drops to half HP, then swaps its art). Unset (Solstice): nothing.
