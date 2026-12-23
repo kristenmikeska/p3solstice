@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skill effects, revamped · Equinox</title>
+<!-- DESIGN MOCKUP ONLY (Dec 22 2026). Demo 173: skill effects revamp -->
+<!-- Kat's "a bigger skill-effects revamp: more variety and animation in what skills look like in battle". A gothic stage (161's
+     backdrop eq-well-3, three Well Shadows, the caster's big revamp fighter with two teammates, the party heads) and two modes:
+       Now   the game's own effects, unchanged: the REAL assets/femc/battle/fx.js on one canvas over the stage, with the game's own
+             sheets (assets/femc/battle/art/fx/index.js) and Equinox's 75 sheets merged in exactly as equinox/battle/battle-art.js
+             does it (the <element>-crit sheets of elements with an Equinox base sheet dropped, then Object.assign; only the paths
+             are made relative to this folder). Calls copy battle.js: castCharge's FX.charge at the hand before a non-physical skill
+             (every fighter here is in FIGHTER_CLEAN), fxHitKind's FX.play(el, box, { heavy: all-target or -dyne, by: caster })
+             per target, its waits (the lead, then 240 ms to the next hit, 460 after the last; heals 160 / 420, buffs 120 / 380),
+             heals and buffs on the party heads (fxAt's party-card box), FX.setCalm / setQuality / the speed function as battle.js.
+       New   mockups/equinox-ideas/fx-revamp.js (window.FemcFXRevamp), layered on top of the same fx.js: tiers that differ, a wind-up
+             at the hand and travel, all-target skills that cross the row once and then hit in a stagger, hitstop / grade /
+             afterglow / camera punch, an Equinox Light in bone and funeral candles, two variants per element.
+     Settings as the game's: speed 1x / 2x / 3x, Reduce flashes, Performance, reduced motion (matchMedia is wrapped below so the
+     toggle reaches fx.js too), screen shake. No audio. Sample names and numbers only; no story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<script>
+/* The demo's "Reduced motion" toggle: fx.js reads matchMedia('(prefers-reduced-motion: reduce)').matches on every call, so the
+   wrapped query answers true while the toggle is on (or when the system setting is). Every other query is untouched. */
+window.__rvRM = false;
+(function () {
+  var mm = window.matchMedia.bind(window);
+  window.matchMedia = function (q) {
+    var real = mm(q);
+    if (!/prefers-reduced-motion:\s*reduce/.test(q)) return real;
+    return { media: q, get matches() { return window.__rvRM || real.matches; }, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {} };
+  };
+})();
+</script>
+<!-- Kat's battle revamp art (fighters, heads, element icons, and EQX_REVAMP.skill: Equinox's effect sheets) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=10"></script>
+<script src="revamp-art.js?v=3"></script>
+<!-- the game's own sheets, as femc-battle.html loads them -->
+<script src="../../assets/femc/battle/art/fx/index.js?v=0fd62826"></script>
+<script>
+/* Equinox's sheets merged in exactly as equinox/battle/battle-art.js "Skill-effect sheets" does (that file needs the battle frame,
+   so its few lines are copied here). Only the paths change: the game resolves them from the repo root, this page from two
+   folders down, so every entry gets an explicit src (fx.js plays a.src when it's set). */
+(function () {
+  var A = window.FEMC_FX_ART || {}, R = window.EQX_REVAMP || {}, SK = R.skill || {}, BASE = '../../assets/femc/equinox/battle/art/revamp/';
+  Object.keys(A).forEach(function (n) { if (!A[n].src) A[n].src = '../../assets/femc/battle/art/fx/' + n + '.webp?v=' + (A[n].v || 1); });
+  var eq = {};
+  Object.keys(SK).forEach(function (n) { eq[n] = Object.assign({}, SK[n], { src: BASE + 'skill/' + n + '.webp?v=' + (SK[n].v || 1) }); });
+  var bases = new Set(Object.keys(eq).filter(function (n) { return n.indexOf('-') < 0; }));
+  Object.keys(A).forEach(function (n) { var m = /^([a-z]+)-crit$/.exec(n); if (m && bases.has(m[1]) && !eq[n]) delete A[n]; });
+  window.FEMC_FX_ART = Object.assign(A, eq);
+})();
+</script>
+<script src="../../assets/femc/battle/fx.js?v=15"></script>
+<script src="fx-revamp.js?v=2"></script>
+<style>
+.frame { user-select: none; -webkit-user-select: none; outline: none; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+.cam { position: absolute; inset: 0; z-index: 3; transform-origin: 50% 50%; }
+.stage { position: absolute; inset: 0; }
+.world { position: absolute; inset: 0; }
+.bgi { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(.3) saturate(.55) sepia(.25); }
+.wash { position: absolute; inset: -3%; z-index: 1; pointer-events: none; background: linear-gradient(175deg, rgba(42, 5, 9, .6), rgba(10, 3, 4, .05) 50%, rgba(74, 10, 18, .55)); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: linear-gradient(180deg, transparent, rgba(10, 3, 4, .55)); }
+.backfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.fxhost { position: absolute; inset: 0; z-index: 35; pointer-events: none; }
+.bt-fxc, .rv-fxc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rv-front { z-index: 2; } .bt-fxc { z-index: 1; }
+.grade { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; }
+.flash { position: absolute; inset: 0; z-index: 38; pointer-events: none; opacity: 0; background: #fff; }
+/* the Shadows */
+.foe { position: absolute; left: var(--x); bottom: 21%; height: 36cqh; aspect-ratio: 1.08; transform: translateX(-50%); z-index: 4; }
+.foe .im { position: absolute; inset: 0; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.foe img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); }
+.foe::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: -1; }
+@keyframes bob { 50% { transform: translateY(-1.4cqh); } }
+.foe.hit .im { animation: jolt .32s cubic-bezier(.3, 1.6, .4, 1), bob 3.6s ease-in-out infinite; }
+.foe.hit.big .im { animation: jolt2 .42s cubic-bezier(.3, 1.6, .4, 1), bob 3.6s ease-in-out infinite; }
+.foe.hit img { filter: saturate(.8) brightness(2.2) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .6)); transition: filter .25s; }
+@keyframes jolt { 20% { transform: translateX(1.4cqw) skewX(-4deg); } 55% { transform: translateX(-.6cqw); } }
+@keyframes jolt2 { 15% { transform: translateX(2.4cqw) rotate(4deg) scale(.95); } 50% { transform: translateX(-1cqw) rotate(-2deg); } }
+.rv-hs .foe .im, .rv-hs .hero *, .rv-hs .mate * { animation-play-state: paused !important; }
+/* the fighters */
+.hero, .mate { position: absolute; z-index: 5; }
+.hero { left: 23%; bottom: 7%; height: 62cqh; width: 26cqw; transform: translateX(-50%); }
+.mate { bottom: 15%; height: 46cqh; width: 18cqw; transform: translateX(-50%); filter: brightness(.62) saturate(.7); z-index: 4; }
+.mate.m1 { left: 9%; } .mate.m2 { left: 37%; }
+.hero img.fb, .mate img.fb { position: absolute; bottom: 0; left: 50%; height: 100%; transform: translateX(-50%); }
+/* the party heads (Now's heals and buffs land here, as on the game's party cards) */
+.plates { position: absolute; left: 1.6cqw; bottom: 3.4cqh; z-index: 32; display: flex; gap: .8cqw; }
+.plate { position: relative; width: 8.4cqw; height: 9.6cqh; background: linear-gradient(100deg, var(--blood), var(--ink)); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); border-bottom: 2px solid var(--crim); }
+.plate img { position: absolute; left: 4%; bottom: 0; height: 120%; filter: grayscale(1) contrast(1.4); }
+.plate b { position: absolute; right: 10%; bottom: 14%; font: italic 900 1.5cqw/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; color: var(--bone); }
+.plate i { position: absolute; left: 10%; right: 10%; bottom: 4%; height: 3px; background: var(--red); }
+/* the skill name, top left */
+.skill { position: absolute; left: 2.2cqw; top: 4.4cqh; z-index: 33; pointer-events: none; }
+.skill b { display: inline-block; padding: .4cqh 1.6cqw .6cqh 1.2cqw; background: var(--bone); color: var(--ink); font: italic 900 3.4cqw/1 var(--loud); text-transform: uppercase; transform: skewX(-12deg) rotate(-2deg); box-shadow: .5cqw .5cqw 0 var(--red); }
+.skill span { display: block; margin-top: 1.4cqh; font: italic 800 1.25cqw/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--red2); }
+.skill.go b { animation: plate .32s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes plate { from { transform: skewX(-12deg) rotate(-8deg) translateX(-4cqw) scale(1.3); opacity: 0; } }
+.mode { position: absolute; right: 2cqw; top: 4cqh; z-index: 33; font: italic 900 1.5cqw/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--ash); }
+.mode em { font-style: inherit; color: var(--red2); }
+/* damage numbers */
+.pops { position: absolute; inset: 0; z-index: 36; pointer-events: none; }
+.pop { position: absolute; transform: translate(-50%, -50%); font: italic 900 3.6cqw/1 var(--loud); color: var(--bone); text-shadow: .25cqw .25cqw 0 var(--red), -.1cqw -.1cqw 0 var(--ink); animation: pop .9s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pop.big { font-size: 4.6cqw; }
+.pop.lbl { font-size: 2.2cqw; letter-spacing: .08em; }
+.pop.heal { color: #ffd9c4; text-shadow: .2cqw .2cqw 0 var(--crim); }
+@keyframes pop { 0% { transform: translate(-50%, -20%) scale(1.8); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -110%); opacity: 0; } }
+.lace { position: absolute; left: 0; right: 0; z-index: 37; height: calc(1.6 * min(1cqh, .5625cqw)); pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 0, var(--blood) 52%, transparent 56%) 0 0 / calc(2.4 * min(1cqh, .5625cqw)) calc(1.6 * min(1cqh, .5625cqw)) repeat-x; }
+.lace.t { top: 0; } .lace.b { bottom: 0; transform: scaleY(-1); }
+.glow { position: absolute; z-index: 6; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; left: -14cqw; top: -24cqh; width: 58cqw; height: 78cqh; background: radial-gradient(closest-side, rgba(255, 205, 175, .14), rgba(215, 16, 44, .08) 55%, transparent); }
+/* the controls */
+.pad { display: grid; gap: 4px; margin-top: 12px; }
+.ctrl button img { height: 18px; width: auto; vertical-align: -4px; margin-right: 6px; }
+.ctrl.els button { min-width: 0; }
+.ctrl button.go { background: var(--red); color: var(--ink); border-color: var(--red); }
+.desc { margin: 14px 0 0; padding: 12px 14px; background: var(--deep); border-left: 3px solid var(--red); font-size: 16px; line-height: 1.45; color: #e4d6d0; max-width: 1240px; }
+.desc b { color: var(--bone); }
+.desc small { display: block; margin-top: 6px; color: var(--ash); font-size: 13px; }
+@media (max-width: 760px) { .ctrl button { font-size: 13px; padding: 8px 10px 7px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 173 · battle</span>
+  <h1>Skill effects, <span>revamped</span></h1>
+  <p>Every element at three strengths, played the way the game plays it today (Now) and the way it could look (New). New keeps your effect art at the heart of each hit and adds a wind-up at her hand, travel to the target, three tiers that look different, all-target skills that sweep the whole row, and a beat of hitstop, a colour grade, a floor afterglow and a camera punch on the big ones. Light gets an Equinox look of its own: bone-white funeral lilies, candles and a cracked halo.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Battle stage. Enter or Space plays the picked skill again.">
+    <div class="cam" id="cam"><div class="stage" id="stage">
+      <div class="world" id="world">
+        <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+        <i class="wash"></i><i class="floor"></i>
+        <div class="backfx" id="backfx"></div>
+        <div class="mate m1" id="mt1"></div><div class="mate m2" id="mt2"></div>
+        <div class="hero" id="hero"></div>
+        <div class="foe" id="f0" style="--x:57%;--d:-.4s"><div class="im"><img alt="Twelve O'Clock" src="../../assets/femc/battle/art/shadows/sx-twelve-oclock.webp"></div></div>
+        <div class="foe" id="f1" style="--x:72%;--d:-1.6s"><div class="im"><img alt="Candle Mass" src="../../assets/femc/battle/art/shadows/sx-candle-mass.webp"></div></div>
+        <div class="foe" id="f2" style="--x:87%;--d:-2.5s"><div class="im"><img alt="Coffin Moth" src="../../assets/femc/battle/art/shadows/sx-coffin-moth.webp"></div></div>
+        <i class="glow"></i>
+      </div>
+      <i class="grade" id="grade"></i>
+      <div class="fxhost" id="fxhost"></div>
+      <div class="pops" id="pops"></div>
+    </div></div>
+    <div class="plates" id="plates"></div>
+    <div class="skill" id="skill"><b id="skName">Agi</b><span id="skSub">Pick a skill</span></div>
+    <div class="mode" id="modeTag">Now · <em>today's game</em></div>
+    <i class="flash" id="flash"></i>
+    <i class="lace t"></i><i class="lace b"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+
+  <div class="pad">
+    <div class="ctrl" id="cMode"><span class="lbl">Show</span>
+      <button type="button" data-mode="now" aria-pressed="true">Now · today's game</button><button type="button" data-mode="new" aria-pressed="false">New · the revamp</button><button type="button" data-mode="both" aria-pressed="false">Now, then New</button>
+      <button type="button" id="bPlay" class="go">▶ Play again (Enter)</button>
+    </div>
+    <div class="ctrl els" id="cEl"><span class="lbl">Element</span></div>
+    <div class="ctrl" id="cTier"><span class="lbl">Strength</span></div>
+    <div class="ctrl" id="cVar"><span class="lbl">New take</span>
+      <button type="button" data-var="" aria-pressed="true">Random</button><button type="button" data-var="A" aria-pressed="false">A</button><button type="button" data-var="B" aria-pressed="false">B</button>
+    </div>
+    <div class="ctrl" id="cWho"><span class="lbl">Caster</span></div>
+    <div class="ctrl" id="cSet"><span class="lbl">Settings</span>
+      <button type="button" data-spd="1" aria-pressed="true">1x</button><button type="button" data-spd="2" aria-pressed="false">2x</button><button type="button" data-spd="3" aria-pressed="false">3x</button>
+      <button type="button" data-set="calm" aria-pressed="false">Reduce flashes</button><button type="button" data-set="perf" aria-pressed="false">Performance</button><button type="button" data-set="reduced" aria-pressed="false">Reduced motion</button><button type="button" data-set="shake" aria-pressed="true">Screen shake</button>
+    </div>
+  </div>
+  <p class="desc" id="desc"></p>
+</main>
+
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">=</b><strong>Now is the real thing.</strong> The game's own effects file and your sheets (the Equinox ones merged in exactly as Equinox does it), called the way the battle calls them: the little charge at her hand, then each hit on its own Shadow with the game's waits between. Light plays the old Solstice sheet (or Solar's own Equinox one when she casts it), since Equinox has no plain light sheet yet.</li>
+      <li><b class="opt">1</b><strong>Three tiers that look different.</strong> A spark, then a pillar or a coffin of ice, then something that crosses the whole row. Your sheet still plays at every hit: small for the light ones, the heavy sheet for the big ones.</li>
+      <li><b class="opt">2</b><strong>A wind-up, then travel.</strong> A sigil turns at her hand (candles, a frost star, red lightning, a clock, a red-thread knot, an eye), longer for bigger skills, with the stage dimming for a beat before the biggest. Then embers, icicles, bolts, thread and ink fly to the target where it suits.</li>
+      <li><b class="opt">3</b><strong>All-target skills play once across the row.</strong> A wall of candle fire, a blizzard, an ink tide, a curtain of bone light, a quake: one sweep, and each Shadow gets hit as it passes, in a stagger.</li>
+      <li><b class="opt">4</b><strong>Impact layers.</strong> Hitstop (everything freezes for a few frames), a short colour grade of the stage (fire warms it, ice drains it, dark crushes the blacks, light bleaches it), embers, frost, ink or petals left on the floor, and a small camera punch toward the hit.</li>
+      <li><b class="opt">5</b><strong>An Equinox Light.</strong> Bone-white and funereal: lilies opening, rings of candles, a halo that drops and cracks.</li>
+      <li><b class="opt">6</b><strong>Two takes per element,</strong> picked at random each cast so repeats don't look the same (or pin A or B above).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Settings</h2>
+    <ul>
+      <li><b class="opt">»</b><strong>Battle speed</strong> divides every beat, in both modes.</li>
+      <li><b class="opt">◐</b><strong>Reduce flashes:</strong> flashes at a fifth, softer grades, no white cores.</li>
+      <li><b class="opt">≡</b><strong>Performance:</strong> about a third of the particles, no stage filters (just the tint), no shake, no floating embers.</li>
+      <li><b class="opt">○</b><strong>Reduced motion:</strong> one soft flash per target, nothing travels, no camera, no freeze (today's game does the same).</li>
+    </ul>
+    <p class="art"><strong>Art</strong></p>
+    <p>None needed: New draws its extras in code and keeps your sheets. Later, nice to have: an Equinox light sheet (bone and candle) to sit under the lilies, and a few small painted pieces the code could use instead of drawn ones (a lily, a funeral candle, an ink hand, an eye).</p>
+    <p class="ask"><strong>For Kat:</strong> Is New the direction? Which takes do you like for each element (A, B, or keep both at random)? And is anything too much (the colour grade, the freeze, the camera punch) or not enough?</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var FX = window.FemcFX, RV = window.FemcFXRevamp, XA = window.EQXArt;
+  var F = $('F'), host = $('fxhost');
+  var EL = [
+    ['slash', 'Slash', 'sl'], ['strike', 'Strike', 'st'], ['pierce', 'Pierce', 'pi'], ['fire', 'Fire', 'fi'], ['ice', 'Ice', 'ic'], ['elec', 'Elec', 'el'], ['wind', 'Wind', 'wi'],
+    ['light', 'Light', 'li'], ['dark', 'Dark', 'da'], ['almighty', 'Almighty', 'al'], ['heal', 'Heal', 'heal'], ['buff', 'Buff', 'sup'], ['fear', 'Fear (ailment)', '']
+  ];
+  var NAMES = { fire: ['Agi', 'Agilao', 'Maragidyne'], ice: ['Bufu', 'Bufula', 'Mabufudyne'], elec: ['Zio', 'Zionga', 'Maziodyne'], wind: ['Garu', 'Garula', 'Magarudyne'],
+    light: ['Kouha', 'Kouga', 'Makougaon'], dark: ['Eiha', 'Eiga', 'Maeigaon'], almighty: ['Megido', 'Megidola', 'Megidolaon'], slash: ['Cleave', 'Fatal End', 'Deathbound'],
+    strike: ['Bash', 'Assault Dive', 'Heat Wave'], pierce: ['Single Shot', 'Torrent Shot', 'Arrow Rain'], heal: ['Dia', 'Diarama', 'Mediarahan'], buff: ['Tarukaja', 'Heat Riser', 'Matarukaja'],
+    fear: ['Evil Touch', 'Dreadful Gaze', 'Evil Smile'] };
+  var TIERS = ['light · one', 'mid · one', 'heavy · all'];
+  var DESC = {
+    fire: [['An ember flicks from her hand in an arc and catches.', 'A match struck on the Shadow: a scratch of sparks, then the flame catches.'],
+      ['A ring of wax on the floor, then a pillar of candle fire.', 'Three funeral candles rise round it, lean in, and their flames meet in a pillar.'],
+      ['A wall of candle fire runs the whole row; each Shadow burns as it passes.', 'Burning wax rains across the row, then each Shadow goes up in turn.']],
+    ice: [['An icicle thrown from her hand shatters on it.', 'Frost spikes grow out of the floor under it.'],
+      ['A volley of three icicles, then spikes.', 'A coffin of ice closes round it, holds, and cracks.'],
+      ['A blizzard crosses the row; spikes rise under each.', 'A glacier: a line of spikes erupts along the floor, Shadow to Shadow.']],
+    elec: [['A red bolt from her hand.', 'A red bolt drops from above.'],
+      ['A heavier bolt that forks off the Shadow.', 'Four bolts out of the dark meet on it, like a cage.'],
+      ['The storm: the sky flashes red and bolts fall on each in turn.', 'One bolt leaves her hand and chains Shadow to Shadow.']],
+    wind: [['A crescent of wind thrown like a blade.', 'A small twister lifts dead petals round it.'],
+      ['A tornado column, petals and ash.', 'Three wind blades crossing.'],
+      ['A gale crosses the row.', 'A twister on every Shadow at once, then the hits.']],
+    light: [['A funeral lily opens on it and a thin beam drops.', 'A bone halo drops over it and cracks; a beam.'],
+      ['A ring of funeral candles: the flames flare and a bone-white column rises.', 'A cracked halo and a lily together, then a wide beam.'],
+      ['A great cracked halo over the whole row, then a curtain of light pours across it.', 'A procession of candles flares along the floor; lilies open on each.']],
+    dark: [['An ink orb thrown in an arc splashes over it.', 'Ink hands reach up from the floor.'],
+      ['An ink pool spreads, then hands rise out of it.', 'A clock face over it, the hands snap to midnight, the ink breaks out.'],
+      ['An ink tide washes across the row.', 'Midnight: a great clock over the row strikes, a red toll ring crosses the floor, ink rises under each.']],
+    almighty: [['A red thread whips to it and knots.', 'A small red implosion.'],
+      ['The thread wraps it in a spiral, pulls tight, and it implodes.', 'The air round it cracks like glass and bursts.'],
+      ['Threads to every Shadow at once, pulled taut, and the glass of the world cracks.', 'A red moon at the centre swallows the light, then breaks outward across the row.']],
+    slash: [['One clean cut.', 'An X.'], ['Three claw cuts.', 'A dash straight through it, with afterimages.'], ['One great slash across the whole row.', 'A flurry of cuts on each in turn.']],
+    strike: [['An impact ring and dust.', 'A hammer blow from above.'], ['A double shockwave and a cracked crater.', 'An uppercut: the force goes up, the floor cracks.'], ['A quake runs along the floor through all three.', 'A meteor drops on each in turn.']],
+    pierce: [['A needle streak from her hand.', 'Three quick hits.'], ['A spear thrust out the far side, a spray behind it.', 'A volley of sewing pins that stay in.'], ['A rain of pins over the row.', 'One lance through all three in a line.']],
+    heal: [['Candle-warm light and rising motes on one teammate.', 'A red stitch closes on one teammate.'], ['A soft pillar of warm light, then the same.', 'A soft pillar, then the stitch.'], ['A warm ring spreads under the party, then each in turn (motes).', 'A warm ring under the party, then each in turn (stitches).']],
+    buff: [['A clock hand ticks up over one teammate.', 'A red ribbon rises round one teammate.'], ['Three ticks (attack, defence, agility) and a small clock over one teammate.', 'Three ribbons and a small clock over one teammate.'], ['A clock face turns under the party, then each in turn (ticks).', 'A clock face under the party, then each in turn (ribbons).']],
+    fear: [['An ink hand on its shoulder; the stage goes cold.', 'One eye opens over it.'], ['Six eyes open round it.', 'Six eyes open round it.'], ['The dark closes in and eyes open all over the row.', 'The dark closes in; eyes open on each in turn.']]
+  };
+  var PHYS = { slash: 1, strike: 1, pierce: 1 };
+  var st = { mode: 'now', el: 'fire', tier: 0, v: '', who: 'solar', spd: 1, calm: false, perf: false, reduced: false, shake: true };
+  var busy = false, queued = false;
+
+  /* ── The fighters ── */
+  var WHO = ['solar', 'haechan', 'jungwon'].filter(function (w) { return XA && XA.info(w); });
+  if (!WHO.length) WHO = ['solar'];
+  var NICE = { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon' };
+  var players = {};
+  function party() { return [st.who].concat(['solar', 'haechan', 'jungwon'].filter(function (w) { return w !== st.who; })); }
+  function placeFighters() {
+    Object.keys(players).forEach(function (w) { if (players[w]) players[w].stop(); });
+    var p = party(), boxes = [$('hero'), $('mt1'), $('mt2')];
+    boxes.forEach(function (b, i) {
+      var w = p[i]; b.innerHTML = ''; b.dataset.who = w;
+      var pl = XA && XA.fighter(b, w, { face: 'right', start: i * 2, alt: NICE[w] });
+      if (!pl) b.innerHTML = '<img class="fb" alt="' + NICE[w] + '" src="../../assets/femc/equinox/art/poses/solar-pose-0.webp">';
+      players[w] = pl;
+    });
+    $('plates').innerHTML = p.map(function (w) {
+      var im = XA && XA.hasHead(w) ? XA.headImg(w, '', '') : '<img alt="" src="../../assets/femc/portraits/' + w + '-equinox/neutral.webp">';
+      return '<div class="plate" data-who="' + w + '">' + im + '<b>' + NICE[w] + '</b><i></i></div>';
+    }).join('');
+  }
+  var POSES = { cast: [['persona', 0], ['persona', 1], ['persona', 4]], support: [['commands', 4], ['persona', 4]], attack: [['attack', 0], ['attack', 1], ['attack', 2], ['attack', 3]] };
+  function pose(name) { var p = players[st.who]; if (p) p.seq(POSES[name] || POSES.cast, 110 / st.spd, 'hold'); }
+  function rest() { var p = players[st.who]; if (p) p.idle(); }
+
+  /* ── Boxes on the effect canvas (both canvases fill .fxhost) ── */
+  function rel(el) { var H = host.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - H.left, t: r.top - H.top, w: r.width, h: r.height, b: r.bottom - H.top }; }
+  function foeBox(i) { var r = rel($('f' + i)); return { x: r.l + r.w / 2, y: r.t + r.h * 0.5, w: r.w, h: r.h, fy: r.b - r.h * 0.02 }; } // battle.js fxAt: the Shadow's art, its middle
+  function plateBox(i) { var r = rel($('plates').children[i]); return { x: r.l + r.w * 0.55, y: r.t + r.h * 0.4, w: r.w * 0.7, h: r.h }; } // fxAt's party-card box
+  function bodyBox(i) { var r = rel([$('hero'), $('mt1'), $('mt2')][i]); return { x: r.l + r.w / 2, y: r.b - r.h * 0.5, w: r.h * 0.36, h: r.h * 0.9, fy: r.b }; }
+  function hand() { var r = rel($('hero')); return { x: r.l + r.w / 2 + r.h * 0.17, y: r.b - r.h * 0.6, r: Math.max(14, r.h * 0.07) }; } // battle.js handAt's r
+
+  /* ── Reactions shared by both modes: the Shadow jolts, a number pops ── */
+  var DMG = [[34, 52], [88, 124], [156, 212]];
+  function popAt(b, txt, cls) { var d = document.createElement('div'); d.className = 'pop ' + (cls || ''); d.textContent = txt; d.style.left = b.x + 'px'; d.style.top = (b.y - b.h * 0.15) + 'px'; d.style.animationDuration = (0.9 / st.spd) + 's'; $('pops').appendChild(d); setTimeout(function () { d.remove(); }, 1000 / st.spd); }
+  function react(kind, i, big) {
+    var el = st.el, tier = st.tier;
+    if (kind === 'foe') {
+      var f = $('f' + i); f.classList.remove('hit', 'big'); void f.offsetWidth; f.classList.add('hit'); if (big) f.classList.add('big');
+      setTimeout(function () { f.classList.remove('hit', 'big'); }, 450 / st.spd);
+      if (el === 'fear') popAt(foeBox(i), 'FEAR!', 'lbl');
+      else popAt(foeBox(i), String(Math.round(DMG[tier][0] + Math.random() * (DMG[tier][1] - DMG[tier][0]))), tier === 2 ? 'big' : '');
+    } else {
+      var b = st.mode === 'now' || kind === 'plate' ? plateBox(i) : bodyBox(i);
+      if (el === 'heal') popAt(b, '+' + [62, 118, 140][tier], 'heal'); else popAt(b, tier === 1 ? 'ALL ▲' : 'ATK ▲', 'lbl');
+    }
+  }
+
+  /* ── Now: today's game, called as battle.js calls it ── */
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms / st.spd); }); };
+  async function playNow() {
+    var el = st.el, tier = st.tier, all = tier === 2;
+    pose(PHYS[el] ? 'attack' : el === 'heal' || el === 'buff' ? 'support' : 'cast');
+    await sleep(PHYS[el] ? 300 : 260);
+    // castCharge: a non-physical skill from a clean cast frame gets FX.charge(e.el) at the hand (e.el: heal / support / fear / the element)
+    if (!PHYS[el]) { var ms = FX.charge(el === 'buff' ? 'support' : el, hand()); if (ms > 0) await sleep(ms); }
+    if (el === 'heal' || el === 'buff') {
+      var list = el === 'heal' ? (all ? [0, 1, 2] : [1]).map(function (i) { return [i, null]; })
+        : tier === 0 ? [[1, 'atk']] : tier === 1 ? [[1, 'atk'], [1, 'def'], [1, 'agi']] : [[0, 'atk'], [1, 'atk'], [2, 'atk']];
+      for (var k = 0; k < list.length; k++) {
+        var i = list[k][0], nx = k < list.length - 1;
+        if (el === 'heal') { FX.play('heal', plateBox(i)); react('plate', i); await sleep(nx ? 160 : 420); }
+        else { FX.play('buff', plateBox(i), { dir: 1, stat: list[k][1] }); react('plate', i); await sleep(nx ? 120 : 380); }
+      }
+    } else if (el === 'fear') {
+      var tf = all ? [0, 1, 2] : [1];
+      for (var j = 0; j < tf.length; j++) { FX.play('fear', foeBox(tf[j])); react('foe', tf[j]); await sleep(420); }
+    } else {
+      // fxHitKind: heavy for an all-foe skill (or a -dyne), by = the caster (her own sheet first: fire-solar, light-solar, ice-jungwon ...)
+      var tg = all ? [0, 1, 2] : [1];
+      for (var n = 0; n < tg.length; n++) {
+        var lead = FX.play(el, foeBox(tg[n]), { crit: false, heavy: all, by: st.who }) || 0;
+        if (lead > 40) await sleep(lead);
+        react('foe', tg[n], all);
+        await sleep(n < tg.length - 1 ? 240 : 460);
+      }
+    }
+    rest();
+  }
+
+  /* ── New: the revamp ── */
+  async function playNew() {
+    var el = st.el, tier = st.tier, ally = el === 'heal' || el === 'buff';
+    var idx = tier === 2 ? [0, 1, 2] : [1];
+    var targets = idx.map(function (i) { return ally ? bodyBox(i) : foeBox(i); });
+    var hb = rel($('hero'));
+    await RV.cast({ el: el, tier: tier + 1, variant: st.v, from: hand(), foot: { x: hb.l + hb.w / 2, y: hb.b }, targets: targets, by: st.who,
+      onPose: function (n) { pose(n); },
+      onHit: function (i, big) { if (ally) { react('body', idx[i]); } else react('foe', idx[i], big || tier === 2); } });
+    rest();
+  }
+
+  async function play() {
+    if (busy) { queued = true; return; }
+    busy = true;
+    try {
+      label();
+      if (st.mode === 'now') await playNow();
+      else if (st.mode === 'new') await playNew();
+      else { label('now'); await playNow(); await sleep(500); label('new'); await playNew(); }
+    } catch (e) { if (window.console) console.error(e); }
+    busy = false;
+    if (queued) { queued = false; play(); }
+  }
+
+  /* ── UI ── */
+  function label(force) {
+    var m = force || st.mode, nm = NAMES[st.el][st.tier];
+    $('skName').textContent = nm;
+    $('skSub').textContent = (m === 'new' ? 'New' : m === 'now' ? 'Now' : 'Now, then New') + ' · ' + TIERS[st.tier];
+    $('modeTag').innerHTML = m === 'new' ? 'New · <em>the revamp</em>' : m === 'now' ? 'Now · <em>today\'s game</em>' : 'Now <em>then</em> New';
+    var s = $('skill'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
+    var d = DESC[st.el][st.tier];
+    $('desc').innerHTML = '<b>' + nm + ', New:</b> A: ' + d[0] + ' B: ' + d[1] +
+      '<small>Now: ' + (PHYS[st.el] ? 'the ' + st.el + ' sheet' : st.el === 'light' ? 'the charge, then the light sheet (Solstice\'s, or Solar\'s own Equinox one when she casts it)' : 'the charge at her hand, then the ' + st.el + ' sheet') +
+      (st.tier === 2 ? ' on each target one after another (the heavy sheet where there is one)' : st.el === 'buff' && st.tier === 1 ? ' three times' : ' on one target') + '. Tiers one and two look the same today.</small>';
+  }
+  function press(box, attr, val) { box.querySelectorAll('button[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+  $('cEl').insertAdjacentHTML('beforeend', EL.map(function (e) { var ic = e[2] && XA ? XA.uiImg('el-' + e[2], '', '') : ''; return '<button type="button" data-el="' + e[0] + '" aria-pressed="' + (e[0] === st.el) + '">' + ic + e[1] + '</button>'; }).join(''));
+  function tierBtns() { $('cTier').querySelectorAll('button').forEach(function (b) { b.remove(); }); $('cTier').insertAdjacentHTML('beforeend', NAMES[st.el].map(function (n, i) { return '<button type="button" data-tier="' + i + '" aria-pressed="' + (i === st.tier) + '">' + n + ' <small>(' + TIERS[i] + ')</small></button>'; }).join('')); }
+  tierBtns();
+  $('cWho').insertAdjacentHTML('beforeend', WHO.map(function (w) { return '<button type="button" data-who="' + w + '" aria-pressed="' + (w === st.who) + '">' + NICE[w] + '</button>'; }).join(''));
+  $('cMode').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.id === 'bPlay') { play(); return; } st.mode = b.dataset.mode; press($('cMode'), 'data-mode', st.mode); label(); play(); });
+  $('cEl').addEventListener('click', function (e) { var b = e.target.closest('button[data-el]'); if (!b) return; st.el = b.dataset.el; press($('cEl'), 'data-el', st.el); tierBtns(); play(); });
+  $('cTier').addEventListener('click', function (e) { var b = e.target.closest('button[data-tier]'); if (!b) return; st.tier = +b.dataset.tier; press($('cTier'), 'data-tier', st.tier); play(); });
+  $('cVar').addEventListener('click', function (e) { var b = e.target.closest('button[data-var]'); if (!b) return; st.v = b.dataset.var; press($('cVar'), 'data-var', st.v); if (st.mode !== 'now') play(); });
+  $('cWho').addEventListener('click', function (e) { var b = e.target.closest('button[data-who]'); if (!b || busy) return; st.who = b.dataset.who; press($('cWho'), 'data-who', st.who); placeFighters(); });
+  $('cSet').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.spd) { st.spd = +b.dataset.spd; press($('cSet'), 'data-spd', st.spd); }
+    else { var k = b.dataset.set; st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); }
+    applySettings();
+  });
+  function applySettings() {
+    window.__rvRM = st.reduced;
+    FX.setCalm(st.calm);                              // battle.js: FX.setCalm(ST().calm)
+    FX.setQuality(st.perf ? 'low' : 'auto');          // battle.js: FX.setQuality(perf() ? 'low' : 'auto')
+    RV.resize();
+  }
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter') && e.target === document.body) { e.preventDefault(); play(); } });
+
+  /* ── Start ── */
+  placeFighters();
+  FX.attach(host, { speed: function () { return st.spd; } }); // battle.js: FX.attach(el, { speed })
+  RV.attach({ front: host, back: $('backfx'), cam: $('cam'), world: $('world'), grade: $('grade'), flash: $('flash'),
+    speed: function () { return st.spd; }, settings: function () { return { calm: st.calm, perf: st.perf, reduced: st.reduced, shake: st.shake }; } });
+  applySettings();
+  label();
+  window.__fxDemo = { st: st, play: play, now: playNow, nu: playNew };
+})();
+</script>
+</body>
+</html>

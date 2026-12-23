@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signature skill effects · Equinox</title>
+<!-- DESIGN MOCKUP ONLY (Dec 22 2026). Demo 174: signature skill effects, the sequel to 173. -->
+<!-- Kat, on 173: "even more in depth effects next, like various effects for skills ... special effects that are unique to special
+     skills for each character". The stage is 173's. Every fighter with signature skills is in the picker; their skill list is read
+     from the REAL battle data (assets/femc/battle/data.js + equinox/battle/fighters.js + fighters-act6.js, loaded here with
+     FEMC_GAME_CONFIG.id = 'equinox'), so names, elements, targets, hit counts and ailments are the game's.
+       Now   today's Equinox game, as battle.js plays it: a plain damage skill that hits each Shadow once goes through the game's
+             revamp (equinox/battle/fx-revamp.js = 173's New, takes A / B, tier by target and power, no hand charge); anything else
+             (signature fx, ropes, multi-hits, Hama / Mudo, heals, buffs, ailments, Theurgy hits) is fx.js exactly as fxHitKind /
+             castCharge call it, with battle.js's waits. Theurgy's cut-in is not played here (hits only).
+       New   signature-fx.js: each signature skill and each Theurgy has its own code-drawn effect and the caster's own mark at her
+             hand; shared skills keep 173's generic effect, now with a third take C from fx-variety.js (A / B / C / Random pin).
+     Settings as the game's: speed 1x / 2x / 3x, Reduce flashes, Performance, reduced motion (matchMedia wrapped so fx.js sees it
+     too), screen shake. No audio. Sample numbers only; no story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<script>
+window.__rvRM = false;
+(function () {
+  var mm = window.matchMedia.bind(window);
+  window.matchMedia = function (q) {
+    var real = mm(q);
+    if (!/prefers-reduced-motion:\s*reduce/.test(q)) return real;
+    return { media: q, get matches() { return window.__rvRM || real.matches; }, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {} };
+  };
+})();
+/* the battle data reads the game id from FEMC_GAME_CONFIG (the Equinox fighters files add the Personaverse cast and Act VI) */
+window.FEMC_GAME_CONFIG = window.FEMC_GAME_CONFIG || { id: 'equinox' };
+</script>
+<script src="../../assets/femc/battle/data.js"></script>
+<script src="../../assets/femc/equinox/battle/fighters.js"></script>
+<script src="../../assets/femc/equinox/battle/fighters-act6.js"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=10"></script>
+<script src="revamp-art.js?v=3"></script>
+<script src="../../assets/femc/battle/art/fx/index.js?v=0fd62826"></script>
+<script>
+(function () { // Equinox's sheets merged in as equinox/battle/battle-art.js does (copied from demo 173)
+  var A = window.FEMC_FX_ART || {}, R = window.EQX_REVAMP || {}, SK = R.skill || {}, BASE = '../../assets/femc/equinox/battle/art/revamp/';
+  Object.keys(A).forEach(function (n) { if (!A[n].src) A[n].src = '../../assets/femc/battle/art/fx/' + n + '.webp?v=' + (A[n].v || 1); });
+  var eq = {};
+  Object.keys(SK).forEach(function (n) { eq[n] = Object.assign({}, SK[n], { src: BASE + 'skill/' + n + '.webp?v=' + (SK[n].v || 1) }); });
+  var bases = new Set(Object.keys(eq).filter(function (n) { return n.indexOf('-') < 0; }));
+  Object.keys(A).forEach(function (n) { var m = /^([a-z]+)-crit$/.exec(n); if (m && bases.has(m[1]) && !eq[n]) delete A[n]; });
+  window.FEMC_FX_ART = Object.assign(A, eq);
+})();
+</script>
+<script src="../../assets/femc/battle/fx.js?v=15"></script>
+<script src="fx-revamp.js?v=2"></script>
+<script src="fx-variety.js?v=1"></script>
+<script src="signature-fx.js?v=2"></script>
+<style>
+.frame { user-select: none; -webkit-user-select: none; outline: none; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+.cam { position: absolute; inset: 0; z-index: 3; transform-origin: 50% 50%; }
+.stage, .world { position: absolute; inset: 0; }
+.bgi { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(.3) saturate(.55) sepia(.25); }
+.wash { position: absolute; inset: -3%; z-index: 1; pointer-events: none; background: linear-gradient(175deg, rgba(42, 5, 9, .6), rgba(10, 3, 4, .05) 50%, rgba(74, 10, 18, .55)); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: linear-gradient(180deg, transparent, rgba(10, 3, 4, .55)); }
+.backfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.fxhost { position: absolute; inset: 0; z-index: 35; pointer-events: none; }
+.bt-fxc, .rv-fxc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rv-front { z-index: 2; } .bt-fxc { z-index: 1; }
+.grade { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; }
+.flash { position: absolute; inset: 0; z-index: 38; pointer-events: none; opacity: 0; background: #fff; }
+.foe { position: absolute; left: var(--x); bottom: 21%; height: 36cqh; aspect-ratio: 1.08; transform: translateX(-50%); z-index: 4; }
+.foe .im { position: absolute; inset: 0; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.foe img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); }
+.foe::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: -1; }
+@keyframes bob { 50% { transform: translateY(-1.4cqh); } }
+.foe.hit .im { animation: jolt .32s cubic-bezier(.3, 1.6, .4, 1), bob 3.6s ease-in-out infinite; }
+.foe.hit.big .im { animation: jolt2 .42s cubic-bezier(.3, 1.6, .4, 1), bob 3.6s ease-in-out infinite; }
+.foe.hit img { filter: saturate(.8) brightness(2.2) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .6)); transition: filter .25s; }
+@keyframes jolt { 20% { transform: translateX(1.4cqw) skewX(-4deg); } 55% { transform: translateX(-.6cqw); } }
+@keyframes jolt2 { 15% { transform: translateX(2.4cqw) rotate(4deg) scale(.95); } 50% { transform: translateX(-1cqw) rotate(-2deg); } }
+.rv-hs .foe .im, .rv-hs .hero *, .rv-hs .mate * { animation-play-state: paused !important; }
+.hero, .mate { position: absolute; z-index: 5; }
+.hero { left: 23%; bottom: 7%; height: 62cqh; width: 26cqw; transform: translateX(-50%); }
+.mate { bottom: 15%; height: 46cqh; width: 18cqw; transform: translateX(-50%); filter: brightness(.62) saturate(.7); z-index: 4; }
+.mate.m1 { left: 9%; } .mate.m2 { left: 37%; }
+.hero img.fb, .mate img.fb { position: absolute; bottom: 0; left: 50%; height: 100%; transform: translateX(-50%); object-fit: contain; }
+.plates { position: absolute; left: 1.6cqw; bottom: 3.4cqh; z-index: 32; display: flex; gap: .8cqw; }
+.plate { position: relative; width: 8.4cqw; height: 9.6cqh; background: linear-gradient(100deg, var(--blood), var(--ink)); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); border-bottom: 2px solid var(--crim); }
+.plate img { position: absolute; left: 4%; bottom: 0; height: 120%; filter: grayscale(1) contrast(1.4); }
+.plate b { position: absolute; right: 10%; bottom: 14%; font: italic 900 1.5cqw/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; color: var(--bone); }
+.plate i { position: absolute; left: 10%; right: 10%; bottom: 4%; height: 3px; background: var(--red); }
+/* the game's skill-name banner (battle.css .bt-banner, gothic.css .gx): top centre, ink, bone border, slanted, red drop */
+.bt-banner { position: absolute; left: 50%; top: 7.4cqh; z-index: 33; pointer-events: none; display: flex; align-items: center; gap: .9cqw;
+  padding: .7cqh 2.2cqw .8cqh 1.6cqw; background: var(--ink); border: 2px solid var(--bone); box-shadow: 6px 6px 0 var(--red);
+  transform: translateX(-50%) skewX(-14deg); font: italic 900 2.3cqw/1 var(--loud); text-transform: uppercase; letter-spacing: .03em; color: var(--bone); white-space: nowrap;
+  animation: btBan .25s cubic-bezier(.2, 1.4, .4, 1); }
+.bt-banner img { height: 2.6cqw; width: auto; transform: skewX(14deg); }
+.bt-banner small { display: block; margin-top: .4cqh; font: italic 800 .95cqw/1 var(--loud); letter-spacing: .24em; color: var(--red2); }
+.bt-banner.th { border-color: var(--red2); box-shadow: 6px 6px 0 var(--bone); font-size: 2.8cqw; }
+@keyframes btBan { from { transform: translateX(-50%) skewX(-14deg) scaleX(.3); opacity: 0; } }
+.mode { position: absolute; right: 2cqw; top: 4cqh; z-index: 33; font: italic 900 1.4cqw/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--ash); }
+.mode em { font-style: inherit; color: var(--red2); }
+.pops { position: absolute; inset: 0; z-index: 36; pointer-events: none; }
+.pop { position: absolute; transform: translate(-50%, -50%); font: italic 900 3.4cqw/1 var(--loud); color: var(--bone); text-shadow: .25cqw .25cqw 0 var(--red), -.1cqw -.1cqw 0 var(--ink); animation: pop .9s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pop.big { font-size: 4.4cqw; }
+.pop.lbl { font-size: 2cqw; letter-spacing: .08em; }
+.pop.heal { color: #ffd9c4; text-shadow: .2cqw .2cqw 0 var(--crim); }
+@keyframes pop { 0% { transform: translate(-50%, -20%) scale(1.8); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -110%); opacity: 0; } }
+.lace { position: absolute; left: 0; right: 0; z-index: 37; height: calc(1.6 * min(1cqh, .5625cqw)); pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 0, var(--blood) 52%, transparent 56%) 0 0 / calc(2.4 * min(1cqh, .5625cqw)) calc(1.6 * min(1cqh, .5625cqw)) repeat-x; }
+.lace.t { top: 0; } .lace.b { bottom: 0; transform: scaleY(-1); }
+.glow { position: absolute; z-index: 6; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; left: -14cqw; top: -24cqh; width: 58cqw; height: 78cqh; background: radial-gradient(closest-side, rgba(255, 205, 175, .14), rgba(215, 16, 44, .08) 55%, transparent); }
+/* the controls */
+.pad { display: grid; gap: 4px; margin-top: 12px; }
+.ctrl button img { height: 18px; width: auto; vertical-align: -4px; margin-right: 6px; }
+.ctrl button.go { background: var(--red); color: var(--ink); border-color: var(--red); }
+.who button { display: inline-flex; align-items: center; gap: 6px; padding-left: 6px; }
+.who button .hd { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--ink); flex: none; position: relative; }
+.who button .hd img { position: absolute; left: 50%; top: 0; height: 160%; width: auto; transform: translateX(-50%); margin: 0; vertical-align: top; }
+.skills button { text-align: left; }
+.skills button em { font-style: normal; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-left: 6px; color: var(--ash); }
+.skills button em.sig { color: var(--red2); }
+.skills button.th { border-color: var(--red2); }
+.desc { margin: 14px 0 0; padding: 12px 14px; background: var(--deep); border-left: 3px solid var(--red); font-size: 16px; line-height: 1.45; color: #e4d6d0; max-width: 1240px; }
+.desc b { color: var(--bone); }
+.desc small { display: block; margin-top: 6px; color: var(--ash); font-size: 13px; }
+@media (max-width: 760px) { .ctrl button { font-size: 13px; padding: 8px 10px 7px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 174 · battle</span>
+  <h1>Signature skill <span>effects</span></h1>
+  <p>Every fighter's own skills get an effect nobody else has: Yunjin's bell swings and rings at her hand before a lantern road lights up across the row, Hyein's shuttle flies out on its thread and back, Chaewon counts four before the baton comes down, Kazuha's fans snap open, Minji's viewfinder racks focus. Every Theurgy gets its own too. The shared skills (Agilao, Bufula, Dia...) keep 173's effects, now with a third take of each. Now shows what today's Equinox plays for the same skill.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Battle stage. Enter or Space plays the picked skill again.">
+    <div class="cam" id="cam"><div class="stage" id="stage">
+      <div class="world" id="world">
+        <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+        <i class="wash"></i><i class="floor"></i>
+        <div class="backfx" id="backfx"></div>
+        <div class="mate m1" id="mt1"></div><div class="mate m2" id="mt2"></div>
+        <div class="hero" id="hero"></div>
+        <div class="foe" id="f0" style="--x:57%;--d:-.4s"><div class="im"><img alt="Twelve O'Clock" src="../../assets/femc/battle/art/shadows/sx-twelve-oclock.webp"></div></div>
+        <div class="foe" id="f1" style="--x:72%;--d:-1.6s"><div class="im"><img alt="Candle Mass" src="../../assets/femc/battle/art/shadows/sx-candle-mass.webp"></div></div>
+        <div class="foe" id="f2" style="--x:87%;--d:-2.5s"><div class="im"><img alt="Coffin Moth" src="../../assets/femc/battle/art/shadows/sx-coffin-moth.webp"></div></div>
+        <i class="glow"></i>
+      </div>
+      <i class="grade" id="grade"></i>
+      <div class="fxhost" id="fxhost"></div>
+      <div class="pops" id="pops"></div>
+    </div></div>
+    <div class="plates" id="plates"></div>
+    <div id="banHost"></div>
+    <div class="mode" id="modeTag">New · <em>signature</em></div>
+    <i class="flash" id="flash"></i>
+    <i class="lace t"></i><i class="lace b"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+
+  <div class="pad">
+    <div class="ctrl" id="cMode"><span class="lbl">Show</span>
+      <button type="button" data-mode="now" aria-pressed="false">Now · today's game</button><button type="button" data-mode="new" aria-pressed="true">New · signature</button><button type="button" data-mode="both" aria-pressed="false">Now, then New</button>
+      <button type="button" id="bPlay" class="go">▶ Play again (Enter)</button>
+    </div>
+    <div class="ctrl who" id="cWho"><span class="lbl">Fighter</span></div>
+    <div class="ctrl skills" id="cSk"><span class="lbl">Skills</span></div>
+    <div class="ctrl" id="cEl"><span class="lbl">Shared skills</span></div>
+    <div class="ctrl" id="cTier"><span class="lbl">Strength</span></div>
+    <div class="ctrl" id="cVar"><span class="lbl">Shared take</span>
+      <button type="button" data-var="" aria-pressed="true">Random</button><button type="button" data-var="A" aria-pressed="false">A</button><button type="button" data-var="B" aria-pressed="false">B</button><button type="button" data-var="C" aria-pressed="false">C (new)</button>
+    </div>
+    <div class="ctrl" id="cSet"><span class="lbl">Settings</span>
+      <button type="button" data-spd="1" aria-pressed="true">1x</button><button type="button" data-spd="2" aria-pressed="false">2x</button><button type="button" data-spd="3" aria-pressed="false">3x</button>
+      <button type="button" data-set="calm" aria-pressed="false">Reduce flashes</button><button type="button" data-set="perf" aria-pressed="false">Performance</button><button type="button" data-set="reduced" aria-pressed="false">Reduced motion</button><button type="button" data-set="shake" aria-pressed="true">Screen shake</button>
+      <button type="button" data-set="art" aria-pressed="true">Effect art: on</button>
+    </div>
+  </div>
+  <p class="desc" id="desc"></p>
+</main>
+
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">✦</b><strong>A signature effect for every signature skill.</strong> Every fighter's own skills, from the game's data, plus Solar's form skills (Sunna, Mazu, Nike, Unveiled, Ascendant), Bari's Flower Road and Spirit Bells, and Hyein's Star Stitch. Each has its own shapes, motion and timing, and the hits land when the effect says they do.</li>
+      <li><b class="opt">◉</b><strong>A mark at the hand for each fighter.</strong> Before the skill, her own sign: Haenim's sun, Dalnim's crescent and static, the tortoise shell and serpent, goblin horns and lights, the viewfinder with REC, Yunjin's swinging bell and a lantern, Hyein's needle and thread, Chaewon's four-count, Uzume's spotlight, Kazuha's fan, Eunchae's parasol and coin, and so on.</li>
+      <li><b class="opt">★</b><strong>Every Theurgy too.</strong> The stage goes dark, her mark grows huge, then her own finish (five moons, a film strip that says CUT, a magpie bridge, a river through the row...). The game's cut-in picture would still play first; it isn't in this demo.</li>
+      <li><b class="opt">C</b><strong>A third take for the shared skills,</strong> all 13 elements at all three strengths: a moth of flame, a chandelier of ice, a lightning tree, an eclipse, a red seam ripping the row, and more. Pin A, B or C, or leave it on Random.</li>
+      <li><b class="opt">!</b><strong>Ailments always land here</strong> (the game rolls for them) so you can see each one's flourish: rope loops for Bind, eyes for Fear, a crackle for Shock, frost for Freeze, circling stars for Disorient.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Settings</h2>
+    <ul>
+      <li><b class="opt">»</b><strong>Battle speed</strong> divides every beat, in both modes.</li>
+      <li><b class="opt">◐</b><strong>Reduce flashes:</strong> flashes at a fifth, softer grades, no white cores or white-out columns.</li>
+      <li><b class="opt">≡</b><strong>Performance:</strong> about a third of the particles, no stage filters, no shake, no scan lines.</li>
+      <li><b class="opt">✎</b><strong>Effect art:</strong> Kat's drawn sheets for each signature skill and Theurgy (at every hit) and each fighter's mark (at the hand in the wind-up), layered with the code effect. Off shows the code effect alone, to compare. Focus Pull, Stage Fright, Birth Order and Chaewon's Theurgy have no sheet (code only).</li>
+      <li><b class="opt">○</b><strong>Reduced motion:</strong> her mark fades in at her hand, then softly over each target; nothing moves.</li>
+    </ul>
+    <p class="art"><strong>Art</strong></p>
+    <p>None needed: every signature effect is drawn in code, and your sheets still play under the hits where an element has one. Later, nice to have: small painted props the code could use instead of drawn ones (Yunjin's bell, Hyein's shuttle, Kazuha's fan, Eunchae's parasol and coin, Jihoon's club).</p>
+    <p class="ask"><strong>For Kat:</strong> Which signatures feel right for their person and which miss? Is each mark at the hand the right sign for her or him? Any Theurgy that should be bigger?</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var FX = window.FemcFX, RV = window.FemcFXRevamp, XA = window.EQXArt, SG = window.FemcSigFX, D = window.FEMC_BATTLE_DATA || {};
+  var F = $('F'), host = $('fxhost');
+  var SK = D.skills || {}, PARTY = D.party || [];
+  var member = function (id) { return Array.isArray(PARTY) ? PARTY.find(function (m) { return m.id === id; }) : PARTY[id]; };
+  var ORDER = ['solar', 'haechan', 'jungwon', 'jihoon', 'minji', 'yunjin', 'hanni', 'hyein', 'chaewon', 'sakura', 'kazuha', 'eunchae',
+    'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'ken', 'koromaru', 'shinjiro'].filter(function (w) { return member(w); });
+  // skills that belong to a fighter but aren't in their data `sig` list: Haenim's forms (personas[].sig), Bari's, Hyein's
+  var EXTRA = { solar: [['encore', 'Sunna'], ['low_tide', 'Mazu'], ['victory_lap', 'Nike'], ['sunrise', 'Haenim, Unveiled'], ['ascendant_sun', 'Haenim, Ascendant']],
+    yunjin: [['spirit_bells', ''], ['flower_road', 'Bari, Returned']], hyein: [['star_stitch', '']] };
+  var ICON = { slash: 'sl', strike: 'st', pierce: 'pi', fire: 'fi', ice: 'ic', elec: 'el', wind: 'wi', light: 'li', dark: 'da', almighty: 'al', heal: 'heal', support: 'sup', buff: 'sup', charm: '' };
+  var EL = [['slash', 'Slash'], ['strike', 'Strike'], ['pierce', 'Pierce'], ['fire', 'Fire'], ['ice', 'Ice'], ['elec', 'Elec'], ['wind', 'Wind'], ['light', 'Light'], ['dark', 'Dark'], ['almighty', 'Almighty'], ['heal', 'Heal'], ['buff', 'Buff'], ['fear', 'Fear']];
+  var NAMES = { fire: ['Agi', 'Agilao', 'Maragidyne'], ice: ['Bufu', 'Bufula', 'Mabufudyne'], elec: ['Zio', 'Zionga', 'Maziodyne'], wind: ['Garu', 'Garula', 'Magarudyne'],
+    light: ['Kouha', 'Kouga', 'Makougaon'], dark: ['Eiha', 'Eiga', 'Maeigaon'], almighty: ['Megido', 'Megidola', 'Megidolaon'], slash: ['Cleave', 'Fatal End', 'Deathbound'],
+    strike: ['Bash', 'Assault Dive', 'Heat Wave'], pierce: ['Single Shot', 'Torrent Shot', 'Arrow Rain'], heal: ['Dia', 'Diarama', 'Mediarahan'], buff: ['Tarukaja', 'Heat Riser', 'Matarukaja'],
+    fear: ['Evil Touch', 'Dreadful Gaze', 'Evil Smile'] };
+  var C_DESC = { fire: ['a coffin moth made of flame flutters in and bursts', 'a crown of fire closes in round its feet and leaps up', 'a pyre line runs out both ways, a tongue of flame under each'],
+    ice: ['hoarfrost branches grow across it', 'an ice chandelier comes down, swings once and shatters', 'the floor freezes over from her side; each is sealed in a crystal'],
+    elec: ['a ball of red static orbits in and snaps', 'a lightning tree grows up out of the floor, then comes down', 'a red thunderhead, then a barrage of bolts at random'],
+    wind: ['petals and ash spiral in', 'a downdraft flattens a ring along the floor', 'three twisters walk across the row'],
+    light: ['a grave cross of light cut into the air', 'a rose window forms over it and breaks', 'bone motes rain down and columns of light rise'],
+    dark: ['a black candle is snuffed and its smoke crawls in', 'an ink mouth with teeth bites shut', 'an eclipse over the row; ink rains on each'],
+    almighty: ['a red needle drops and ripples', 'a red seal locks round it and collapses', 'a red seam rips the whole row open'],
+    slash: ['one crescent cut', 'a whirl of six cuts', 'the row is diced, one way then the other'],
+    strike: ['speed lines rush in, then a comic impact star', 'three ground pounds', 'the floor heaves: a slab lifts under each and slams'],
+    pierce: ['a dart that ricochets off', 'a drill of light bores in', 'a fan of streaks from her hand across the row'],
+    heal: ['warm petals settle', 'a paper lantern rises', 'a ring of small candles under each'],
+    buff: ['chevrons climb', 'a bone hex shield', 'a drumbeat under each'],
+    fear: ['a grin in the dark', 'a tall shape rises behind it', 'spotlights in the dark, whispers, a grin on each'] };
+  var PHYS = { slash: 1, strike: 1, pierce: 1 };
+  var DMGEL = { fire: 1, ice: 1, elec: 1, wind: 1, light: 1, dark: 1, almighty: 1, slash: 1, strike: 1, pierce: 1 };
+  var SIG_FX = { corkscrew: 1, galearrow: 1, fastball: 1, fleche: 1, salvo: 1, lance: 1, bite: 1, haymaker: 1, moonstatic: 1, goblinfire: 1, aperture: 1, crescent: 1, serpent: 1, club: 1, theia: 1, shell: 1 };
+  var SUPPORT_TYPES = { heal: 1, buff: 1, cure: 1, revive: 1, support: 1, charge: 1, ward: 1, sp: 1 };
+  var MATES = ['solar', 'haechan', 'jungwon', 'hanni'];
+  var st = { mode: 'new', who: 'solar', pick: null, el: 'fire', tier: 0, v: '', spd: 1, calm: false, perf: false, reduced: false, shake: true, art: true };
+  var busy = false, queued = false;
+  var nice = function (w) { var m = member(w); return (m && m.name) || w; };
+
+  /* ── The fighters ── */
+  var players = {};
+  function party() { return [st.who].concat(MATES.filter(function (w) { return w !== st.who; }).slice(0, 2)); }
+  function headHtml(w) {
+    if (XA && XA.hasHead && XA.hasHead(w)) return XA.headImg(w, '', '');
+    return '<img alt="" src="../../assets/femc/portraits/' + w + '/neutral.webp" onerror="this.remove()">';
+  }
+  function placeFighters() {
+    Object.keys(players).forEach(function (w) { if (players[w]) players[w].stop(); });
+    players = {};
+    var p = party(), boxes = [$('hero'), $('mt1'), $('mt2')];
+    boxes.forEach(function (b, i) {
+      var w = p[i]; b.innerHTML = ''; b.dataset.who = w;
+      var pl = XA && XA.info && XA.info(w) ? XA.fighter(b, w, { face: 'right', start: i * 2, alt: nice(w) }) : null;
+      if (!pl) b.innerHTML = '<img class="fb" alt="' + nice(w) + '" src="../../assets/femc/battle/art/poses/' + w + '-pose-0.webp">';
+      players[w] = pl;
+    });
+    $('plates').innerHTML = p.map(function (w) { return '<div class="plate" data-who="' + w + '">' + headHtml(w) + '<b>' + nice(w) + '</b><i></i></div>'; }).join('');
+  }
+  var POSES = { cast: [['persona', 0], ['persona', 1], ['persona', 4]], support: [['commands', 4], ['persona', 4]], attack: [['attack', 0], ['attack', 1], ['attack', 2], ['attack', 3]] };
+  function pose(name) { var p = players[st.who]; if (p) p.seq(POSES[name] || POSES.cast, 110 / st.spd, 'hold'); }
+  function rest() { var p = players[st.who]; if (p) p.idle(); }
+
+  /* ── Boxes on the effect canvas ── */
+  function rel(el) { var H = host.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - H.left, t: r.top - H.top, w: r.width, h: r.height, b: r.bottom - H.top }; }
+  function foeBox(i) { var r = rel($('f' + i)); return { x: r.l + r.w / 2, y: r.t + r.h * 0.5, w: r.w, h: r.h, fy: r.b - r.h * 0.02 }; }
+  function plateBox(i) { var r = rel($('plates').children[i]); return { x: r.l + r.w * 0.55, y: r.t + r.h * 0.4, w: r.w * 0.7, h: r.h }; }
+  function bodyBox(i) { var r = rel([$('hero'), $('mt1'), $('mt2')][i]); return { x: r.l + r.w / 2, y: r.b - r.h * 0.5, w: r.h * 0.36, h: r.h * 0.9, fy: r.b }; }
+  function hand() { var r = rel($('hero')); return { x: r.l + r.w / 2 + r.h * 0.17, y: r.b - r.h * 0.6, r: Math.max(14, r.h * 0.07) }; }
+  function foot() { var r = rel($('hero')); return { x: r.l + r.w / 2, y: r.b }; }
+
+  /* ── Reactions ── */
+  function popAt(b, txt, cls) { var d = document.createElement('div'); d.className = 'pop ' + (cls || ''); d.textContent = txt; d.style.left = b.x + 'px'; d.style.top = (b.y - b.h * 0.15) + 'px'; d.style.animationDuration = (0.9 / st.spd) + 's'; $('pops').appendChild(d); setTimeout(function () { d.remove(); }, 1000 / st.spd); }
+  function dmgNum(power, big) { var p = power || 60; return String(Math.round(p * (1.6 + Math.random() * 0.5) * (big ? 1.2 : 1))); }
+  function hitFoe(i, power, big) { var f = $('f' + i); f.classList.remove('hit', 'big'); void f.offsetWidth; f.classList.add('hit'); if (big) f.classList.add('big'); setTimeout(function () { f.classList.remove('hit', 'big'); }, 450 / st.spd); popAt(foeBox(i), dmgNum(power, big), big ? 'big' : ''); }
+  var AIL = { bind: 'BIND', fear: 'FEAR', shock: 'SHOCK', freeze: 'FREEZE', disorient: 'DIZZY', charm: 'CHARM', scan: 'SCANNED' };
+  var WHAT = { heal: null, atk: 'ATK ▲', agi: 'AGI ▲', def: 'DEF ▲', aggro: 'TAUNT', cure: 'CURED', revive: 'REVIVED' };
+  function partyPop(box, what, amt) { if (what === 'heal') popAt(box, '+' + (amt || Math.round(60 + Math.random() * 60)), 'heal'); else popAt(box, WHAT[what] || what.toUpperCase(), 'lbl'); }
+
+  /* ── The skill being shown: { id, sk, th, who, sub, shared } ── */
+  function hitsFor(sk) {
+    var n = sk.multi ? sk.multi[0] + Math.floor(Math.random() * (sk.multi[1] - sk.multi[0] + 1)) : 1, out = [];
+    if (sk.target === 'all') { for (var k = 0; k < n; k++) out.push(0, 1, 2); }
+    else if (sk.target === 'rand') { for (var j = 0; j < n; j++) out.push(Math.floor(Math.random() * 3)); }
+    else for (var m = 0; m < n; m++) out.push(1);
+    return out;
+  }
+  function allyIdx(sk) { return sk.target === 'allies' || sk.target === 'all' ? [0, 1, 2] : sk.target === 'dead' ? [2] : [1]; }
+  function tierOf(sk) { return sk.target === 'all' ? 3 : (sk.power || 0) >= 70 ? 2 : 1; } // equinox fx-revamp.js makePlan
+
+  /* ── Now: today's Equinox, as battle.js plays it ── */
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms / st.spd); }); };
+  function kindFor(cur) { // battle.js fxHitKind
+    var sk = cur.sk, el = sk.el;
+    if (cur.th) { var look = sk.look || el; return look === 'sun' ? 'light' : (D.elements[look] ? look : 'almighty'); }
+    if (cur.id === 'golden_rope') return 'rope';
+    if (sk.type === 'insta') return el === 'light' ? 'light' : 'dark';
+    if (sk.fx && SIG_FX[sk.fx]) return sk.fx;
+    if (cur.id === 'daybreak' || el === 'light') return 'light';
+    return D.elements[el] ? el : 'strike';
+  }
+  function revampTakes(cur, hits) { // equinox fx-revamp.js makePlan + battle.js rvApi.plain: one hit per Shadow, plain damage only
+    var sk = cur.sk, seen = {};
+    if (cur.th || sk.type !== 'dmg' || !DMGEL[sk.el] || (sk.fx && SIG_FX[sk.fx]) || sk.eqxFx || /^(golden_rope|golden_tether|heavens_rope|kunai_flick)$/.test(cur.id)) return false;
+    for (var i = 0; i < hits.length; i++) { if (seen[hits[i]]) return false; seen[hits[i]] = 1; }
+    return true;
+  }
+  async function supportNow(cur, sk) {
+    var t = sk.type, idx = allyIdx(sk);
+    if (t === 'debuff') { var fs = sk.target === 'all' ? [0, 1, 2] : [1]; for (var a = 0; a < fs.length; a++) { FX.play('buff', foeBox(fs[a]), { dir: -1, stat: sk.stat }); popAt(foeBox(fs[a]), (sk.stat || 'atk').toUpperCase() + ' ▼', 'lbl'); await sleep(a < fs.length - 1 ? 120 : 380); } return; }
+    if (t === 'ailment') { FX.play(sk.el === 'charm' ? 'charm' : sk.ail ? sk.ail.id : 'fear', foeBox(1)); popAt(foeBox(1), AIL[(sk.ail && sk.ail.id) || sk.el] || 'HIT', 'lbl'); await sleep(560); return; }
+    for (var k = 0; k < idx.length; k++) {
+      var b = plateBox(idx[k]), nx = k < idx.length - 1;
+      if (t === 'heal') { FX.play('heal', b); partyPop(b, 'heal'); await sleep(nx ? 160 : 420); }
+      else if (t === 'cure') { FX.play('cure', b); partyPop(b, 'cure'); await sleep(420); }
+      else if (t === 'revive') { FX.play('revive', b); partyPop(b, 'revive'); await sleep(300); }
+      else { FX.play('buff', b, { dir: 1, stat: sk.stat || 'atk' }); partyPop(b, sk.stat || 'atk'); await sleep(nx ? 120 : 380); }
+    }
+    if (sk.tauntSelf) { FX.play('veneer', plateBox(0)); partyPop(plateBox(0), 'aggro'); await sleep(380); } // aggro / veneer event
+  }
+  async function playNow(cur) {
+    var sk = cur.sk, el = sk.el, t = sk.type;
+    pose(PHYS[el] ? 'attack' : SUPPORT_TYPES[t] || t === 'debuff' ? 'support' : 'cast');
+    await sleep(PHYS[el] ? 300 : 260);
+    if (cur.th && t === 'support') { // Yukari's Cadenza: heal all, cure, two buffs
+      for (var q = 0; q < 3; q++) { FX.play('heal', plateBox(q)); partyPop(plateBox(q), 'heal', 999); await sleep(q < 2 ? 160 : 420); }
+      for (var r = 0; r < 3; r++) { FX.play('cure', plateBox(r)); } await sleep(420);
+      for (var s = 0; s < 3; s++) { (sk.buffs || []).forEach(function (b) { FX.play('buff', plateBox(s), { dir: 1, stat: b }); }); } await sleep(380);
+      return rest();
+    }
+    if (t !== 'dmg' && t !== 'insta' && t !== 'orgia') {
+      if (!PHYS[el]) { var ms = FX.charge(el, hand()); if (ms > 0) await sleep(ms); }
+      await supportNow(cur, sk); return rest();
+    }
+    var hits = hitsFor(sk), heavy = t === 'dmg' && (sk.target === 'all' || /dyne$/.test(cur.id));
+    if (revampTakes(cur, hits)) { // today's Equinox: the revamp's base effect takes it (its sigil instead of the hand charge)
+      await RV.cast({ el: el, tier: tierOf(sk), variant: Math.random() < 0.5 ? 'A' : 'B', from: hand(), foot: foot(), targets: hits.map(foeBox), by: cur.who,
+        onPose: pose, onHit: function (i, big) { hitFoe(hits[i], sk.power, big || heavy); } });
+    } else {
+      if (!PHYS[el] && !cur.th && t !== 'orgia') { var ms2 = FX.charge(el, hand()); if (ms2 > 0) await sleep(ms2); }
+      var kind = kindFor(cur), o = { crit: false, heavy: heavy, by: cur.who, color: (D.elements[el] || {}).color };
+      if (kind === 'rope') { var pr = rel($('plates').children[0]); o.from = { x: pr.l + pr.w * 0.4, y: pr.t }; }
+      if (t === 'insta') { o.holy = el === 'light'; o.insta = true; }
+      if (cur.th && (sk.look === 'sun')) o.holy = true;
+      for (var n = 0; n < hits.length; n++) {
+        var lead = FX.play(kind, foeBox(hits[n]), o) || 0;
+        if (lead > 40) await sleep(lead);
+        if (t === 'insta') popAt(foeBox(hits[n]), 'BANISHED', 'lbl'); else hitFoe(hits[n], sk.power, heavy);
+        await sleep(n < hits.length - 1 ? 240 : 460);
+      }
+    }
+    if (sk.ail && !cur.shared) { var at = sk.target === 'all' ? [0, 1, 2] : [hits[hits.length - 1]]; at.forEach(function (i) { FX.play(sk.ail.id === 'bind' ? 'bind' : sk.ail.id, foeBox(i)); popAt(foeBox(i), AIL[sk.ail.id] || '', 'lbl'); }); await sleep(560); }
+    if (sk.drain) { FX.play('heal', plateBox(0)); partyPop(plateBox(0), 'heal'); await sleep(420); }
+    var ph = sk.partyHeal || (cur.th && sk.heal) || 0;
+    if (ph) for (var h = 0; h < 3; h++) { FX.play('heal', plateBox(h)); partyPop(plateBox(h), 'heal'); await sleep(h < 2 ? 160 : 420); }
+    if (sk.partyBuff) for (var g = 0; g < 3; g++) { sk.partyBuff.forEach(function (b) { FX.play('buff', plateBox(g), { dir: 1, stat: b }); }); await sleep(g < 2 ? 120 : 380); }
+    rest();
+  }
+
+  /* ── New ── */
+  function sharedSpec(sk) { // a shared skill in the generic revamp: its element and tier (heals / buffs / ailments mapped)
+    var t = sk.type;
+    if (t === 'heal' || t === 'cure' || t === 'revive') return { el: 'heal', tier: sk.target === 'allies' ? 3 : (sk.power || 0) >= 60 || t === 'revive' ? 2 : 1, ally: true };
+    if (t === 'buff') return { el: 'buff', tier: sk.target === 'allies' ? 3 : 1, ally: true };
+    if (t === 'debuff') return { el: 'buff', tier: sk.target === 'all' ? 3 : 1, ally: false, sheetOpts: { dir: -1, stat: sk.stat || 'atk' } };
+    if (t === 'ailment') return { el: 'fear', tier: sk.target === 'all' ? 3 : 1, ally: false, ail: sk.ail ? sk.ail.id : sk.el };
+    if (t === 'insta') return { el: sk.el === 'light' ? 'light' : 'dark', tier: /on$/.test(sk.name.toLowerCase()) ? 2 : 1, ally: false };
+    return { el: DMGEL[sk.el] ? sk.el : 'almighty', tier: tierOf(sk), ally: false };
+  }
+  async function playNew(cur) {
+    var sk = cur.sk, sig = cur.th ? SG.theurgy(cur.who) : SG.get(cur.id);
+    var fromB = hand(), ft = foot(), pb = [0, 1, 2].map(bodyBox);
+    if (!sig) { // shared: 173's generic (with take C now), pinned by the Shared take control
+      var sp = cur.shared ? { el: st.el, tier: st.tier + 1, ally: st.el === 'heal' || st.el === 'buff' } : sharedSpec(sk);
+      var idx = sp.ally ? (sp.tier === 3 ? [0, 1, 2] : [1]) : (sp.tier === 3 ? [0, 1, 2] : [1]);
+      var tg = idx.map(function (i) { return sp.ally ? bodyBox(i) : foeBox(i); });
+      await RV.cast({ el: sp.el, tier: sp.tier, variant: st.v, from: fromB, foot: ft, targets: tg, by: cur.who, sheetOpts: sp.sheetOpts,
+        onPose: pose, onHit: function (i, big) { if (sp.ally) partyPop(bodyBox(idx[i]), sp.el === 'heal' ? 'heal' : 'atk'); else if (sp.ail) popAt(foeBox(idx[i]), AIL[sp.ail] || 'HIT', 'lbl'); else if (sp.sheetOpts) popAt(foeBox(idx[i]), 'ATK ▼', 'lbl'); else hitFoe(idx[i], sk ? sk.power : [40, 74, 60][st.tier], big || sp.tier === 3); } });
+      if (sp.ail && !st.reduced) idx.forEach(function (i) { SG.ailAt(foeBox(i), sp.ail); });
+      return rest();
+    }
+    // a signature: its own recipe through the revamp's cast (settings, hitstop, grade, sheets), its own still for reduced motion
+    var el = sig.el, ally = sk.type !== 'dmg' && sk.type !== 'orgia' && sk.type !== 'debuff';
+    var hits = hitsFor(sk), tIdx, targets, hitsArg = null;
+    if (ally) { tIdx = allyIdx(sk); if (cur.th) tIdx = [0, 1, 2]; targets = tIdx.map(bodyBox); }
+    else if (sk.target === 'one' || sk.target === undefined) { tIdx = [1]; targets = [foeBox(1)]; }
+    else { tIdx = [0, 1, 2]; targets = tIdx.map(foeBox); if (sk.target === 'rand') hitsArg = hits; }
+    var ail = sk.ail ? sk.ail.id : null;
+    var data = { party: pb, hits: hitsArg, ail: ail,
+      onAil: function (i, id) { var b = targets[i]; if (b) popAt(b, AIL[id] || id.toUpperCase(), 'lbl'); },
+      onParty: function (i, what) { if (pb[i]) partyPop(pb[i], what); } };
+    await RV.cast({ el: el, tier: cur.th ? 3 : tierOf(sk), recipe: sig.run, still: SG.still(cur.id === 'daybreak' ? cur.who : sig.who || cur.who, cur.id), sigId: cur.id, data: data,
+      P: (SG.acc && (SG.acc[cur.who] || SG.acc.solar)), sheet: SHEET_OF(el, sk), sheetOpts: sk.type === 'debuff' ? { dir: -1, stat: sk.stat } : el === 'buff' ? { dir: 1, stat: sk.stat || 'def' } : null,
+      from: fromB, foot: ft, targets: targets, by: cur.who, onPose: pose,
+      onHit: function (i, big) { if (ally) { if (!/feather_veil|birth_order|still_water|black_tortoise|spirit_bells/.test(cur.id)) partyPop(pb[tIdx[i]], el === 'heal' ? 'heal' : sk.stat || 'def', cur.th ? 999 : 0); else partyPop(pb[tIdx[i]], sk.stat || 'cure'); }
+        else if (sk.type === 'debuff') popAt(foeBox(tIdx[i]), (sk.stat || 'def').toUpperCase() + ' ▼', 'lbl');
+        else hitFoe(tIdx[i], sk.power, big || cur.th); } });
+    rest();
+  }
+  // which of Kat's sheets plays under a signature's hits: the element's (light has none in Equinox, so the code light carries it)
+  function SHEET_OF(el, sk) { if (sk && sk.type === 'debuff') return 'buff'; return { fire: 'fire', ice: 'ice', elec: 'elec', wind: 'wind', light: null, dark: 'dark', almighty: 'almighty', slash: 'slash', strike: 'strike', pierce: 'pierce', heal: 'heal', buff: 'buff' }[el] || null; }
+
+  /* ── The banner, as the game's ── */
+  var banT = 0;
+  function banner(cur) {
+    var sk = cur.sk, el = cur.shared ? st.el : (cur.th ? (sk.look === 'sun' ? 'almighty' : sk.el || 'heal') : sk.el);
+    var ic = ICON[el] && XA && XA.uiImg ? XA.uiImg('el-' + ICON[el], '', '') : '';
+    var nm = cur.shared ? NAMES[st.el][st.tier] : sk.name;
+    var sub = cur.th ? 'Theurgy · ' + nice(cur.who) : cur.sub || ((D.personas && member(cur.who) && D.personas[member(cur.who).persona] || {}).name) || '';
+    $('banHost').innerHTML = '<div class="bt-banner' + (cur.th ? ' th' : '') + '">' + ic + '<span>' + nm + (sub ? '<small>' + sub + '</small>' : '') + '</span></div>';
+    clearTimeout(banT); banT = setTimeout(function () { $('banHost').innerHTML = ''; }, 1100 / Math.min(st.spd, 2) + (cur.th ? 600 : 0));
+  }
+
+  async function play() {
+    if (busy) { queued = true; return; }
+    var cur = current(); if (!cur) return;
+    busy = true;
+    try {
+      tag();
+      if (st.mode === 'now') { banner(cur); await playNow(cur); }
+      else if (st.mode === 'new') { banner(cur); await playNew(cur); }
+      else { tag('now'); banner(cur); await playNow(cur); await sleep(600); tag('new'); banner(cur); await playNew(cur); }
+    } catch (e) { if (window.console) console.error(e); }
+    busy = false;
+    if (queued) { queued = false; play(); }
+  }
+
+  /* ── UI ── */
+  function skillsOf(w) {
+    var m = member(w), out = [];
+    (m.sig || []).forEach(function (id) { if (SK[id]) out.push({ id: id, sk: SK[id], who: w }); });
+    (EXTRA[w] || []).forEach(function (e) { if (SK[e[0]]) out.push({ id: e[0], sk: SK[e[0]], who: w, sub: e[1] }); });
+    if (m.theurgy) out.push({ id: 'th-' + w, sk: m.theurgy, who: w, th: true });
+    return out;
+  }
+  function current() {
+    if (st.pick === 'shared') return { id: 'shared', shared: true, who: st.who, sk: { name: NAMES[st.el][st.tier], el: st.el, type: 'dmg', power: [40, 74, 60][st.tier] } };
+    var list = skillsOf(st.who); return list.find(function (s) { return s.id === st.pick; }) || list[0];
+  }
+  function isSig(s) { return s.th ? !!SG.theurgy(s.who) : SG.has(s.id); }
+  function tag(force) { var m = force || st.mode; $('modeTag').innerHTML = m === 'new' ? 'New · <em>signature</em>' : m === 'now' ? 'Now · <em>today\'s game</em>' : 'Now <em>then</em> New'; }
+  function press(box, attr, val) { box.querySelectorAll('button[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+  function whoBtns() { $('cWho').insertAdjacentHTML('beforeend', ORDER.map(function (w) { return '<button type="button" data-who="' + w + '" aria-pressed="' + (w === st.who) + '"><span class="hd">' + headHtml(w) + '</span>' + nice(w) + '</button>'; }).join('')); }
+  function skillBtns() {
+    $('cSk').querySelectorAll('button').forEach(function (b) { b.remove(); });
+    var list = skillsOf(st.who); if (!st.pick || (st.pick !== 'shared' && !list.some(function (s) { return s.id === st.pick; }))) st.pick = (list.find(isSig) || list[0]).id;
+    $('cSk').insertAdjacentHTML('beforeend', list.map(function (s) {
+      var el = s.th ? (s.sk.el || 'heal') : s.sk.el, ic = ICON[el] && XA && XA.uiImg ? XA.uiImg('el-' + ICON[el], '', '') : '';
+      return '<button type="button" data-sk="' + s.id + '" class="' + (s.th ? 'th' : '') + '" aria-pressed="' + (s.id === st.pick) + '">' + ic + s.sk.name + (isSig(s) ? '<em class="sig">✦ ' + (s.th ? 'Theurgy' : 'signature') + '</em>' : '<em>shared</em>') + '</button>';
+    }).join(''));
+  }
+  function tierBtns() { $('cTier').querySelectorAll('button').forEach(function (b) { b.remove(); }); $('cTier').insertAdjacentHTML('beforeend', NAMES[st.el].map(function (n, i) { return '<button type="button" data-tier="' + i + '" aria-pressed="' + (st.pick === 'shared' && i === st.tier) + '">' + n + ' <small>(' + ['one', 'one, stronger', 'all'][i] + ')</small></button>'; }).join('')); }
+  function elBtns() { $('cEl').insertAdjacentHTML('beforeend', EL.map(function (e) { var ic = ICON[e[0]] && XA && XA.uiImg ? XA.uiImg('el-' + ICON[e[0]], '', '') : ''; return '<button type="button" data-el="' + e[0] + '" aria-pressed="false">' + ic + e[1] + '</button>'; }).join('')); }
+  function describe() {
+    var cur = current(); if (!cur) return;
+    if (cur.shared) {
+      $('desc').innerHTML = '<b>' + NAMES[st.el][st.tier] + ' (shared):</b> takes A and B are demo 173\'s; new take C: ' + C_DESC[st.el][st.tier] + '.<small>Random picks A, B or C each cast; pin one above. Cast by ' + nice(st.who) + '; Now plays today\'s game (the revamp\'s A or B for damage, fx.js for heals, buffs and Fear).</small>';
+      return;
+    }
+    var sig = cur.th ? SG.theurgy(cur.who) : SG.get(cur.id), sk = cur.sk;
+    var hitsTxt = sk.multi ? (sk.multi[0] === sk.multi[1] ? sk.multi[0] + ' hits' : sk.multi[0] + ' to ' + sk.multi[1] + ' hits') : '';
+    var facts = [sk.el || (cur.th ? 'heal' : ''), sk.type === 'dmg' ? (sk.target === 'all' ? 'all foes' : sk.target === 'rand' ? 'random foes' : 'one foe') : sk.target === 'allies' ? 'the party' : sk.target, hitsTxt, sk.ail ? sk.ail.id : ''].filter(Boolean).join(' · ');
+    var now = cur.th ? 'the Theurgy cut-in (not in this demo), then the ' + kindFor(cur) + ' effect on each target' :
+      sk.type !== 'dmg' ? 'fx.js\'s ' + ({ heal: 'heal', cure: 'cure', revive: 'revive', buff: 'buff', debuff: 'debuff' }[sk.type] || sk.type) + ' effect on each card' :
+      revampTakes(cur, sk.target === 'rand' ? [0, 1, 2, 0] : sk.target === 'all' ? [0, 1, 2].concat(sk.multi && sk.multi[0] > 1 ? [0] : []) : sk.multi && sk.multi[1] > 1 ? [1, 1] : [1]) ? 'the base revamp (173\'s New, take A or B), since it\'s a plain damage skill' :
+      'the charge at her hand, then fx.js\'s ' + kindFor(cur) + ' effect on each hit';
+    $('desc').innerHTML = '<b>' + sk.name + (cur.sub ? ' (' + cur.sub + ')' : '') + ':</b> ' + (sig ? sig.d : 'a shared skill: 173\'s generic effect (A / B / C), as for anyone who knows it.') +
+      '<small>' + facts + '. Now: ' + now + '.</small>';
+  }
+  whoBtns(); elBtns(); tierBtns(); skillBtns();
+  $('cMode').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.id === 'bPlay') { play(); return; } st.mode = b.dataset.mode; press($('cMode'), 'data-mode', st.mode); tag(); play(); });
+  $('cWho').addEventListener('click', function (e) { var b = e.target.closest('button[data-who]'); if (!b || busy) return; st.who = b.dataset.who; press($('cWho'), 'data-who', st.who); if (st.pick !== 'shared') st.pick = null; placeFighters(); skillBtns(); describe(); });
+  $('cSk').addEventListener('click', function (e) { var b = e.target.closest('button[data-sk]'); if (!b) return; st.pick = b.dataset.sk; press($('cSk'), 'data-sk', st.pick); press($('cEl'), 'data-el', '-'); press($('cTier'), 'data-tier', '-'); describe(); play(); });
+  $('cEl').addEventListener('click', function (e) { var b = e.target.closest('button[data-el]'); if (!b) return; st.el = b.dataset.el; st.pick = 'shared'; press($('cEl'), 'data-el', st.el); press($('cSk'), 'data-sk', '-'); tierBtns(); describe(); play(); });
+  $('cTier').addEventListener('click', function (e) { var b = e.target.closest('button[data-tier]'); if (!b) return; st.tier = +b.dataset.tier; st.pick = 'shared'; press($('cTier'), 'data-tier', st.tier); press($('cEl'), 'data-el', st.el); press($('cSk'), 'data-sk', '-'); describe(); play(); });
+  $('cVar').addEventListener('click', function (e) { var b = e.target.closest('button[data-var]'); if (!b) return; st.v = b.dataset.var; press($('cVar'), 'data-var', st.v); if (st.pick === 'shared' && st.mode !== 'now') play(); });
+  $('cSet').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.spd) { st.spd = +b.dataset.spd; press($('cSet'), 'data-spd', st.spd); }
+    else { var k = b.dataset.set; st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); if (k === 'art') b.textContent = 'Effect art: ' + (st.art ? 'on' : 'off'); }
+    applySettings();
+  });
+  function applySettings() { if (SG && SG.setArt) SG.setArt(st.art); window.__rvRM = st.reduced; FX.setCalm(st.calm); FX.setQuality(st.perf ? 'low' : 'auto'); RV.resize(); }
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === document.body) { e.preventDefault(); play(); } });
+
+  /* ── Start ── */
+  placeFighters();
+  FX.attach(host, { speed: function () { return st.spd; } });
+  RV.attach({ front: host, back: $('backfx'), cam: $('cam'), world: $('world'), grade: $('grade'), flash: $('flash'),
+    speed: function () { return st.spd; }, settings: function () { return { calm: st.calm, perf: st.perf, reduced: st.reduced, shake: st.shake }; } });
+  applySettings(); tag(); describe();
+  var count = ORDER.reduce(function (n, w) { return n + skillsOf(w).filter(isSig).length; }, 0);
+  window.__sigDemo = { st: st, play: play, now: playNow, nu: playNew, skillsOf: skillsOf, count: count, select: function (w, id) { st.who = w; st.pick = id; placeFighters(); skillBtns(); describe(); } };
+})();
+</script>
+</body>
+</html>
