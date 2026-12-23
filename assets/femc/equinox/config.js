@@ -310,6 +310,13 @@ window.FEMC_GAME_CONFIG = {
       if (last.route) S.flags[`eqx-from-${last.world}-${last.route}`] = true;
     } else S.flags['eqx-from-none'] = true;
     G.save();
+  },
+  // New Game+ (core.js newGamePlus, Dec 23 2026): the new year starts from fresh(), so keep what came over from Solstice (the
+  // epilogues it finished, for the opening's lines) and the eqx-from-* flags every import echo reads; otherwise they'd go quiet.
+  ngCarry(old, S) {
+    if (old.solstice) S.solstice = JSON.parse(JSON.stringify(old.solstice));
+    S.flags = S.flags || {};
+    Object.keys(old.flags || {}).forEach(k => { if (/^eqx-from-/.test(k) && old.flags[k]) S.flags[k] = true; });
   }
 };
 // Act VI (Dec 18 2026, art HM31): Dalnim's art follows Haechan's moon look (story flag eqx-s6-moon, set 3/20), read live from the

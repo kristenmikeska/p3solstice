@@ -2071,6 +2071,8 @@ window.FemcGame = (() => {
     if (S.gacha && S.gacha.cos === undefined) delete S.gacha.cos;
     // Velvet Trials' records, one-time rank rewards and bosses seen carry over (trials.js).
     if (old.gacha && old.gacha.trials) S.gacha.trials = clone(old.gacha.trials);
+    // A game's own carry-over (Dec 23 2026: Equinox's config.js ngCarry keeps the Solstice import and its eqx-from-* echo flags).
+    if (typeof CFG.ngCarry === 'function') { try { CFG.ngCarry(old, S); } catch (e) {} }
     save();
   }
 
