@@ -45,6 +45,9 @@ window.FEMC_GAME_CONFIG = {
       return [...new Set(worlds.flatMap(w => MAP[w] || []))];
     }
   },
+  // Link ids Solstice's shared files name that are one link here (Dec 23 2026; core.js `linkOf`): Solstice's Rio and Saori are
+  // Equinox's duo link 'rio-saori', so clubs.js's tennis (ifRank rio) and library (ifRank saori) lines read the duo's rank.
+  linkAlias: { rio: 'rio-saori', saori: 'rio-saori' },
   // Everyone who woke on 4/6 already knows Solar: met from the first school day (core.js knownTick), not "???" before rank 1.
   // Later arrivals are met in their own first scenes.
   knownFrom: { akihiko: '4/8', mitsuru: '4/8', yukari: '4/8', junpei: '4/8', aigis: '4/8', 'ken-koromaru': '4/8', shinjiro: '4/8',

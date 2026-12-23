@@ -1,15 +1,18 @@
 /* Persona 3: Equinox · the ski weekend (demo 105, mockups/equinox-ideas/trip-snow.html, ported Dec 4 2026; the engine is
    equinox/trips.js, whose header documents the data shape). Trip id 'snow' (the art's name: eqx-trip-snow-*, trips/snow/).
-   Dates (lead, Dec 2): Sun 1/9 to Mon 1/10, the Coming of Age Day long weekend; home by Monday evening. Separate from the inn.
+   Dates (Dec 23 2026, Kat's trip-spacing rule: a week between multi-day trips; was Sun 1/9 to Mon 1/10, three days after the
+   inn): Sat 1/15 to Sun 1/16. Gekkoukan is shut on Saturday 1/15 for the entrance tests (calendar.js events; Jungwon's and
+   Jaehyun's 1/15 texts), so the weekend is free; home on Sunday afternoon, in time for the dorm's Sunday supper (1/16 evening,
+   story-between-3.js), which the cal's `only` leaves to the day. Set up by the dorm-chat text on 1/12 (texts.js).
    Who comes: the dorm and the friends Solar has met, each if around (trips.js `around`). Declinable: the invitation has
    "(Stay home this time.)", which gives the two days back.
-   The day:   1/9   early    depart (title card, the invitation, the lodge)
+   The day:   1/15  early    depart (title card, the invitation, the lodge)
                     after    plan (the planner: Day 1 morning, afternoon)
                     evening  downhill (the last run; the rare whiteout and the figure in red)
                     late     lodge (the fire with whoever she picks; the rare 2 a.m. chairlift)
-              1/10  early    siege (the snowball siege, dorm vs guesthouse)
+              1/16  early    siege (the snowball siege, dorm vs guesthouse)
                     after    home (the bus down)
-                    evening  nothing (skipped, as the beach's late) · late the plain bedtime
+                    evening  not a trip slot (cal `only`): the Sunday supper and the rest of the day are ordinary
    Ported as the demo plays, with (lead's decisions, Dec 2): one night not two (Day 1 ends at the fire, Day 2 is the siege and
    the bus); the snowball teams are the dorm (Solar, with Haechan by her when he came) against the guesthouse (Jungwon, Jihoon,
    Minji: whoever came), Jungwon captains his side when he's there (a NEW line), Koromaru referees (if he came); if nobody from
@@ -59,7 +62,7 @@
     let h = ''; for (let i = 0; i < 40; i++) h += `<i style="left:${Math.random() * 110 - 10}%;animation-duration:${(4 + Math.random() * 5).toFixed(1)}s;animation-delay:-${(Math.random() * 8).toFixed(1)}s"></i>`;
     s.innerHTML = h;
   }
-  const PLAN = { title: 'The lodge · <span>day plan</span>', sub: '1/9 – 1/10 · Coming of Age Day', slots: [
+  const PLAN = { title: 'The lodge · <span>day plan</span>', sub: '1/15 – 1/16 · entrance-test weekend', slots: [
     { k: 'Day 1 · Morning', q: 'Fresh powder. What first?', places: [
       { n: 'Ski lesson', s: 'the bunny slope, humiliating', bg: 'eqx-trip-snow-bunny', ic: 0, cg: { n: 'eqx-trip-snow-lesson', who: ['haechan', 'jungwon', 'hyein', 'junpei'] }, who: ['haechan', 'jungwon', 'hyein', 'junpei'], lines: {
         haechan: 'He claims he can ski. He cannot ski. He falls on her, twice, and says the second time was on purpose.',
@@ -89,10 +92,10 @@
   function depart(T, done) {
     const F = T.F, s = T.st;
     T.setBg(F, 'eqx-trip-snow-lodge-day', 'brightness(.75)'); snow(T);
-    T.card(F, { k: 'Equinox · 1/9 · long weekend', t: 'Ski <span>weekend</span>', p: 'Mitsuru’s lodge, a bus full of the dorm, a sky the color of milk.', art: T.uiSrc('ui-card') }, () => { // Dec 13 2026 (Kat's answers) (American spelling)
+    T.card(F, { k: 'Equinox · 1/15 · weekend away', t: 'Ski <span>weekend</span>', p: 'Mitsuru’s lodge, a bus full of the dorm, a sky the color of milk.', art: T.uiSrc('ui-card') }, () => { // Dec 13 2026 (Kat's answers) (American spelling)
       let stay = false;
       T.scene(F, [
-        { t: 'Mitsuru has the Kirijo lodge for the long weekend, and room for the dorm and the guesthouse both. The bus leaves at six. Is Solar coming?' /* NEW */,
+        { t: 'The school is shut for the entrance tests, and Mitsuru has the Kirijo lodge for the weekend, with room for the dorm and the guesthouse both. The bus leaves at six. Is Solar coming?' /* NEW */ /* Dec 23 2026 (trip spacing): was "for the long weekend" */,
           pick: [{ t: '(Find her gloves and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }
       ], () => {
         if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
@@ -412,18 +415,19 @@
     const F = T.F;
     T.setBg(F, 'eqx-trip-snow-lodge-day', 'brightness(.6)'); snow(T);
     T.scene(F, [{ k: 'Day 2 · afternoon<small>The bus</small>', t: 'The bus down the mountain is quiet. Half of them sleep. Solar watches the snow until it turns to rain.' }],
-      () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Home by dark, everyone’s boots still wet.' /* NEW */ }, () => done(), 3200));
+      () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Home by four, in time for Sunday supper, everyone’s boots still wet.' /* NEW */ /* Dec 23 2026 (trip spacing) */ }, () => done(), 3200));
   }
 
   D.snow = {
     id: 'snow', title: 'The ski weekend', place: 'The ski lodge', music: 'trip', bg: 'eqx-trip-snow-lodge-day',
-    cal: { from: '1/9', to: '1/10', place: 'The ski lodge', slots: ['early', 'after', 'evening', 'late'], note: 'A long weekend at the Kirijo lodge in the mountains.' },
+    cal: { from: '1/15', to: '1/16', place: 'The ski lodge', slots: ['early', 'after', 'evening', 'late'], only: { '1/15': ['early', 'after', 'evening', 'late'], '1/16': ['early', 'after'] },
+      note: 'A weekend at the Kirijo lodge in the mountains, while the school is shut for the entrance tests.' },
     /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['akihiko', 'mitsuru', 'ken', 'koromaru', 'junpei', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
     // missing pictures stand in for each other until cut (trips.js realBg; both cut since art batch 225a)
     ph: { 'eqx-trip-snow-sled': 'eqx-trip-snow-lodge-day', 'eqx-trip-snow-whiteout': 'eqx-trip-snow-slope' },
     days: {
-      '1/9': { early: 'depart', after: 'plan', evening: 'downhill', late: 'lodge' },
-      '1/10': { early: 'siege', after: 'home' }
+      '1/15': { early: 'depart', after: 'plan', evening: 'downhill', late: 'lodge' },
+      '1/16': { early: 'siege', after: 'home' }
     },
     parts: { depart: Object.assign(depart, { noBegin: true }), plan, downhill, lodge, siege, home }
   };

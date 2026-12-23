@@ -221,7 +221,9 @@ for name in sorted(ev_refs - seen):
 for sp in sorted(speakers):
     if sp not in portraits and sp not in faces and sp not in cast:
         add(*locate(sp, ['s', 'T', 'S']), 'speaker')
-for name in sorted(link_refs - link_ids):
+# config.js linkAlias (core.js linkOf): a shared file's old id that reads as one of Equinox's links
+link_alias = {k for k, v in (cfg.get('linkAlias') or {}).items() if v in link_ids}
+for name in sorted(link_refs - link_ids - link_alias):
     add(*locate(name, ['ifRank', 'ifRomance', 'ifReversed', 'ifMet', 'asLink', 'rank']), 'link-ref')
 
 cal = G.get('FEMC_GAME_CALENDAR') or {}

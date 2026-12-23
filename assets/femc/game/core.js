@@ -696,8 +696,12 @@ window.FemcGame = (() => {
     D.events.forEach(e => Object.assign(CAST, e.cast || {}));
     Object.assign(CAST, W.FEMC_GAME_PROLOGUE?.cast || {}); // a prologue may name its speakers (Equinox's)
   }
-  const progress = id => (S.links[id] ||= { rank: 0, xp: 0, seen: [], rankDay: {}, hung: 0, push: 0, reversed: false });
-  const isMet = id => S.met.includes(id);
+  // Another game may fold a shared file's link id into one of its own (FEMC_GAME_CONFIG.linkAlias = { old id: its id }; Equinox:
+  // rio / saori → 'rio-saori'). Solstice has none, so every id reads as itself.
+  const LINK_ALIAS = CFG.linkAlias || {};
+  const linkOf = id => LINK_ALIAS[id] || id;
+  const progress = id => (S.links[id = linkOf(id)] ||= { rank: 0, xp: 0, seen: [], rankDay: {}, hung: 0, push: 0, reversed: false });
+  const isMet = id => S.met.includes(linkOf(id));
   const written = l => (l.ranks || []).filter(r => r && r.scene).length;
   const linkName = l => (isMet(l.id) ? l.name : '???');
   // { R|S|H: n } per world, { total: n } across all three (S.route.frags counts what each world has found).

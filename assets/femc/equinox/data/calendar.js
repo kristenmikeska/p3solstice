@@ -64,7 +64,7 @@ window.FEMC_GAME_CALENDAR = {
     '1/15': 'Entrance Tests', '3/3': 'Hinamatsuri'
   },
   // Trips (Dec 2 2026): equinox/trips.js turns this into a getter that adds one entry per data/trips/<trip>.js (school 11/4-11/6,
-  // beach 7/22, the inn 1/4-1/6), minus a trip Solar turned down. Only femc-equinox-game.html loads it; this list stays empty.
+  // beach 7/22, the inn 1/4-1/6, the ski weekend 1/15-1/16), minus a trip Solar turned down. Only femc-equinox-game.html loads it; this list stays empty.
   trips: [],
   // Mon-Thu of the same term weeks as Solstice's (one day earlier in 2010); results the following Monday or Saturday.
   exams: [
@@ -118,6 +118,7 @@ window.FEMC_GAME_CALENDAR = {
     /* sweep 2 (Nov 28): days the scenes describe (eqx-rm-wraps 6/25 still raining; eqx-bt3-third 1/8 wet umbrellas; 1/11 the
        first heavy snow, texts.js eqa-dorm-winter and eq-0111-home-h; eqx-hs-rehearsal 2/9 clear and bitter) */
     '6/25': 'rain', '1/8': 'rain', '1/11': 'snow', '2/9': 'clear',
+    /* Dec 23 2026: the ski weekend's Sunday home (data/trips/ski.js 1/15-1/16); dry for the 1/16 Sunday supper's walk on the street */ '1/16': 'cloudy',
     '2/18': 'clear', '3/1': 'cloudy', '3/3': 'clear', '3/4': 'clear', '3/5': 'clear', '3/6': 'clear' },
   weatherLevels: {},
   // The extension (see the header). Read only while S.flags[flag] is set; dates carry their year. ranks: link tops while it's

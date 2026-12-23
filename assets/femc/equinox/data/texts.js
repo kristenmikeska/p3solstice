@@ -1038,10 +1038,11 @@
         { t: 'coming. three pairs of socks', link: 'parents-hoax', notes: 3, then: [{ from: 'kim-mom', t: 'Four. Mrs. Lee from Incheon has cold feet and won\'t say.' }] },
         { t: "i'm asleep", link: 'parents-hoax', notes: 1, then: [{ from: 'kim-mom', t: 'You are typing.' }] }
       ] },
-      // Dec 19 2026 (trip audit): the ski weekend (data/trips/ski.js, Sun 1/9-Mon 1/10), announced the day after the inn.
-      { id: 'eq-0107-dorm', thread: 'dorm', date: '1/7', slot: 'evening', msgs: [
-        { from: 'mitsuru', t: 'The Kirijo lodge is open for the long weekend. The bus leaves Sunday at six.' },
-        { from: 'junpei', t: 'we JUST got back' },
+      // Dec 19 2026 (trip audit): the ski weekend (data/trips/ski.js). Dec 23 2026 (Kat's trip spacing): the trip moved to
+      // Sat 1/15-Sun 1/16 (school shut for the entrance tests), so this moved from 1/7 to Wed 1/12, the day after the first snow.
+      { id: 'eq-0112-dorm', thread: 'dorm', date: '1/12', slot: 'evening', msgs: [
+        { from: 'mitsuru', t: "The school is closed on Saturday for the entrance tests. The Kirijo lodge is open for the weekend. The bus leaves Saturday at six. We'll be back for Sunday supper." },
+        { from: 'junpei', t: 'we were JUST at the inn' },
         { from: 'akihiko', t: 'Snow.' },
         { from: 'junpei', t: "that's not a sentence senpai" }
       ], reply: [
