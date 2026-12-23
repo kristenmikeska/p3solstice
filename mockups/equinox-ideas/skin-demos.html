@@ -1,0 +1,248 @@
+<!-- DESIGN MOCKUP ONLY (Dec 23 2026). Demo 176: seven skin ideas for Solar -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skin demos · Equinox</title>
+<!-- Kat, Dec 23: "I like those suggested skin ideas. I just want them to feel Solar styled, with the alternative / gothy
+     style. Can you make some demos of them?" Seven outfit ideas for the Equinox Wardrobe (EQUINOX-WARDROBE-PLAN.md), written
+     up for Kat to react to; nothing here is in the game. Each card: name, write-up, an A / B choice, and a test picture from
+     art/looks/demo/skd<n>.webp (EQUINOX-ART-TODO section 109, SKD1-7). Until a picture exists its <img> removes itself and the
+     drawn silhouette under it shows. Static page: no script but that onerror, no audio. Palette and type as demo 172. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0304; --deep: #120406; --blood: #2a0509; --clot: #4a0a12; --crim: #8f0b1f; --red: #d7102c; --red2: #ff5a5f;
+  --bone: #f6efe9; --ash: #9a7f7c;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ink); color: var(--bone); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+
+.top { max-width: 1320px; margin: 0 auto; padding: 22px 16px 10px; }
+.top .back { font: 600 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--ash); }
+.top .back:hover { color: var(--bone); }
+.top .kick { display: block; margin-top: 14px; font: italic 800 13px/1 var(--loud); letter-spacing: .32em; text-transform: uppercase; color: var(--red2); }
+.top h1 { margin: 6px 0 0; font: italic 900 clamp(38px, 6vw, 70px)/.9 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--clot); }
+.top h1 span { color: var(--red); }
+.top p { margin: 10px 0 0; max-width: 72ch; font-size: 16px; line-height: 1.45; color: #d9c9c3; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.jump a { padding: 8px 13px 7px; background: var(--deep); border: 1px solid var(--clot); font: italic 800 14px/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--bone);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.jump a:hover { background: var(--red); color: var(--ink); border-color: var(--red); }
+
+.list { max-width: 1320px; margin: 0 auto; padding: 14px 16px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 1fr)); gap: 26px; }
+.look { display: grid; grid-template-columns: minmax(170px, 38%) 1fr; gap: 16px; background: var(--deep); border: 1px solid var(--blood); padding: 14px; scroll-margin-top: 12px; }
+.look:target { border-color: var(--crim); }
+
+.pic { position: relative; align-self: start; aspect-ratio: 2 / 3; overflow: hidden; isolation: isolate; border: 1px solid var(--blood);
+  background: radial-gradient(ellipse at 50% 38%, #3a0810, #150406 62%, #070203); }
+.pic::before { content: ""; position: absolute; inset: 0; z-index: 0; background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(143, 11, 31, .1) 22px 23px); }
+.pic .ghost { position: absolute; z-index: 0; left: -4%; top: 4%; font: italic 900 clamp(46px, 7vw, 84px)/.8 var(--loud); text-transform: uppercase; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1px rgba(215, 16, 44, .38); transform: rotate(-8deg); white-space: nowrap; }
+.pic .sil { position: absolute; z-index: 1; left: 50%; bottom: 22%; height: 60%; transform: translateX(-50%); }
+.pic .sil g { fill: #060203; stroke: var(--crim); stroke-width: 1.2; stroke-linejoin: round; }
+.pic .wait { position: absolute; z-index: 2; left: 0; right: 0; bottom: 11%; margin: 0; text-align: center; font: 500 12px/1.4 var(--body); color: var(--ash); }
+.pic .wait b { display: block; font: italic 800 14px/1.2 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--bone); }
+.pic img { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  background: radial-gradient(ellipse at 50% 38%, #4a0a12, #1b0507 62%, #0a0304); }
+.pic .sw { position: absolute; z-index: 4; left: 8px; bottom: 8px; display: flex; gap: 4px; }
+.pic .sw i { width: 16px; height: 16px; border: 1px solid rgba(246, 239, 233, .45); transform: skewX(-10deg); }
+
+.txt header { display: flex; align-items: flex-start; gap: 10px; }
+.txt .no { font: italic 900 40px/.9 var(--loud); color: var(--red); }
+.txt small { display: block; font: italic 800 12px/1.2 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--red2); }
+.txt h2 { margin: 2px 0 0; font: 400 clamp(28px, 3vw, 36px)/1 UnifrakturMaguntia, serif; color: var(--bone); text-shadow: 2px 2px 0 var(--crim); }
+.txt .d { margin: 10px 0 12px; font: italic 500 19px/1.3 "Cormorant Garamond", serif; color: #eadbd4; }
+dl { margin: 0; }
+dt { margin-top: 9px; font: italic 800 12px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: #d9c9c3; }
+.pick { margin-top: 14px; padding: 10px 12px 11px; background: var(--ink); border-left: 3px solid var(--red); }
+.pick span { font: italic 800 12px/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.pick p { display: flex; gap: 9px; margin: 7px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--bone); }
+.pick b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; background: var(--bone); color: var(--ink); font: italic 900 14px/1 var(--loud); transform: skewX(-8deg); }
+.foot { max-width: 1320px; margin: 0 auto; padding: 0 16px 40px; font-size: 14px; line-height: 1.5; color: var(--ash); }
+.foot b { color: var(--bone); }
+@media (max-width: 560px) { .look { grid-template-columns: 1fr; } .pic { max-width: 300px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">&larr; Demos</a>
+  <span class="kick">Demo 176 &middot; Equinox Wardrobe &middot; ideas only</span>
+  <h1>Skin <span>demos</span></h1>
+  <p>Seven outfit ideas for Solar, each one a theme you liked, done her way: skirts, lace, bows and platforms in near-black, bone and oxblood, with one red accent. Nothing here is in the game. Tell me which you like, which to drop, and A or B on each; change anything you want and I will fix the write-up to match. Each card gets a test picture as it is made.</p>
+  <nav class="jump" aria-label="Looks"><a href="#skd1">1 The Other Shore</a><a href="#skd2">2 Dead of Winter</a><a href="#skd3">3 The Weeping Season</a><a href="#skd4">4 Devil’s Food</a><a href="#skd5">5 The Red Corner</a><a href="#skd6">6 Low Tide</a><a href="#skd7">7 The Second Button</a></nav>
+</div>
+<main class="list">
+<article class="look" id="skd1">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Shore</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><path d="M60 100 q26 -14 22 14 q-10 10 -22 2 Z" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M40 96 L34 206 L66 206 L60 96 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD1 on the art list</p>
+    <img src="art/looks/demo/skd1.webp" alt="Solar in The Other Shore" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#0d0708"></i><i style="background:#b3122a"></i><i style="background:#f3ebe4"></i><i style="background:#5a0c16"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">1</span><div><small>Black yukata, red spider lilies</small><h2>The Other Shore</h2></div></header>
+    <p class="d">A black summer yukata with red spider lilies climbing up from the hem, the flower that grows where people say goodbye.</p>
+    <dl>
+      <dt>Shape</dt><dd>A long, narrow column with one big shape at the back (the bow) and a hem that kicks open over platform sandals.</dd>
+      <dt>Pieces</dt><dd>A black cotton yukata, the red spider lilies thickest at the hem and thinning to a single bloom on one sleeve. A bone-white lace collar layered under the neckline like a han-eri. A wide oxblood obi tied behind in a big butterfly bow, a thin black cord and a little silver clock charm over it. Black lace fingerless gloves, a black lace-up choker, black lacquer platform geta with red straps, red toenails.</dd>
+      <dt>Hair</dt><dd>A low, loose side chignon with two long curled strands left out at the front, a red spider lily kanzashi with dangling threads, her clock-face hairpin tucked beside it.</dd>
+      <dt>Why it's hers</dt><dd>It is a real festival yukata, so it reads as summer at a glance, but everything soft about one is swapped: black ground, funeral flowers, lace at the throat and wrists, platforms.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>Full length to the ankle, classic and elegant.</p>
+      <p><b>B</b>A shorter cut to just above the knee with a lace petticoat showing at the hem and sheer black tights with a red seam.</p>
+    </div>
+  </div>
+</article>
+<article class="look" id="skd2">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Winter</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><circle cx="50" cy="34" r="25" fill="none" stroke-width="7" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M36 92 L22 150 L78 150 L64 92 Z M40 150 L40 206 L48 206 L48 150 Z M52 150 L52 206 L60 206 L60 150 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD2 on the art list</p>
+    <img src="art/looks/demo/skd2.webp" alt="Solar in Dead of Winter" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#f3ebe4"></i><i style="background:#0d0708"></i><i style="background:#b3122a"></i><i style="background:#8c7f7a"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">2</span><div><small>Snow-day coat, fur hood, platform snow boots</small><h2>Dead of Winter</h2></div></header>
+    <p class="d">A bone-white doll coat with a huge black fur hood and a red ribbon at the throat: the one bright thing in a white street.</p>
+    <dl>
+      <dt>Shape</dt><dd>A big round hood on top, a nipped waist, a short flared coat skirt and heavy boots: a bell shape with long legs.</dd>
+      <dt>Pieces</dt><dd>A bone-white wool princess coat, fitted to the waist and flared to mid-thigh, black velvet buttons in two rows, black lace along the hem and cuffs. A deep hood rimmed in thick black faux fur, pulled up. A blood-red satin ribbon tied in a bow at the collar. A black pleated skirt edge and black wool tights under it, white knitted leg warmers slouched over chunky black platform snow boots with red laces. Black velvet mittens on a red cord threaded through the sleeves.</dd>
+      <dt>Hair</dt><dd>Two long low braids brought forward over her shoulders out of the hood, each tied with a small black velvet bow, a snowflake or two caught in her fringe, her clock-face hairpin on one braid.</dd>
+      <dt>Why it's hers</dt><dd>The coat and boots say snow day; the doll-coat cut, the lace hem and the red bow keep it hers. White with black trim is Funeral Lilies&#x27; trick, used for winter.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>Bone-white coat with black fur (she glows against the dark).</p>
+      <p><b>B</b>The same coat in near-black wool with bone-white fur and the red bow (she cuts a hole in the snow).</p>
+    </div>
+  </div>
+</article>
+<article class="look" id="skd3">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Rain</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><path d="M10 40 Q50 -22 90 40" fill="none" stroke-width="3" /><path d="M78 40 L78 120" fill="none" stroke-width="2.5" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M40 92 L24 158 L76 158 L60 92 Z M40 158 L40 206 L48 206 L48 158 Z M52 158 L52 206 L60 206 L60 158 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD3 on the art list</p>
+    <img src="art/looks/demo/skd3.webp" alt="Solar in The Weeping Season" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#1b1213"></i><i style="background:#f3ebe4"></i><i style="background:#b3122a"></i><i style="background:#6d6462"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">3</span><div><small>Rainy-season raincoat, clear umbrella</small><h2>The Weeping Season</h2></div></header>
+    <p class="d">A glossy see-through black raincoat over lace, a clear umbrella with one red rib, and platform rain boots for stamping in puddles.</p>
+    <dl>
+      <dt>Shape</dt><dd>A dome over her head (the umbrella), an A-line cape of a coat to mid-thigh, bare knees, tall boots.</dd>
+      <dt>Pieces</dt><dd>A smoke-black translucent vinyl raincoat, A-line with a short cape over the shoulders and a big hood down her back, piped in black, closed with red snap buttons. You can see through it: a bone-white lace blouse with a black ribbon tie and a black pleated mini skirt underneath. Sheer black knee socks with a lace top, glossy black platform rain boots with a red sole edge and a tiny bow at the back. A clear dome umbrella with a black scalloped lace print round its edge, one rib and the handle red.</dd>
+      <dt>Hair</dt><dd>Half up in two small buns tied with black ribbons whose long tails hang down, the rest loose and gone a little wavy from the damp, a few wet strands on her cheek, her clock-face hairpin by one bun.</dd>
+      <dt>Why it's hers</dt><dd>Raincoat, umbrella and boots are the whole rainy-season picture. Making the coat see-through lets her usual lace-and-pleats show under it, so it is still an outfit and not just a coat.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>Smoke-black see-through coat (the outfit shows through).</p>
+      <p><b>B</b>A solid oxblood patent coat with a black lace collar, shinier and more dramatic.</p>
+    </div>
+  </div>
+</article>
+<article class="look" id="skd4">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Sugar</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><path d="M60 96 q24 -16 22 8 q-8 10 -22 0 Z" /><path d="M50 108 q-8 -10 -14 0 q0 10 14 20 q14 -10 14 -20 q-6 -10 -14 0 Z" fill="none" stroke-width="2.5" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M40 92 L18 160 L82 160 L60 92 Z M40 160 L40 206 L48 206 L48 160 Z M52 160 L52 206 L60 206 L60 160 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD4 on the art list</p>
+    <img src="art/looks/demo/skd4.webp" alt="Solar in Devil’s Food" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#0d0708"></i><i style="background:#f3ebe4"></i><i style="background:#7a1220"></i><i style="background:#b3122a"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">4</span><div><small>Kitchen apron over a lace-collar blouse</small><h2>Devil’s Food</h2></div></header>
+    <p class="d">A black ruffled apron over a lace-collared blouse, a heart pocket and a wooden spoon: sweet, and slightly worrying about what is in the bowl.</p>
+    <dl>
+      <dt>Shape</dt><dd>Puffed sleeves and a big bow behind the waist, a short full skirt under a ruffled apron, slim legs, chunky shoes.</dd>
+      <dt>Pieces</dt><dd>A bone-white blouse with a wide scalloped lace collar, a black ribbon bow at the throat and puffed elbow sleeves with lace cuffs. A black pinafore apron with ruffled shoulder straps, a heart-shaped bib, a red-thread stitched hem, a heart pocket holding a tiny whisk, tied behind in a huge bow. A black-and-oxblood gingham skirt with a lace petticoat edge. White frilled ankle socks, black platform Mary Janes. A smudge of flour on one cheek.</dd>
+      <dt>Hair</dt><dd>A high ponytail curled into one fat ringlet, tied with a big black-and-oxblood gingham bow, a ruffled lace headband like a little maid cap, her clock-face hairpin on the band.</dd>
+      <dt>Why it's hers</dt><dd>The apron and spoon say kitchen. Black instead of pastel, the lace collar, the bow the size of her head and the platforms make it her kitchen, the cute goth who bakes at midnight.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>Short puffed sleeves and the ruffled headband (cuter, more doll).</p>
+      <p><b>B</b>Long sheer black sleeves under the apron and a black head kerchief tied at the nape (more witchy).</p>
+    </div>
+  </div>
+</article>
+<article class="look" id="skd5">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Bell</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><circle cx="41" cy="78" r="8" /><circle cx="59" cy="78" r="8" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M38 92 L26 138 L74 138 L62 92 Z M40 138 L40 206 L48 206 L48 138 Z M52 138 L52 206 L60 206 L60 138 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD5 on the art list</p>
+    <img src="art/looks/demo/skd5.webp" alt="Solar in The Red Corner" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#0d0708"></i><i style="background:#b3122a"></i><i style="background:#f3ebe4"></i><i style="background:#5a0c16"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">5</span><div><small>Boxing gym</small><h2>The Red Corner</h2></div></header>
+    <p class="d">Boxer braids, red hand wraps and a satin ring jacket over a pleated skort with lace at the hem: she trains pretty and hits hard.</p>
+    <dl>
+      <dt>Shape</dt><dd>Sporty and compact: a cropped boxy jacket, a short flared skort, long legs, tall lace-up boots, gloves hanging at her chest.</dd>
+      <dt>Pieces</dt><dd>A cropped black satin ring jacket worn open, oxblood lining, bone piping, a small embroidered clock on the chest. Under it a black high-neck athletic top that covers her midriff to the skort&#x27;s high waist. A black pleated skort with a wide bone-white waistband with two black stripes and a narrow black lace trim at the hem. Blood-red hand wraps on both hands, red boxing gloves tied together by their laces and hung round her neck. Tall black lace-up boxing boots on a platform sole with red laces. A plaster on one cheekbone.</dd>
+      <dt>Hair</dt><dd>Two long, tight boxer braids with red ribbon woven through them, baby hairs loose at her temples, small bows at the ends, her clock-face hairpin clipped above one ear.</dd>
+      <dt>Why it's hers</dt><dd>Wraps, gloves and ring boots make it a gym look straight away. It stays feminine and covered: a skort, not shorts and a crop; lace on the hem; ribbon in the braids; satin like a ring robe.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>The cropped satin ring jacket (sharp, sporty).</p>
+      <p><b>B</b>A full-length hooded satin ring robe worn open over the same outfit, the entrance-walk version (more drama).</p>
+    </div>
+  </div>
+</article>
+<article class="look" id="skd6">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Tide</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><ellipse cx="50" cy="20" rx="42" ry="7" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M40 92 L30 132 L70 132 L60 92 Z M32 70 L24 180 L34 180 L40 96 Z M68 70 L76 180 L66 180 L60 96 Z M41 132 L41 206 L48 206 L48 132 Z M52 132 L52 206 L59 206 L59 132 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD6 on the art list</p>
+    <img src="art/looks/demo/skd6.webp" alt="Solar in Low Tide" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#f3ebe4"></i><i style="background:#0d0708"></i><i style="background:#b3122a"></i><i style="background:#cdbfb6"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">6</span><div><small>Beach swimsuit, lace cover-up</small><h2>Low Tide</h2></div></header>
+    <p class="d">A black skirted swimsuit under a long bone lace robe and a huge sun hat: a widow on holiday, and the best-dressed person on the beach.</p>
+    <dl>
+      <dt>Shape</dt><dd>A wide flat hat brim on top, a long open robe falling straight to the calf, the short swim skirt inside it, platform sandals.</dd>
+      <dt>Pieces</dt><dd>A black one-piece swim dress: a sweetheart neckline with wide straps that tie in bows on the shoulders, a corset-style laced front panel in red ribbon, and a short ruffled skirt. Over it a long open robe of bone-white lace to the calf with wide sleeves and a black ribbon tie. A black lace choker with a tiny red glass drop, a red ribbon anklet, black platform sandals with ankle ribbons. A wide-brimmed black straw hat with a long oxblood ribbon. Heart-shaped black sunglasses pushed up on the hat.</dd>
+      <dt>Hair</dt><dd>Long loose beach waves, one thick side braid over her shoulder threaded with a red ribbon and a few tiny white shells, her clock-face hairpin where the braid starts.</dd>
+      <dt>Why it's hers</dt><dd>Sun hat, sandals and swimsuit read beach at once. The swim dress keeps a skirt and bows, the lace robe covers her to the calf, and it is all black, bone and one red ribbon: no pastel, no neon.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>One-piece swim dress with the little skirt (the main pick).</p>
+      <p><b>B</b>A high-waisted two-piece: a ruffled long-line top that covers like a camisole and a high-waisted skirted bottom, the same lace robe.</p>
+    </div>
+  </div>
+</article>
+<article class="look" id="skd7">
+  <div class="pic">
+    <span class="ghost" aria-hidden="true">Farewell</span>
+    <svg class="sil" viewBox="0 0 100 210" aria-hidden="true"><g><circle cx="42" cy="72" r="6" /><path d="M42 78 l-4 16 M42 78 l4 16" fill="none" stroke-width="2.5" /><circle cx="50" cy="34" r="15"/><path d="M38 52 L62 52 L64 94 L36 94 Z"/><path d="M40 92 L24 146 L76 146 L60 92 Z M40 146 L40 206 L48 206 L48 146 Z M52 146 L52 206 L60 206 L60 146 Z"/></g></svg>
+    <p class="wait"><b>Picture coming</b>SKD7 on the art list</p>
+    <img src="art/looks/demo/skd7.webp" alt="Solar in The Second Button" loading="lazy" onerror="this.remove()">
+    <span class="sw" aria-hidden="true"><i style="background:#0d0708"></i><i style="background:#f3ebe4"></i><i style="background:#b3122a"></i><i style="background:#a8843c"></i></span>
+  </div>
+  <div class="txt">
+    <header><span class="no">7</span><div><small>Graduation uniform, corsage</small><h2>The Second Button</h2></div></header>
+    <p class="d">Her uniform one last time, pressed and perfect, a red-and-white corsage on the lapel and somebody’s second button on a ribbon at her throat.</p>
+    <dl>
+      <dt>Shape</dt><dd>Her school shape, sharpened: a neat fitted blazer, a pleated skirt with a lace hem, a diploma tube, a big bow in her hair.</dd>
+      <dt>Pieces</dt><dd>A near-black fitted school blazer with bone piping and a red ribbon bow at the collar over a white blouse with a lace-edged collar. On the left lapel a graduation corsage: one deep red rose and one white lily on a rosette with two long ribbon tails, black and bone. A black pleated skirt with a strip of black lace under the hem, sheer black tights, platform loafers with a tiny bow. A black diploma tube tied with red cord. A black velvet ribbon at her throat with a single brass uniform button hanging from it (the second button, from a boy’s jacket).</dd>
+      <dt>Hair</dt><dd>Sleek and long with the ends curled under, half up, tied with a large black satin bow, a few cherry petals in it (pale bone, not pink), her clock-face hairpin at the knot.</dd>
+      <dt>Why it's hers</dt><dd>The corsage and diploma tube make it graduation day. It is still her uniform the way she wears it: lace hem, platforms, a bow, and one romantic secret at her throat.</dd>
+    </dl>
+    <div class="pick"><span>Your pick</span>
+      <p><b>A</b>The second button worn as a choker (romantic, a little possessive).</p>
+      <p><b>B</b>No choker: the button is sewn onto her own blazer in red thread, where one of hers is missing, and the bow in her hair is sheer black lace with long tails (quieter, sadder).</p>
+    </div>
+  </div>
+</article>
+</main>
+<p class="foot"><b>Kept on every look:</b> her clock-face hairpin, and her naginata in battle (the test pictures leave it out so the outfit is easy to see). <b>Test pictures:</b> SKD1 to SKD7 on the art list, section 109; each draws choice A.</p>
+</body>
+</html>
