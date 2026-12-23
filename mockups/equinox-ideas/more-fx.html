@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The rest of the effects · Equinox</title>
+<!-- Demo 175 (Dec 23 2026): the rest of the skill effects, the sequel to 173 and 174. Unlike them it plays the GAME's own files:
+     assets/femc/equinox/battle/signature-fx.js (the marks and shapes) and fx-more.js (every effect here), on 173's demo stage
+     (fx-revamp.js?v=2, whose cast and kit match the game's). The game plans the same recipes against battle.js's events
+     (FemcFXRevamp.addPlanner / addBeat). Groups: support for every caster, Shadow casts, MAX finals, Solar's gifts, bonds / the duo
+     Theurgy / Six Strands, and the beats (crit, weakness, Down, 1 MORE, ALL DOWN). Settings as 173 / 174. No audio, sample
+     numbers, no story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<script>
+window.__rvRM = false;
+(function () {
+  var mm = window.matchMedia.bind(window);
+  window.matchMedia = function (q) {
+    var real = mm(q);
+    if (!/prefers-reduced-motion:\s*reduce/.test(q)) return real;
+    return { media: q, get matches() { return window.__rvRM || real.matches; }, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {} };
+  };
+})();
+/* the battle data reads the game id from FEMC_GAME_CONFIG (the Equinox fighters files add the Personaverse cast and Act VI) */
+window.FEMC_GAME_CONFIG = window.FEMC_GAME_CONFIG || { id: 'equinox' };
+</script>
+<script src="../../assets/femc/battle/data.js"></script>
+<script src="../../assets/femc/equinox/battle/fighters.js"></script>
+<script src="../../assets/femc/equinox/battle/fighters-act6.js"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=10"></script>
+<script src="revamp-art.js?v=3"></script>
+<script src="../../assets/femc/battle/art/fx/index.js?v=0fd62826"></script>
+<script>
+(function () { // Equinox's sheets merged in as equinox/battle/battle-art.js does (copied from demo 173)
+  var A = window.FEMC_FX_ART || {}, R = window.EQX_REVAMP || {}, SK = R.skill || {}, BASE = '../../assets/femc/equinox/battle/art/revamp/';
+  Object.keys(A).forEach(function (n) { if (!A[n].src) A[n].src = '../../assets/femc/battle/art/fx/' + n + '.webp?v=' + (A[n].v || 1); });
+  var eq = {};
+  Object.keys(SK).forEach(function (n) { eq[n] = Object.assign({}, SK[n], { src: BASE + 'skill/' + n + '.webp?v=' + (SK[n].v || 1) }); });
+  var bases = new Set(Object.keys(eq).filter(function (n) { return n.indexOf('-') < 0; }));
+  Object.keys(A).forEach(function (n) { var m = /^([a-z]+)-crit$/.exec(n); if (m && bases.has(m[1]) && !eq[n]) delete A[n]; });
+  window.FEMC_FX_ART = Object.assign(A, eq);
+})();
+</script>
+<script src="../../assets/femc/battle/fx.js?v=15"></script>
+<script src="fx-revamp.js?v=2"></script>
+<script src="fx-variety.js?v=1"></script>
+<script src="../../assets/femc/battle/build.js?v=27"></script>
+<script>window.EQX_FX_BASE = '../../';</script>
+<script src="../../assets/femc/equinox/battle/signature-fx.js?v=3"></script>
+<script src="../../assets/femc/equinox/battle/fx-more.js?v=1"></script>
+<style>
+.frame { user-select: none; -webkit-user-select: none; outline: none; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+.cam { position: absolute; inset: 0; z-index: 3; transform-origin: 50% 50%; }
+.stage, .world { position: absolute; inset: 0; }
+.bgi { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(.3) saturate(.55) sepia(.25); }
+.wash { position: absolute; inset: -3%; z-index: 1; pointer-events: none; background: linear-gradient(175deg, rgba(42, 5, 9, .6), rgba(10, 3, 4, .05) 50%, rgba(74, 10, 18, .55)); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: linear-gradient(180deg, transparent, rgba(10, 3, 4, .55)); }
+.backfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.fxhost { position: absolute; inset: 0; z-index: 35; pointer-events: none; }
+.bt-fxc, .rv-fxc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rv-front { z-index: 2; } .bt-fxc { z-index: 1; }
+.grade { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; }
+.flash { position: absolute; inset: 0; z-index: 38; pointer-events: none; opacity: 0; background: #fff; }
+.foe { position: absolute; left: var(--x); bottom: 21%; height: 36cqh; aspect-ratio: 1.08; transform: translateX(-50%); z-index: 4; }
+.foe .im { position: absolute; inset: 0; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.foe img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); }
+.foe::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: -1; }
+@keyframes bob { 50% { transform: translateY(-1.4cqh); } }
+.foe.hit .im { animation: jolt .32s cubic-bezier(.3, 1.6, .4, 1), bob 3.6s ease-in-out infinite; }
+.foe.hit.big .im { animation: jolt2 .42s cubic-bezier(.3, 1.6, .4, 1), bob 3.6s ease-in-out infinite; }
+.foe.hit img { filter: saturate(.8) brightness(2.2) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .6)); transition: filter .25s; }
+@keyframes jolt { 20% { transform: translateX(1.4cqw) skewX(-4deg); } 55% { transform: translateX(-.6cqw); } }
+@keyframes jolt2 { 15% { transform: translateX(2.4cqw) rotate(4deg) scale(.95); } 50% { transform: translateX(-1cqw) rotate(-2deg); } }
+.rv-hs .foe .im, .rv-hs .hero *, .rv-hs .mate * { animation-play-state: paused !important; }
+.hero, .mate { position: absolute; z-index: 5; }
+.hero { left: 23%; bottom: 7%; height: 62cqh; width: 26cqw; transform: translateX(-50%); }
+.mate { bottom: 15%; height: 46cqh; width: 18cqw; transform: translateX(-50%); filter: brightness(.62) saturate(.7); z-index: 4; }
+.mate.m1 { left: 9%; } .mate.m2 { left: 37%; }
+.hero img.fb, .mate img.fb { position: absolute; bottom: 0; left: 50%; height: 100%; transform: translateX(-50%); object-fit: contain; }
+.plates { position: absolute; left: 1.6cqw; bottom: 3.4cqh; z-index: 32; display: flex; gap: .8cqw; }
+.plate { position: relative; width: 8.4cqw; height: 9.6cqh; background: linear-gradient(100deg, var(--blood), var(--ink)); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); border-bottom: 2px solid var(--crim); }
+.plate img { position: absolute; left: 4%; bottom: 0; height: 120%; filter: grayscale(1) contrast(1.4); }
+.plate b { position: absolute; right: 10%; bottom: 14%; font: italic 900 1.5cqw/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; color: var(--bone); }
+.plate i { position: absolute; left: 10%; right: 10%; bottom: 4%; height: 3px; background: var(--red); }
+/* the game's skill-name banner (battle.css .bt-banner, gothic.css .gx): top centre, ink, bone border, slanted, red drop */
+.bt-banner { position: absolute; left: 50%; top: 7.4cqh; z-index: 33; pointer-events: none; display: flex; align-items: center; gap: .9cqw;
+  padding: .7cqh 2.2cqw .8cqh 1.6cqw; background: var(--ink); border: 2px solid var(--bone); box-shadow: 6px 6px 0 var(--red);
+  transform: translateX(-50%) skewX(-14deg); font: italic 900 2.3cqw/1 var(--loud); text-transform: uppercase; letter-spacing: .03em; color: var(--bone); white-space: nowrap;
+  animation: btBan .25s cubic-bezier(.2, 1.4, .4, 1); }
+.bt-banner img { height: 2.6cqw; width: auto; transform: skewX(14deg); }
+.bt-banner small { display: block; margin-top: .4cqh; font: italic 800 .95cqw/1 var(--loud); letter-spacing: .24em; color: var(--red2); }
+.bt-banner.th { border-color: var(--red2); box-shadow: 6px 6px 0 var(--bone); font-size: 2.8cqw; }
+@keyframes btBan { from { transform: translateX(-50%) skewX(-14deg) scaleX(.3); opacity: 0; } }
+.mode { position: absolute; right: 2cqw; top: 4cqh; z-index: 33; font: italic 900 1.4cqw/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--ash); }
+.mode em { font-style: inherit; color: var(--red2); }
+.pops { position: absolute; inset: 0; z-index: 36; pointer-events: none; }
+.pop { position: absolute; transform: translate(-50%, -50%); font: italic 900 3.4cqw/1 var(--loud); color: var(--bone); text-shadow: .25cqw .25cqw 0 var(--red), -.1cqw -.1cqw 0 var(--ink); animation: pop .9s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pop.big { font-size: 4.4cqw; }
+.pop.lbl { font-size: 2cqw; letter-spacing: .08em; }
+.pop.heal { color: #ffd9c4; text-shadow: .2cqw .2cqw 0 var(--crim); }
+@keyframes pop { 0% { transform: translate(-50%, -20%) scale(1.8); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -110%); opacity: 0; } }
+.lace { position: absolute; left: 0; right: 0; z-index: 37; height: calc(1.6 * min(1cqh, .5625cqw)); pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 0, var(--blood) 52%, transparent 56%) 0 0 / calc(2.4 * min(1cqh, .5625cqw)) calc(1.6 * min(1cqh, .5625cqw)) repeat-x; }
+.lace.t { top: 0; } .lace.b { bottom: 0; transform: scaleY(-1); }
+.glow { position: absolute; z-index: 6; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; left: -14cqw; top: -24cqh; width: 58cqw; height: 78cqh; background: radial-gradient(closest-side, rgba(255, 205, 175, .14), rgba(215, 16, 44, .08) 55%, transparent); }
+/* the controls */
+.pad { display: grid; gap: 4px; margin-top: 12px; }
+.ctrl button img { height: 18px; width: auto; vertical-align: -4px; margin-right: 6px; }
+.ctrl button.go { background: var(--red); color: var(--ink); border-color: var(--red); }
+.who button { display: inline-flex; align-items: center; gap: 6px; padding-left: 6px; }
+.who button .hd { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--ink); flex: none; position: relative; }
+.who button .hd img { position: absolute; left: 50%; top: 0; height: 160%; width: auto; transform: translateX(-50%); margin: 0; vertical-align: top; }
+.skills button { text-align: left; }
+.skills button em { font-style: normal; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-left: 6px; color: var(--ash); }
+.skills button em.sig { color: var(--red2); }
+.skills button.th { border-color: var(--red2); }
+.desc { margin: 14px 0 0; padding: 12px 14px; background: var(--deep); border-left: 3px solid var(--red); font-size: 16px; line-height: 1.45; color: #e4d6d0; max-width: 1240px; }
+.desc b { color: var(--bone); }
+.desc small { display: block; margin-top: 6px; color: var(--ash); font-size: 13px; }
+@media (max-width: 760px) { .ctrl button { font-size: 13px; padding: 8px 10px 7px; } }.items button { text-align: left; }
+.items button em { font-style: normal; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-left: 6px; color: var(--ash); }
+.ctrl[hidden], .ctrl button[hidden] { display: none; }
+.foe.down .im { transform: rotate(-14deg) translateY(6%); filter: brightness(.6); transition: transform .3s, filter .3s; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 175 · battle</span>
+  <h1>The rest of the <span>effects</span></h1>
+  <p>Everything 173 and 174 left on today's effects now has its own: heals, revives, buffs, debuffs, ailments and Hama / Mudo for every caster; each Shadow's cast (a red eye opens in its ink first); a big final for the skill each friend's link evolves at MAX; Solar's gifts from those links; bonds, the duo Theurgy and Six Strands; and the beats in between: the crit tear, the cracked mask on a weakness, the ink pool on Down, the clock hand on 1 MORE, the red thread on ALL DOWN. These are the game's own files, already in Equinox behind the same switch as 173.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Battle stage. Enter or Space plays the picked skill again.">
+    <div class="cam" id="cam"><div class="stage" id="stage">
+      <div class="world" id="world">
+        <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+        <i class="wash"></i><i class="floor"></i>
+        <div class="backfx" id="backfx"></div>
+        <div class="mate m1" id="mt1"></div><div class="mate m2" id="mt2"></div>
+        <div class="hero" id="hero"></div>
+        <div class="foe" id="f0" style="--x:57%;--d:-.4s"><div class="im"><img alt="Twelve O'Clock" src="../../assets/femc/battle/art/shadows/sx-twelve-oclock.webp"></div></div>
+        <div class="foe" id="f1" style="--x:72%;--d:-1.6s"><div class="im"><img alt="Candle Mass" src="../../assets/femc/battle/art/shadows/sx-candle-mass.webp"></div></div>
+        <div class="foe" id="f2" style="--x:87%;--d:-2.5s"><div class="im"><img alt="Coffin Moth" src="../../assets/femc/battle/art/shadows/sx-coffin-moth.webp"></div></div>
+        <i class="glow"></i>
+      </div>
+      <i class="grade" id="grade"></i>
+      <div class="fxhost" id="fxhost"></div>
+      <div class="pops" id="pops"></div>
+    </div></div>
+    <div class="plates" id="plates"></div>
+    <div id="banHost"></div>
+    <div class="mode" id="modeTag">Dec 23 · <em>support</em></div>
+    <i class="flash" id="flash"></i>
+    <i class="lace t"></i><i class="lace b"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+
+  <div class="pad">
+    <div class="ctrl" id="cGrp"><span class="lbl">Group</span>
+      <button type="button" data-grp="support" aria-pressed="true">Support</button><button type="button" data-grp="shadow" aria-pressed="false">Shadow casts</button><button type="button" data-grp="max" aria-pressed="false">MAX finals</button><button type="button" data-grp="gift" aria-pressed="false">Solar's gifts</button><button type="button" data-grp="team" aria-pressed="false">Bonds &amp; Theurgies</button><button type="button" data-grp="beat" aria-pressed="false">Beats</button>
+      <button type="button" id="bPlay" class="go">▶ Play again (Enter)</button>
+    </div>
+    <div class="ctrl items" id="cIt"><span class="lbl">Effect</span></div>
+    <div class="ctrl" id="cWho"><span class="lbl">Caster</span></div>
+    <div class="ctrl" id="cStat"><span class="lbl">Stat</span><button type="button" data-stat="atk" aria-pressed="true">Attack</button><button type="button" data-stat="def" aria-pressed="false">Defense</button><button type="button" data-stat="agi" aria-pressed="false">Agility</button><button type="button" data-stat="all" aria-pressed="false">All three</button></div>
+    <div class="ctrl" id="cAil"><span class="lbl">Ailment</span></div>
+    <div class="ctrl" id="cPhys"><span class="lbl">Blow</span><button type="button" data-phys="slash" aria-pressed="true">Slash</button><button type="button" data-phys="strike" aria-pressed="false">Strike</button><button type="button" data-phys="pierce" aria-pressed="false">Pierce</button></div>
+    <div class="ctrl" id="cOpt"><span class="lbl">Options</span><button type="button" data-opt="all" aria-pressed="false">All targets</button><button type="button" data-opt="kill" aria-pressed="true">It takes them</button><button type="button" data-opt="boss" aria-pressed="false">A boss casts</button></div>
+    <div class="ctrl" id="cSet"><span class="lbl">Settings</span>
+      <button type="button" data-spd="1" aria-pressed="true">1x</button><button type="button" data-spd="2" aria-pressed="false">2x</button><button type="button" data-spd="3" aria-pressed="false">3x</button>
+      <button type="button" data-set="calm" aria-pressed="false">Reduce flashes</button><button type="button" data-set="perf" aria-pressed="false">Performance</button><button type="button" data-set="reduced" aria-pressed="false">Reduced motion</button><button type="button" data-set="shake" aria-pressed="true">Screen shake</button>
+    </div>
+  </div>
+  <p class="desc" id="desc"></p>
+</main>
+
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">+</b><strong>Support for everyone.</strong> A funeral candle drips light into one ally, a lily and a column for a big heal (its cracked halo mends on a full heal), a ring of candles under the party, a coffin lid lifting off the fallen with a heart line jumping back, a bell drawing black thorns out, a dome of bone glass for a ward. Buffs: a bone sword rises, a ribcage closes, a clock spins fast. Debuffs: the sword falls and cracks, the hide flakes, red chains hobble. Each ailment has its own flourish. Every party caster's mark shows at the hand first.</li>
+      <li><b class="opt">◉</b><strong>Shadows cast too.</strong> A red eye opens in a ring of ink at the Shadow's heart before every skill (a boss's sends ink hands creeping in from the screen's edges), then its own delivery per element. Kept short so enemy turns don't drag.</li>
+      <li><b class="opt">★</b><strong>MAX finals.</strong> The skill each fighter's link evolves at MAX gets an effect of its own, opened by ten clock ticks lighting round her mark (rank 10). Solar's gifts show the friend's mark melting into her sun first.</li>
+      <li><b class="opt">∞</b><strong>Bonds and Theurgies.</strong> Both marks meet over the row (a love bond ties them with a red-thread heart); the duo Theurgy is a sun and a crescent meeting in an eclipse after its cut-in (Eclipse itself goes total, red corona); Six Strands drops six strands that braid and cut.</li>
+      <li><b class="opt">!</b><strong>The beats</strong> play over the game's own pops and your CRITICAL / 1 MORE word art, never instead of them.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Settings</h2>
+    <ul>
+      <li><b class="opt">»</b><strong>Battle speed</strong> divides every beat.</li>
+      <li><b class="opt">◐</b><strong>Reduce flashes</strong> and <strong>Performance</strong> as in 173.</li>
+      <li><b class="opt">○</b><strong>Reduced motion:</strong> in the game, support, Shadow casts and beats keep today's effects; finals, bonds, the duo and Six Strands get the gentle still. (Here everything shows a soft flash.)</li>
+      <li><b class="opt">R</b><strong>Rush</strong> keeps today's effects for all of it.</li>
+    </ul>
+    <p class="art"><strong>Art</strong></p>
+    <p>None needed: all of it is drawn in code. Optional painted sheets that would play over it are on EQUINOX-ART-TODO 105 (a sheet per MAX final, the beats, the Shadow and boss eye, the bond and duo moments, a few support pieces).</p>
+    <p class="ask"><strong>For Kat:</strong> Which finals feel big enough for their person? Are the Shadow casts creepy enough without slowing enemy turns? Any beat that's too much on every hit?</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var FX = window.FemcFX, RV = window.FemcFXRevamp, XA = window.EQXArt, SG = window.FemcSigFX, M = window.FemcFXMore, D = window.FEMC_BATTLE_DATA || {};
+  var F = $('F'), host = $('fxhost');
+  var SK = D.skills || {}, PARTY = D.party || [];
+  var member = function (id) { return Array.isArray(PARTY) ? PARTY.find(function (m) { return m.id === id; }) : PARTY[id]; };
+  var nice = function (w) { var m = member(w); return (m && m.name) || (w.charAt(0).toUpperCase() + w.slice(1)); };
+  var CASTERS = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon', 'yukari', 'mitsuru', 'ken', 'aigis'].filter(function (w) { return member(w); });
+  var MATES = ['solar', 'haechan', 'jungwon', 'hanni'];
+  var AILS = [['charm', 'Charm'], ['fear', 'Fear'], ['distress', 'Distress'], ['poison', 'Poison'], ['bind', 'Bind'], ['stilled', 'Stilled'], ['veiled', 'Veiled'], ['freeze', 'Freeze'], ['shock', 'Shock']];
+  var ITEMS = M ? M.list() : [];
+  var st = { grp: 'support', id: 'heal_one', who: 'solar', stat: 'atk', ail: 'fear', phys: 'slash', all: false, kill: true, boss: false, spd: 1, calm: false, perf: false, reduced: false, shake: true };
+  var busy = false, queued = false;
+
+  /* ── The fighters (as 174) ── */
+  var players = {}, lineup = [];
+  function headHtml(w) {
+    if (XA && XA.hasHead && XA.hasHead(w)) return XA.headImg(w, '', '');
+    return '<img alt="" src="../../assets/femc/portraits/' + w + '/neutral.webp" onerror="this.remove()">';
+  }
+  function placeFighters(p) {
+    if (p.join() === lineup.join()) return; lineup = p.slice();
+    Object.keys(players).forEach(function (w) { if (players[w]) players[w].stop(); });
+    players = {};
+    [$('hero'), $('mt1'), $('mt2')].forEach(function (b, i) {
+      var w = p[i]; b.innerHTML = ''; b.dataset.who = w;
+      var pl = XA && XA.info && XA.info(w) ? XA.fighter(b, w, { face: 'right', start: i * 2, alt: nice(w) }) : null;
+      if (!pl) b.innerHTML = '<img class="fb" alt="' + nice(w) + '" src="../../assets/femc/battle/art/poses/' + w + '-pose-0.webp" onerror="this.remove()">';
+      players[w] = pl;
+    });
+    $('plates').innerHTML = p.map(function (w) { return '<div class="plate" data-who="' + w + '">' + headHtml(w) + '<b>' + nice(w) + '</b><i></i></div>'; }).join('');
+  }
+  function lineFor(lead, second) { var p = [lead]; if (second && second !== lead) p.push(second); MATES.forEach(function (w) { if (p.length < 3 && p.indexOf(w) < 0) p.push(w); }); return p; }
+  var POSES = { cast: [['persona', 0], ['persona', 1], ['persona', 4]], support: [['commands', 4], ['persona', 4]], attack: [['attack', 0], ['attack', 1], ['attack', 2], ['attack', 3]] };
+  function pose(name) { var pl = players[lineup[0]]; if (pl) pl.seq(POSES[name] || POSES.cast, 110 / st.spd, 'hold'); }
+  function rest() { var pl = players[lineup[0]]; if (pl) pl.idle(); }
+
+  /* ── Boxes ── */
+  function rel(el) { var H = host.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - H.left, t: r.top - H.top, w: r.width, h: r.height, b: r.bottom - H.top }; }
+  function foeBox(i) { var r = rel($('f' + i)); return { x: r.l + r.w / 2, y: r.t + r.h * 0.5, w: r.w, h: r.h, fy: r.b - r.h * 0.02 }; }
+  function bodyBox(i) { var r = rel([$('hero'), $('mt1'), $('mt2')][i]); return { x: r.l + r.w / 2, y: r.b - r.h * 0.5, w: r.h * 0.36, h: r.h * 0.9, fy: r.b }; }
+  function hand() { var r = rel($('hero')); return { x: r.l + r.w / 2 + r.h * 0.17, y: r.b - r.h * 0.6, r: Math.max(14, r.h * 0.07) }; }
+  function foot() { var r = rel($('hero')); return { x: r.l + r.w / 2, y: r.b }; }
+  function foeHand(i) { var b = foeBox(i); return { x: b.x, y: b.y - b.h * 0.08, r: Math.max(16, b.w * 0.12) }; }
+
+  /* ── Reactions ── */
+  function popAt(b, txt, cls) { var d = document.createElement('div'); d.className = 'pop ' + (cls || ''); d.textContent = txt; d.style.left = b.x + 'px'; d.style.top = (b.y - b.h * 0.15) + 'px'; d.style.animationDuration = (0.9 / st.spd) + 's'; $('pops').appendChild(d); setTimeout(function () { d.remove(); }, 1000 / st.spd); }
+  function num(p) { return String(Math.round((p || 60) * (1.6 + Math.random() * 0.5))); }
+  function hitFoe(i, big, txt) { var f = $('f' + i); f.classList.remove('hit', 'big'); void f.offsetWidth; f.classList.add('hit'); if (big) f.classList.add('big'); setTimeout(function () { f.classList.remove('hit', 'big'); }, 450 / st.spd); popAt(foeBox(i), txt || num(80), txt ? 'lbl' : big ? 'big' : ''); }
+  function hitBody(i, txt, cls) { popAt(bodyBox(i), txt, cls || 'lbl'); }
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms / st.spd); }); };
+
+  /* ── What each effect is aimed at, and what its skill looks like ── */
+  var SUP_SK = { heal_one: 'dia', heal_big: 'diarama', heal_all: 'media', revive: 'recarm', cure: 'patra', charge: 'concentrate', taunt: 'provoke', dispel: 'dekaja', insta_light: 'hama', insta_dark: 'mudo' };
+  var POP = { heal_one: '+64', heal_big: '+188', heal_all: '+52', revive: 'REVIVED', cure: 'CURED', ward: 'WARD', charge: 'CHARGED', taunt: 'TAUNT', dispel: 'DISPELLED' };
+  var STATW = { atk: 'ATK', def: 'DEF', agi: 'AGI', all: 'ALL' };
+  function statOf() { return st.stat === 'all' ? ['atk', 'def', 'agi'] : st.stat; }
+  function specFor(it) {
+    var g = it.group, foes3 = [0, 1, 2], one = [1];
+    if (g === 'support') {
+      var sk = SUP_SK[it.id] ? Object.assign({}, SK[SUP_SK[it.id]] || {}) : {};
+      if (it.id === 'buff') sk = { type: 'buff', stat: statOf(), target: st.all ? 'allies' : 'ally' };
+      if (it.id === 'debuff') sk = { type: 'debuff', stat: statOf(), target: st.all ? 'all' : 'one' };
+      if (it.id === 'ward') sk = { type: 'ward', target: 'allies' };
+      if (it.id === 'ailment') sk = { type: 'ailment', ail: { id: st.ail }, target: st.all ? 'all' : 'one' };
+      var foe = ['debuff', 'ailment', 'dispel', 'insta_light', 'insta_dark'].indexOf(it.id) >= 0;
+      var idx = foe ? (st.all || it.id === 'dispel' ? foes3 : one) : it.id === 'heal_all' || it.id === 'ward' || (it.id === 'buff' && st.all) ? [0, 1, 2] : it.id === 'revive' ? [2] : it.id === 'charge' || it.id === 'taunt' ? [0] : [1];
+      var pop = function (i) { if (foe) hitFoe(idx[i], false, it.id === 'debuff' ? STATW[st.stat] + ' ▼' : it.id === 'ailment' ? st.ail.toUpperCase() : it.id === 'dispel' ? 'DISPELLED' : st.kill ? (it.id === 'insta_light' ? 'BANISHED!' : 'INSTANT KILL!') : 'NULL'); else hitBody(idx[i], it.id === 'buff' ? STATW[st.stat] + ' ▲' : POP[it.id], /^heal/.test(it.id) ? 'heal' : 'lbl'); };
+      return { who: st.who, line: lineFor(st.who), el: foe ? (it.id === 'insta_light' ? 'light' : 'fear') : /heal|revive|cure|ward/.test(it.id) ? 'heal' : 'buff', tier: idx.length > 1 ? 3 : 1, idx: idx, foe: foe, pop: pop,
+        data: { sk: sk, mid: st.who, killed: st.kill ? new Set([0]) : new Set(), foes: foes3.map(foeBox), ally: false } };
+    }
+    if (g === 'shadow') {
+      var self = it.id === 'buff' || it.id === 'heal', all = st.all, pidx = self ? (all ? foes3 : one) : all ? [0, 1, 2] : [0];
+      var el = it.id === 'phys' ? st.phys : it.id === 'ail' || it.id === 'debuff' ? 'dark' : self ? 'dark' : it.id;
+      return { who: 'solar', line: lineFor('solar'), el: el, tier: all ? 3 : 1, idx: pidx, foe: self, enemy: true, from: foeHand(1), foot: { x: foeBox(1).x, y: foeBox(1).fy },
+        pop: function (i) { if (self) hitFoe(pidx[i], false, it.id === 'buff' ? 'ATK ▲' : '+120'); else hitBody(pidx[i], it.id === 'ail' ? st.ail.toUpperCase() : it.id === 'debuff' ? 'ATK ▼' : num(50), it.id === 'ail' || it.id === 'debuff' ? 'lbl' : 'big'); },
+        data: { boss: st.boss, enemy: true, sk: { type: it.id === 'ail' ? 'ailment' : it.id, ail: { id: st.ail }, stat: 'atk' }, types: pidx.map(function () { return [{ t: 'buff', stat: 'atk', dir: -1 }]; }) } };
+    }
+    if (g === 'max' || g === 'gift') {
+      var w = g === 'max' ? it.who : 'solar', ks = SK[it.skill] || {}, t = ks.type || 'dmg';
+      var ally = t === 'heal' || t === 'revive' || t === 'charge' || t === 'taunt';
+      var id2 = ally ? (t === 'revive' ? [2] : ks.target === 'allies' ? [0, 1, 2] : t === 'taunt' ? [0] : [1]) : ks.target === 'all' ? foes3 : one;
+      var hits = null; if (ks.multi) { hits = []; for (var h = 0; h < ks.multi[0]; h++) hits.push(0); } else if (it.who === 'akihiko') hits = [0, 0]; else if (it.who === 'aigis') hits = [0, 0, 0];
+      return { who: w, line: lineFor(w), el: ks.el && ks.el !== 'support' ? ks.el : 'almighty', tier: 3, idx: id2, foe: !ally, run: g === 'gift' ? M.giftRun(ks, it.giver, ks.el) : null,
+        pop: function (i) { if (ally) hitBody(id2[i], t === 'revive' ? 'REVIVED' : t === 'heal' ? '+240' : t === 'taunt' ? 'TAUNT' : 'CHARGED', t === 'heal' ? 'heal' : 'lbl'); else hitFoe(id2[i], true, t === 'insta' ? (i === 0 || i === 2 ? 'INSTANT KILL!' : 'NULL') : null); },
+        data: { sk: ks, mid: w, hits: hits, killed: t === 'insta' ? new Set([0, 2]) : new Set() } };
+    }
+    if (g === 'team') {
+      var bond = /^bond/.test(it.id), partner = bond ? (st.who === 'solar' ? 'haechan' : st.who) : 'haechan', six = it.id === 'six';
+      var line = six ? lineFor('solar', 'yunjin') : lineFor('solar', partner);
+      return { who: 'solar', line: line, el: 'almighty', tier: 3, idx: foes3, foe: true, pop: function (i) { hitFoe(foes3[i], true); },
+        data: { mid: 'solar', hits: bond ? [1, 0, 2, 1] : [0, 1, 2, 0, 1, 2], eclipse: !!it.eclipse, six: ['solar', 'yunjin', 'chaewon', 'sakura', 'kazuha', 'eunchae'],
+          use: { solar: 'solar', partner: partner, mid: partner, love: !!it.love }, love: !!it.love, partner: partner, afterCut: !bond,
+          boxOf: function (id) { return id === 'solar' ? bodyBox(0) : bodyBox(1); } } };
+    }
+    return null;
+  }
+
+  /* ── Play ── */
+  var banT = 0;
+  function banner(name, sub) {
+    $('banHost').innerHTML = '<div class="bt-banner"><span>' + name + (sub ? '<small>' + sub + '</small>' : '') + '</span></div>';
+    clearTimeout(banT); banT = setTimeout(function () { $('banHost').innerHTML = ''; }, 1300 / Math.min(st.spd, 2));
+  }
+  function current() { return ITEMS.find(function (x) { return x.group === st.grp && x.id === st.id; }) || ITEMS.find(function (x) { return x.group === st.grp; }); }
+  async function playBeat(it) {
+    placeFighters(lineFor(st.who));
+    var b1 = foeBox(1);
+    if (it.id === 'onemore') { hitFoe(1, true, 'WEAK'); await sleep(250); M.beat('onemore', hand()); banner('1 MORE!'); await sleep(1100); return; }
+    if (it.id === 'alldown') { [0, 1, 2].forEach(function (i) { $('f' + i).classList.add('down'); }); await sleep(250); M.beat('alldown', b1, { boxes: [0, 1, 2].map(foeBox) }); banner('ALL DOWN', 'They’re wide open'); await sleep(1700); [0, 1, 2].forEach(function (i) { $('f' + i).classList.remove('down'); }); return; }
+    if (it.id === 'crit-enemy') { M.beat('crit-enemy', bodyBox(0)); hitBody(0, 'CRITICAL!', 'big'); await sleep(900); return; }
+    if (it.id === 'down') { $('f1').classList.add('down'); M.beat('down', b1); hitFoe(1, true, 'DOWN'); await sleep(1500); $('f1').classList.remove('down'); return; }
+    M.beat(it.id, b1); hitFoe(1, true, it.id === 'weak' ? 'WEAK' : 'CRITICAL!'); await sleep(900);
+  }
+  async function playOne(it) {
+    if (it.group === 'beat') return playBeat(it);
+    var sp = specFor(it); if (!sp) return;
+    placeFighters(sp.line);
+    var targets = sp.idx.map(function (i) { return sp.foe ? foeBox(i) : bodyBox(i); });
+    var party = [0, 1, 2].map(bodyBox);
+    var data = Object.assign({ party: sp.enemy ? [foeBox(1), foeBox(0), foeBox(2)] : party, ids: sp.line, ailSet: null }, sp.data);
+    var nm = it.group === 'gift' ? it.name : it.name.replace(/^Shadow: /, '');
+    banner(nm, it.group === 'max' ? 'MAX · ' + nice(it.who) : it.group === 'gift' ? 'Gift of ' + nice(it.giver) : it.group === 'shadow' ? (st.boss ? 'Boss' : 'Shadow') : '');
+    if (sp.enemy) { var f = $('f1'); f.classList.remove('hit'); }
+    await RV.cast({ el: sp.el, tier: sp.tier, recipe: sp.run || it.run, sigId: it.id, data: data, from: sp.from || hand(), foot: sp.foot || foot(), targets: targets,
+      by: sp.enemy ? undefined : sp.who, skill: it.skill || it.id, sheet: null, onPose: sp.enemy ? function () {} : pose, onHit: function (i) { sp.pop(i); } });
+    rest();
+  }
+  async function play() {
+    if (busy) { queued = true; return; }
+    var it = current(); if (!it) return;
+    busy = true;
+    try { await playOne(it); } catch (e) { if (window.console) console.error(e); }
+    busy = false;
+    if (queued) { queued = false; play(); }
+  }
+
+  /* ── UI ── */
+  function press(box, attr, val) { box.querySelectorAll('button[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+  function itemBtns() {
+    $('cIt').querySelectorAll('button').forEach(function (b) { b.remove(); });
+    var list = ITEMS.filter(function (x) { return x.group === st.grp; });
+    if (!list.some(function (x) { return x.id === st.id; })) st.id = list[0] ? list[0].id : '';
+    $('cIt').insertAdjacentHTML('beforeend', list.map(function (x) { return '<button type="button" data-it="' + x.id + '" aria-pressed="' + (x.id === st.id) + '">' + x.name.replace(/^Shadow: /, '') + (x.who ? '<em>' + nice(x.who) + '</em>' : x.giver ? '<em>' + nice(x.giver) + '</em>' : '') + '</button>'; }).join(''));
+    shown();
+  }
+  function shown() {
+    var g = st.grp, id = st.id;
+    $('cWho').hidden = !(g === 'support' || (g === 'team' && /^bond/.test(id)));
+    $('cStat').hidden = !(g === 'support' && (id === 'buff' || id === 'debuff'));
+    $('cAil').hidden = !((g === 'support' && id === 'ailment') || (g === 'shadow' && id === 'ail'));
+    $('cPhys').hidden = !(g === 'shadow' && id === 'phys');
+    $('cOpt').hidden = !(g === 'support' || g === 'shadow');
+    $('cOpt').querySelector('[data-opt=kill]').hidden = !(g === 'support' && /^insta/.test(id));
+    $('cOpt').querySelector('[data-opt=boss]').hidden = g !== 'shadow';
+    $('cOpt').querySelector('[data-opt=all]').hidden = g === 'support' && !/buff|debuff|ailment|insta/.test(id);
+    $('modeTag').innerHTML = 'Dec 23 · <em>' + { support: 'support', shadow: 'shadow casts', max: 'MAX finals', gift: 'gifts', team: 'bonds', beat: 'beats' }[g] + '</em>';
+    describe();
+  }
+  function describe() { var it = current(); $('desc').innerHTML = it ? '<b>' + it.name + (it.who ? ' · ' + nice(it.who) : '') + '.</b> ' + it.d + (it.group === 'max' ? '<small>In the game: when this fighter\'s link is at MAX and she uses the skill it evolved into.</small>' : it.group === 'team' && it.id === 'bond-love' ? '<small>In the game: a bond on a romance route.</small>' : '') : ''; }
+  $('cWho').insertAdjacentHTML('beforeend', CASTERS.map(function (w) { return '<button type="button" data-who="' + w + '" aria-pressed="' + (w === st.who) + '">' + nice(w) + '</button>'; }).join(''));
+  $('cAil').insertAdjacentHTML('beforeend', AILS.map(function (a) { return '<button type="button" data-ail="' + a[0] + '" aria-pressed="' + (a[0] === st.ail) + '">' + a[1] + '</button>'; }).join(''));
+  press($('cOpt'), 'data-opt', ''); $('cOpt').querySelector('[data-opt=kill]').setAttribute('aria-pressed', 'true');
+  $('cGrp').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.id === 'bPlay') { play(); return; } st.grp = b.dataset.grp; press($('cGrp'), 'data-grp', st.grp); itemBtns(); play(); });
+  $('cIt').addEventListener('click', function (e) { var b = e.target.closest('button[data-it]'); if (!b) return; st.id = b.dataset.it; press($('cIt'), 'data-it', st.id); shown(); play(); });
+  $('cWho').addEventListener('click', function (e) { var b = e.target.closest('button[data-who]'); if (!b || busy) return; st.who = b.dataset.who; press($('cWho'), 'data-who', st.who); play(); });
+  $('cStat').addEventListener('click', function (e) { var b = e.target.closest('button[data-stat]'); if (!b) return; st.stat = b.dataset.stat; press($('cStat'), 'data-stat', st.stat); play(); });
+  $('cAil').addEventListener('click', function (e) { var b = e.target.closest('button[data-ail]'); if (!b) return; st.ail = b.dataset.ail; press($('cAil'), 'data-ail', st.ail); play(); });
+  $('cPhys').addEventListener('click', function (e) { var b = e.target.closest('button[data-phys]'); if (!b) return; st.phys = b.dataset.phys; press($('cPhys'), 'data-phys', st.phys); play(); });
+  $('cOpt').addEventListener('click', function (e) { var b = e.target.closest('button[data-opt]'); if (!b) return; var k = b.dataset.opt; st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); play(); });
+  $('cSet').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.spd) { st.spd = +b.dataset.spd; press($('cSet'), 'data-spd', st.spd); }
+    else { var k = b.dataset.set; st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); }
+    applySettings();
+  });
+  function applySettings() { window.__rvRM = st.reduced; FX.setCalm(st.calm); FX.setQuality(st.perf ? 'low' : 'auto'); RV.resize(); }
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === document.body) { e.preventDefault(); play(); } });
+
+  /* ── Start ── */
+  placeFighters(lineFor('solar'));
+  FX.attach(host, { speed: function () { return st.spd; } });
+  RV.attach({ front: host, back: $('backfx'), cam: $('cam'), world: $('world'), grade: $('grade'), flash: $('flash'),
+    speed: function () { return st.spd; }, settings: function () { return { calm: st.calm, perf: st.perf, reduced: st.reduced, shake: st.shake }; } });
+  applySettings(); itemBtns();
+  window.__moreDemo = { st: st, play: play, items: ITEMS, count: ITEMS.length, select: function (g, id) { st.grp = g; st.id = id; press($('cGrp'), 'data-grp', g); itemBtns(); } };
+})();
+</script>
+</body>
+</html>

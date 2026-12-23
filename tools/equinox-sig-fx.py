@@ -6,6 +6,7 @@ the section 71 skill sheets (tools/equinox-battle-ui.py cut_skill: soft glows ke
 centre that holds the ink of all six, 320 px frames, WebP q90) into
     assets/femc/equinox/battle/art/revamp/skill/sig-<who>-<skill>.webp   (hit sheets; <skill> = theurgy for the Theurgy hit)
     assets/femc/equinox/battle/art/revamp/skill/mark-<who>.webp          (the wind-up mark at the hand)
+    assets/femc/equinox/battle/art/revamp/skill/more-<key>.webp          (Dec 23: fx-more.js, section 105; add the key to its READY)
 Kat's sources are only read (found anywhere under Femc Mode Images/Equinox, any subfolder; DO-NOT-OPEN-* never touched).
 HAZE: sheets that came with a faint haze behind every frame get every pixel at or under that alpha cleared first.
 
@@ -32,7 +33,7 @@ def sources():
         if p.name.startswith('DO-NOT-OPEN') or any(q.startswith('DO-NOT-OPEN') for q in p.parts): continue
         if any(q.lower().startswith(('old', 'replaced')) for q in p.relative_to(SRC).parts[:-1]): continue  # swapped-out originals
         n = p.name[6:-4]
-        if n.startswith('sig-') or n.startswith('mark-'): got.setdefault(n, p)
+        if n.startswith(('sig-', 'mark-', 'more-')): got.setdefault(n, p)  # more-: fx-more.js (demo 175, EQUINOX-ART-TODO 105)
     return got
 
 
@@ -79,7 +80,7 @@ def cut(n, p):
 
 
 def check(out):
-    files = sorted(OUT.glob('sig-*.webp')) + sorted(OUT.glob('mark-*.webp'))
+    files = sorted(OUT.glob('sig-*.webp')) + sorted(OUT.glob('mark-*.webp')) + sorted(OUT.glob('more-*.webp'))
     tw = 360; th = 240; cols = 4
     img = Image.new('RGB', (cols * tw, ((len(files) + cols - 1) // cols) * (th + 14)), (24, 10, 16))
     from PIL import ImageDraw
