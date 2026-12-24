@@ -1,0 +1,293 @@
+<!-- DESIGN MOCKUP ONLY (Dec 24 2026). Demo 177: redesigned Velvet Trial rewards -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trial rewards · Equinox</title>
+<!-- Kat, Dec 24: "just make demos of redesigned ones" (the four Velvet Trial rewards New Game+ gave as recolours of
+     Solstice's: config.js trials.looks). Each card: what earns it, the recolour it has now, and an A / B redesign drawn
+     live in CSS with the game's own variables (title page: title.css; battle: cosmetics.js PAL slots --pink/--pink-2/
+     --pink-3/--night; wallpaper: a CSS background). Card 5 is an outfit idea for the looks.js `earn: { trials }` hook,
+     for Kat to shape before any art. Static page, no script, no audio. Palette and type as demo 176. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0304; --deep: #120406; --blood: #2a0509; --clot: #4a0a12; --crim: #8f0b1f; --red: #d7102c; --red2: #ff5a5f;
+  --bone: #f6efe9; --ash: #9a7f7c;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ink); color: var(--bone); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+
+.top { max-width: 1320px; margin: 0 auto; padding: 22px 16px 10px; }
+.top .back { font: 600 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--ash); }
+.top .back:hover { color: var(--bone); }
+.top .kick { display: block; margin-top: 14px; font: italic 800 13px/1 var(--loud); letter-spacing: .32em; text-transform: uppercase; color: var(--red2); }
+.top h1 { margin: 6px 0 0; font: italic 900 clamp(38px, 6vw, 70px)/.9 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--clot); }
+.top h1 span { color: var(--red); }
+.top p { margin: 10px 0 0; max-width: 78ch; font-size: 16px; line-height: 1.45; color: #d9c9c3; }
+.top p b { color: var(--bone); }
+.note { margin-top: 14px; max-width: 78ch; padding: 10px 13px; background: var(--deep); border-left: 3px solid var(--red); font-size: 14.5px; line-height: 1.45; color: #d9c9c3; }
+.note b { color: var(--red2); font: italic 800 12px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+.list { max-width: 1320px; margin: 0 auto; padding: 18px 16px 30px; display: grid; gap: 26px; }
+.rw { background: var(--deep); border: 1px solid var(--blood); padding: 16px; }
+.rw header { display: flex; align-items: flex-start; gap: 12px; }
+.rw .no { font: italic 900 44px/.9 var(--loud); color: var(--red); }
+.rw small { display: block; font: italic 800 12px/1.2 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--red2); }
+.rw h2 { margin: 3px 0 0; font: 400 clamp(26px, 3vw, 34px)/1 UnifrakturMaguntia, serif; text-shadow: 2px 2px 0 var(--crim); }
+.rw .how { margin: 6px 0 0; font: italic 500 18px/1.3 "Cormorant Garamond", serif; color: #eadbd4; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-top: 14px; }
+.opt { background: var(--ink); border: 1px solid var(--blood); padding: 10px; }
+.opt.now { opacity: .8; }
+.opt .tag { display: flex; align-items: center; gap: 8px; font: italic 800 12px/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
+.opt .tag i { font-style: normal; flex: none; width: 22px; height: 22px; display: grid; place-items: center; background: var(--bone); color: var(--ink); font: italic 900 14px/1 var(--loud); transform: skewX(-8deg); letter-spacing: 0; }
+.opt.now .tag i { background: var(--clot); color: var(--bone); }
+.opt h3 { margin: 8px 0 0; font: italic 900 22px/1 var(--loud); text-transform: uppercase; letter-spacing: .02em; }
+.opt p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.45; color: #d9c9c3; }
+.prev { margin-top: 10px; }
+
+/* ── Title page mini (title.css's Equilux: bone day, red-black night, split by the clock hand) ── */
+.tp { --bone-d: #f6efe9; --deep-d: #120406; --plum: #4a0a12; --rose: #d7102c; --rose-2: #ff5a5f; --foam: #f6efe9; --inkc: #0a0304; --hand: 38deg;
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; isolation: isolate; background: var(--bone-d); }
+.tp .day, .tp .night { position: absolute; inset: 0; }
+.tp .day { background: var(--bone-d); color: var(--deep-d); }
+.tp .day::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(74, 10, 18, .14) 18%, transparent 20%) 0 0 / 1.1cqw 1.1cqw; }
+.tp .night { background: radial-gradient(ellipse at 30% 50%, var(--plum), var(--deep-d) 55%, var(--inkc)); color: var(--foam);
+  --L: 300cqw;
+  clip-path: polygon(calc(30% + sin(var(--hand)) * var(--L)) calc(66% - cos(var(--hand)) * var(--L)),
+    calc(30% + sin(var(--hand)) * var(--L) + cos(var(--hand)) * var(--L)) calc(66% - cos(var(--hand)) * var(--L) + sin(var(--hand)) * var(--L)),
+    calc(30% - sin(var(--hand)) * var(--L) + cos(var(--hand)) * var(--L)) calc(66% + cos(var(--hand)) * var(--L) + sin(var(--hand)) * var(--L)),
+    calc(30% - sin(var(--hand)) * var(--L)) calc(66% + cos(var(--hand)) * var(--L))); }
+.tp .face { position: absolute; left: 7cqw; top: 14cqw; width: 46cqw; height: 46cqw; }
+.tp .face svg { width: 100%; height: 100%; overflow: visible; }
+.tp .face circle { fill: none; stroke: currentColor; }
+.tp .day .face { color: var(--plum); } .tp .night .face { color: var(--rose-2); }
+.tp .face text { font: italic 900 7px var(--loud); fill: currentColor; text-anchor: middle; dominant-baseline: central; opacity: .85; }
+.tp .logo { position: absolute; left: 9cqw; top: 11cqw; }
+.tp .logo b { display: block; font: italic 900 1.9cqw/1 var(--loud); letter-spacing: .42em; text-transform: uppercase; margin-bottom: .9cqw; }
+.tp .logo span { display: block; font: italic 900 11cqw/.86 var(--loud); }
+.tp .day .logo span { color: var(--deep-d); text-shadow: .045em .045em 0 var(--rose); } .tp .day .logo b { color: var(--plum); }
+.tp .night .logo span { color: var(--foam); text-shadow: .045em .045em 0 var(--plum), 0 0 .35em rgba(215, 16, 44, .55); } .tp .night .logo b { color: var(--rose-2); }
+.tp .hand { position: absolute; z-index: 3; left: 30%; top: 66%; width: 21cqw; height: 1cqw; margin-top: -.5cqw; transform-origin: 0 50%; transform: rotate(calc(var(--hand) - 90deg)); background: var(--rose); clip-path: polygon(0 30%, 88% 30%, 100% 50%, 88% 70%, 0 70%); }
+.tp .seam { position: absolute; z-index: 2; left: 30%; top: 66%; width: 160cqw; height: .18cqw; margin: -.09cqw 0 0 -80cqw; transform: rotate(calc(var(--hand) + 90deg)); background: var(--rose); box-shadow: 0 0 1cqw var(--rose); }
+.tp .pivot { position: absolute; z-index: 3; left: 30%; top: 66%; width: 2cqw; height: 2cqw; translate: -50% -50%; border-radius: 50%; background: var(--deep-d); box-shadow: 0 0 0 .35cqw var(--rose), 0 0 1.4cqw var(--rose); }
+.tp .menu { position: absolute; z-index: 4; right: 6cqw; top: 22cqw; display: grid; gap: 1.2cqw; font: italic 900 3.2cqw/1 var(--loud); text-transform: uppercase; color: var(--foam); text-align: right; }
+.tp .menu span:first-child { color: var(--inkc); background: var(--foam); padding: .1em .3em; transform: rotate(-2.5deg); }
+.tp .extra { position: absolute; z-index: 2; pointer-events: none; }
+/* old Solstice-style recolour (what the save holds now: .g-title background + its black band) */
+.gt { position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
+.gt::before { content: ""; position: absolute; left: -14%; top: -20%; width: 62%; height: 140%; background: var(--b); transform: skewX(-14deg); }
+.gt { background: var(--a); }
+.gt span { position: absolute; left: 6cqw; top: 30cqw; font: italic 900 9cqw/1 var(--loud); color: var(--a); text-transform: uppercase; }
+.gt em { position: absolute; right: 4cqw; bottom: 4cqw; font: italic 700 2.4cqw/1.3 var(--body); color: var(--b); text-align: right; max-width: 40cqw; }
+
+/* Title A: Face Up. Bone night, a tarot card stood at the pivot */
+.t-faceup .hand { background: #8f0b1f; }
+.t-faceup { --plum: #2a0509; --deep-d: #0a0304; --rose: #e9dfd0; --rose-2: #e9dfd0; --foam: #e9dfd0; }
+.t-faceup .card { left: 23.5%; top: 34%; width: 13cqw; height: 21cqw; border: .35cqw solid #e9dfd0; border-radius: .8cqw; background: #0a0304; transform: rotate(var(--hand)); transform-origin: 50% 100%;
+  box-shadow: inset 0 0 0 .7cqw #0a0304, inset 0 0 0 .85cqw #8f0b1f; }
+.t-faceup .card::before { content: "0"; position: absolute; left: 0; right: 0; top: 1cqw; text-align: center; font: italic 900 3cqw/1 var(--loud); color: #e9dfd0; }
+.t-faceup .card::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6cqw; height: 6cqw; translate: -50% -50%; border-radius: 50%; border: .3cqw solid #d7102c; box-shadow: 0 0 0 .8cqw #0a0304, 0 0 0 1.05cqw #e9dfd0; }
+/* Title B: The Thirteenth Hour. A 13 where the 12 should be, and the hand stopped on it */
+.t-thirteen { --hand: 0deg; --rose: #ff2a3f; }
+.t-thirteen .face text.x { font-size: 10px; fill: #ff2a3f; opacity: 1; }
+/* Champion A: Every Card Face Up. 22 arcana numerals ring the clock, gilt-bone on the night */
+.t-arcana { --plum: #5a0a12; --rose: #c9a56a; --rose-2: #e8cf9a; --foam: #f3e6cc; }
+.t-arcana .face text { font-size: 5.2px; }
+/* Champion B: Stopped at Midnight. The night has the whole screen; the logo drips */
+.t-midnight .night { clip-path: none; }
+.t-midnight { --hand: 0deg; --rose: #ff2a3f; --rose-2: #ff5a64; }
+.t-midnight .logo span { position: relative; }
+.t-midnight .drip { left: 12cqw; top: 21.5cqw; width: 40cqw; height: 12cqw;
+  background: radial-gradient(1cqw 4cqw at 6% 0, #a3121f 60%, transparent 62%), radial-gradient(.8cqw 6.5cqw at 31% 0, #a3121f 60%, transparent 62%), radial-gradient(1.1cqw 3cqw at 52% 0, #a3121f 60%, transparent 62%), radial-gradient(.7cqw 8cqw at 77% 0, #a3121f 60%, transparent 62%), radial-gradient(.9cqw 4.5cqw at 93% 0, #a3121f 60%, transparent 62%); }
+
+/* ── Wallpapers (the menu's background) ── */
+.wp { aspect-ratio: 16 / 9; position: relative; overflow: hidden; border: 1px solid var(--blood); }
+.wp .mnu { position: absolute; right: 7%; top: 18%; display: grid; gap: 6px; font: italic 900 clamp(16px, 2.2vw, 24px)/1 var(--loud); text-transform: uppercase; color: var(--bone); text-align: right; text-shadow: 2px 2px 0 #0a0304; }
+.wp .mnu span:first-child { color: #0a0304; background: var(--bone); padding: 2px 8px; transform: rotate(-2.5deg); text-shadow: none; }
+.w-now { background: conic-gradient(from 45deg, #5a0a12 0 25%, #0a0304 0 50%, #5a0a12 0 75%, #0a0304 0) 0 0 / 56px 56px, #0a0304; }
+/* A: The Floor Goes Down. the checker sinks toward a drain at the centre */
+.w-drain { background:
+  radial-gradient(circle at 42% 56%, #0a0304 0 6%, rgba(10, 3, 4, .9) 9%, transparent 34%),
+  repeating-conic-gradient(from 0deg at 42% 56%, #5a0a12 0 7.5deg, #0a0304 7.5deg 15deg),
+  #0a0304; }
+.w-drain::after { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 42% 56%, transparent 0 22px, rgba(10, 3, 4, .55) 22px 26px), radial-gradient(ellipse at 42% 56%, transparent 25%, #0a0304 85%); }
+/* B: The Sign-out Book. ruled bone paper gone grey, red tallies in fives */
+.w-ledger { background:
+  linear-gradient(90deg, transparent 0 10%, rgba(143, 11, 31, .7) 10% calc(10% + 2px), transparent 0),
+  repeating-linear-gradient(180deg, transparent 0 27px, rgba(10, 3, 4, .28) 27px 28px),
+  radial-gradient(ellipse at 30% 30%, #d8cdbf, #a89a8b 70%, #6e5e52); }
+.w-ledger .tal { position: absolute; left: 14%; top: 12%; display: grid; gap: 10px; }
+.w-ledger .tal i { display: block; height: 18px; width: var(--w); background: repeating-linear-gradient(90deg, #a3121f 0 3px, transparent 3px 11px); position: relative; transform: rotate(-1.5deg); }
+.w-ledger .tal i::after { content: ""; position: absolute; left: -3px; right: -3px; top: 8px; height: 3px; background: #a3121f; transform: rotate(-14deg); opacity: var(--x, 1); }
+.w-ledger .mnu span { text-shadow: none; color: #0a0304; }
+.w-ledger .mnu span:first-child { color: var(--bone); background: #0a0304; }
+
+/* ── Battle theme mini (cosmetics.js slots: --pink accent, --pink-2 light, --pink-3 pale, --night ground) ── */
+.bt { aspect-ratio: 16 / 9; position: relative; overflow: hidden; border: 1px solid var(--blood); background: radial-gradient(ellipse at 60% 30%, color-mix(in srgb, var(--pink) 30%, var(--night)), var(--night) 70%); container-type: inline-size; }
+.bt .cmd { position: absolute; left: 5cqw; top: 9cqw; display: grid; gap: 1.4cqw; font: italic 900 4.4cqw/1 var(--loud); text-transform: uppercase; color: var(--pink-3); }
+.bt .cmd span:first-child { color: var(--night); background: var(--pink-3); padding: .08em .3em; transform: rotate(-3deg); box-shadow: .35cqw .35cqw 0 var(--pink); width: max-content; }
+.bt .party { position: absolute; right: 4cqw; bottom: 5cqw; display: grid; gap: 1.6cqw; width: 42cqw; }
+.bt .pm { display: grid; grid-template-columns: 12cqw 1fr; align-items: center; gap: 1.4cqw; font: italic 800 2.6cqw/1 var(--loud); text-transform: uppercase; color: var(--pink-3); }
+.bt .bar { height: 1.6cqw; background: color-mix(in srgb, var(--night) 60%, #000); transform: skewX(-18deg); position: relative; }
+.bt .bar i { position: absolute; inset: 0 auto 0 0; width: var(--v); background: linear-gradient(90deg, var(--pink), var(--pink-2)); }
+.bt .bar.sp i { background: var(--pink-3); opacity: .8; }
+.bt .one { position: absolute; left: 50%; top: 10cqw; font: italic 900 7cqw/1 var(--loud); color: var(--pink-2); text-shadow: .05em .05em 0 var(--night), .1em .1em 0 var(--pink); transform: rotate(-8deg); text-transform: uppercase; }
+.b-now { --pink: #a3121f; --pink-2: #d7102c; --pink-3: #e9dfd0; --night: #0a0304; }
+.b-def { --pink: #d7102c; --pink-2: #ff5a5f; --pink-3: #f6efe9; --night: #0a0304; }
+.b-tallow { --pink: #c2410c; --pink-2: #f0a050; --pink-3: #efe4c8; --night: #140b06; }
+.b-tallow .one { text-shadow: .05em .05em 0 var(--night), 0 0 .5em #f0a050; }
+.b-rust { --pink: #7a2a14; --pink-2: #b8562e; --pink-3: #d9c2ad; --night: #0d0605; }
+.b-rust .bar i { background: repeating-linear-gradient(90deg, var(--pink) 0 3cqw, var(--pink-2) 3cqw 3.3cqw); }
+.sws { display: flex; gap: 5px; margin-top: 8px; }
+.sws i { width: 22px; height: 14px; border: 1px solid rgba(246, 239, 233, .35); transform: skewX(-10deg); }
+
+/* ── Outfit idea card ── */
+.fit { display: grid; grid-template-columns: minmax(170px, 30%) 1fr; gap: 16px; margin-top: 14px; }
+.pic { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid var(--blood); background: radial-gradient(ellipse at 50% 38%, #3a0810, #150406 62%, #070203); }
+.pic svg { position: absolute; left: 50%; bottom: 18%; height: 66%; transform: translateX(-50%); }
+.pic svg g { fill: #060203; stroke: var(--crim); stroke-width: 1.2; stroke-linejoin: round; }
+.pic p { position: absolute; left: 0; right: 0; bottom: 6%; margin: 0; text-align: center; font: 500 12px/1.4 var(--body); color: var(--ash); }
+.pic p b { display: block; font: italic 800 13px/1.2 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--bone); }
+dl { margin: 0; } dt { margin-top: 9px; font: italic 800 12px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: #d9c9c3; }
+.pick { margin-top: 12px; padding: 10px 12px 11px; background: var(--ink); border-left: 3px solid var(--red); }
+.pick span { font: italic 800 12px/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.pick p { display: flex; gap: 9px; margin: 7px 0 0; font-size: 14.5px; line-height: 1.4; }
+.pick b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; background: var(--bone); color: var(--ink); font: italic 900 14px/1 var(--loud); transform: skewX(-8deg); }
+.foot { max-width: 1320px; margin: 0 auto; padding: 0 16px 40px; font-size: 14px; line-height: 1.5; color: var(--ash); }
+.foot b { color: var(--bone); }
+@media (max-width: 620px) { .fit { grid-template-columns: 1fr; } .pic { max-width: 280px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">&larr; Demos</a>
+  <span class="kick">Demo 177 &middot; Velvet Trials &middot; New Game+ &middot; ideas only</span>
+  <h1>Trial <span>rewards</span></h1>
+  <p>The Velvet Trials (New Game+ only) give four rewards. Right now they are Solstice's trial rewards recoloured red. <b>A correction from me:</b> none of them is an outfit. They are two title screens, a menu wallpaper and a battle theme. Each card shows what it is now, then two new designs, A and B. Pick one, mix them, or change anything. Card 5 is a real outfit idea for clearing the trials, for you to shape before any art.</p>
+  <div class="note"><b>Found while building this</b>Equinox's title page is its own clock screen, and it never reads the title-screen setting. So every title-screen reward does nothing you can see in Equinox: the two trial titles, the Nadir Title from the bottom of the Well, and the echo titles. Whichever designs you pick, I'll make the title page wear them, and those older ones will start working too.</div>
+</div>
+
+<main class="list">
+
+  <!-- 1 · first trial cleared -->
+  <section class="rw" id="r1">
+    <header><span class="no">1</span><div><small>Title screen &middot; SR &middot; clear your first Velvet Trial</small><h2>The Challenger</h2>
+      <p class="how">The first time you walk out of a trial alive.</p></div></header>
+    <div class="opts">
+      <div class="opt now"><span class="tag"><i>&middot;</i>Now</span><h3>Challenger Title</h3>
+        <p>Solstice's recolour: a bone screen with a black band. Equinox's title page ignores it, so today you'd never see it.</p>
+        <div class="prev gt" style="--a:#e9dfd0;--b:#0a0304"><span>Equinox</span><em>(Solstice's title layout; the Equinox clock screen doesn't change)</em></div></div>
+      <div class="opt"><span class="tag"><i>A</i>Face Up</span><h3>The Card Turned Over</h3>
+        <p>The night side goes bone-on-black, every red line turns bone, and a tarot card (The Fool, 0) stands on the clock's pivot and turns with the hand. Quiet and cold: you've just started.</p>
+        <div class="prev tp t-faceup"><div class="day"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><text x="100" y="12">XII</text><text x="188" y="100">III</text><text x="100" y="188">VI</text><text x="12" y="100">IX</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div></div>
+          <div class="night"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><text x="100" y="12">XII</text><text x="188" y="100">III</text><text x="100" y="188">VI</text><text x="12" y="100">IX</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div></div>
+          <div class="seam"></div><div class="extra card"></div><div class="hand"></div><div class="pivot"></div><div class="menu"><span>Continue</span><span>New Game</span><span>Load</span></div></div></div>
+      <div class="opt"><span class="tag"><i>B</i>13</span><h3>The Thirteenth Hour</h3>
+        <p>The clock gets a 13 where the 12 should be, in bright red, and the hand stops on it. The Dark Hour you've now been inside on purpose. Creepier, and it reads at a glance.</p>
+        <div class="prev tp t-thirteen"><div class="day"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><text class="x" x="100" y="12">13</text><text x="188" y="100">3</text><text x="100" y="188">6</text><text x="12" y="100">9</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div></div>
+          <div class="night"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><text class="x" x="100" y="12">13</text><text x="188" y="100">3</text><text x="100" y="188">6</text><text x="12" y="100">9</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div></div>
+          <div class="seam"></div><div class="hand"></div><div class="pivot"></div><div class="menu"><span>Continue</span><span>New Game</span><span>Load</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- 2 · rank A on three trials -->
+  <section class="rw" id="r2">
+    <header><span class="no">2</span><div><small>Menu wallpaper &middot; SR &middot; rank A on three Velvet Trials</small><h2>The Floor</h2>
+      <p class="how">Behind every menu, from then on.</p></div></header>
+    <div class="opts">
+      <div class="opt now"><span class="tag"><i>&middot;</i>Now</span><h3>Oxblood Checker</h3>
+        <p>Solstice's pink-and-black checker floor, recoloured. Fine, but flat.</p>
+        <div class="prev wp w-now"><div class="mnu"><span>Skills</span><span>Items</span><span>Wardrobe</span></div></div></div>
+      <div class="opt"><span class="tag"><i>A</i>Drain</span><h3>The Floor Goes Down</h3>
+        <p>The same checker, but it's sinking: the tiles bend in toward a dark drain off to one side, with rings like water closing over it. The Well, under your menus.</p>
+        <div class="prev wp w-drain"><div class="mnu"><span>Skills</span><span>Items</span><span>Wardrobe</span></div></div></div>
+      <div class="opt"><span class="tag"><i>B</i>Ledger</span><h3>The Sign-out Book</h3>
+        <p>A page from the Well's sign-out book: grey-bone ruled paper with a red margin line and red tally marks in fives, as if someone were counting every trip down. Light, for once, against all the black.</p>
+        <div class="prev wp w-ledger"><div class="tal"><i style="--w:120px"></i><i style="--w:120px"></i><i style="--w:72px;--x:0"></i></div><div class="mnu"><span>Skills</span><span>Items</span><span>Wardrobe</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- 3 · rank S on a Featured Trial -->
+  <section class="rw" id="r3">
+    <header><span class="no">3</span><div><small>Battle theme &middot; UR &middot; rank S on a Featured Trial</small><h2>The Hard Week</h2>
+      <p class="how">Changes the colours of every battle menu, bar and banner.</p></div></header>
+    <div class="opts">
+      <div class="opt now"><span class="tag"><i>&middot;</i>Now</span><h3>Trial Oxblood Battle</h3>
+        <p>Oxblood and bone. The problem: Equinox's battles are already oxblood and bone, so this one barely changes anything. Default on the left, the reward on the right:</p>
+        <div class="prev" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <div class="bt b-def"><div class="cmd"><span>Attack</span><span>Skill</span></div><div class="party"><div class="pm">Solar<div class="bar"><i style="--v:82%"></i></div></div><div class="pm">Haechan<div class="bar"><i style="--v:60%"></i></div></div></div></div>
+          <div class="bt b-now"><div class="cmd"><span>Attack</span><span>Skill</span></div><div class="party"><div class="pm">Solar<div class="bar"><i style="--v:82%"></i></div></div><div class="pm">Haechan<div class="bar"><i style="--v:60%"></i></div></div></div></div></div></div>
+      <div class="opt"><span class="tag"><i>A</i>Tallow</span><h3>Candle Wax</h3>
+        <p>Ember orange and tallow cream on soot: every bar looks lit by a candle that's burning down. The only warm theme in the game, which is why it feels earned. (Orange stays in the red family; no blue, purple or green.)</p>
+        <div class="prev bt b-tallow"><span class="one">1 More</span><div class="cmd"><span>Attack</span><span>Skill</span><span>Guard</span></div><div class="party"><div class="pm">Solar<div class="bar"><i style="--v:82%"></i></div></div><div class="pm">SP<div class="bar sp"><i style="--v:54%"></i></div></div><div class="pm">Haechan<div class="bar"><i style="--v:60%"></i></div></div></div></div>
+        <div class="sws"><i style="background:#c2410c"></i><i style="background:#f0a050"></i><i style="background:#efe4c8"></i><i style="background:#140b06"></i></div></div>
+      <div class="opt"><span class="tag"><i>B</i>Rust</span><h3>Rust Hour</h3>
+        <p>Rust and copper on black, with bars split into segments like old pipe. The Well's plumbing after a year of water. Grimier and more horror than A.</p>
+        <div class="prev bt b-rust"><span class="one">1 More</span><div class="cmd"><span>Attack</span><span>Skill</span><span>Guard</span></div><div class="party"><div class="pm">Solar<div class="bar"><i style="--v:82%"></i></div></div><div class="pm">SP<div class="bar sp"><i style="--v:54%"></i></div></div><div class="pm">Haechan<div class="bar"><i style="--v:60%"></i></div></div></div></div>
+        <div class="sws"><i style="background:#7a2a14"></i><i style="background:#b8562e"></i><i style="background:#d9c2ad"></i><i style="background:#0d0605"></i></div></div>
+    </div>
+  </section>
+
+  <!-- 4 · rank S on every trial -->
+  <section class="rw" id="r4">
+    <header><span class="no">4</span><div><small>Title screen &middot; UR &middot; rank S on every Velvet Trial</small><h2>The Champion</h2>
+      <p class="how">The hardest thing in New Game+ short of the bottom of the Well.</p></div></header>
+    <div class="opts">
+      <div class="opt now"><span class="tag"><i>&middot;</i>Now</span><h3>Champion Title</h3>
+        <p>A red screen with a black band, Solstice-style. Like card 1, the Equinox title page never shows it.</p>
+        <div class="prev gt" style="--a:#ff5a64;--b:#0a0304"><span>Equinox</span><em>(Solstice's title layout; the Equinox clock screen doesn't change)</em></div></div>
+      <div class="opt"><span class="tag"><i>A</i>Arcana</span><h3>Every Card Face Up</h3>
+        <p>The clock face is renumbered with all 22 Major Arcana, 0 to XXI, in gilt and bone, and the red turns old gold. You've seen every card. The only gold anywhere in Equinox.</p>
+        <div class="prev tp t-arcana"><div class="day"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><circle cx="100" cy="100" r="86" stroke-width=".3" opacity=".35"/>
+          <text x="100.0" y="8.0">0</text><text x="125.9" y="11.7">I</text><text x="149.7" y="22.6">II</text><text x="169.5" y="39.7">III</text><text x="183.7" y="61.7">IV</text><text x="191.0" y="86.9">V</text><text x="191.0" y="113.1">VI</text><text x="183.7" y="138.3">VII</text><text x="169.5" y="160.3">VIII</text><text x="149.7" y="177.4">IX</text><text x="125.9" y="188.3">X</text><text x="100.0" y="192.0">XI</text><text x="74.1" y="188.3">XII</text><text x="50.3" y="177.4">XIII</text><text x="30.5" y="160.3">XIV</text><text x="16.3" y="138.3">XV</text><text x="9.0" y="113.1">XVI</text><text x="9.0" y="86.9">XVII</text><text x="16.3" y="61.7">XVIII</text><text x="30.5" y="39.7">XIX</text><text x="50.3" y="22.6">XX</text><text x="74.1" y="11.7">XXI</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div></div>
+          <div class="night"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><circle cx="100" cy="100" r="86" stroke-width=".3" opacity=".35"/>
+          <text x="100.0" y="8.0">0</text><text x="125.9" y="11.7">I</text><text x="149.7" y="22.6">II</text><text x="169.5" y="39.7">III</text><text x="183.7" y="61.7">IV</text><text x="191.0" y="86.9">V</text><text x="191.0" y="113.1">VI</text><text x="183.7" y="138.3">VII</text><text x="169.5" y="160.3">VIII</text><text x="149.7" y="177.4">IX</text><text x="125.9" y="188.3">X</text><text x="100.0" y="192.0">XI</text><text x="74.1" y="188.3">XII</text><text x="50.3" y="177.4">XIII</text><text x="30.5" y="160.3">XIV</text><text x="16.3" y="138.3">XV</text><text x="9.0" y="113.1">XVI</text><text x="9.0" y="86.9">XVII</text><text x="16.3" y="61.7">XVIII</text><text x="30.5" y="39.7">XIX</text><text x="50.3" y="22.6">XX</text><text x="74.1" y="11.7">XXI</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div></div>
+          <div class="seam"></div><div class="hand"></div><div class="pivot"></div><div class="menu"><span>Continue</span><span>New Game</span><span>Load</span></div></div></div>
+      <div class="opt"><span class="tag"><i>B</i>Midnight</span><h3>Stopped at Midnight</h3>
+        <p>The hand stops at twelve and the night takes the whole screen for good; the bone day never comes back. The logo drips red. The title page after you've beaten everything the Well has.</p>
+        <div class="prev tp t-midnight"><div class="day"></div>
+          <div class="night"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" stroke-width=".6" opacity=".45"/><text x="100" y="12">XII</text><text x="188" y="100">III</text><text x="100" y="188">VI</text><text x="12" y="100">IX</text></svg></div><div class="logo"><b>Persona 3</b><span>Equinox</span></div><div class="extra drip"></div></div>
+          <div class="hand"></div><div class="pivot"></div><div class="menu"><span>Continue</span><span>New Game</span><span>Load</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- 5 · outfit idea -->
+  <section class="rw" id="r5">
+    <header><span class="no">5</span><div><small>New idea &middot; earned outfit &middot; clear all seven Velvet Trials</small><h2>The Examined</h2>
+      <p class="how">The trials are tests set in the Velvet Room's name. This is what Solar wears after passing all of them.</p></div></header>
+    <div class="fit">
+      <div class="pic"><svg viewBox="0 0 120 260" aria-hidden="true"><g>
+        <ellipse cx="60" cy="24" rx="15" ry="17"/><path d="M52 40 h16 l2 8 h-20 z"/>
+        <path d="M36 52 Q60 44 84 52 L80 66 Q60 74 40 66 Z"/>
+        <path d="M42 64 L78 64 L74 112 L46 112 Z"/><path d="M46 112 L74 112 L96 168 Q60 178 24 168 Z"/>
+        <path d="M40 64 L28 118 L34 120 L46 72 Z"/><path d="M80 64 L92 118 L86 120 L74 72 Z"/>
+        <path d="M44 168 L42 230 L52 230 L54 170 Z"/><path d="M66 170 L68 230 L78 230 L76 168 Z"/>
+        <path d="M38 228 h18 v12 h-18 z"/><path d="M64 228 h18 v12 h-18 z"/></g></svg>
+        <p><b>Test picture</b>once you've shaped it</p></div>
+      <div>
+        <dl>
+          <dt>The idea</dt><dd>A Velvet attendant's uniform taken by someone who never asked permission: oxblood velvet instead of blue, a deep cape collar edged in black lace cut into tarot-suit shapes, a wide belt with a little chained book clasped at the hip (her own record of the trials), sheer black gloves, platform Mary Janes with a red strap.</dd>
+          <dt>Accent</dt><dd>One red: the ribbon that ties the book shut.</dd>
+          <dt>Keepsake</dt><dd>The book itself, in the Wardrobe's keepsakes: "Seven entries, each one signed."</dd>
+          <dt>Never</dt><dd>No blue anywhere, and S.E.E.S. never sees the Velvet Room, so it's framed as hers alone.</dd>
+        </dl>
+        <div class="pick"><span>A or B</span>
+          <p><b>A</b>Short: a velvet skater dress to mid-thigh, layered black tulle under it, sheer tights with a lace top showing.</p>
+          <p><b>B</b>Long: a pleated oxblood skirt to the ankle with a lace-up corset vest over a high-neck blouse, more governess than attendant.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<p class="foot"><b>How to answer:</b> for each card, A, B or "keep now," plus anything you'd change. For card 5, yes or no, then A or B; I'll make a test picture once you've shaped it. Nothing here touches the game until you pick.</p>
+</body>
+</html>
