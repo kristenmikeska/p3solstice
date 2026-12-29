@@ -193,7 +193,7 @@
       const picked = out && out[0] && out[0].who;
       const mate = picked && CHAT[picked] ? picked : CLOSE_ORDER.find(T.came) || null;
       s.picks.chat = mate; if (mate) T.bond(mate, 1); T.save();
-      const L = [{ stand: null, bg: 'eqx-trip-lanterns-steps-v2', k: 'Late afternoon<small>The river steps</small>',
+      const L = [{ stand: null, bg: 'eqx-trip-lanterns-steps-v2', k: 'Nightfall<small>The river steps</small>',
         t: 'The sun goes long and gold over the water. The incense from the temple drifts all the way down to the river.' /* NEW */ }];
       if (mate) L.push({ stand: { id: mate, m: 'happy' } }, () => dress(T, mate in GOT ? [GOT[mate]] : null), ...CHAT[mate], () => dress(T, null), { stand: null });
       // NEW (Dec 28): everyone meets again at the shaved-ice stall
