@@ -99,10 +99,10 @@ for k, f in enumerate(ORDER):
     pm = piece.copy(); pm[..., :3] *= pm[..., 3:4] / 255
     CH, CW = ref.shape[:2]   # the fighter's own canvas (862 x 851 Solar, 866 x 821 Minji, 870 x 822 Haechan)
     canvas = cv2.warpAffine(pm, M, (CW, CH), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-    # bust bottom on the canvas: rows below the last sheet row get the last clean row
+    # bust bottom on the canvas: below the last sheet row it fades out
     lastc = int(np.floor((last - 2 - oy) / S))
-    if lastc < CH - 1:
-        canvas[lastc + 1:] = canvas[lastc][None]
+    if lastc < CH - 1:   # Dec 28 2026: fade out at the real end (repeating the last row streaked)
+        t = np.clip((lastc + 1 - np.arange(CH)) / 44.0, 0, 1); t = t * t * (3 - 2 * t); canvas *= t[:, None, None]
     a = canvas[..., 3:4]; rgb = np.where(a > 0, canvas[..., :3] / np.maximum(a, 1e-3) * 255, 0)
     out = np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 255)]).astype(np.uint8)
     out = clean_top(np.ascontiguousarray(out).copy())

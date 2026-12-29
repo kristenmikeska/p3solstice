@@ -98,7 +98,10 @@ for name, p, dx, dy, v in jobs:
     cv = cv2.warpAffine(pm, M, (NW, NH), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR, borderValue=0)
     last = int(np.nonzero((p[..., 3] > 200).sum(1) > 30)[0].max()) - 2
     lastc = int(np.floor((last - (ncy + dy)) * s + fb[1] + OY))
-    if lastc < NH - 1: cv[lastc + 1:] = cv[lastc][None]
+    # Dec 28 2026: never repeat the last row down to the edge (it streaks); fade the real art out over 44 px instead,
+    # ending at the drawing's real end (tools: see review/busts-fixed-*.jpg; Kat's 'more body' prompts fill the gap later)
+    if lastc < NH - 1:
+        t = np.clip((lastc + 1 - np.arange(NH)) / 44.0, 0, 1); t = t * t * (3 - 2 * t); cv *= t[:, None, None]
     a = cv[..., 3:4]; rgb = np.where(a > 0, cv[..., :3] / np.maximum(a, 1e-3) * 255, 0)
     o = np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 255)]).astype(np.uint8)
     Image.fromarray(o).save(f'{out}/{name}.png'); print(name, 'body %.3f' % v, 'shift', dx, dy, 'bust row', lastc)
