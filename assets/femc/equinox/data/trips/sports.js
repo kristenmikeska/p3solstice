@@ -64,7 +64,9 @@
     const P = kind && POSE[kind]; if (!P || !T.sheet('solar', P.b)) return;
     const L = T.dyn(T.F, 'sfp'), ids = ['solar'];
     if (who && T.sheet(who, P.b)) ids.push(who);
-    const as = ids.map((id, j) => T.actor(L, id, P.b, (T.PHONE.matches ? 26 : 22) + j * (T.PHONE.matches ? 18 : 13), GND(T), { h: SH(T), i: P.cyc[0] }));
+    // (Dec 28, Kat: too small for the backgrounds) closer and bigger, on the near track / grass in front of the net and stands
+    const D = T.walkDims({ h: 46, y: 12 });
+    const as = ids.map((id, j) => T.actor(L, id, P.b, (T.PHONE.matches ? 26 : 22) + j * (T.PHONE.matches ? 18 : 14), `calc(100% - ${D.y}cqh)`, { h: D.h, i: P.cyc[0] }));
     if (T.RM.matches) return;
     let t = 0;
     T.loop(dt => { if (!L.isConnected) return false; t += dt; as.forEach((a, j) => a && a.show(P.cyc[(Math.floor(t * P.fps) + j * P.off) % P.cyc.length])); });

@@ -83,26 +83,28 @@
   // the walkers' ground line, and a little further back
   const GND = T => `calc(100% - ${T.PHONE.matches ? 22 : 24}cqh)`, BACK = T => `calc(100% - ${T.PHONE.matches ? 25 : 28}cqh)`;
   // the walk in and out: Solar's backpack set down by the walkers (as the ski weekend's skis)
+  // (Dec 28, Kat: the pair walked on the water) on the pebble shore at the bottom left, drawn close, the pack set down beside them
+  const SHORE = { h: 50, y: 8, x: 34, gap: 12 };
   function walkKit(T) {
-    T.walkIn(null);
-    const w = T.F.querySelector('.walkers'), K = T.prop('campkit');
-    if (w && K) T.cellEl(w, K, 5, T.PHONE.matches ? 74 : 64, GND(T), { h: T.PHONE.matches ? 24 : 34, own: true, s: 0.5 });
+    T.walkIn(null, SHORE);
+    const w = T.F.querySelector('.walkers'), K = T.prop('campkit'), D = T.walkDims(SHORE);
+    if (w && K) T.cellEl(w, K, 5, T.PHONE.matches ? 58 : 48, `calc(100% - ${D.y}cqh)`, { h: D.h, own: true, s: 0.5 });
   }
 
   const PLAN = { title: 'Lake camp · <span>the afternoon</span>', sub: '8/18 · summer break', slots: [
     { k: 'Day 1 · Afternoon', q: 'Tents up. A few hours until dinner.', places: [
-      { n: 'The lake', s: 'cold, clear, a raft in the middle', bg: 'eqx-trip-camp-lake', ic: 0, who: ['haechan', 'minji', 'akihiko', 'mitsuru', 'koromaru'], lines: {
+      { n: 'The lake', s: 'cold, clear, a raft in the middle', bg: 'eqx-trip-camp-lake', walk: { h: 50, y: 8, x: 34, gap: 12 }, ic: 0, who: ['haechan', 'minji', 'akihiko', 'mitsuru', 'koromaru'], lines: {
         haechan: 'He swims out to the raft and lies on it like a starfish, and when she climbs up he pretends it’s his raft and charges rent.',
         minji: 'Minji swims under the raft and comes up on the other side, gasping, delighted, like she found a secret room.',
         akihiko: 'Akihiko swims laps across the whole lake. Solar sits on the raft and counts for him.',
         mitsuru: 'Mitsuru swims one perfect length, then floats on her back and declares the lake acceptable.' /* NEW (art batch 245: her camp walk) */,
         koromaru: 'Koromaru swims beside her the whole way out, very serious, as if he’s on duty.', _: '' } },
-      { n: 'The woods', s: 'a trail, a stream, cicadas', bg: 'eqx-trip-camp-woods', ic: 1, who: ['jungwon', 'fuuka', 'yukari', 'hanni'], lines: {
+      { n: 'The woods', s: 'a trail, a stream, cicadas', bg: 'eqx-trip-camp-woods', walk: { h: 50, y: 10, x: 40, gap: 12 }, ic: 1, who: ['jungwon', 'fuuka', 'yukari', 'hanni'], lines: {
         jungwon: 'Jungwon finds a stream and builds a tiny dam with total seriousness, and is genuinely proud.',
         fuuka: 'Fuuka identifies every bird by its song. She’s wrong about one and laughs at herself for a long time.',
         yukari: 'Yukari spots a deer through the trees and holds Solar’s arm so still that neither of them breathes until it goes.' /* NEW (art batch 245: her camp walk) */,
         hanni: 'Hanni catches a cicada, apologizes to it, and lets it go, and it lands in Solar’s hair.', _: '' } }, // Dec 13 2026 (Kat's answers) (American spelling)
-      { n: 'The campsite', s: 'hammocks, cards, a radio', bg: 'eqx-trip-camp-campsite', ic: 2, who: ['jihoon', 'hyein', 'junpei', 'yunjin', 'shinjiro'], m: 'happy', lines: {
+      { n: 'The campsite', s: 'hammocks, cards, a radio', bg: 'eqx-trip-camp-campsite', walk: { h: 50, y: 8, x: 32, gap: 12 }, ic: 2, who: ['jihoon', 'hyein', 'junpei', 'yunjin', 'shinjiro'], m: 'happy', lines: {
         jihoon: 'Jihoon strings up a hammock for two. It holds for nine minutes. The nine minutes are excellent.',
         hyein: 'Hyein braids everyone’s hair, in order, whether they asked or not.',
         junpei: 'Junpei says he’s “prepping something for tonight” and won’t say what. He has a bedsheet.',
@@ -175,12 +177,16 @@
     let fire = null, smokeT = 0;
     if (FI) { C.querySelector('.fire').style.display = 'none'; C.querySelector('.logs').style.display = 'none'; fire = anchored(T, C, FI, FIRE_A, 1, 50, '87%', { h: CK, cls: 'afire' }); fire.el.style.zIndex = 1; }
     if (!T.PHONE.matches) kit(T, C, [[0, 16, '70%', 0.6], [3, 83, '92%', 0.3]], { h: CK, z: 0, first: true });
-    const ME = T.actor(C, 'solar', 'curry', T.PHONE.matches ? 22 : 30, GY, { h: CK, i: 2 });
+    // (Dec 28, Kat: the cooks were too small, and the second one stood on the water can): the cooks drawn closer and bigger
+    // than the pot and fire (their own height, FK, feet near the bottom on the campsite floor); the second cook stands a step
+    // back, left of the can and clear of the heat meter, behind the first
+    const FK = T.PHONE.matches ? 32 : 58, FY = T.PHONE.matches ? '92%' : '95%';
+    const ME = T.actor(C, 'solar', 'curry', T.PHONE.matches ? 22 : 26, FY, { h: FK, i: 2 });
     const main = COOKS.find(w => T.came(w) && T.sheet(w, 'curry')) || null, aft = ((s.plan || [])[0] || {}).who;
     const sees = SEES_COOKS.find(w => w === aft && T.came(w) && T.sheet(w, 'curry')) || SEES_COOKS.find(w => T.came(w) && T.sheet(w, 'curry')) || null;
     const helper = main || sees, helper2 = main && !T.PHONE.matches ? sees : null;
-    const HP = helper ? T.actor(C, helper, 'curry', T.PHONE.matches ? 78 : 70, GY, { h: CK, left: true, i: 2 }) : null;
-    const HP2 = helper2 ? T.actor(C, helper2, 'curry', 88, GY, { h: CK, left: true, i: 2 }) : null;
+    const HP2 = helper2 ? T.actor(C, helper2, 'curry', 79, '83%', { h: 46, left: true, i: 2 }) : null;
+    const HP = helper ? T.actor(C, helper, 'curry', T.PHONE.matches ? 78 : 68, FY, { h: FK, left: true, i: 2 }) : null;
     const HPS = [HP, HP2].filter(Boolean); HPS.forEach(a => { a.busy = 0; });
     let busy = 0;
     const pose = (a, i, ms) => { if (!a) return; a.show(i); if (a === ME) busy = ms / 1000; else a.busy = ms / 1000; };

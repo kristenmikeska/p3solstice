@@ -447,6 +447,9 @@
       if (RM.matches) { c.set(Math.round((a + z) / 2)); setTimeout(() => c.el.remove(), 400); return; }
       (function step() { if (!c.el.isConnected) return; if (j > z) { c.el.remove(); return; } c.set(j++); setTimeout(step, 110); })();
     }
+    // (Dec 28) a figure's height for its feet at `top` (% from the top) on a ground seen in perspective: near = [top, h] at the
+    // front, far = [top, h] further back, straight between them, held at the two ends
+    function persp(top, near, far) { const k = Math.max(0, Math.min(1, (near[0] - top) / ((near[0] - far[0]) || 1))); return near[1] + (far[1] - near[1]) * k; }
     function placeSprite(img, e, h) { const sc = h / FIG; img.style.height = `${e.h * sc}cqh`; img.style.left = `${-e.ax * sc}cqh`; img.style.bottom = `${-(e.h - e.gy) * sc}cqh`; }
     // a CG over the backdrop (under the talk box). name: a CG slug; ph: what stands in until it's cut (another CG, or a
     // background, crossfaded in as the backdrop). cg(null) fades it out.
@@ -464,17 +467,27 @@
       return 'cg';
     }
     const cgLine = (nm, ph) => () => cg(nm, ph);
+    // a walk-in's figure height and ground line (cqh up from the bottom) for a place's `walk`, scaled down on phones
+    function walkDims(P) {
+      P = P && typeof P === 'object' ? P : {}; const ph = PHONE.matches;
+      // (a phone shows only the middle of the picture, and a cqh is far wider there: the height is capped, the ground kept)
+      return { h: P.h ? (ph ? Math.min(36, P.h * .75) : P.h) : (ph ? 24 : 34), y: P.y != null ? (ph ? P.y * .9 : P.y) : (ph ? 22 : 24) };
+    }
     // the day plan's walk-in: Solar (and whoever she picked, if they have a walk sheet) walk in from the left, then rest
-    function walkIn(d) {
+    // a place can set its own walk-in (Dec 28 2026, Kat: the river steps' pair looked tiny, the lake pair walked on water):
+    // place.walk = { h, y, x, gap, from } — figure height and ground line (cqh up from the bottom), where Solar stops (% from
+    // the left), the spacing, and from: 'right' to walk in from the right (both mirrored, the friend behind her on the right);
+    // walk: false = no walkers there (open water, sky, a close-up: the portrait and the line still show). o overrides it
+    // (walkIn(null, { … }) for a walk-in with no planner place).
+    function walkIn(d, o) {
       const old = F.querySelector('.walkers'); if (old) old.remove();
-      if (!sheet('solar', 'walk')) return;
+      const P0 = o !== undefined ? o : (d && d.place ? d.place.walk : undefined);
+      if (P0 === false || !sheet('solar', 'walk')) return;
       const ids = ['solar']; if (d && d.who && sheet(d.who, 'walk')) ids.push(d.who);
-      // a place can set its own walk-in (Dec 28 2026, Kat: the river steps' pair looked tiny): place.walk = { h, y, x, gap } —
-      // figure height and ground line (cqh up from the bottom), where the first one stops (% from the left) and the spacing.
-      const P = (d && d.place && d.place.walk) || {}, ph = PHONE.matches;
-      const Wk = dyn(F, 'walkers'), TT = 2.6, GY = `calc(100% - ${P.y != null ? (ph ? P.y * .9 : P.y) : (ph ? 22 : 24)}cqh)`; let t = 0, rested = false;
-      const ws = ids.map((id, j) => { const a = actor(Wk, id, 'walk', -12, GY, { i: 2, h: P.h ? (ph ? P.h * .75 : P.h) : (ph ? 24 : 34) }); a.to = (P.x != null ? P.x : (ph ? 34 : 26)) - j * (P.gap != null ? P.gap : (ph ? 16 : 9)); return a; });
-      const put = q => ws.forEach(a => { a.el.style.left = `${-12 + (a.to + 12) * q}%`; });
+      const P = P0 && typeof P0 === 'object' ? P0 : {}, ph = PHONE.matches, D = walkDims(P), R = P.from === 'right', S0 = R ? 112 : -12;
+      const Wk = dyn(F, 'walkers'), TT = 2.6, GY = `calc(100% - ${D.y}cqh)`; let t = 0, rested = false;
+      const ws = ids.map((id, j) => { const a = actor(Wk, id, 'walk', S0, GY, { i: 2, h: D.h, left: R }); a.to = (P.x != null ? (ph ? Math.max(30, Math.min(56, P.x)) : P.x) : (ph ? 34 : 26)) + (R ? 1 : -1) * j * (P.gap != null ? (ph ? Math.max(16, P.gap) : P.gap) : (ph ? 16 : 9)); return a; });
+      const put = q => ws.forEach(a => { a.el.style.left = `${S0 + (a.to - S0) * q}%`; });
       const rest = () => ws.forEach(a => { if (T.rest && a.use(T.rest)) a.show(0); else a.show(2); });
       if (RM.matches) { put(1); rest(); return; }
       put(0);
@@ -497,7 +510,7 @@
 
     return { F, T, st: s, RM, PHONE, NAMES, name, face, bg, later, loop, alive, now, el, dyn, clear, onKey,
       setBg, fx, toast, scene, card, planner, sheet, frame, prop, propSrc, uiSrc, scrollSrc, layerSrc, icon, H, pos, actor, cellEl, propEl, burst, placeSprite,
-      cg, cgLine, walkIn, bond, came, only, dating, skippable, music, flag, FIG, md: g.mdOf(g.S.day), save: () => g.save(),
+      cg, cgLine, walkIn, walkDims, persp, bond, came, only, dating, skippable, music, flag, FIG, md: g.mdOf(g.S.day), save: () => g.save(),
       get eer() { return !!s.eer; }, get who() { return (s.who || []).slice(); } };
   }
 

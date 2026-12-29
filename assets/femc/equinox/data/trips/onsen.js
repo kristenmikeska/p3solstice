@@ -37,30 +37,30 @@
   }
   const PLAN = { title: 'The inn · <span>day plan</span>', sub: '1/4 – 1/6 · snowed in', slots: [
     { k: 'Day 1 · Afternoon', q: 'Snow on everything. Where first?', places: [
-      { n: 'The old street', s: 'steam from the gutters, sweets', bg: 'eqx-trip-onsen-street', ic: 0, who: ['haechan', 'hyein', 'junpei', 'ken', 'shinjiro'], lines: {
+      { n: 'The old street', s: 'steam from the gutters, sweets', bg: 'eqx-trip-onsen-street', walk: { h: 58, y: 3, x: 46, gap: 10 }, ic: 0, who: ['haechan', 'hyein', 'junpei', 'ken', 'shinjiro'], lines: {
         haechan: 'He buys onsen eggs from a stall and eats his in one bite to prove something. It’s very hot. He does not admit this.',
         hyein: 'Hyein buys a hand-warmer in every color and hands them out like medals.', // Dec 13 2026 (Kat's answers) (American spelling)
         junpei: 'Junpei throws a snowball at Akihiko. It goes badly for Junpei for the rest of the street.',
         ken: 'Ken carries everyone’s bags and won’t be talked out of it.',
         shinjiro: 'Shinjiro buys one of every pickle at a stall “to see how they do it” and frowns at each one like it owes him a recipe. He saves her the best.' /* Kat, Dec 11: Shinjiro picks on his trips */, _: '' } },
-      { n: 'The foot bath', s: 'in the open, under the snow', bg: 'eqx-trip-onsen-footbath', ic: 1, who: ['minji', 'jungwon', 'fuuka'], m: 'happy', lines: {
+      { n: 'The foot bath', s: 'in the open, under the snow', bg: 'eqx-trip-onsen-footbath', walk: { h: 54, y: 6, x: 30, gap: 12 }, ic: 1, who: ['minji', 'jungwon', 'fuuka'], m: 'happy', lines: {
         minji: 'Minji puts her feet in and makes a sound Solar has never heard her make before.',
         jungwon: 'Jungwon’s ears go red from the cold or from something else. He says it’s the cold.',
         fuuka: 'Fuuka’s glasses steam up and she leaves them that way, smiling at nothing.', _: '' } },
-      { n: 'Snow garden', s: 'the inn’s garden, untouched', bg: 'eqx-trip-onsen-garden', ic: 2, who: ['hanni', 'aigis', 'koromaru'], lines: {
+      { n: 'Snow garden', s: 'the inn’s garden, untouched', bg: 'eqx-trip-onsen-garden', walk: { h: 52, y: 7, x: 36, gap: 12 }, ic: 2, who: ['hanni', 'aigis', 'koromaru'], lines: {
         hanni: 'Hanni makes a snow angel, then a snow Solar, then a snow everyone, labeled with sticks.', // Dec 13 2026 (Kat's answers) (American spelling)
         aigis: 'Aigis stands in the falling snow until she is a little white. “It is very quiet,” she says. “I like it.”',
         koromaru: 'Koromaru discovers snow can be bitten. He bites all of it.', _: '' } }] },
     { k: 'Day 2 · Morning', q: 'Breakfast, then the morning.', places: [
-      { n: 'The gorge walk', s: 'a frozen waterfall', bg: 'eqx-trip-onsen-gorge', ic: 3, who: ['akihiko', 'haechan', 'yunjin'], lines: {
+      { n: 'The gorge walk', s: 'a frozen waterfall', bg: 'eqx-trip-onsen-gorge', walk: { h: 52, y: 5, x: 60, gap: 10, from: 'right' }, ic: 3, who: ['akihiko', 'haechan', 'yunjin'], lines: {
         akihiko: 'Akihiko jogs the whole gorge and back. Twice. He brings her a hot can from the top.',
         haechan: 'At the frozen waterfall he takes her photo, and then hands her the camera and stands very still for his.',
         yunjin: 'Yunjin sings at the frozen waterfall to hear it echo. It echoes. She sings louder.', _: '' } },
-      { n: 'Game room', s: 'old cabinets, a claw machine', bg: 'eqx-trip-onsen-gameroom', ic: 4, who: ['junpei', 'jihoon', 'hanni'], m: 'happy', lines: {
+      { n: 'Game room', s: 'old cabinets, a claw machine', bg: 'eqx-trip-onsen-gameroom', walk: { h: 56, y: 5, x: 36, gap: 12 }, ic: 4, who: ['junpei', 'jihoon', 'hanni'], m: 'happy', lines: {
         junpei: 'Junpei finds a fighting game from 1994 and beats her eleven times. Then she wins once, and he talks about it all day.',
         jihoon: 'Jihoon wins her a stuffed snow monkey from the claw machine on the first try and acts like that’s normal.',
         hanni: 'Hanni and Solar get the high score on the shooting game and sign it HANSOL.', _: '' } },
-      { n: 'Back to the bath', s: 'the outdoor one, nobody else up', bg: 'eqx-trip-onsen-bath-outside', ic: 5, who: ['mitsuru', 'yukari', 'minji'], m: 'neutral', lines: {
+      { n: 'Back to the bath', s: 'the outdoor one, nobody else up', bg: 'eqx-trip-onsen-bath-outside', walk: { h: 54, y: 6, x: 34, gap: 12 }, ic: 5, who: ['mitsuru', 'yukari', 'minji'], m: 'neutral', lines: {
         mitsuru: 'Mitsuru talks, for once, about nothing at all. The snow comes down into the water and melts before it lands.',
         yukari: 'Yukari and Solar float on their backs and count the snowflakes until they lose count.',
         minji: 'Minji falls asleep in the water and Solar holds her elbow so she doesn’t slide under.', _: '' } }] }] };

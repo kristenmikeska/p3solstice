@@ -64,26 +64,26 @@
   }
   const PLAN = { title: 'The lodge · <span>day plan</span>', sub: '1/15 – 1/16 · entrance-test weekend', slots: [
     { k: 'Day 1 · Morning', q: 'Fresh powder. What first?', places: [
-      { n: 'Ski lesson', s: 'the bunny slope, humiliating', bg: 'eqx-trip-snow-bunny', ic: 0, cg: { n: 'eqx-trip-snow-lesson', who: ['haechan', 'jungwon', 'hyein', 'junpei'] }, who: ['haechan', 'jungwon', 'hyein', 'junpei'], lines: {
+      { n: 'Ski lesson', s: 'the bunny slope, humiliating', bg: 'eqx-trip-snow-bunny', walk: { h: 48, y: 12, x: 36, gap: 12 }, ic: 0, cg: { n: 'eqx-trip-snow-lesson', who: ['haechan', 'jungwon', 'hyein', 'junpei'] }, who: ['haechan', 'jungwon', 'hyein', 'junpei'], lines: {
         haechan: 'He claims he can ski. He cannot ski. He falls on her, twice, and says the second time was on purpose.',
         jungwon: 'Jungwon reads the instructor’s sign out loud, follows it exactly, and is somehow the best in the group.',
         hyein: 'Hyein snowploughs the whole morning at the speed of a slow walk, completely serene.',
         junpei: 'Junpei goes straight down the bunny slope into the instructor. The instructor is fine.', _: '' } },
-      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift', ic: 1, cg: { n: 'eqx-trip-snow-liftride', who: ['akihiko', 'minji'] }, who: ['akihiko', 'minji', 'mitsuru'], lines: {
+      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift', walk: false, ic: 1, cg: { n: 'eqx-trip-snow-liftride', who: ['akihiko', 'minji'] }, who: ['akihiko', 'minji', 'mitsuru'], lines: {
         akihiko: 'Akihiko races her down the blue run and waits at the bottom pretending he wasn’t out of breath.',
         minji: 'On the lift Minji says, “Look,” and the clouds are below them, flat as a floor.',
         mitsuru: 'Mitsuru skis like she was born doing it, and slows down without being asked so Solar can keep up.', _: '' } },
-      { n: 'Lodge café', s: 'hot chocolate, a window seat', bg: 'eqx-trip-snow-cafe', ic: 2, who: ['fuuka', 'hanni', 'jihoon'], m: 'happy', lines: {
+      { n: 'Lodge café', s: 'hot chocolate, a window seat', bg: 'eqx-trip-snow-cafe', walk: { h: 58, y: 4, x: 30, gap: 12 }, ic: 2, who: ['fuuka', 'hanni', 'jihoon'], m: 'happy', lines: {
         fuuka: 'Fuuka and Solar watch everyone else fall over from the window. Fuuka keeps a tally on a napkin.',
         hanni: 'Hanni draws faces in the foam and makes Solar guess who they are. They’re all Solar.',
         jihoon: 'Jihoon brings two hot chocolates and sits, and that is the whole plan, and it’s a good plan.', _: '' } }] },
     { k: 'Day 1 · Afternoon', q: 'The light goes early up here.', places: [
-      { n: 'Sledding hill', s: 'trays and plastic sleds', bg: 'eqx-trip-snow-sled', ic: 3, who: ['ken', 'koromaru', 'yukari', 'haechan'], lines: {
+      { n: 'Sledding hill', s: 'trays and plastic sleds', bg: 'eqx-trip-snow-sled', walk: { h: 48, y: 10, x: 36, gap: 12 }, ic: 3, who: ['ken', 'koromaru', 'yukari', 'haechan'], lines: {
         ken: 'Ken builds a ramp. The ramp is too good. They go higher than anyone meant to and land in a drift, laughing.',
         koromaru: 'Koromaru chases every sled down the hill and back up and never gets tired.',
         yukari: 'Yukari screams the whole way down every single time and then runs straight back up for another go.',
         haechan: 'They share one sled. It’s too small. They go anyway, and the crash at the bottom is the best part.', _: '' } },
-      { n: 'Snowman contest', s: 'judged by Mitsuru', bg: 'eqx-trip-snow-snowmen', ic: 4, who: ['hanni', 'jungwon', 'yunjin'], m: 'happy', lines: {
+      { n: 'Snowman contest', s: 'judged by Mitsuru', bg: 'eqx-trip-snow-snowmen', walk: { h: 54, y: 6, x: 34, gap: 12 }, ic: 4, who: ['hanni', 'jungwon', 'yunjin'], m: 'happy', lines: {
         hanni: 'Their snowman has Junpei’s cap on. Junpei does not know this yet.',
         jungwon: 'Jungwon builds a snowman with a little council armband. Mitsuru gives it an honorable mention.', // Dec 13 2026 (Kat's answers) (American spelling)
         yunjin: 'Yunjin’s snowman has a microphone and a whole outfit, and wins.', _: '' } }] }] };
@@ -105,9 +105,11 @@
   }
   // art batch 225a: Solar walks in off the bus on her ski-weekend walk sheet, and Kat's pair of skis stands crossed in the snow
   function arrive(T) {
-    T.walkIn(null);
+    // (Dec 28) on the lodge's wet deck, drawn close; the skis stand in the deck's open middle, short of the railing
+    const DECK = { h: 52, y: 8, x: 34, gap: 12 }, D = T.walkDims(DECK);
+    T.walkIn(null, DECK);
     const w = T.F.querySelector('.walkers'), K = T.prop('skikit');
-    if (w && K) T.cellEl(w, K, 5, T.PHONE.matches ? 74 : 64, `calc(100% - ${T.PHONE.matches ? 22 : 24}cqh)`, { h: T.PHONE.matches ? 24 : 34, own: true });
+    if (w && K) T.cellEl(w, K, 5, T.PHONE.matches ? 60 : 50, `calc(100% - ${D.y}cqh)`, { h: D.h, own: true });
   }
   function plan(T, done) {
     const F = T.F;

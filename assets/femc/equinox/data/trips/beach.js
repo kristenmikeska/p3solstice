@@ -28,30 +28,30 @@
 
   const PLAN = { title: 'The beach · <span>day plan</span>', sub: 'Summer break · 7/22', slots: [
     { k: 'Midday', q: 'The sand’s already hot.', places: [
-      { n: 'The water', s: 'swim out to the buoys', bg: 'eqx-trip-beach-morning', ic: 0, who: ['haechan', 'minji', 'akihiko', 'junpei'], lines: {
+      { n: 'The water', s: 'swim out to the buoys', bg: 'eqx-trip-beach-morning', walk: { h: 46, y: 12, x: 34, gap: 12 }, ic: 0, who: ['haechan', 'minji', 'akihiko', 'junpei'], lines: {
         haechan: 'He swims out past the buoys and dares her to follow. She does. He pretends to drown, badly, and she lets him.',
         minji: 'Minji races her to the buoy and back. Then again. Then again. Minji does not lose three times in a row.',
         akihiko: 'Akihiko times their laps with his waterproof watch and gives her notes. Very good notes.',
         junpei: 'Junpei loses his sunglasses in the first wave and spends the morning looking for them.', _: '' } },
-      { n: 'The shallows', s: 'rock pools, crabs, the tide going out', bg: 'eqx-trip-beach-pools', ic: 1, who: ['fuuka', 'hanni', 'ken', 'koromaru'], lines: {
+      { n: 'The shallows', s: 'rock pools, crabs, the tide going out', bg: 'eqx-trip-beach-pools', walk: { h: 50, y: 8, x: 34, gap: 12 }, ic: 1, who: ['fuuka', 'hanni', 'ken', 'koromaru'], lines: {
         fuuka: 'Fuuka names every creature in the pools and then apologizes to each one for the shadow she casts.', // Dec 13 2026 (Kat's answers) (American spelling)
         hanni: 'Hanni finds a crab, names it, and makes Solar swear to visit it again before they leave.',
         ken: 'Ken finds a starfish and holds it so carefully it’s like he’s holding someone’s hand.',
         koromaru: 'Koromaru digs a hole the size of Koromaru and sits in it, very pleased, for an hour.', _: '' } },
-      { n: 'The beach house', s: 'shade, shaved ice, a fan', bg: 'eqx-trip-beach-beachhouse', ic: 2, cg: { n: 'eqx-trip-beach-beachhouse-cg', who: ['hyein', 'yunjin', 'jihoon'] }, who: ['hyein', 'yunjin', 'jihoon'], m: 'happy', lines: {
+      { n: 'The beach house', s: 'shade, shaved ice, a fan', bg: 'eqx-trip-beach-beachhouse', walk: { h: 52, y: 8, x: 40, gap: 12 }, ic: 2, cg: { n: 'eqx-trip-beach-beachhouse-cg', who: ['hyein', 'yunjin', 'jihoon'] }, who: ['hyein', 'yunjin', 'jihoon'], m: 'happy', lines: {
         hyein: 'Hyein orders shaved ice in a flavor that isn’t on the menu, and somehow gets it.', // Dec 13 2026 (Kat's answers) (American spelling)
         yunjin: 'Yunjin finds the beach house karaoke machine. The beach house regrets having one.',
         jihoon: 'Jihoon reads in the shade, and every time she looks over he’s on the same page.', _: '' } }] },
     { k: 'Afternoon', q: 'The hottest part of the day.', places: [
-      { n: 'Sandcastle', s: 'the big one, with a moat', bg: 'eqx-trip-beach-afternoon', ic: 3, who: ['jungwon', 'aigis', 'yukari'], lines: {
+      { n: 'Sandcastle', s: 'the big one, with a moat', bg: 'eqx-trip-beach-afternoon', walk: { h: 46, y: 12, x: 34, gap: 12 }, ic: 3, who: ['jungwon', 'aigis', 'yukari'], lines: {
         jungwon: 'Jungwon draws plans in the sand first. Real plans. The castle has a council chamber.',
         aigis: 'Aigis builds the walls perfectly straight and then, very gently, lets the tide take them.',
         yukari: 'Yukari’s tower is taller than Solar’s and she wants that written down somewhere.', _: '' } },
-      { n: 'The pier', s: 'jumping off the end', bg: 'eqx-trip-beach-pier', ic: 4, cg: { n: 'eqx-trip-beach-pier-cg', who: ['haechan', 'junpei', 'hanni'] }, who: ['haechan', 'junpei', 'hanni'], lines: {
+      { n: 'The pier', s: 'jumping off the end', bg: 'eqx-trip-beach-pier', walk: { h: 48, y: 12, x: 52, gap: 12, from: 'right' }, ic: 4, cg: { n: 'eqx-trip-beach-pier-cg', who: ['haechan', 'junpei', 'hanni'] }, who: ['haechan', 'junpei', 'hanni'], lines: {
         haechan: 'He jumps first and yells up that it’s warm. It is not warm. She jumps anyway, holding his hand.',
         junpei: 'Junpei does a cannonball, then a worse cannonball, then a cannonball that the lifeguard whistles at.',
         hanni: 'Hanni counts to three and jumps on two, dragging Solar with her, both of them screaming.', _: '' } },
-      { n: 'Under the umbrella', s: 'sunscreen, cards, a nap', bg: 'eqx-trip-beach-afternoon', ic: 5, who: ['mitsuru', 'minji', 'fuuka'], m: 'neutral', lines: {
+      { n: 'Under the umbrella', s: 'sunscreen, cards, a nap', bg: 'eqx-trip-beach-afternoon', walk: { h: 46, y: 12, x: 34, gap: 12 }, ic: 5, who: ['mitsuru', 'minji', 'fuuka'], m: 'neutral', lines: {
         mitsuru: 'Mitsuru plays cards like she’s negotiating a merger. She wins. She looks almost guilty about it.',
         minji: 'Minji falls asleep on Solar’s shoulder and wakes up with a sunburn in the exact shape of the shoulder.',
         fuuka: 'Fuuka reads aloud from a paperback, and Solar falls asleep somewhere in chapter two.', _: '' } }] }] };
@@ -99,12 +99,16 @@
     const F = T.F, g = T.now(), V = T.dyn(F, 'vb'), partner = T.st.picks.partner;
     let me = 0, them = 0, pend = null, over = false;
     V.innerHTML = '<i class="ln"></i><i class="net"></i>';
+    // (Dec 28, Kat: the players were too small for the court): everyone drawn K x the walk scale, feet where they were; the
+    // ball's heights, the rings and the drawn net grow with them from the court's floor line (84%), so the hits still meet hands
+    const K = 1.4, KH = T.H() * K, Y = v => 84 - (84 - v) * K;
+    { const nt = V.querySelector('.net'); nt.style.top = `${Y(44)}%`; nt.style.height = `${78 - Y(44)}%`; }
     function player(x, y, id, cls) { const p = T.el('div', `vp ${cls || ''}`, '<i class="bd"></i><i class="hd"></i>', V); p.style.left = `${x}%`; p.style.top = `${y}%`; p.querySelector('.hd').style.backgroundImage = `url(${T.face(id, 'happy')})`; return p; }
-    const aS = T.actor(V, 'solar', 'volley', 24, 84), aP = T.actor(V, partner, 'volley', 38, 79);
+    const aS = T.actor(V, 'solar', 'volley', 24, 84, { h: KH }), aP = T.actor(V, partner, 'volley', 38, 79, { h: KH });
     const pS = aS ? aS.el : player(24, 66, 'solar', 'me'), pP = aP ? aP.el : player(38, 60, partner);
     // art batch 245 (Dec 13): Junpei's and Akihiko's beach volley sheets (section 73) on the far side of the net, mirrored to
     // face Solar (0 ready, 1 receive, 4 the serve / hit, 5 the dive); the drawn figure stays for either without one
-    const aA = T.actor(V, 'junpei', 'volley', 64, 79, { left: true }), aB = T.actor(V, 'akihiko', 'volley', 78, 84, { left: true });
+    const aA = T.actor(V, 'junpei', 'volley', 64, 79, { left: true, h: KH }), aB = T.actor(V, 'akihiko', 'volley', 78, 84, { left: true, h: KH });
     const pA = aA ? aA.el : player(64, 60, 'junpei', 'sub'), pB = aB ? aB.el : player(78, 66, 'akihiko', 'sub');
     function hop(p) { p.classList.remove('jump'); void p.offsetWidth; p.classList.add('jump'); }
     const move = (a, p, i, ms) => { if (a) a.pose(i, ms); else hop(p); };
@@ -114,7 +118,7 @@
     const hud = T.dyn(F, 'hud', `<span class="t">Beach volleyball<small>Solar &amp; ${T.name(partner)} vs Junpei &amp; Akihiko</small></span><span class="s"><b data-vs>0 – 0</b></span>`);
     const sc = () => { hud.querySelector('[data-vs]').textContent = `${me} – ${them}`; };
     function arc(a, b, h, dur, cb) {
-      const t0 = performance.now();
+      const t0 = performance.now(); a = [a[0], Y(a[1])]; b = [b[0], Y(b[1])]; h *= K;
       T.loop(() => {
         const k = Math.min(1, (performance.now() - t0) / (T.RM.matches ? Math.min(dur, 300) : dur));
         const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k - h * 4 * k * (1 - k);
@@ -123,12 +127,13 @@
       });
     }
     const sand = (x, y) => T.burst(V, 'fx-splash', 0, 2, x, y);
-    function judge(x, y, t, c) { const j = T.el('span', `judge ${c || ''}`, t, V); j.style.left = `${x}%`; j.style.top = `${y}%`; setTimeout(() => j.remove(), 800); }
+    function judge(x, y, t, c) { y = Y(y); const j = T.el('span', `judge ${c || ''}`, t, V); j.style.left = `${x}%`; j.style.top = `${y}%`; setTimeout(() => j.remove(), 800); }
     function ringAt(x, y, dur, cb) {
+      const y0 = y; y = Y(y);
       const r = T.el('div', 'ring', '<i class="tg"></i><i class="sh"></i>', V); r.style.left = `${x}%`; r.style.top = `${y}%`;
       const s = r.querySelector('.sh'), t0 = performance.now(), Dd = dur;
       pend = () => { const k = (performance.now() - t0) / Dd, e = Math.abs(1 - k); fin(e < 0.09 ? 'perfect' : e < 0.22 ? 'good' : 'miss'); };
-      function fin(res) { if (!pend) return; pend = null; r.remove(); judge(x, y - 8, res === 'perfect' ? 'Perfect!' : res === 'good' ? 'Good' : 'Miss', res === 'perfect' ? 'p' : res === 'miss' ? 'm' : ''); cb(res); }
+      function fin(res) { if (!pend) return; pend = null; r.remove(); judge(x, y0 - 8, res === 'perfect' ? 'Perfect!' : res === 'good' ? 'Good' : 'Miss', res === 'perfect' ? 'p' : res === 'miss' ? 'm' : ''); cb(res); }
       T.loop(() => {
         if (!pend) return false;
         const k = (performance.now() - t0) / Dd; s.style.transform = `scale(${Math.max(0.4, 3 - 2 * k)})`;
@@ -257,13 +262,16 @@
     }
     function reveal(cl) {
       W.classList.add('off'); T.setBg(F, 'eqx-trip-beach-afternoon', 'brightness(.85)');
-      SX = 50 + x * 8; SY = 80 - y * 9; const MX = 50 + mx * 8, MY = 80 - my * 9;
+      // (Dec 28, Kat: people too small, some standing in the sea): the steps laid out on the sand between the bench and the
+      // water's edge (5% a step up the screen, held on the sand), everyone sized by how far back they stand
+      const onSand = v => Math.max(64, Math.min(96, v)), HT = top => T.persp(top, [97, T.PHONE.matches ? 36 : 52], [62, T.PHONE.matches ? 16 : 22]);
+      SX = 50 + x * 8; SY = onSand(90 - y * 5); const MX = 50 + mx * 8, MY = onSand(90 - my * 5);
       const KIT = T.prop('beachkit');
-      if (KIT) { T.cellEl(W, KIT, 0, 88, 44, { own: true, cls: 'kit' }); T.cellEl(W, KIT, 1, 79, 47, { own: true, cls: 'kit', s: 0.8 }); }
-      [['hanni', 9, 70, 4, false], ['minji', 17, 97, 0, false], ['haechan', 90, 80, 0, true], ['yukari', 25, 63, 0, false], ['junpei', 80, 64, 0, true], ['akihiko', 88, 58, 0, true]] /* Yukari, Junpei: art batch 239 idle sheets (Dec 11); Akihiko: art batch 245 (Dec 13) */.filter(f => T.came(f[0])).forEach(f => { crowd[f[0]] = T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd' }); });
-      if (WMP) { W.querySelector('.melon').style.display = 'none'; mel = T.cellEl(W, WMP, 0, MX, MY + 3, { own: true, cls: 'mel' }); }
+      if (KIT) { T.cellEl(W, KIT, 0, 86, 70, { own: true, cls: 'kit', h: HT(70) }); T.cellEl(W, KIT, 1, 76, 72, { own: true, cls: 'kit', s: 0.8, h: HT(72) }); }
+      [['hanni', 9, 90, 4, false], ['minji', 19, 99, 0, false], ['haechan', 91, 93, 0, true], ['yukari', 27, 78, 0, false], ['junpei', 78, 77, 0, true], ['akihiko', 89, 73, 0, true]] /* Yukari, Junpei: art batch 239 idle sheets (Dec 11); Akihiko: art batch 245 (Dec 13) */.filter(f => T.came(f[0])).forEach(f => { crowd[f[0]] = T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd', h: HT(f[2]) }); });
+      if (WMP) { W.querySelector('.melon').style.display = 'none'; mel = T.cellEl(W, WMP, 0, MX, MY + 2, { own: true, cls: 'mel', h: HT(MY + 2) }); }
       else { const m = W.querySelector('.melon'); m.style.left = `${MX}%`; m.style.top = `${MY}%`; }
-      me = T.actor(W, 'solar', 'melon', SX, SY + 6, { i: cl || 0, left: MX < SX - 2, cls: 'me' });
+      me = T.actor(W, 'solar', 'melon', SX, SY + 2, { i: cl || 0, left: MX < SX - 2, cls: 'me', h: HT(SY + 2) });
       if (me) W.querySelector('.solar').style.display = 'none';
       else { W.querySelector('.solar').style.left = `${SX}%`; W.querySelector('.solar').style.top = `${SY}%`; }
       return W.querySelector('.melon');
@@ -277,7 +285,7 @@
         T.toast(F, 'Split!'); T.later(1500, () => finish(true)); return;
       }
       T.toast(F, d < 2 ? 'Thwack! Sand!' : 'Whiff!', true);
-      if (swings <= 0) { fin = true; T.skippable(null); reveal(0); if (me) T.later(400, () => T.burst(W, 'fx-splash', 0, 2, SX + 4, SY + 6)); T.later(1500, () => finish(false)); }
+      if (swings <= 0) { fin = true; T.skippable(null); reveal(0); if (me) T.later(400, () => T.burst(W, 'fx-splash', 0, 2, SX + 4, SY + 2)); T.later(1500, () => finish(false)); }
     }
     function sea() {
       fin = true; T.skippable(null); F.classList.add('eer');
@@ -341,7 +349,7 @@
   const TIP = { haechan: [218, 201], hanni: [214, 237], hyein: [262, 330], jungwon: [252, 330], minji: [320, 240], solar: [331, 214], yunjin: [340, 291] };
   const FXA = [0.46, 0.62];
   function sparkle(T, w) {
-    const F = T.F, S = T.dyn(F, 'spk'), GY = T.PHONE.matches ? 62 : 66, h = T.PHONE.matches ? 30 : 40;
+    const F = T.F, S = T.dyn(F, 'spk'), GY = T.PHONE.matches ? 80 : 84, h = T.PHONE.matches ? 34 : 48; // (Dec 28) crouched on the near sand, not out by the tower
     const a = T.actor(S, 'solar', 'melon', T.PHONE.matches ? 36 : 42, GY, { i: 5, h }), b = T.actor(S, w, 'melon', T.PHONE.matches ? 66 : 58, GY, { i: 5, h, left: true });
     const FX = T.prop('fx-sparkler'); if (!FX) return;
     const buds = [a, b].filter(Boolean).map((o, j) => {

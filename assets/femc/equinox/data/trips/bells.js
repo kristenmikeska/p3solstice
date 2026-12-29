@@ -84,9 +84,13 @@
     return m && T.came(m) ? m : null;
   }
   // a still figure off a bells sheet (no loop), or nothing when they don't have the sheet
+  // (Dec 28, Kat: people too small for the backgrounds) o.near: on the near ground, bigger (the fortune stall's snow, the
+  // bridge deck); the bell house keeps its own scale (its log, rope and bell are measured from Solar's height there)
+  const NEAR = { h: 46, y: 11 };
   function still(T, L, id, b, i, x, o) {
     if (!T.sheet(id, b)) return null;
-    return T.actor(L, id, b, x, GND(T), Object.assign({ h: SH(T), i }, o || {}));
+    o = o || {}; const D = o.near ? T.walkDims(NEAR) : null;
+    return T.actor(L, id, b, x, D ? `calc(100% - ${D.y}cqh)` : GND(T), Object.assign({ h: D ? D.h : SH(T), i }, o));
   }
 
   /* ══ 12/31 late · the last hours (the planner) ══ */
@@ -102,14 +106,14 @@
         yukari: 'Yukari peels Solar’s oranges for her, perfectly, in one spiral, as a flex.',
         hanni: 'Hanni keeps score on the singing contest and is furious about the results.',
         hyein: 'Hyein steals all the blankets and builds a fort under the table.', _: '' } },
-      { n: 'The shrine stalls', s: 'amazake, lanterns, the crowd', bg: BG('stalls'), ic: 2, walk: 1, dress: [1], who: ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin'], lines: {
+      { n: 'The shrine stalls', s: 'amazake, lanterns, the crowd', bg: BG('stalls'), ic: 2, walk: { h: 56, y: 8, x: 40, gap: 13 }, dress: [1], who: ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin'], lines: {
         haechan: 'He buys two cups of sweet amazake and burns his tongue on the first sip, on purpose, so she’ll blow on hers.',
         jungwon: 'Jungwon’s family would be at a Seoul temple tonight. He says so once, and then makes sure she’s warm.',
         minji: 'Minji holds her place in the crowd with her elbows and saves Solar the best view of the lanterns.',
         jihoon: 'Jihoon wins a paper fortune cat at the ring toss and gives it to her without a word, like it’s nothing. It isn’t nothing.' /* NEW */,
         yunjin: 'Yunjin knows the man at the grilled-mochi stall somehow. They get four for the price of two and a song.' /* NEW */, _: '' } }] },
     { k: '11:30 p.m.', q: 'The temple’s ringing the bell. Who goes in line with her?', places: [
-      { n: 'The temple line', s: 'cold, slow, lovely', bg: BG('line'), ic: 3, walk: 1, who: ['haechan', 'jungwon', 'minji', 'jihoon', 'aigis', 'mitsuru', 'hanni', 'shinjiro'], m: 'neutral', lines: {
+      { n: 'The temple line', s: 'cold, slow, lovely', bg: BG('line'), ic: 3, walk: { h: 58, y: 6, x: 50, gap: 12 }, who: ['haechan', 'jungwon', 'minji', 'jihoon', 'aigis', 'mitsuru', 'hanni', 'shinjiro'], m: 'neutral', lines: {
         haechan: 'In line he puts her cold hands in his coat pockets, with his own, and the line moves very slowly, and he doesn’t mind.',
         jungwon: 'Jungwon counts the strikes under his breath, very seriously, all the way up the line.',
         minji: 'Minji has brought a thermos and two paper cups and doesn’t mention it until they’re frozen. Then she’s a hero.' /* NEW */,
@@ -120,11 +124,12 @@
         shinjiro: 'Shinjiro says the line is stupid and stands in it anyway, a step behind her, blocking the wind off the steps without ever saying that’s what he’s doing.' /* Kat, Dec 11: Shinjiro picks on his trips */, _: 'Solar queues on her own between strangers in good coats, and the cold makes everyone friendly.' /* NEW */ } }] }] };
 
   // the planner's dressing (newyear props: 0 soba bowl, 1 amazake cup, 3 mandarins) and its walk-ins (bells walk sheets)
-  function dressUp(T, cells) {
+  // (Dec 28) on a place with its own walk-in, the props stand on that ground at that scale
+  function dressUp(T, cells, walk) {
     const old = T.F.querySelector('.bdress'); if (old) old.remove();
     const P = T.prop('newyear'); if (!P || !cells || !cells.length) return;
-    const W0 = T.dyn(T.F, 'bdress');
-    cells.forEach((j, i) => T.cellEl(W0, P, j, `${(T.PHONE.matches ? 70 : 72) + i * 8}%`, GND(T), { h: SH(T), s: 0.42, own: true }));
+    const W0 = T.dyn(T.F, 'bdress'), D = walk && typeof walk === 'object' ? T.walkDims(walk) : null;
+    cells.forEach((j, i) => T.cellEl(W0, P, j, `${(T.PHONE.matches ? 70 : 72) + i * 8}%`, D ? `calc(100% - ${D.y}cqh)` : GND(T), { h: D ? D.h : SH(T), s: 0.42, own: true }));
   }
   function eve(T, done) {
     const F = T.F, s = T.st, c = custom();
@@ -152,7 +157,7 @@
           each: d => {
             T.cg(null); const o = F.querySelector('.walkers'); if (o) o.remove();
             const p = d.place || {};
-            if (p.walk) T.walkIn(d); if (p.cg) cgIf(T, p.cg)(); dressUp(T, p.dress);
+            if (p.walk) T.walkIn(d); if (p.cg) cgIf(T, p.cg)(); dressUp(T, p.dress, p.walk);
           },
           slots: PLAN.slots.map(sl => Object.assign({}, sl, { places: sl.places.map(p => Object.assign({}, p, { who: p.who.filter(T.came), icon: T.icon(p.ic) })) })) };
         T.planner(F, cfg, out => {
@@ -382,8 +387,8 @@
     const hud = T.dyn(F, 'hud', `<span class="t">${badge ? `<img class="hb" src="${badge}" alt="">` : ''}O-mikuji<small>Shake the box · read the slip</small></span><span class="s"><b data-sk>0</b><small>/ 8 shakes</small></span>`);
     // the rack: the rope of slips (omikuji prop 6) across the right, or the demo's drawn one
     if (OM) T.cellEl(O, OM, 5, T.PHONE.matches ? '74%' : '78%', T.PHONE.matches ? '34%' : '36%', { h: SH(T), s: 1.2, own: true, cls: 'rack' }); else T.el('i', 'drack', null, O);
-    const me = still(T, O, 'solar', 'fortune', 0, T.PHONE.matches ? '30%' : '34%', { cls: 'me' });
-    const mo = m ? still(T, O, m, 'fortune', 0, T.PHONE.matches ? '12%' : '18%') : null;
+    const me = still(T, O, 'solar', 'fortune', 0, T.PHONE.matches ? '30%' : '34%', { cls: 'me', near: 1 });
+    const mo = m ? still(T, O, m, 'fortune', 0, T.PHONE.matches ? '12%' : '20%', { near: 1 }) : null;
     const box = T.el('button', `box${OM ? ' art' : ''}`, '', O); box.type = 'button'; box.setAttribute('aria-label', 'Shake the fortune box');
     if (OM) T.cellEl(box, OM, 0, '50%', '100%', { h: SH(T), s: 0.9, own: true });
     const stick = T.el('i', `stick${OM ? ' art' : ''}`, '<b></b>', O);
@@ -485,11 +490,11 @@
     T.card(F, { k: '1/1 · 6:40 a.m.', t: 'First <span>sunrise</span>', p: 'Nobody slept. The bridge is lined with people facing the sea.', art: T.uiSrc('ui-card') }, () => {
       const L = T.dyn(F, 'sfp');
       // the sun comes up on the left of Kat's bridge, so both turn to it (the sheets face right: mirrored)
-      const me = still(T, L, 'solar', 'fortune', 5, T.PHONE.matches ? '38%' : '40%', { left: true });
+      const me = still(T, L, 'solar', 'fortune', 5, T.PHONE.matches ? '38%' : '40%', { left: true, near: 1 });
       const list = Object.keys(DAWN).filter(T.came);
       const lead = list.indexOf(mate(T)); if (lead > 0) list.unshift(list.splice(lead, 1)[0]);
       let pal = null;
-      const show = w => () => { pal = still(T, L, w, 'fortune', 5, T.PHONE.matches ? '60%' : '53%', { left: true }); };
+      const show = w => () => { pal = still(T, L, w, 'fortune', 5, T.PHONE.matches ? '60%' : '55%', { left: true, near: 1 }); };
       // Haechan, when it isn't him: witty, never hurt (NEW)
       const HX = [{ stand: { id: 'haechan', m: 'smirk' }, who: 'haechan', m: 'smirk', t: 'First sunrise, and you’re not standing next to me. Bold. I’ll allow it. The sun’s still mine.' }, { stand: null }];
       const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.dawn = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },

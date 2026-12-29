@@ -78,12 +78,12 @@
   // the demo's 7 p.m. slot, moved to the late afternoon (the places and lines as the demo, filtered by who came)
   const STALLS = { title: 'Obon · <span>the afternoon</span>', sub: '8/16 · the riverside', slots: [
     { k: 'Late afternoon', q: 'The stalls are going up all along the bank.' /* NEW (was "are lit") */, places: [
-      { n: 'Stall street', s: 'grilled squid, ring toss, masks', bg: 'eqx-trip-lanterns-stalls', ic: 0, who: ['hanni', 'junpei', 'hyein', 'ken'], m: 'happy', lines: {
+      { n: 'Stall street', s: 'grilled squid, ring toss, masks', bg: 'eqx-trip-lanterns-stalls', walk: { h: 52, y: 8, x: 38, gap: 13 }, ic: 0, who: ['hanni', 'junpei', 'hyein', 'ken'], m: 'happy', lines: {
         hanni: 'Hanni buys two fox masks and won’t take hers off all afternoon, even to eat, which is a problem.',
         junpei: 'Junpei loses at ring toss eleven times in a row and calls it a warm-up.' /* NEW (the goldfish stays with the 8/14 festival) */,
         hyein: 'Hyein orders one of everything on a stick and makes a tier list on a napkin.',
         ken: 'Ken wins a ring toss on the first try and gives the prize to Solar without a word.', _: '' } },
-      { n: 'The temple', s: 'incense, the graves tended', bg: 'eqx-trip-lanterns-temple', ic: 1, who: ['fuuka', 'mitsuru', 'jungwon'], m: 'neutral', lines: {
+      { n: 'The temple', s: 'incense, the graves tended', bg: 'eqx-trip-lanterns-temple', walk: { h: 50, y: 8, x: 34, gap: 12 }, ic: 1, who: ['fuuka', 'mitsuru', 'jungwon'], m: 'neutral', lines: {
         fuuka: 'Fuuka lights incense at every grave without a visitor. “So nobody’s left out,” she says.',
         mitsuru: 'Mitsuru lights incense with perfect form, then, unexpectedly, hands Solar the next stick and shows her how.',
         jungwon: 'Jungwon bows at the gate, the way his grandmother taught him, and shows Solar how.', _: '' } },
@@ -164,12 +164,12 @@
   // the demo's 8 p.m. slot (the bridge and the roof), as the afternoon's plan: where to hold a spot
   const SPOT = { title: 'River fireworks · <span>the evening</span>', sub: '8/22 · the river', slots: [
     { k: 'Before dark', q: 'The fireworks start at nine. Who’s holding the good spot?', places: [
-      { n: 'The bridge', s: 'crowded, the best view', bg: 'eqx-trip-lanterns-fireworks', ic: 3, spot: 'bridge', who: ['haechan', 'jihoon', 'yunjin', 'junpei'], lines: {
+      { n: 'The bridge', s: 'crowded, the best view', bg: 'eqx-trip-lanterns-fireworks', walk: false, ic: 3, spot: 'bridge', who: ['haechan', 'jihoon', 'yunjin', 'junpei'], lines: {
         haechan: 'He holds the spot on the bridge for an hour, elbows out, and won’t let anyone else stand in it.',
         jihoon: 'Jihoon brought a real camera. He gives it to Solar and says she has the better eye.',
         yunjin: 'Yunjin claims the spot by singing until the people next to them move.',
         junpei: 'Junpei gets there at four with a folding chair and three bags of takoyaki, and defends the rail like a castle.' /* NEW (art batch 245: his lantern sheet) */, _: '' } },
-      { n: 'The roof', s: 'Mitsuru knows a building', bg: 'eqx-trip-lanterns-roof', ic: 4, spot: 'roof', who: ['mitsuru', 'akihiko', 'yukari', 'fuuka', 'aigis'], lines: {
+      { n: 'The roof', s: 'Mitsuru knows a building', bg: 'eqx-trip-lanterns-roof', walk: { h: 50, y: 10, x: 34, gap: 12 }, ic: 4, spot: 'roof', who: ['mitsuru', 'akihiko', 'yukari', 'fuuka', 'aigis'], lines: {
         mitsuru: 'Mitsuru has a key to a roof. Of course she does. There are cushions already on it.',
         akihiko: 'Akihiko carries the cooler up nine flights without stopping, and only mentions it twice.',
         yukari: 'Yukari spreads out a blanket and claims the middle and nobody fights her for it.',

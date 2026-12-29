@@ -42,37 +42,37 @@
 
   const PLAN = { title: 'The garden · <span>day plan</span>', sub: 'Greenery Day · 5/4', slots: [
     { k: 'Late morning', q: 'The gravel’s still cool.', places: [
-      { n: 'The wisteria tunnel', s: 'eighty meters of white, overhead', bg: BG('tunnel'), ic: 0, who: ['haechan', 'hyein', 'jungwon', 'aigis'], lines: {
+      { n: 'The wisteria tunnel', s: 'eighty meters of white, overhead', bg: BG('tunnel'), walk: { h: 50, y: 10, x: 42, gap: 12 }, ic: 0, who: ['haechan', 'hyein', 'jungwon', 'aigis'], lines: {
         haechan: 'He walks it with his hands in his pockets, saying he doesn’t get flowers. He stops under every single arch. She counts. He tells her to stop counting.',
         hyein: 'Hyein walks the whole tunnel with her head tipped back and somehow never hits a post. Solar does it backward. Hyein applauds.',
         jungwon: 'Jungwon has the garden map folded to the right panel already. He reads her the tunnel’s length and the year it was planted, and then forgets both, looking up.',
         aigis: 'Aigis stands under the thickest cluster for four minutes. “I am being rained on by something that is not rain,” she reports. She would like to stay.',
         '': 'Solar walks the tunnel alone, slowly, with her hand up. The lowest flowers brush her fingers the whole way down.', _: '' } },
-      { n: 'The boat pond', s: 'the dock, the koi, a ticket for later', bg: BG('pond'), ic: 1, who: ['minji', 'jihoon', 'junpei', 'hanni'], lines: {
+      { n: 'The boat pond', s: 'the dock, the koi, a ticket for later', bg: BG('pond'), walk: { h: 46, y: 10, x: 22, gap: 11 }, ic: 1, who: ['minji', 'jihoon', 'junpei', 'hanni'], lines: {
         minji: 'Minji films the koi from the dock for ten minutes and Solar for one. She says the koi were better. She keeps the one minute.',
         jihoon: 'Jihoon buys a bag of koi food and the koi follow him down the dock like he owes them money. He says this happens to him a lot.',
         junpei: 'Junpei tries to book the swan boat. There is no swan boat. He describes it to the attendant until the attendant hands over a rowboat ticket to make it stop.',
         hanni: 'Hanni names all three rowboats and gets attached to the oldest one. Solar books it for later, because of course she does.',
         '': 'Solar sits on the end of the dock with her shoes beside her. A koi the size of her arm comes up to look at her, and stays.', _: '' } },
-      { n: 'The tea house', s: 'the veranda, matcha, a red umbrella', bg: BG('lawn'), ic: 2, who: ['yunjin', 'fuuka', 'yukari'], m: 'happy', lines: {
+      { n: 'The tea house', s: 'the veranda, matcha, a red umbrella', bg: BG('lawn'), walk: { h: 46, y: 12, x: 40, gap: 12 }, ic: 2, who: ['yunjin', 'fuuka', 'yukari'], m: 'happy', lines: {
         yunjin: 'Yunjin orders for both of them in a voice meant for a much bigger room. The matcha is bitter. She sings one line about it and the veranda claps.',
         fuuka: 'Fuuka folds her hands round the cup and goes quiet in the good way. Then she asks, very carefully, whether the onigiri will be enough. There is enough for a siege.',
         yukari: 'Yukari gets the last veranda seats by staring at a family until they finish. She says it’s a skill. Solar says it’s a crime, and takes the cushion.',
         '': 'Solar gets the corner of the veranda to herself. The tea is bitter and the sweet is shaped like a flower, and she eats it in one bite.', _: '' } }] },
     { k: 'Afternoon', q: 'The lawn’s filling up.', places: [
-      { n: 'The lawn', s: 'shoes off, the picnic sheet, a nap', bg: BG('lawn'), ic: 3, who: ['fuuka', 'junpei', 'hanni', 'haechan'], lines: {
+      { n: 'The lawn', s: 'shoes off, the picnic sheet, a nap', bg: BG('lawn'), walk: { h: 46, y: 12, x: 40, gap: 12 }, ic: 3, who: ['fuuka', 'junpei', 'hanni', 'haechan'], lines: {
         fuuka: 'Fuuka unpacks and repacks the bento boxes on the sheet, turning each one so its best side faces up. Solar is asked to judge. They are all the best side.',
         junpei: 'Junpei lies down to guard the picnic spot and is asleep in forty seconds. Solar builds a small wall of shoes round him. Nobody takes the spot.',
         hanni: 'Hanni teaches her a clapping game from elementary school and then loses at her own game, twice, loudly.',
         haechan: 'He lies on the grass with his headphones off and one side held out to her. One song each. His is good. Hers is better, and he says so, which costs him.',
         '': 'Solar lies on the sheet with her bag under her head and watches the white move against the sky. Nobody needs her for ten whole minutes.', _: '' } },
-      { n: 'The peony beds', s: 'red, and every one has a name plate', bg: BG('lawn'), ic: 4, who: ['minji', 'hyein', 'yukari', 'jihoon'], lines: {
+      { n: 'The peony beds', s: 'red, and every one has a name plate', bg: BG('lawn'), walk: { h: 46, y: 12, x: 40, gap: 12 }, ic: 4, who: ['minji', 'hyein', 'yukari', 'jihoon'], lines: {
         minji: 'Minji films one red peony for so long that Solar sits down in the frame to see if she’ll notice. She noticed right away. She kept filming.',
         hyein: 'Hyein holds a peony next to the bow at Solar’s collar to check the red. “Match,” she says, like a judge, and moves on to the next bed.',
         yukari: 'Yukari reads every name plate. One peony is called Bride’s Dream and one is called General. She takes a photo of Solar with General.',
         jihoon: 'Jihoon says peonies are show-offs and he respects it. Then he looks at her a second too long, and says no reason.',
         '': 'Solar reads every name plate. The darkest one doesn’t have a name, only a year. She stands at that one the longest.', _: '' } },
-      { n: 'The arched bridge', s: 'over the pond, to the island shrine', bg: BG('pond'), ic: 5, who: ['jungwon', 'yunjin', 'aigis'], m: 'neutral', lines: {
+      { n: 'The arched bridge', s: 'over the pond, to the island shrine', bg: BG('pond'), walk: { h: 46, y: 10, x: 22, gap: 11 }, ic: 5, who: ['jungwon', 'yunjin', 'aigis'], m: 'neutral', lines: {
         jungwon: 'Jungwon stops at the top of the bridge to check the map, and she leans on the rail next to him. He holds the map upside down for a full minute. Neither of them mentions it.',
         yunjin: 'Yunjin tests the echo under the bridge from on top of the bridge, which is not how echoes work. A rowboat below sings back anyway.',
         aigis: 'Aigis counts the koi from the bridge. Forty-one. She counts again. Forty-one. She is satisfied with this pond.',
@@ -95,8 +95,9 @@
   function groupWalk(T, ids) {
     const F = T.F, old = F.querySelector('.walkers'); if (old) old.remove();
     ids = ids.filter(id => T.sheet(id, 'walk')); if (!ids.length) return;
-    const PH = T.PHONE.matches, Wk = T.dyn(F, 'walkers'), GY = `calc(100% - ${PH ? 22 : 24}cqh)`, n = ids.length;
-    const vw = F.clientWidth || 1, vh = F.clientHeight || 1, h = Math.min(PH ? 20 : 27, 150 * vw / vh / (n + 1)), x0 = 12, x1 = 86, TT = 3;
+    const PH = T.PHONE.matches, Wk = T.dyn(F, 'walkers'), GY = `calc(100% - ${PH ? 14 : 10}cqh)`, n = ids.length;
+    // (Dec 28, Kat: too small, feet on the ticket booth and the bikes) on the near cobbles in front of the gate, bigger
+    const vw = F.clientWidth || 1, vh = F.clientHeight || 1, h = Math.min(PH ? 28 : 42, 150 * vw / vh / (n + 1)), x0 = 12, x1 = 86, TT = 3;
     const ws = ids.map((id, j) => { const a = T.actor(Wk, id, 'walk', -12, GY, { i: 2, h }); a.to = n === 1 ? 50 : x1 - (x1 - x0) * j / (n - 1); a.lag = j * 0.22; return a; });
     const put = (a, q) => { a.el.style.left = `${-12 + (a.to + 12) * q}%`; };
     if (T.RM.matches) { ws.forEach(a => { put(a, 1); a.show(2); }); return; }
@@ -379,7 +380,7 @@
     T.scene(F, L, () => T.card(F, { k: 'Under the trellis', t: 'Catch the <span>wisteria</span>', p: 'Move under the falling florets: ← → or A D, or drag. Ten in her hands before six touch the path.' }, () => playPetals(T, done), 3000));
   }
   function playPetals(T, done) {
-    const F = T.F, g = T.now(), s = T.st, RMm = T.RM.matches, PH = T.PHONE.matches, NEED = 10, LIVES = 6, GY = PH ? 78 : 84, h = PH ? 28 : 40;
+    const F = T.F, g = T.now(), s = T.st, RMm = T.RM.matches, PH = T.PHONE.matches, NEED = 10, LIVES = 6, GY = PH ? 80 : 88, h = PH ? 30 : 46; // (Dec 28) a little nearer and bigger on the tunnel path
     T.setBg(F, BG('tunnel'), 'brightness(.5) saturate(.8)'); // the white florets have to read against a white tunnel
     const P = T.dyn(F, 'gpc');
     P.innerHTML = '<p class="rhint"><b>Practice</b>Move under a falling floret so it lands in her hands: ← → or A D, or drag. Catch one to begin.</p><div class="lives"></div>';

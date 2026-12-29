@@ -34,45 +34,45 @@
 
   const PLAN = { title: 'Kyoto · <span>day plan</span>', sub: 'Third-year trip · 11/4 – 11/6', slots: [
     { k: 'Day 1 · Afternoon', q: 'The class lets out at the temples.', places: [
-      { n: 'The wooden stage', s: 'the temple on the hill, all of Kyoto below', bg: 'eqx-trip-school-kiyomizu', ic: 0, who: ['haechan', 'hanni', 'fuuka', 'junpei'], lines: {
+      { n: 'The wooden stage', s: 'the temple on the hill, all of Kyoto below', bg: 'eqx-trip-school-kiyomizu', walk: { h: 28, y: 31, x: 32, gap: 9 }, ic: 0, who: ['haechan', 'hanni', 'fuuka', 'junpei'], lines: {
         haechan: 'He leans on the rail like he owns the view. “People used to jump off this for luck.” He does not let go of her sleeve the whole time.',
         hanni: 'Hanni photographs every maple leaf and then, very seriously, Solar’s face next to each one.',
         fuuka: 'Fuuka reads every sign out loud, softly, and knows the year each beam went up.',
         junpei: 'Junpei leans too far over the rail, and three teachers yell at once.', _: '' } },
-      { n: 'Thousand red gates', s: 'up the mountain, gate after gate', bg: 'eqx-trip-school-gates', ic: 1, who: ['jungwon', 'minji', 'aigis', 'yukari'], m: 'happy', lines: {
+      { n: 'Thousand red gates', s: 'up the mountain, gate after gate', bg: 'eqx-trip-school-gates', walk: { h: 56, y: 5, x: 50, gap: 12 }, ic: 1, who: ['jungwon', 'minji', 'aigis', 'yukari'], m: 'happy', lines: {
         jungwon: 'Jungwon counts the gates out loud until he loses count, and then pretends he didn’t.',
         minji: 'Minji races her to the next landing and wins, and buys the fox-shaped crackers as a prize.',
         aigis: 'Aigis tells her there are 10,000 of them. She is counting, too. She is at 4,212.',
         yukari: 'Yukari makes her stop every hundred gates for a photo, and every photo is better than the last.', _: '' } },
-      { n: 'Old lanes', s: 'teahouses, sweets, slopes', bg: 'eqx-trip-school-lanes', ic: 2, who: ['hyein', 'jihoon', 'yunjin', 'haechan'], lines: {
+      { n: 'Old lanes', s: 'teahouses, sweets, slopes', bg: 'eqx-trip-school-lanes', walk: { h: 52, y: 8, x: 40, gap: 12 }, ic: 2, who: ['hyein', 'jihoon', 'yunjin', 'haechan'], lines: {
         hyein: 'Hyein buys one of every sweet and makes Solar rank them. The rankings are binding.',
         jihoon: 'Jihoon finds the one shop selling old film cameras and talks to the owner for an hour.',
         yunjin: 'Yunjin sings under her breath down every slope. By the bottom, Solar knows the words.',
         haechan: 'He buys her a hairpin from a stall and makes her wear it at dinner, where everyone sees it.', _: '' } }] },
     { k: 'Day 2 · Morning', q: 'A free morning before the bus.', places: [
-      { n: 'Bamboo grove', s: 'dark, wind in the tops', bg: 'eqx-trip-school-bamboo', ic: 3, who: ['jungwon', 'hanni', 'haechan'], lines: {
+      { n: 'Bamboo grove', s: 'dark, wind in the tops', bg: 'eqx-trip-school-bamboo', walk: { h: 52, y: 8, x: 40, gap: 12 }, ic: 3, who: ['jungwon', 'hanni', 'haechan'], lines: {
         jungwon: 'The bamboo creaks above them. Jungwon says it sounds like a house settling and walks a little closer.',
         hanni: 'Hanni stands very still with her eyes shut, listening. “It sounds like rain that isn’t coming.”',
         haechan: 'He pulls her off the path for a picture where nobody else is, then a second, then a fourth.', _: '' } },
-      { n: 'Rock garden', s: 'fifteen stones, you only ever see fourteen', bg: 'eqx-trip-school-rockgarden', ic: 4, who: ['fuuka', 'jihoon', 'minji'], m: 'serious', lines: {
+      { n: 'Rock garden', s: 'fifteen stones, you only ever see fourteen', bg: 'eqx-trip-school-rockgarden', walk: { h: 56, y: 5, x: 34, gap: 12 }, ic: 4, who: ['fuuka', 'jihoon', 'minji'], m: 'serious', lines: {
         fuuka: 'Fuuka explains the trick: from anywhere you sit, one stone is always hidden. They sit a long time.',
         jihoon: 'Jihoon moves seat by seat, trying to see all fifteen. He never does. It bothers him all day.',
         minji: 'Minji says nothing for twenty minutes, which for Minji is a speech.', _: '' } },
-      { n: 'Kimono rental', s: 'an hour in borrowed silk', bg: 'eqx-trip-school-kimono', ic: 5, cg: { n: 'eqx-trip-school-kimono-cg', who: ['yukari', 'hyein', 'yunjin'] }, who: ['yukari', 'hyein', 'yunjin'], m: 'happy', lines: {
+      { n: 'Kimono rental', s: 'an hour in borrowed silk', bg: 'eqx-trip-school-kimono', walk: { h: 56, y: 5, x: 40, gap: 12 }, ic: 5, cg: { n: 'eqx-trip-school-kimono-cg', who: ['yukari', 'hyein', 'yunjin'] }, who: ['yukari', 'hyein', 'yunjin'], m: 'happy', lines: {
         yukari: 'Yukari ties Solar’s obi for her, twice, until it’s perfect. “There. Now you look like you live here.”',
         hyein: 'Hyein picks the loudest print in the shop and wears it like a dare.',
         yunjin: 'Yunjin poses on every bridge like it’s a photo shoot. Solar is the photographer. She is fired twice.', _: '' } }] },
     { k: 'Day 2 · Free afternoon', q: 'The afternoon is yours.', places: [
-      { n: 'Arcade street', s: 'covered market, souvenirs', bg: 'eqx-trip-school-arcade', who: ['junpei', 'minji', 'jungwon', 'hanni'], m: 'happy', lines: {
+      { n: 'Arcade street', s: 'covered market, souvenirs', bg: 'eqx-trip-school-arcade', walk: { h: 54, y: 6, x: 42, gap: 12 }, who: ['junpei', 'minji', 'jungwon', 'hanni'], m: 'happy', lines: {
         junpei: 'Junpei buys a wooden sword and is told, firmly, that it won’t fit on the bus.',
         minji: 'Minji haggles for a keychain in three languages and wins in none of them.',
         jungwon: 'Jungwon buys sweets for his whole council. He keeps the best box. He gives it to her.',
         hanni: 'Hanni buys matching charms, one for each of the girls, and hides Solar’s in her pocket for later.', _: '' } },
-      { n: 'The river at dusk', s: 'stepping stones, the light going', bg: 'eqx-trip-school-river-dusk', who: ['haechan', 'jihoon', 'aigis'], m: 'neutral', lines: {
+      { n: 'The river at dusk', s: 'stepping stones, the light going', bg: 'eqx-trip-school-river-dusk', walk: { h: 50, y: 6, x: 20, gap: 10 }, who: ['haechan', 'jihoon', 'aigis'], m: 'neutral', lines: {
         haechan: 'They cross on the turtle-shaped stones. He goes first and turns around on every one, walking backwards, to watch her.',
         jihoon: 'Jihoon skims stones until the light goes. He’s very good at it. He looks surprised to be.',
         aigis: 'Aigis stands on the last stone and watches the water. “It goes on without anyone asking it to.”', _: '' } },
-      { n: 'Back at the inn', s: 'a nap, a bath, the lobby TV', bg: 'eqx-trip-school-inn-lobby', who: ['hyein', 'fuuka', 'yukari'], lines: {
+      { n: 'Back at the inn', s: 'a nap, a bath, the lobby TV', bg: 'eqx-trip-school-inn-lobby', walk: { h: 50, y: 8, x: 36, gap: 12 }, who: ['hyein', 'fuuka', 'yukari'], lines: {
         hyein: 'Hyein falls asleep mid-sentence on the tatami. Solar puts a blanket over her and steals her sweets.',
         fuuka: 'Fuuka and Solar share earbuds on the floor and don’t talk at all. It’s the best hour of the day.',
         yukari: 'Yukari paints Solar’s nails red and says it’s for luck at the pillow fight.', _: '' } }] }] };
@@ -264,7 +264,7 @@
   }
   function boysIn(T) {
     const F = T.F, B = T.dyn(F, 'boys'); B.style.backgroundImage = `url(${T.bg('eqx-trip-school-room-night')})`;
-    const V = T.dyn(F, 'vend boyv'), a = T.actor(V, 'jungwon', 'pillow', T.PHONE.matches ? 50 : 46, T.PHONE.matches ? 62 : 70, { h: T.PHONE.matches ? 26 : 40 });
+    const V = T.dyn(F, 'vend boyv'), a = T.actor(V, 'jungwon', 'pillow', T.PHONE.matches ? 50 : 46, T.PHONE.matches ? 72 : 80, { h: T.PHONE.matches ? 30 : 48 }); // (Dec 28) on the front row of futons, bigger
     if (!a || T.RM.matches) { if (a) a.show(2); return; }
     const seq = [0, 1, 2, 0, 3, 3, 0, 1, 2, 4, 5, 5]; let j = 0;
     (function tick() { if (!B.isConnected) return; a.show(seq[j++ % seq.length]); setTimeout(tick, 300); })();
@@ -476,7 +476,7 @@
   const NIGHT_CG = { haechan: 'vending-haechan', jungwon: 'vending-jungwon', minji: 'vending-minji', jihoon: 'vending-jihoon', hanni: 'vending-friends', yunjin: 'vending-friends' };
   const CANS = { haechan: [0, 0], jungwon: [1, 1], minji: [2, 3], hanni: [0, 1, 2, 3, 4], jihoon: [4, 4], yunjin: [3, 3], yukari: [1, 1], junpei: [0, 0], fuuka: [4, 4], aigis: [2, 3], _: [4] };
   function arrive(T, w) {
-    const F = T.F, V = T.dyn(F, 'vend'), h = T.PHONE.matches ? 26 : 40, GY = T.PHONE.matches ? 64 : 72;
+    const F = T.F, V = T.dyn(F, 'vend'), h = T.PHONE.matches ? 30 : 48, GY = T.PHONE.matches ? 78 : 86; // (Dec 28) a step in front of the machines, not at their feet, and bigger
     const me = T.actor(V, 'solar', 'night', T.PHONE.matches ? 70 : 62, GY, { h, left: !!w });
     // art batch 245 (Dec 13): S.E.E.S. have no sneak sheet: they walk in on their school walk, then stand on their night sheet
     const a = w && T.actor(V, w, T.sheet(w, 'sneak') ? 'sneak' : T.sheet(w, 'walk') ? 'walk' : 'night', -10, GY, { h }), to = T.PHONE.matches ? 32 : 40; let t = 0;
