@@ -191,7 +191,7 @@
       { choose: [
         { t: "It's your house.", notes: 1, then: [
           { s: 'mrsoka', f: 'neutral', t: "Even so." },
-          { n: "She went on standing there, smiling, perfectly patient, and it became clear, after a while, that she would go on standing there until the sun went down, and Solar slid the door open." }
+          { n: "She went on standing there, smiling, perfectly patient, and it became clear, after a while, that she would go on standing there until the sun went down, and Solar slid the door open.", sfx: 'door-open' }
         ] },
         { t: "(Open the door for her.)", notes: 3, then: [
           { n: "She slid it open. It ran smooth and silent in its track, as if it were opened every day." }
@@ -209,7 +209,7 @@
           { n: "She said it with such easy certainty that for a moment it sounded less like *whoever happens to come* and more like a name she already had written down somewhere." }
         ] },
         { t: "(Open the next door too.)", notes: 2, then: [
-          { n: "She went down the corridor and opened the next one, and Mrs. Oka followed her and knocked first, softly, on that frame too, a half-step behind her hand. The same room. The same futon, the same wave-pattern quilt turned down at the same corner, the same cup upside down on the same tray. And the next. And the next, all eight, one after another, eight beds made up for eight people nobody had named yet, waiting, in a house so quiet she could hear the quilts." }
+          { n: "She went down the corridor and opened the next one, and Mrs. Oka followed her and knocked first, softly, on that frame too, a half-step behind her hand. The same room. The same futon, the same wave-pattern quilt turned down at the same corner, the same cup upside down on the same tray. And the next. And the next, all eight, one after another, eight beds made up for eight people nobody had named yet, waiting, in a house so quiet she could hear the quilts.", sfx: 'steps-wood' }
         ] }
       ] },
       { n: "At the end of the corridor the window looked down into the garden. From up here she could see the whole of it: the bed she'd weeded, the basket, the gardening gloves drying on the bucket with their green fingertips hanging down, the persimmon tree, and under it the round gray cap of the well, with its four pale lines at one edge, catching the low sun like scratches on a record." },
@@ -394,7 +394,7 @@
         { s: 'hanni', f: 'serious', t: "I'm not coming in. I'm going to stand here. I'm going to stand right here, Sol, by this exact post, and if you're not out by dark I'm coming in after you, and I don't care whose house it is." },
         { n: "She said it loud enough to carry to the house. Solar thought, briefly, that was the point." }
       ] },
-      { n: "She lifted the latch from the street side. The persimmon tree had fruit on it now, small and hard and green, dozens of them, tucked up under the leaves like fists, and still not a bird, not one, though the tree next door over the wall was full of sparrows arguing. Round the well somebody had planted hydrangeas. Or they'd always been there and Solar hadn't seen them. They were blue, a deep, bruised, rainy blue, heavy with water, leaning in toward the stone cap from all sides as if listening at it." },
+      { n: "She lifted the latch from the street side. The persimmon tree had fruit on it now, small and hard and green, dozens of them, tucked up under the leaves like fists, and still not a bird, not one, though the tree next door over the wall was full of sparrows arguing. Round the well somebody had planted hydrangeas. Or they'd always been there and Solar hadn't seen them. They were blue, a deep, bruised, rainy blue, heavy with water, leaning in toward the stone cap from all sides as if listening at it.", sfx: 'latch' },
       { n: "Mrs. Oka was on the step, just inside the door, never on the step, with a dish towel over her shoulder and flour to the wrists of her gloves." },
       { ifEvent: 'eqx-last-grain', then: [
         { n: "She looked smaller. That was the first thing. Not thinner; nothing about Mrs. Oka would ever be thin. Smaller, the way people look smaller in the week after a funeral, as if grief had taken a few centimeters off all the way round. Her eyes were red at the rims. She'd done her hair anyway, the gray plait pinned up neatly, and she smiled when she saw Solar, the whole slow lamp of it, and the lamp was only a little dimmer than before." },
@@ -528,7 +528,7 @@
           { n: "Mrs. Oka went still. The way she'd gone still at the gate in April, at the end of the table, like a cat at a window when something moves outside it, perfectly still and perfectly attentive, and for one second Solar couldn't hear the rain at all." },
           { s: 'mrsoka', f: 'neutral', t: "Yours to decide." },
           { s: 'mrsoka', f: 'happy', t: "Well. Then you'll decide. And the room will be here, whenever you do. Rooms are patient. They're the most patient things in a house." },
-          { n: "She went down the stairs ahead of Solar, humming, and at the bottom she handed Solar her bag, and didn't offer an umbrella, and Solar walked home in the rain with her hair plastered to her face and was glad of it, of the cold, of every drop. At the corner she looked back. There was a light on upstairs in the boarding house. The end room. She hadn't seen anybody go up." }
+          { n: "She went down the stairs ahead of Solar, humming, and at the bottom she handed Solar her bag, and didn't offer an umbrella, and Solar walked home in the rain with her hair plastered to her face and was glad of it, of the cold, of every drop. At the corner she looked back. There was a light on upstairs in the boarding house. The end room. She hadn't seen anybody go up.", sfx: 'steps-wood' }
         ] }
       ] },
       { ifCount: { of: ['eqx-oka-night-stayed'], max: 0 }, then: [
@@ -660,7 +660,7 @@
         { n: "He stopped at Mrs. Oka's gate like it was a wall." },
         { s: 'junpei', f: 'serious', t: "Five o'clock. I'm back past this post at five. If you're not standing right here I'm coming in, and I'm bringing Koromaru, and he does *not* like her, and honestly? Same, dude. Same." }
       ] },
-      { n: "She lifted the latch. The cicadas stopped at the wall." },
+      { n: "She lifted the latch. The cicadas stopped at the wall.", sfx: 'latch' },
       { n: "Not faded. Stopped, at the line of the gate, as if the sound were a sheet hung over the street and she'd stepped behind it. Behind her, in the plane trees on the road, they went on screaming. In here the persimmon tree stood heavy and dark and green over the well, and there wasn't one cicada in it, not one, and the silence under it was the thick sweet silence of the inside of a closed car." },
       { n: "The garden was full of trays. Round bamboo trays, flat and wide, laid across sawhorses in rows down the whole length of the grass in the full sun, and on every tray the plums from the crocks, laid out one by one with space round each, red now, a deep wrinkled red, drying, with a fine white crust of salt coming up on their skins like frost." },
       { n: "Sugar and salt and fruit, in August, in the sun. And not a fly on them. Not one wasp. Not an ant on any leg of any sawhorse. Solar stood on the path and looked for them, the way she'd looked for the birds in April, and found nothing at all moving in the whole bright garden except one woman in a wide straw hat at the end of the rows, turning plums." },
@@ -912,7 +912,7 @@
       { n: "Hanni walked her. She stopped at the gate at one exact post, the one nearest the latch, as if she'd marked it, and folded her arms in her coat." }, // Dec 13 2026 (review) (Hanni at the gate in rank 3 is only on eqx-hunted, which is 7/27, not June)
       { s: 'hanni', f: 'serious', t: "This post. Mitsuru's rules. Except it's dark at five now, so you're out by half four, and if you're not out by half four I'm not coming in after you, I'm coming in *through* that hedge, and I'm bringing everyone." }, // Dec 13 2026 (review) (see :896)
       { s: 'hanni', f: 'neutral', t: "...Watch her hands, Sol. Mitsuru's not the only one who'd like to know." },
-      { n: "Solar lifted the latch from the street side. The gate swung in on its own weight, without a sound, and knocked shut behind her, *there*, and the river went, two steps in, the way it always went." },
+      { n: "Solar lifted the latch from the street side. The gate swung in on its own weight, without a sound, and knocked shut behind her, *there*, and the river went, two steps in, the way it always went.", sfx: 'latch' },
       { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden-shoji', soft: true },
       // BG: oka-garden-shoji — the garden of an old wooden Japanese house in late-autumn afternoon light, every paper screen taken out of the house and laid across sawhorses on the grass or leaned against the veranda, the rooms behind standing open like a doll's house, a bare-leaved persimmon tree still hung with orange fruit over a capped stone well.
       { n: "The house was open." },
@@ -1429,7 +1429,7 @@
       { s: 'mrsoka', f: 'happy', t: "There. There, there. All the way round." },
       { s: 'mrsoka', f: 'neutral', t: "Go home, child, before your young men come looking. I'll see you soon. Very soon. I'll come to you, next time. I'd like to. I've never once been up the hill." },
       { place: 'Iwatodai · The Oka Boarding House', time: 'Night', bg: 'eqx-oka-gate-night-winter', soft: true },
-      { n: "She went out through the gate, and lifted the latch from the street side, and let it fall behind her with its small wooden knock." },
+      { n: "She went out through the gate, and lifted the latch from the street side, and let it fall behind her with its small wooden knock.", sfx: 'latch' },
       { n: "On the river road she looked back once. Every window was still lit. And in the kitchen window, the one onto the garden, Mrs. Oka was standing quite still with her back to the glass, as if listening to something in the house; and her shadow, in all that light, from all those lamps, fell nowhere at all." },
       { n: "Koromaru was still on the shrine steps at the corner. In the dark, in the cold, two hours. He came down to meet her the moment she came round the bend, fast, and didn't jump, and didn't bark; he pushed his whole head into her hands, both of them, and held it there, hard, against her palms, the way he did to Ken after a nightmare, until she knelt down on the pavement and put her arms round him, and he let her, and smelled her hands for a long time, and sneezed." }
     ] }

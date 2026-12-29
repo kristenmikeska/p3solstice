@@ -300,7 +300,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { n: "He was in the window. Standing among the display, between a pair of men's brogues on a little stand and a sign that said *AUTUMN COLLECTION*, upright, hands at his sides, eyes open, the way the mannequin had stood there before he'd got rid of it in the spring. The lights in the shop were off. It must have been all night." },
         { choose: [
           { t: "(Knock on the glass right in front of him.)", stat: { courage: 1 }, then: [
-            { n: "She knocked, hard, three times, right in front of his face, and he didn't move, and she knocked again, and on the fifth knock his eyes moved, slowly, and found her through the glass, and he looked very, very surprised to see her, and to see himself, in his own shop window, in yesterday's shirt." }
+            { n: "She knocked, hard, three times, right in front of his face, and he didn't move, and she knocked again, and on the fifth knock his eyes moved, slowly, and found her through the glass, and he looked very, very surprised to see her, and to see himself, in his own shop window, in yesterday's shirt.", sfx: 'knock' }
           ] },
           { t: "(Go round to the back door with Mrs. Okada.)", stat: { kindness: 1 }, then: [
             { n: "The back door was unlocked. They went in through the stockroom, past the boxes and the smell of leather and polish, and Mrs. Okada went up into the window herself and took him by both arms, and said his name like a scolding, *Doi*, and he woke up the way a man wakes in a train when it stops, all at once, and looked at his own hands." }

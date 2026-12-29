@@ -303,7 +303,7 @@
     { place: 'Moonlight Bridge', time: 'The Dark Hour', bg: 'darkhour-moonlight-bridge', music: 'darkhour' },
     { n: "Akihiko ran it with her. That was the deal he made with Mitsuru by phone at eleven fifty, standing in the guesthouse lobby with his back to them: not to go to the woman. To run the bridge. Gate to gate, the way he ran the pier, the way he'd run it in the green every night last winter, and time it, because the hour was sixty-one minutes forty now and he'd been wanting to know, he said, whether it ran the same on the water." }, // Dec 12 2026 (review) (the Solstice year was last year)
     { n: "The rain stopped at twelve. Of course it did. The red came down over everything like a lid, and the puddles on the bridge went to blood and then to glass, and every lamp on the long white span was dead, and the coffins in the stalled cars sat facing the same way, all of them, the way Minji had filmed them in the street, toward the island and the school, like passengers on a ferry looking at the shore." },
-    { n: "They ran. The cold wet air in her chest, Akihiko a stride ahead and holding it back, the yellow stopwatch in his fist. A third of the way across she heard it." },
+    { n: "They ran. The cold wet air in her chest, Akihiko a stride ahead and holding it back, the yellow stopwatch in his fist. A third of the way across she heard it.", sfx: 'run-concrete' },
     { n: "Not loud. Not even clear. The way you hear a radio in another apartment through a wall, the tune but not the words. Low, and slow, and sad in a way that had nothing to do with being sad, the way the sea is sad. A viola. She'd have known it anywhere. It didn't play a song. It played the long way round a song, going up toward something and turning away from it just before the top, and going up again." },
     { n: "Akihiko stopped dead beside her. He'd heard it too. He looked at the stopwatch, and then at her, and his face in the red had gone the color of the bridge." },
     { s: 'akihiko', f: 'serious', t: "...It's getting longer. While she plays. Look at it. It's not counting wrong. It's counting more." },
@@ -505,7 +505,7 @@
     { n: "Solar went cold all the way down. Not the cold of the red. A different cold, the kind that starts inside and works out. She knew that sentence. She knew it from the inside. *I was all of those.* She'd woken at the bottom of the Well in April with exactly that in her chest, three lives at once, three bedrooms, three mothers, and she'd thought she was the only one who ever would." },
     { n: "These four hadn't crossed. Not in any year. Nobody had pulled them in by the hand. They'd never held on to anything. And they'd come through carrying everything, the way she had, three of each of them, braided." },
     { n: "Haechan had seen it too. He was looking at her, not at them, with his jaw set." },
-    { n: "Then Yunjin walked out onto the floor." },
+    { n: "Then Yunjin walked out onto the floor.", sfx: 'steps-concrete' },
     { n: "Into the middle of the stage that wasn't there, in her cardigan, and the four of them turned and saw her, and every single one of their faces broke open at once." }, // Dec 12 2026 (review) (Yunjin never went down the Well)
     { s: 'chaewon', f: 'happy', t: "...Yunjin-ah." },
     { s: 'kazuha', f: 'happy', t: "Yunjin." },
@@ -1077,7 +1077,7 @@
     { cg: null },
     { choose: [
       { t: "(Take the armband off the handle.)", tally: { 'doors.H': 1 }, flag: 'eqx-home-H2', then: [
-        { n: "She went down the corridor through the blank ballots and reached for it. The cloth was warm. Warm the way a sleeve is warm when somebody's only just taken it off." },
+        { n: "She went down the corridor through the blank ballots and reached for it. The cloth was warm. Warm the way a sleeve is warm when somebody's only just taken it off.", sfx: 'steps-concrete' },
         { n: "The light behind the glass went out. The door was a wall. The armband was in her hand anyway. It was real. It was red cotton with the safety pin bent where she'd always bent it, and it smelled faintly of the council room, of toner and the heater and the coffee." },
         { n: "She put it in her pocket. She didn't look back at either of them. She could feel both of them looking anyway." }
       ] },

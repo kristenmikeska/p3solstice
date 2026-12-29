@@ -957,7 +957,7 @@
       { cg: null },
       { n: "Then it was getting dark. It got dark at five in January as if somebody had pulled a cord. Kazuha came out of the position, and shook out her feet, one and then the other, the way dancers do at the end of class, and the line of her prints on the third stone was a perfect little V of snow-melt in the shape of where she'd stood." },
       { s: 'kazuha', f: 'neutral', t: "Look. First position. You can see where I was." },
-      { n: "They went down the steps. At the bottom, under the bare cherries, Kazuha stopped at the first tree, the way she did, and Solar went round her to the tree side, the way she did; and then Kazuha did something new. She put her hand flat on the trunk. Quickly, the way you touch a stove to see if it's hot, and took it away again, and looked at her palm in the streetlight." },
+      { n: "They went down the steps. At the bottom, under the bare cherries, Kazuha stopped at the first tree, the way she did, and Solar went round her to the tree side, the way she did; and then Kazuha did something new. She put her hand flat on the trunk. Quickly, the way you touch a stove to see if it's hot, and took it away again, and looked at her palm in the streetlight.", sfx: 'steps-concrete' },
       { s: 'kazuha', f: 'neutral', t: "...It's just a tree." },
       { s: 'kazuha', f: 'neutral', t: "Don't tell me it's just a tree. I have to find out myself. I'm finding out one tree at a time." },
       { n: "At the corner she said *Thursday*, and pointed at Solar with her mitten, the way you point at someone across a room so they'll know you mean them; and Solar said *Thursday*, and watched her walk away up the guesthouse street, heel, ball, the little pause, loud on the salted pavement, until the snow took the sound." }
@@ -1106,7 +1106,7 @@
         { ifCount: { of: ['eqx-lsf-max-chaewon', 'eqx-lsf-max-sakura', 'eqx-lsf-max-kazuha', 'eqx-lsf-max-eunchae', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 4 }, then: [
           { place: 'Naganaki Shrine · Flat Stones', time: 'Evening', bg: 'eqx-naganaki-flat-stones-plum', music: 'joy', soft: true },
           // CG: eqx-five-stones — at dusk under a white plum in bloom, Kazuha, Yunjin, Chaewon, Sakura and Eunchae each standing on one of five flat stepping stones in a row behind a small shrine, mid-step in the same dance move, arms up, petals in the air; Solar sitting on the shrine steps at the edge watching; a fat gray cat on the end; a tiny red-leafed maple sapling planted beside the last stone. (Any girl who died on 1/20 is left out of the row, her stone empty.)
-          { n: "They came up the steps at six, when it was going blue. Kazuha had texted them. Solar had watched her do it, sitting on the stone with the earth still under her nails, one text, the same to everyone: *flat stones. now. bring your feet.*" },
+          { n: "They came up the steps at six, when it was going blue. Kazuha had texted them. Solar had watched her do it, sitting on the stone with the earth still under her nails, one text, the same to everyone: *flat stones. now. bring your feet.*", sfx: 'steps-concrete' },
           { n: "Yunjin first, two steps at a time, with her coat open. Then the others." },
           { ifFlag: 'dead.chaewon', else: [
             { n: "Chaewon at the top of the steps with the counter in her fist, out of habit, clicking them up one at a time, *click, click, click*, and then turning and clicking Solar on the stone, and then, without anyone saying anything, pressing it once more for herself." }
@@ -1148,7 +1148,7 @@
       ] },
 
       { place: 'Naganaki Shrine · The Steps', time: 'Evening', bg: 'naganaki-shrine-night', music: 'tender', soft: true },
-      { n: "They went down the steps in the dark, Kazuha first. At the bottom, under the bare cherries, which had small hard buds on them now that you could see if you looked, she didn't stop. She walked straight under the first one, and the second, and the third, heel, ball, the little pause, loud on the tarmac, on purpose; and halfway down the row she turned round and walked backward for a few steps, looking at Solar, who was still out in the road, on the side away from the trees, where Kazuha had always walked." },
+      { n: "They went down the steps in the dark, Kazuha first. At the bottom, under the bare cherries, which had small hard buds on them now that you could see if you looked, she didn't stop. She walked straight under the first one, and the second, and the third, heel, ball, the little pause, loud on the tarmac, on purpose; and halfway down the row she turned round and walked backward for a few steps, looking at Solar, who was still out in the road, on the side away from the trees, where Kazuha had always walked.", sfx: 'steps-concrete' },
       { s: 'kazuha', f: 'happy', t: "Solar-senpai. You're on the wrong side. Come under. It's just a tree. I found out." },
       { n: "Solar came under. They walked the rest of the row together under the branches, step for step, and every time a twig moved in the wind above them neither of them looked up." },
       { s: 'kazuha', f: 'neutral', t: "Thank you for coming on Thursdays. And Saturdays. And the Tuesday in the snow." },

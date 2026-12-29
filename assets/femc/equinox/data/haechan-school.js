@@ -238,7 +238,7 @@
     datingHc([
       { n: "At the corner of the dorm street, out of sight of the dorm windows, he took her hand. Not the way you hold hands with somebody on a date. The way you hold the rail on a train, firmly, without thinking, because the floor's moving. He let go at the gate. He always let go at the gate." }
     ]),
-    { n: "At the dorm door she watched him look at the inside handle before he let her through, a quick glance, nothing, and then go in after her and shut it and turn the latch and stand there for a second with his palm flat on the wood, as if he could feel through it all the way down the street." }
+    { n: "At the dorm door she watched him look at the inside handle before he let her through, a quick glance, nothing, and then go in after her and shut it and turn the latch and stand there for a second with his palm flat on the wood, as if he could feel through it all the way down the street.", sfx: 'latch' }
   ] },
 
   // ── 5/24 · the rankings ─────────────────────────────────────────────────────────────────────────────────────────────

@@ -155,7 +155,7 @@
             { n: "It was Jaehyun's word. She'd never known it was his first. He closed the notebook and put it in his inside pocket and finished the lap with his arm still crooked for nobody, and didn't look at her again until the end of it." }
           ] }
         ] },
-        { n: "At the end of the third lap he took a coin out of his trouser pocket, a hundred yen, and looked at it, and threw it into the basin underhand, badly, the way a man throws something he's only ever watched someone else throw." },
+        { n: "At the end of the third lap he took a coin out of his trouser pocket, a hundred yen, and looked at it, and threw it into the basin underhand, badly, the way a man throws something he's only ever watched someone else throw.", sfx: 'coins' },
         { s: 'jaesang-runners', f: 'neutral', t: "She'd say I did that wrong." },
         { s: 'jaesang-runners', f: 'neutral', t: "...Go home. Twos. I know the rule. I'm going to do one more." },
         { n: "She left him there. At the escalator she looked back, and he was going round again, slower, stopping at the shoe shop window, his left arm crooked, his head turned a little to the side the way you turn your head to listen to someone telling you about shoes." }
@@ -1098,7 +1098,7 @@
       { n: "At five to twelve Solar was in the third-floor hall outside the door with the sign on it. *FRONT*, with an arrow. Her father's square capitals. She stood there with her back to the wall opposite and the red phone shut in her hand and waited, and didn't know what for." },
       { n: "At midnight the hall went red." },
       { n: "The strip of light under the door went out like a pinched wick. All of them did, all down the hall, every door, every lamp, the green exit sign at the end; the whole building gone over at once to the color of the inside of an eyelid, and silent, and the radiators stopped ticking mid-tick." },
-      { n: "She opened the door. She hadn't decided to." },
+      { n: "She opened the door. She hadn't decided to.", sfx: 'door-open' },
       { n: "Two coffins. Side by side, in the middle of the floor, upright, facing the door. Tall and narrow and dark, glossy in the red, the way they always were; and between them, on the sill, the green lantern, dead, its little window gone the same color as everything." },
       { n: "She knew which one was her mother's. She couldn't have said how. It was a fraction shorter. It stood with nothing behind it but air." },
       { choose: [
@@ -1184,7 +1184,7 @@
       { s: 'solji-runners', f: 'sad', t: "They were smiling. Some of them. In their sleep, on the trolleys, with those red threads coming out of their hands. Soyeon said it in the night: *they were all so happy*. She said it like a confession." },
       { s: 'solji-runners', f: 'serious', t: "I know that smile. I wore it at her table. Every afternoon. I've seen photographs. Jaehyun took one at that table in September and he won't show it to me and I found it anyway. I'm smiling exactly like that." },
       { s: 'solji-runners', f: 'neutral', t: "That's why we're writing it down. Miseon said it, the first night. She said, *it took the story out of us and kept it, and told it to itself in our voices. So we'll put it back. On paper. Where it can't eat.*" },
-      { n: "She closed the notebook. She held it on her lap with both hands flat on the cover, over the three names." },
+      { n: "She closed the notebook. She held it on her lap with both hands flat on the cover, over the three names.", sfx: 'book-close' },
       { s: 'solji-runners', f: 'neutral', t: "Miseon has the middle. She won't let anybody read hers. Soyeon's got the end and she keeps doing the tiger and frightening herself and having to stop and make tea." },
       { s: 'solji-runners', f: 'neutral', t: "There's a fourth fortune on that branch, you know. At the shrine. Since New Year. Soyeon goes up and checks it every Wednesday and comes back and says *still there* and nobody says anything else. We're not going to read it. We've agreed. It's in the minutes." },
       { s: 'solji-runners', f: 'happy', t: "Come up tonight. To the table. At one. Bring me water and sit at the end and correct my spelling. Your father isn't allowed. He's tried; he edits." },

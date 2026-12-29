@@ -301,7 +301,7 @@
       { n: "It had rained all morning and stopped at noon, and the playground below the shrine hadn't dried. The sand under the swings was dark and packed and printed all over with paw marks, the slide had a puddle at the bottom of it like a full stop, and the ginkgo over the bench dripped every time the wind moved, big slow drops that landed on the back of your neck exactly when you'd stopped expecting them." },
       { n: "Ken was throwing the ball. Koromaru was bringing it back. That was the same. What was different took Solar a minute, standing at the top of the path, to see." },
       { n: "Ken threw it toward the swings, and Koromaru went after it like a shot and brought it back. Ken threw it toward the shrine steps, and Koromaru brought it back. Ken threw it, hard, a good throw, a throw he'd clearly been practicing, out over the low fence at the bottom of the playground, toward the road that ran down to the river." }, // Dec 13 2026 (Kat's answers) (American spelling)
-      { n: "Koromaru ran to the fence. Stopped at it. Sat down, exactly at the line of it, his tail flat on the wet ground, and looked at the ball lying in the road, and looked back at Ken, and didn't move." },
+      { n: "Koromaru ran to the fence. Stopped at it. Sat down, exactly at the line of it, his tail flat on the wet ground, and looked at the ball lying in the road, and looked back at Ken, and didn't move.", sfx: 'run-grass' },
       { s: 'ken', f: 'neutral', t: "...He does that now. Every time. Any ball that goes that way, he won't go. I have to go and get it myself." },
       { s: 'koromaru', f: 'neutral', t: "Wuff." },
       { s: 'ken', f: 'serious', t: "I'm not angry with you. I'm stating a fact. It's a very consistent fact. I've tested it nineteen times." },
@@ -446,7 +446,7 @@
           { s: 'ken', f: 'neutral', t: "...So maybe he doesn't need chapter four. Maybe I'm the one who wanted chapter four." }
         ] }
       ] },
-      { n: "Ken closed the book, carefully, and took the stones off the pages and put them back where he'd found them, under the climbing frame, in a neat row. He sat down on the bench with the book on his knees. Koromaru came and lay down across his shoes, the whole warm weight of him, the way he lay across the door." },
+      { n: "Ken closed the book, carefully, and took the stones off the pages and put them back where he'd found them, under the climbing frame, in a neat row. He sat down on the bench with the book on his knees. Koromaru came and lay down across his shoes, the whole warm weight of him, the way he lay across the door.", sfx: 'book-close' },
       { s: 'ken', f: 'neutral', t: "I wanted him to learn it so I could use it on people. That's the truth. I wanted to know how you do it. How you make somebody stay." },
       { s: 'ken', f: 'neutral', t: "It's not a very nice thing to want. I know that. I thought if I could do it with him first, it'd be practice." },
       { choose: [
@@ -530,7 +530,7 @@
       { s: 'ken', f: 'neutral', t: "There's jellyfish. That's the real reason. But my mom said it's because the dead go back on the sixteenth, and some of them don't want to, and they hang about in the water, and if you swim out too far they take hold of your ankles. Because they'd like company. On the way." },
       { s: 'ken', f: 'neutral', t: "It's a story for children. So they don't drown. I know that. I'm not swimming anyway. I'm going to make a structure." },
       { n: "He made a structure. He knelt in the wet sand at the edge of the tide with the symbolic bucket and built something that wasn't a castle, he said, it was a fortification, with a moat and three walls and a gate he made very carefully out of a flat shell, and Solar dug the moat, as instructed, and Koromaru ran." },
-      { n: "He ran the length of the beach and back, flat out, white against the yellow sand, ears inside out, for the pure joy of it, and stopped to bark at a gull, and ran again. He dug up a crab, a tiny gray one, and stood over it with enormous seriousness while it walked sideways away from him, and let it go, and looked at Ken as if to ask whether that had been correct. He waded in up to his knees at the edge and bit the small flat waves as they came in, one after another, and came out shaking himself all over the fortification." },
+      { n: "He ran the length of the beach and back, flat out, white against the yellow sand, ears inside out, for the pure joy of it, and stopped to bark at a gull, and ran again. He dug up a crab, a tiny gray one, and stood over it with enormous seriousness while it walked sideways away from him, and let it go, and looked at Ken as if to ask whether that had been correct. He waded in up to his knees at the edge and bit the small flat waves as they came in, one after another, and came out shaking himself all over the fortification.", sfx: 'run-grass' },
       { s: 'ken', f: 'surprised', t: "Koromaru! The *east wall*." },
       { n: "But every time a wave came in further than the last one, every single time, he stopped whatever he was doing and came back. Not to Ken. To the water's edge, in front of Ken. He stood with his paws in the wash between the boy and the sea, facing out, and waited till it went back, and then went off again." },
       { n: "Solar watched him do it twelve times before she was sure. He was standing between them and the water. Every wave. Like a door." },
@@ -1020,7 +1020,7 @@
           { n: "She ran her fingertip along the new heading, across the pressed letters, and felt them under her skin like braille, *CAME BACK*, and Ken watched her finger go along it and didn't say anything, and Koromaru lifted his head off Ken's shoes and put his nose against her hand, cold, on the page, and breathed on it, and the warm breath fogged the paper for a second." }
         ] }
       ] },
-      { n: "He took the notebook back and turned the page. Another list, on the facing page. Shorter. Newer." },
+      { n: "He took the notebook back and turned the page. Another list, on the facing page. Shorter. Newer.", sfx: 'page' },
       { s: 'ken', f: 'neutral', t: "Mrs. Kim sleeps sitting up. In the lounge chair, by the window. She won't lie down. Mr. Kim sleeps on the floor at her feet on a cushion. I bring her tea at six. She says *thank you, Ken-ah* in Korean and something in English I don't understand and holds the cup in both hands until it's cold." },
       { s: 'ken', f: 'neutral', t: "Your Korean mother flinches at gloves. Your American mother can't have anyone behind her. I've written them down. Not to count. So I don't make a mistake. So I never walk up behind anyone wearing gloves." },
       { s: 'ken', f: 'sad', t: "They don't remember the story. Did you know? The sun and the moon. Mrs. Kim asked me what it was about. I told her it was about a girl who was scared of being looked at. I didn't tell her the rest. I didn't tell her the tiger." },

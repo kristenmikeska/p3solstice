@@ -495,7 +495,7 @@
 
       { place: 'Kirijo Guesthouse · Front Steps', time: 'Night', bg: 'kirijo-guesthouse-night', music: 'eerie', soft: true },
       { n: "It was full dark when she left. The guesthouse's security light came on over the steps, and the evening had gone cold in the way September evenings do here, all at once, with a smell of rain off the bay that hadn't arrived yet. She could see her breath, nearly." },
-      { n: "Mark came down the steps with her and stopped on the last one, and called up the stairwell behind him without turning round, and after a moment Jungwon came down in a cardigan with a pencil still behind his ear, and looked at the two of them, and understood at once, and went to get his shoes." },
+      { n: "Mark came down the steps with her and stopped on the last one, and called up the stairwell behind him without turning round, and after a moment Jungwon came down in a cardigan with a pencil still behind his ear, and looked at the two of them, and understood at once, and went to get his shoes.", sfx: 'steps-wood' },
       { s: 'mark', f: 'neutral', t: "He'll walk you. And I'll walk him back to the corner and he'll walk me back here. It's a whole system. Mitsuru drew us a diagram." },
       { s: 'jungwon', f: 'neutral', t: "She did draw a diagram. It has arrows. I've laminated it." },
       { n: "Mark laughed. He stood on the bottom step with his hands in the coat pockets, the outside ones, and his breath showed in the cold for the first time since he'd come, and the coat over his shoulders was dry and dark and still, and there was no snow on it and no wet and no smell of winter, only the smell of the lobby radiator and, faintly, sweetly, under it, something like steamed rice." },

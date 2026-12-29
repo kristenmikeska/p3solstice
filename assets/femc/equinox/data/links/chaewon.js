@@ -138,7 +138,7 @@
           { s: 'chaewon', f: 'serious', t: "...I know. Mitsuru-ssi told us. Doors. The red. Don't open for voices. I wrote it on the inside of all five doors in the house. In marker. Mrs. Oka said she didn't mind." }
         ] },
         { t: "(Clink your can against hers.)", notes: 3, then: [
-          { n: "Solar clinked her can against Chaewon's. Chaewon looked surprised, and then clinked back, harder, and then made her clink it again so they'd done it an odd number of times, which she said was better luck, and which she'd clearly just made up." }
+          { n: "Solar clinked her can against Chaewon's. Chaewon looked surprised, and then clinked back, harder, and then made her clink it again so they'd done it an odd number of times, which she said was better luck, and which she'd clearly just made up.", sfx: 'can' }
         ] }
       ] },
       { n: "They sat. The mall emptied round them. A cleaner went by with a floor machine, humming, and nodded to them, and Chaewon counted him without seeming to know she was doing it, a small movement of her thumb against the side of the can, *one*." },
@@ -177,8 +177,8 @@
         { s: 'chaewon', f: 'happy', t: "Three in. Plus me. Four. Plus Yunjin up the hill. Five." },
         { s: 'chaewon', f: 'neutral', t: "...She left the gate open again. She always leaves it open for us. Isn't that nice. Like we're always expected." }
       ] },
-      { n: "She went in. She shut the gate behind her and dropped the latch, which Mrs. Oka never did, and stood on the far side of it for a second with her hand flat on the wood." },
-      { n: "Then the kitchen door opened, and the landlady's voice came out into the hall, warm, glad, calling her *child*, asking had she eaten, and Chaewon called back *yes, Oka-san, I'm home*, the way you'd answer your own mother, and went up the path toward the light, and Solar, standing in the dark on the other side of the gate, heard the spare hand counter in her pocket, the second one, the one she'd forgotten to give back, go *click*, once, all on its own." }
+      { n: "She went in. She shut the gate behind her and dropped the latch, which Mrs. Oka never did, and stood on the far side of it for a second with her hand flat on the wood.", sfx: ['door-close', 'latch'] },
+      { n: "Then the kitchen door opened, and the landlady's voice came out into the hall, warm, glad, calling her *child*, asking had she eaten, and Chaewon called back *yes, Oka-san, I'm home*, the way you'd answer your own mother, and went up the path toward the light, and Solar, standing in the dark on the other side of the gate, heard the spare hand counter in her pocket, the second one, the one she'd forgotten to give back, go *click*, once, all on its own.", sfx: 'door-open' }
     ] },
     { after: '8/7', title: '2: closing time', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'city', scene: [
       { bg: 'clubescapade-outside' },
@@ -411,7 +411,7 @@
         { t: "Five. Five at breakfast, every morning, here. Write it at the top.", notes: 3, tally: { cakes: 1, 'asks.chaewon': 'yes' }, then: [
           { n: "It was the easiest number she'd ever given anyone. Word for word what Chaewon had asked for, and she watched it go in: the counter-hand loosened first, then the jaw, then Chaewon bent over the notebook and wrote it at the top of the first page, above everything, in the round careful hand, and boxed it, twice." },
           { s: 'chaewon', f: 'happy', t: "...Rule one. Okay. Okay. Five. That's a number. I can live in a number." },
-          { n: "She shut the notebook. She put the counter down on the stage beside her, and took her thumb off it, and left it there, and leaned back on her hands and looked up at the dark ceiling like somebody lying on a beach. And Solar, beside her, felt something land in her own chest with a soft full weight, like a second helping somebody had put on her plate while she wasn't looking, and didn't know what it was, and didn't like how much she liked it." }
+          { n: "She shut the notebook. She put the counter down on the stage beside her, and took her thumb off it, and left it there, and leaned back on her hands and looked up at the dark ceiling like somebody lying on a beach. And Solar, beside her, felt something land in her own chest with a soft full weight, like a second helping somebody had put on her plate while she wasn't looking, and didn't know what it was, and didn't like how much she liked it.", sfx: 'book-close' }
         ] },
         { t: "Not for you. For me. I need to know where you are. All five of you, every morning.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.chaewon': 'yes' }, flag: 'eqx-asked-chaewon', then: [
           { n: "It wasn't a number. It wasn't what Chaewon had asked for. It was bigger than that. It was Solar's own, and Chaewon heard that it was, and stared at her." },
@@ -574,7 +574,7 @@
         ], else: [
           { s: 'chaewon', f: 'neutral', t: "Four of us, three fathers, and her. Eight. I count eight every night. I count it twice. Mr. Kim snores. That one's easy." }
         ] },
-        { n: "She went in. She shut the gate behind her and dropped the latch, which Mrs. Oka never did, and stood with her hand flat on the wood." }
+        { n: "She went in. She shut the gate behind her and dropped the latch, which Mrs. Oka never did, and stood with her hand flat on the wood.", sfx: ['door-close', 'latch'] }
       ] },
       { n: "Solar was halfway up the hill to the dorm, in the dark, with her hands in her pockets and the wind at her back, when her phone buzzed." },
       { phone: [
@@ -771,10 +771,10 @@
         { s: 'chaewon', f: 'happy', t: "Keep it. Till March. Don't give it back till March, even if I ask. Especially if I ask." }
       ] },
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
-        { n: "When she opened the notebook to the roll call, the round careful hand was the only hand on the page, as it had been in November. But at the bottom of tonight's column, under all the others, written in pencil from the counter's one, there was a new name, and it wasn't in the careful hand. It leaned forward. It looped. It pressed so hard it dented the page." },
+        { n: "When she opened the notebook to the roll call, the round careful hand was the only hand on the page, as it had been in November. But at the bottom of tonight's column, under all the others, written in pencil from the counter's one, there was a new name, and it wasn't in the careful hand. It leaned forward. It looped. It pressed so hard it dented the page.", sfx: 'book-open' },
         { n: "*Chaewon.* And a tick." }
       ], else: [
-        { n: "When she opened the notebook to the roll call, there was a new row at the bottom of tonight's column. She wrote it while Solar watched, and the hand changed in the middle of the word, the way she'd said it did, from the round careful one to the one that leaned and looped and back again to the small square one that pressed hard enough to dent the page underneath, three of her, one name." },
+        { n: "When she opened the notebook to the roll call, there was a new row at the bottom of tonight's column. She wrote it while Solar watched, and the hand changed in the middle of the word, the way she'd said it did, from the round careful one to the one that leaned and looped and back again to the small square one that pressed hard enough to dent the page underneath, three of her, one name.", sfx: 'book-open' },
         { n: "*Chaewon.* And a tick." }
       ] },
 

@@ -1034,7 +1034,7 @@
           { s: 'chenle', f: 'neutral', t: "Noted. Map it. *Madeleine, stolen, one.* That's a callout now." }
         ] }
       ] },
-      { n: "When Solar went down the stairs she heard them start the count behind her, the household, low, floor by floor; and somewhere in it, she could have sworn, Fuuka said a name she'd never put in the count before, *the grandmother at the station*, quickly, as if she'd slipped it in while nobody was looking, so that somebody would have counted her." }
+      { n: "When Solar went down the stairs she heard them start the count behind her, the household, low, floor by floor; and somewhere in it, she could have sworn, Fuuka said a name she'd never put in the count before, *the grandmother at the station*, quickly, as if she'd slipped it in while nobody was looking, so that somebody would have counted her.", sfx: 'steps-wood' }
     ] },
     // Rank 8 (after 1/24, after the Kept): the clock stopped at 6:41, how many lines they held, the field learning Fuuka's count.
     { after: '1/24', title: '8: six forty-one', place: 'Iwatodai Dorm · Command Room', time: 'Evening', music: 'tender', scene: [
@@ -1118,7 +1118,7 @@
       { n: "Fuuka's eyes opened." },
       { s: 'fuuka', f: 'surprised', t: "*...Did you hear that. Chenle-kun. Tell me you heard that.*" },
       { s: 'chenle', f: 'serious', t: "*I heard it. Say a number. Don't. Don't say one. Wait. ...Say thirty. Just to test it. No, don't. Don't test it.*" },
-      { n: "They sat in the red with their hands over their headsets and listened to the field, and the field was quiet; and then, as the quiet went on, slowly, from far down, one creak, and a long pause, and another, and another, very slow, in the exact tempo of Fuuka's count. Counting on. Thirty. Thirty-one. Past the house. Past anybody living. Counting the rows." },
+      { n: "They sat in the red with their hands over their headsets and listened to the field, and the field was quiet; and then, as the quiet went on, slowly, from far down, one creak, and a long pause, and another, and another, very slow, in the exact tempo of Fuuka's count. Counting on. Thirty. Thirty-one. Past the house. Past anybody living. Counting the rows.", sfx: 'creak' },
       { s: 'fuuka', f: 'sad', t: "*It's doing my count. It's been listening to me count the house every night and it's learned it and it's counting its own. It thinks they're the house. It thinks they're ours.*" },
       // CG: eqx-six-forty-one — a command room in red light, a cheap white wall clock stopped at 6:41, Fuuka in her chair with both hands pressed over her headset and bruised wrists showing below her cardigan sleeves, Chenle beside her leaning in with his glasses pushed up into his hair, the hand-drawn map hanging off the desk to the floor with small crosses at the ends of its rows.
       { cg: 'eqx-six-forty-one' },
@@ -1235,7 +1235,7 @@
       { s: 'fuuka', f: 'sad', t: "...Ask him. Please. Once. He'd stay if you asked him. Here. After. I know he would." },
       { s: 'fuuka', f: 'sad', t: "I know I said it before. I know what it sounded like. I heard it down there, in my voice, on a desk, asking for exactly the same thing. I know what I sound like when I ask. And I'm asking anyway. I'm sorry. I'm so sorry. I can't stop wanting it." }, // Dec 13 2026 (review) (ranks 3 and 6 can play a month late)
       { s: 'fuuka', f: 'sad', t: "For a year I was the only one. And then for seven months I wasn't. And he's going to go home in March to a room where nobody can hear him, and I'm going to stay here in a room where nobody can hear me, and we'll both be... we'll both be the only one again. Just in two places." }, // Dec 13 2026 (review) (she navigated alone from last June; Chenle came 7/13)
-      { n: "On the landing the machine clunked a third time. The stairs. He was coming back up." },
+      { n: "On the landing the machine clunked a third time. The stairs. He was coming back up.", sfx: 'can' },
       { place: 'Iwatodai Dorm · Rooftop', time: 'Evening', bg: 'iwatodaidorm-roof-night-snow', music: 'tender', soft: true },
       { n: "He took her up to the roof to drink them. He said the command room smelled too much of chocolate to think in, which was true. It was snowing, the light dry February snow that doesn't settle, coming down past the railings into the lamp below and vanishing; and they stood at the rail with the cans going cold in their hands, his melon soda, her something brown and Japanese he'd picked because the can had a horse on it." },
       { s: 'chenle', f: 'neutral', t: "She asked you. Didn't she. While I was at the machine. I heard the third clunk and she'd gone quiet and I knew." },
@@ -1274,7 +1274,7 @@
       { s: 'chenle', f: 'serious', t: "*Something's got hold of the bottom. It's not climbing. It's just... hanging on it. Seeing if it holds. A bit more every night. I heard it on Saturday and told myself it was the snow.*" },
       { s: 'fuuka', f: 'sad', t: "*It's like when you test a stair. Before you put your weight on it. My grandmother did that. Every stair. Every time.*" },
       { n: "They listened to it test the rope for an hour, the three of them, not talking. It never hurried. At the end of the hour it put its weight on, one more time, a long slow groan up the whole length of the Well that Solar felt in her teeth; and held it there a long moment; and let go, almost tenderly, as if it had been told it had to wait until it was asked in." },
-      { n: "At one the red went, and the snow fell the rest of the way, and Chenle took his headset off and put it on the desk, lined up with the edge." },
+      { n: "At one the red went, and the snow fell the rest of the way, and Chenle took his headset off and put it on the desk, lined up with the edge.", sfx: 'tap' },
       { s: 'chenle', f: 'neutral', t: "...I'll tell Mitsuru-senpai in the morning. Confirmed. Two of us heard it. That's a report." },
       { s: 'fuuka', f: 'neutral', t: "Confirmed." },
       { n: "She picked up the round with the C on it off the printer, and looked at it, and put it in his hand, early, without saying anything; and he looked at it in his palm, the lopsided C with its trailing curl, and closed his hand over it very carefully, the way you'd close your hand over something alive." } // Dec 13 2026 (review) (Valentine's Day is Monday 2/14)

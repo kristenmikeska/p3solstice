@@ -683,7 +683,7 @@
           { n: "He took another bite. He didn't stop. Hyunsuk, at the end of the bench, looked at the ceiling very hard for a moment, and Asahi said nothing at all, and moved two centimeters closer to Junkyu, which in Asahi was a speech." }
         ] },
         { t: "(Add a coin to the envelope.)", notes: 3, then: [
-          { n: "She took a hundred-yen coin out of her purse and put it on Jaehyuk's pile. He looked at it. Then he took it off again and handed it back." },
+          { n: "She took a hundred-yen coin out of her purse and put it on Jaehyuk's pile. He looked at it. Then he took it off again and handed it back.", sfx: 'coins' },
           { s: 'jaehyuk', f: 'neutral', t: "No. It's the club's. The club's paying. You're the guest of honor's— you're a guest. Guests don't pay. Put it in Junkyu's hand. He'll want to put it on his list." },
           { s: 'junkyu', f: 'happy', t: "I don't have a list for coins! ...I do now." }
         ] },
@@ -1186,7 +1186,7 @@
         ] }
       ] },
       { s: 'jaehyuk', f: 'neutral', t: "The motion is tabled. To the last meeting before March. Everybody keeps their reason in their pocket till then. Nobody trades." },
-      { n: "They went down the stairs out of the wind. On the third-floor landing Asahi stopped her with two fingers on her sleeve and let the others go on, their voices going down the stairwell, Hyunsuk announcing every step like a lift." },
+      { n: "They went down the stairs out of the wind. On the third-floor landing Asahi stopped her with two fingers on her sleeve and let the others go on, their voices going down the stairwell, Hyunsuk announcing every step like a lift.", sfx: 'steps-wood' },
       { s: 'asahi', f: 'neutral', t: "His count. Junkyu's. The thank-yous." },
       { s: 'asahi', f: 'neutral', t: "He's counting so you have to stay till he gets to a hundred. Before we're old, he said. You heard him. He doesn't know that's what it is. I know. I've watched him do it all year. It's the grandma thing. It's asking. It's just shaped like a list." },
       { n: "He had his hands in his pockets. He looked at the landing's window, not at her, the town in it." },

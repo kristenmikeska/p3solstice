@@ -167,7 +167,7 @@
         ] }
       ] },
       { n: "They took the monorail back. Hyein sat across the aisle with the paper bag on her knees and talked the whole way, about the trench, and a girl on the platform wearing a bucket hat like it was armor, and whether Mitsuru would let her have the old sewing machine again if she asked nicely or only if Hanni asked, and every so often, in the dark window behind Solar's head, Solar saw her stop in the middle of a sentence and look down at her own pocket." },
-      { n: "At the dorm, somebody knocked on the front door just as they came up the path. Junpei, locked out, with a bag of konbini chicken, knocking with his elbow because his hands were full." },
+      { n: "At the dorm, somebody knocked on the front door just as they came up the path. Junpei, locked out, with a bag of konbini chicken, knocking with his elbow because his hands were full.", sfx: 'knock' },
       { n: "Hyein was up the steps and had the door open before he'd finished. She held it for him. She said *you're welcome* before he'd said thank you. Then she stood in the doorway with her hand still on the handle, and looked out past Solar at the street, at the dark coming down over the town toward the river, for one second, two, the way you'd look at a phone that had just stopped ringing." },
       { n: "Then she shut it. Solar heard her check the latch twice." }
     ] },
@@ -629,15 +629,15 @@
       { n: "Below them, the grandmother who'd looked up had gone back to her fanning. Nobody else had noticed anything. The little boy in the bucket hat had caught his coin. He held it up, dripping, to show somebody, and nobody was looking, and he held it up anyway." },
 
       { place: 'Iwatodai Dorm · Solar’s Room', time: 'Night', bg: 'iwatodaidorm-hallway', music: 'night', soft: true },
-      { n: "Hyein knocked on her door at eleven. Not a knock. A scratch, the way Koromaru asked to be let in, and then her voice through the wood, small for Hyein, which meant almost normal for anyone else." },
+      { n: "Hyein knocked on her door at eleven. Not a knock. A scratch, the way Koromaru asked to be let in, and then her voice through the wood, small for Hyein, which meant almost normal for anyone else.", sfx: 'knock' },
       { s: 'hyein', f: 'neutral', t: "...Can I sleep on your floor? Just tonight. Hanni's across my door and she'll do the face if I ask her to come in. I don't want the face. I want the floor." },
       { choose: [
         { t: "(Open the door. Throw her a pillow.)", notes: 3, flag: 'eqx-hyein-slept-over', then: [
-          { n: "She opened the door and threw a pillow at her, and Hyein caught it against her chest and came in and lay down on the floor beside the bed with the pillow and Solar's spare blanket and her phone, face down, under the pillow, and Solar lay on the edge of the bed with her hand hanging down, and at some point Hyein's hand came up and found it in the dark, and held two of her fingers, the way little kids hold on, and didn't let go." },
+          { n: "She opened the door and threw a pillow at her, and Hyein caught it against her chest and came in and lay down on the floor beside the bed with the pillow and Solar's spare blanket and her phone, face down, under the pillow, and Solar lay on the edge of the bed with her hand hanging down, and at some point Hyein's hand came up and found it in the dark, and held two of her fingers, the way little kids hold on, and didn't let go.", sfx: 'door-open' },
           { n: "Hanni, outside in the hall, on her futon across the wrong door now, moved hers across Solar's without a sound. Solar heard her do it. She didn't say anything. Neither did Hanni." }
         ] },
         { t: "(Open the door. Get in the bed with her.)", notes: 3, flag: 'eqx-hyein-slept-over', then: [
-          { n: "She opened the door and went back to the bed and held the blanket up, and Hyein looked at her for a second as if she'd been offered something enormous, and then got in, the whole long length of her, and lay on her side facing the wall with her knees up and her back against Solar's, the way they'd slept on each other's beds at the house after parties, and was asleep before Solar had finished deciding whether she was." },
+          { n: "She opened the door and went back to the bed and held the blanket up, and Hyein looked at her for a second as if she'd been offered something enormous, and then got in, the whole long length of her, and lay on her side facing the wall with her knees up and her back against Solar's, the way they'd slept on each other's beds at the house after parties, and was asleep before Solar had finished deciding whether she was.", sfx: 'door-open' },
           { n: "Hanni, in the hall, moved her futon across Solar's door without a sound. Solar heard her do it. She didn't say anything. Neither did Hanni." }
         ] },
         { t: "Go and get Hanni. We'll do it properly. All three.", notes: 3, flag: 'eqx-hyein-slept-over', then: [
@@ -754,7 +754,7 @@
       ] },
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-front-night', music: 'night', soft: true },
-      { n: "That night Hyein did the latch. Twice. Then she stood with her forehead nearly on the door, the way she always did, listening; and then, for the first time Solar had ever seen, she turned round and put her back against it instead. Flat. Like a girl holding a door shut in a film." },
+      { n: "That night Hyein did the latch. Twice. Then she stood with her forehead nearly on the door, the way she always did, listening; and then, for the first time Solar had ever seen, she turned round and put her back against it instead. Flat. Like a girl holding a door shut in a film.", sfx: 'latch' },
       { ifFlag: 'dead.aigis', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after Aigis is gone)
         { n: "Nobody came out of the kitchen to do the third check. Hyein turned and did it herself, a third time, slowly, and then put her back to the door again, flat, and stayed there, with a white ribbon round her own wrist now, beside the chalk." },
         { s: 'hyein', f: 'neutral', t: "...New procedure. It's called *not tonight*." }
@@ -926,7 +926,7 @@
         ] }
       ] },
       { n: "Nothing knocked. At forty past, somewhere very far off down the river, two small polite knocks, the way you'd knock on a neighbor's door, and then nothing. Hyein heard them. She took her hands out of her pockets and put them flat on the stair on either side of her, as if the stair might move." },
-      { n: "When the lights came back she stood up in the new coat and went down to the front door and did the latch, twice, in the ordinary light, and stood with her back against the door, and waited, and Solar waited with her on the stairs, and nobody came to do a third, and Hyein did it herself, a third time, and looked at her own hand." },
+      { n: "When the lights came back she stood up in the new coat and went down to the front door and did the latch, twice, in the ordinary light, and stood with her back against the door, and waited, and Solar waited with her on the stairs, and nobody came to do a third, and Hyein did it herself, a third time, and looked at her own hand.", sfx: 'latch' },
       { ifFlag: 'dead.aigis', then: [], else: [
         { n: "Then Aigis came out of the kitchen, though it was past one and she had no reason to be in the kitchen, and did a fourth, and Hyein laughed out loud in the hall, once, and put her face in her new collar." }
       ] }
@@ -1041,9 +1041,9 @@
         ] }
       ] },
       { ifFlag: 'dead.aigis', then: [
-        { n: "At the door, she did the latch again before she went up. Three times. Nobody came out of the kitchen to do a fourth. Hyein stood with her hand on the brass after the third and waited, the way she did every night now, in case; and then said *okay* to the door, softly, and went up the stairs past Solar in her coat with the square gone out of the back, and the red silk showing through it in the hall light like something under skin." }
+        { n: "At the door, she did the latch again before she went up. Three times. Nobody came out of the kitchen to do a fourth. Hyein stood with her hand on the brass after the third and waited, the way she did every night now, in case; and then said *okay* to the door, softly, and went up the stairs past Solar in her coat with the square gone out of the back, and the red silk showing through it in the hall light like something under skin.", sfx: 'latch' }
       ], else: [
-        { n: "At the door, she did the latch again before she went up. Twice. And Aigis came out of the kitchen and did the third, and then stood and looked at Hyein in the hall light with her hands folded." },
+        { n: "At the door, she did the latch again before she went up. Twice. And Aigis came out of the kitchen and did the third, and then stood and looked at Hyein in the hall light with her hands folded.", sfx: 'latch' },
         { s: 'aigis', f: 'neutral', t: "Hyein. May I ask whether you would like me to do a fourth?" },
         { s: 'hyein', f: 'neutral', t: "...Yeah. I'd like that. Thanks for asking." },
         { n: "Aigis did a fourth. Hyein watched her do it with her hands in the pockets of her coat, and went up the stairs past Solar, and touched the top of Solar's head once in passing, lightly, the way you'd touch a newel post for luck." }
@@ -1053,7 +1053,7 @@
     ] },
     { after: '12/26', title: '9: three beds', place: 'Iwatodai Dorm · 2F Hallway', time: 'Early Morning', music: 'tender', scene: [
       { bg: 'iwatodaidorm-hallway' },
-      { n: "Hyein knocked on her door at ten to six on the morning after Christmas, three times, soft, and when Solar opened it she was standing in the hall in her long dark coat with the collar up and her hair already done, holding three flat parcels against her chest in both arms. Brown paper. No ribbon. Folded at the corners so sharp they could have cut you." },
+      { n: "Hyein knocked on her door at ten to six on the morning after Christmas, three times, soft, and when Solar opened it she was standing in the hall in her long dark coat with the collar up and her hair already done, holding three flat parcels against her chest in both arms. Brown paper. No ribbon. Folded at the corners so sharp they could have cut you.", sfx: 'knock' },
       { s: 'hyein', f: 'neutral', t: "They're done. I finished them on the twenty-first. In the afternoon. Before the party. And then." },
       { s: 'hyein', f: 'sad', t: "...And then everybody was sick for three days and I couldn't give anybody anything. You can't give someone a blouse while they're throwing up. It's rude. It's a rule." },
       { s: 'hyein', f: 'serious', t: "So it's today. Now. While they're asleep. And then you and me are going out, and we're not coming back till dinner. Get your coat. Don't wash your face, there's no time, you look fine, you look tragic, it's fine." },
@@ -1111,7 +1111,7 @@
       { s: 'hyein', f: 'sad', t: "...What if they didn't. What if they're folded on the beds still. What if they looked at them and couldn't. What if it's a gray thing on a chair forever and every time she walks past it she thinks about her back." },
       { choose: [
         { t: "(Push the door open for her.)", notes: 3, then: [
-          { n: "She put her hand over Hyein's on the door and pushed, and it opened, and the light and the noise and the smell of rice came out round them both, and Hyein's hand under hers went very still." }
+          { n: "She put her hand over Hyein's on the door and pushed, and it opened, and the light and the noise and the smell of rice came out round them both, and Hyein's hand under hers went very still.", sfx: 'door-open' }
         ] },
         { t: "Then they're gray things on chairs. And you made them anyway.", notes: 2, then: [
           { s: 'hyein', f: 'neutral', t: "...Yeah. Yeah. I made them anyway." },
@@ -1131,7 +1131,7 @@
       { ifFlag: 'eqx-hyein-told-solji', then: [
         { n: "At the end of the table Solji hummed, under her breath, three notes up and two down. She stopped herself. She looked at Hyein and smiled, a little embarrassed, and didn't finish it, and Hyein didn't either." }
       ] },
-      { n: "Later, in the hall, at the latch, half past eleven, Hyein did it twice and stood with her forehead nearly on the door. Then she took the phone out of her coat pocket. The dead one, the clock stuck at a minute past midnight on the first of January. She looked at it." },
+      { n: "Later, in the hall, at the latch, half past eleven, Hyein did it twice and stood with her forehead nearly on the door. Then she took the phone out of her coat pocket. The dead one, the clock stuck at a minute past midnight on the first of January. She looked at it.", sfx: 'latch' },
       { s: 'hyein', f: 'neutral', t: "...I'm going to make her one. My mom. When I get home. A blouse. She'll hate it. She'll say it's too young for her. She'll wear it every day for a year." },
       { s: 'hyein', f: 'sad', t: "I've never made her anything. Two years at school for this and I've never once. I thought she'd say it's not proper work. I thought she'd ask when I'm going to get a real job. She would. She'll ask that too." },
       { choose: [

@@ -62,7 +62,7 @@
     // BG: eqx-dorm-ken-room-redhour (in, art batch 224, Dec 4) — a small, tidy boy's dorm room at midnight lit red through a half-open window, a desk with a Featherman figure and folded homework, a narrow bed with the covers thrown back, rain hanging motionless in the air outside the glass like beads on threads.
     { dark: true },
     { n: "Koromaru was outside it, in the hall, on his belly, with his nose to the gap under the door and his whole body trembling. He'd left the front door. He never left the front door; he'd lain across the bottom of it every night since April, and before that, the whole of last year, across Ken's feet. And Ken's door was closed against him, which Ken had never once done, and the dog was on the wrong side of it, and when Shinjiro put his hand on the handle Koromaru stood up and pressed himself against the backs of Shinjiro's legs so hard he nearly knocked him over." },
-    { n: "Shinjiro opened the door. Nobody had knocked. It wasn't that kind of door." },
+    { n: "Shinjiro opened the door. Nobody had knocked. It wasn't that kind of door.", sfx: 'door-open' },
     { n: "Ken was at the window." },
     { n: "He was standing on his bed in his pajamas with his back to them, small and very straight, the way he stood at school assemblies, and his right hand was on the latch of the window, and the window was open. Not wide. A hand's width. The gap you'd leave for a cat. And through it, outside, the rain hadn't stopped at all. It was still there. It was hanging in the air, every drop of it, thousands and thousands of them strung motionless in the red between the window and the street, like beads on threads nobody could see, and none of them were falling." },
     { n: "The room smelled of rice. Warm rice, freshly turned out of the pot. It came in through the gap on air that wasn't moving." },
@@ -99,7 +99,7 @@
     { s: 'ken', f: 'neutral', t: "I don't know. It was a dream. I couldn't see her face. She had gloves on." },
     { n: "Nobody said anything. Outside, the rain had come back the moment the lights did, ordinary rain, falling, loud on the roof, running down the glass in sheets, and when Solar looked at the sill it was clean. Washed. There had never been anything on it at all." },
     { place: 'Iwatodai Dorm · Second Floor', time: 'Late Night', bg: 'iwatodaidorm-hallway', music: 'night', soft: true },
-    { n: "Hanni came up the stairs at half past one in her pajamas with a marker in her hand and her hair in a clip, because Koromaru's whine had come through the floor into her dreams, she said, and she'd lain there for a full minute deciding whether it was real. She looked at Ken's door, and at Shinjiro sitting on the floor in the hall outside it with his back against the frame and no intention of moving, and at Solar's face." },
+    { n: "Hanni came up the stairs at half past one in her pajamas with a marker in her hand and her hair in a clip, because Koromaru's whine had come through the floor into her dreams, she said, and she'd lain there for a full minute deciding whether it was real. She looked at Ken's door, and at Shinjiro sitting on the floor in the hall outside it with his back against the frame and no intention of moving, and at Solar's face.", sfx: 'steps-wood' },
     { s: 'hanni', f: 'serious', t: "...Tell me." },
     { n: "Solar told her. The latch, the gap, the rain standing still, the two marks, the tapping. Hanni listened without interrupting, which was how Solar knew how frightened she was; Hanni always interrupted. When it was over she uncapped the marker and looked for somewhere to write and didn't find it and wrote on the back of her own hand instead, in block capitals." },
     { s: 'hanni', f: 'neutral', t: "Windows. Windows too. Not just doors. Nobody opens anything in the red. Not a window, not a vent, not a— I'm putting it on the board. I'm putting it on the group chat. I'm putting it on everybody's forehead." },
@@ -146,7 +146,7 @@
     ]),
     { choose: [
       { t: "(Go down. Leave your umbrella open over the dry place.)", flag: 'eqx-bt-b4-steps-umbrella', then: [
-        { n: "She went down the steps in the rain without opening the umbrella, and was soaked by the third step, and crouched beside the dry rectangle and opened the clear umbrella over it and set it down, handle tucked under, so that it sat on the step like a little tent over nothing, over a patch of concrete that the rain wasn't touching anyway." },
+        { n: "She went down the steps in the rain without opening the umbrella, and was soaked by the third step, and crouched beside the dry rectangle and opened the clear umbrella over it and set it down, handle tucked under, so that it sat on the step like a little tent over nothing, over a patch of concrete that the rain wasn't touching anyway.", sfx: 'steps-concrete' },
         { n: "She didn't know why. It was the most useless thing she'd ever done. It felt like putting a dollar in." },
         { n: "When she came back up Haechan held his own umbrella out over her without a word, and got rained on himself, and didn't mention it the whole walk home." }
       ] },

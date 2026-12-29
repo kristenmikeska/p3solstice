@@ -537,7 +537,7 @@
     ask: "kitchen. noon. i'm attempting something. you don't have to come. i'm just saying where i'll be", yes: "i'll be there. don't touch the stove till i get there", ok: "too late. i've touched the stove", sorry: "i can't today. happy birthday. i mean it", no: "ok. it's fine. it's really fine. i'll save you some. if it's edible",
     scene: [
       { flag: 'eqx-bd-hc-day' },
-      { n: "The kitchen at noon on a Sunday was the one hour it belonged to nobody, Shinjiro at the supermarket and Junpei still asleep and Mitsuru out at the Group, and when Solar came down the stairs with her hair still wet from the shower, Haechan was standing at the stove with his back to the door and a packet of dried seaweed in one hand, looking at the pot the way he looked at a sampler that had eaten a file." },
+      { n: "The kitchen at noon on a Sunday was the one hour it belonged to nobody, Shinjiro at the supermarket and Junpei still asleep and Mitsuru out at the Group, and when Solar came down the stairs with her hair still wet from the shower, Haechan was standing at the stove with his back to the door and a packet of dried seaweed in one hand, looking at the pot the way he looked at a sampler that had eaten a file.", sfx: 'steps-wood' },
       { n: "There was a bag from the supermarket on the counter. A small tray of beef. A bottle of soy sauce, the wrong kind, the dark kind, and a bottle of sesame oil, the right kind, and a single clove of garlic sitting alone on the board as if it had been brought in for questioning." },
       { s: 'haechan', f: 'neutral', t: "Don't say anything." },
       { s: 'solar', f: 'neutral', t: "I haven't said anything." },
@@ -588,7 +588,7 @@
         { s: 'solar', f: 'neutral', t: "You haven't said what it is." },
         { s: 'haechan', f: 'smirk', t: "I don't have to say. That's the other present." },
         { n: "He kissed her the way he played a song he knew by heart, not hurrying, all the way through, his hands at her waist and then under the hem of her shirt, warm against her back, and she put her fingers in his hair, which he'd cut for no reason that week and which she'd been wanting to put her hands in since, and he made a sound into her mouth she'd remember for a while, and pulled her down." },
-        { n: "Somebody knocked at five, Hanni, at the door, very loud, saying *SIX O'CLOCK, CAKE, BOTH OF YOU, I KNOW*, and went away again before anyone could answer, and Haechan laughed into Solar's neck so hard the bed shook, and didn't let go of her, and didn't get up, and it was a good while yet before either of them did." }
+        { n: "Somebody knocked at five, Hanni, at the door, very loud, saying *SIX O'CLOCK, CAKE, BOTH OF YOU, I KNOW*, and went away again before anyone could answer, and Haechan laughed into Solar's neck so hard the bed shook, and didn't let go of her, and didn't get up, and it was a good while yet before either of them did.", sfx: 'knock' }
       ], [
         { n: "They ended up on the lounge couch because it was the only place in the building nobody would ask them to move from. He sat at one end with his headphones round his neck and the recorder on his knee, not working, he said, it was his day off, he was allowed a day off, and she sat at the other end with her feet tucked under her and a book she didn't read, and somewhere in the third hour, without either of them deciding it, the space between them on the cushions closed." },
         { n: "He fell asleep first. He'd say later that he didn't, that he'd been resting his eyes, but his head came down on her shoulder at a quarter to five and stayed there, heavy and warm and smelling of sesame oil, and she sat very still with his hair against her cheek and the rain dripping off the gutters and didn't move for an hour, because she didn't want to, and that was its own kind of present, the kind you only notice you've given after." },
@@ -667,7 +667,7 @@
           { n: "He ate the second bowl too. All of it. Complaining the whole way down about the integrity of the bit, with his cap pushed back and his ears red, and the old cook put a second egg in it without being asked." }
         ] }
       ] },
-      { n: "They walked back in the rain under one konbini umbrella because he'd left his at the dorm on purpose so he'd have to share. When they came in, the lounge had a banner over the TV that said *HAPPY BIRTHDAY STUPEI* in Yukari's handwriting, and Shinjiro had made a cake shaped, very approximately, like a baseball, and the odds board had been crossed out and rewritten by somebody, probably Aigis: *Junpei receives: everyone. Odds: 1 to 1.*" }
+      { n: "They walked back in the rain under one konbini umbrella because he'd left his at the dorm on purpose so he'd have to share. When they came in, the lounge had a banner over the TV that said *HAPPY BIRTHDAY STUPEI* in Yukari's handwriting, and Shinjiro had made a cake shaped, very approximately, like a baseball, and the odds board had been crossed out and rewritten by somebody, probably Aigis: *Junpei receives: everyone. Odds: 1 to 1.*", sfx: 'steps-concrete' }
     ] });
 
   // Yukari, 7/14 (Wed, exam day): after school, the archery range. Her mother's birthday text.
@@ -793,7 +793,7 @@
       { s: 'jaemin', f: 'happy', t: "Opening bid. One slice of Sunoo's sun. Buy one, get one free. Today only. Birthday pricing. My lady, I'll take a bid from you, I'll take anything, I'll take a smile—" },
       { choose: [
         { t: "I'll buy it. Then I'm giving it back to you. It's yours.", notes: 3, flag: 'eqx-bd-jaemin-bought', then: [
-          { n: "She put a ten-yen coin on the table. He looked at it, and at her, and his salesman's face did something complicated and fell off, and underneath it he was just a boy who'd been given a cake." },
+          { n: "She put a ten-yen coin on the table. He looked at it, and at her, and his salesman's face did something complicated and fell off, and underneath it he was just a boy who'd been given a cake.", sfx: 'coins' },
           { s: 'jaemin', f: 'neutral', t: "...You can't buy something and give it back. That's not how it works." },
           { s: 'solar', f: 'happy', t: "It's how it works today." },
           { s: 'sunoo', f: 'happy', t: "Eat the cake, hyung. Eat your sun." }
@@ -877,7 +877,7 @@
       { n: "He said it so simply that nobody laughed. Hyunsuk said his own birthday had been in April, at home, before any of this, and that it had been raining, and that he'd spent it in a car, too, and Junkyu said *everything's a car with you*, and Hyunsuk said *yes*, and the claw sat in its corner of the glass over the dog, open, waiting." },
       { choose: [
         { t: "(Put your own coin in. Hand him the controls.)", notes: 3, flag: 'eqx-bd-asahi-dog', then: [
-          { n: "She put a coin in and stood back. Asahi looked at her, and at the coin slot, and put both hands on the joystick, and moved the claw very slowly, not where Jaehyuk's notebook said, nowhere sensible at all, to the middle of the dog's back, and pressed the button." },
+          { n: "She put a coin in and stood back. Asahi looked at her, and at the coin slot, and put both hands on the joystick, and moved the claw very slowly, not where Jaehyuk's notebook said, nowhere sensible at all, to the middle of the dog's back, and pressed the button.", sfx: 'coins' },
           { n: "It came up. Clean. The whole dog. It rode across the glass and dropped into the chute, and Asahi bent down and took it out and held it in front of his face, and the other three screamed so loud the attendant came over." },
           { s: 'asahi', f: 'happy', t: "...It came. It was waiting for you. Thank you." }
         ] },
@@ -948,13 +948,13 @@
       { n: "The pier at eight was the old wood smell and the diesel from the fishing boats and the moon coming up nearly full over the bay, so bright it laid a road on the water, and Akihiko was running it, the pier, end to end, out and back, in a gray T-shirt gone dark down the spine, his breath coming in short hard counts she could hear from the gate." },
       { n: "She'd come straight from the boarding house. Her fingers still smelled of sesame and pine needles from the steamer, and her stomach was full of half-moons, and the three mothers' voices were still in her ears, Solji's laugh and Miseon's *not like that* and Mrs. Kim's running commentary on the shape of everyone's songpyeon, all of them in one kitchen, all of them at once. She'd carried it the whole way across the bridge like something hot in her hands, and here it was, still warm." },
       { s: 'akihiko', f: 'happy', t: "You came. Proper shoes? Good. One lap. Then cake. Mitsuru made me promise to eat cake. She actually said *promise*. I've never heard her say it to anybody." },
-      { n: "They ran. One lap, out to the last bollard and back, and he paced himself to her the whole way and pretended he wasn't, and she pretended she didn't notice, and at the end she was bent over with her hands on her knees and he was jogging in place, grinning, not even breathing hard, the bastard." },
+      { n: "They ran. One lap, out to the last bollard and back, and he paced himself to her the whole way and pretended he wasn't, and she pretended she didn't notice, and at the end she was bent over with her hands on her knees and he was jogging in place, grinning, not even breathing hard, the bastard.", sfx: 'run-concrete' },
       { s: 'akihiko', f: 'neutral', t: "...Tomorrow's the equinox. Mitsuru's been on the phone all day. Three men at the bridge. Fuuka says the whole town feels like a held breath." },
       { s: 'akihiko', f: 'neutral', t: "I don't want to talk about it tonight. Is that all right? I want one night where it's just my birthday and I ran a lap and you were here." },
       { choose: [
         { t: "It's all right. One more lap?", notes: 3, flag: 'eqx-bd-aki-lap', then: [
           { s: 'akihiko', f: 'happy', t: "...Yeah. One more. Then cake. Then I'll walk you back over the bridge and we'll both pretend tomorrow's just Thursday." },
-          { n: "The second lap she ran at his pace, or tried to, and he let her get ahead at the last bollard, she was nearly sure he let her, and he swore it wasn't true for the rest of the night." }
+          { n: "The second lap she ran at his pace, or tried to, and he let her get ahead at the last bollard, she was nearly sure he let her, and he swore it wasn't true for the rest of the night.", sfx: 'run-concrete' }
         ] },
         { t: "(Sit down on the end of the pier. Pat the wood beside you.)", notes: 3, then: [
           { n: "He sat. He sat beside her on the edge with his legs over the dark water and the moon's road going out in front of them both, and they didn't talk about tomorrow, and after a while he took the little box Mitsuru had given him out of his pocket and opened it, a plain steel watch, and turned it so the moon lit the face, and read the inscription out loud without meaning to: *For the lap after the last one.*" }
@@ -1044,7 +1044,7 @@
           { n: "Yunjin looked at the hand, and at the mud, and at Solar standing on it in her school shoes already sinking. Then she climbed down, and took the hand, and they walked out together, slowly, carefully, until the mud went soft and cold over their ankles and they had to stop, and Yunjin stood there and looked down at their four feet, sunk side by side, and said *that far. this year it's that far.*" }
         ] }
       ] },
-      { n: "They walked back to the dorm with wet shoes, squelching, and the light going red over the bay behind them in the ordinary way, the sunset way, and at the corner of the dorm street Yunjin stopped and looked at the boarding house down the hill on the river side, at its kitchen window, lit, and then turned her back on it and took Solar's arm and didn't let go of it until they were inside with the door shut." }
+      { n: "They walked back to the dorm with wet shoes, squelching, and the light going red over the bay behind them in the ordinary way, the sunset way, and at the corner of the dorm street Yunjin stopped and looked at the boarding house down the hill on the river side, at its kitchen window, lit, and then turned her back on it and took Solar's arm and didn't let go of it until they were inside with the door shut.", sfx: 'steps-concrete' }
     ] });
 
   // Jaesang (Jaesang & Solji), 10/9 (Sat): evening (the day is the story's), the Paulownia fountain. Solji is taken.
@@ -1367,7 +1367,7 @@
       { s: 'jaehyun', f: 'neutral', t: "...I know that now." },
       { choose: [
         { t: "(Run it with him.)", notes: 3, flag: 'eqx-bd-jaehyun-ran', then: [
-          { n: "She ran it with him. She didn't make it. She made the fortieth step and her lungs gave out, and she stood there with her hands on her knees on the chalk mark that said 40 while her brother went on up past her without slowing, step after step, his breath going out in white puffs, and at the top he turned and put both arms in the air, and their father at the bottom looked at his watch and called up the number, and it was under, and Solji screamed, and Minji's shutter went, and Haechan on the third step started clapping, slow and loud and by himself, and then everybody was." }
+          { n: "She ran it with him. She didn't make it. She made the fortieth step and her lungs gave out, and she stood there with her hands on her knees on the chalk mark that said 40 while her brother went on up past her without slowing, step after step, his breath going out in white puffs, and at the top he turned and put both arms in the air, and their father at the bottom looked at his watch and called up the number, and it was under, and Solji screamed, and Minji's shutter went, and Haechan on the third step started clapping, slow and loud and by himself, and then everybody was.", sfx: 'run-snow' }
         ] },
         { t: "(Stand at the bottom. Count every tenth step out loud, the chalk numbers, as he passes them.)", notes: 3, flag: 'eqx-bd-jaehyun-counted', then: [
           { n: "She counted. *Ten.* He passed it. *Twenty.* Her voice going up the steps after him into the trees. *Thirty, forty, fifty*, and their father beside her with the watch, not looking at it, looking at his son, and Solji with her hands clasped at her chin, and at *a hundred and ten* Solar's voice cracked and Haechan said the last two with her, *eleven, twelve*, and at the top Jaehyun turned round and stood there breathing in the cold with his hands on his hips and looked down at all of them, and their father called up the number, and it was under." }

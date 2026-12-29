@@ -16,7 +16,7 @@ window.FEMC_GAME_PROLOGUE = {
       { n: "On the third floor, Sanada Akihiko woke up on his feet." },
       { n: "He didn't remember getting up. He was standing in the middle of his room in the dark in a T-shirt and track pants with his hands already in fists, the blood going in his ears like the bell had rung, and he didn't know why, only that something had been let go of somewhere, and that it had been his job to hold it." },
       { n: "He had his shoes on before he'd decided anything. He took the stairs three at a time. On the second floor he slowed, because the door at the end of the hall was standing open and the light in it was on, and that room had been dark when he went up to bed, and he stood there with his hand on the banister for one second longer than he had." }, // Dec 12 2026 (review)
-      { n: "Then he ran. The hospital was eleven minutes at a run. He had made it in nine, once." },
+      { n: "Then he ran. The hospital was eleven minutes at a run. He had made it in nine, once.", sfx: 'run-wood' },
       { n: "He was halfway down the hill when the hour came back, and it was the wrong color." },
       { n: "Not at midnight. At two minutes past, late, as if the hour had stood outside the door and waited, politely, for someone to finish leaving before it came in. The streetlights went out in a line. The sky didn't go green. It went red, a thick, dark, clotted red, the red of something left too long in a dish, and it came down over the roofs and lay in the road like it had weight. Ahead of him, all down the street, the parked cars went still in a way parked cars shouldn't be able to, and the city put on its old hour the way you'd put on a coat you swore you'd given away, and found that somebody had been wearing it since, and that it was stained." },
       { n: "Akihiko stopped running. He stood in the middle of the road with his breath steaming and looked up at a moon that was bigger than it had any right to be, swollen and dark red, the color of a bruise a week old, and said a word he didn't usually say, out loud, to nobody." },
@@ -268,7 +268,7 @@ window.FEMC_GAME_PROLOGUE = {
     ] },
     { ifFlag: 'eqx-from-stay-akihiko', else: [ { ifFlag: 'eqx-from-stay-sees', else: [
       { place: 'Iwatodai Dorm · Stairs', time: 'The Dark Hour', bg: 'iwatodaidorm-stairs-night', soft: true },
-      { n: "In the dormitory, they came down the stairs in their pajamas." },
+      { n: "In the dormitory, they came down the stairs in their pajamas.", sfx: 'steps-wood' },
       { n: "Junpei first, in a T-shirt with a hole in the armpit and one sock, swearing under his breath on every step. Yukari in a cardigan pulled on over her nightclothes, her hair in her face. Fuuka with her glasses crooked. Ken in his pajamas with the cartoon planets on them, which he'd have been mortified about on any other night, and Aigis behind him with one hand hovering over his shoulder, not touching it, and Koromaru going past all of them and down to the hall with his nails clicking on the floor, and stopping, and whining, at the front door, at nothing, every hair down his spine standing up. Mitsuru last, in a robe, very straight, with her Evoker in her hand. She had taken it out of a locked drawer she'd sworn, a month ago, she wouldn't open again." }, // Dec 12 2026 (review)
       { ifFlag: 'eqx-from-true', then: [
         { n: "None of them could have said why they were up. That was the strange part. Nobody said *her*. Nobody said a name at all. They stood on the stairs in the red with the specific, prickling unease of people who've all walked into a room at once and forgotten what they came in for, and Junpei rubbed his chest like something had hit him there, and Yukari found she was looking at the door at the end of the second-floor hall and couldn't stop." },
@@ -437,7 +437,7 @@ window.FEMC_GAME_PROLOGUE = {
     { n: "In the middle of the courtyard, where a year ago a tower had come up out of the ground every night and gone back down every morning, where there was nothing now but flagstones and a bench and a vending machine and a cherry tree just coming into leaf, there was a ring of old gray stone set into the paving, waist-high, mossy at the joins, like it had been there for three hundred years. It hadn't been there at sunset. He'd run past this exact spot at sunset." },
     { n: "Over the lip of it, trailing down into the dark, there was a rope. And the rope was moving." },
     { n: "He was across the courtyard before he'd decided. He leaned over the edge and looked down into black so deep it had no bottom, and heard breathing coming up out of it, two people, close, and a voice, rough and out of breath, swearing in a language that wasn't Japanese." },
-    { n: "A hand came up out of the dark and slapped flat on the stone lip. A boy's hand, scraped raw across the palm. Then a head, a soaked one, and Lee Donghyuck hauled himself up on his elbows over the edge of the well and looked straight up into Akihiko's face from about a foot away, and both of them froze." },
+    { n: "A hand came up out of the dark and slapped flat on the stone lip. A boy's hand, scraped raw across the palm. Then a head, a soaked one, and Lee Donghyuck hauled himself up on his elbows over the edge of the well and looked straight up into Akihiko's face from about a foot away, and both of them froze.", sfx: 'hit' },
     { s: 'haechan', f: 'surprised', t: "...Oh, good. *You.*" },
     { s: 'akihiko', f: 'serious', t: "Where is she." },
     { n: "Haechan didn't answer. He didn't have to. He didn't let go of what he was holding, either, which was something under the edge of the well, something heavy, something he was hanging on to with his whole right arm, and his whole face was strain. Akihiko looked down past his shoulder." },
@@ -458,7 +458,7 @@ window.FEMC_GAME_PROLOGUE = {
       { n: "Just her name. He said it like he was checking it still worked." }
     ] },
     { ifFlag: 'eqx-from-hoax-jihoon', then: [
-      { n: "There was a clatter at the courtyard's far end, a shoe on a railing, a yelp, and Park Jihoon came round the corner of the building at a dead run with Cherry three steps behind him and stopped, and saw her, and put both hands on his head." },
+      { n: "There was a clatter at the courtyard's far end, a shoe on a railing, a yelp, and Park Jihoon came round the corner of the building at a dead run with Cherry three steps behind him and stopped, and saw her, and put both hands on his head.", sfx: ['metal', 'run-concrete'] },
       { s: 'jihoon', f: 'surprised', t: "There she is. *There* she is. Oh my god. I ran here. I *ran*. Do you know how far that is? I don't run. I want everyone to know I ran." },
       { s: 'cherry', f: 'neutral', t: "You ran two blocks and then I carried your bag." },
       { s: 'jihoon', f: 'sad', t: "Emotionally, it was a marathon." },
@@ -630,7 +630,7 @@ window.FEMC_GAME_PROLOGUE = {
         { n: "He said it like a confession. Under it, in the low voice he used when there was nobody else from home in earshot, he said one more thing, in Korean, so quietly it might only have been for himself, and it was her name, the way people said it in one of his lives and not the other." },
         { choose: [
           { t: "(Hold the coat closed.)", then: [
-            { n: "She pulled his coat tighter round herself, and his eyes followed her hands, and something in his shoulders came down, a quarter of an inch, for the first time all night." }
+            { n: "She pulled his coat tighter round herself, and his eyes followed her hands, and something in his shoulders came down, a quarter of an inch, for the first time all night.", sfx: 'cloth' }
           ] },
           { t: "I'm here now.", then: [
             { s: 'jungwon', f: 'neutral', t: "Yes. I can see that." },
@@ -725,7 +725,7 @@ window.FEMC_GAME_PROLOGUE = {
       ] }
     ] },
     { s: 'elizabeth', f: 'neutral', t: "I've brought your page. I thought you'd want to see it. I've been looking at it all night. I couldn't put it down." },
-    { n: "She opened the book. The pages went past under her gloved fingers with that sound like cards shuffled by someone very good at it, faces and names and small careful paragraphs, and she found the one she wanted and turned it round." },
+    { n: "She opened the book. The pages went past under her gloved fingers with that sound like cards shuffled by someone very good at it, faces and names and small careful paragraphs, and she found the one she wanted and turned it round.", sfx: 'book-open' },
     // CG: eqx-page-stay — an old red-bound book held open in gloved hands, one page crowded edge to edge with three different handwritings, and across the bottom in a heavy pressed hand a single word repeated over and over.
     { cg: 'eqx-page-stay' },
     { n: "A year ago it had been blank. Blank on purpose, like a face with nothing in it." },
@@ -874,7 +874,7 @@ window.FEMC_GAME_PROLOGUE = {
       ] },
       { t: "(The hall. Aigis has come down in a cream sweater.)", then: [
         { place: 'Iwatodai Dorm · Hallway', time: 'Daytime', bg: 'iwatodaidorm-hallway', soft: true },
-        { n: "Aigis came down the stairs in a cream sweater three sizes too big, the cuffs over her hands, and Hyein, coming the other way with a stack of plates, saw it and stopped so suddenly that the top plate slid, and Solar caught it." },
+        { n: "Aigis came down the stairs in a cream sweater three sizes too big, the cuffs over her hands, and Hyein, coming the other way with a stack of plates, saw it and stopped so suddenly that the top plate slid, and Solar caught it.", sfx: 'steps-wood' },
         { s: 'hyein', f: 'surprised', t: "...That's the sweater." },
         { s: 'aigis', f: 'neutral', t: "Yes." },
         { s: 'hyein', f: 'sad', t: "That's *my* sweater. I mean it's your sweater. I mean I *fixed* it. From the lost property. You're wearing it." },

@@ -157,7 +157,7 @@
     cast: { solar: 'Solar', haechan: 'Haechan' },
     scene: [
     { bg: 'iwatodai-station', music: 'tender' },
-    { n: "She walked home the long way, because she could." },
+    { n: "She walked home the long way, because she could.", sfx: 'steps-concrete' },
     { n: "That was what nobody had warned her about, because nobody had ever had to: she knew the way. All of it. Last year she'd walked these streets with nothing in her head but what the town had told her that week, and every corner had been a small surprise, and she had liked that more than she'd ever admitted. Now she came down the station steps and her feet turned left before she did. She knew which crossing light was slow. She knew the konbini by the overpass did the good onigiri until four and the sad ones after. She knew the old man who fed the pigeons by the fountain would be there, and he was, and she knew he'd nod at her, and he did, and she nodded back, and he had no idea who she was." }, // Dec 12 2026 (review)
     { n: "She knew where every bench was." },
     { n: "That was the one that got her. Iwatodai was full of benches, and she knew all of them, and she knew without having to think about it which one she'd sat on with whom, and when, and what had been said. The one by the fountain where Junpei had told her about his father. The one outside the bookstore where she'd waited for Fuuka in the rain. The low wall by the monorail she'd sat on a hundred times because it was in the sun. The one by the station steps, under the clock, that she didn't sit on." }, // Dec 12 2026 (review)
@@ -515,7 +515,7 @@
     { n: "They sat in it. It went on. The red hummed, very low, the way the green always had, only lower, a note under the note, the sound of a building that's alive and doesn't want you to know, and somewhere under it something else, slower, that could have been the bay and could have been breathing. Solar listened to it, and to the three of them breathing, and to her own heart, and counted, because she always counted, and was up to two hundred and something when she heard it." },
     { cg: null },
     { n: "Far off. Down in the town, somewhere toward the river, so far it might have been nothing. A knock." },
-    { n: "Two knocks. Patient. Polite. Knuckles on wood. The way you'd knock on the door of a house where you knew someone was home." },
+    { n: "Two knocks. Patient. Polite. Knuckles on wood. The way you'd knock on the door of a house where you knew someone was home.", sfx: 'knock-2' },
     { n: "Then nothing." },
     { n: "A minute later, it came again. Closer. Two knocks, patient, polite, from somewhere at the bottom of their own street, where there were four houses, and Solar knew every one of those doors, and knew that every person behind them was lying in a black box in their bed tonight and couldn't knock on anything." },
     { n: "Then nothing, again. Not footsteps. Not a gate. Nothing walking away." },
@@ -556,7 +556,7 @@
     { s: 'solar', f: 'neutral', t: "No." },
     { s: 'haechan', f: 'neutral', t: "Yeah. It goes back clean or it doesn't go back. Hand me the towel." },
     { n: "She handed him the towel. And somebody knocked on the back door." },
-    { n: "Three knocks. Evenly spaced. At a considerate volume." },
+    { n: "Three knocks. Evenly spaced. At a considerate volume.", sfx: 'knock' },
     { n: "Haechan stopped with the towel in both hands. Solar's glass stopped halfway to her mouth. Neither of them said it, and both of them heard it anyway, the thing everyone in the house had been hearing in their heads since one o'clock: two knocks, patient, polite, at the bottom of the street, at doors no one could have knocked on." },
     { n: "Then she counted, and it was three, not two. And it was morning, gray and ordinary, with a crow on the wall outside. And there was only one person on earth who knocked like that." },
     { n: "Haechan looked at the frosted glass of the back door, where a shape stood on the far side of it, very straight, in a long coat. He let his breath out through his nose." },

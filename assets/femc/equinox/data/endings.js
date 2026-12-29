@@ -70,7 +70,7 @@
     { n: "She called." },
     { cg: null },
     { ifFlag: 'xmas-haechan', then: [
-      { n: "In the afternoon, when the snow had stopped, she walked across the quad without deciding to, and he was there on the steps of the music building, of course he was, with his hands in his jacket pockets and his headphones round his neck, not looking at the door, looking at the street." },
+      { n: "In the afternoon, when the snow had stopped, she walked across the quad without deciding to, and he was there on the steps of the music building, of course he was, with his hands in his jacket pockets and his headphones round his neck, not looking at the door, looking at the street.", sfx: 'steps-snow' },
       { n: "He looked at her. Flat. Then not. He'd come the long way round, too; she didn't ask how. He had two lives and he'd brought both of them, and he held out one earbud to her, and the song in it was hers, and it had an ending now." },
       { s: 'haechan', f: 'neutral', t: "...Every world. Told you. This one counts." }
     ] },
@@ -144,7 +144,7 @@
     { n: "The Kims' front step, at night, in the cold, the porch light on. She was standing on it with something in her hand. Car keys. The little silver car's. She didn't know how she had them." },
     { n: "Behind the door, a dog. Nana, nose to the glass, going absolutely out of his mind." },
     { cg: null },
-    { n: "Her mother opened the door before she knocked. Of course she did. She didn't buy cover stories. She looked at her daughter on the step for a long moment and said *rice in the cooker*, and then her face went, and she pulled Solar in by the coat." },
+    { n: "Her mother opened the door before she knocked. Of course she did. She didn't buy cover stories. She looked at her daughter on the step for a long moment and said *rice in the cooker*, and then her face went, and she pulled Solar in by the coat.", sfx: 'door-open' },
     { n: "On the hall table, her phone. The council chat, two hundred messages. Jungwon's thread, at the top. *Home?* Just that. Her boyfriend, here, at home, the way he'd been before any of it." },
     { ifFlag: 'xmas-jihoon', then: [
       { n: "And under it, Jihoon's. *u made it?* and then, a minute later, *not that it matters*. And then, a minute after that: *come outside*." },
@@ -271,7 +271,7 @@
     { n: "Koromaru lay across the front door. He didn't sleep. He never once came to the table. She never once went near him, and he never once stopped watching her." },
     { n: "Years. It was impossible to tell how many. The table got shorter and shorter in the gold. And then one evening it was only Solar, and the kept." },
     { n: "Haechan in the chair beside her. Asleep. Smiling. His hand on the table near hers, not touching, open, the way he'd held it out in a field once." },
-    { n: "Then there was a knock at the door." },
+    { n: "Then there was a knock at the door.", sfx: 'knock' },
     { n: "Two knocks. Soft. Polite." },
     { n: "*Sol. Open the door. It's only me.*" },
     { n: "Haechan's voice. Through the door. Exactly. The way he said her name in the laundry room on the first night of another life, flat, and then not." },
@@ -279,7 +279,7 @@
     { n: "She got up. She went to the door." },
     { n: "She opened it." },
     { dark: true },
-    { n: "The latch." },
+    { n: "The latch.", sfx: 'latch' },
     card("it's only me")
   ];
 

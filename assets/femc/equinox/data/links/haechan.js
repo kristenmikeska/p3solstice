@@ -139,7 +139,7 @@
         ] }
       ] },
       { n: "At forty-one minutes past, on the tape, the humming stopped." },
-      { n: "Then two knocks. Close. Not down the street, not across town. Knuckles on wood, patient, polite, a foot from the microphone, on the laundry room's back door, the one to the yard, the one with the chain on it, the way you'd knock on the door of a house where you knew someone was home." },
+      { n: "Then two knocks. Close. Not down the street, not across town. Knuckles on wood, patient, polite, a foot from the microphone, on the laundry room's back door, the one to the yard, the one with the chain on it, the way you'd knock on the door of a house where you knew someone was home.", sfx: 'knock-2' },
       { n: "On the tape, Haechan didn't move. She could hear him not moving. His breathing went on exactly as it had before, slow and even and bored, the breathing of a boy on a dryer at one in the morning with nothing happening to him at all." },
       { s: 'haechan', f: 'serious', t: "I didn't hear that." },
       { s: 'haechan', f: 'serious', t: "I was sitting right here, on this. Awake. I wasn't asleep. I'd know. And I didn't hear it. I heard it the next morning, on the tape, with the sun out, and I went and looked at the door and the chain was on and there was nothing on the step." },
@@ -488,7 +488,7 @@
 
           { place: 'Iwatodai Dorm · Stairs', time: 'Early Morning', bg: 'iwatodaidorm-stairs-night', soft: true },
           { n: "She woke at six to gray light and rain on the window, falling, normally, the way rain was supposed to, and him asleep with his mouth open and one arm flung across her and the other hanging off the bed, and she got out from under the arm by degrees, like a thief, and found her cardigan, and didn't find her other sock, and gave up on it." },
-          { n: "She made it out of his door and down the hall and onto the stairs in one sock, and on the landing of the second flight, on the fourth stair, the one that creaked quieter, she met Akihiko coming up from his run." },
+          { n: "She made it out of his door and down the hall and onto the stairs in one sock, and on the landing of the second flight, on the fourth stair, the one that creaked quieter, she met Akihiko coming up from his run.", sfx: 'creak' },
           { n: "He was soaked. Towel round his neck, rain in his hair, his taped hand holding the rail. He stopped. She stopped. He looked at her, and at her one sock, and up the stairs past her toward the boys' side, toward the third door, and back at her, and his face did several things in order and then decided on one." },
           { s: 'akihiko', f: 'neutral', t: "Morning." },
           { s: 'solar', f: 'flustered', t: "Morning." },
@@ -1025,7 +1025,7 @@
       { music: 'mystery' },
       { n: "The red came up through the little black window like something rising through water, and lay across the floor and their feet and their two hands, his over hers on the concrete, and the hum came with it, the note and the note under the note. The yard light outside went out. Mitsuru's order didn't hold in the red. Nothing held in the red." },
       { n: "They sat. They listened. The hum. His breathing. Hers. Nothing." },
-      { n: "At eleven minutes past, two knocks." },
+      { n: "At eleven minutes past, two knocks.", sfx: 'knock-2' },
       { n: "On the back door. A foot away. Knuckles on wood, patient, polite. Not loud. The way you'd knock on the door of a house where you knew someone was home and up and waiting for you." },
       { n: "Haechan's hand closed on hers so hard the bones ground. He didn't move. She didn't move. She sat on the floor of the laundry room with her own heart going in her ears and her own breath in her own mouth, here, a meter from the door, inside, holding his hand." },
       { n: "And on the other side of the door, close, against the wood, warm, amused, a little out of breath as if she'd run up the hill, her own voice." },
@@ -1658,7 +1658,7 @@
       { n: "There were two men on the stairs." },
       { n: "Taejoon on the top step of the third-floor flight, where he sat every night, in the cardigan buttoned right, with his forearms on his knees. And a flight below him, on the landing, on a dining chair he'd carried up from downstairs because he would not sit on a stair, in a dressing gown over his clothes, very upright, her father. Her other father. Jaesang. With a book he wasn't reading." },
       { n: "They weren't talking to each other. They had no language in common that either of them would use. They'd been doing this, she found out later, for a week: Taejoon on his step and Jaesang on his chair, from eleven until the hour, guarding the same hall from two different heights, like two men waiting for the same bus who've decided not to acknowledge it." },
-      { n: "Haechan came up the stairs with two cans and stopped on the landing between them." },
+      { n: "Haechan came up the stairs with two cans and stopped on the landing between them.", sfx: 'steps-wood' },
       { s: 'jaesang-runners', f: 'neutral', t: "Haechan." },
       { n: "Not *Haechan-ssi*. Not the Korean of the other house. Jaesang said it in English, in the voice he used on the phone with people who owed him a report, and closed the book on his finger." },
       { s: 'jaesang-runners', f: 'serious', t: "I'd like a word. Since you're up. Since you're always up." },
@@ -1684,11 +1684,11 @@
       { s: 'jaesang-runners', f: 'sad', t: "I have spent four months in a building full of children unlearning every one of them, and I am not finished, and I do not like it. I don't know what I'm supposed to do with my hands." },
       { n: "On the step above, very quietly, in the low Korean of the house on the hill, Taejoon said one word. It wasn't to anyone. It was the word you say when a stone's been put down in the right place on a board. *Good.*" },
       { n: "Jaesang didn't understand it. He didn't need to. He looked up the stairs at the old man for the first time all week, straight, and Taejoon looked down at him, and they held it for a second, two fathers with nothing in common but a girl on a step and a hallway, and then both of them looked away at exactly the same moment, as if they'd agreed it." },
-      { n: "A door opened at the end of the second floor. Mr. Kim in striped pajamas with his hair on end, holding a toothbrush." },
+      { n: "A door opened at the end of the second floor. Mr. Kim in striped pajamas with his hair on end, holding a toothbrush.", sfx: 'door-open' },
       { s: 'kim-dad', f: 'happy', t: "Is this about Haechan? I like Haechan. He fixed my phone." },
       { s: 'jaesang-runners', f: 'neutral', t: "Go to bed, Kim." },
       { s: 'kim-dad', f: 'happy', t: "I'm just saying! For the record! Three votes!" },
-      { n: "The door shut. On the landing, Haechan held one of his cans out, not to Solar. To Jaesang. Jaesang looked at it as if it were a contract. Then he took it, and held it in both hands, not drinking it, and Haechan sat down on the stairs between the two of them, on the step in the middle, with his back against the wall, and drank his, and nobody said anything else at all for an hour." },
+      { n: "The door shut. On the landing, Haechan held one of his cans out, not to Solar. To Jaesang. Jaesang looked at it as if it were a contract. Then he took it, and held it in both hands, not drinking it, and Haechan sat down on the stairs between the two of them, on the step in the middle, with his back against the wall, and drank his, and nobody said anything else at all for an hour.", sfx: 'door-close' },
       { place: 'Iwatodai Dorm · Laundry Room', time: 'Late Night', bg: 'iwatodaidorm-laundryroom-night', music: 'night', soft: true },
       { n: "At two, in the laundry room, he finally let himself react. He slid down the front of the dryer until he was sitting on the floor and put both hands over his face." },
       { s: 'haechan', f: 'flustered', t: "Your *dad*. Your Syracuse dad. Asked my *intentions*. On a *landing*. With your other dad *listening*. I'm going to throw up. I'm going to be sick in the drain.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
@@ -1754,12 +1754,12 @@
       ] },
       { ifRomance: 'haechan', then: [
         { n: "They didn't sing much of the second hour. The beach went round behind them with nobody's words on it and the scoring screen sat at zero and somewhere in the middle of it she ended up across his lap on the sticky vinyl with his hand at the back of her neck under her hair and the other flat on the small of her back under her sweater, and his mouth on hers slow and then not slow, and the microphone in the basket picked up something, his laugh probably, and played it out of the speakers with reverb, and both of them froze and then lost it completely." },
-        { n: "At the end of the hour the boy with the fries knocked on the door, twice. Neither of them flinched. He knocked a third time, after a pause, politely, and then they flinched, and then she had to hide her face in Haechan's shoulder while he paid, because she couldn't stop laughing." }
+        { n: "At the end of the hour the boy with the fries knocked on the door, twice. Neither of them flinched. He knocked a third time, after a pause, politely, and then they flinched, and then she had to hide her face in Haechan's shoulder while he paid, because she couldn't stop laughing.", sfx: 'knock-2' }
       ], else: [
         { n: "They sang through the whole second hour. Everything stupid in the book. He made her do the trot. She made him do a girl group song with the dance. The scoring machine gave him a ninety-eight for the dance one and he was furious about it for a week." }
       ] },
       { place: 'Iwatodai · Strip', time: 'Night', bg: 'iwatodai-strip-night', music: 'night', soft: true },
-      { n: "They walked home along the strip in the cold. He had her hand in his jacket pocket with his, the way he'd had it on the bridge in another winter, and he was humming. Not the loop. Not the lullaby. The trot. The terrible trot, all the way up the hill to the dorm, with the sob on the long note, until she was laughing too hard to walk." }
+      { n: "They walked home along the strip in the cold. He had her hand in his jacket pocket with his, the way he'd had it on the bridge in another winter, and he was humming. Not the loop. Not the lullaby. The trot. The terrible trot, all the way up the hill to the dorm, with the sob on the long note, until she was laughing too hard to walk.", sfx: 'steps-concrete' }
     ] },
 
     { after: '2/20', title: '13: gray strands', place: 'Iwatodai Dorm · Roof', time: 'Night', music: 'tender', scene: [ // Dec 13 2026 (Kat's answers) (American spelling)
@@ -1813,7 +1813,7 @@
         { ifFlag: 'xmas-haechan', then: [
           { n: "The lock on his door still didn't work. He'd been going to fix it since Christmas. He jammed the same chair under the handle and she laughed at him for it and he said it was a load-bearing chair now, it was structural, it had a job." }
         ], else: [
-          { n: "He shut the door behind them and turned the key, and it stuck, and he swore at it softly in two languages and it turned." }
+          { n: "He shut the door behind them and turned the key, and it stuck, and he swore at it softly in two languages and it turned.", sfx: ['door-close', 'latch'] }
         ] },
         { n: "It was slower than it had ever been. Not careful. Slow. As if there were a count he was keeping and he wanted it to last; his mouth on her shoulder, her collarbone, the inside of her elbow, as if he were learning the map of somewhere he was going to have to find again in the dark. She said his name and he said *I know, I know, I'm here*, and he was, all of him, both of him, and she held on to his back with her palms flat and her fingers open, not closing, and felt him notice, and felt him shake." },
         { n: "In the morning she woke first, for once, and watched him sleep: on his front, one arm off the side of the bed, the left hand hanging open over the floor, the line on it catching the gray light from the window. She didn't wake him. She lay there and looked at it until she knew it by heart." }

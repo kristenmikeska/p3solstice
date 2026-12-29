@@ -274,7 +274,7 @@
       { n: "At a quarter to five the sky over the bay was the color of the inside of a shell, gray going pink at the bottom, and the streetlamps were still on, burning for nobody, and the air was the only cool it would be all day, wet and soft, smelling of cut grass and the sea. The cicadas hadn't started. Somewhere a crow was saying one thing over and over." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Jaemin was already at the gate. He was in a Syracuse sweatshirt with the hood up and sweatpants and slides with socks, holding two cans of coffee from the machine, one of them out toward her before she'd reached him. His eyes were puffy. His hair was flat on one side. He looked, for once, like nobody had ever told him which angle the camera wanted." },
       { s: 'jaemin', f: 'neutral', t: "Four alarms. I needed all four. The third one I argued with. I won." },
-      { n: "At four fifty-eight the guesthouse door opened and Sunoo came out, in a cardigan over his pajama shirt and, over that, a café apron, dark green, worn soft, with a name stitched small on the pocket in Korean that wasn't his own, and his hair brushed, and his face, when he saw them at the gate, doing something so bright and so surprised it was like a light being switched on in a room." },
+      { n: "At four fifty-eight the guesthouse door opened and Sunoo came out, in a cardigan over his pajama shirt and, over that, a café apron, dark green, worn soft, with a name stitched small on the pocket in Korean that wasn't his own, and his hair brushed, and his face, when he saw them at the gate, doing something so bright and so surprised it was like a light being switched on in a room.", sfx: 'door-open' },
       { s: 'sunoo', f: 'happy', t: "You're up! You're both up! Jaemin, you're *up*. It's five! Are you coming? Are you coming down? She'll be so happy, she loves company, she says the kitchen's too big for one—" },
       { ifFlag: 'eqx-js-house', then: [
         { n: "He stopped. Not all the way. He looked from Jaemin to Solar and back, at the two cans of coffee, at the hour, at their faces, and the light in his face stayed on, but something behind it went careful." },
@@ -326,7 +326,7 @@
         { s: 'sunoo', f: 'happy', t: "First customer. You're my first customer here. That's a big deal. In my grandmother's café the first customer gets their name on the wall." },
         { s: 'jaemin', f: 'neutral', t: "Put it on the wall. Put it in big letters. I've never been anybody's customer. I've always been the one behind the bar." }
       ], else: [
-        { n: "In the guesthouse kitchen Jaemin put the box on the counter, unopened, and sat in front of it, and Sunoo came down at seven with wet hair and saw it there and said *you didn't eat them? they're so good*, and Jaemin said *saving them*, in the pitch voice, and Sunoo believed him, because Sunoo believed everybody, and made eggs, and they were terrible, and Jaemin ate all of them." }
+        { n: "In the guesthouse kitchen Jaemin put the box on the counter, unopened, and sat in front of it, and Sunoo came down at seven with wet hair and saw it there and said *you didn't eat them? they're so good*, and Jaemin said *saving them*, in the pitch voice, and Sunoo believed him, because Sunoo believed everybody, and made eggs, and they were terrible, and Jaemin ate all of them.", sfx: 'thud' }
       ] },
       { n: "Outside the window the sun had come up over the bay all at once, the way it did in August, and the cicadas had started, and the day was already hot. Solar sat at the end of the counter with her coffee going cold and watched the two of them, a boy behind a counter and a boy in front of it, each of them, for once, the other one." }
     ] },
@@ -629,7 +629,7 @@
       { ifEvent: 'eqx-1122', then: [
         { s: 'sunoo', f: 'neutral', t: "Yesterday she said she'd heard the mothers were home. She said, *isn't it wonderful*. She said Mrs. Kim would want my eggs. She said it like she knew which eggs. I had to sit down on the floor." }
       ] },
-      { n: "At five o'clock exactly, by the clock over the door, somebody knocked on the back door." },
+      { n: "At five o'clock exactly, by the clock over the door, somebody knocked on the back door.", sfx: 'knock' },
       { n: "Twice. Politely. Two soft knocks with a gloved hand, the sound wool makes on wood; and then nothing." },
       { n: "The back door had a pane of frosted glass in it, and the light from the counter lamp fell on it from inside, and outside it was black, the yard and the bins and the alley; and against the black, close to the glass, a shape. Small. Round-shouldered. Holding something against its chest with both arms. Standing exactly where the light from the pane would fall on it, so they'd see it was there." },
       { s: 'mrsoka', f: 'happy', t: "*Sunoo-kun? It's only me. I saw your light. Oh, it's so cold this morning, child. I've brought something for your café. Won't you let me in? Just for one cup. Just to warm my hands. I'd so love to be a customer.*" },
@@ -999,7 +999,7 @@
       ], else: [
         { n: "There was a card on the door. A little printed reservation card, the kind Mandragora clipped to its doors on Saturday nights, and on it, in Sunoo's round letters, *S — open.* Exactly as he'd written it under the table in December. Except that somebody had crossed out *open*, in the heavy pressed hand, one hard line, and written above it: *stay.*" },
         { s: 'sunoo', f: 'neutral', t: "...It did it again. It keeps doing it. It keeps finishing mine." },
-        { n: "And the door opened. On its own, inward, slowly. Warm air came out. The smell of chicken and melon soda and hot dust. And the two boys on the couch, still singing, turned their eyes, only their eyes, to the doorway, and looked at the real ones standing in it, and went on holding the note." }
+        { n: "And the door opened. On its own, inward, slowly. Warm air came out. The smell of chicken and melon soda and hot dust. And the two boys on the couch, still singing, turned their eyes, only their eyes, to the doorway, and looked at the real ones standing in it, and went on holding the note.", sfx: 'door-open' }
       ] } ] },
       { n: "Sunoo had stepped forward. Solar didn't see him decide to. He was just a step nearer the door than he had been, with his hand half up, the way you'd reach for a warm cup." },
       { n: "It was so warm in there. That was the thing. Out here on the mud it was the red hour, the steaming flats and the tide standing up in walls and the shapes in the water all turned to watch; and in there it was July, and the disco ball turned, and everybody was happy, and nobody went anywhere ever again." },

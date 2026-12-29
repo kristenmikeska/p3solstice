@@ -269,7 +269,7 @@
     // BG: oka-stairs-night — a steep, narrow wooden staircase in an old Japanese house at night, lit from a single lamp in the hall below, a landing with a small high window, a man sitting halfway up with his back to the hall.
     { n: "Haechan texted her at eleven. *come to the boarding house. bring a sweater. it's not a question but you can say no.*" },
     { n: "She brought two." },
-    { n: "The boarding house stairs were steep and narrow and old, the kind of stairs you went up with one hand on the wall, and they creaked; every one of them creaked, but the seventh from the bottom creaked louder than the others, a long low note like a cello, and Taejoon was sitting on it." },
+    { n: "The boarding house stairs were steep and narrow and old, the kind of stairs you went up with one hand on the wall, and they creaked; every one of them creaked, but the seventh from the bottom creaked louder than the others, a long low note like a cello, and Taejoon was sitting on it.", sfx: 'creak' },
     { n: "He'd been sitting on it every night since the bridge. Jaehyun had told Haechan; Haechan had told her. From about eleven until the hour came. With his back to the hall and his face to the landing and his forearms on his knees, the way he sat at the bottom of the stairs in a house on a hill above a harbor in another life, waiting for a door, saying nothing very loudly." },
     { n: "Haechan was sitting on the stair below him. The sixth. With his shoulder against Taejoon's knee." },
     { n: "Neither of them looked round when she came up. Haechan only reached back without looking and took the second sweater out of her hand and put it over Taejoon's shoulders, and Taejoon let him, and didn't say anything." },
@@ -390,7 +390,7 @@
         { n: "It came out of her before she knew it was in her mouth. *Please.* She heard her own voice crack on it like a girl's." },
         { n: "Jaesang stopped with his hand on his shoelace. Mr. Kim looked up from the floor. Taejoon's back went very still." },
         { n: "For one long moment, she thought it had worked. She felt it work. Felt the three of them, at the door, lean back toward her, toward the room, the way a plant leans toward a lamp; felt the yes in them, *if she wants it, if she's asking*; and something in her chest that she didn't have a name for went warm and full and terribly satisfied, like a stomach after a meal." },
-        { n: "Then Taejoon stood up, and opened the door, and the night came in." },
+        { n: "Then Taejoon stood up, and opened the door, and the night came in.", sfx: 'door-open' },
         { s: 'taesang-strangers', f: 'neutral', t: "...You've never asked me for anything in your life, Sol-ah. Not once. That's how I know it's not you asking." },
         { n: "He went out onto the step. The other two followed him. Solar stood in the lounge with her own word still in her mouth, tasting of sugar, and Mitsuru put a hand on her shoulder, and didn't say anything, and squeezed once." }
       ] },
@@ -586,7 +586,7 @@
       { n: "*hold a pan*" },
       { n: "She looked at it for a long time. She thought about one o'clock in the morning, two days ago. Nine bowls. The pan in his right hand. The rolled omelet coming out of it perfect, gold, without a tear in it. *You held it. Yeah. Don't make it a thing.*" },
       { n: "She didn't unfold the second one. It was his. She put them both back in the coat, in the pockets where they'd been, and folded the coat, and put it in the bag, and took it upstairs, and knocked on Akihiko's door, three times, and said who it was, and when he didn't answer she put the bag down outside his door and sat down beside it in the hall with her back against the wall." },
-      { n: "She was there at noon when the door opened. He looked down at the bag, and at her. His hands were washed. The tape was gone off his knuckles; there was nothing on them at all, for the first time since April, just his hands." },
+      { n: "She was there at noon when the door opened. He looked down at the bag, and at her. His hands were washed. The tape was gone off his knuckles; there was nothing on them at all, for the first time since April, just his hands.", sfx: 'door-open' },
       { s: 'akihiko', f: 'sad', t: "...My hand didn't close. Last night. I've been waiting all night for it to close. On anything. It closes every night. It didn't close." },
       { s: 'akihiko', f: 'sad', t: "I think it was waiting to hold him. I think that's what it was for." },
       { n: "He sat down beside her in the hall, on the floor, with the bag between them, and put his face in his open hands, and she put her arm round his shoulders and held on, and neither of them said anything for an hour." },
@@ -624,7 +624,7 @@
       { n: "There was no family. There'd never been, in this year or the last. There was the dorm. All of it, in a row, in their school uniforms and borrowed black; and the guesthouse; and the girls from the boarding house, in black dresses Hyein had found somewhere; and the parents, the three fathers in a row at the back, in borrowed suits, Jaesang in the middle with his hands folded in his lap." },
       { cg: 'eqx-burnt-toast' },
       { n: "Ken lit the incense. He'd asked to. He'd stood in front of Mitsuru and asked in his politest voice and she'd said yes before he'd finished. He went up to the altar in his uniform with his back very straight and lit it and stood with his hands together and his eyes shut for a long time, much longer than anyone else, and then he did something nobody had seen him do at the last one. He reached into his pocket and took out a piece of toast. Burnt. Black all the way through. In a paper napkin. And put it on the altar in front of the photograph, beside the oranges." },
-      { n: "Junpei made a sound at the back of the hall and walked out." },
+      { n: "Junpei made a sound at the back of the hall and walked out.", sfx: 'steps-wood' },
       { n: "Akihiko didn't cry. He sat in the front row with his hands open on his knees, palms up, the tape gone, and looked at the photograph the whole way through, the sutra, the incense, the bowing, and when it was over and everyone stood he went on sitting, and the hall emptied round him, and he sat." },
       { n: "Solar sat beside him. Haechan stood in the doorway, keeping it, the way he kept doors now." },
       { s: 'akihiko', f: 'sad', t: "...He knew. I think he knew. On Friday night, at the stove. *I'm in the back.* He knew where the back was going to be." },
@@ -766,7 +766,7 @@
     { n: "Haechan looked away. Out of the window over the sink. Akihiko looked at the floor. Minji turned her camera off and put the lens cap on, and held it against her chest." }, // Dec 12 2026 (review)
     { choose: [
       { t: "(Open the back door. Go out onto the porch.)", tally: { 'doors.R': 1 }, flag: 'eqx-home-R3', then: [
-        { n: "She went across the kitchen and opened the door and the cold came in round her like water, real cold, Syracuse cold, the kind that made the inside of your nose hurt, and she stepped out onto the porch in her school shoes into the snow." },
+        { n: "She went across the kitchen and opened the door and the cold came in round her like water, real cold, Syracuse cold, the kind that made the inside of your nose hurt, and she stepped out onto the porch in her school shoes into the snow.", sfx: 'door-open' },
         { n: "It was snowing on her. Real snow. On her hair, on her face. The porch light buzzed. Down the street, very faint, somebody's car alarm. Somebody laughing a long way off. A bus." },
         { n: "She stood on the porch with her hand on the rail and the snow coming down, for three breaths, four; and on the fifth she was standing at the foot of the stage-light hall in the Well on the black ice with her hand on nothing, and her hair was wet, and there was snow on her shoulders, melting." },
         { n: "Behind her the three of them were standing exactly where they'd stood. In the snow. On the ice. Haechan looked at her shoulders, at the snow on them. He didn't say anything. He brushed it off, carefully, with the back of his hand, the left shoulder, then the right, the way you'd brush snow off somebody you'd waited for at a bus stop." }
@@ -900,7 +900,7 @@
     { n: "Solar's hands were cold on her knees. Outside the window, in the courtyard, the plank lid on the well sat crooked under its sign. *Maintenance. Do not lean.*" },
     { s: 'solar', f: 'serious', t: "Why are you telling me this?" },
     { s: 'edogawa', f: 'neutral', t: "Because you're the only one in this school who's listening, Solar-kun. I can tell. Everyone else hears it like a bedtime story. You hear it like a set of instructions." },
-    { n: "He shut the book. He patted it. And the silly man came back into his face, all at once, like a coat put back on." },
+    { n: "He shut the book. He patted it. And the silly man came back into his face, all at once, like a coat put back on.", sfx: 'book-close' },
     { s: 'edogawa', f: 'neutral', t: "Ehehe. And now I've frightened a student. The principal will have words. Never mind. I've found someone who knows the old version. The very oldest. A lady down by the river, very kind, keeps a boarding house, has a persimmon tree. She says there's a part nobody tells. A part about the tree. The children in the tree." },
     { s: 'edogawa', f: 'neutral', t: "She's asked me to tea. To hear it. Isn't that marvelous? Tuesdays. She says I can come every Tuesday until I've heard all of it. She says it's a long part. She says I'll want to stay." },
     { n: "Solar's whole body went cold. From the scalp down. The way it went cold at the top of the Well." },
@@ -947,15 +947,15 @@
     { s: 'jihoon', f: 'happy', t: "...Man. You're watching. You're standing right there watching me. Both of you." },
     { n: "He laughed. It came out of him surprised. He looked up at the empty bleachers, all those rows, all those lights, and then back at the doorway, at the two people standing in it, watching him with their faces doing nothing." },
     { s: 'jihoon', f: 'neutral', t: "Two's enough. Turns out. I don't need a whole gym. Two's a lot." },
-    { n: "He walked back across the floor to the doorway and stood in it beside Jungwon, shoulder to shoulder, and turned round and looked at the chair at center court, alone, under the lights; and the static went quiet, sulky, the way a room goes quiet when someone's lost an argument." },
-    { n: "And the doors on the far side of the gym opened." },
+    { n: "He walked back across the floor to the doorway and stood in it beside Jungwon, shoulder to shoulder, and turned round and looked at the chair at center court, alone, under the lights; and the static went quiet, sulky, the way a room goes quiet when someone's lost an argument.", sfx: 'steps-wood' },
+    { n: "And the doors on the far side of the gym opened.", sfx: 'door-open' },
     { n: "The fire doors, at the end of the court, under the dark scoreboard. Pushed open from outside onto the night. Snow. A parking lot in the snow with the lamps on. And in the parking lot, close to the doors, a car. A silver one, a family car, with its engine running, its headlights on, the exhaust smoking white in the cold, and its passenger door open." },
     { n: "Solar knew the car. She'd ridden in it her whole life, in another life, in the back seat and then the front, with her mother at the wheel saying *seatbelt* before the engine was even on." },
     { flag: 'eqx-door-H3' },
     { n: "Jihoon looked at the floor. Jungwon looked at the bleachers. Yunjin looked at Solar, once, and then away, at the flags in the rafters." },
     { choose: [
       { t: "(Go across the court. Get into the car.)", tally: { 'doors.H': 1 }, flag: 'eqx-home-H3', then: [
-        { n: "She walked across the court. Past the chair. Out through the fire doors into the cold, real cold, snow on her face, and across the lot to the car, and got into the driver's seat." },
+        { n: "She walked across the court. Past the chair. Out through the fire doors into the cold, real cold, snow on her face, and across the lot to the car, and got into the driver's seat.", sfx: 'steps-wood' },
         { n: "The seat was all the way back." },
         { n: "That was the thing she'd remember. Her feet didn't reach the pedals. The seat was pushed all the way back as far as it would go, the way her mother always pushed it the second she got in, every time, after Solar or her father had driven it, *what have you done to my seat*. Her mother's seat. Her mother had been in it. Her mother's handbag was on the passenger seat, open, the wallet showing, the phone face down, as if she'd only just put it down to drive out somewhere fast, to look for somebody." },
         { n: "The heater was on. The radio was on, low. A Korean station, a man reading the traffic, the way it was always on in that car. Solar put her hands on the wheel. It was warm where somebody's hands had been." },
@@ -967,7 +967,7 @@
       ] },
       { t: "(Watch the car. Just watch it.)", flag: 'eqx-watch-H3', then: [
         { n: "She watched it. The exhaust in the lamplight. The open passenger door. The handbag on the seat. She let it all sit in her, and didn't go, and didn't turn away." },
-        { n: "Right at the end, before it went, somebody reached across from the driver's side, in the car, in the dark, and pulled the passenger door shut. Just an arm. A sleeve. Quick and annoyed. The way you shut a door somebody's left open in the cold." }
+        { n: "Right at the end, before it went, somebody reached across from the driver's side, in the car, in the dark, and pulled the passenger door shut. Just an arm. A sleeve. Quick and annoyed. The way you shut a door somebody's left open in the cold.", sfx: 'door-close' }
       ] }
     ] },
     { n: "On the way back along the hall, in the static, Jihoon walked a step behind her and Jungwon a step to her side, the way they always did, and after a while Jihoon reached forward without saying anything and touched the top of her head, once, passing, like a doorframe in a house you used to live in." }
@@ -1012,7 +1012,7 @@
       { n: "Hyein knelt down. On the glass. Over the door. Her hand went out to the latch the way it had gone out to the latch on the dorm's front door on the twenty-eighth of April, slowly, as if somebody else were moving it. Her fingers went through the surface of the black glass like it was water, because it was water, and closed on the brass." },
       { n: "*That's it*, said her mother, under her. *That's my girl. That's my good girl. It's only me.*" },
       { n: "She turned it. All the way. Nobody tackled her. Hanni was ten meters away and screaming her name and slipping on the glass." },
-      { n: "The door opened downward, into the dark under the water. And something came up out of it and took Hyein by the wrist." },
+      { n: "The door opened downward, into the dark under the water. And something came up out of it and took Hyein by the wrist.", sfx: 'door-open' },
       { n: "It wasn't a hand. Solar saw that much. White. Long. A sleeve with nothing in it, wet, and at the end of it something that closed on Hyein's wrist the way a trap closes. And Hyein went in. All at once. Headfirst, down through the open door into the black, with her other hand flung up, and the glass closed over the place where she'd been like a mouth closing, smooth, still, and under it Solar could see her, going down, her hair streaming up, her eyes open, her mouth open, the white thing on her wrist pulling her down and down into the dark under the tree." },
       { n: "Aigis didn't ask." },
       { n: "She'd said she'd like to be asked first. She didn't wait to be. She was already moving when the door opened; she went past Solar on the glass, and dove, straight down through the closing surface after Hyein, without breaking stride, her arms at her sides, as if she were stepping off a curb. She didn't need to breathe. It was the one thing she'd always been sure she was for." },
@@ -1261,7 +1261,7 @@
     { n: "She turned her gloved hand over and pushed the cuff of her sleeve back an inch. On the inside of her wrist, in red ballpoint, faded, rewritten over and over until the skin was stained: *it's just closed.*" },
     { n: "Then she pulled the cuff down, and was Elizabeth again, almost; and smiled, almost." },
     { s: 'elizabeth', f: 'happy', t: "Oh, and I went to supper. At her house, down by the river. Did I tell you about it properly? I've been meaning to, it was the most extraordinary evening. The lady who keeps the boarding house. She'd heard about me, she said. She'd heard I'd never been asked out to supper in my life." },
-    { n: "Solar's cup rattled in its saucer." },
+    { n: "Solar's cup rattled in its saucer.", sfx: 'plate' },
     { s: 'elizabeth', f: 'happy', t: "It was wonderful. Fourteen dishes. She remembered how I take my tea before I'd told her. And at the end of it she held my hand at the door, and asked me if I wouldn't like to stay. Just one more day. Just to see what it was like, to be somewhere, and stay." },
     { s: 'elizabeth', f: 'happy', t: "And I said: I'm not allowed. Isn't that a shame?" },
     { s: 'elizabeth', f: 'neutral', t: "And she looked at me for the longest time. And she let go of my hand. She was so disappointed. I've never seen anyone so disappointed. It was almost flattering." },
@@ -1310,7 +1310,7 @@
     { n: "She looked past him. Into the lounge. Up at the lit window of the kitchen, where Miseon was sitting at the table with her tea." },
     { s: 'mrsoka', f: 'happy', t: "Miseon-ssi. When you're well. You'll come back to me, won't you. I miss you in my kitchen. I miss the way you fold the dumplings. Nobody folds them like you. You'll come back and stay." },
     { n: "At the kitchen table, behind the window, Miseon didn't turn her head. She didn't look out. She put her cup down, very gently, on the table. She turned her ring once. And kept turning it. Round. Round. Round. Without stopping." },
-    { n: "Taejoon shut the door. Not hard. Exactly as hard as a door is shut on a cold night to keep the heat in." },
+    { n: "Taejoon shut the door. Not hard. Exactly as hard as a door is shut on a cold night to keep the heat in.", sfx: 'door-close' },
     { n: "Then he stood in the hall with the pot in his arms and looked at it. And walked through the lounge with it, past all of them, past Solji on the edge of the couch and Mrs. Kim in her armchair, into the kitchen, past his wife at the table, to the back door, and out of it, into the yard, to the bins, and poured it out. All of it. Into the bin. The soup steaming in the cold. And stood the empty pot upside down on the back step, and came back in, and washed his hands, for a long time, at the sink." },
     { n: "Nobody said anything about it. Miseon's ring stopped turning." },
     { s: 'kim-mom', f: 'neutral', t: "...Good. I didn't like the smell of it. Too sweet. Who puts sugar in soup." },
@@ -1337,7 +1337,7 @@
     { n: "She looked up." },
     { place: 'The Oka Boarding House · Garden', time: 'Dawn', bg: 'eqx-oka-garden-dawn', music: 'eerie' },
     { n: "Solar got there at six-twenty. Chaewon had phoned the dorm. Not Mitsuru, not Hanni. Solar. Her voice on the phone perfectly calm and perfectly flat, the voice she used to count at the door of a club, *Solar, can you come. Can you come to the garden. Come by yourself first. Please.*" },
-    { n: "She came with Yunjin, because Yunjin was on the rota with her and wouldn't be left, and they ran the river street in the dark with the frost cracking under their shoes and the persimmon tree over the wall coming up gray out of the gray dawn as they ran toward it, bare now, every leaf gone, a few last fruit on it shriveled to the size of fists, black." },
+    { n: "She came with Yunjin, because Yunjin was on the rota with her and wouldn't be left, and they ran the river street in the dark with the frost cracking under their shoes and the persimmon tree over the wall coming up gray out of the gray dawn as they ran toward it, bare now, every leaf gone, a few last fruit on it shriveled to the size of fists, black.", sfx: 'run-concrete' },
     { n: "And hanging from the lowest bough, upside down, by his ankles, Mr. Edogawa." },
     { n: "Somebody had tied him there. With a rope round his ankles, knotted, and the rope looped over the bough twice; tied the way you'd hang something to dry, a fish, a sheaf, a skin, so that he hung straight down from the branch with his arms hanging down past his head and his fingertips a hand's width off the frost. His lab coat had fallen down round his shoulders, inside out. His tie hung down over his face." },
     { n: "He was empty." },
@@ -1550,7 +1550,7 @@
     { n: "It wasn't red. It wasn't the red." },
     { n: "*Solar, child*, said a voice through the door. Warm. Small. Kind. *It's only me. I brought the cake you forgot to order. For your party. I knew you'd forget. You always forget something. Let me in, it's so cold.*" },
     { n: "She put the blankets down on the step. She didn't decide to. Her body did it. Her hand went to the latch the way Hyein's hand had gone to it on the twenty-eighth of April, the way it had gone to the latch under the water; and she watched it go, and she thought, very clearly, *it's not the hour. It's daytime. It's only a woman with a cake. It's safe. You've been safe all year in the daytime. It only ever comes at night.*" },
-    { n: "She opened the door." },
+    { n: "She opened the door.", sfx: 'door-open' },
     { n: "Mrs. Oka was on the step." },
     { n: "On the step. Not at the bottom of the steps; on the top one, the one she'd never come up, not once all year. Small, in her gray kimono and her shawl, with the red moon huge in the sky over her shoulder. There was no cake. Her hands were folded in front of her at her waist, the way a woman folds her hands at a funeral, or at a door, waiting to be asked in." },
     { n: "She wasn't wearing her gloves." },
@@ -1584,7 +1584,7 @@
     { place: 'The Oka Boarding House · Garden', time: 'The Red Hour', bg: 'eqx-oka-garden-red', music: 'tension' },
     // BG: oka-garden-red — the walled garden of an old Japanese house in red eclipse light, a bare persimmon tree, a heavy stone well cap thrown aside and cracked in two on the frozen grass, the dark mouth of the well open.
     { n: "Yukari stayed on the front step while they ran. They left her there with Ken, kneeling in the snow, running her hands over the dog twice, three times, nose to tail, because none of them could quite believe it: not a scratch. Not anywhere. Ken had his face in Koromaru's ruff and was saying his name over and over, and Koromaru twisted round in his arms to keep his eyes on the dark at the bottom of the hill where she'd gone, and growled, low, all the way down in his chest, and didn't stop." },
-    { n: "The rest of them ran." },
+    { n: "The rest of them ran.", sfx: 'run-grass' },
     { n: "Down the hill. Along the river street. The red came over the town as they ran, early, at five-thirty in the evening, the moon pulling it down over everything like a cloth: the streetlights going red, the windows going red, people on the pavement stopping mid-step and going to coffins, standing, upright, in their coats, with their shopping bags, every coffin in the street turned the same way. Toward the river. Toward the boarding house. Akihiko started the stopwatch at five-thirty-one without slowing down." },
     { n: "The gate was open. The house was dark. The front door stood wide. Through it, in the hall, the genkan, the step, and on the step, three pairs of shoes that weren't there anymore; three clean shapes in the dust where they'd stood since September. Somebody had taken them. The rice-cake tin was on the kitchen counter, open." },
     { n: "In the garden, the well was open." },

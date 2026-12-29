@@ -460,7 +460,7 @@
       { s: 'sakura', f: 'neutral', t: "...I was a player. Did you know that? For eleven days. When I was fifteen. A little team, in somebody's bedroom, with a fan going." },
       { s: 'sakura', f: 'neutral', t: "They put me on the mic because I talked too much on comms. I called every fight while we were in it. *He's low, she's rotating, he's going to jump.* They said, Sakura, you're not playing the game, you're watching it. Go and watch it somewhere you can be useful." },
       { s: 'sakura', f: 'neutral', t: "So I did. I never sat on this side again. Not once. In any of them." },
-      { n: "She put a coin in. The cabinet sang. She looked at Solar over her shoulder, very level." },
+      { n: "She put a coin in. The cabinet sang. She looked at Solar over her shoulder, very level.", sfx: 'coins' },
       { s: 'sakura', f: 'serious', t: "You call it." },
       { s: 'solar', f: 'surprised', t: "Me?" },
       { s: 'sakura', f: 'serious', t: "You've watched me do it for four months. You know how. If I can't say it, I'll sit here and listen to somebody else say it, and maybe it'll come back in through my ears. That's the theory. I don't have a better one." },
@@ -821,7 +821,7 @@
       { s: 'fuuka', f: 'neutral', t: "It's off the left, Solar-chan. There's a staircase that goes up instead of down. I know. I know it shouldn't. Please hold the rail." },
       { n: "There was a rail. Metal, cold, the kind you got in every arena in the world, painted a color that had been blue once. The steps went up under their feet, concrete, with yellow paint on the edge of each one, and at the top there was a door with a little window in it at head height, and a laminated sign on the door that said BROADCAST — CREW ONLY, in English and Korean and Japanese, all three, the same font." },
       { s: 'sakura', f: 'neutral', t: "...They spelled it right in all three. That's the creepiest thing so far. Nobody spells it right in all three." },
-      { n: "Sakura opened the door." },
+      { n: "Sakura opened the door.", sfx: 'door-open' },
       { place: 'The Well · The Booth', time: 'The Red Hour', bg: 'eqx-well-broadcast-booth', music: 'eerie', soft: true },
       // BG: eqx-well-broadcast-booth — a cramped esports casting booth high over a huge dark arena, drained to deep red, two chairs and a desk with monitors and a single microphone on a stand turned outward, and through the long glass window rows and rows of arena seats that are all open coffins, empty, under dead stage lights.
       { n: "The booth was exactly a booth. Two chairs. A desk with two monitors and a talkback button and a coffee ring. Headphones hung on a hook. Through the long window, below them, the arena went down and down into the red, tier on tier, every seat a coffin standing on its end with its lid open, thousands of them, the same dark wood, the same brass handles, a full house, and nobody in any of them." },

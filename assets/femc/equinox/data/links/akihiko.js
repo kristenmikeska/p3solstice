@@ -178,7 +178,7 @@
           { s: 'akihiko', f: 'sad', t: "I know. I know I can. That was never the problem." }
         ] }
       ] },
-      { n: "They walked back down the pier in the dark with the lamps going over them one at a time. At the gate he stopped, the way he always stopped at a gate, and turned round, and she knew exactly what he was going to say before he said it, because he'd said it at the bottom of the river steps every evening for a year, with the small rise at the end that left a door open." },
+      { n: "They walked back down the pier in the dark with the lamps going over them one at a time. At the gate he stopped, the way he always stopped at a gate, and turned round, and she knew exactly what he was going to say before he said it, because he'd said it at the bottom of the river steps every evening for a year, with the small rise at the end that left a door open.", sfx: 'steps-concrete' },
       { s: 'akihiko', f: 'neutral', t: "Five tom—" },
       { n: "He stopped. In the middle of the word. She watched him take it back, physically, like a punch he'd thrown and caught with his other hand." },
       { s: 'akihiko', f: 'serious', t: "...No. Not like that. Your call. It's your call. I'm not going to be one more person deciding where you're supposed to be." },
@@ -209,7 +209,7 @@
     ] },
     { after: '4/21', title: '2: split times', place: 'Port Island · Pier', time: 'After School', music: 'tender', scene: [
       { bg: 'port-island-pier' },
-      { n: "He was already running when she got there, which she'd known he would be, and he saw her at the gate from the far end of the pier, three hundred meters off, and didn't stop or wave or do anything at all except change, very slightly, the line he was running on, so that he'd finish at the gate instead of the bollard. She watched him come. She'd forgotten what it was like to watch him come toward her at a run. Last year she'd watched it so often it had stopped being anything, and now it was something again, all of it, the arms and the breathing and the gray shirt dark down the spine." },
+      { n: "He was already running when she got there, which she'd known he would be, and he saw her at the gate from the far end of the pier, three hundred meters off, and didn't stop or wave or do anything at all except change, very slightly, the line he was running on, so that he'd finish at the gate instead of the bollard. She watched him come. She'd forgotten what it was like to watch him come toward her at a run. Last year she'd watched it so often it had stopped being anything, and now it was something again, all of it, the arms and the breathing and the gray shirt dark down the spine.", sfx: 'run-concrete' },
       { n: "He pulled up a meter from her with his hands on his hips and his chest going, and his face did the thing it did, the whole year of it at once, and then he made it stop." },
       { s: 'akihiko', f: 'happy', t: "Fifty-eight. Gate to bollard and back. That's a second off Monday." },
       { s: 'akihiko', f: 'neutral', t: "...You came on a Wednesday. Or a Friday. Whatever this is. I didn't ask you to. I want that noted." },
@@ -228,7 +228,7 @@
           { n: "He said it with great dignity and then ruined it by grinning, wide, at the ground." }
         ] }
       ] },
-      { n: "She ran it. She hadn't run properly since the Well; she found that out at about the eightieth meter, when her lungs filed a formal complaint and her legs started discussing it among themselves. The pier went by under her, gray boards and black gaps and the sea moving underneath, and the bollard at the end came up rusted and squat and huge, and she slapped it with her whole palm and turned and saw him at the gate, small, with the stopwatch up, not looking at it, looking at her." },
+      { n: "She ran it. She hadn't run properly since the Well; she found that out at about the eightieth meter, when her lungs filed a formal complaint and her legs started discussing it among themselves. The pier went by under her, gray boards and black gaps and the sea moving underneath, and the bollard at the end came up rusted and squat and huge, and she slapped it with her whole palm and turned and saw him at the gate, small, with the stopwatch up, not looking at it, looking at her.", sfx: 'run-concrete' },
       { n: "She came in wrecked. He caught her by the elbow when she pulled up, not hard, just enough, and let go the second she had her feet." },
       { s: 'akihiko', f: 'happy', t: "One-oh-nine. That's good. That's actually good, for somebody who spent the winter at the bottom of a hole." },
       { s: 'solar', f: 'happy', t: "I spent the winter in three different countries." },
@@ -639,7 +639,7 @@
           { n: "He said it the way you'd say a grave wasn't yours to tidy, and she didn't ask again." }
         ] },
         { t: "(Walk out to the end and stand by the last bollard. Don't touch it.)", notes: 3, then: [
-          { n: "She walked out to the end. The boards ticked in the heat under her feet. She stood beside the last bollard with the saucer on it, close enough to see the hairline crack in its rim and the faint white dust caught along the crack, not salt, finer than salt, and she didn't touch it, and stood there long enough for the gulls along the rail to get used to her." },
+          { n: "She walked out to the end. The boards ticked in the heat under her feet. She stood beside the last bollard with the saucer on it, close enough to see the hairline crack in its rim and the faint white dust caught along the crack, not salt, finer than salt, and she didn't touch it, and stood there long enough for the gulls along the rail to get used to her.", sfx: 'steps-concrete' },
           { n: "When she turned round he'd walked out behind her. He stopped at the second-to-last bollard, fourteen meters back, and waited there, and didn't come any closer, and didn't call her back either. He just waited, at his distance, until she came." }
         ] },
         { t: "It's a good time, for two ninety-eight.", notes: 2, then: [
@@ -909,7 +909,7 @@
         ] },
         { flag: 'eqx-aki-roof-dawn' }
       ]),
-      { n: "At ten past six somebody came up the stairs, or along the corridor, in socks, quietly, the way you'd walk past a room with a baby in it, and stopped, and stood there a moment. She heard the soft scratch of a pen on paper. Then whoever it was went away again down the stairs without a word, and from the kitchen, a minute later, came the sound of a kettle going on, and Junpei humming, off-key, the theme from the Giants' radio broadcast." },
+      { n: "At ten past six somebody came up the stairs, or along the corridor, in socks, quietly, the way you'd walk past a room with a baby in it, and stopped, and stood there a moment. She heard the soft scratch of a pen on paper. Then whoever it was went away again down the stairs without a word, and from the kitchen, a minute later, came the sound of a kettle going on, and Junpei humming, off-key, the theme from the Giants' radio broadcast.", sfx: 'steps-carpet' },
       { n: "When Akihiko woke he looked at his hand first. Before her. Before the window. He looked at it a long time. Then he looked at her, and she watched him start to say *sorry*, and stop, and not say it." },
       { s: 'akihiko', f: 'neutral', t: "...Sixty-eight forty. I got it before I dropped off. I'm sure. I'm nearly sure." },
       { s: 'akihiko', f: 'earnest', t: "You stayed up with me. You didn't have to. I didn't ask. I want that noted." },
@@ -999,7 +999,7 @@
         ] }
       ] },
       { n: "He took off his jacket and dropped it on the bollard and went to the gate and put his toes to the line nobody else could see, and she held the stopwatch up, and he looked at her over it, once, and went." },
-      { n: "He ran past the second-to-last bollard without slowing. He ran past the clean saucer close enough to touch it, and didn't, and his stride didn't change, and she watched the gulls go up off the rail ahead of him in a long white sheet and come down again behind him like a wave closing. At the end he slapped the last bollard with the flat of his hand, a hand's width from the gray rim, so hard she heard it from the gate, and turned, and came back on the other side of the pier, the far rail, as if on the way home he'd rather not pass them twice." },
+      { n: "He ran past the second-to-last bollard without slowing. He ran past the clean saucer close enough to touch it, and didn't, and his stride didn't change, and she watched the gulls go up off the rail ahead of him in a long white sheet and come down again behind him like a wave closing. At the end he slapped the last bollard with the flat of his hand, a hand's width from the gray rim, so hard she heard it from the gate, and turned, and came back on the other side of the pier, the far rail, as if on the way home he'd rather not pass them twice.", sfx: 'run-concrete' },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "He came in slow. Slower than April. He pulled up in front of her and bent over with his hands on his knees and didn't ask for the number, so she read it to him." },
         { s: 'solar', f: 'neutral', t: "One-oh-two." },
@@ -1099,7 +1099,7 @@
           { s: 'akihiko', f: 'neutral', t: "I'm going to make him do it again properly. When three doctors and Mitsuru say so. I've got it in the book. He knows. He says *bring a mouthguard, you'll need it for crying*." }
         ] }
       ]),
-      { n: "Then someone knocked on the back door." },
+      { n: "Then someone knocked on the back door.", sfx: 'knock' },
       { n: "There was a back door. She hadn't noticed it; it was at the far end past the bags, a steel fire door painted the same tired green as the walls, with a push bar and a bolt, and it gave onto the alley behind the station where the bins were. Someone knocked on it. Two knocks. Then a pause, the length of a breath. Then two more. Polite. Unhurried. The way you knock on a door you know somebody is behind." },
       { n: "It was a quarter to eight in the evening. The city outside was the ordinary color of a city. On the monorail over their heads people were going home with shopping bags, reading their phones. It wasn't the red. It was nowhere near the red." },
       { cg: null },
@@ -1285,16 +1285,16 @@
       { ifRoute: 'romance', then: [
         { n: "They didn't stay on the roof long. It was cold, and then it wasn't, and then it was much too cold to be out there doing what they were doing, and she had her hands inside his jacket at the back and he had his coat round both of them and the coffee was ice on the parapet, and somewhere in it he said *my room's nearer* against her mouth like a man reading out a split, and she laughed, and they went down the stairs very quietly past every door in the house." },
         { n: "He didn't count. She knew; she listened for it. In his room in the dark with the wall of tape gone gray in the streetlight, every strip, every number, and his breath at her ear and her fingers in his hair and his hand open on the small of her back, flat, warm, staying exactly where it was as if it had been asked to and had decided to do it anyway, he didn't count anything at all." },
-        { n: "At seven in the morning there was a knock on his door. One knock. Firm. Paternal." },
+        { n: "At seven in the morning there was a knock on his door. One knock. Firm. Paternal.", sfx: 'knock' },
         { s: 'jaesang-runners', f: 'neutral', t: "Akihiko. A word. When you're decent. I'll be on the pier." },
-        { n: "Footsteps going away down the hall, measured, correct, joyless. Akihiko lay on his back with his eyes wide open and her head on his chest and his heart going like the pier three times." },
+        { n: "Footsteps going away down the hall, measured, correct, joyless. Akihiko lay on his back with his eyes wide open and her head on his chest and his heart going like the pier three times.", sfx: 'steps-wood' },
         { s: 'akihiko', f: 'flustered', t: "...What do I say. What do I say to him. I can't say fifty-five again, he'll have me deported.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
         { s: 'solar', f: 'happy', t: "Tell him your intentions." },
         { s: 'akihiko', f: 'flustered', t: "My intentions are to be on that pier in nine minutes so he doesn't come back. That's as far as they go." },
         { n: "He went. She watched him from the window, in the gray, run down the hill toward the monorail in his training jacket with his shoes untied; and at breakfast, on the coffee table, the betting book was lying open where Junpei had left it, and under WHO GETS CAUGHT FIRST, in Junpei's capitals, freshly inked, was a new line: *SANADA, BY LEE (SR.). PAID OUT.*" }
       ], else: [
         { cg: null },
-        { n: "The roof door banged. Junpei came out onto the roof in a jacket over his pajamas with three cans of cocoa in his arms and the betting book under one elbow, and stopped, and looked at the two of them at the parapet, and at Akihiko's right hand, which had closed on the cold rail beside him while he talked and hadn't been asked to." },
+        { n: "The roof door banged. Junpei came out onto the roof in a jacket over his pajamas with three cans of cocoa in his arms and the betting book under one elbow, and stopped, and looked at the two of them at the parapet, and at Akihiko's right hand, which had closed on the cold rail beside him while he talked and hadn't been asked to.", sfx: 'door-close' },
         { s: 'junpei', f: 'happy', t: "Senpai. Your hand's on the rail again." },
         { s: 'akihiko', f: 'neutral', t: "I know." },
         { n: "Junpei put the cocoa down and did it. Little finger first. Talking. Three seconds. Akihiko let him, and looked at the city, and when his hand came free he didn't put it in his pocket. He held it out, open, to Junpei, the way you'd hold out your hand to shake on something." },
@@ -1464,7 +1464,7 @@
       { s: 'akihiko', f: 'neutral', t: "You set it today. The pace. I'll run behind you." },
       { s: 'solar', f: 'flustered', t: "I'm not fast enough for you." },
       { s: 'akihiko', f: 'neutral', t: "I know. That's the point. I've been running in front of everyone my whole life. I want to know what it's like to go at somebody else's speed and not mind." },
-      { n: "So she ran. Not fast. Her pace, her breath, her feet on the ringing boards, and behind her, close, just off her shoulder, the sound of him not passing her. She could feel how much he wanted to. It came off him like heat. Every stride he could have taken two and didn't, and every stride he didn't, she felt him decide again." },
+      { n: "So she ran. Not fast. Her pace, her breath, her feet on the ringing boards, and behind her, close, just off her shoulder, the sound of him not passing her. She could feel how much he wanted to. It came off him like heat. Every stride he could have taken two and didn't, and every stride he didn't, she felt him decide again.", sfx: 'run-concrete' },
       { n: "At the last bollard she didn't slap it and turn. She went right. Off the end of the walkway, down the concrete steps to the sand, onto the winter beach where nobody went, gray sand and gray water and a line of black weed along the tide." },
       { place: 'Port Island · Seaside Park', time: 'After School', bg: 'eqx-seaside-beach-winter', music: 'tender' },
       { n: "He followed. He didn't say *where are you going*. She heard him not say it. He came down the steps two at a time behind her and onto the sand and kept her pace, just off her shoulder, along the waterline, the cold coming off the sea like a hand on your face, all the way to the rocks at the end and back." },
@@ -1486,7 +1486,7 @@
       ], else: [
         { n: "Junpei was at the gate when they came back up. Of course he was. With his hands in his jacket and the betting book under his arm and a can of cocoa he'd clearly been drinking for some time." },
         { s: 'junpei', f: 'happy', t: "Senpai! Solar! I need a witness. Two witnesses. It's official business. It's the biggest bet in the history of the book." },
-        { n: "He opened the book on the gate post, beside the ninth saucer's empty bollard, and showed them. A new page. At the top, in his biggest capitals, underlined three times: *FINAL BET.* And under it: *EVERYBODY MAKES IT TO MARCH.*" },
+        { n: "He opened the book on the gate post, beside the ninth saucer's empty bollard, and showed them. A new page. At the top, in his biggest capitals, underlined three times: *FINAL BET.* And under it: *EVERYBODY MAKES IT TO MARCH.*", sfx: 'book-open' },
         { s: 'junpei', f: 'neutral', t: "House is taking all comers. Nobody's taken it. Can you believe that? Nobody in that whole building'll bet against it. So I need you to sign as witnesses that the house put it up and nobody took it. That way when it pays out, it's legal." },
         { n: "Akihiko took the pen. He looked at the page for a long time. *EVERYBODY MAKES IT TO MARCH.* Then at Junpei, red-nosed, grinning, with cocoa on his upper lip." },
         { n: "He signed. *Sanada, witness.* Neat, small, the hand he used for the tape. Then he gave her the pen." },
@@ -1646,7 +1646,7 @@
           { n: "He couldn't undo his own buttons. She did them. All of them, his jacket and his shirt, standing in front of him in the dark of his room with the streetlight coming in gray through the wall of tape, and he stood and let her with his hands open at his sides, and when she put them on her he didn't close them, he couldn't, he only held them there, flat, open, on her back, on her waist, warm, everywhere, and shook." },
           { n: "She took him to bed like that. It was slow and strange and it was the most anyone had ever been held without being held at all, and somewhere in it he started crying without any sound, and she didn't stop and he didn't ask her to. In the morning his right hand was closed round her wrist. In his sleep. On its own. He woke and saw it and lay there looking at it without moving, for a long time, as if it might startle." } // Dec 13 2026 (review) (the steps in October are a dead.shinjiro memory)
         ], else: [
-          { n: "He was laughing when he shut the door behind them. At nothing. At the rope, at Junpei, at his own hands, which he kept holding up in front of his face in the streetlight and opening and closing, open, closed, open, like a boy who's just found out what they do. She took them and put them on her and he stopped laughing." },
+          { n: "He was laughing when he shut the door behind them. At nothing. At the rope, at Junpei, at his own hands, which he kept holding up in front of his face in the streetlight and opening and closing, open, closed, open, like a boy who's just found out what they do. She took them and put them on her and he stopped laughing.", sfx: 'door-close' },
           { n: "He didn't count. He'd stopped telling her he wasn't counting. He just didn't, and somewhere very late, with her hair across his chest and his heart slowing under her ear, he said, half asleep, that he'd held on to her all year like a rail and he'd like to try holding her like a person for a while, if that was all right, and she said it was, and he was asleep before she'd finished saying it." }
         ] }
       ], else: [
@@ -1739,7 +1739,7 @@
       { n: "His fingers opened. Not all at once. The little one first, then the next, one at a time, the way Junpei had done it on the stairs, the way he'd been practicing every day of his life without knowing; until the saucer was lying on his open palm with nothing holding it, held out over the water, and he turned his hand over, slowly, and it fell." }, // Dec 13 2026 (review) (the stairs fold plays only on one 2/19 path) // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "It didn't splash. It went into the bay edge-first like a coin, and was gone." },
       { cg: null },
-      { n: "He walked back along the pier. At each bollard he stopped, and picked up the saucer on it, and didn't close his hand, and tipped it off his open palm into the water. Thirteen times. She walked out to meet him and they did the last ones together, a saucer each, side by side, not throwing them, letting them go, the gulls on the shed roofs watching with enormous interest, and when the last one went into the bay the pier was just a pier. Bollards. Boards. Salt." },
+      { n: "He walked back along the pier. At each bollard he stopped, and picked up the saucer on it, and didn't close his hand, and tipped it off his open palm into the water. Thirteen times. She walked out to meet him and they did the last ones together, a saucer each, side by side, not throwing them, letting them go, the gulls on the shed roofs watching with enormous interest, and when the last one went into the bay the pier was just a pier. Bollards. Boards. Salt.", sfx: 'steps-concrete' },
       { ifFlag: 'dead.junpei', then: [
         { s: 'akihiko', f: 'sad', t: "He'd have bet on that. He'd have taken odds on whether I could do it. He'd have lost money and been so happy." }
       ] },

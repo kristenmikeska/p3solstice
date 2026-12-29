@@ -1095,7 +1095,7 @@
           // CG: eqx-five-on-the-roof — dusk on a guesthouse rooftop above a bay city, washing lines and a water tank, a self-timer photograph: Yunjin, Kim Chaewon, Miyawaki Sakura, Nakamura Kazuha and Hong Eunchae standing in a row against the low wall in winter coats, arms round each other, Eunchae at the last moment still half-running into the line, laughing.
           { n: "*One.*" },
           { n: "The flash. White, on the roof, over all of them." },
-          { n: "Eunchae ran back for the phone. She looked at it straight away, close, with two fingers. Not at the faces. At the eyes. Every one of them, one by one, along the line." },
+          { n: "Eunchae ran back for the phone. She looked at it straight away, close, with two fingers. Not at the faces. At the eyes. Every one of them, one by one, along the line.", sfx: 'run-concrete' },
           { s: 'eunchae', f: 'happy', t: "...Red. Everybody. Everybody's red." },
           { cg: null },
           { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], min: 1 }, then: [

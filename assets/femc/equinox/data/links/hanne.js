@@ -390,7 +390,7 @@
       { ifEvent: 'eqx-lanterns', then: [
         { n: "The night after the lanterns she'd lain awake seeing it: the bridge in the ordinary blue dusk, the traffic going over in two bright lines, the long coat at the rail. In daylight. Akihiko saying *she's never been there in daylight.* The shape, just before the traffic hid her, turning its head upriver." }
       ] },
-      { n: "She came up the steps and the music was going, and something in it was different. It kept stopping. A phrase, and a breath, and another phrase, as if whoever was playing kept looking over their shoulder." },
+      { n: "She came up the steps and the music was going, and something in it was different. It kept stopping. A phrase, and a breath, and another phrase, as if whoever was playing kept looking over their shoulder.", sfx: 'steps-concrete' },
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "The note went up. Then the paper, at once, already written, as if it had been waiting in her lap all evening." },
       { ifEvent: 'eqx-glove', then: [
@@ -687,7 +687,7 @@
       ] },
       { n: "When the last train went, Hanne didn't untie the bow. She put the viola in its case and closed it with her left hand and stood up with the bow still hanging from her wrist by its blue strip, swinging a little, like a charm on a bracelet." },
       { n: "*I'll sleep with it on,* she said. *So I don't forget how it feels to be held on to.*" },
-      { n: "She went down the steps into the cold, and at the bottom she turned round, which she'd never done, and lifted her right hand, with the bow tied to it, and waved it once. Like a conductor at the end of something. Like somebody saying, *that's it, that's the end of the piece, you can breathe now.*" }
+      { n: "She went down the steps into the cold, and at the bottom she turned round, which she'd never done, and lifted her right hand, with the bow tied to it, and waved it once. Like a conductor at the end of something. Like somebody saying, *that's it, that's the end of the piece, you can breathe now.*", sfx: 'steps-concrete' }
     ] },
 
     { after: '1/8', title: '9: the knock', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
@@ -940,7 +940,7 @@
     { n: "It came in through the gap at the top of the window, from the direction of the station. One note. Low, and long, and level, drawn out until it ought to have run out of bow and then, after a breath, drawn again." },
     { n: "She lay and listened. In the summer that sound had gone up toward the top of a tune and turned away, and every night it had turned away the night had been a little longer for it. This one went nowhere. It sat on the dark like a hand laid flat on a table." },
     { n: "Four fingers, a strip of coat lining and a knot. That was all there was between the town and something very wide. It was not much. It was a woman nobody had looked at for a year, sitting on a station step in December, refusing to play a tune." },
-    { n: "Solar pulled the blanket up and slept under the note as if it were a roof." }
+    { n: "Solar pulled the blanket up and slept under the note as if it were a roof.", sfx: 'cloth' }
   ], { ranks: { unknown: 8 } });
   moment('eqx-hanne-m-empty', '12/26', '1/7', 'evening', 'Iwatodai Station · Steps', 'eqx-station-steps-winter', 'night', [
     { n: "The step was empty again. It had been empty for a week. The lamp buzzed over a crust of old snow and nothing, and the vending machine at the bottom glowed for nobody, and Solar stood on the second step from the top with a hot can going cold in each hand." },

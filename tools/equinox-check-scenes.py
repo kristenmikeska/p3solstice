@@ -15,6 +15,8 @@ Loads every Equinox data script with jsc in the order ../p3equinox/femc-equinox-
   doubled     a doubled small word in dialogue ("the the")
   franchise   a world's franchise name (strangers / HOAX / Runners / Solstice as a name) in dialogue: say the city instead
   not-loaded  an Equinox script that no page (or other script) loads
+  sfx         a scene line's `sfx` names a sound that equinox/data/sfx.js (FEMC_SCENE_SFX) doesn't have, or a sound's
+              file is missing from assets/femc/sfx/ (.ogg and .m4a) or has no level in its `files` (Dec 28 2026)
 Prints "OK" or one line per problem: file:line and the check name only (never story text or ids), so it's safe for Kat to
 run. Exit code 1 when anything is listed. Findings inside Solstice's shared data files (assets/femc/game/data/, which the page
 also loads) print as "note" lines and don't fail the run. Light: one jsc run plus a text scan (a second or two)."""
@@ -120,6 +122,7 @@ GATE_KEYS = {'date', 'after', 'until', 'slot', 'unlock', 'lines', 'scene', 'msgs
 
 f_reads, f_sets, ch_reads, ch_sets, tl_reads, tl_sets = set(), set(), {}, {}, set(), set()
 ev_refs, link_refs, speakers, dates = set(), set(), set(), set()
+sfx_refs = set()
 DATE_KEYS = ('date', 'after', 'until', 'ifAfter', 'ifBefore', 'from', 'to', 'away')
 DATE_RE = re.compile(r'^(\d{1,2})/(\d{1,2})(?:/(\d{4}))?$')
 
@@ -183,6 +186,8 @@ def walk(o):
             for x in v.values():
                 if isinstance(x, str) and DATE_RE.match(x):
                     dates.add(x)
+    if 'sfx' in o and ('n' in o or 't' in o):
+        sfx_refs.update(strs(o['sfx']) if not isinstance(o['sfx'], dict) else ['?'])
     for v in o.values():
         if isinstance(v, (list, dict)):
             walk(v)
@@ -251,6 +256,16 @@ days = sorted({d for e in EVENTS if isinstance(e, dict) and isinstance(e.get('da
 for a, b in zip([start] + days, days + [end]):
     if (b - a).days >= 8:
         add(*locate(f'{a.month}/{a.day}', ['date']), 'gap')
+
+# ── Scene sounds: every `sfx` name is in the sound key, every file of every sound is on disk ──
+SFX = G.get('FEMC_SCENE_SFX') or {}
+SFX_DIR = ROOT / (SFX.get('dir') or 'assets/femc/sfx/')
+for name in sorted(sfx_refs - set((SFX.get('sounds') or {}).keys())):
+    add(*locate(name, ['sfx']), 'sfx')
+for name, s in sorted((SFX.get('sounds') or {}).items()):
+    for stem in (s.get('files') or []) if isinstance(s, dict) else []:
+        if stem not in (SFX.get('files') or {}) or not all((SFX_DIR / f'{stem}.{x}').is_file() for x in ('ogg', 'm4a')):
+            add('assets/femc/equinox/data/sfx.js', 1, 'sfx')
 
 # ── Dialogue text scan (string literals with a space in them, in Equinox's data files) ──
 SMALL = r'the|a|an|to|of|for|and|is|was|with|from|as|by|or|but|my|your|their|our|its'  # not 'at' ("looked at at night")

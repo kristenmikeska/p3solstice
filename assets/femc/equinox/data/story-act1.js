@@ -263,9 +263,9 @@
     { place: 'Iwatodai Dorm · Lounge', time: 'The Dark Hour' },
     { n: "The lamps went out all at once, every one, and the red came up through the windows like water through a floor, slow, thick, rust-dark, and settled. The moon in the glass was swollen and enormous and the color of something that had been left too long in the sun. The hum started, the low note under the note. Ken pulled the sleeping bag over his face." },
     { n: "For a long minute nothing happened at all." },
-    { n: "Then, upstairs, somewhere on the second floor, somebody knocked on a door." },
+    { n: "Then, upstairs, somewhere on the second floor, somebody knocked on a door.", sfx: 'knock' },
     { n: "Two knocks. Polite. Then, on the third floor, another door. Then the kitchen door, behind them, the one to the yard. Then a window. Then the front door, right behind Koromaru's back, so close the wood shivered against his fur, *knock, knock*, and he didn't move, and he didn't make a sound, and every hair along his spine stood up straight." },
-    { n: "And then every door in the building was knocking at once." },
+    { n: "And then every door in the building was knocking at once.", sfx: ['knock', 'knock'] },
     { n: "Not loud. That was the horror of it. Not hammering, not battering, nothing that wanted to break in. Just knocking, polite and patient and terribly gentle, on every door in the dorm, upstairs and down, the closets, the bathroom, the laundry room, the little cupboard under the stairs where the vacuum lived, as if the whole house had become doors and every one of them had someone standing outside it, waiting, who'd been raised to knock." },
     { n: "Then the voices." },
     // CG: eqx-the-knock — a dark dormitory lounge washed in deep red light, a dozen young people huddled on futons and cushions on the floor, a white dog lying flat across the bottom of the front door, every door in the room faintly outlined as if light is leaking around it.
@@ -288,7 +288,7 @@
     { n: "It was a quarter turned. Solar was at the door before she'd decided to move, and put her hand flat over it and turned it back, and the metal was warm, warm as skin, and behind the wood, very close, at the height of her own mouth, the voice stopped mid-word." },
     { n: "Silence. All the doors at once. Every knock in the building stopped together, like a held breath." },
     { n: "Then, through the front door, an inch from her face, something sighed. Long and soft and fond, the way a mother sighs over a child who won't go to sleep." },
-    { n: "Then it knocked again, twice, politely, as if it had all the time in the world." },
+    { n: "Then it knocked again, twice, politely, as if it had all the time in the world.", sfx: 'knock' },
     { s: 'fuuka', f: 'surprised', t: "*It's outside. It's one thing. It's—* It's on every street, it's everywhere at once, it's at every door in the ward, it's one *thing*, Mitsuru-senpai, I can see the shape of it—" },
     { n: "Fuuka's voice came down the stairwell from the fourth floor, through the open command room door, high and quick and shaking, and Mitsuru was already on the stairs with a radio in her hand." },
     { s: 'mitsuru', f: 'serious', t: "Solar. Take who you need. The roof. Nobody touches a door." },
@@ -303,7 +303,7 @@
       ] }
     ] },
     { place: 'Iwatodai · Street', time: 'The Dark Hour', bg: 'darkhour-iwatodai-street', music: 'fullmoon' },
-    { n: "The fire stairs held. They went down the back of the dorm in a rattling iron zigzag and let them out into the yard behind the laundry, and from the yard through the hedge into the street, and in the street, Solar understood what Fuuka had seen." },
+    { n: "The fire stairs held. They went down the back of the dorm in a rattling iron zigzag and let them out into the yard behind the laundry, and from the yard through the hedge into the street, and in the street, Solar understood what Fuuka had seen.", sfx: 'rattle' },
     { n: "Every door was knocking. Every house on the hill, every apartment block, every shop shutter, every car door of every dead car standing in the road. The whole street, the whole ward, the whole town, a vast soft drumming under the hum of the red, *knock knock, knock knock*, rolling down the hill and back up it in waves, polite and patient and endless, like rain on a roof the size of the world. And in every window, through every curtain, the black coffins in their beds had turned. Every one. Toward their own front doors." }, // Dec 12 2026 (review)
     { n: "And down the middle of the road, from door to door, walking, it came." },
     // CG: eqx-knock-shadow — a deep red night street lined with dark houses, every front door faintly lit at its edges, and walking down the middle of the road toward the viewer a tall thin shape made entirely of pale hands, raised and curled as if to knock, hundreds of them, knuckles forward.
@@ -327,7 +327,7 @@
     { n: "The hour went on. They walked back up the hill through the pale dust in silence and climbed the fire stairs and came in through the roof and down through the dark building, past every door, none of them knocking now, and it went on. They sat in the lounge in the red with the others, all of them on the floor in one heap, Ken asleep in Yunjin's lap, Hyein asleep against Hanni with her face swollen and her hand still closed round a fistful of Hanni's sleeve, and it went on. Koromaru lay back down across the front door and put his chin on his paws and kept his eyes open, and it went on." },
     { n: "At sixty-two minutes and ten seconds, the lamps came back on." },
     { s: 'akihiko', f: 'serious', t: "...Two minutes. It jumped two whole minutes." },
-    { n: "Mitsuru came down the stairs with the radio in her hand. She'd been on it all night with the guesthouse, Junpei's voice crackling in and out, cheerful and too loud the way Junpei got when he was frightened, Jungwon's under it, counting heads." },
+    { n: "Mitsuru came down the stairs with the radio in her hand. She'd been on it all night with the guesthouse, Junpei's voice crackling in and out, cheerful and too loud the way Junpei got when he was frightened, Jungwon's under it, counting heads.", sfx: 'steps-wood' },
     { s: 'mitsuru', f: 'neutral', t: "Everyone at the guesthouse is accounted for. Eleven rooms. Iori says the knocking was on every door and nobody answered. Yang checked every chain himself, twice." },
     { s: 'jungwon', f: 'neutral', t: "*...Everyone's here.*" },
     { n: "His voice came small and tinny out of the radio in Mitsuru's hand. He sounded very tired, and very careful, the way he sounded when he'd counted something more times than he needed to and was going to count it again." },
@@ -451,7 +451,7 @@
     { s: 'yunjin', f: 'neutral', t: "...What song?" },
     { s: 'haechan', f: 'neutral', t: "I don't know. Something old. Something you'd sing to a kid." },
     { s: 'haechan', f: 'sad', t: "...It sounds happy. That's the part I can't get out of my head. Whatever it was doing out there, it was really happy doing it." },
-    { n: "At eleven forty-five Akihiko came down the stairs with his roll of tape and his stopwatch and stood in the doorway, and said it was time, and they went up to the roof for the rota the way they did every night, four chairs and two blankets, because the rule was the rule, and nobody was alone at midnight, not tonight of all nights." },
+    { n: "At eleven forty-five Akihiko came down the stairs with his roll of tape and his stopwatch and stood in the doorway, and said it was time, and they went up to the roof for the rota the way they did every night, four chairs and two blankets, because the rule was the rule, and nobody was alone at midnight, not tonight of all nights.", sfx: 'steps-wood' },
     { n: "Solar went last. She always went last. She checked the windows, every one, and the kitchen door, and the laundry door, and came to the front door, where Koromaru was already lying across the bottom of it with his chin on his paws, and she bent to check the lock the way she checked it every night, and put her hand on the handle." },
     { n: "Her palm came away pale." },
     { n: "She looked at it under the hall light. A fine white dust in the creases of her hand, in the lines of it, soft and dry and faintly sweet." },

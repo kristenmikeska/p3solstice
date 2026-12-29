@@ -284,7 +284,7 @@
       { s: 'cherry', f: 'neutral', t: "I'm wearing it somewhere stupid. A festival. A shrine thing. Somewhere with lanterns, where I can stand around with a candy apple like a girl in a drama." },
       { s: 'cherry', f: 'serious', t: "And if anything turns round in a window while I'm doing it I'm going to turn round right back." },
       { place: 'Iwatodai Strip', time: 'Evening', bg: 'iwatodai-strip-night', soft: true },
-      { n: "They walked back down the Strip as the lights came on, Cherry with the bag over her wrist and the absurd hat on, and at the crossing, waiting for the light, her hand went out to her left without looking, the way it always did, the finger and thumb already shaped for a cuff." },
+      { n: "They walked back down the Strip as the lights came on, Cherry with the bag over her wrist and the absurd hat on, and at the crossing, waiting for the light, her hand went out to her left without looking, the way it always did, the finger and thumb already shaped for a cuff.", sfx: 'steps-concrete' },
       { n: "There was nobody on her left. Jihoon wasn't there. Her fingers closed on the air beside her and held it a second, holding nothing, and then she noticed, and looked down at her own hand, and laughed, short, embarrassed." },
       { s: 'cherry', f: 'neutral', t: "Habit. It's a crossing. My hand doesn't know he's at the arcade." },
       { choose: [
@@ -476,7 +476,7 @@
       { n: "She went to the back door for more flour." },
       { n: "She stopped there. With her hand on the bolt. The back door of the bakery opened onto a tiny yard behind the station where Mr. Bakery kept his bins and his bicycle and a row of geraniums in pots, and through the door's little window Solar could see the yard in the last of the light, wet, and on the step, on the outside, a paper sack." },
       { s: 'cherry', f: 'neutral', t: "...That's been there since this morning. He came in at four and it was on the step. He wouldn't bring it in. He wouldn't touch it. He stood there in the dark at four in the morning looking at it for like a whole minute and then he just stepped over it." },
-      { n: "Cherry opened the door. The yard smelled of wet geraniums and the station's diesel. The sack sat on the step, neat, folded over at the top twice, the size of a big bag of rice. Plain brown paper, and printed on it in faded red ink, small and repeated, a pattern of cranes in flight." },
+      { n: "Cherry opened the door. The yard smelled of wet geraniums and the station's diesel. The sack sat on the step, neat, folded over at the top twice, the size of a big bag of rice. Plain brown paper, and printed on it in faded red ink, small and repeated, a pattern of cranes in flight.", sfx: 'door-open' },
       { n: "There was a card tucked into the fold. A little card, cream, in a soft looping hand that Solar had seen once before, on a text at six in the morning at Golden Week that the whole dorm had read out loud, *when the rain comes, bring them all to me*, and once on a recipe card in the boarding-house kitchen." },
       { n: "*For the bread girl. From the house by the river. The best flour for the best cake. Stay sweet.*" },
       { s: 'cherry', f: 'neutral', t: "...She heard about the cake. Everybody heard about the cake. I told the whole long table about the cake." }, // Dec 13 2026 (review) (rank 3 can play in July)
@@ -1112,11 +1112,11 @@
       { n: "Six o'clock. Who opens at six. Cherry, at three in the morning, lying awake: *if there's a door and I go through it, who opens at six.*" }, // Dec 13 2026 (review) (rank 8 can play in December)
       { choose: [
         { t: "(Pull the chain. Open.)", notes: 3, then: [
-          { n: "She pulled it. The shutter went up with its long tin rattle, into the dark of the station plaza, the lamp, the frost, the first salaryman already standing there in his coat with his breath going up, looking at his watch, looking at her, not surprised. Someone had opened at six. Someone always would." }
+          { n: "She pulled it. The shutter went up with its long tin rattle, into the dark of the station plaza, the lamp, the frost, the first salaryman already standing there in his coat with his breath going up, looking at his watch, looking at her, not surprised. Someone had opened at six. Someone always would.", sfx: 'rattle' }
         ] },
         { t: "(Let Junkyu do it.)", notes: 2, then: [
           { s: 'junkyu', f: 'flustered', t: "Me? I'm not— I'm day shift. I'm a Tuesdays-and-Thursdays man." },
-          { n: "He pulled it anyway. The shutter went up with its long tin rattle, and he stood in the opening with both arms out, in his tea-colored apron tied twice round, facing the dark plaza and the one salaryman in it like a man facing a stadium, and said, in his gravest voice, *good morning, welcome*, and the salaryman said *one melon bread*, and Junkyu looked as if he'd been knighted." }
+          { n: "He pulled it anyway. The shutter went up with its long tin rattle, and he stood in the opening with both arms out, in his tea-colored apron tied twice round, facing the dark plaza and the one salaryman in it like a man facing a stadium, and said, in his gravest voice, *good morning, welcome*, and the salaryman said *one melon bread*, and Junkyu looked as if he'd been knighted.", sfx: 'rattle' }
         ] }
       ] },
       { n: "Jihoon was the first. He always was. He came across the plaza at four minutes past with his hands in his coat and his collar up, and stopped dead at the counter when he saw who was behind it." },

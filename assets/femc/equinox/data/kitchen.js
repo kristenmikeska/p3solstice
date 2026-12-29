@@ -80,7 +80,7 @@
         { ifFlag: 'dead.aigis', then: [
           { n: "Nobody said Aigis's name. Hyein's coat hung on the back of the kitchen door, the square cut out of its back, and all three of them didn't look at it." }
         ], else: [
-          { n: "Upstairs, somewhere, Aigis was walking the third-floor corridor on her rounds, and every time the footsteps passed over the kitchen Hyein's shoulders came down a little." }
+          { n: "Upstairs, somewhere, Aigis was walking the third-floor corridor on her rounds, and every time the footsteps passed over the kitchen Hyein's shoulders came down a little.", sfx: 'steps-wood' }
         ] },
         { choose: [
           { t: "(Take the saucepan so Hanni can sit down.)", notes: 1, then: [

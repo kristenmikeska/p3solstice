@@ -153,7 +153,7 @@
     { s: 'solar', f: 'neutral', t: "She's never once." },
     { s: 'hanni', f: 'neutral', t: "I know. I wrote it down. *23:00, asleep.* It looks so stupid on the sheet. Like I'm proud of it." },
     { n: "She was, a little. You could see it. Solar sat down on the end of the couch nearest the chair, at the very front of the cushion, the way Solji sat, because it was suddenly the only way to sit in that room, and they watched Mrs. Kim sleep the way you'd watch a fever break." },
-    { n: "The stairs creaked at half past. Haechan, in a hoodie and the joggers he slept in and a pair of the dorm's guest slippers that were too small for him, with two cans of hot coffee from the machine, one in each pocket. He didn't say anything. He took one out and held it out to Solar without looking, and she took it and held it till it wasn't hot, the system, and he put the other one in Hanni's free hand without asking, which Hanni allowed, and sat down on the floor with his back against the couch by Solar's shins, and looked at the chair." },
+    { n: "The stairs creaked at half past. Haechan, in a hoodie and the joggers he slept in and a pair of the dorm's guest slippers that were too small for him, with two cans of hot coffee from the machine, one in each pocket. He didn't say anything. He took one out and held it out to Solar without looking, and she took it and held it till it wasn't hot, the system, and he put the other one in Hanni's free hand without asking, which Hanni allowed, and sat down on the floor with his back against the couch by Solar's shins, and looked at the chair.", sfx: 'steps-wood' },
     { s: 'haechan', f: 'neutral', t: "...Whoa. She's out." },
     { s: 'hanni', f: 'neutral', t: "Shh." },
     { s: 'haechan', f: 'neutral', t: "I'm shh-ing. This is me shh-ing. I'm just saying. Good for her." },
@@ -223,7 +223,7 @@
     { n: "There weren't many people. That was the thing Solar would keep. A row of teachers in black, the principal at the end of it with his hands folded over his stomach. A cousin from Chiba, eighty if he was a day, in a hired suit too big in the shoulders, who'd met him, he told Mitsuru, twice, at other people's funerals, and who bowed to every single person who came in as though each of them had saved his life. A few first-years who'd liked him because he was strange and had come because nobody else would. And 3-F, most of it, in uniform, because they hadn't known what else to wear." },
     { n: "Rio and Saori, in the second row, holding hands on the bench between them in front of everybody. Fuuka and Yukari. Junpei, with his cap off, turning it round and round in his hands by the brim. Mitsuru by the door in her black coat, not sitting, taking each face as it came in the way she took the lounge on the first night of April." },
     { n: "Haechan had come. Nobody had asked him to. He'd sat behind Solar by the window in every one of the man's lessons since April, and slept through half of them, and heard every word. He'd put on a black suit, the only one he had, a size too big in the shoulders, and come and stood at Solar's elbow by the wall at the back, and stayed there, close enough that she could feel the warmth of his arm through two coats." },
-    { n: "Then, at seven, the door opened on the cold, and Chaewon came in. And Yunjin. And between them, in a black coat that wasn't hers, small, her hair tied back so tight it pulled her eyes, Kazuha." },
+    { n: "Then, at seven, the door opened on the cold, and Chaewon came in. And Yunjin. And between them, in a black coat that wasn't hers, small, her hair tied back so tight it pulled her eyes, Kazuha.", sfx: 'door-open' },
     { s: 'chaewon', f: 'neutral', t: "...She wanted to come. I said no. She came anyway. I came so she wouldn't come by herself." },
     { s: 'yunjin', f: 'neutral', t: "And I came because I come." },
     { n: "Kazuha didn't say anything. She walked up the aisle between the benches the way she walked across a studio floor, very straight, every step placed, and lit her incense at the front with hands that didn't shake at all, and bowed to the photograph; and stood there, after, for a long time, looking at the squinting man and the half a skull, with one hand up, lightly, on the top of her own head. As if checking something was still there. As if feeling for where a branch had touched it in the dark." },
@@ -426,7 +426,7 @@
       { n: "She unfolded it. There was powder in the creases. Not much. A fine white line in each fold, the way frost lies in the ruts of a road; and the heavy line at the bottom, *soon, stay the night*, had a little pale drift caught in every dent of it, as if the words were holding it." },
       { choose: [
         { t: "(Fold it back up. Take it down to Mitsuru's bags.)", flag: 'eqx-bt-b6-page-binned', then: [
-          { n: "She went down the stairs with it held out in front of her by one corner, the way Taejoon had held the bag, and Mitsuru, at the car, took it from her without a word and put it in through the gap at the top of the last bag and tied the knot again." },
+          { n: "She went down the stairs with it held out in front of her by one corner, the way Taejoon had held the bag, and Mitsuru, at the car, took it from her without a word and put it in through the gap at the top of the last bag and tied the knot again.", sfx: 'steps-wood' },
           { n: "His handwriting would go in the fire with the rest. She told herself he'd have understood. He'd have said *ehehe* and understood." }
         ] },
         { t: "(Shake it out the window. Keep it.)", flag: 'eqx-bt-b6-page-kept', then: [
@@ -464,7 +464,7 @@
     { s: 'ken', f: 'neutral', t: "...Is that a good one or a bad one? I couldn't decide. I put it anyway." },
     { s: 'solar', f: 'neutral', t: "It's a good one." },
     { s: 'ken', f: 'neutral', t: "Okay. I think so too. It's clean now. That's good. That's a thing we did." },
-    { n: "He shut the notebook. Koromaru sighed against his foot, the long sigh dogs make when they've decided a room is safe enough to sleep in, and slept." }
+    { n: "He shut the notebook. Koromaru sighed against his foot, the long sigh dogs make when they've decided a room is safe enough to sleep in, and slept.", sfx: 'book-close' }
   ] },
 
   // ── 12/30 · half-moons ──────────────────────────────────────────────────────────────────────────────────────────────

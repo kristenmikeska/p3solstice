@@ -418,7 +418,7 @@
             ] },
             { t: "Trust it a little. For tonight.", notes: 3, then: [
               { s: 'haechan', f: 'happy', t: "...For tonight. Ok. A little. Don't tell anyone." },
-              { n: "He clinked his bottle against hers, and drank, and made a face, because it had gone warm, and laughed at the face he'd made, and for one evening the roof was just a roof." }
+              { n: "He clinked his bottle against hers, and drank, and made a face, because it had gone warm, and laughed at the face he'd made, and for one evening the roof was just a roof.", sfx: 'glass' }
             ] },
             { t: "(Name the plants. Make them all up.)", notes: 2, stat: { charm: 1 }, then: [
               { n: "She named them. Every one, with great authority. *That's a Junpei. That's a small Mitsuru. That one's you, it's leaning.* He laughed so hard he had to put the bottle down, and then he named one after her, the smallest one at the end, and said it was going to be the tallest by summer, wait and see." }

@@ -315,7 +315,7 @@
         { s: 'mitsuru', f: 'neutral', t: "First. Figures. Mine, since you won't wear the watch. That's not a reproach. It's in the box, at home, being wound. Twenty turns." },
         { s: 'mitsuru', f: 'serious', t: "Eleven visits now. Not one the right size. I've stopped writing the feelings in brackets. They're the same every time. They're always *an hour*." }
       ] },
-      { n: "She turned a page. A sketch, careful, ruled, in pencil: the upstairs corridor of the boarding house, eight rooms in a row down one side, numbered, and under each number a small drawn cup, and beside each cup a tiny arrow, up or down." },
+      { n: "She turned a page. A sketch, careful, ruled, in pencil: the upstairs corridor of the boarding house, eight rooms in a row down one side, numbered, and under each number a small drawn cup, and beside each cup a tiny arrow, up or down.", sfx: 'page' },
       { s: 'mitsuru', f: 'neutral', t: "I inspected the property. Under the lease, which is my right, and which I've never once exercised on any building the Group owns, because I don't inspect things. I sign them." },
       { s: 'mitsuru', f: 'neutral', t: "Sixteen cups. Eight upstairs on the trays, eight more in the kitchen cupboard, the ones I ordered by telephone without ordering them. Every one accounted for. I counted them twice. She watched me count, and offered me tea, in one of them." },
       { ifEvent: 'eqx-stage', then: [
@@ -402,7 +402,7 @@
         { n: "On the way to bed she stopped at the whiteboard, as she always did, VISITORS and ARRIVALS, and the corner where she'd written *Cups (16)* in gray. She picked up the gray marker. She looked at the number for a long time." },
         { n: "Then she wrote, under it, small, in the same gray, so it would wipe off with a thumb if anybody asked: *Rooms (8).*" }
       ] },
-      { n: "She capped the marker and went up the stairs. Solar stood in the lounge looking at the board in the light from the hall, at the two small gray numbers in the corner of a column full of names, and found she'd started counting the rooms in this building instead, the doors down every corridor upstairs with somebody asleep behind each one, and that there were a great many more than eight, and that it didn't help at all." }
+      { n: "She capped the marker and went up the stairs. Solar stood in the lounge looking at the board in the light from the hall, at the two small gray numbers in the corner of a column full of names, and found she'd started counting the rooms in this building instead, the doors down every corridor upstairs with somebody asleep behind each one, and that there were a great many more than eight, and that it didn't help at all.", sfx: 'steps-wood' }
     ] },
     { after: '7/8', title: '4: from the back', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'city', scene: [
       { bg: 'eqx-cafe-terrace-july' },
@@ -1067,7 +1067,7 @@
         { n: "He didn't say the kitchen. Neither did she. On the ground floor, by the kitchen door, there was a chair nobody sat in and a folded blanket on the floor beside it where Koromaru slept now instead of across the door, half the night, and then got up and went to the door, and then came back." }
       ], else: [
         { s: 'ken', f: 'neutral', t: "Second floor, seven. Third floor, three. The dads. Ground floor, me. Sixteen. Seventeen with Koromaru." },
-        { n: "Down in the kitchen, faintly, the clink of a pan going back on its hook, somebody who should have been lying down not lying down. Ken heard it and his whole face changed, and he wrote nothing about it, and didn't need to." }
+        { n: "Down in the kitchen, faintly, the clink of a pan going back on its hook, somebody who should have been lying down not lying down. Ken heard it and his whole face changed, and he wrote nothing about it, and didn't need to.", sfx: 'pot' }
       ] },
       { s: 'mitsuru', f: 'neutral', t: "That's correct. Thank you. It's the same as mine." },
       { s: 'ken', f: 'neutral', t: "...It's never the same twice. I'd like to point that out. It's changed every night since the dads came. It's going up." },
@@ -1492,7 +1492,7 @@
       { n: "She put her helmet on. She started the engine. The light went out ahead of them along the breakwater, and the sea went back to being a sound behind them, and she drove home the long way, by the river, which none of them had taken since October, slowly, the whole length of it, without once looking in her mirror to see if Solar was still holding on." },
       { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-front-night', soft: true },
       { n: "The front door was unlocked. It was twelve-forty. Mitsuru put her hand on the handle and stopped, and Solar saw her do it: the year's whole reflex, the key coming up in her other hand toward a lock that didn't need it. She stood like that for a second." },
-      { n: "Then she put the key back in her pocket, and opened the door, and went in, and left it on the latch behind her for whoever was still out." },
+      { n: "Then she put the key back in her pocket, and opened the door, and went in, and left it on the latch behind her for whoever was still out.", sfx: 'door-open' },
       { n: "On the wall inside, by the shoe shelf, there was a new board. Forty hooks in four rows, screwed in very straight, with a key on each, and a name on a strip of white tape above each key in Mitsuru's upright hand. The household. The guesthouse. The parents. Koromaru, whose key was on a hook at dog height, which was absurd, which she had clearly done on purpose." },
       { n: "At the end of the bottom row, a hook with a key on it, and above it on its strip of tape, no surname, just the one name all three of her lives agreed on." }
     ] }

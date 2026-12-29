@@ -431,7 +431,7 @@
           { s: 'minji', f: 'flustered', t: "...That's another thing I wanted and didn't get on tape. I'm keeping count. Of the things I don't keep. It's a very short list. It's all you." } // Dec 13 2026 (review) ("second thing" assumed the rank-2 kiss choice)
         ] }
       ] },
-      { n: "At a quarter to twelve there were three knocks on the roof door, spaced, polite, the procedure. Jaehyun, with the tea. He opened the door one inch, and stopped, and they heard him stop." },
+      { n: "At a quarter to twelve there were three knocks on the roof door, spaced, polite, the procedure. Jaehyun, with the tea. He opened the door one inch, and stopped, and they heard him stop.", sfx: 'knock' },
       { s: 'jaehyun', f: 'flustered', t: "...I'll leave it on the step." },
       { n: "He left it on the step. Two cups on a tray, not one. He'd brought two. He'd known, Solar realized, somehow, from the bottom of the stairs, or from the look on Minji's face at the door that afternoon, or from nothing at all, the way older brothers know things, about their sisters especially, and wish they didn't. He shut the door very quietly and they heard him go down the stairs, slowly, so they'd know he'd gone." },
       { n: "Minji lay on the roof with her head on Solar's arm and laughed at the sky until she cried, and then sat up, and set up the tripod, and pointed it at the bridge, and pressed record, at eleven fifty-four, because it was eleven fifty-four, and some things she was still going to do every night, whatever else changed. Then she lay back down beside Solar with the tea and her other hand empty, and waited for twelve with her, and didn't look through it once." }
@@ -543,7 +543,7 @@
       { s: 'minji', f: 'flustered', t: "...It's watched enough. It can watch the wall." },
       { n: "And then she came back down, and the rain went on against the glass, and Solar stopped noticing the rain." },
       { dark: true },
-      { n: "Three knocks. Spaced. Polite. Quarter to twelve." },
+      { n: "Three knocks. Spaced. Polite. Quarter to twelve.", sfx: 'knock' },
       { s: 'jaehyun', f: 'neutral', t: "...Jaehyun. It's Jaehyun. I'm going to say my name, and then I'm going to put two cups down, and then I'm going to go away very quickly." },
       { n: "They heard the tray go down on the boards outside. They heard him go away, very quickly, down the stairs, missing one, and swearing under his breath in English at the bottom, quietly, in the voice of somebody who'd been raised not to." },
       { n: "Minji put her face in Solar's neck and laughed until she shook." },
@@ -563,7 +563,7 @@
         { s: 'jaehyun', f: 'neutral', t: "I'm not going to say anything." },
         { s: 'jaehyun', f: 'neutral', t: "...I'm going to say one thing. She's had a camera between her face and everything else for as long as I've known her. Tonight she put her own tray down on the stairs to pick up mine." },
         { s: 'jaehyun', f: 'flustered', t: "That's all. That's the one thing. Dad would've made it a speech. I'm making it a sentence." },
-        { n: "At the gate he waited under the light while she went up the steps, the way he did for her every time, and only went when he saw her door, and Solar stood at her window and watched him go back down the hill toward the station with the umbrella over nobody." }
+        { n: "At the gate he waited under the light while she went up the steps, the way he did for her every time, and only went when he saw her door, and Solar stood at her window and watched him go back down the hill toward the station with the umbrella over nobody.", sfx: 'steps-concrete' }
       ] },
       { ifFlag: 'eqx-minji-stayed', then: [
         { place: 'Iwatodai Dorm · Front Gate', time: 'Early Morning', bg: 'iwatodaidorm-front-night', music: 'tender', soft: true },
@@ -788,9 +788,9 @@
         { place: 'Iwatodai Dorm · Front Gate', time: 'Evening', bg: 'iwatodaidorm-front-night', music: 'night', soft: true },
         { n: "At seven she took a thermos up the hill to the dorm. The fathers were there now, out of that house; Jaehyun had a futon on the lounge floor at the foot of the couch where his father slept, and Minji stood at the gate under the light and knocked three times on the gatepost, and said his name, and then her own, the procedure, his procedure, in her voice." },
         { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers are back)
-          { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, upstairs in a room with the lamp on all night, and both of them heard it not being said." }
+          { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, upstairs in a room with the lamp on all night, and both of them heard it not being said.", sfx: 'steps-concrete' }
         ], else: [
-          { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, and both of them heard it not being said." }
+          { n: "He came down the steps before she'd finished. He took the thermos in both hands and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, and both of them heard it not being said.", sfx: 'steps-concrete' }
         ] },
         { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers are back)
           { s: 'jaehyun', f: 'neutral', t: "...She'll like this. Mom. When she can come down the stairs. Somebody bringing somebody tea at a gate. She'll make it a whole thing." }
@@ -802,7 +802,7 @@
         { place: 'The Oka Boarding House · Gate', time: 'Evening', bg: 'eqx-oka-gate', music: 'eerie', soft: true },
         { n: "At seven she took a thermos down the river street to the boarding house, and Solar went with her, because twos, and because she wouldn't have let her go alone if there'd been no rule at all. The street was dark already. The persimmon over the wall had gone orange on one side, the fruit hanging heavy, and still no birds in it." },
         { n: "Minji didn't go through the gate. She stood outside it on the stones and knocked three times on the gatepost, and said his name, and then her own. Jaehyun's procedure, in her voice. Then she stood back under the streetlight where the house could see her, with the thermos held out in both hands, and waited." },
-        { n: "He came down the path before she'd finished. He must have been sitting on the step inside the door. He was in his socks, and the shirt he'd had on yesterday, and he took the thermos in both hands across the top of the gate and held it against his chest, and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, and both of them heard it not being said." },
+        { n: "He came down the path before she'd finished. He must have been sitting on the step inside the door. He was in his socks, and the shirt he'd had on yesterday, and he took the thermos in both hands across the top of the gate and held it against his chest, and looked at Solar over the top of it, his sister, and neither of them said anything about their mother, and both of them heard it not being said.", sfx: 'steps-concrete' },
         { s: 'jaehyun', f: 'neutral', t: "...She'd have liked this. Mom. Somebody bringing somebody tea at a gate. She'd have made it a whole thing. She'd have asked for a picture." },
         { s: 'minji', f: 'sad', t: "I know. I'm sorry. I haven't got it out." },
         { s: 'jaehyun', f: 'neutral', t: "No. Good. Don't. Not here." },
@@ -1156,7 +1156,7 @@
           { n: "Later, going down the stairs with the blanket, Minji said she'd counted. Ninety-one seconds of Solar since June, kept, and eighty-two days she'd decided not to. She said she couldn't tell any more which pile she was prouder of. She said she thought that was probably the point." }
         ] }
       ] },
-      { n: "At the bottom of the stairs Jaehyun's door opened a crack, and closed again, and they heard him go back to bed, satisfied, like a man who'd counted to two." },
+      { n: "At the bottom of the stairs Jaehyun's door opened a crack, and closed again, and they heard him go back to bed, satisfied, like a man who'd counted to two.", sfx: ['door-open', 'door-close'] },
       { n: "Solar walked back to the dorm along the river in the low gold light with the frost going to water on the railings, past the post office, past the end of the river street where the boarding house's persimmon stood over the wall with its last fruit black on the branches. She didn't look at the gate. She looked at the river, and at her own breath, and at her hands, which were warm, for some reason, still, from the camera, which had never once been warm in her life." }
     ] },
     // Rank 9 (after 12/26, Sunday, winter break: Seaside Park in the snow, then her guesthouse room). After the 12/21 reveal:
@@ -1401,14 +1401,14 @@
         { n: "She shut the back. It clicked. Minji let out a breath like she'd been holding it since April, and laughed, and the laugh went off the sheets and came back very close in the dark, and Solar laughed too, at nothing, at the two of them folded into a cupboard like a pair of spare pillowcases with a camera between them, and a stack of sheets slid off the shelf onto both their heads." }, // Dec 13 2026 (review) (the sheets on the floor and in their hair below play on both routes)
         { s: 'minji', f: 'laughing', t: "This is the most intimate I've ever been with a piece of equipment. Don't tell Jaehyun. He'll want to know what I've done with his." }
       ] },
-      { n: "There was a knock on the cupboard door." },
+      { n: "There was a knock on the cupboard door.", sfx: 'knock' },
       { n: "Two. Small, polite, close together, at about the height of somebody's knuckles if they were standing up. Then nothing." },
       { n: "Minji went completely still. Solar felt it through the dark, through the place where their shoulders touched: the stillness she went into for a shot, except there was no shot, and her hand found Solar's wrist and closed on it, hard, the healed fingers and all." },
       { s: 'minji', f: 'serious', t: "...Jaehyun knocks three." },
       { n: "Nobody said anything outside. Nobody walked away; there'd have been the stairs, the boards, the old guesthouse floor that complained about everyone. There was only the line of no-light under the towel, and the sound, very faint, from the other side of the door, of somebody breathing through their nose. Patiently. The way you'd wait outside a child's room for her to say *come in*." },
-      { n: "Then footsteps. Coming down the stairs over their heads, heavy, missing the one that creaked, the way only one person in the building had learned to miss it. And one more knock on the door, a big flat one, the knuckles of a man who was worried." },
+      { n: "Then footsteps. Coming down the stairs over their heads, heavy, missing the one that creaked, the way only one person in the building had learned to miss it. And one more knock on the door, a big flat one, the knuckles of a man who was worried.", sfx: 'steps-wood' },
       { s: 'jaehyun', f: 'neutral', t: "...Jaehyun. It's Jaehyun. Minji? The door was shut and the light was off and I thought somebody was stuck. Are you stuck. Is Sol in there." },
-      { n: "Minji opened the door. The hallway light came in like water. Jaehyun was standing in it in his socks with a tea tray, two cups, looking from one of them to the other, to the sheets on the floor, to the camera on the towels, and very visibly deciding not to have a single thought about any of it." },
+      { n: "Minji opened the door. The hallway light came in like water. Jaehyun was standing in it in his socks with a tea tray, two cups, looking from one of them to the other, to the sheets on the floor, to the camera on the towels, and very visibly deciding not to have a single thought about any of it.", sfx: 'door-open' },
       { s: 'minji', f: 'neutral', t: "Did you knock twice. Before. Just now." },
       { s: 'jaehyun', f: 'neutral', t: "I knocked once. Just now. I came down the stairs and knocked once." },
       { n: "He looked at Minji's face, and then at Solar's, and then down the empty hallway behind him toward the front door, which was locked, which he'd locked himself at nine; and then he put the tray down on the stairs and stood in the hallway with his back to the cupboard and his arms folded, facing the front door, and stayed there while they came out, the way he'd stood at the dorm gate under the light all year." },
@@ -1603,7 +1603,7 @@
       { n: "It kept coming." },
       { n: "The face in the tray went on developing past where it had stopped being Solar. The mouth softened. The corners of it went up, slowly, easily, into a smile she had never once made on those stairs; a soft, kind, empty smile, the smile of a girl standing on a taped cross under a bulb in a corridor of red lights, a girl who'd been told she could stop now. The eyes in the print were opening. In the print she'd had them half shut. They were opening, in the tray, under the red, to look up out of the liquid at whoever was leaning over it." },
       { s: 'minji', f: 'serious', t: "No." },
-      { n: "She went in with the tongs so fast the chemical slopped over the side of the tray onto the white enamel, and took the print by its corner, and pulled it out, mid-change, dripping, and slapped it into the stop bath and held it under with the tongs and her whole careful hand, as if it might get up. The sour smell went up between them. The red light didn't flicker. It didn't have to. It was a red she'd picked." },
+      { n: "She went in with the tongs so fast the chemical slopped over the side of the tray onto the white enamel, and took the print by its corner, and pulled it out, mid-change, dripping, and slapped it into the stop bath and held it under with the tongs and her whole careful hand, as if it might get up. The sour smell went up between them. The red light didn't flicker. It didn't have to. It was a red she'd picked.", sfx: 'hit' },
       { n: "She held it there for a count of thirty, her lips moving. Then she lifted it out into the fixer, slowly, and rocked it, and they looked." },
       { n: "It was pale. Underdeveloped, gray and soft, a ghost of a print. Solar on the stairs. Her own mouth, nearly; and not. Half of it hers and half of it the other one's, caught in the middle of going, the smile stopped halfway up her face like a door stopped halfway open. The eyes caught between half shut and opening. Neither of them. Both. Not her, and not the kept girl, and not not-there. Something in between." },
       // CG: eqx-in-between (in, art batch 224, Dec 4) — a tiny tiled bathroom darkroom lit deep red by a safelight, a girl kneeling at a bathtub lifting a pale half-developed black-and-white photo of another girl's face out of a tray with tongs, a line of pegged prints dripping over the tub, the second girl kneeling beside her, both staring at the print.
@@ -1635,12 +1635,12 @@
       { ifRoute: 'romance', then: [
         { n: "She put the tongs down on the edge of the tub. Then she turned round on her knees on the bathmat and took Solar's face in both her careful, chemical-smelling hands and looked at it in the red, very close, the way she'd looked at the print, as if checking it had stopped where it should; and whatever she found there, it was enough. She kissed her." },
         { n: "It wasn't careful. Solar's back was against the cold tiles and then against the edge of the sink, the enlarger's board rattling, and Minji was pressed into her the whole length of her, warm through two sweaters, her mouth at Solar's throat, her hair coming down out of its pencil, and over their heads February dripped on the line, a drop at a time, onto both of them, and neither of them noticed until they were wet." },
-        { n: "Three knocks on the door. Spaced. Polite. And a voice saying its own name, and then *I can smell the fixer from the lobby*, and *it's half eleven*, and *I've put the tea on the floor*, and *I'm going to go and stand in the hallway again*, and the sound of him going, and then the two of them on the bathmat in the red laughing until they couldn't breathe." },
+        { n: "Three knocks on the door. Spaced. Polite. And a voice saying its own name, and then *I can smell the fixer from the lobby*, and *it's half eleven*, and *I've put the tea on the floor*, and *I'm going to go and stand in the hallway again*, and the sound of him going, and then the two of them on the bathmat in the red laughing until they couldn't breathe.", sfx: 'knock' },
         { n: "She didn't turn the safelight off until two. It was hers. She'd picked it." }
       ], else: [
         { n: "She put the tongs down. They sat side by side on the edge of the tub in the red with their feet in the dry bottom of it beside the trays, shoulder to shoulder, and watched February drip on the line, and Minji put her head on Solar's shoulder and left it there." },
         { s: 'minji', f: 'neutral', t: "...Best friend in a darkroom. That's not on the list. I'm adding it. Item six. It's the best item. It smells terrible." },
-        { n: "Three knocks on the door at half eleven. Jaehyun's voice, saying its name, saying he could smell the fixer from the lobby, saying the tea was on the floor. Minji said *thank you* through the door, and he went to stand in the hallway again, and they drank it on the edge of the tub, in the red, which was hers." }
+        { n: "Three knocks on the door at half eleven. Jaehyun's voice, saying its name, saying he could smell the fixer from the lobby, saying the tea was on the floor. Minji said *thank you* through the door, and he went to stand in the hallway again, and they drank it on the edge of the tub, in the red, which was hers.", sfx: 'knock' }
       ] },
       { ifTaken: 'minji', then: [
         { ifRomance: 'haechan', then: [ // Dec 13 2026 (Kat's answers) (ifTaken fires for any other romance; the Haechan print fits his route only)

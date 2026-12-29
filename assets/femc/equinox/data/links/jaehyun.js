@@ -179,7 +179,7 @@
       { s: 'jaehyun', f: 'neutral', t: "...Three knocks, Solar." },
       { n: "She went home the long way, up the hill. At the top, without meaning to, she stopped at the dorm gate and looked back down the street, toward the river, toward the third house at the bottom, where, on the night of the knocks, something had stood at a door in the red and knocked twice and waited, very politely, for someone to let it in." },
       { n: "There was nobody there. There was a lamp, and a gate, and a door. Under the lamp, on the doorstep of the third house, somebody had set a single rice cake on a paper napkin, neatly, the way you'd leave something for a neighbor." },
-      { n: "She went inside and checked the latch twice, and then, without knowing why, a third time." }
+      { n: "She went inside and checked the latch twice, and then, without knowing why, a third time.", sfx: 'latch' }
     ] },
     { after: '4/23', title: '2: chalk', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
       { bg: 'naganaki-shrine-spring' },
@@ -396,7 +396,7 @@
           { s: 'jaehyun', f: 'neutral', t: "...Noted." },
           { n: "He said it in the scoreboard voice. He looked at the watch for a long moment. Then he put it on. He buckled the wide rubber strap round his left wrist, the clasp going into the old scratches on the steel as if it had never been away, and the dead gray face sat there on his arm like a stone in a ring." },
           { s: 'jaehyun', f: 'serious', t: "That's the answer I'd have given. That's the answer I'd have given if somebody asked me. I don't know why it feels like somebody kicked me." },
-          { n: "He ran the stairs. Up, turn, down. She sat at the bottom with the umbrella and watched him do it twice, three times, at the pace that didn't change, and the third time, at the top, under the torii, he stopped, and stood there in the rain for a long time with his back to her, and she could see his lips moving. Counting." }
+          { n: "He ran the stairs. Up, turn, down. She sat at the bottom with the umbrella and watched him do it twice, three times, at the pace that didn't change, and the third time, at the top, under the torii, he stopped, and stood there in the rain for a long time with his back to her, and she could see his lips moving. Counting.", sfx: 'run-concrete' }
         ] }
       ] },
       { cg: null },
@@ -800,7 +800,7 @@
       { n: "There was no entry after that. There was a blank page, and then another blank page." },
       { s: 'jaehyun', f: 'sad', t: "She wasn't timing me. All those years. Dad had the app and the box with the glass in it and the splits, and I thought that was everyone. That was the house. That was how you were seen in our house." },
       { s: 'jaehyun', f: 'sad', t: "And she was writing down whether I came home. That's all. Every morning. Whether I came back and whether I ate. She wasn't waiting to hear how I did. She was waiting to hear that I came home." },
-      { n: "He shut the notebook. He held it on his knee with both hands." },
+      { n: "He shut the notebook. He held it on his knee with both hands.", sfx: 'book-close' },
       { s: 'jaehyun', f: 'neutral', t: "I came here so nobody would be waiting to hear how I did. That was the whole thing. That's what I asked you for, in the rain." },
       { ifEvent: 'eqx-1122', then: [
         { s: 'jaehyun', f: 'serious', t: "And somebody was waiting. The whole time. Just not for that. And now she's back, and she sleeps with the light on, and you can't touch her back, and she hasn't once asked me if I came home. She looks at me like she's trying to remember if she ever did." }
@@ -1359,7 +1359,7 @@
   afterMax: [
     { place: 'Naganaki Shrine · The Steps', time: 'After School', scene: [
       { bg: 'naganaki-shrine-winter' },
-      { n: "He was running the steps. Not at the pace that didn't change. At a different one every time; fast and then very slow and then fast again, for no reason Solar could see, and at the top, instead of turning at the torii, he stood there for a moment looking at the town, and then came down." },
+      { n: "He was running the steps. Not at the pace that didn't change. At a different one every time; fast and then very slow and then fast again, for no reason Solar could see, and at the top, instead of turning at the torii, he stood there for a moment looking at the town, and then came down.", sfx: 'run-concrete' },
       { n: "At the bottom, on the bottom step, there was a paper cup of hot barley tea with a lid on it, steaming. Nobody else was there. Solar knew whose it was. Their father had started leaving one at four o'clock on the bottom step on his way back from the station, and not staying, and not saying." },
       { s: 'jaehyun', f: 'neutral', t: "He doesn't stay. He doesn't watch. He puts it there and goes. I asked him why. He said, *so you'll know someone came by.*" },
       { s: 'jaehyun', f: 'happy', t: "...It's always too hot. He doesn't know how long it takes me. He doesn't time it. It's perfect. It's the worst tea I've ever had." },

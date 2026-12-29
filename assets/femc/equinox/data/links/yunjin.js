@@ -378,7 +378,7 @@
         { s: 'yunjin', f: 'neutral', t: "Come on. I'm walking back the long way. Past the shrine. Not the river. I don't do the river after dark anymore. I'm not saying why. I'm just a girl with a route." }
       ] },
       { place: 'Iwatodai Dorm · Solar\'s Room', time: 'Night', bg: 'solar-dormroom-night', soft: true },
-      { n: "At eleven there was a knock at her door. Three soft ones, very fast, and then Yunjin's voice through the wood, *it's me, it's just me, it's the normal me*, which in this house in this year was its own kind of password." },
+      { n: "At eleven there was a knock at her door. Three soft ones, very fast, and then Yunjin's voice through the wood, *it's me, it's just me, it's the normal me*, which in this house in this year was its own kind of password.", sfx: 'knock' },
       { n: "She came in in a big T-shirt with her pillow under her arm and stood in the middle of the floor and looked at the ceiling light, and then at Solar, and then at the light again." },
       { s: 'yunjin', f: 'flustered', t: "Don't make it weird. I'm trying something. I want to see if I can do it with somebody in the room." },
       { choose: [
@@ -796,7 +796,7 @@
           { s: 'yunjin', f: 'neutral', t: "Junpei says it stops hurting after about a month. Then he said *a year, tops*. Then he said *I'm kidding*. He wasn't." }
         ] }
       ] },
-      { n: "She knocked her can against Solar's without looking, the dull tin clink, and drank, and made the face. Her hands round the can were scraped across the knuckles, three long pink lines on the back of the right one, the gravel of a garden on the Second Hill, and she didn't seem to have noticed them." },
+      { n: "She knocked her can against Solar's without looking, the dull tin clink, and drank, and made the face. Her hands round the can were scraped across the knuckles, three long pink lines on the back of the right one, the gravel of a garden on the Second Hill, and she didn't seem to have noticed them.", sfx: 'can' },
       { s: 'yunjin', f: 'happy', t: "Every light. I slept with every light on. The first night, the second night, every night. The ceiling one and the desk one and the one in the hall and my phone torch, on, on the pillow, like an idiot." },
       { s: 'yunjin', f: 'happy', t: "Hanni came in at three on the second night to turn the ceiling one off. To save electricity. I screamed at her. Happily. She screamed back. Hyein came in and screamed because we were screaming. Koromaru barked. Mitsuru came up in her dressing gown and looked at us and went away again without saying anything. It was the best night of my life." },
       { s: 'yunjin', f: 'serious', t: "I'm scared, Sol. All the time. Since the garden. I'm so scared." },

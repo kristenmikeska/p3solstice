@@ -416,7 +416,7 @@
           { s: 'jungwon', f: 'flustered', t: "...One moment, please." },
           { n: "He said it in the calmest voice she had ever heard come out of a human being, with his tie round his neck like a scarf and his shirt half out and her lipstick on his jaw. He fixed none of it. He went to the door and opened it six inches, exactly, and stood in the gap so that the new president could see nothing at all but the most composed face in Gekkoukan, and asked if he could help." },
           { n: "The new president had left his umbrella. Jungwon reached behind the door without looking, found it in the stand, and handed it through the gap. The boy thanked him three times and bowed twice and fled down the corridor so fast his shoes squeaked." },
-          { n: "Jungwon shut the door, and turned the catch again, and leaned his back against it, and slid down it, slowly, until he was sitting on the floor, and put his face in his hands, and laughed until he couldn't breathe." },
+          { n: "Jungwon shut the door, and turned the catch again, and leaned his back against it, and slid down it, slowly, until he was sitting on the floor, and put his face in his hands, and laughed until he couldn't breathe.", sfx: 'door-close' },
           { s: 'jungwon', f: 'happy', t: "He saw. He definitely saw. He's going to think about that for the rest of his life. I've ruined a second-year." },
           { s: 'solar', f: 'happy', t: "You handed him his umbrella." },
           { s: 'jungwon', f: 'flustered', t: "I'm very well brought up. Both times." }
@@ -581,7 +581,7 @@
       { ifFlag: 'eqx-bday-gift-seoul', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "The council's card from her birthday was on her desk at the dorm in its guesthouse envelope, the red stamp slightly crooked. *The council notes, for the record, that today was a day.* She'd read it more often than anything she'd been assigned for class." }
       ] },
-      { n: "She knocked three times." },
+      { n: "She knocked three times.", sfx: 'knock' },
       { s: 'jungwon', f: 'happy', t: "...Three. Good. Come in. Mind the floor." },
       { n: "The floor was paper. Not all of it. Two long strips of it, laid out side by side from the window to the door like two runners in a hall, sheets of the cheap squared exam paper you could buy at any konbini taped end to end, and both strips were covered in writing. Lists. Numbered. One strip in the round hand. One in the sharp one." },
       { n: "He was sitting cross-legged between them in a T-shirt and his old Hanlim gym shorts, gone soft with washing, his hair damp at the nape, a pen in his teeth and another behind his ear, and he looked up at her with the expression of a man who knew perfectly well how this looked and had decided, some hours ago, that he didn't care." },
@@ -712,7 +712,7 @@
           { n: "He was in a towel with a toothbrush in his mouth, coming back from the bathroom at the end, and he stopped, and looked at her, and at the sign on the door behind her, *Studying. Knock. (Not twice.)*, and took the toothbrush out." },
           { s: 'jay', f: 'neutral', t: "...Morning." },
           { s: 'solar', f: 'flustered', t: "Morning." },
-          { n: "He put the toothbrush back in and walked past her to his own door and went in and shut it, without a word, without a look, with the perfect manners of someone from a house on a hill where you learned very young not to see who came down which stairs. Then, through the door, very faintly, she heard him start laughing, and Niki say *what*, and Jay say *nothing, go back to sleep, nothing, I saw nothing*." }
+          { n: "He put the toothbrush back in and walked past her to his own door and went in and shut it, without a word, without a look, with the perfect manners of someone from a house on a hill where you learned very young not to see who came down which stairs. Then, through the door, very faintly, she heard him start laughing, and Niki say *what*, and Jay say *nothing, go back to sleep, nothing, I saw nothing*.", sfx: 'door-close' }
         ] },
         { t: "Walk me home. Before curfew.", notes: 2, then: [
           { s: 'jungwon', f: 'happy', t: "Before curfew. Noted. Carried." },
@@ -1028,7 +1028,7 @@
         ] },
         { t: "He's staying. I'll make sure he eats.", notes: 2, then: [
           { s: 'jungwon', f: 'flustered', t: "...Overruled by the chair, apparently." },
-          { n: "He went up the steps. At the top he stopped beside her, close, and said it very low, in the old careful Korean, so that Mr. Kim wouldn't follow." },
+          { n: "He went up the steps. At the top he stopped beside her, close, and said it very low, in the old careful Korean, so that Mr. Kim wouldn't follow.", sfx: 'steps-concrete' },
           { s: 'jungwon', f: 'neutral', t: "That's twice in one minute somebody's told me to stay. I'm staying anyway. I'd like it noted that I chose to." }
         ] }
       ] },

@@ -213,7 +213,7 @@
       ] },
       { n: "The five-fifty home came in under them, and went out. The gates went *pon, pon, pon*. The lamp at the boarding house gate came on all by itself, the way it did every evening, a small yellow point at the end of the river street, and Danielle looked at it without lifting her phone, and Solar watched her not lift it, for a long time." },
       { s: 'danielle', f: 'neutral', t: "Walk me back? Rule of twos. Mitsuru's very serious about it. I'm very serious about Mitsuru." },
-      { n: "They went down the stairs together, and at the bottom, on the street, Danielle took Solar's arm, lightly, the way you'd take the arm of someone at a party you didn't fully trust and didn't want to lose in the crowd, and steered them the long way, round by the shrine, away from the river, without saying that was what she was doing." }
+      { n: "They went down the stairs together, and at the bottom, on the street, Danielle took Solar's arm, lightly, the way you'd take the arm of someone at a party you didn't fully trust and didn't want to lose in the crowd, and steered them the long way, round by the shrine, away from the river, without saying that was what she was doing.", sfx: 'steps-concrete' }
     ] },
     { after: '8/19', title: '2: the seventh', place: 'Iwatodai Station · Overpass', time: 'Daytime', music: 'mystery', scene: [
       { bg: 'iwatodai-station-overpass' },
@@ -229,7 +229,7 @@
           { s: 'danielle', f: 'neutral', t: "Four hundred and twenty. Three coffees. I don't charge interest. I'm not a monster. I charge in other ways." }
         ] },
         { t: "(Take it and clink it against hers.)", notes: 3, then: [
-          { n: "She clinked her cup against Danielle's. Plastic on plastic, a dull little *tok*, nothing. Danielle looked at the two cups touching for a second longer than she needed to, over the top of her sunglasses." },
+          { n: "She clinked her cup against Danielle's. Plastic on plastic, a dull little *tok*, nothing. Danielle looked at the two cups touching for a second longer than she needed to, over the top of her sunglasses.", sfx: 'glass' },
           { s: 'danielle', f: 'neutral', t: "Cheers. To nothing. I'm not toasting anything. Don't read into it." }
         ] },
         { t: "You bought two. You were waiting for me.", notes: 3, then: [
@@ -1138,7 +1138,7 @@
           { n: "She took hold of it at the top, by the date, and tore. It came away clean, the whole page, with a sound much too loud for the hall. She folded it in four and put it in her blazer." },
           { n: "Under it, the next page was cream and clean. And then, as they watched, not clean. The ridge of the date came up through it from the page beneath that didn't exist anymore, pressed into the paper from underneath, *The twentieth*, as if a thumb were pushing it up from the other side." },
           { s: 'danielle', f: 'neutral', t: "...Okay. Okay, no. Close it. Close the book." },
-          { n: "Solar closed the book. The page in her blazer stayed folded, and stayed there, and she didn't take it out again that day or the next." }
+          { n: "Solar closed the book. The page in her blazer stayed folded, and stayed there, and she didn't take it out again that day or the next.", sfx: 'book-close' }
         ] },
         { t: "(Take the pencil and cross out every name, the way someone crossed out the cook's.)", notes: 3, when: { ifFlag: 'eqx-trio-wednesdays' }, flag: 'eqx-danielle-book-crossed', then: [
           { n: "The pencil on its string was cold. She drew a line through the first name she reached, and it went through the paper easily, and the name stayed, under the line, perfectly legible, in its own hand. She drew another. And another. They all stayed." },
@@ -1446,7 +1446,7 @@
       { s: 'danielle', f: 'neutral', t: "...Come and find me in the lobby. In whichever. If you're there. If it's that one. Come and stand in it with me. I'll buy the coffee. First time in history. I'll even pay." },
       { s: 'solar', f: 'neutral', t: "Hundred and twenty." },
       { s: 'danielle', f: 'happy', t: "It's two dollars fifty at home. You're going to be appalled. You've been spoiled." },
-      { n: "They went down the stairs together. At the bottom Danielle took her arm, the old way, through the elbow, and they turned up the hill toward the shrine, the long way round, away from the river; and then, at the corner, without saying anything, Danielle stopped, and turned them both round, and they went the short way instead. Down past the end of the river street, past the shut gate and the black tree, under the lamps. She didn't look down it. She didn't not look down it either. She just walked past it, at a normal speed, arm in arm, the way you walk past a house on your own street, talking, the whole way, about nothing, about the price of coffee, about what you could buy in Syracuse for two dollars fifty, and Solar listened, and didn't count the lamps, and neither of them, for the length of the street, knew a single thing." }
+      { n: "They went down the stairs together. At the bottom Danielle took her arm, the old way, through the elbow, and they turned up the hill toward the shrine, the long way round, away from the river; and then, at the corner, without saying anything, Danielle stopped, and turned them both round, and they went the short way instead. Down past the end of the river street, past the shut gate and the black tree, under the lamps. She didn't look down it. She didn't not look down it either. She just walked past it, at a normal speed, arm in arm, the way you walk past a house on your own street, talking, the whole way, about nothing, about the price of coffee, about what you could buy in Syracuse for two dollars fifty, and Solar listened, and didn't count the lamps, and neither of them, for the length of the street, knew a single thing.", sfx: 'steps-concrete' }
     ] }
   ],
   // After MAX (round 5): time with her once rank 10 has played (core.js afterMax: rotates at her home spot until the year ends).

@@ -164,7 +164,7 @@
     cast: { solar: 'Solar', jaehyun: 'Jaehyun', minji: 'Minji' },
     scene: [
     { bg: 'iwatodaidorm-front-night', music: 'night' },
-    { n: "Three knocks. Then her name, through the door, low. Then his own. Then nothing, which was the part of the procedure that was the point, and she went to her window, as she'd gone to her window every time he'd done it since April, and looked down, and he was standing at the gate under the light where she could see him, with his hands where she could see them, and he lifted the left one and waved, Hanni's addition, the way you'd wave at a ship." },
+    { n: "Three knocks. Then her name, through the door, low. Then his own. Then nothing, which was the part of the procedure that was the point, and she went to her window, as she'd gone to her window every time he'd done it since April, and looked down, and he was standing at the gate under the light where she could see him, with his hands where she could see them, and he lifted the left one and waved, Hanni's addition, the way you'd wave at a ship.", sfx: 'knock' },
     { n: "It was twenty to twelve. She went down." },
     { n: "Minji was at the corner, under the next streetlight down, sitting on a low wall with her camera in her lap, not filming. She lifted a hand when Solar came out. Twos. She'd walked him over. She'd walk him back. She was looking very carefully at the other end of the street." },
     // CG: eqx-through-the-bars — (95B, Dec 28) through the bars
@@ -1154,7 +1154,7 @@
     { n: "Solar knew the voice. She'd have known it anywhere. She'd been hearing it on recordings her whole life: on old videos at Thanksgiving, on a cassette in a drawer in a house on a hill, on the camcorder tape Mr. Kim played every New Year whether anyone wanted it or not." },
     { n: "It was her voice. Her own. At five years old." },
     { place: 'Moonlight Bridge', time: 'The Red Hour', bg: 'eqx-moonlightbridge', music: 'tension' }, // the bridge's second view, red (40.78, art batch 205),
-    { n: "She ran. They all ran. Back down the bridge toward the knot at the end of it, and the bridge ran away from them under their feet, lamp after lamp after lamp, and they gained on it, and lost, and gained, and the fathers ran with her, and Akihiko ahead of all of them with his taped hand out in front of him as if he could take hold of the distance and pull." },
+    { n: "She ran. They all ran. Back down the bridge toward the knot at the end of it, and the bridge ran away from them under their feet, lamp after lamp after lamp, and they gained on it, and lost, and gained, and the fathers ran with her, and Akihiko ahead of all of them with his taped hand out in front of him as if he could take hold of the distance and pull.", sfx: 'run-concrete' },
     { n: "And because it was so far, and because it took so long, they saw everything." },
     { n: "There was something with the mothers. Low. About the height of a child. Solar couldn't see it properly. Nobody could; they compared it afterward and nobody had seen the same thing. It was a shape in the red at the edge of the walk, a smudge in the air like heat over a road, and it hummed, it hummed the lullaby, three up, two down, a long one, and the whole bridge hummed with it in its cables." },
     { n: "Kubo stepped in front of it. The young one, with the earpiece. He had his hand up, the way you'd stop traffic, and he was saying something, *ma'am, ma'am, behind me, please*, and the thing in the air took him by the wrists." },

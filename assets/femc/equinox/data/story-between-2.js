@@ -67,7 +67,7 @@
     { n: "Below them, on the sixth stair, Haechan's head had come up. Not to the kitchen. To the landing. He'd felt it from two stairs down, the way he'd felt it last week; Solar watched him not turn his head; watched him put his hand, very casually, flat on the stair beside Taejoon's foot, as if to keep something from sliding." },
     { n: "The shadow on the kitchen ceiling stopped moving." },
     { n: "The kitchen light went off." },
-    { n: "And the kitchen door at the end of the hall slid open, and Mrs. Oka came out of it into the lamplight with a tray: small, gray, smiling, her kimono sleeves tied back and her white gloves on and a tray with four cups on it, steaming, and a plate with four rice cakes in a ring." },
+    { n: "And the kitchen door at the end of the hall slid open, and Mrs. Oka came out of it into the lamplight with a tray: small, gray, smiling, her kimono sleeves tied back and her white gloves on and a tray with four cups on it, steaming, and a plate with four rice cakes in a ring.", sfx: 'door-open' },
     { s: 'mrsoka', f: 'happy', t: "Oh, there's more of you tonight! I thought I heard the door. I made extra. I always make extra, don't I, Mr. Lee. You never know who's going to come and sit with you." },
     { n: "Aigis's shoulder was still against Solar's. It didn't move. But Solar felt something happen inside it, a tiny hard stop, the way you feel a car's engine catch through the seat." },
     { s: 'aigis', f: 'neutral', t: "...Seventy-two." },
@@ -83,7 +83,7 @@
     { n: "On the seventh stair, Taejoon lifted the cup." },
     { choose: [
       { t: "(Go down the stairs. Take the cup out of his hands.)", flag: 'eqx-bt-cup-taken', then: [
-        { n: "She went down past Haechan on the wrong side, the outside, the stair creaking, and crouched on the sixth beside him, and put her hands round her father's on the cup." },
+        { n: "She went down past Haechan on the wrong side, the outside, the stair creaking, and crouched on the sixth beside him, and put her hands round her father's on the cup.", sfx: 'creak' },
         { s: 'solar', f: 'neutral', t: "Let me have it, Appa. I'm cold." },
         { n: "He looked at her. He looked at her a long time, the way he'd looked at her in another house when she came home late and smelled of the harbor and lied about where she'd been, and let the lie stand because the truth would have cost her more. Then he opened his hands." },
         { n: "She took the cup. She held it. She didn't drink it. She held it in her lap until it stopped steaming and then until it was cold all the way through, the china going cool against her palms, and nobody said anything about it, and when they left, after the hour, she carried it out to the garden in the dark and poured it into the roots of the persimmon tree, which seemed right, somehow, and set the empty cup upside down on the lid of the well." }
@@ -263,7 +263,7 @@
     { s: 'edogawa', f: 'neutral', t: "The mother tells the children the story of the tiger to make them fall asleep for the tiger. Isn't that—" },
     { n: "He stopped. He looked at the page. His mouth stayed open a little, the way a mouth stays open when the word you were about to say has gone somewhere." },
     { s: 'edogawa', f: 'neutral', t: "...Isn't that the most terrible thing you've ever heard. I sat in her front room and I thought, that's the most terrible thing I've ever heard, and I wrote it down, and she poured me more tea." },
-    { n: "He turned the page. More of his writing. Then less. The loops getting looser, the lines sloping further uphill, the words larger and further apart, like a man writing in the dark, or very tired, or not quite looking at the page. *She says the tree is the important part. She says it's a long part. She says*" },
+    { n: "He turned the page. More of his writing. Then less. The loops getting looser, the lines sloping further uphill, the words larger and further apart, like a man writing in the dark, or very tired, or not quite looking at the page. *She says the tree is the important part. She says it's a long part. She says*", sfx: 'page' },
     { n: "And the next line wasn't his." },
     { n: "Solar saw it before he did. Or he'd seen it and hadn't let himself. It sat at the bottom of the page in a different hand altogether: heavy, pressed so hard into the cheap paper that the pen had nearly gone through, every stroke dented, the long hooked line at the end that went back on itself like something that had started to leave and changed its mind. The hand on the lease. The hand on her enrollment form. The hand on the back of every Tanabata strip." },
     { n: "*Soon, stay the night. It's too long a part for one sitting. She'll tell me which night.*" },
@@ -391,7 +391,7 @@
       { t: "(Go through the gate yourself. Hold the ladder.)", flag: 'eqx-bt-ladder-solar', then: [
         { n: "She went in before he could. Through the gate and across the garden, three steps, four, under the branches, and put her two hands on the ladder's rails, the old wood cold and gritty under her palms, and braced her feet." },
         { s: 'mrsoka', f: 'happy', t: "Oh, you. Always you, isn't it. Always the first to help." },
-        { n: "Above her the ladder creaked. A gloved hand reached past her into the branches. A soft fruit came free of its stem with a sound like a kiss. Solar held the ladder and looked at the rung in front of her face and didn't look up, and didn't look down at the well beside her feet, and didn't look at anything; and behind her, at the gate, Haechan stood in the open gateway with his hands at his sides and didn't come one step further in, and didn't take his eyes off her for one second." }
+        { n: "Above her the ladder creaked. A gloved hand reached past her into the branches. A soft fruit came free of its stem with a sound like a kiss. Solar held the ladder and looked at the rung in front of her face and didn't look up, and didn't look down at the well beside her feet, and didn't look at anything; and behind her, at the gate, Haechan stood in the open gateway with his hands at his sides and didn't come one step further in, and didn't take his eyes off her for one second.", sfx: 'creak' }
       ] },
       { t: "(Let him decide. Say nothing.)", flag: 'eqx-bt-ladder-hc', then: [
         { n: "She didn't say anything. It wasn't hers. She stood on the pavement and let it be his." },
@@ -520,7 +520,7 @@
     { s: 'aigis', f: 'sad', t: "In October I read a kitchen with nobody in it who had a heart. And a small woman who came out of it whose heart did exactly what her face did, every time, to the beat. I've been carrying that number for seven weeks. Seventy-two. I didn't know where to put it down." },
     { s: 'aigis', f: 'neutral', t: "These are people. Their hearts are never what they look like. They're alive." },
     { s: 'aigis', f: 'neutral', t: "I wanted to say it to someone who'd know what I meant." },
-    { n: "Footsteps on the stairs. Slow. Somebody coming down one step at a time with a hand on the wall. Mrs. Kim, in a cardigan of Mitsuru's that was too long in the sleeves and too narrow in the shoulders, with her short hair flat on one side from the armchair, coming down from the bathroom on the third floor because she refused to use the one by the lounge, which she said was Junpei's, coming into the kitchen as if she owned it, which she had, Solar realized, from about eleven o'clock on the first day." },
+    { n: "Footsteps on the stairs. Slow. Somebody coming down one step at a time with a hand on the wall. Mrs. Kim, in a cardigan of Mitsuru's that was too long in the sleeves and too narrow in the shoulders, with her short hair flat on one side from the armchair, coming down from the bathroom on the third floor because she refused to use the one by the lounge, which she said was Junpei's, coming into the kitchen as if she owned it, which she had, Solar realized, from about eleven o'clock on the first day.", sfx: 'steps-wood' },
     { s: 'kim-mom', f: 'neutral', t: "Who made this tea. It's stewed. It's been sitting. Who leaves tea sitting." },
     { s: 'aigis', f: 'neutral', t: "I did, Mrs. Kim. I'm sorry. I wasn't going to drink it." },
     { s: 'kim-mom', f: 'neutral', t: "Then why make it? Hm? Why make tea you're not going to drink?" },

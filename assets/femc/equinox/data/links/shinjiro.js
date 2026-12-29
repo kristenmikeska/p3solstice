@@ -201,7 +201,7 @@
       { n: "No time in. No time out. In the column for the patient, *Hata*. And beside it, in the column for the visitor's name, one short word, written so hard the pen had gone through the paper in two places and dented the pages under it, so deep she could see the ghost of it on the next three sheets." },
       { n: "She knew that hand. She'd seen it on a cream enrollment form, in a register, on a line for a date of birth: heavy, pressed, a hand that wrote like it was carving. She leaned to read the name. She got the first letter. A round one, an O, pressed so deep it was a little pit in the paper." },
       { s: 'nurse', t: "That's not for visitors, dear." },
-      { n: "The nurse closed the book. Not unkindly. She put her hand flat on the cover and left it there, and smiled, and the smile didn't go up to her eyes, and Solar saw that her hand on the blue cloth wasn't quite steady." },
+      { n: "The nurse closed the book. Not unkindly. She put her hand flat on the cover and left it there, and smiled, and the smile didn't go up to her eyes, and Solar saw that her hand on the blue cloth wasn't quite steady.", sfx: 'book-close' },
       { s: 'nurse', t: "Somebody signed in to see Mr. Hata on Saturday night. After we'd locked the ward. Nobody let them in. Nobody saw them. The book was in the drawer, and in the morning it was out on the desk, open at that page." },
       { s: 'nurse', t: "He didn't have anyone, you know. No family. Nobody'd been to see him in the eight months he was here. And then somebody came." },
       { n: "She said it the way people say things they've already said to the police and to the doctor and to their own husband in the kitchen at night, the edges worn off from saying. Then she remembered who she was saying it to, a schoolgirl at the desk, and straightened up, and smiled properly." },
@@ -598,7 +598,7 @@
       ] },
 
       { place: 'Iwatodai Strip · Under an Awning', time: 'Evening', bg: 'iwatodai-strip-rain', soft: true },
-      { n: "Halfway back the rain stopped hanging and came down properly, all at once, the way it did in June when it got bored of being polite, and they ran the last twenty meters to the awning of a shuttered bakery and stood under it with the bags at their feet, the water coming off the edge of the canvas in a sheet a hand's width from their faces, loud as applause." },
+      { n: "Halfway back the rain stopped hanging and came down properly, all at once, the way it did in June when it got bored of being polite, and they ran the last twenty meters to the awning of a shuttered bakery and stood under it with the bags at their feet, the water coming off the edge of the canvas in a sheet a hand's width from their faces, loud as applause.", sfx: 'run-concrete' },
       { n: "She knew it before she'd thought it. Not this awning; another one. A year ago, near enough, the back alley behind the station, a man in a long coat who'd stood under an awning in the rain with her and not said anything for most of an hour, because he didn't know how to say the thing he'd come out to say, which was, it turned out, *thanks*. She looked at him. He was looking at the rain coming off the edge of the canvas, and she watched him find it too, the same afternoon, from the other side." }, // Dec 12 2026 (review) (last year's awning was late June)
       { s: 'shinjiro', f: 'neutral', t: "...Always rains on us. You notice that?" },
       { ifEvent: 'eqx-second-hill', then: [
@@ -801,9 +801,9 @@
           { n: "She didn't remember falling asleep. She remembered the cicadas, and his breath on the back of her neck going slow, and the smell of shiso coming warm off the planter, and then light." },
           { place: 'Iwatodai Dorm · Rooftop', time: 'Early Morning', bg: 'iwatodaidorm-roof-planters', soft: true },
           { n: "Dawn. Pink and hot already, the bay flat as a plate. She woke with his coat over her to the chin and his arm under her head where the pillow had been, and his face in her hair, and her own hand still over his on her hip, and for one second she didn't know which life she was in, and then she did, and didn't move." },
-          { n: "The roof door opened. Akihiko stood in it, in his running clothes, with a towel round his neck and a bottle of water in his hand, at half past five. He looked at the futon. He looked at the tomato plant. He looked at the futon again." },
+          { n: "The roof door opened. Akihiko stood in it, in his running clothes, with a towel round his neck and a bottle of water in his hand, at half past five. He looked at the futon. He looked at the tomato plant. He looked at the futon again.", sfx: 'door-open' },
           { s: 'akihiko', f: 'neutral', t: "...Morning." },
-          { n: "He set the bottle of water down on the top step, very precisely, the way you'd leave something on a doorstep, and closed the door again, quietly, and they heard him go down the stairs two at a time, and then, from the floor below, a long way off, Junpei's voice, sleepy and outraged, *who's running at FIVE THIRTY*, and Akihiko's, flat, *nobody, go back to sleep*." },
+          { n: "He set the bottle of water down on the top step, very precisely, the way you'd leave something on a doorstep, and closed the door again, quietly, and they heard him go down the stairs two at a time, and then, from the floor below, a long way off, Junpei's voice, sleepy and outraged, *who's running at FIVE THIRTY*, and Akihiko's, flat, *nobody, go back to sleep*.", sfx: 'door-close' },
           { n: "Shinjiro hadn't opened his eyes. He'd been awake, she knew, the whole time. His arm under her head had gone stiff as a plank." },
           { s: 'shinjiro', f: 'flustered', t: "...He's gonna say something. Not today. In about a month. When I'm not expecting it. He'll just say it over breakfast. *The tomatoes looked good.*" },
           { s: 'solar', f: 'happy', t: "They do look good." },
@@ -1037,7 +1037,7 @@
       { n: "There was a water tank at the far end, a big square concrete one on legs, and he went and stood ten paces off it, and she understood the plan: the tank was a wall that didn't care where the ball went, and the roof had a chain-link fence round it high enough that nothing went over." },
       { n: "He threw. It came back. He dropped it." },
       { n: "He threw. It came back. He dropped it." },
-      { n: "On the fifth throw the stairwell door banged open behind them and Koromaru came out onto the roof at a dead run, ears flat, tongue out, having heard a ball from three floors down the way he always heard a ball, and after that it was a different game. Shinjiro threw; the tank sent it back; his right hand dropped it; and Koromaru had it before it had finished bouncing and brought it back, not to Shinjiro, to her, and dropped it at her feet, wet, and sat, and looked at her with total faith." },
+      { n: "On the fifth throw the stairwell door banged open behind them and Koromaru came out onto the roof at a dead run, ears flat, tongue out, having heard a ball from three floors down the way he always heard a ball, and after that it was a different game. Shinjiro threw; the tank sent it back; his right hand dropped it; and Koromaru had it before it had finished bouncing and brought it back, not to Shinjiro, to her, and dropped it at her feet, wet, and sat, and looked at her with total faith.", sfx: 'door-open' },
       { s: 'shinjiro', f: 'neutral', t: "...Traitor." },
       { n: "So she threw it. Underarm, not hard, at his right hand. And he dropped it. And Koromaru brought it back. She lost count somewhere in the teens and then found it again, because he was counting, under his breath, the number of the throw and then *no* after it, every time, as if he were keeping a ledger." },
       { choose: [
@@ -1638,7 +1638,7 @@
         { s: 'shinjiro', f: 'flustered', t: "...Not tonight. Gotta be up at six. Check on 'em." },
         { s: 'solar', f: 'happy', t: "Okay." },
         { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', soft: true },
-        { n: "At two she went down the hall in her socks and opened his door without knocking, and he was lying on his back in the dark with his eyes open, and he looked at her in the doorway and didn't say anything at all, and lifted the edge of the blanket." },
+        { n: "At two she went down the hall in her socks and opened his door without knocking, and he was lying on his back in the dark with his eyes open, and he looked at her in the doorway and didn't say anything at all, and lifted the edge of the blanket.", sfx: 'steps-carpet' },
         { n: "At six he was gone. She heard him on the back stairs, going down, slow, his weight on the left, to lift a box off ten seedlings and look at them and turn them a quarter to the light; and then she heard him coming back up, and the door, and the cold of him getting back in beside her, and his voice against the back of her neck, rough with not having slept." },
         { s: 'shinjiro', f: 'neutral', t: "...Straight. All of 'em. Yours is pushy. Go back to sleep." }
       ], else: [
@@ -2118,7 +2118,7 @@
         { s: 'solar', f: 'happy', t: "You're doing nothing in it." },
         { s: 'shinjiro', f: 'happy', t: "...Hah. Yeah. This is doing nothing. Best nothing I ever did." },
         { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', music: 'romance', soft: true },
-        { n: "In his room he let her in first and shut the door and stood with his back to it, the way he'd stood on the roof with his back to the stairwell, the one door, and looked at her in the dark, all of her, the way he'd looked at the first snow, for a long time, as if there might be a second one." },
+        { n: "In his room he let her in first and shut the door and stood with his back to it, the way he'd stood on the roof with his back to the stairwell, the one door, and looked at her in the dark, all of her, the way he'd looked at the first snow, for a long time, as if there might be a second one.", sfx: 'door-close' },
         { n: "It was slow. He wanted it slow, and didn't say so, and she knew; his hands shaking on her and not hiding it, the bad one losing her and finding her and the good one never letting her go, the three pale lines on his chest warm under her palms, and his breath going rough against her throat the way it went over a pot he'd been told not to lift the lid off. He didn't say anything that sounded like a goodbye, and neither did she, and somewhere in it she understood that they weren't going to, that it wasn't the kind of thing either of them knew how to say and they'd both decided, without saying, to be bad at it together." },
         { n: "She woke at six. He was at the window, in his shirt, with the curtain held back an inch in his right hand, looking out." },
         { s: 'solar', f: 'neutral', t: "Snow?" },

@@ -254,7 +254,7 @@
     { s: 'haechan', f: 'neutral', t: "You said it with your whole face. Come in. Shut the door. The machines are loud and Junpei's room is right above, and he talks in his sleep, and tonight he's betting on the weather." },
     // CG: eqx-dryer-at-eleven — (97K, Dec 28) the laundry room
     { cg: 'eqx-dryer-at-eleven' },
-    { n: "She shut the door and got up on the counter by the sink, where the detergent lived, and sat with her knees up. The room was small and warm and smelled of hot cotton and the cheap lavender softener Aigis had bought by the crate, and the dryer turned, *thump, thump*, a zip going round in it with everything else, and it was the most ordinary sound in the world, and he was listening to it like it was going to tell him something." },
+    { n: "She shut the door and got up on the counter by the sink, where the detergent lived, and sat with her knees up. The room was small and warm and smelled of hot cotton and the cheap lavender softener Aigis had bought by the crate, and the dryer turned, *thump, thump*, a zip going round in it with everything else, and it was the most ordinary sound in the world, and he was listening to it like it was going to tell him something.", sfx: 'door-close' },
     { s: 'haechan', f: 'neutral', t: "Did you get my text?" },
     { s: 'solar', f: 'neutral', t: "About boats." },
     { s: 'haechan', f: 'neutral', t: "About standing on my left. Left side's the good side. I meant that. I'm saying it again in person so it's in the record." },
@@ -754,7 +754,7 @@
     { n: "He looked up. He saw her lift her hand. And he beamed, the way he beamed at everyone, and called out, warmly, over the radio and the *chk* of the pricing gun:" },
     { n: "*Come again! First time, wasn't it? Come again!*" },
     { n: "She'd been in the shop for twenty-five minutes. She'd stood at his counter. She'd told him, or she hadn't, about the long table. Mitsuko, beside him, didn't look up from her pricing, but her hands had stopped." },
-    { n: "Solar lifted her hand higher, and smiled, the bright one, and said *I will*, and let the door shut, and the bell went over it, and she stood under the awning on the Strip in the heat with Haechan beside her, holding his detective novel in both hands, and didn't move for a while." },
+    { n: "Solar lifted her hand higher, and smiled, the bright one, and said *I will*, and let the door shut, and the bell went over it, and she stood under the awning on the Strip in the heat with Haechan beside her, holding his detective novel in both hands, and didn't move for a while.", sfx: 'door-close' },
     { s: 'haechan', f: 'neutral', t: "...He forgot you. Between the counter and the door." },
     { s: 'solar', f: 'neutral', t: "He forgot me in March. This is just him doing it again." },
     { s: 'haechan', f: 'sad', t: "Yeah. Okay. You don't have to make it sound fine, though. Not to me. It's not fine." },

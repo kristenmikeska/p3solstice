@@ -257,7 +257,7 @@
           { s: 'rio', f: 'neutral', t: "Nobody's rubbing anything out. I'm just saying. Nobody's rubbing out the snow one." }
         ] },
         { t: "(Don't say anything. Close the notebook gently.)", notes: 2, then: [
-          { n: "She closed the notebook, gently, both hands, over the list and the photo and the clipping. Saori watched her do it the way she'd watched her close the tale book, and her shoulders came down, and Rio, beside her, let out a breath that was almost a laugh." },
+          { n: "She closed the notebook, gently, both hands, over the list and the photo and the clipping. Saori watched her do it the way she'd watched her close the tale book, and her shoulders came down, and Rio, beside her, let out a breath that was almost a laugh.", sfx: 'book-close' },
           { s: 'rio', f: 'neutral', t: "...Yeah. Okay. That's an answer. That's a good answer. That's a *we'll see.*" }
         ] }
       ] },
@@ -316,7 +316,7 @@
       { s: 'saori', f: 'flustered', t: "Rio." },
       { s: 'rio', f: 'serious', t: "She did. She told me. She's standing at a gate, and it's a nice evening, and somebody inside's asking her to come in for something to eat. Every night. Same gate. Same voice. And every night she gets one step closer before she wakes up." },
       { s: 'saori', f: 'sad', t: "...It was a very kind voice. That's the thing. I'm sorry. I don't know why I'm apologizing. It was the kindest voice. I wanted to go in so much I woke up crying about not going in." },
-      { n: "The gym fire door banged in the wind. Forty voices counted to thirty and started again. Saori held her elbows. Solar felt it go down her back, the line, nape to spine, the way it always went, cold and exact, and the rain dripped off the gutter in front of their knees in a curtain, and she didn't look past it at the courtyard, at the well, at the plank lid dark with wet." },
+      { n: "The gym fire door banged in the wind. Forty voices counted to thirty and started again. Saori held her elbows. Solar felt it go down her back, the line, nape to spine, the way it always went, cold and exact, and the rain dripped off the gutter in front of their knees in a curtain, and she didn't look past it at the courtyard, at the well, at the plank lid dark with wet.", sfx: 'door-close' },
       { s: 'rio', f: 'neutral', t: "So I took it off her." },
       { n: "Rio unzipped the front pocket of her racket bag and took out a clear plastic sandwich bag. Inside it was a tennis ball with her initials on it in marker, the one that had gone down the well in April and come back dry. And folded small beside the ball, in the same bag, a square of photocopy paper, dark, the toner gone gray at the folds." },
       { s: 'rio', f: 'serious', t: "They live together now. In my locker. The ball and the picture. Things that came back that shouldn't have. I'm keeping them in one bag so I know where they are. I don't look at it. I just know where it is." }, // Dec 12 2026 (review) (the ball came back from the school well)
@@ -334,7 +334,7 @@
         ] }
       ] },
       { ifEvent: 'eqx-last-grain', then: [
-        { n: "Saori opened the notebook. There was a new cutting pressed flat in it, small, three lines, from a paper Solar hadn't seen. *Gekkoukan student, 18, found deceased at private residence, Iwatodai. Asphyxiation. No suspicious circumstances.*" },
+        { n: "Saori opened the notebook. There was a new cutting pressed flat in it, small, three lines, from a paper Solar hadn't seen. *Gekkoukan student, 18, found deceased at private residence, Iwatodai. Asphyxiation. No suspicious circumstances.*", sfx: 'book-open' },
         { s: 'rio', f: 'sad', t: "He was in my year. Suemitsu. He sold me water once. Last spring. It was supposed to cure stuff. I bought it because he looked so pleased with himself. It didn't cure anything. It was just water." },
         { s: 'rio', f: 'serious', t: "No suspicious circumstances. They read it out at assembly. The principal said it. Everybody bowed. Nobody said where. I knew where. Everybody in the dorm knew where." },
         { s: 'saori', f: 'sad', t: "Two in their sleep. And now one at a table. I keep the cuttings. I'm sorry. I don't know who I keep them for. Somebody should." }
@@ -492,7 +492,7 @@
           { s: 'rio', f: 'flustered', t: "I *know* I did. That's what's so annoying." }
         ] },
         { t: "(Cover Saori's side as well as yours. Run for everything.)", notes: 2, then: [
-          { n: "She ran for everything. Both halves of the court, every ball, Saori's and hers, back and forth along the baseline in the orange light until she was soaked and laughing and couldn't breathe, and Saori stood in the middle of her half with her racket held up in front of her like a shield and cheered every time Solar went past her, *sorry, sorry, go on, sorry*." }
+          { n: "She ran for everything. Both halves of the court, every ball, Saori's and hers, back and forth along the baseline in the orange light until she was soaked and laughing and couldn't breathe, and Saori stood in the middle of her half with her racket held up in front of her like a shield and cheered every time Solar went past her, *sorry, sorry, go on, sorry*.", sfx: 'run-concrete' }
         ] }
       ] },
       { n: "When it was too dark to see the ball they sat down on the court itself, all three of them, on the warm green, with their backs against the net post, and drank from Rio's one water bottle in turn." },
@@ -858,7 +858,7 @@
       { n: "*21 DEC.*" },
       { s: 'saori', f: 'neutral', t: "Every morning. I set it to the day when I open, and every morning when I come in it's on the twenty-first of December again. I don't know who turns it. The librarian says it isn't her. The cleaner doesn't come in here." },
       { s: 'saori', f: 'neutral', t: "So I turn it back. Every morning. Sorry. It's very small. I know it's very small. It's the smallest thing that's happened all year. I just don't like a stamp that's decided something." },
-      { n: "She turned the wheels with her thumbnail, click, click, to today, and put it down on the desk face down, and laid her hand flat on top of it, the way she laid her hand on the notebook, the way you'd keep a lid on something." },
+      { n: "She turned the wheels with her thumbnail, click, click, to today, and put it down on the desk face down, and laid her hand flat on top of it, the way she laid her hand on the notebook, the way you'd keep a lid on something.", sfx: 'tap' },
       { ifFlag: 'dead.aigis', then: [
         { s: 'rio', f: 'sad', t: "They said Aigis-san transferred. At homeroom. One sentence. *Aigis has returned abroad for family reasons.* And then the register, like nothing." },
         { s: 'saori', f: 'sad', t: "There's no cutting. I looked. Every paper. There's nothing to cut out. I'm sorry. I don't know where to keep somebody there's no cutting for." },
@@ -868,7 +868,7 @@
         { n: "Under Saori's other hand, on the desk, was the brown Korean book. Mr. Edogawa's. She hadn't shelved it. She hadn't put it in the returns tray. It sat by her elbow all afternoon, closed, and she touched its spine now and then without looking, the way you'd check a sleeping child was breathing." },
         { s: 'saori', f: 'sad', t: "I'm not shelving it. The librarian asked twice. I said it's on hold. It's on hold. For him. I know. Sorry. I know." }
       ] },
-      { n: "Saori opened the notebook on the desk, under the lamp, to the list, because she always did, because it was how she said hello now." },
+      { n: "Saori opened the notebook on the desk, under the lamp, to the list, because she always did, because it was how she said hello now.", sfx: 'book-open' },
       { ifChoice: { 'asks.rio-saori': 'yes' }, then: [
         { n: "*Next year.* No brackets. Ticks down the side like stitches: Tanabata, the tournament, the shrine fireworks instead of the river ones, the cold beach. Beside *book stall*, a tick, and *(41 sold. Rio bought 11.)*" }
       ] },

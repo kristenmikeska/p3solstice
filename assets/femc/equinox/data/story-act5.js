@@ -192,7 +192,7 @@
     ] },
     { ifChoice: { red: 'bad' }, then: [
       // The bad answer (12/21): she opened the door in the field. Tonight it knocks for her.
-      { n: "At nine, when the chicken was gone and Junpei was asleep on the floor with a paper crown over his eyes and the mothers had gone up, there was a knock at the front door." },
+      { n: "At nine, when the chicken was gone and Junpei was asleep on the floor with a paper crown over his eyes and the mothers had gone up, there was a knock at the front door.", sfx: 'knock' },
       { n: "Two knocks. Soft. Polite. The way you'd knock on a door where somebody was sleeping." },
       { music: 'eerie' },
       { n: "Nobody else heard it. Solar watched them not hear it: Hanni reading on the arm of the sofa, Yukari folding paper, Ken with his head on Koromaru's side. And Koromaru, who heard everything, who'd lain across that door every night since April, didn't lift his head. He was asleep. Deeply. Smiling, the way dogs smile in their sleep." },
@@ -204,7 +204,7 @@
         ] },
         { t: "(Don't.)", then: [
           { n: "She took her hand off the latch. She did. She felt herself do it, felt her fingers open and the warm metal leave her palm." },
-          { n: "The door opened anyway. Inward. Slowly. On the snow and the dark." },
+          { n: "The door opened anyway. Inward. Slowly. On the snow and the dark.", sfx: 'door-open' },
           { n: "*You already did, child. In the field. Don't you remember? It's only manners, now.*" }
         ] }
       ] },

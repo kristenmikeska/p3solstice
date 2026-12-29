@@ -163,7 +163,7 @@
       { ifAfter: '4/29', then: [
         { n: "Neither of them said what both of them were thinking about, which was the guesthouse and the night of the twenty-eighth, and a man who had opened his door to a voice he couldn't not answer. They'd stopped saying it out loud. It came along anyway, at the crossings, at doors, at night, like a third person walking a step behind." }
       ] },
-      { n: "At the dorm she went up the stairs ahead of Solar, which she didn't need to do, which neither of them mentioned. At the top she stopped outside Solar's door, the one at the end of the hall, and stood there with her hands in her hoodie pocket and looked at it for a moment, as if checking it was the right door, as if checking it was still a door with somebody behind it." },
+      { n: "At the dorm she went up the stairs ahead of Solar, which she didn't need to do, which neither of them mentioned. At the top she stopped outside Solar's door, the one at the end of the hall, and stood there with her hands in her hoodie pocket and looked at it for a moment, as if checking it was the right door, as if checking it was still a door with somebody behind it.", sfx: 'steps-wood' },
       { s: 'yukari', f: 'neutral', t: "Night." },
       { s: 'solar', f: 'neutral', t: "Night." },
       { n: "She went back along the hall to the stairs, up to her own floor. Solar heard her stop on the landing. Heard her not turn round. Heard her keep going, and her door, and then, through the ceiling a few minutes later, the radio come on low, a late-night talk show with somebody laughing too much, turned up just loud enough to cover whatever it was supposed to cover." }
@@ -689,7 +689,7 @@
         ] }
       ] },
       { n: "Yukari saw her. On the next sweep. Her head went round and came to the gate and stopped there, and the sweep didn't go on. She lowered her bow." },
-      { n: "She came off the line without asking the captain, which nobody did, and walked across the gravel in her whites with the bow still in her hand and stood in front of Solar at the gate with her face doing something it didn't know how to do." },
+      { n: "She came off the line without asking the captain, which nobody did, and walked across the gravel in her whites with the bow still in her hand and stood in front of Solar at the gate with her face doing something it didn't know how to do.", sfx: 'steps-grass' },
       { s: 'yukari', f: 'sad', t: "...Hi." },
       { s: 'yukari', f: 'sad', t: "I haven't said anything. To you. Since. I keep starting. I start in the kitchen and someone comes in, and I start on the stairs and you're with Haechan, and I start at night through the ceiling and I can't say it through a ceiling." },
       { ifEvent: 'eqx-1122', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after the mothers are back)
@@ -901,7 +901,7 @@
           { s: 'yukari', f: 'sad', t: "Back, not arms. One step back. Okay. Okay." }
         ] }
       ] },
-      { n: "The door knocked again. Twice. And the voice came through it, close now, as if the woman on the other side had sat down too, with her back against the same wood, the two of them back to back with a door between them." },
+      { n: "The door knocked again. Twice. And the voice came through it, close now, as if the woman on the other side had sat down too, with her back against the same wood, the two of them back to back with a door between them.", sfx: 'knock' },
       { ifFlag: 'eqx-yukari-mom-yes', then: [ // Dec 13 2026 (Kat's answers) (her mother came to the qualifier only on eqx-yukari-mom-yes)
         { n: "*I came to your competition, Yuka-chan. Did you see me? In the back row. I wore my good sunglasses. You didn't look round once. I was so proud. You didn't look round.*" }
       ], else: [
@@ -1029,7 +1029,7 @@
       { place: 'Iwatodai Dorm · Hallway', time: 'Night', bg: 'iwatodaidorm-hallway', soft: true },
       { n: "The dorm at night was full in a way it had never been, not even in April with fourteen at breakfast. You heard it in the walls. A man's cough on the third floor. Mrs. Kim's voice coming down the stairwell from the fourth, in Korean, telling Mr. Kim something about a radiator in a tone that made Junpei, in the lounge, sit up straight without understanding a word. A kettle. Somebody's slippers. The old boards taking weights they'd never been built for, and complaining about it, softly, all night." },
       { n: "Yukari's room was Solji's room now. Hers and Jaesang's. Yukari had moved her things into Fuuka's on the first, in two trips, without being asked, and when Solar had tried to thank her she'd said *it's a room, it's got a bed, they need a bed*, and walked off, and then come back and said *the radiator knocks, tell her it's just the radiator*, and walked off again." },
-      { n: "At nine the door of it opened and Yukari put her head out, and looked down the hall, and found Solar on the stairs where she'd said she'd be." },
+      { n: "At nine the door of it opened and Yukari put her head out, and looked down the hall, and found Solar on the stairs where she'd said she'd be.", sfx: 'door-open' },
       { s: 'yukari', f: 'neutral', t: "She's asking for you. She said I should ask if you want to. I'm asking if you want to. You can say no. She told me to tell you that you can say no." },
       { n: "Solji was sitting on the edge of the bed, Yukari's old bed, in a cardigan buttoned wrong, with her back to the door. Not turned away. Placed. She'd put herself so that the wall was behind her, and then the door, and then nothing, and she'd done it the way you'd set a table, without thinking about it, every time she sat down anywhere since the twenty-second." },
       { n: "On the bedside table there were things laid out on a clean towel. Gauze. Tape, cut into strips. A bowl of warm water going cool. A tube of something from the Kirijo ward with a long word on it. Yukari's things, laid out in Yukari's order." },
@@ -1151,7 +1151,7 @@
       { choose: [
         { t: "(Don't look back. Loose.)", notes: 3, flag: 'eqx-yukari-shot-gold', then: [
           { n: "She didn't look back. She looked at the gold, and felt the two hands on her back, warm through the coat, and let go." },
-          { n: "The string slapped her arm guard. The arrow went. Not in the gold. Not near it. But in the target, in the outer white, at the bottom, at an angle, a short ugly arrow stuck in the straw like a dropped pencil; and it was in, and it stayed." },
+          { n: "The string slapped her arm guard. The arrow went. Not in the gold. Not near it. But in the target, in the outer white, at the bottom, at an angle, a short ugly arrow stuck in the straw like a dropped pencil; and it was in, and it stayed.", sfx: 'tap' },
           { n: "Behind her, Yukari made a sound she'd never heard her make. A laugh that started in her chest and came out her nose. She didn't take her hands off Solar's back." },
           { s: 'yukari', f: 'neutral', t: "...Terrible. Completely terrible. It's in. It's in the target. You didn't look back." }
         ] },
@@ -1282,7 +1282,7 @@
           { n: "She stayed where she was. After a while Yukari put the bow on its stand, and took off her glove, finger by finger, and walked back across the boards toward the wall without hurrying, and stopped in front of Solar, close, the way she stood now; and then put her forehead on Solar's shoulder, and left it there, and Solar put her arms round her, and the range dripped round them both." }
         ] },
         { t: "(Walk to the line. Stand beside her. Not behind, not in front.)", notes: 3, then: [
-          { n: "She walked across the boards to the line and stood beside her. On her left, the way they walked. Not touching. Facing the target. Yukari didn't look at her. She didn't need to. After a while her shoulder came against Solar's, the whole weight, and stayed there." }
+          { n: "She walked across the boards to the line and stood beside her. On her left, the way they walked. Not touching. Facing the target. Yukari didn't look at her. She didn't need to. After a while her shoulder came against Solar's, the whole weight, and stayed there.", sfx: 'steps-wood' }
         ] }
       ] },
 

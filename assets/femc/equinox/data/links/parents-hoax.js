@@ -471,7 +471,7 @@
         { choose: [
           { t: "Read me one, Appa. Your favorite.", notes: 3, then: [
             { s: 'kim-dad', f: 'happy', t: "My favorite!" },
-            { n: "He flipped through the notebook. He found it. He cleared his throat, and read to her, in the lantern light, with enormous seriousness, the entire rule for the wooden prayer plaques: where to buy one, how much, which side to write on, not to write anything rude, to hang it with the string facing in." },
+            { n: "He flipped through the notebook. He found it. He cleared his throat, and read to her, in the lantern light, with enormous seriousness, the entire rule for the wooden prayer plaques: where to buy one, how much, which side to write on, not to write anything rude, to hang it with the string facing in.", sfx: 'page' },
             { s: 'kim-dad', f: 'neutral', t: "...That's the one. *Nothing rude.* She'd like that. She thinks most things are rude." }
           ] },
           { t: "(Read the next one with him. Out loud. Together.)", notes: 3, then: [
@@ -1027,7 +1027,7 @@
       { n: "He looked down the steps, to where the path came up out of the dark from the river street, lantern to lantern." },
       { s: 'kim-dad', f: 'neutral', t: "Watch her hands, Solar-ya. That's where she keeps what she doesn't say. Twenty years I've been watching them. They've never once told me a lie." },
       { place: 'Naganaki Shrine · Steps', time: 'Evening', bg: 'naganaki-shrine-night', music: 'tender', soft: true },
-      { n: "Her mother came up the steps at six, with Yukari beside her as far as the top and then not, Yukari going back down to Ken and the dog without a word, the way the whole house handed people to each other now. She came up one step at a time with her hand on the rail. At the top she put her back against the torii's pillar and got her breath, and then crossed the gravel to them in a straight line, and stood over her husband, and held out a thermos." },
+      { n: "Her mother came up the steps at six, with Yukari beside her as far as the top and then not, Yukari going back down to Ken and the dog without a word, the way the whole house handed people to each other now. She came up one step at a time with her hand on the rail. At the top she put her back against the torii's pillar and got her breath, and then crossed the gravel to them in a straight line, and stood over her husband, and held out a thermos.", sfx: 'steps-concrete' },
       { s: 'kim-mom', f: 'neutral', t: "Barley tea. I made it. Nobody else touched it. I washed the thermos twice. Drink it." },
       { ifFlag: 'eqx-kim-dad-drank', then: [
         { s: 'kim-dad', f: 'neutral', t: "I've had water, Soyeon. Three ladles. From the basin." },
@@ -1257,7 +1257,7 @@
           { n: "She went down. One step, and the next, and the next, past her father and his red light, into the dark between two lanterns where the cold came up off the stone, with her back to the top of the hill and everything on it." },
           { n: "She didn't turn round. It was the hardest thing she'd done on that hill. Harder than the water, harder than the red. Her neck wanted to. Her whole back wanted to, the way your back wants to turn when you've left a door open behind you; and she let it want to, and went down." },
           { n: "At the bottom she stood under the torii with the new straw rope over her head and her hands in her pockets and looked at the road." },
-          { n: "Footsteps. Not hurrying. Her mother's, one at a time, in her own time, and then her mother went past her. Without stopping. Without looking. The way she'd gone past her at the bottom of every flight of steps in that life, out into the road ahead, a step in front, as if there were a car to get to." },
+          { n: "Footsteps. Not hurrying. Her mother's, one at a time, in her own time, and then her mother went past her. Without stopping. Without looking. The way she'd gone past her at the bottom of every flight of steps in that life, out into the road ahead, a step in front, as if there were a car to get to.", sfx: 'steps-grass' },
           { s: 'kim-mom', f: 'neutral', t: "Your father's still parking." }
         ] },
         { t: "(Go down. Turn round at the bottom anyway.)", notes: 2, flag: 'eqx-kim-turned-back', then: [
@@ -1278,7 +1278,7 @@
       { s: 'kim-mom', f: 'neutral', t: "It isn't New Year." },
       { s: 'kim-dad', f: 'neutral', t: "It is in my book." },
       { cg: null },
-      { n: "They walked home along the river street, her mother in front, Solar in the middle, her father behind, catching up. Nobody held anybody. At the dorm door her mother went in first and didn't look back to see if Solar was coming, and Solar came." }
+      { n: "They walked home along the river street, her mother in front, Solar in the middle, her father behind, catching up. Nobody held anybody. At the dorm door her mother went in first and didn't look back to see if Solar was coming, and Solar came.", sfx: 'steps-concrete' }
     ] },
 
     { after: '2/23', title: '10: a safe return', place: 'Naganaki Shrine · Grounds', time: 'Evening', music: 'tender', scene: [

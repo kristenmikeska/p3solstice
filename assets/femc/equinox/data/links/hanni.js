@@ -252,7 +252,7 @@
           { s: 'hanni', f: 'sad', t: "...Just tonight. Just one. Wake me if the bell even *thinks* about it." },
           { s: 'solar', f: 'happy', t: "I will." },
           { s: 'hanni', f: 'flustered', t: "Promise. Not a normal promise. A Hanni promise. With the pinky and the thumb." },
-          { n: "They did the Hanni promise in the corridor, pinky and thumb, and Hanni went down the hall to her own room and stopped at the door and looked back, twice, and went in, and didn't shut it all the way." }
+          { n: "They did the Hanni promise in the corridor, pinky and thumb, and Hanni went down the hall to her own room and stopped at the door and looked back, twice, and went in, and didn't shut it all the way.", sfx: 'steps-wood' }
         ] },
         { t: "Then let's split it. You till two. Me after.", notes: 3, flag: 'eqx-hanni-split', then: [
           { s: 'hanni', f: 'neutral', t: "...Two's after the red." },
@@ -309,7 +309,7 @@
       { cg: null },
       { choose: [
         { t: "(Sit down quietly. Let her sleep.)", notes: 3, flag: 'eqx-hanni-slept', then: [
-          { n: "She sat down without pulling the chair, lifting it instead, and put her bag on the floor, and didn't touch the coffee, and let her sleep. The rain ran down the window beside them. The baseball went on in silence. Hanni breathed slow and deep with her mouth a little open, the way she used to sleep on the couch at home with one leg hanging off the cushions and the television still talking to her, the last way Solar could remember her sleeping like she meant it." }
+          { n: "She sat down without pulling the chair, lifting it instead, and put her bag on the floor, and didn't touch the coffee, and let her sleep. The rain ran down the window beside them. The baseball went on in silence. Hanni breathed slow and deep with her mouth a little open, the way she used to sleep on the couch at home with one leg hanging off the cushions and the television still talking to her, the last way Solar could remember her sleeping like she meant it.", sfx: 'bag-drop' }
         ] },
         { t: "(Take off your cardigan. Put it round her shoulders.)", notes: 3, flag: 'eqx-hanni-slept', then: [
           { n: "She took off her cardigan and put it round Hanni's shoulders, carefully, the way you'd put a coat on a sleeping child on a train. Hanni didn't wake. She made a small sound and pulled the cardigan closer with the hand that wasn't on the cup, and turned her face further into her own arm, and went on sleeping." }
@@ -740,7 +740,7 @@
       { s: 'hanni', f: 'neutral', t: "That's why I don't want to go back to it, Sol. Not because of the account. Because over there, if I'm not useful, I'm *the short one, always with her*. *The two.* And here I could just be. And I don't know how. I don't know how to be anyone that isn't a list." },
       // CG: eqx-a-page — two girls on a dorm rooftop at night under one blanket, one holding a worn yellow notebook with a cartoon bear on the cover open on her knees to a blank page, the other holding a pencil out to her, the town's lights and a long bridge behind them.
       { cg: 'eqx-a-page' },
-      { n: "She opened the notebook. To the back. To the blank inside of the cover. And held the pencil out." },
+      { n: "She opened the notebook. To the back. To the blank inside of the cover. And held the pencil out.", sfx: 'book-open' },
       { s: 'hanni', f: 'neutral', t: "You do it. You write mine. You know me better than I do. I'll read it later. Not now. I'll cry on the roof and Mitsuru will hear it through the ceiling." },
       { cg: null },
       { choose: [

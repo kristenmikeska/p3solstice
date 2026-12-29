@@ -158,7 +158,7 @@
     { s: 'haechan', f: 'smirk', t: "You brought the cake. You followed an instruction. On your birthday. That's growth." },
     { s: 'solar', f: 'neutral', t: "You wrote it twice." },
     { s: 'haechan', f: 'neutral', t: "I wrote it in two languages. That's not twice. That's once, with backup." },
-    { n: "She shut the door behind her with her heel. He didn't say *not because, the heating*, this time. He just watched her do it, and moved over on the floor so there was room against the bed, and she sat down in it, close, her shoulder in the warm dent his had already made in the mattress." },
+    { n: "She shut the door behind her with her heel. He didn't say *not because, the heating*, this time. He just watched her do it, and moved over on the floor so there was room against the bed, and she sat down in it, close, her shoulder in the warm dent his had already made in the mattress.", sfx: 'door-close' },
     { n: "He reached up to the desk without looking and took a folded square off the corner of the corkboard, where it had been pinned by itself, apart from the rows, and put it on her knee." },
     { n: "A receipt. Not a konbini one. A strip of staff paper cut to the width of one, with a ruled line along the bottom, and on it, in his hand, in the plain blocky letters of a till printout he must have copied off a real one:" },
     { n: "*6/24/2010 · 1 BIRTHDAY (this one) · 1 BIRTHDAY (last year, owed) · TOTAL: 2 · PAID IN FULL · thank you for shopping with us*" },

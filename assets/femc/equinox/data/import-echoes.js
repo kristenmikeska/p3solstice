@@ -167,7 +167,7 @@
     [['(Send a picture of your hand.)', 'hyein', 3, [['hyein', 'SEE. it fits. i knew it would']]],
      ["it's not insane", 'hyein', 2, [['hyein', "it's a little insane. i'm making two"]]]]);
   memory('eqie-rc-floor', RC, '2/1', '2/16', 'late', "Iwatodai Dorm · Hanni and Hyein's Room", 'iwatodaidorm-hallway', [
-    { n: "Somewhere past midnight she found herself outside the sisters' door with her pillow, the way she'd stood outside it at the Alpha Phi house, and before she could knock the door opened, and Hanni was already moving over." },
+    { n: "Somewhere past midnight she found herself outside the sisters' door with her pillow, the way she'd stood outside it at the Alpha Phi house, and before she could knock the door opened, and Hanni was already moving over.", sfx: 'door-open' },
     { s: 'hanni', f: 'neutral', t: "Floor's free. Hyein kicks. You know the rules." },
     { n: "She lay down between them on the rug with a blanket somebody had already pulled off a bed for her. Nobody said anything. After a while Hyein's hand came across in the dark and found hers and held it, not hard, and a minute later Hanni's found the other." },
     { n: "They'd done this before, in another house, in another world, when it hadn't been enough. She lay with both her hands taken and listened to them fall asleep one at a time, and thought: it was something, though. It was the first thing." }

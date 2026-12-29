@@ -179,7 +179,7 @@
     { n: "The gate was still open. Taejoon had both keys. The sky was going white over the river and somewhere up the street a shutter went up on a shop with a long rattle, ordinary, the first sound of a weekday." },
     { choose: [
       { t: "(Close the gate anyway.)", flag: 'eqx-bt-a5-gate-shut', then: [
-        { n: "She lifted the latch onto the catch with one finger, the way Taejoon had, and it sat there, closed, and she took her hand away." },
+        { n: "She lifted the latch onto the catch with one finger, the way Taejoon had, and it sat there, closed, and she took her hand away.", sfx: 'latch' },
         { n: "They were at the corner when she heard it. Not a creak. A small soft click, the sound of a latch lifted carefully by someone who didn't want to wake the house. She didn't look back. Nobody did. They all heard the gate go back to its angle, and they walked on." }
       ] },
       { t: "(Leave it the way it is.)", flag: 'eqx-bt-a5-gate-open', then: [
@@ -483,7 +483,7 @@
         ] }
       ] }
     ] },
-    { n: "They walked her home anyway, at a distance, the six of them, all the way back to the strip, where she unlocked the shop and went in and shut the door and turned the sign to CLOSED." },
+    { n: "They walked her home anyway, at a distance, the six of them, all the way back to the strip, where she unlocked the shop and went in and shut the door and turned the sign to CLOSED.", sfx: 'door-close' },
     { n: "On the Monday after, the sign said OPEN. Solar walked past it twice that week to check. Mitsuko was on the stool behind the till, alone, with one cup of tea in front of her. One. She told the woman from the shop next door, who told the dorm's grocery girl, who told Hyein, who told everybody, that she wasn't shutting up shop for anybody, because somebody in this town had to stay put and say no to everything, and it might as well be her." }
   ] },
 
@@ -819,12 +819,12 @@
     cast: { solar: 'Solar', elizabeth: 'Elizabeth', haechan: 'Haechan' },
     scene: [
     { place: "Iwatodai Dorm · Solar's Room", time: 'Late Night', bg: 'eqx-solar-dormroom-night', music: 'night' },
-    { n: "At half eleven, somebody knocked on her door. Once." },
+    { n: "At half eleven, somebody knocked on her door. Once.", sfx: 'knock' },
     { n: "Solar was sitting on her bed with her back to the wall and her knees up, not reading. She didn't move. Her whole body went still in the way it had learned this year, the way a rabbit goes still in a field, every hair on her arms up." },
     { n: "Once. Not twice. She counted the silence after it, the way everyone in the dorm counted now without knowing they did it: one second, two, three, five. Nothing. No second knock. No voice." },
     { n: "Then, through the door, mild, a little apologetic, the voice of someone who had been doing this for several nights and was tired of it:" },
     { s: 'elizabeth', f: 'neutral', t: "Once. I know. I'm doing it on purpose. I find it saves everyone a great deal of time." },
-    { n: "Solar opened the door. Elizabeth was standing in the hallway in her black coat with her book under her arm, alone, with her free hand still raised and folded into a small polite fist, as if she'd been considering whether to knock again and had decided, firmly, against it." },
+    { n: "Solar opened the door. Elizabeth was standing in the hallway in her black coat with her book under her arm, alone, with her free hand still raised and folded into a small polite fist, as if she'd been considering whether to knock again and had decided, firmly, against it.", sfx: 'door-open' },
     { s: 'elizabeth', f: 'neutral', t: "Good evening. May I come in? I'm told it's polite to ask. I've asked forty people this week and I'm beginning to think it's a sort of game." },
     { s: 'solar', f: 'neutral', t: "...Forty?" },
     { s: 'elizabeth', f: 'neutral', t: "Forty-one doors. You're the last. I saved you. I can't decide yet whether that was kind." },

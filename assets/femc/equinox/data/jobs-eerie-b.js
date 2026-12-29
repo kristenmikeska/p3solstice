@@ -335,7 +335,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { choose: [
           { t: "Who's it for?", stat: { courage: 1 }, then: [
             { s: 'jbPier', t: "Them as came in on the night boat. Long way. They're hungry." },
-            { n: "He signed her chit with a wet finger, a smudge where a name should be, and went in and shut the door, and the light in the window went out." }
+            { n: "He signed her chit with a wet finger, a smudge where a name should be, and went in and shut the door, and the light in the window went out.", sfx: 'door-close' }
           ] },
           { t: "(Hand it over and go.)", stat: { proficiency: 1 }, then: [
             { n: "She gave it to him and his wet fingers didn't touch hers, quite, and she said good morning and he said it wasn't, yet, and she walked back along the quay very fast toward the floodlights, and didn't turn round, and the sky behind the cranes was going gray." }
@@ -360,7 +360,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
             { n: "She took off her scarf, the warm one, and wound it round his neck, and he let her, docile as a child, and looked down at it, and at his own hands, which were white and wrinkled from the water like he'd been in a bath for a month, and said *oh*, very quietly, as though it was the first time he'd noticed anything." }
           ] },
           { t: "(Run and get Mrs. Fujii.)", stat: { courage: 1 }, then: [
-            { n: "She ran. She ran the length of the market shouting for Mrs. Fujii, and Mrs. Fujii came out of the café at a speed Solar had not known she had, and grabbed him by the beard with both hands and then by the shoulders and then just held on, saying his name into his wet shirt over and over, and he stood there with his arms at his sides, puzzled, and let her." }
+            { n: "She ran. She ran the length of the market shouting for Mrs. Fujii, and Mrs. Fujii came out of the café at a speed Solar had not known she had, and grabbed him by the beard with both hands and then by the shoulders and then just held on, saying his name into his wet shirt over and over, and he stood there with his arms at his sides, puzzled, and let her.", sfx: 'run-concrete' }
           ] }
         ] },
         { s: 'jbRyo', t: "It was only the one night, wasn't it? We went out past the last light and there was a pier there. A long one. I don't remember a pier out there. I got off to help with the crates." },

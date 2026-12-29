@@ -164,10 +164,10 @@
     { n: "The dorm kitchen at nine o'clock had the lamp over the table on and nothing else, and the radio off, and the window over the sink black, with the three of them in it doubled and dim; and everybody else in the building had found something to do upstairs the moment they saw the box come in, the way people do when they can tell a thing is a family's." },
     { ifFlag: 'dead.shinjiro', then: [
       { n: "The big basin was on top of the fridge. The dented aluminum one, the size of a bath for a child, that Shinjiro had used for washing rice for twenty and for nothing else, and had put up there himself in September, and nobody had taken down since. Her father reached it down. He stood in the middle of the kitchen holding it against his chest by its rim, and looked into it, and didn't say the name, and Solar watched him not say it." },
-      { n: "Haechan took it out of his hands, gently, and rinsed it at the tap, three times, and dried it, and set it on the floor on the newspaper, and didn't say the name either." }
+      { n: "Haechan took it out of his hands, gently, and rinsed it at the tap, three times, and dried it, and set it on the floor on the newspaper, and didn't say the name either.", sfx: 'set-down' }
     ], else: [
       { n: "Shinjiro came down at the sound of the box hitting the counter. He stood in the doorway in his sweatpants with his right hand in his pocket and looked at the cabbages, and the salt, and her father rolling his sleeves to the elbow, and didn't ask what it was. He was the only person in the building who'd have known by the smell of the salt alone." },
-      { n: "He reached the big basin down off the top of the fridge with his left hand, the dented aluminum one he washed rice for twenty in, and set it on the floor, and a second one beside it, and looked at Solar." },
+      { n: "He reached the big basin down off the top of the fridge with his left hand, the dented aluminum one he washed rice for twenty in, and set it on the floor, and a second one beside it, and looked at Solar.", sfx: 'pot' },
       { s: 'shinjiro', f: 'neutral', t: "Rinse 'em at six. Not seven. Seven, it's soup." },
       { n: "Then he went back upstairs. On the third stair he stopped, and came back down, and put his own good knife on the counter by the box, handle toward her father, and went up again without a word." }
     ] },
@@ -1489,7 +1489,7 @@
         { s: 'miyeon-strangers', f: 'neutral', t: "Good. Then it's for us." },
         // CG: eqx-red-beans (in, art batch 206, Nov 29) — a dormitory's front door at night in winter, a slight woman in a cardigan and house slippers on the top step with her hair pinned up by one long black pin, painting thick dark red bean porridge onto the white doorframe with a spoon, a girl beside her holding the bowl, a white dog lying watchful inside the hall.
         { cg: null },
-        { n: "Her father shut the door. Exactly as hard as you shut a door on a cold night to keep the heat in." },
+        { n: "Her father shut the door. Exactly as hard as you shut a door on a cold night to keep the heat in.", sfx: 'door-close' },
         { n: "At a quarter to twelve her mother said *go to bed, Solar, the hour*, and her father said *mm*, and the two of them went up the stairs together, her father a step behind and to the side, where she could see him; and Solar didn't go up. She sat down in the hall on the bottom stair, with Koromaru, who came and put his head on her knee, and waited." },
         { n: "At midnight the hall went red." },
         { n: "It went the way it always went. The lamp, the clock, the hum of the fridge through the kitchen door, all at once, and the color of everything gone over to the color of a cut. Upstairs, at the end of the third-floor hall, in a small room with a window over the street, two coffins would be standing side by side, facing the window, facing the door below. She didn't go up to look. She knew where they'd be." },
@@ -1534,7 +1534,7 @@
         { n: "He looked up when she came through the curtain. He didn't stop scrubbing." },
         { s: 'taesang-strangers', f: 'neutral', t: "...Shoes off." },
         { s: 'goto', f: 'neutral', t: "Ha! The daughter! Good. Boots by the door, the small ones are my wife's, nobody's worn them in eleven years, they won't mind. Take a brush. Not that one. That's the good one. He gets the good one, he asked first." },
-        { n: "So she took her shoes off, and her socks, and put on a dead woman's white rubber boots, which fit, and took a brush that wasn't the good one, and climbed down the steps into the empty pool, and scrubbed." },
+        { n: "So she took her shoes off, and her socks, and put on a dead woman's white rubber boots, which fit, and took a brush that wasn't the good one, and climbed down the steps into the empty pool, and scrubbed.", sfx: 'steps-concrete' },
         { n: "It was hard work, and stupid, and wonderful. The cold in the tiles came up through the boots. The brushes rasped. Mr. Goto walked the bottom of the pool from end to end like a man inspecting a ship, pointing with a hook on a pole at places they'd missed, and told them, without stopping, about every year-end cleaning he'd done in that bath since nineteen sixty-four: the year the boiler blew, the year his wife found a goldfish in the overflow and kept it for nine years in a bowl on the counter, the year the Emperor died and nobody came for a week. Her father said *mm* at the right places. Once he said *a goldfish?* in Japanese, and Mr. Goto was so delighted to be asked that he stopped walking and told the whole thing again from the beginning." },
         { n: "Solar watched her father's back while he worked. The broad back in the undershirt, bent, the brush going round. In the other life she'd seen that back go up the stairs at home at three in the morning and never once seen it bend over anything but a desk. He'd asked for this. He'd asked a man if he could kneel on his floor." }, // Dec 13 2026 (review) (matches the line above)
         { s: 'goto', f: 'neutral', t: "He asks me things now. Did you know? Every week a new thing. Can I help with the boiler. Can I carry that. Where do you buy good tea. A man shouldn't start asking so late in life. It's not decent. It's like seeing your doctor in his pajamas." },
@@ -1668,7 +1668,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "...Mine's wrong. I can see it's wrong. I can't see where." }
         ], else: [ { ifFlag: 'eqx-ny-skipped-tiger', then: [
           { s: 'miyeon-strangers', f: 'neutral', t: "You told it on the steps. At New Year. You left something out. I knew you did. I said so." },
-          { n: "She turned a page. And another. In the middle of her middle, two whole pages with nothing on them. Not crossed out. Not torn. Left, clean, the way you'd leave a chair at a table for someone who wasn't coming." },
+          { n: "She turned a page. And another. In the middle of her middle, two whole pages with nothing on them. Not crossed out. Not torn. Left, clean, the way you'd leave a chair at a table for someone who wasn't coming.", sfx: 'page' },
           { s: 'miyeon-strangers', f: 'neutral', t: "Solji says leave it. Mrs. Kim says ask. I said I wouldn't ask you anything at this table. So I'm not asking. I'm showing you a page." },
           { s: 'solji-runners', f: 'sad', t: "I said leave it because she left it out for a reason. She's always had reasons. Even at nine." },
           { s: 'kim-mom', f: 'neutral', t: "And I said there's no story with a hole in the middle. Something chases them up that tree. You don't climb a tree for nothing." }
@@ -1965,7 +1965,7 @@
         { n: "Her father handed her a bottle, and took the third out of his pocket and handed it across her to her mother; and the three of them stood up off the bench together without anybody saying so, and put their left hands on their hips, there on the Strip, in front of the takoyaki man and the plum tree and the two schoolgirls going by with their bags, and drank them all at once, the way Mr. Goto said, the way it counted." },
         // CG: eqx-three-bottles — a narrow shopping street at dusk in late February, white plum petals on the wet paving, a gray-templed Korean man in a coat (Taejoon), a slight Korean woman with her hair pinned up crooked with one long black pin (Miseon) and a girl between them (Solar), all three standing in front of a bathhouse's blue curtain with their left hands on their hips, drinking bottles of coffee milk at the same moment, heads tipped back.
         { cg: 'eqx-three-bottles' },
-        { n: "The schoolgirls stopped and stared and then ran off up the Strip shrieking with laughter. The takoyaki man applauded with his tongs." },
+        { n: "The schoolgirls stopped and stared and then ran off up the Strip shrieking with laughter. The takoyaki man applauded with his tongs.", sfx: 'run-concrete' },
         { s: 'taesang-strangers', f: 'neutral', t: "...Now we've done it in front of the whole town." },
         { s: 'miyeon-strangers', f: 'neutral', t: "We've done it in front of the whole town before. You weren't looking. You were looking at me." }, // Dec 13 2026 (review) (rank 6 can play in January)
         { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
@@ -1997,7 +1997,7 @@
         { n: "That night Solar couldn't sleep, and went out to sit on the stairs, and found she wasn't the first." },
         { n: "Her father was on the sixth stair from the bottom of the second flight. In his cardigan, with his hands on his knees and his back to the wall and his eyes on the landing below, where you could see the front door if you leaned. The way he'd sat on the seventh stair at home at three in the morning every night of her life, waiting, saying nothing very loudly. He'd come down one, here. Solar understood, standing on the landing above him, that he'd left the seventh empty." },
         { n: "She came down and sat on it. Above him. Behind his shoulder. He didn't turn round. He moved over two inches on his own stair, the way you'd move along a bench." },
-        { n: "After a while the stair above her creaked, and her mother came down in her house slippers and a cardigan over her nightdress, with her hair down her back, and sat on the eighth, above Solar, with her knees together and her hands in her lap. Nobody said anything. The dorm ticked and settled round them. Somewhere upstairs, someone turned over in bed and the springs went." },
+        { n: "After a while the stair above her creaked, and her mother came down in her house slippers and a cardigan over her nightdress, with her hair down her back, and sat on the eighth, above Solar, with her knees together and her hands in her lap. Nobody said anything. The dorm ticked and settled round them. Somewhere upstairs, someone turned over in bed and the springs went.", sfx: 'creak' },
         { n: "Three Lees on three stairs. Solar in the middle. It was the first time in either life she'd sat on a staircase with both of them, at the same time, at night, with nobody waiting for anybody." },
         { ifChoice: { red: ['S', 'equinox'] }, then: [
           { s: 'taesang-strangers', f: 'neutral', t: "...There's a lamp at the top of the stairs. At home." },

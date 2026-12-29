@@ -59,13 +59,13 @@
     { s: 'ken', f: 'surprised', t: "...Somebody's at the door." },
     { s: 'akihiko', f: 'serious', t: "Don't." },
     { n: "Ken hadn't touched the door. He'd been about to. He was half up off the stair already, one sock on the step and one on the floor, and his hand was halfway to the latch, the way any boy's hand goes to a door when somebody knocks on it at nine o'clock, because nine o'clock is the time for delivery men and neighbors and people who've forgotten their key. He looked at it, his own hand, out there in the air, and took it back and put it in his lap." }, // Dec 12 2026 (review) (he had moved: half up, hand out, then back in his lap) · Dec 13 2026 (Kat's answers) (American spelling)
-    { n: "Akihiko went down the hall in four strides and stood in front of the door, between it and the boy, with his back to it. Haechan had turned off the stove. Solar hadn't heard him do it. She'd heard the knock and then she'd been in the hall and the pan was quiet behind her and Haechan was at her shoulder, close, not touching, the way he stood when he didn't want her to know he was standing guard." },
+    { n: "Akihiko went down the hall in four strides and stood in front of the door, between it and the boy, with his back to it. Haechan had turned off the stove. Solar hadn't heard him do it. She'd heard the knock and then she'd been in the hall and the pan was quiet behind her and Haechan was at her shoulder, close, not touching, the way he stood when he didn't want her to know he was standing guard.", sfx: 'steps-wood' },
     { n: "Junpei, still in the kitchen doorway with his workbook against his chest, said what everyone was thinking, at a reasonable volume, which for Junpei was a kind of heroism." },
     { s: 'junpei', f: 'neutral', t: "...It's nine-twenty. It's not even— that's not allowed. That's not in the rules. Somebody tell me it's the pizza guy." },
     { s: 'solar', f: 'neutral', t: "Nobody ordered pizza." },
     { s: 'junpei', f: 'sad', t: "I know. I know nobody ordered pizza. I was asking you to lie to me." },
     { n: "They waited. A minute. Two. There was no second knock. There was no voice, which was worse, because Solar had braced for a voice, every muscle in her had braced for one of three, and when none came her body didn't know where to put all that bracing and it stayed in her shoulders, stiff and humming." },
-    { n: "Hanni came down the stairs at minute three in her pajamas with her hair in a towel and took the whole hall in with one look, the way she took in a room before a rota, and walked straight past all of them to the little window beside the door and lifted the corner of the curtain with one finger." },
+    { n: "Hanni came down the stairs at minute three in her pajamas with her hair in a towel and took the whole hall in with one look, the way she took in a room before a rota, and walked straight past all of them to the little window beside the door and lifted the corner of the curtain with one finger.", sfx: 'steps-wood' },
     { s: 'hanni', f: 'serious', t: "...There's nobody." },
     { s: 'hanni', f: 'neutral', t: "There's something on the step." },
     { place: 'Iwatodai Dorm · Front Steps', time: 'Evening', bg: 'iwatodaidorm-front-night', soft: true },
@@ -97,7 +97,7 @@
         { s: 'akihiko', f: 'happy', t: "She's already got one." }
       ] },
       { t: "(Leave it where it is and shut the door.)", then: [
-        { n: "She stood up and stepped back and Akihiko shut the door, and locked it, and put the chain on, though the chain had never once in the history of the dorm been put on before eleven." },
+        { n: "She stood up and stepped back and Akihiko shut the door, and locked it, and put the chain on, though the chain had never once in the history of the dorm been put on before eleven.", sfx: ['door-close', 'latch'] },
         { n: "In the morning, when Akihiko went out at five to run, the napkin was still there, folded square on the top step, and there was nothing on it at all. Not a crumb. Just the flour, in its faint pale ring, and in the middle of the ring, where the rice cakes had sat, two small round marks, clean, as if something had lifted them away very carefully, one and then the other." }
       ] }
     ] },
@@ -199,7 +199,7 @@
     { bg: 'iwatodai-bathhouse', music: 'tender' },
     // BG: eqx-sento-women (exists; used below for the bath itself).
     { n: "It was Hanni's idea, which meant it had a timetable." },
-    { n: "Sunday, two o'clock, the old bathhouse on the Strip that still had a painting of Mount Fuji over the big bath and a woman of about ninety at the counter who took your coins without looking up from her newspaper. *Before exams,* Hanni had written on the whiteboard under the rota, *we are getting CLEAN. Mentally. And physically. This is not optional. —H.* and then, underneath, in smaller letters, *(cherry and minji too i already asked them)*." },
+    { n: "Sunday, two o'clock, the old bathhouse on the Strip that still had a painting of Mount Fuji over the big bath and a woman of about ninety at the counter who took your coins without looking up from her newspaper. *Before exams,* Hanni had written on the whiteboard under the rota, *we are getting CLEAN. Mentally. And physically. This is not optional. —H.* and then, underneath, in smaller letters, *(cherry and minji too i already asked them)*.", sfx: 'coins' },
     { n: "So there were six of them, in the end, in the women's side on a Sunday afternoon in May, with the sun coming down through the high frosted windows in long pale bars and the steam going up through it, and the old ladies who came every day at two lined up on their little stools along the taps like birds on a wire, scrubbing, gossiping, glancing over at the six foreign girls with frank undisguised interest." },
     { place: 'Iwatodai Strip · Bathhouse · Women’s Bath', time: 'Daytime', bg: 'eqx-sento-women', soft: true },
     { n: "Solar sank into the hot water up to her chin and felt her body forget, for one long stupid moment, everything it had been holding since April. Her shoulders went first. Then the back of her neck. Then something low in her stomach that had been clenched for so long she'd stopped noticing it was a muscle, and it let go, and she nearly cried, and didn't, and put her face in the water instead." },
@@ -242,7 +242,7 @@
         { s: 'hanni', f: 'neutral', t: "Good. Again on Tuesday. I'll ask." }
       ] },
       { t: "What else did she say?", then: [
-        { n: "The old woman turned a page. *That it was a shame,* she said, *about the night man at the guesthouse. That some people just aren't made for being alone at night.*" },
+        { n: "The old woman turned a page. *That it was a shame,* she said, *about the night man at the guesthouse. That some people just aren't made for being alone at night.*", sfx: 'page' },
         { n: "She licked her finger and turned another page. *And that the girl who came back has a room at her house any time she wants it. She said to tell you. Any time. The end one. She said you'd know.*" },
         { n: "Solar didn't know. That was the thing that went down her back, cold, under the wet T-shirt, in the hot changing room. She'd hardly seen the upstairs at the boarding house, one long corridor of shut doors. She didn't know which of them was the end room. She found out later that there was, and that its light had come on behind its paper screen one April night when Mitsuru rode past at nine, and that nobody slept in it, and that nobody ever had." }
       ] },
@@ -252,7 +252,7 @@
         { n: "*That's what they all say,* she said. *Before.*" }
       ] }
     ] },
-    { n: "They walked home along the Strip in a row, six girls with wet hair, eating ice lollies Cherry had bought because she'd decided the milk wasn't enough. Nobody talked about the bath lady. Minji walked at the end, a little behind, with her hands in her pockets, and once Solar looked back and saw her holding one hand up in front of her face in the sun with the thumb and finger made into a little frame, the way she'd hold a camera, framing the five of them walking ahead of her, and then let it drop." },
+    { n: "They walked home along the Strip in a row, six girls with wet hair, eating ice lollies Cherry had bought because she'd decided the milk wasn't enough. Nobody talked about the bath lady. Minji walked at the end, a little behind, with her hands in her pockets, and once Solar looked back and saw her holding one hand up in front of her face in the sun with the thumb and finger made into a little frame, the way she'd hold a camera, framing the five of them walking ahead of her, and then let it drop.", sfx: 'steps-concrete' },
     { s: 'minji', f: 'neutral', t: "...I keep doing that. I don't even notice. I keep framing things." },
     { s: 'solar', f: 'neutral', t: "It's in the drawer. You can get it out any time." },
     { s: 'minji', f: 'sad', t: "I know. That's the problem. The last thing I put in it was a man's back." },
@@ -310,7 +310,7 @@
       ] }
     ] },
     { n: "Nobody did any more studying. They sat out the hour with their hands on the desk, and when the lamp came back on with a tick and the fridge downstairs shuddered into life and the whole house turned over in its sleep at once, a creak of beds through the walls, Fuuka looked at her watch and wrote on the back of Yukari's math, in her small neat hand, *60:53*, and drew a box round it." }, // Dec 13 2026 (Kat's answers) (American spelling)
-    { n: "There was a soft knock at the study-room door. Not two. A quick bored drum of fingertips, four, five, six, the way you knock when you've been standing outside a door long enough to get tired of it. Solar's whole body went tight before her head caught up, and then let go. Nothing that wanted anything knocked like that." },
+    { n: "There was a soft knock at the study-room door. Not two. A quick bored drum of fingertips, four, five, six, the way you knock when you've been standing outside a door long enough to get tired of it. Solar's whole body went tight before her head caught up, and then let go. Nothing that wanted anything knocked like that.", sfx: 'knock' },
     { s: 'haechan', f: 'neutral', t: "...You three are supposed to be asleep. We've got math in eight hours. I can hear you not being asleep from the stairs." }, // Dec 12 2026 (review) (Haechan is in 3-F too) · Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'yukari', f: 'neutral', t: "You're not asleep either." },
     { s: 'haechan', f: 'neutral', t: "I'm not passing math either way. I'm taking a girl to bed. Not like that. Like a dad. Come on." }, // Dec 12 2026 (review) (Haechan is in 3-F: he sits the same exam) · Dec 13 2026 (Kat's answers) (American spelling)
