@@ -101,7 +101,7 @@
   const yen = n => `¥${Math.round(n).toLocaleString('en-US')}`;
   const SHADOW_DIR = 'assets/femc/battle/art/shadows/';
   /* Battle art version: bump when the Shadow / Persona art in assets/femc/battle/art/ is regenerated, so browsers refetch it. */
-  const ART_V = 61;
+  const ART_V = 62;
   /* Equinox shows no Solstice battle pictures (Kat, Dec 5 2026: "remove the finish cards and any Solstice battle art until the
      Equinox versions are made"; EQUINOX-TECH.md "No Solstice battle art"). solArt(src) is true, only inside an Equinox game, for
      a fighter picture drawn for Solstice: pose / chibi / finish / Theurgy / bond / Evoker / awakening art under

@@ -430,6 +430,10 @@ for _n in ('worn-mask worn-glove worn-audience worn-net worn-uniform worn-pilgri
 for _n in ('eqx-boss-knock eqx-boss-first-hill eqx-boss-second-hill eqx-boss-third-hill eqx-boss-long-table eqx-boss-equinox '
   'eqx-boss-hill eqx-boss-tree eqx-boss-red-moon eqx-boss-sower eqx-boss-rotten-rope climb-horangi').split():
  ALPHA_GRIDS[f'{_n}-p2.png']={'slug':_n+'-p2','static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Horangi remade (Dec 29 2026): the mask bone / oxblood instead of blue. Kat's climb-horangi-v2.png / climb-horangi-p2-v2.png (loose
+# at the top of Equinox/, same 3x2 BOSS_STATES layout) replace super-tiger-attack.png / climb-horangi-p2.png on the same slugs.
+for _src,_slug,_old in (('climb-horangi-v2.png','climb-horangi','super-tiger-attack.png'),('climb-horangi-p2-v2.png','climb-horangi-p2','climb-horangi-p2.png')):
+ ALPHA_GRIDS[_src]=dict(ALPHA_GRIDS.pop(_old),slug=_slug)
 # The one that got away (EQUINOX-ART-TODO 54A-I, art batch 225b, Dec 4 2026): the scarred and grown Worn, same 3x2 BOSS_STATES
 # sheets, saved loose at the top of Equinox/ (sources not moved). eqx-worn-<kind>-scar-<scar>.png / -grown.png -> the same slug;
 # equinox/battle/grudge.js picks <img>-scar-<scar> (meetings 2-3) or <img>-grown (meeting 4) by name. New ids only.

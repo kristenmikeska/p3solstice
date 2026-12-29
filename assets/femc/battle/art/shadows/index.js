@@ -156,7 +156,7 @@ window.FEMC_SHADOW_ART = {
   "w": 578
  },
  "climb-horangi": {
-  "h": 550,
+  "h": 554,
   "poses": {
    "frames": [
     "climb-horangi-pose-0",
@@ -166,7 +166,7 @@ window.FEMC_SHADOW_ART = {
     "climb-horangi-pose-4",
     "climb-horangi-pose-5"
    ],
-   "scale": 1.1411,
+   "scale": 1.1215,
    "states": {
     "attack": [
      1,
@@ -188,7 +188,7 @@ window.FEMC_SHADOW_ART = {
    }
   },
   "small": false,
-  "w": 600
+  "w": 586
  },
  "climb-horangi-p2": {
   "h": 532,
@@ -201,7 +201,7 @@ window.FEMC_SHADOW_ART = {
     "climb-horangi-p2-pose-4",
     "climb-horangi-p2-pose-5"
    ],
-   "scale": 1.064,
+   "scale": 1.0661,
    "states": {
     "attack": [
      1,
@@ -223,7 +223,7 @@ window.FEMC_SHADOW_ART = {
    }
   },
   "small": false,
-  "w": 550
+  "w": 552
  },
  "climb-landslide": {
   "h": 544,

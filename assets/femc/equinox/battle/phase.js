@@ -32,6 +32,7 @@
   if (!cfg || cfg.id !== 'equinox' || W.FemcPhase) return;
 
   const PHB = 'assets/femc/equinox/battle/art/revamp/phase/';
+  const FACE_V = 2; // bump when a boss's close-up is re-cut under the same name (2: Horangi remade, Dec 29 2026)
   /* One line each, in the boss's own voice (Dec 2 2026, written for this; none existed). Short, no story, the Equinox dread. */
   const LINES = {
     knock: 'Two knocks. You always open the door in the end.',
@@ -559,7 +560,7 @@
       ov.className = 'eqx-ph' + (rm ? ' rm' : '') + (calm ? ' calm' : '');
       ov.setAttribute('aria-hidden', 'true');
       ov.innerHTML = `<div class="cb t"></div><div class="cb b"></div>
-        <img class="face" alt="" src="${hasFace ? `${PHB}faces/${P.key}.webp` : 'data:,'}">
+        <img class="face" alt="" src="${hasFace ? `${PHB}faces/${P.key}.webp?v=${FACE_V}` : 'data:,'}">
         <div class="ban"><img class="bart" alt="" src="${PHB}banner.webp"><span class="nm2">${esc(name)}</span><span class="sub"><img alt="" src="${PHB}sub.webp"><b>${esc(info.month || '')}</b></span></div>
         <img class="crack" alt="" src="${PHB}crack.webp"><div class="shards"></div>
         <div class="say2"><span class="who">${esc(name)}</span><p></p></div>

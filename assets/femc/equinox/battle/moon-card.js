@@ -40,6 +40,7 @@
   if (!cfg || cfg.id !== 'equinox') return;
 
   const ART = 'assets/femc/equinox/art/fullmoon/';
+  const SPLASH_V = 2; // bump when a splash is re-cut under the same name (2: Horangi remade, Dec 29 2026)
   const FM = () => W.EQX_FULLMOON || { moon: null, ops: {} };
   // Ops whose name bleeds in instead of slamming (Kat: "bleed for the worst ones"; Nov 30 she left the pick to Claude: the
   // three deepest moons, December's Red Moon, February's Rotten Rope and the Last Night).
@@ -92,7 +93,7 @@
       calm = !!api.calm || host.classList.contains('bt-calm');
     const short = played.has(op.id);
     played.add(op.id);
-    const splash = fm.ops && fm.ops[op.id] ? ART + fm.ops[op.id] : null;
+    const splash = fm.ops && fm.ops[op.id] ? ART + fm.ops[op.id] + '?v=' + SPLASH_V : null;
     const name = String(op.name);
     const style = W.__eqxMoonStyle === 'bleed' || W.__eqxMoonStyle === 'slam' ? W.__eqxMoonStyle : BLEED.has(op.id) ? 'bleed' : 'slam';
     const nav = short ? null : navSay(api, op);
