@@ -16,7 +16,9 @@
    Art in: both pose sheets and second sheets (battle/art/poses/<id>-pose-0..5, -pose2-0..5), Theurgy cut-ins and strike sheets,
    finish cards, eye strips (two beats each) and entrance cards. Not yet (each falls back as for any fighter without it): both
    Evoker close-ups, chibi brawl sheets, bond art. Hyein (Jiknyeo, Lovers, Ice; shuttle blades, a new weapon type `shuttle` on the bow
-   line's numbers; crown sewShut) is built too: pose sheets, Theurgy cut-in, strike sheet, eye strips, entrance and finish cards in. */
+   line's numbers; crown sewShut) is built too: pose sheets, Theurgy cut-in, strike sheet, eye strips, entrance and finish cards in.
+   Dec 28 2026: a third signature for everyone (20 skills for the four searchers and the eight S.E.E.S. members, learned from
+   extra core nodes of their orbits; the block after the skill trees below). */
 (function () {
   const W = window;
   let cfg = W.FEMC_GAME_CONFIG;
@@ -212,6 +214,90 @@
       pn('hy-r5', 'I’ll Know It’s You', 'While she’s in the party, Solar’s Ice hits are 10% stronger, and Solar starts every battle with defense up.', { resonance: 0.1, resEl: 'ice', sunOpen: ['def'] })],
     crown: pn('hy-crown', 'Sew It Shut', 'At the start of every battle, the strongest foe is Bound for its first turn (unless it can’t be Bound).', { crown: 'sewShut' }),
     max: { from: 'bufula', to: 'bufudyne', name: 'Bufudyne' } };
+
+  /* ── A third signature for everyone (Dec 28 2026; Kat: "design new signature skills for those who need them") ──
+     Every fighter now has at least three named signature skills besides the Theurgy. Twenty new ones: one each for Haechan,
+     Jungwon, Minji and Jihoon, two each for the eight S.E.E.S. members. Only flags engine.js already reads; each is priced
+     against the same tier (data.js Sonic Punch / Double Fangs / the -la and Ma- spells, Media, Provoke, Gather Light), and
+     each has its own effect in signature-fx.js.
+     Where they're learned: extra CORE nodes of each fighter's own orbit (2 points each, the price of the second-signature
+     nodes hc6 / ak6 …; the core ring has no level, rank or path gate, so a save from before this can buy them at once, and
+     nothing a save already owns moves or changes price). D.ptreeShape.core gains two angles for them: 180° (the left of the
+     heart) and 270° (the top, under the Solar ray). Each tree is replaced by a copy, never edited in place: engine.js
+     ptreeNodes and sun.js orbit cache by the tree object. The ids also join the fighter's `sig` list (engine.js: +10 Theurgy
+     on use, like every signature). */
+  Object.assign(D.skills, {
+    dark_of_moon: { name: 'Dark of the Moon', el: 'slash', type: 'dmg', target: 'one', power: 40, multi: [2, 2], cost: { hp: 9 }, crit: 6, critIf: true,
+      desc: 'Geumeum, the night with no moon in it: two cuts nobody sees coming. Light slash damage to one foe, twice. Against a debuffed or ailing foe, or a weak spot, it crits far more often.' },
+    north_wall: { name: 'North Wall', el: 'pierce', type: 'dmg', target: 'one', power: 62, cost: { hp: 9 }, crit: 8, debuffOnHit: 'atk',
+      desc: 'Hyeonmu is painted on the north wall of the old tombs, to keep what’s inside. One exact thrust. Medium pierce damage to one foe; its attack drops a level.' },
+    fill_light: { name: 'Fill Light', el: 'heal', type: 'heal', target: 'allies', power: 32, cureAll: true, cost: { sp: 16 },
+      desc: 'Theia turns a soft light on everyone and takes the shadows off their faces. Restores a little HP to the whole party and cures their ailments.' },
+    gold_come_out: { name: 'Gold, Come Out!', el: 'support', type: 'buff', target: 'allies', stat: 'atk', thGain: 6, cost: { sp: 14 },
+      desc: 'Geum nawara, ttukttak! He knocks the goblin club on the floor twice and it rains coins. Raises the party’s attack for 3 turns, and everyone’s Theurgy gauge rises a little.' },
+    bolt_cross: { name: 'Bolt Cross', el: 'strike', type: 'dmg', target: 'one', power: 66, cost: { hp: 10 }, crit: 8, weakEl: 'elec',
+      desc: 'A straight right with the current still in the glove. Medium strike damage to one foe; a foe weak to Electricity takes it as a weakness.' },
+    shadowboxing: { name: 'Shadowboxing', el: 'support', type: 'charge', target: 'self', phys: true, mult: 2, selfBuff: 'agi', cost: { sp: 14 },
+      desc: 'Three rounds against nobody, to get his feet going. His next physical skill or attack deals double damage, and his agility rises for 3 turns.' },
+    headwind: { name: 'Headwind', el: 'wind', type: 'dmg', target: 'all', power: 46, cost: { sp: 14 }, ail: { id: 'distress', chance: 0.15 },
+      desc: 'A wind straight into their faces that doesn’t let up. Medium wind damage to all foes; may Distress them.' },
+    windbreak: { name: 'Windbreak', el: 'heal', type: 'heal', target: 'allies', power: 40, partyBuff: ['def'], cost: { sp: 16 },
+      desc: 'She puts her back to the wind and makes a still place behind her, wide enough for everyone. Restores some HP to the whole party and raises everyone’s defense for 3 turns.' },
+    bases_loaded: { name: 'Bases Loaded', el: 'slash', type: 'dmg', target: 'all', power: 40, perFoe: 0.12, cost: { hp: 14 }, crit: 4,
+      desc: 'One big swing through the lot of them. Light slash damage to all foes, stronger for every foe on the field.' },
+    hey_batter: { name: 'Hey, Batter!', el: 'support', type: 'taunt', target: 'self', turns: 3, def: 1, cost: { sp: 10 },
+      desc: 'He doesn’t shut up until every Shadow on the field is looking at him. Draws every single-target attack for 3 turns, and his defense rises.' },
+    winter_rose: { name: 'Winter Rose', el: 'ice', type: 'dmg', target: 'one', power: 70, cost: { sp: 10 }, ail: { id: 'charm', chance: 0.2 },
+      desc: 'A rose of frost opens on the point of her blade, and it’s hard to look away from. Medium ice damage to one foe; may Charm it.' },
+    balestra: { name: 'Balestra', el: 'support', type: 'charge', target: 'self', mult: 2, selfBuff: 'agi', cost: { sp: 14 },
+      desc: 'The short hop before the lunge. Her next magic skill deals double damage, and her agility rises for 3 turns.' },
+    target_lock: { name: 'Target Lock', el: 'pierce', type: 'dmg', target: 'one', power: 70, cost: { hp: 11 }, sure: true, noResist: true,
+      desc: 'Range, wind, heartbeat: solved. One round. Medium pierce damage to one foe; never misses, and ignores Resist.' },
+    strafe: { name: 'Strafe', el: 'pierce', type: 'dmg', target: 'rand', power: 26, multi: [3, 4], cost: { hp: 12 }, debuffOnHit: 'agi',
+      desc: 'She walks the fire across their feet. Light pierce damage to random foes, 3 to 4 times; every foe it hits loses a level of agility.' },
+    tenderize: { name: 'Tenderize', el: 'strike', type: 'dmg', target: 'one', power: 56, cost: { hp: 10 }, debuffOnHit: 'def',
+      desc: 'The flat of the axe, the way a cook uses a mallet. Medium strike damage to one foe; its defense drops a level.' },
+    horsebreaker: { name: 'Horsebreaker', el: 'strike', type: 'dmg', target: 'one', power: 50, cost: { hp: 11 }, down: 0.25,
+      desc: 'Castor broke horses; a Shadow goes down the same way. Medium strike damage to one foe; it may be knocked Down.' },
+    wolfsbane: { name: 'Wolfsbane', el: 'slash', type: 'dmg', target: 'one', power: 54, cost: { hp: 9 }, crit: 8, ail: { id: 'poison', chance: 0.35 },
+      desc: 'Where the three-headed dog’s spit fell, wolfsbane grew. A bite that stays. Medium slash damage to one foe; may Poison it.' },
+    komainu: { name: 'Komainu', el: 'dark', type: 'dmg', target: 'all', power: 44, cost: { sp: 14 }, ail: { id: 'fear', chance: 0.12 },
+      desc: 'The stone dogs at the shrine gate get up off their plinths. Medium dark damage to all foes; may Fear them.' },
+    retribution: { name: 'Retribution', el: 'pierce', type: 'dmg', target: 'one', power: 60, cost: { hp: 9 }, crit: 6, lowHpBonus: 0.5,
+      desc: 'Everything he’s taken, handed back on the point of the spear. Medium pierce damage to one foe, stronger the more hurt he is.' },
+    turning_wheel: { name: 'Turning Wheel', el: 'elec', type: 'dmg', target: 'all', power: 46, cost: { sp: 14 }, partyHeal: 0.05,
+      desc: 'The wheel comes round: what it takes from them, it gives back. Medium electric damage to all foes, and a little HP back for the whole party.' }
+  });
+  const SIG3 = { // fighter: [node id, skill, "his" / "her", which signature it is, what the node says it does]
+    haechan: [['hc-sig3', 'dark_of_moon', 'his', 'third', 'two slashes that crit far more often on a debuffed or ailing foe, or a weak spot']],
+    jungwon: [['jw-sig3', 'north_wall', 'his', 'third', 'a thrust that lowers the foe’s attack']],
+    minji: [['mj-sig3', 'fill_light', 'her', 'third', 'a little HP back for the whole party, and their ailments cured']],
+    jihoon: [['jh-sig3', 'gold_come_out', 'his', 'third', 'the party’s attack up, and everyone’s Theurgy gauge up a little']],
+    akihiko: [['ak-sig2', 'bolt_cross', 'his', 'second', 'a strike that a foe weak to Electricity takes as a weakness'],
+      ['ak-sig3', 'shadowboxing', 'his', 'third', 'his next physical hit deals double damage, and his agility rises']],
+    yukari: [['yu-sig2', 'headwind', 'her', 'second', 'wind on all foes that may Distress them'],
+      ['yu-sig3', 'windbreak', 'her', 'third', 'HP back for the whole party, and everyone’s defense up']],
+    junpei: [['jp-sig2', 'bases_loaded', 'his', 'second', 'a slash on all foes, stronger for every foe on the field'],
+      ['jp-sig3', 'hey_batter', 'his', 'third', 'he draws every single-target attack for 3 turns, and his defense rises']],
+    mitsuru: [['mi-sig2', 'winter_rose', 'her', 'second', 'ice on one foe that may Charm it'],
+      ['mi-sig3', 'balestra', 'her', 'third', 'her next magic skill deals double damage, and her agility rises']],
+    aigis: [['ai-sig2', 'target_lock', 'her', 'second', 'one round that never misses and ignores Resist'],
+      ['ai-sig3', 'strafe', 'her', 'third', '3 to 4 shots at random foes, each one hit losing agility']],
+    shinjiro: [['sh-sig2', 'tenderize', 'his', 'second', 'a strike that lowers the foe’s defense'],
+      ['sh-sig3', 'horsebreaker', 'his', 'third', 'a strike that may knock the foe Down']],
+    koromaru: [['ko-sig2', 'wolfsbane', 'his', 'second', 'a bite that may Poison'],
+      ['ko-sig3', 'komainu', 'his', 'third', 'dark on all foes that may Fear them']],
+    ken: [['ke-sig2', 'retribution', 'his', 'second', 'a thrust that hits harder the more hurt he is'],
+      ['ke-sig3', 'turning_wheel', 'his', 'third', 'electricity on all foes, and a little HP back for the party']]
+  };
+  Object.entries(SIG3).forEach(([mid, rows]) => {
+    const m = D.party.find(x => x.id === mid), t = D.ptrees[mid];
+    if (!m || !t) return;
+    m.sig = (m.sig || []).concat(rows.map(r => r[1]));
+    D.ptrees[mid] = Object.assign({}, t, { core: t.core.concat(rows.map(([id, sk, who, nth, does]) =>
+      ({ id, name: D.skills[sk].name, cost: 2, desc: `Learn ${D.skills[sk].name}, ${who} ${nth} signature: ${does}.`, fx: { learn: sk } }))) });
+  });
+  if (D.ptreeShape.core.length < 6) D.ptreeShape.core = D.ptreeShape.core.concat([180, 270]);
 
   /* ── battle.js's fighter tables (read once there; see its "Equinox's own fighters" line) ── */
   D.fighterArt = { poses: { hanni: 1, yunjin: 1.03, hyein: 1.01 }, poses2: ['hanni', 'yunjin', 'hyein'], finish: ['hanni', 'yunjin', 'hyein'],

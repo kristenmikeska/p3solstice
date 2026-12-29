@@ -278,6 +278,8 @@ window.FemcSigFX = (() => {
     else if (id === 'shock') fx(0.8, cc => { if (Math.random() < 0.6) { const an = rnd(0, TAU); k.bolt(cc, k.jag(tg.x, tg.y, tg.x + Math.cos(an) * tg.w * 0.6, tg.y + Math.sin(an) * tg.h * 0.5, 12, 3), k.PAL.elec, 0.9, 0.6); } });
     else if (id === 'freeze') fx(1.2, (cc, u) => { const a = out(u, 0.7); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a * 0.5; cc.fillStyle = 'rgba(223,231,234,.45)'; cc.beginPath(); cc.ellipse(tg.x, tg.y, tg.w * 0.48, tg.h * 0.5, 0, 0, TAU); cc.fill(); k.cracks(cc, tg.x, tg.y, tg.w * 0.45, 7, a); });
     else if (id === 'disorient') fx(1.3, (cc, u, tt) => { for (let j = 0; j < 4; j++) { const an = tt * 5 + j / 4 * TAU; star4(cc, tg.x + Math.cos(an) * tg.w * 0.32, tg.y - tg.h * 0.42 + Math.sin(an) * 8, 7, '#f6efe9', out(u, 0.7)); } });
+    else if (id === 'distress') fx(1.1, (cc, u, tt) => { const y = tg.y - tg.h * 0.52, f = (u * 1.6) % 1; cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = out(u, 0.7); cc.strokeStyle = RED; cc.lineWidth = 2.2; cc.lineJoin = 'round'; cc.beginPath(); for (let j = 0; j <= 6; j++) cc.lineTo(tg.x - 21 + j * 7 + (calm() ? 0 : Math.sin(tt * 40) * 1.5), y + (j % 2 ? -6 : 4)); cc.stroke(); cc.fillStyle = BONE; [-1, 1].forEach(sd => { cc.beginPath(); cc.arc(tg.x + sd * (tg.w * 0.3 + f * 12), y + 8 + f * f * 22, 2.6 * (1 - f) + 0.6, 0, TAU); cc.fill(); }); cc.restore(); });
+    else if (id === 'poison') { fx(1.2, (cc, u) => { const y0 = tg.y - tg.h * 0.2; cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = out(u, 0.7) * 0.9; cc.lineCap = 'round'; for (let j = 0; j < 4; j++) { const f = c01(u * 1.5 - j * 0.12), x = tg.x + (j - 1.5) * tg.w * 0.2, y1 = y0 + f * tg.h * 0.35; if (f <= 0) continue; cc.strokeStyle = '#5a0a14'; cc.lineWidth = 3; cc.beginPath(); cc.moveTo(x, y0); cc.lineTo(x, y1); cc.stroke(); cc.fillStyle = '#8f0b1f'; cc.beginPath(); cc.arc(x, y1, 3.2, 0, TAU); cc.fill(); } cc.restore(); }); for (let j = 0; j < k.pn(6); j++) k.emit({ shape: 'drop', blend: 'source-over', x: tg.x + rnd(-tg.w * 0.3, tg.w * 0.3), y: tg.fy - rnd(0, tg.h * 0.2), vx: rnd(-8, 8), vy: rnd(-70, -30), ay: 0, drag: 0.4, life: rnd(0.7, 1.1), size: rnd(2, 3.5), size1: 0.5, color: pick(['#8f0b1f', '#5a0a14', '#2a0509']), delay: rnd(0, 0.4) }); }
     else if (id === 'charm') fx(1.2, (cc, u) => { cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = bell(u); cc.strokeStyle = RED; cc.lineWidth = 2.4; heart(cc, tg.x, tg.y - tg.h * 0.45 - u * 20, 16); cc.stroke(); cc.restore(); });
   }
   const party = c => (c.data && c.data.party) || [];
@@ -467,6 +469,274 @@ window.FemcSigFX = (() => {
     fx(1.6, (cc, u) => { k.cracks(cc, t.x, t.fy, t.w * 1.1 * E.out(c01(u * 4)), 9, out(u, 0.7), '#cdbfb6'); }, { layer: 'back' });
     k.burst(t.x, t.fy, 18, { shape: 'ash', blend: 'source-over', color: ['#4a3a36', '#8a7a6a', '#2a0509'], ang: -Math.PI / 2, spread: 2.2, min: 100, max: 360, ay: 520, s0: 2, s1: 6 });
     land(c, 0, { stop: 120, punch: 1.2, shake: 1.2, flash: 0.2, flashCol: BONE, grade: 'phys', gradeK: 0.9, gradeDur: 0.6 });
+  });
+
+  /* ── A third signature for everyone (Dec 28 2026; equinox/battle/fighters.js "A third signature for everyone") ──
+     Twenty more: one each for Haechan, Jungwon, Minji and Jihoon, two each for the eight S.E.E.S. members. Code only until
+     Kat's sheets come (EQUINOX-ART-TODO "Signature effect art, round 3": add each sig-<who>-<skill> to SHEETS when it's cut). */
+  const club = (cc, px, py, an, L, a) => { // the goblin club from its handle: dark wood, bone studs
+    cc.save(); cc.translate(px, py); cc.rotate(an); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a;
+    cc.fillStyle = '#3a2a26'; cc.beginPath(); cc.moveTo(0, -L * 0.05); cc.lineTo(L, -L * 0.17); cc.lineTo(L, L * 0.17); cc.lineTo(0, L * 0.05); cc.closePath(); cc.fill(); cc.strokeStyle = INK; cc.lineWidth = 1.4; cc.stroke();
+    cc.fillStyle = BONE; for (let i = 0; i < 4; i++) { const x = L * (0.5 + i * 0.12); [-1, 1].forEach(sd => { cc.beginPath(); cc.moveTo(x, sd * L * 0.15); cc.lineTo(x + L * 0.04, sd * L * 0.26); cc.lineTo(x + L * 0.08, sd * L * 0.15); cc.fill(); }); }
+    cc.restore();
+  };
+  def('dark_of_moon', 'haechan', 'slash', 'Dark of the Moon: a black disc slides across the moon over the Shadow until there is none; two cuts land in that dark, seen only as thin lines, and the moon comes back as a sliver.', async c => {
+    const t = c.T[0]; await wind(c, 'haechan', { dur: 0.45, pose: 'attack', dim: true });
+    const mx = t.x, my = t.y - t.h * 0.8, R = 24;
+    fx(1.5, (cc, u) => { const a = bell(c01(u * 1.05)), cov = E.inOut(c01(u / 0.28)) * (1 - E.inOut(c01((u - 0.74) / 0.26)) * 0.7);
+      k.radial(cc, mx, my, R * 2.6, BONE, a * 0.22 * (1 - cov));
+      cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a; cc.beginPath(); cc.arc(mx, my, R, 0, TAU); cc.fillStyle = BONE; cc.fill(); cc.strokeStyle = RED; cc.lineWidth = 1.5; cc.stroke();
+      cc.clip(); cc.fillStyle = INK; cc.beginPath(); cc.arc(mx + R * 2.1 * (1 - cov), my, R * 1.04, 0, TAU); cc.fill(); cc.restore(); });
+    k.grade('dark', 1.3, 0.8); await k.wait(0.42);
+    for (let j = 0; j < 2; j++) {
+      const an = j ? -0.6 : 0.5, dx = Math.cos(an), dy = Math.sin(an), sx = t.x - dx * t.w * 0.62, sy = t.y - dy * t.w * 0.62;
+      fx(0.5, (cc, u) => { const L = t.w * 1.25 * E.out(c01(u * 4)); cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = out(u, 0.35); cc.lineCap = 'round'; cc.strokeStyle = INK; cc.lineWidth = 8; cc.beginPath(); cc.moveTo(sx, sy); cc.lineTo(sx + dx * L, sy + dy * L); cc.stroke(); cc.strokeStyle = j ? BONE : RED; cc.lineWidth = 1.8; cc.stroke(); cc.restore(); });
+      await k.wait(0.08); k.burst(t.x, t.y, 6, { shape: 'streak', color: [BONE, RED], ang: an, spread: 0.5, min: 160, max: 380, ay: 0 });
+      land(c, 0, { small: !j, stop: j ? 75 : 35, punch: j ? 0.6 : 0, patch: j ? 'ink' : null }, j === 1);
+      if (!j) await k.wait(0.2);
+    }
+  });
+  def('north_wall', 'jungwon', 'pierce', 'North Wall: a wall of dark hexagon tiles builds itself behind the Shadow, the guardian painted on the north wall of a tomb; one exact thrust pins it there, the tiles crack white round the point (attack down).', async c => {
+    const t = c.T[0], P = ACC.jungwon; await wind(c, 'jungwon', { dur: 0.45, pose: 'attack' });
+    const r = Math.max(12, t.w * 0.17), wx = t.x + t.w * 0.28, cells = [];
+    for (let row = -2; row <= 2; row++) for (let col = -1; col <= 1; col++) cells.push([col * r * 1.75 + (row % 2 ? r * 0.87 : 0), row * r * 1.5, rnd(0, 0.3)]);
+    fx(1.5, (cc, u) => { const a = out(u, 0.78), hit = c01((u - 0.4) / 0.12);
+      cells.forEach(([dx, dy, d]) => { const f = E.back(c01((u - d * 0.6) * 5)); if (f <= 0.02) return;
+        cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a * 0.82; cc.fillStyle = 'rgba(10,3,4,.78)'; hexPath(cc, wx + dx, t.y + dy, r * f); cc.fill();
+        cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a * (0.45 + 0.55 * hit * c01(1 - Math.hypot(dx, dy) / (r * 5))); cc.strokeStyle = rgba(P.mid, 0.9); cc.lineWidth = 1.4; cc.stroke(); });
+      if (hit > 0) k.cracks(cc, wx, t.y, t.w * 0.7 * E.out(hit), 7, a); }, { layer: 'back' });
+    await k.wait(0.42);
+    const x0 = t.x - t.w * 1.3;
+    await new Promise(res => fx(0.14, (cc, u) => { const x = lerp(x0, wx, E.in(u)); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round'; cc.strokeStyle = rgba(P.deep, 0.6); cc.lineWidth = 7; cc.beginPath(); cc.moveTo(x0, t.y + 6); cc.lineTo(x, t.y); cc.stroke(); cc.strokeStyle = '#ffffff'; cc.lineWidth = 2; cc.stroke(); cc.restore(); k.radial(cc, x, t.y, 12, '#ffffff', 1, 'lighter', true); }, { end: res }));
+    fx(0.9, (cc, u) => { cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = out(u, 0.5); cc.strokeStyle = '#ffffff'; cc.lineWidth = 1.6; cc.beginPath(); cc.moveTo(x0, t.y + 6); cc.lineTo(wx, t.y); cc.stroke(); cc.fillStyle = RED; cc.beginPath(); cc.arc(wx, t.y, 3.5, 0, TAU); cc.fill(); });
+    k.burst(wx, t.y, 10, { shape: 'shard', blend: 'source-over', color: ['#ffffff', '#dfe7ea', '#8ea4ad'], min: 120, max: 340, s0: 3, s1: 6 });
+    land(c, 0, { stop: 80, punch: 0.6, patch: 'frost', grade: 'phys', gradeK: 0.6, gradeDur: 0.5 });
+    chev(t, RED, 0.9, -1);
+  });
+  def('fill_light', 'minji', 'heal', 'Fill Light: a softbox swings in over each of the party and switches on, a square of warm light with its barn doors open; the shadows on them lift off like smoke, and a shutter clicks (heals a little, cures every ailment).', async c => {
+    const P = ACC.minji; await wind(c, 'minji', { dur: 0.5, pose: 'support' });
+    await k.each(c, 0.15, i => { const tg = c.T[i], lx = tg.x - tg.w * 0.55, ly = tg.y - tg.h * 0.85, w = Math.max(26, tg.w * 0.42);
+      fx(1.2, (cc, u) => { const on = u > 0.12, a = out(u, 0.75), op = E.back(c01(u * 3));
+        if (on) { cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a * (calm() ? 0.25 : 0.4); const g = cc.createLinearGradient(lx, ly, tg.x + tg.w * 0.3, tg.fy); g.addColorStop(0, 'rgba(255,246,234,.7)'); g.addColorStop(1, 'rgba(255,246,234,0)'); cc.fillStyle = g; cc.beginPath(); cc.moveTo(lx - 6, ly + 8); cc.lineTo(lx + 14, ly - 6); cc.lineTo(tg.x + tg.w * 0.55, tg.fy); cc.lineTo(tg.x - tg.w * 0.45, tg.fy); cc.closePath(); cc.fill(); cc.restore(); }
+        cc.save(); cc.translate(lx, ly); cc.rotate(-0.5); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a;
+        cc.fillStyle = INK; cc.fillRect(-w / 2 - 3, -w * 0.36 - 3, w + 6, w * 0.72 + 6); cc.fillStyle = on ? '#fff6ea' : '#3a2a26'; cc.fillRect(-w / 2, -w * 0.36, w, w * 0.72); cc.strokeStyle = RED; cc.lineWidth = 1.6; cc.strokeRect(-w / 2, -w * 0.36, w, w * 0.72);
+        cc.fillStyle = INK; [-1, 1].forEach(sx => { cc.beginPath(); cc.moveTo(sx * w / 2, -w * 0.36); cc.lineTo(sx * (w / 2 + w * 0.3 * op), -w * 0.5); cc.lineTo(sx * (w / 2 + w * 0.3 * op), w * 0.5); cc.lineTo(sx * w / 2, w * 0.36); cc.closePath(); cc.fill(); });
+        cc.restore(); });
+      for (let j = 0; j < k.pn(7); j++) k.emit({ shape: 'soft', blend: 'source-over', x: tg.x + rnd(-tg.w * 0.3, tg.w * 0.3), y: tg.y + rnd(-tg.h * 0.25, tg.h * 0.3), vx: rnd(40, 110), vy: rnd(-90, -30), ay: 0, drag: 0.8, life: 0.9, size: rnd(5, 9), size1: 12, color: 'rgba(10,3,4,.5)', delay: 0.18 });
+      warm(tg, P, 8); k.impact(c, i, { sparks: false, grade: i === 0 ? 'heal' : null, gradeK: 0.4 });
+    });
+    await k.wait(0.25); k.flash('#ffffff', 0.18, 0.1);
+  });
+  def('gold_come_out', 'jihoon', 'buff', 'Gold, Come Out!: the old goblin chant. Jihoon knocks the club on the floor twice (TTUK, TTAK!) and old coins jump out of the floor under each of the party, spinning up and raining back (attack up, everyone\'s Theurgy gauge up a little).', async c => {
+    const P = ACC.jihoon; await wind(c, 'jihoon', { dur: 0.45, pose: 'support' });
+    const L = Math.max(60, Math.abs(c.foot.y - c.from.y) * 0.95), hx = c.from.x + Math.cos(1.15) * L, hy = c.from.y + Math.sin(1.15) * L;
+    for (let j = 0; j < 2; j++) {
+      fx(0.3, (cc, u) => club(cc, c.from.x, c.from.y, lerp(-0.7, 1.15, E.in(c01(u / 0.5))) - E.out(c01((u - 0.5) / 0.5)) * 0.35, L, 1));
+      await k.wait(0.15);
+      k.ring({ x: hx, y: hy }, { r0: 6, r1: 70 + j * 30, col: j ? GOLD : BONE, dur: 0.35, flat: true, layer: 'back', w: 4 });
+      fx(0.5, (cc, u) => txt(cc, j ? 'TTAK!' : 'TTUK', hx + 26 + j * 14, hy - 34 - j * 18 - u * 14, 24 + j * 6, j ? GOLD : BONE, bell(c01(u * 1.3)), RED));
+      k.shake(0.25 + j * 0.2); await k.wait(0.17);
+    }
+    await k.each(c, 0.13, i => { const tg = c.T[i], coins = Array.from({ length: k.pn(9) }, () => [rnd(-1, 1), rnd(0.7, 1.25), rnd(0, TAU), rnd(8, 14), rnd(0, 0.18)]);
+      fx(1.25, (cc, u, tt) => { const a = out(u, 0.8); k.radial(cc, tg.x, tg.fy, tg.w * 0.5, GOLD, bell(c01(u * 1.6)) * 0.45); coins.forEach(([dx, hgt, ph, sp, d]) => { const f = c01((u - d) / 0.8); if (f <= 0) return; coin(cc, tg.x + dx * tg.w * 0.42 * f, tg.fy - Math.sin(f * Math.PI) * tg.h * 1.05 * hgt, Math.max(5, tg.w * 0.07), ph + tt * sp, a * c01(f * 6)); }); });
+      k.burst(tg.x, tg.fy, 8, { color: [GOLD, '#fff1c8', P.mid], ang: -Math.PI / 2, spread: 1.2, min: 160, max: 420, ay: 500 });
+      chev(tg, RED); k.impact(c, i, { sparks: false, grade: i === 0 ? 'buff' : null, gradeK: 0.5 });
+    });
+  });
+  def('bolt_cross', 'akihiko', 'strike', 'Bolt Cross: a jab that only measures the distance, then the straight right goes through with the current still in the glove; red lightning runs ahead of it and crosses itself on the hit (a foe weak to Electricity takes it as a weakness).', async c => {
+    const t = c.T[0], x0 = t.x - t.w * 1.25; await wind(c, 'akihiko', { dur: 0.4, pose: 'attack' });
+    fx(0.2, (cc, u) => { cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = 1 - u; cc.strokeStyle = BONE; cc.lineWidth = 1.6; for (let i = 0; i < 5; i++) { const y = t.y - 22 + (i - 2) * 6; cc.beginPath(); cc.moveTo(x0 + u * t.w * 0.3, y); cc.lineTo(t.x - t.w * 0.45, y); cc.stroke(); } });
+    k.ring({ x: t.x - t.w * 0.35, y: t.y - 22 }, { r0: 4, r1: t.w * 0.25, col: BONE, dur: 0.22, w: 3 }); await k.wait(0.22);
+    const pts = k.jag(x0, t.y + 4, t.x, t.y, 16, 5);
+    await new Promise(res => fx(0.16, (cc, u) => { const f = E.in(u), x = lerp(x0, t.x, f); k.bolt(cc, pts, k.PAL.elec, 0.9, 1.2, f); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = 0.7; cc.strokeStyle = BONE; cc.lineWidth = 12; cc.lineCap = 'round'; cc.beginPath(); cc.moveTo(lerp(x0, x, 0.55), t.y + 2); cc.lineTo(x, t.y); cc.stroke(); cc.restore(); k.radial(cc, x, t.y, 18, '#ff5a5f', 0.9, 'lighter', true); }, { end: res }));
+    fx(0.5, (cc, u) => { const L = t.w * 0.75 * E.out(c01(u * 4)); cc.save(); cc.translate(t.x, t.y); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = out(u, 0.3); cc.lineCap = 'round'; [0.55, -0.55].forEach(an => { cc.beginPath(); cc.moveTo(-Math.cos(an) * L, -Math.sin(an) * L); cc.lineTo(Math.cos(an) * L, Math.sin(an) * L); cc.strokeStyle = '#ff5a5f'; cc.lineWidth = 7; cc.stroke(); cc.strokeStyle = '#ffffff'; cc.lineWidth = 2.4; cc.stroke(); }); cc.restore(); });
+    for (let i = 0; i < 4; i++) { const an = rnd(0, TAU), p2 = k.jag(t.x, t.y, t.x + Math.cos(an) * t.w * 0.7, t.y + Math.sin(an) * t.h * 0.4, 14, 3); fx(0.3, (cc, u) => k.bolt(cc, p2, k.PAL.elec, 1 - u, 0.7)); }
+    k.ring(t, { r0: 8, r1: t.w * 0.7, col: BONE, dur: 0.3, w: 5 });
+    land(c, 0, { stop: 85, punch: 0.8, shake: 0.5, flash: 0.2, flashCol: '#ff5a5f', patch: 'static', patchDur: 1.6, grade: 'elec', gradeK: 0.5, gradeDur: 0.5 });
+  });
+  def('shadowboxing', 'akihiko', 'buff', 'Shadowboxing: the bell goes and he throws three at nobody, a left, a right, a left, each a ring in the air in front of him; then the current winds up round him from the floor (his next physical hit is doubled, agility up).', async c => {
+    const me = c.T[0], P = ACC.akihiko; await wind(c, 'akihiko', { dur: 0.4, pose: 'support' });
+    const by = me.y - me.h * 0.72;
+    fx(0.7, (cc, u, tt) => { bellShape(cc, me.x, by, 13, Math.sin(tt * 30) * 0.35 * (1 - u), out(u, 0.7), BONE); const ph = c01(u * 1.5); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = (1 - ph) * 0.8; cc.strokeStyle = BONE; cc.lineWidth = 1.6; cc.beginPath(); cc.arc(me.x, by, 14 + ph * 34, 0, TAU); cc.stroke(); });
+    await k.wait(0.2);
+    for (let j = 0; j < 3; j++) { const side = j % 2 ? 1 : -1, px = me.x + me.w * 0.62, py = me.y - me.h * 0.18 + side * 14, col = j === 2 ? '#ff5a5f' : BONE;
+      fx(0.22, (cc, u) => { cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = 1 - u; cc.strokeStyle = col; cc.lineWidth = 1.6; for (let i = 0; i < 5; i++) { const y = py + (i - 2) * 6; cc.beginPath(); cc.moveTo(me.x + me.w * 0.2, y); cc.lineTo(px - 6 + u * 14, y); cc.stroke(); } });
+      k.ring({ x: px, y: py }, { r0: 4, r1: 26 + j * 6, col, dur: 0.24, w: 3 }); k.burst(px, py, 4, { color: [BONE, P.mid], ang: 0, spread: 1.2, min: 80, max: 220 });
+      await k.wait(0.14);
+    }
+    fx(1.0, (cc, u, tt) => { const up = E.out(c01(u * 1.6)); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = out(u, 0.7); cc.lineWidth = 2.2; for (let s = 0; s < 2; s++) { cc.strokeStyle = s ? '#ffffff' : '#ff5a5f'; cc.beginPath(); for (let i = 0; i <= 40 * up; i++) { const f = i / 40, an = f * TAU * 2.5 + tt * 10 + s * Math.PI; cc.lineTo(me.x + Math.cos(an) * me.w * 0.42, me.fy - f * me.h * 0.95 + Math.sin(an) * me.w * 0.1); } cc.stroke(); } cc.restore(); });
+    k.ring({ x: me.x, y: me.fy }, { r0: me.w * 0.3, r1: me.w * 1.1, col: RED, dur: 0.6, flat: true, layer: 'back', w: 4 });
+    chev(me, RED); k.impact(c, 0, { sparks: false, grade: 'buff', gradeK: 0.5 });
+  });
+  def('headwind', 'yukari', 'wind', 'Headwind: the wind turns and blows straight into the row\'s faces: long pink-white streaks pour across from her side with three loose arrows riding them, and each Shadow is shoved back in turn (Distress).', async c => {
+    const P = ACC.yukari; await wind(c, 'yukari', { dur: 0.5 }); k.grade('wind', 1.9, 0.85);
+    const x0 = c.row.x0 - 60, x1 = c.row.x1 + 80, top = c.row.top, fy = c.row.fy;
+    const lines = Array.from({ length: k.pn(22) }, () => [rnd(0, 1), rnd(top - 10, fy), rnd(60, 160), rnd(0.6, 1.4)]);
+    fx(1.5, (cc, u, tt) => { const a = bell(c01(u * 1.05)); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round'; lines.forEach(([ph, y, L, sp], i) => { const f = (ph + tt * 1.6 * sp) % 1, x = lerp(x0, x1, f); cc.globalAlpha = a * 0.7 * Math.sin(f * Math.PI); cc.strokeStyle = i % 3 ? rgba(P.mid, 0.9) : '#ffffff'; cc.lineWidth = i % 3 ? 1.2 : 2; cc.beginPath(); cc.moveTo(x - L, y + Math.sin(tt * 5 + i) * 3); cc.lineTo(x, y); cc.stroke(); }); cc.restore(); });
+    for (let j = 0; j < 3; j++) fly({ x: c.from.x, y: c.from.y - 20 + j * 18 }, { x: x1, y: lerp(top + 20, fy - 20, j / 2) }, 0.5, (cc, x, y, u, tt, an) => { cc.save(); cc.translate(x, y); cc.rotate(an); cc.globalCompositeOperation = 'lighter'; cc.strokeStyle = '#ffffff'; cc.lineWidth = 2; cc.beginPath(); cc.moveTo(-30, 0); cc.lineTo(6, 0); cc.stroke(); cc.strokeStyle = rgba(P.mid, 0.9); cc.beginPath(); cc.moveTo(-30, 0); cc.lineTo(-38, -5); cc.moveTo(-30, 0); cc.lineTo(-38, 5); cc.stroke(); cc.restore(); }, { arc: -0.05, delay: 0.15 + j * 0.12 });
+    await k.wait(0.45);
+    await k.each(c, 0.14, i => { const tg = c.T[i]; fx(0.6, (cc, u) => { cc.globalCompositeOperation = 'lighter'; cc.strokeStyle = rgba(P.mid, 0.85 * (1 - u)); cc.lineWidth = 2; for (let r = 0; r < 3; r++) { cc.beginPath(); cc.arc(tg.x + tg.w * (0.1 + u * 0.35), tg.y + (r - 1) * tg.h * 0.22, tg.w * (0.3 + r * 0.06), -1.1, 1.1); cc.stroke(); } }); k.burst(tg.x, tg.y, 6, { shape: 'streak', color: [P.mid, '#ffffff'], ang: 0, spread: 0.7, min: 220, max: 520, ay: 0 }); land(c, i, { heavy: true, stop: 40 }); });
+    k.punch(c.mid, 0.5);
+  });
+  def('windbreak', 'yukari', 'heal', 'Windbreak: Yukari puts her back to the wind. A curved wall of air stands up in front of the party and the gale breaks on it and slides round; behind it the air goes still and soft petals settle on everyone (heals, defense up).', async c => {
+    const P = ACC.yukari, pb = c.T; await wind(c, 'yukari', { dur: 0.5, pose: 'support' });
+    const xs = pb.map(b => b.x), top = Math.min(...pb.map(b => b.y - b.h * 0.6)), fy = Math.max(...pb.map(b => b.fy)), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (top + fy) / 2;
+    const R = Math.max(120, (Math.max(...xs) - Math.min(...xs)) / 2 + 90, (fy - top) * 0.75), lines = Array.from({ length: k.pn(18) }, () => [rnd(0, 1), rnd(-1, 1), rnd(0.7, 1.3)]);
+    fx(1.7, (cc, u, tt) => { const a = bell(c01(u * 1.05)), up = E.out(c01(u * 2.5));
+      cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round';
+      for (let r = 0; r < 3; r++) { cc.globalAlpha = a * (0.75 - r * 0.2); cc.strokeStyle = r ? rgba(P.mid, 0.9) : '#ffffff'; cc.lineWidth = 3 - r * 0.8; cc.beginPath(); cc.arc(cx, cy, R + r * 9, -1.05 * up, 1.05 * up); cc.stroke(); }
+      lines.forEach(([ph, v, sp], i) => { const f = (ph + tt * 1.4 * sp) % 1, ex = cx + Math.cos(v) * (R + 30), ey = cy + Math.sin(v) * (R + 30), x = ex + (1 - f) * 220, sd = v < 0 ? -1 : 1; cc.globalAlpha = a * 0.6 * Math.sin(f * Math.PI); cc.strokeStyle = i % 3 ? rgba(P.mid, 0.8) : '#ffffff'; cc.lineWidth = 1.3; cc.beginPath(); cc.moveTo(x + 70, ey); cc.lineTo(x, ey); cc.stroke(); if (f > 0.8) { cc.beginPath(); cc.arc(cx, cy, R + 30, v, v + sd * 0.45 * (f - 0.8) / 0.2, sd < 0); cc.stroke(); } });
+      cc.restore(); }, { layer: 'back' });
+    await k.wait(0.6);
+    await k.each(c, 0.12, i => { const tg = c.T[i]; for (let j = 0; j < k.pn(7); j++) k.emit({ shape: 'petal', blend: 'source-over', x: tg.x + rnd(-tg.w * 0.4, tg.w * 0.4), y: tg.y - tg.h * 0.65, vx: rnd(-8, 8), vy: rnd(30, 70), ay: 0, drag: 0.3, life: 1.2, size: 4, size1: 3, color: pick([P.mid, '#ffffff', BONE]), rot: rnd(0, TAU), vr: rnd(-2, 2), fadeIn: 0.1 }); warm(tg, P, 8); chev(tg, RED); k.impact(c, i, { sparks: false, grade: i === 0 ? 'heal' : null, gradeK: 0.45 }); });
+  });
+  def('bases_loaded', 'junpei', 'slash', 'Bases Loaded: a base lights up on the floor under every Shadow with the base lines chalked between them, and Junpei takes one huge level swing: the blade goes through base after base on a trail of fire (stronger for every foe on the field).', async c => {
+    const P = k.PAL.fire, n = c.T.length; await wind(c, 'junpei', { dur: 0.55, pose: 'attack' }); k.grade('phys', 1.6, 0.8);
+    c.T.forEach((tg, i) => fx(1.5, (cc, u) => { const s = Math.max(12, tg.w * 0.2) * E.back(c01(u * 5 - i * 0.5)); if (s <= 0.5) return; cc.save(); cc.translate(tg.x, tg.fy); cc.scale(1, 0.36); cc.rotate(Math.PI / 4); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = out(u, 0.8); cc.fillStyle = BONE; cc.fillRect(-s, -s, s * 2, s * 2); cc.strokeStyle = RED; cc.lineWidth = 3; cc.strokeRect(-s, -s, s * 2, s * 2); cc.restore(); }, { layer: 'back' }));
+    fx(1.5, (cc, u) => { cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = out(u, 0.8) * 0.6 * c01(u * 5); cc.strokeStyle = BONE; cc.lineWidth = 1.6; cc.setLineDash([8, 6]); cc.beginPath(); cc.moveTo(c.foot.x, c.foot.y); c.T.forEach(tg => cc.lineTo(tg.x, tg.fy)); cc.stroke(); cc.restore(); }, { layer: 'back' });
+    await k.wait(0.4);
+    const x0 = c.row.x0 - 40, x1 = c.row.x1 + 60, y = c.mid.y, hit = new Set();
+    await new Promise(res => fx(0.34, (cc, u, tt) => { const f = E.inOut(u), x = lerp(x0, x1, f), by = y - Math.sin(f * Math.PI) * 26;
+      cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round'; const g = cc.createLinearGradient(x - 260, 0, x, 0); g.addColorStop(0, 'rgba(255,138,61,0)'); g.addColorStop(0.7, 'rgba(255,138,61,.7)'); g.addColorStop(1, '#ffffff'); cc.strokeStyle = g; cc.lineWidth = 16; cc.beginPath(); cc.moveTo(Math.max(x0, x - 260), y + 8); cc.quadraticCurveTo(x - 110, by - 10, x, by); cc.stroke(); cc.strokeStyle = '#ffffff'; cc.lineWidth = 3; cc.stroke(); cc.restore();
+      for (let i = 0; i < 4; i++) k.flame(cc, x - 30 - i * 34, by + 14, 34 - i * 6, 9, tt + i, P, 0.8 - i * 0.15);
+      c.T.forEach((tg, i) => { if (!hit.has(i) && x >= tg.x) { hit.add(i); k.burst(tg.x, tg.y, 8, { color: [P.mid, BONE, RED], ang: -0.3, spread: 1.6, min: 140, max: 420 }); land(c, i, { heavy: true, stop: 45, patch: 'scorch', patchDur: 2 }); } }); }, { end: res }));
+    c.T.forEach((tg, i) => { if (!hit.has(i)) land(c, i, { heavy: true, stop: 30 }); });
+    k.punch(c.mid, 0.4 + 0.12 * n); k.shake(0.4 + 0.1 * n);
+  });
+  def('hey_batter', 'junpei', 'buff', 'Hey, Batter!: he will not shut up. HEY! BATTER! BATTER! comes out of him in three shouts toward the Shadows, each bigger than the last, dust kicks up at his feet and a red ring closes on him (he draws every single hit for 3 turns, defense up).', async c => {
+    const me = c.T[0], P = ACC.junpei; await wind(c, 'junpei', { dur: 0.45, pose: 'support' });
+    const words = ['HEY!', 'BATTER!', 'BATTER!'];
+    for (let j = 0; j < 3; j++) { const wx = me.x + me.w * (0.7 + j * 0.55), wy = me.y - me.h * (0.5 - j * 0.12) + (j % 2 ? 10 : -6);
+      fx(0.8, (cc, u) => { const s = (22 + j * 7) * E.back(c01(u * 5)); if (s > 1) txt(cc, words[j], wx + u * 26, wy - u * 8, s, j === 2 ? P.mid : BONE, out(u, 0.6), RED); });
+      fx(0.4, (cc, u) => { cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = (1 - u) * 0.8; cc.strokeStyle = BONE; cc.lineWidth = 2; for (let r = 0; r < 3; r++) { cc.beginPath(); cc.arc(me.x + me.w * 0.3, me.y - me.h * 0.3, 22 + r * 14 + u * 40, -0.6, 0.6); cc.stroke(); } });
+      k.shake(0.15 + j * 0.1); await k.wait(0.2);
+    }
+    k.burst(me.x, me.fy, 10, { shape: 'ash', blend: 'source-over', color: ['#4a3a36', '#8a7a6a', P.mid], ang: -Math.PI / 2, spread: 2.4, min: 80, max: 240, ay: 420 });
+    k.ring({ x: me.x, y: me.fy }, { r0: me.w * 1.3, r1: me.w * 0.5, col: RED, dur: 0.6, flat: true, layer: 'back', w: 4 });
+    chev(me, RED); k.impact(c, 0, { sparks: false, grade: 'buff', gradeK: 0.5 }); onParty(c, 0, 'aggro');
+  });
+  def('winter_rose', 'mitsuru', 'ice', 'Winter Rose: a stem of frost climbs out of the floor under the Shadow and a rose of ice opens at its heart, ring after ring of petals round a red centre; it is hard to look away from, and then it shatters (Charm).', async c => {
+    const t = c.T[0], P = k.PAL.ice, R = t.w * 0.42; await wind(c, 'mitsuru', { dur: 0.5 });
+    await new Promise(res => fx(0.4, (cc, u) => { const f = E.out(u); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round'; cc.strokeStyle = rgba(P.mid, 0.9); cc.lineWidth = 3; cc.beginPath(); for (let i = 0; i <= 20 * f; i++) { const g = i / 20; cc.lineTo(t.x + Math.sin(g * 5) * 10, t.fy - g * (t.fy - t.y)); } cc.stroke(); cc.strokeStyle = '#ffffff'; cc.lineWidth = 1; cc.stroke(); cc.restore(); }, { end: res }));
+    fx(1.15, (cc, u, tt) => { const a = out(u, 0.62); k.radial(cc, t.x, t.y, t.w * 0.6, '#dfe7ea', bell(u) * 0.3);
+      for (let ring = 2; ring >= 0; ring--) { const o = E.back(c01(u * 2.6 - ring * 0.35)), n = 5 + ring; if (o <= 0.02) continue;
+        for (let i = 0; i < n; i++) { cc.save(); cc.translate(t.x, t.y); cc.rotate(i / n * TAU + ring * 0.5 + tt * 0.25); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a * (0.55 + ring * 0.12); cc.fillStyle = ring === 0 ? 'rgba(255,255,255,.85)' : i % 2 ? 'rgba(223,231,234,.6)' : 'rgba(142,164,173,.55)'; cc.beginPath(); cc.ellipse(R * (0.2 + ring * 0.24) * o, 0, R * 0.26 * o, R * 0.14 * o, 0, 0, TAU); cc.fill(); cc.strokeStyle = 'rgba(255,255,255,.7)'; cc.lineWidth = 0.8; cc.stroke(); cc.restore(); } }
+      cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a; cc.fillStyle = RED; cc.beginPath(); cc.arc(t.x, t.y, 3.5, 0, TAU); cc.fill(); });
+    await k.wait(0.7);
+    k.burst(t.x, t.y, 14, { shape: 'petal', blend: 'source-over', color: ['#ffffff', '#dfe7ea', '#8ea4ad'], min: 120, max: 340, s0: 3, s1: 6, ay: 120 });
+    land(c, 0, { stop: 75, punch: 0.5, patch: 'frost', grade: 'ice', gradeK: 0.6 });
+  });
+  def('balestra', 'mitsuru', 'buff', 'Balestra: the short hop before the lunge. A fencing strip draws itself under her feet, two quick footfalls ring on it, the point of the blade comes up with a cold star on it and frost runs on down the line (her next magic skill is doubled, agility up).', async c => {
+    const me = c.T[0], P = ACC.mitsuru; await wind(c, 'mitsuru', { dur: 0.45, pose: 'support' });
+    const x0 = me.x - me.w * 0.9, x1 = me.x + me.w * 1.5, px = me.x + me.w * 0.75, py = me.y - me.h * 0.42;
+    fx(1.5, (cc, u) => { const xe = lerp(x0, x1, E.out(c01(u * 3))); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = out(u, 0.78); cc.strokeStyle = BONE; cc.lineWidth = 2; cc.beginPath(); cc.moveTo(x0, me.fy); cc.lineTo(xe, me.fy); cc.stroke(); cc.lineWidth = 1.4; for (let i = 0; i <= 5; i++) { const x = lerp(x0, x1, i / 5); if (x > xe) break; cc.strokeStyle = i === 2 ? RED : BONE; cc.beginPath(); cc.moveTo(x, me.fy - 7); cc.lineTo(x, me.fy + 7); cc.stroke(); } cc.restore(); }, { layer: 'back' });
+    await k.wait(0.3);
+    for (let j = 0; j < 2; j++) { const sx = me.x + me.w * (0.1 + j * 0.45); k.ring({ x: sx, y: me.fy }, { r0: 4, r1: 30 + j * 16, col: j ? '#ffffff' : P.mid, dur: 0.3, flat: true, layer: 'back', w: 3 }); k.burst(sx, me.fy, 5, { shape: 'flake', color: ['#ffffff', '#dfe7ea'], ang: -Math.PI / 2, spread: 1.8, min: 60, max: 200, ay: 200, s0: 3, s1: 5 }); await k.wait(0.13); }
+    fx(1.0, (cc, u, tt) => { const a = out(u, 0.7), up = E.back(c01(u * 2.4)); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a; cc.strokeStyle = '#ffffff'; cc.lineWidth = 1.8; cc.lineCap = 'round'; cc.beginPath(); cc.moveTo(me.x + me.w * 0.15, me.y); cc.lineTo(lerp(me.x + me.w * 0.15, px, up), lerp(me.y, py, up)); cc.stroke(); cc.restore(); star4(cc, px, py, 16 * up * (0.8 + 0.2 * Math.sin(tt * 14)), '#ffffff', a); k.radial(cc, px, py, 26, '#dfe7ea', a * 0.5); });
+    fx(0.9, (cc, u) => { const f = E.out(u); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = out(u, 0.6) * 0.8; cc.strokeStyle = '#dfe7ea'; cc.lineWidth = 1.2; for (let i = 0; i < 9; i++) { const x = lerp(me.x, x1, i / 8 * f); cc.beginPath(); cc.moveTo(x, me.fy); cc.lineTo(x + 6, me.fy - 9 - (i % 3) * 4); cc.stroke(); } cc.restore(); }, { layer: 'back', delay: 0.2 });
+    await k.wait(0.3); chev(me, RED); k.impact(c, 0, { sparks: false, grade: 'ice', gradeK: 0.4 });
+  });
+  def('target_lock', 'aigis', 'pierce', 'Target Lock: a reticle finds the Shadow and tightens on it in three clicks, crosshairs through it, LOCK; then one round crosses the field as a single straight line and a brass casing spins away (never misses, ignores Resist).', async c => {
+    const t = c.T[0], P = ACC.aigis; await wind(c, 'aigis', { dur: 0.45, pose: 'attack' });
+    await new Promise(res => fx(0.62, (cc, u, tt) => { const step = Math.min(2, Math.floor(u * 3.2)), r = t.w * [0.62, 0.44, 0.3][step], x = t.x + [26, -14, 0][step], y = t.y + [-18, 10, 0][step]; reticle(cc, x, y, r, tt, step / 2, 1); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = 0.7; cc.strokeStyle = RED; cc.lineWidth = 1; cc.beginPath(); cc.moveTo(x - t.w, y); cc.lineTo(x + t.w, y); cc.moveTo(x, y - t.h * 0.7); cc.lineTo(x, y + t.h * 0.7); cc.stroke(); cc.restore(); }, { end: res }));
+    fx(0.9, (cc, u, tt) => { reticle(cc, t.x, t.y, t.w * 0.3, tt, 1, out(u, 0.6)); txt(cc, 'LOCK', t.x, t.y - t.h * 0.62, 20, BONE, out(u, 0.5), RED); });
+    k.ring(t, { r0: t.w * 0.9, r1: t.w * 0.3, col: RED, dur: 0.2, w: 2 }); await k.wait(0.16);
+    const dx = t.x - c.from.x, dy = t.y - c.from.y, dl = Math.hypot(dx, dy) || 1, ex = t.x + dx / dl * t.w * 0.9, ey = t.y + dy / dl * t.w * 0.9;
+    fx(0.45, (cc, u) => { cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round'; cc.globalAlpha = 1 - E.in(u); cc.strokeStyle = rgba(P.mid, 0.8); cc.lineWidth = 9 * (1 - u) + 1; cc.beginPath(); cc.moveTo(c.from.x, c.from.y); cc.lineTo(ex, ey); cc.stroke(); cc.strokeStyle = '#ffffff'; cc.lineWidth = 2; cc.stroke(); cc.restore(); });
+    k.emit({ shape: 'ash', blend: 'source-over', x: c.from.x, y: c.from.y, vx: -90, vy: -260, ay: 700, drag: 0.4, life: 0.8, size: 5, size1: 4, color: GOLD, rot: 0, vr: 14 });
+    k.burst(ex, ey, 8, { shape: 'streak', color: [BONE, P.mid], ang: Math.atan2(dy, dx), spread: 0.6, min: 240, max: 560, ay: 0 });
+    k.flash('#ffffff', 0.18, 0.1); land(c, 0, { stop: 90, punch: 0.7, grade: 'phys', gradeK: 0.6, gradeDur: 0.45 });
+  });
+  def('strafe', 'aigis', 'pierce', 'Strafe: she walks the fire across their feet. A dotted line of hits stitches along the floor from one end of the row to the other, dust jumping at every step, and each burst kicks up onto a random Shadow (agility down on every one it hits).', async c => {
+    const P = ACC.aigis, H = hitsOf(c), n = H.length; await wind(c, 'aigis', { dur: 0.4, pose: 'attack' }); k.grade('phys', 0.6 + n * 0.2, 0.7);
+    const x0 = c.row.x0 - 50, x1 = c.row.x1 + 50, fy = c.row.fy + 6, dur = 0.3 + n * 0.2, order = H.slice().sort((a, b) => c.T[a].x - c.T[b].x), seen = new Set();
+    fx(dur + 0.3, (cc, u) => { const f = c01(u * (dur + 0.3) / dur), xx = lerp(x0, x1, f); cc.save(); cc.globalCompositeOperation = 'lighter'; for (let x = x0; x < xx; x += 22) { const age = (xx - x) / (x1 - x0); cc.globalAlpha = c01(1 - age * 2.2) * out(u, 0.8); cc.fillStyle = age < 0.05 ? '#ffffff' : P.mid; cc.beginPath(); cc.ellipse(x, fy, 5, 2, 0, 0, TAU); cc.fill(); } cc.restore(); if (f < 1 && Math.random() < 0.7) k.burst(xx, fy, 2, { shape: 'ash', blend: 'source-over', color: ['#4a3a36', '#8a7a6a', '#cdbfb6'], ang: -Math.PI / 2, spread: 1.2, min: 80, max: 240, ay: 600 }); }, { layer: 'back' });
+    fx(dur, (cc, u, tt) => { if (calm() || Math.sin(tt * 70) > 0) { star4(cc, c.from.x + 10, c.from.y, 16, '#ffffff', calm() ? 0.5 : 0.9); k.radial(cc, c.from.x + 10, c.from.y, 22, '#ff8a3d', 0.6); } });
+    let now = 0;
+    for (let j = 0; j < n; j++) { const i = order[j], tg = c.T[i], at = Math.max(now + 0.09, (tg.x - x0) / (x1 - x0) * dur), hy = tg.y + rnd(-tg.h * 0.2, tg.h * 0.2); await k.wait(at - now); now = at;
+      fx(0.14, (cc, u) => { cc.save(); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = 1 - u; cc.strokeStyle = '#ffffff'; cc.lineWidth = 1.6; cc.beginPath(); cc.moveTo(c.from.x, c.from.y); cc.lineTo(tg.x, hy); cc.stroke(); cc.restore(); });
+      k.burst(tg.x, hy, 5, { color: [BONE, P.mid, RED], min: 120, max: 320 });
+      land(c, i, { small: j < n - 1, stop: 25 }, false);
+      if (!seen.has(i)) { seen.add(i); chev(tg, RED, 0.8, -1); }
+    }
+    await k.wait(0.15); k.shake(0.3);
+  });
+  def('tenderize', 'shinjiro', 'strike', 'Tenderize: the flat of the axe, the way a cook uses a mallet. Three quick, heavy pats come down on the Shadow, each leaving a grid of dents, and the last one flattens its guard (defense down).', async c => {
+    const t = c.T[0]; await wind(c, 'shinjiro', { dur: 0.5, pose: 'attack' });
+    for (let j = 0; j < 3; j++) { const ox = (j - 1) * t.w * 0.22, last = j === 2, w = t.w * 0.34;
+      await new Promise(res => fx(0.16, (cc, u) => { const y = lerp(t.y - t.h * 0.95, t.y - t.h * 0.1, E.in(u)); cc.save(); cc.translate(t.x + ox, y); cc.globalCompositeOperation = 'source-over'; cc.fillStyle = '#3a2a26'; cc.fillRect(-4, -t.h * 0.5, 8, t.h * 0.5); const g = cc.createLinearGradient(-w, 0, w, 0); g.addColorStop(0, '#8a7a6a'); g.addColorStop(0.5, '#ffffff'); g.addColorStop(1, '#8a7a6a'); cc.fillStyle = g; cc.fillRect(-w, -10, w * 2, 20); cc.strokeStyle = INK; cc.lineWidth = 1.6; cc.strokeRect(-w, -10, w * 2, 20); cc.restore(); }, { end: res }));
+      fx(1.1 - j * 0.2, (cc, u) => { cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = out(u, 0.6) * 0.9; cc.fillStyle = INK; for (let gx = -2; gx <= 2; gx++) for (let gy = -1; gy <= 1; gy++) { const x = t.x + ox + gx * w * 0.4, y = t.y + gy * 9; cc.beginPath(); cc.moveTo(x, y - 3.5); cc.lineTo(x + 3.5, y); cc.lineTo(x, y + 3.5); cc.lineTo(x - 3.5, y); cc.closePath(); cc.fill(); } cc.restore(); });
+      k.ring({ x: t.x + ox, y: t.y }, { r0: 6, r1: t.w * (last ? 0.75 : 0.45), col: BONE, dur: 0.26, w: last ? 5 : 3 });
+      k.burst(t.x + ox, t.y, last ? 12 : 5, { shape: 'ash', blend: 'source-over', color: ['#4a3a36', '#8a7a6a', '#cdbfb6'], min: 100, max: 320, ay: 480, s0: 2, s1: 5 });
+      if (last) land(c, 0, { stop: 85, punch: 0.8, shake: 0.6, grade: 'phys', gradeK: 0.7, gradeDur: 0.5 }); else { k.shake(0.25); k.punch(t, 0.2); await k.wait(0.1); }
+    }
+    chev(t, RED, 0.9, -1);
+  });
+  def('horsebreaker', 'shinjiro', 'strike', 'Horsebreaker: a red rope loops out and catches the Shadow low, the way you bring down a horse; he hauls it taut, and the butt of the axe drives straight down: the floor dents and the dust goes up (may knock it Down).', async c => {
+    const t = c.T[0], ly = t.fy - t.h * 0.22; await wind(c, 'shinjiro', { dur: 0.55, pose: 'attack' });
+    await new Promise(res => fx(0.34, (cc, u) => { const f = E.out(u), x = lerp(c.from.x, t.x, f), y = lerp(c.from.y, ly, f) - Math.sin(u * Math.PI) * 60; cord(cc, c.from.x, c.from.y, x, y, 40 * (1 - u), RED, 3, 1); cc.save(); cc.globalCompositeOperation = 'source-over'; cc.strokeStyle = RED; cc.lineWidth = 3; cc.beginPath(); cc.ellipse(x, y, 20, 9, 0.3 + u * 3, 0, TAU); cc.stroke(); cc.restore(); }, { end: res }));
+    fx(0.85, (cc, u, tt) => { const taut = E.in(c01(u / 0.35)), a = out(u, 0.7), rx = t.w * lerp(0.56, 0.34, taut); cord(cc, c.from.x, c.from.y, t.x - rx, ly, 26 * (1 - taut), RED, 3, a); cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a; cc.strokeStyle = RED; cc.lineWidth = 3; for (let i = 0; i < 2; i++) { cc.beginPath(); cc.ellipse(t.x, t.fy - t.h * (0.18 + i * 0.09), rx, rx * 0.22, 0.06 * Math.sin(tt * 3 + i), 0, TAU); cc.stroke(); } cc.restore(); });
+    await k.wait(0.36); k.punch(t, 0.3);
+    await new Promise(res => fx(0.18, (cc, u) => { const y = lerp(t.y - t.h * 1.1, t.y - t.h * 0.15, E.in(u)); cc.save(); cc.lineCap = 'round'; cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = 0.5; cc.strokeStyle = BONE; cc.lineWidth = 6; cc.beginPath(); cc.moveTo(t.x + 8, y - t.h * 0.5); cc.lineTo(t.x, y); cc.stroke(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = 1; cc.strokeStyle = '#3a2a26'; cc.lineWidth = 9; cc.beginPath(); cc.moveTo(t.x + 14, y - t.h * 0.7); cc.lineTo(t.x, y); cc.stroke(); cc.strokeStyle = BONE; cc.lineWidth = 2; cc.beginPath(); cc.moveTo(t.x - 9, y); cc.lineTo(t.x + 9, y); cc.stroke(); cc.restore(); }, { end: res }));
+    fx(1.3, (cc, u) => k.cracks(cc, t.x, t.fy, t.w * 0.8 * E.out(c01(u * 4)), 7, out(u, 0.7), '#cdbfb6'), { layer: 'back' });
+    k.ring({ x: t.x, y: t.fy }, { r0: 10, r1: t.w, col: BONE, dur: 0.4, flat: true, layer: 'back', w: 5 });
+    k.burst(t.x, t.fy, 14, { shape: 'ash', blend: 'source-over', color: ['#4a3a36', '#8a7a6a', '#2a0509'], ang: -Math.PI / 2, spread: 2.2, min: 100, max: 340, ay: 520, s0: 2, s1: 6 });
+    land(c, 0, { stop: 95, punch: 0.9, shake: 0.8, grade: 'phys', gradeK: 0.7, gradeDur: 0.5 });
+  });
+  def('wolfsbane', 'koromaru', 'slash', 'Wolfsbane: where the three-headed dog\'s spit fell, wolfsbane grew. One bite, dark drops fall from it, and where they land three hooded flowers push up out of the floor round the Shadow (Poison).', async c => {
+    const t = c.T[0]; await wind(c, 'koromaru', { dur: 0.45, pose: 'attack' });
+    fx(0.42, (cc, u) => { const op = u < 0.5 ? 1 - E.in(u / 0.5) * 0.15 : 1 - E.in(c01((u - 0.5) / 0.18)); jaw(cc, t.x, t.y, t.w * 0.4, op, -0.15, out(u, 0.85)); });
+    await k.wait(0.3);
+    k.burst(t.x, t.y, 10, { shape: 'drop', blend: 'source-over', color: ['#8f0b1f', '#5a0a14', '#2a0509'], min: 60, max: 240, ay: 620, s0: 2, s1: 4 });
+    land(c, 0, { stop: 75, punch: 0.6, patch: 'ink', grade: 'phys', gradeK: 0.6, gradeDur: 0.45 });
+    const fl = [-0.42, 0, 0.4].map((dx, j) => [t.x + dx * t.w, t.fy + (j % 2 ? 6 : 0), rnd(0.8, 1.15)]);
+    fx(1.4, (cc, u, tt) => { const a = out(u, 0.75); fl.forEach(([x, y, s], j) => { const g = E.back(c01(u * 2.6 - j * 0.3)), h = t.h * 0.42 * s * g; if (g <= 0.02) return;
+      cc.save(); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a; cc.lineCap = 'round'; cc.strokeStyle = INK; cc.lineWidth = 4; cc.beginPath(); cc.moveTo(x, y); cc.quadraticCurveTo(x + 8, y - h * 0.5, x + Math.sin(tt * 2 + j) * 3, y - h); cc.stroke(); cc.strokeStyle = '#5a0a14'; cc.lineWidth = 2; cc.stroke();
+      for (let b = 0; b < 3; b++) { const by = y - h * (0.55 + b * 0.2), bx = x + (b % 2 ? 7 : -7) * g, r = 7 * g * (1 - b * 0.15); cc.fillStyle = b % 2 ? '#8f0b1f' : RED; cc.beginPath(); cc.moveTo(bx, by - r * 1.2); cc.quadraticCurveTo(bx + r * 1.2, by - r * 0.6, bx + r * 0.8, by + r * 0.7); cc.lineTo(bx - r * 0.8, by + r * 0.7); cc.quadraticCurveTo(bx - r * 1.2, by - r * 0.6, bx, by - r * 1.2); cc.fill(); cc.strokeStyle = INK; cc.lineWidth = 1.2; cc.stroke(); }
+      cc.restore(); }); }, { layer: 'back' });
+  });
+  def('komainu', 'koromaru', 'dark', 'Komainu: two stone guardian dogs sit up out of the dark at either end of the row, one mouth open, one shut; their eyes light, a shadow rolls from one to the other across every Shadow, and eyes open in it (Fear).', async c => {
+    await wind(c, 'koromaru', { dur: 0.5 }); k.grade('dark', 2, 0.9);
+    const xL = c.row.x0 - 30, xR = c.row.x1 + 30, fy = c.row.fy + 4, S0 = Math.max(46, (c.row.fy - c.row.top) * 0.42);
+    const dog = (cc, x, s, dir, open, a, glow) => { // a seated guardian dog in silhouette: plinth, body, head (the mouth a wedge), ear, a curled tail
+      cc.save(); cc.translate(x, fy); cc.scale(dir, 1); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = a; cc.fillStyle = INK; cc.strokeStyle = RED; cc.lineWidth = 1.6; cc.lineJoin = 'round';
+      cc.beginPath(); cc.rect(-s * 0.55, -s * 0.18, s * 1.1, s * 0.18); cc.fill(); cc.stroke();
+      cc.beginPath(); cc.moveTo(-s * 0.42, -s * 0.18); cc.quadraticCurveTo(-s * 0.62, -s * 0.8, -s * 0.12, -s * 0.92); cc.lineTo(s * 0.2, -s * 0.8); cc.quadraticCurveTo(s * 0.34, -s * 0.5, s * 0.34, -s * 0.18); cc.closePath(); cc.fill(); cc.stroke();
+      cc.beginPath(); cc.arc(s * 0.12, -s * 1.08, s * 0.3, 0.35 * open, TAU - 0.12 * open); cc.lineTo(s * 0.12, -s * 1.06); cc.closePath(); cc.fill(); cc.stroke();
+      cc.beginPath(); cc.moveTo(-s * 0.1, -s * 1.3); cc.lineTo(-s * 0.02, -s * 1.52); cc.lineTo(s * 0.1, -s * 1.36); cc.closePath(); cc.fill(); cc.stroke();
+      cc.beginPath(); cc.arc(-s * 0.52, -s * 0.62, s * 0.17, 0.6, TAU * 0.85); cc.stroke(); cc.restore();
+      if (glow > 0) k.radial(cc, x + dir * s * 0.2, fy - s * 1.14, s * 0.2, '#ff5a5f', glow * a, 'lighter', true);
+    };
+    fx(2.0, (cc, u) => { const s = S0 * (0.6 + 0.4 * E.out(c01(u / 0.3))), a = out(u, 0.8) * c01(u * 6), glow = c01((u - 0.3) / 0.15); dog(cc, xL, s, 1, 1, a, glow); dog(cc, xR, s, -1, 0, a, glow); }, { layer: 'back' });
+    await k.wait(0.55);
+    await k.sweep(c, 'ink', 0.8, i => { const tg = c.T[i]; k.burst(tg.x, tg.y, 6, { color: ['#ff5a5f', '#8f0b1f'], min: 100, max: 300 }); land(c, i, { heavy: true, stop: 45, patch: 'ink', patchDur: 2.4 }); });
+    k.punch(c.mid, 0.5); k.shake(0.5);
+  });
+  def('retribution', 'ken', 'pierce', 'Retribution: every blow he has taken hangs in the air round him as a red mark; they run in to the spearhead, one thrust hands them all back at once, and a scale over the Shadow tips hard (stronger the more hurt he is).', async c => {
+    const t = c.T[0], P = ACC.ken; await wind(c, 'ken', { dur: 0.5, pose: 'attack' });
+    const marks = Array.from({ length: k.pn(7) }, (_, i) => { const an = i / 7 * TAU + rnd(-0.3, 0.3), d = rnd(46, 84); return [Math.cos(an) * d, Math.sin(an) * d * 0.8 - 10, rnd(-0.6, 0.6), rnd(0, 0.15)]; });
+    await new Promise(res => fx(0.5, (cc, u) => { marks.forEach(([dx, dy, rot, d]) => { const f = E.in(c01((u - d - 0.3) / 0.55)), s = 9 * (1 - f * 0.6); cc.save(); cc.translate(c.from.x + dx * (1 - f), c.from.y + dy * (1 - f)); cc.rotate(rot); cc.globalCompositeOperation = 'source-over'; cc.globalAlpha = c01(u * 8); cc.lineCap = 'round'; cc.beginPath(); cc.moveTo(-s, -s); cc.lineTo(s, s); cc.strokeStyle = INK; cc.lineWidth = 5; cc.stroke(); cc.strokeStyle = RED; cc.lineWidth = 2.2; cc.stroke(); cc.restore(); }); k.radial(cc, c.from.x, c.from.y, 14 + u * 20, RED, u * 0.7, 'lighter', true); }, { end: res }));
+    const an = Math.atan2(t.y - c.from.y, t.x - c.from.x), pts = [];
+    await fly(c.from, t, 0.17, (cc, x, y) => { pts.push([x, y]); cc.save(); cc.globalCompositeOperation = 'lighter'; cc.lineCap = 'round'; cc.beginPath(); pts.forEach(p => cc.lineTo(p[0], p[1])); cc.strokeStyle = 'rgba(215,16,44,.6)'; cc.lineWidth = 12; cc.stroke(); cc.strokeStyle = 'rgba(246,239,233,.8)'; cc.lineWidth = 3; cc.stroke(); cc.restore(); spear(cc, x, y, an, 70, 1); }, { ease: E.in });
+    fx(1.0, (cc, u) => { const a = out(u, 0.7), tilt = E.back(c01(u * 3)) * 0.42, L = Math.max(26, t.w * 0.42); spear(cc, t.x + 8, t.y, an, 70, out(u, 0.5));
+      cc.save(); cc.translate(t.x, t.y - t.h * 0.72); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a; cc.strokeStyle = BONE; cc.lineWidth = 2; cc.lineCap = 'round'; cc.beginPath(); cc.moveTo(0, -10); cc.lineTo(0, 12); cc.stroke(); cc.rotate(tilt); cc.beginPath(); cc.moveTo(-L, 0); cc.lineTo(L, 0); cc.stroke();
+      [-1, 1].forEach(sd => { cc.save(); cc.translate(sd * L, 0); cc.rotate(-tilt); cc.strokeStyle = BONE; cc.beginPath(); cc.moveTo(0, 0); cc.lineTo(-8, 16); cc.moveTo(0, 0); cc.lineTo(8, 16); cc.stroke(); cc.strokeStyle = sd > 0 ? RED : BONE; cc.beginPath(); cc.arc(0, 16, 9, 0, Math.PI); cc.stroke(); cc.restore(); });
+      cc.restore(); });
+    k.burst(t.x, t.y, 12, { color: [BONE, RED, P.deep], min: 140, max: 400 });
+    land(c, 0, { stop: 85, punch: 0.7, flash: 0.18, flashCol: RED, grade: 'phys', gradeK: 0.6, gradeDur: 0.5 });
+  });
+  def('turning_wheel', 'ken', 'elec', 'Turning Wheel: an eight-spoked wheel of pale light turns over the row, slow and then fast; a spark jumps off its rim onto each Shadow in turn, and then it turns back the other way and what it took drifts over the party (heals a little).', async c => {
+    const P = ACC.ken; await wind(c, 'ken', { dur: 0.5 }); k.grade('elec', 2.1, 0.85);
+    const cx = c.mid.x, cy = Math.max(64, c.row.top - 46), R = 44;
+    fx(2.3, (cc, u) => { const a = bell(c01(u * 1.03)), rot = u < 0.62 ? 26 * u * u : 26 * 0.3844 - 5 * (u - 0.62);
+      k.radial(cc, cx, cy, R * 2.4, BONE, a * 0.22);
+      cc.save(); cc.translate(cx, cy); cc.rotate(rot); cc.globalCompositeOperation = 'lighter'; cc.globalAlpha = a; cc.strokeStyle = BONE; cc.lineWidth = 3; cc.beginPath(); cc.arc(0, 0, R, 0, TAU); cc.stroke(); cc.lineWidth = 1.2; cc.beginPath(); cc.arc(0, 0, R * 0.78, 0, TAU); cc.stroke();
+      for (let i = 0; i < 8; i++) { const an = i / 8 * TAU; cc.strokeStyle = i % 2 ? rgba(P.deep, 0.9) : BONE; cc.lineWidth = i % 2 ? 1.4 : 2.2; cc.beginPath(); cc.moveTo(Math.cos(an) * R * 0.18, Math.sin(an) * R * 0.18); cc.lineTo(Math.cos(an) * R, Math.sin(an) * R); cc.stroke(); cc.fillStyle = RED; cc.beginPath(); cc.arc(Math.cos(an) * R, Math.sin(an) * R, 2.6, 0, TAU); cc.fill(); }
+      cc.fillStyle = BONE; cc.beginPath(); cc.arc(0, 0, R * 0.18, 0, TAU); cc.fill(); cc.restore(); });
+    await k.wait(0.75);
+    await k.each(c, 0.15, i => { const tg = c.T[i], an = Math.atan2(tg.y - cy, tg.x - cx), pts = k.jag(cx + Math.cos(an) * R, cy + Math.sin(an) * R, tg.x, tg.y, 26, 5); fx(0.34, (cc, u) => k.bolt(cc, pts, k.PAL.elec, 1 - u * 0.7, 1.1, Math.min(1, u * 4))); land(c, i, { heavy: true, stop: 45, patch: 'static', patchDur: 2.2 }); });
+    k.punch(c.mid, 0.5); k.shake(0.5);
+    await k.wait(0.3); party(c).forEach((pb, i) => { for (let j = 0; j < k.pn(6); j++) k.emit({ x: cx, y: cy, vx: (pb.x - cx) * rnd(0.9, 1.3), vy: (pb.y - cy) * rnd(0.9, 1.3) - 30, drag: 1.1, ay: 0, life: 0.9, size: rnd(2, 3), size1: 1, color: pick([BONE, P.deep, '#ffffff']), delay: rnd(0, 0.2) }); setTimeout(() => { warm(pb, P, 6); onParty(c, i, 'heal'); }, 520 / k.spd()); });
   });
 
   def('spirit_bells', 'yunjin', 'heal', 'Spirit Bells: a string of shaman bells shakes out over the party, each ring a wave of gold; whatever clings to them (curse smoke) lifts off and scatters (cures every ailment).', async c => {
