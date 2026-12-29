@@ -155,6 +155,80 @@
     'eqx-1221': { sx_black_sun: oa('eqx-boss-red-moon', 320), tower: oa('eqx-worn-harvester', 250) }
   });
 
+  /* ── Solstice Shadows still fought in Equinox (Dec 28 2026, Kat: "also doesnt his little people need art") ──
+     Many fights still drew Solstice's art (the blue masks): the prologue's Maya, the full moons' minions, and the Solstice
+     regulars in the Well's pools. Three fixes, all Equinox-only (this file):
+     1. The kinds the Worn were made from wear their Worn twin's art, name and note (the prologue, the ops, the pools, and
+        descent.js's clones, which copy the base's art after this file runs).
+     2. The full moons' minions wear a fitting Worn / Granted sheet per operation (D.opArt) until their own (EQUINOX-ART-TODO 115A-B).
+     3. The rest wait for their own sheets (EQUINOX-ART-TODO 115C-AZ, eqx-well-<slug>): each is dressed, renamed and re-noted
+        only once its slug is in FEMC_SHADOW_ART (the battle frame loads it before this file; the life-sim page doesn't, and
+        keeps the old look, which it never draws). Until then each keeps its Solstice art. */
+  const have = s => !!(W.FEMC_SHADOW_ART || {})[s];
+  [['maya', 'wn_mask'], ['maya_lost', 'wn_mask'], ['hand', 'wn_glove'], ['twins', 'wn_audience'], ['pesce', 'wn_net'], ['king', 'wn_uniform'],
+    ['giant', 'wn_pilgrim'], ['pot', 'wn_fruit'], ['tower', 'wn_harvester']
+  ].forEach(([id, w]) => { if (E[id] && E[w]) Object.assign(E[id], { name: E[w].name, note: E[w].note, img: E[w].img, h: E[w].h, idle: 'breathe' }); });
+  // descent.js's superboss summons climb.js's three hills: Equinox's own hills' art (the Act V op's eqb_hill_*).
+  [['zn_hill_r', 'eqb_hill_r'], ['zn_hill_s', 'eqb_hill_s'], ['zn_hill_h', 'eqb_hill_h']].forEach(([id, w]) => { if (E[id] && E[w]) Object.assign(E[id], { img: E[w].img, h: E[w].h, idle: 'breathe' }); });
+  const CHAIR = have('eqx-worn-chair'), CARDIGAN = have('eqx-worn-cardigan');
+  D.opArt['eqx-first-hill'].maiden = CHAIR ? oa('eqx-worn-chair', 210) : oa('eqx-worn-audience', 210);      // "Empty Seat"
+  D.opArt['eqx-table-op'].maiden = CHAIR ? oa('eqx-worn-chair', 210) : oa('eqx-granted-seat', 210);         // "Empty Chair"
+  D.opArt['eqx-third-hill'].group_chat = oa('eqx-worn-uniform', 230);                                          // "Faceless Voter"
+  D.opArt['eqx-equinox'].effigy = oa(CARDIGAN ? 'eqx-worn-cardigan' : 'eqx-worn-uniform', 220);               // "Worn Detail"
+  D.opArt['eqx-1023'].effigy = oa(CARDIGAN ? 'eqx-worn-cardigan' : 'eqx-worn-uniform', 220);                  // the cardigans
+  [
+    ['slime', 'eqx-well-sludge', 'Kitchen Sludge', 'Everything poured down the sink for twenty years, risen up to see who did it.'],
+    ['snake', 'eqx-well-ribbon', 'Wedding Ribbon', 'A ribbon off a wedding gift, still tied in a bow, that learned to strangle.'],
+    ['cupid', 'eqx-well-matchmaker', 'Matchmaker', 'It has chosen someone for you. It will not take no for an answer. It has never had to.'],
+    ['sx_letter_locker', 'eqx-well-letterbox', 'Unsent Letter', 'Every letter nobody had the nerve to send, in one box. Some of them are threats.'],
+    ['sx_compact', 'eqx-well-compact', 'Powder Compact', 'It shows you the face you put on for other people. It would like you to keep it.'],
+    ['sx_petal_veil', 'eqx-well-veil', 'Funeral Veil', 'A bride’s veil that went to a funeral instead. It still throws petals.'],
+    ['dice', 'eqx-well-hwatu', 'Card Table', 'A card game in a harbour shack that never ended. Somebody is still owed a great deal.'],
+    ['balance', 'eqx-well-ledger', 'Debt Ledger', 'It weighs what you owe against what you have. It has never come out even.'],
+    ['sx_moon_rabbit', 'eqx-well-moon-rabbit', 'Rice-Cake Rabbit', 'The rabbit in the moon, pounding rice cakes for ever. It has run out of rice.'],
+    ['sx_sleepwalker', 'eqx-well-sleepwalker', 'Night Shift', 'It has been awake for a very long time. It is still doing its homework.'],
+    ['drive', 'eqx-well-scooter', 'Delivery Scooter', 'It is still on the last delivery of the night. Nobody has signed for it.'],
+    ['machine', 'eqx-well-crane', 'Shipyard Crane', 'A dockyard crane that walked home after its shift. It still has the hook.'],
+    ['sx_overtime', 'eqx-well-overtime', 'Last Train Home', 'It missed the last train. It has been walking home ever since.'],
+    ['sx_aquarium', 'eqx-well-fish-tank', 'Restaurant Tank', 'The fish tank at the front of a restaurant. Everything in it knows it will be chosen.'],
+    ['sx_torii', 'eqx-well-procession', 'Funeral Procession', 'A funeral procession that lost the road. It is still carrying someone.'],
+    ['sx_drift_jelly', 'eqx-well-lantern-jelly', 'Paper Lantern', 'A paper lantern let go at a festival. It drifted here, and it is still lit.'],
+    ['sx_snow_globe', 'eqx-well-snow-globe', 'Snow Globe', 'A tiny house in a glass ball, snowing for ever. Somebody is still inside the house.'],
+    ['sx_black_sun', 'eqx-well-dark-sun', 'Dead Sun', 'A sun that went out over the field. It still rises every morning, a little.'],
+    ['papillon', 'eqx-well-moth', 'Rice-Paper Moth', 'It ate the love letters first. Then it ate the writer.'],
+    ['bambino', 'eqx-well-lost-child', 'Lost Child', 'A child waiting at the school gate for someone who isn’t coming.'],
+    ['sx_static_set', 'eqx-well-static', 'Static Set', 'An old television that only shows the school, always at night.'],
+    ['sx_cranes', 'eqx-well-cranes', 'Thousand Cranes', 'A thousand paper cranes folded for a wish. The wish was not a kind one.'],
+    ['knight', 'eqx-well-patrol', 'Night Patrol', 'A neighbourhood watchman on a bicycle. It has been checking the locks for forty years.'],
+    ['beetle', 'eqx-well-beetle', 'Floorboard Beetle', 'It lives under the floorboards of every house. It knows who walks where, and when they stop.'],
+    ['sx_coffin_moth', 'eqx-well-mourning-moth', 'Mourning Moth', 'It lives in the folds of funeral clothes, and eats the parts people wore closest.'],
+    ['table', 'eqx-well-low-table', 'Low Table', 'A low dinner table set for a family that never came home to eat. The rice is still warm.'],
+    ['sx_twelve', 'eqx-well-wall-clock', 'Hall Clock', 'The clock in the front hall. It stopped at the hour somebody left, and it would like you to stay until they come back.'],
+    ['sx_hall_monitor', 'eqx-well-hall-monitor', 'Hall Monitor', 'It writes your name down. You never get it back.'],
+    ['sx_dawn_wisp', 'eqx-well-ember', 'Coal Ember', 'A briquette from an old stove that never went out. It still remembers the night the room filled with smoke.'],
+    ['venus', 'eqx-well-crow', 'Rafter Crow', 'It sits in the rafters of the theatre and watches every bow. It likes the ones who fall.'],
+    ['magus', 'eqx-well-usher', 'Usher', 'It shows you to your seat. You will be staying for the whole performance.'],
+    ['relic', 'eqx-well-statue', 'Waiting Wife', 'A statue of a woman waiting on the pier for a fishing boat. The boat came back empty.'],
+    ['mother', 'eqx-well-landlady', 'Landlady', 'The rent is due. It is always due.'],
+    ['sx_red_ink', 'eqx-well-red-ink', 'Red Ink Crow', 'It marks everything wrong. It has never once marked anything right.'],
+    ['hablerie', 'eqx-well-gossip', 'Gossip', 'It repeats what it heard at the harbour. It adds a little every time.'],
+    ['sx_vending', 'eqx-well-vending', 'Vending Machine', 'It sells one thing. You have already paid.'],
+    ['dancer', 'eqx-well-dancer', 'Festival Dancer', 'It practises the routine for the school festival that never came. It practises until it bleeds.'],
+    ['turret', 'eqx-well-speaker', 'Loudspeaker', 'The school loudspeaker. It calls your name to the office.'],
+    ['beast', 'eqx-well-dog', 'Chained Dog', 'A dog chained by the gate. It waited all night. It is still waiting.'],
+    ['niceguy', 'eqx-well-neighbour', 'Good Neighbour', 'It always waves. It always waits for you to wave back.'],
+    ['basalt', 'eqx-well-stone', 'Field Stone', 'A stone from a field wall that got up and walked.'],
+    ['sx_kendo', 'eqx-well-kendo', 'Kendo Armour', 'Empty armour in the dojo after dark, still practising strikes on someone who stopped blocking.'],
+    ['sx_shishi', 'eqx-well-lion-dance', 'Lion Dancer', 'A harvest-festival lion with nobody under the cloth. The dancers went home. It didn’t.'],
+    ['castle', 'eqx-well-wardrobe', 'Grandmother’s Wardrobe', 'The wardrobe in a grandmother’s room. Everybody’s old clothes are in it. Some of them are still being worn.'],
+    ['sx_herald', 'eqx-well-herald', 'Bone Herald', 'It comes to the house the night before a death. It always knocks on the right door.'],
+    ['sx_sundial', 'eqx-well-sundial', 'Garden Sundial', 'A sundial in a garden where the sun never rises. It still tells the time. The time is always now.'],
+    ['sx_candle', 'eqx-well-candles', 'Rite Candles', 'Every candle lit at a memorial rite, melted into one. It still remembers every name.'],
+    ['seeker', 'eqx-well-grave-keeper', 'Grave Keeper', 'It tends the graves on the hillside. It is always digging a new one.'],
+    ['sx_eclipse_moth', 'eqx-well-eclipse-moth', 'Eclipse Moth', 'It flew too close to a sun that had gone out, and kept the dark.'],
+    ['sx_joya_bell', 'eqx-well-bell', 'Temple Bell', 'The temple bell rung on New Year’s Eve. It rings once for each thing you did wrong.']
+  ].forEach(([id, img, name, note]) => { if (E[id] && have(img)) Object.assign(E[id], { img, name, note, idle: 'breathe' }); });
+
   /* ── The blocks (deepest floor = the block's cap; the calendar opens them by date) ── */
   // Main floors every `step` floors from `a` to `b`; a landing (a short floor) halfway along every gap of 3 or more.
   const span = (a, b, step) => {
@@ -270,6 +344,9 @@
       sky('summit', 'The Summit', 313, 313, 1, { color: '#ffffff', tint: '#4a4a4a', op: 'eqx-s6-0409', lvl: 75,
         rooms: { rest: 1 }, pool: [['gr_stamp', 'gr_return']], strong: [['gr_stamp', 'gr_stamp', 'gr_return']] })
     );
+    // Dec 28 2026: in the Sky's pools, the Solstice kinds the Granted were made from are their Granted twins (same base stats, the Sky's own art).
+    const SKY_SWAP = { magus: 'gr_seat', twins: 'gr_applause', pesce: 'gr_lullaby', venus: 'gr_bloom', balance: 'gr_stamp' };
+    well.forEach(b => { if (b.up) ['pool', 'strong'].forEach(k => { b[k] = b[k].map(g => g.map(x => SKY_SWAP[x] || x)); }); });
   }
   // Levels: an entry without @ gets max(its own level, the block's − 3), plus up to 4 going down; strong groups block + 2.
   const lv = (k, n) => (k.includes('@') || !E[k] ? k : `${k}@${Math.max(E[k].lvl || 1, n)}`);
