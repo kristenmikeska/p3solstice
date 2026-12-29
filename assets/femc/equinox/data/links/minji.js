@@ -532,7 +532,7 @@
       ] },
 
       { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Evening', bg: 'eqx-guesthouse-minji-room', music: 'night', soft: true },
-      // BG: kirijo-guesthouse-minji-room — a small plain tatami room in a company guesthouse at night, a futon on the floor, a camera on a mini tripod on the windowsill aimed at the street, film reels and memory cards in a shoebox, a strip of fairy lights.
+      // BG: eqx-guesthouse-minji-room (in; Dec 28 remake) — a small plain tatami room in a company guesthouse at night, a futon on the floor, a camera on a mini tripod on the windowsill aimed at the street, film reels and memory cards in a shoebox, a strip of fairy lights.
       { n: "Her room at the guesthouse was the smallest one, at the end of the second floor, over the kitchen, so it smelled faintly of rice all evening. Six mats. A futon. A low table with three hard drives on it in a stack with tape labels in her small capitals, *APR*, *MAY*, *JUN*. A shoebox of memory cards. A strip of cheap fairy lights she'd bought at the hundred-yen shop and tacked round the window frame." },
       { n: "And on the windowsill, the camera. The old one, Jaehyun's, *PROPERTY OF JAEHYUN LEE. PLEASE ASK. (MINJI.)*, on its rubber tripod, pointed down at the street the way it had been pointed most nights since April, waiting for twelve." }, // Dec 13 2026 (review) (she filmed herself sleeping for forty-one of those nights)
       { s: 'minji', f: 'neutral', t: "Don't look at the drives. It's three months of the street. I know. It's a lot of street." },
@@ -625,7 +625,7 @@
         ] }
       ] },
 
-      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Night', bg: 'kirijo-guesthouse-night', music: 'night', soft: true },
+      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Night', bg: 'eqx-guesthouse-minji-room', music: 'night', soft: true },
       { n: "Her room in August was hot as the inside of a mouth. The window was open as far as it went, and the fan on the floor turned its head back and forth between them like somebody following a tennis match, and the fairy lights round the frame had been left on so long one of them had gone out, and somebody downstairs, Junkyu, was losing at something loudly." },
       { n: "The camera on the sill was pointed at the street again. Solar noticed. Minji saw her notice." },
       { s: 'minji', f: 'neutral', t: "Since the twenty-seventh. I need to see which way they turn. It's not for me. It's for Mitsuru's drawer." },
@@ -964,7 +964,7 @@
       { n: "They didn't have the tea. Mrs. Oka came to the kitchen door as they went past it to the genkan and held the tray out, two cups steaming, smiling, and Minji bowed to her over the camera, low, and said *we'll be late for the monorail, I'm so sorry*, and Mrs. Oka said *of course, dear, of course, another time*, and stood in the hall holding the tray while they put their shoes on, and didn't come any closer, and didn't stop smiling." },
       { n: "At the gate Solar looked back. She was still there. In the hall, with the tray. Her gloved hands on its edges. The tea not steaming any more." },
 
-      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Night', bg: 'kirijo-guesthouse-night', music: 'night', soft: true },
+      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Night', bg: 'eqx-guesthouse-minji-room', music: 'night', soft: true },
       { n: "The fairy lights round the window frame had three out now. Minji had stopped replacing them. She said the gaps were a pattern and she was waiting to see what it spelled." },
       { n: "They sat on the futon with the laptop on Minji's knees, the card in its side, and the guesthouse going on round them through the walls: Jihoon's television, somebody in the shower, Cherry on the phone in the hall saying *no, the green one* over and over. Minji had the heater on. She'd put her coat back on anyway. So had Solar." },
       { s: 'minji', f: 'neutral', t: "I'm going to watch it through once. All of it. Then I'll cut it for Mr. Lee. You don't have to watch. You can look at me instead. I'd prefer that, honestly." },
@@ -1534,7 +1534,7 @@
       { cg: null },
       { s: 'minji', f: 'neutral', t: "A picture's not us. I should know. I've got thirty-one thousand pictures of you and not one of them ever came to dinner. It can have the reflection. It can't have the girls." },
 
-      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'night', soft: true },
+      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Night', bg: 'eqx-guesthouse-minji-room', music: 'night', soft: true },
       { n: "She laid them out on the floor of her room in rows, thirty-six prints on the tatami, under the fairy lights round the window, like somebody laying out a hand of cards that was going to tell their future. The heater ticked. The window was black and wet. On the sill the old camera, Jaehyun's, faced the wall." }, // Dec 13 2026 (review) (ranks 5 and 7 have it on the street after June)
       { s: 'minji', f: 'neutral', t: "February. So far. I'm going to keep looking at them till I'm sick of them. I'm never going to be sick of them." },
       { ifRoute: 'romance', then: [

@@ -25,6 +25,7 @@
        (`eq-rank-knot.webp`; ranks 11+ the frayed one, bigger) at each rank's point; the drawn stroke and dots hide (`.art`).
      mended frame (art batch 214): `eq-rank-mended-frame.webp`, a MAX card's border held together by red-filled cracks,
        laid edge to edge over the card (`mendArt`, `.eqx-rk-mendart`; transparent window, Kat's own number plate).
+   Moving poses (Dec 28, art section 112): POSE / poseArt() below swap a main's face for four crossfading frames.
    Test hook: window.__eqxRankUp(id, n) shows the card for link `id` at rank n (scene.js rankUp; it changes no save). */
 (function () {
   'use strict';
@@ -137,6 +138,33 @@
     fitMe(inner.querySelector('.eqx-rk-me'));
     thread(box, n, top);
     groupArt(box, inner, l);
+    if (speaker === l.id) poseArt(box, inner, l.id);
+  }
+
+  // Dec 28 2026 (art section 112, "moving rank-up portraits"): a main's still bust becomes a short pose, four frames of one
+  // gesture crossfading into each other and holding the last. Per character by link id: POSE[id] = number of frames, files
+  // `art/rankup/<id>-1..n.webp` (transparent squares, one canvas, aligned on the shoulders; cut from Kat's
+  // eq-rankup-anim-<name>-1..4.png). Only when the card's face is the link's own (not a rank line spoken by someone else).
+  // Frames not all loaded (or a slow load) → the still face stays / the last frame shows at once. html.eqx-still (reduced
+  // motion / Performance) shows only the last frame. To add the next one (Jungwon, Minji, Yunjin, Hyein, Jihoon, Akihiko,
+  // Shinjiro, Hanni): cut its frames to the same names and add `<id>: 4` here.
+  const POSE = { haechan: 4 }, POSE_V = 1, POSE_AT = [0, 1100, 1600, 2200], POSE_LATE = 1200;
+  function poseArt(box, inner, id) {
+    const k = POSE[id]; if (!k) return;
+    const t0 = performance.now(), srcs = [];
+    for (let i = 1; i <= k; i++) srcs.push(`assets/femc/equinox/art/rankup/${id}-${i}.webp?v=${POSE_V}`);
+    Promise.all(srcs.map(src => new Promise(ok => { const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src; }))).then(ok => {
+      if (!ok.every(Boolean) || !box.isConnected) return;
+      let wrap = inner.querySelector('.eqx-rk-face');
+      if (!wrap) { inner.querySelector('.eqx-rk-me').insertAdjacentHTML('beforebegin', '<div class="eqx-rk-face"></div>'); wrap = inner.querySelector('.eqx-rk-face'); }
+      wrap.classList.add('pose'); if (performance.now() - t0 > 150) wrap.classList.add('settled'); // the still face already slid in
+      wrap.innerHTML = srcs.map(src => `<img src="${esc(src)}" alt="">`).join('');
+      const ims = [...wrap.querySelectorAll('img')], show = i => { ims[i].classList.add('on'); if (i) setTimeout(() => ims[i - 1].classList.remove('on'), 170); };
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+      if (still() || performance.now() - t0 > POSE_LATE) { show(k - 1); return; }
+      show(0);
+      for (let i = 1; i < k; i++) setTimeout(() => { if (box.isConnected) show(i); }, (POSE_AT[i] != null ? POSE_AT[i] : POSE_AT[POSE_AT.length - 1] + (i - POSE_AT.length + 1) * 550));
+    });
   }
 
   // Dec 18 2026 (art section 86): a group or parents link shows its own group picture (3:2, transparent) in place of the

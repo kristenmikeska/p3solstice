@@ -86,12 +86,15 @@
 
   /* ── Pictures ── */
   const OWN = 'own';
-  const looks = () => [OWN].concat(LK().all());
+  // Dec 28: looks with only their showcase drawn (FemcEqxLooks.soon(), e.g. The Examined) close the rail as "art coming": the
+  // showcase stands in for every pose, no Wear / Try it on, one "Art coming" piece plus keepsakes.
+  const looks = () => [OWN].concat(LK().all(), LK().soon ? LK().soon() : []);
   const isOwn = L => L === OWN;
+  const isSoon = L => !isOwn(L) && !!L && !LK().art(L.slug);
   const ownHd = p => { const o = LK().own; return `${o.dir}${p}.webp?v=${o.v}`; };
   const poses = L => isOwn(L) ? LK().own.poses.slice() : Object.keys((LK().art(L.slug) || {}).hd || {});
-  const hdSrc = (L, p) => isOwn(L) ? ownHd(p) : LK().hd(L, p);
-  const figOf = (L, p) => isOwn(L) ? LK().own.fig : LK().fig(L, p);
+  const hdSrc = (L, p) => isOwn(L) ? ownHd(p) : isSoon(L) ? LK().showcase(L) : LK().hd(L, p);
+  const figOf = (L, p) => isOwn(L) ? LK().own.fig : isSoon(L) ? L.preview : LK().fig(L, p);
   const nameOf = L => (isOwn(L) ? 'Her Own Clothes' : L.name);
   function faceImg(L) {
     const f = figOf(L, 'arms-crossed'), X = 64 / f[2], w = X * f[0];
@@ -109,6 +112,8 @@
         ['theurgy', 'Theurgy', `<img src="${RV}theurgy/solar-char.webp" alt="">`], ['faces', 'Faces', `<img class="top" src="assets/femc/portraits/solar-equinox/neutral.webp?v=${W.FEMC_PORTRAIT_V || 1}" alt="">`],
         ['card', 'Party card', `<img class="top" src="assets/femc/equinox/art/partycard/solar.webp" alt="">`]];
     }
+    if (isSoon(L)) return [['soon', 'Art coming', `<img class="top" src="${esc(lk.showcase(L))}" alt="">`]]
+      .concat(L.keep.length ? [['keep', `Keepsakes · ${L.keep.filter(k => owns(k.id)).length}/${L.keep.length}`, `<span class="glyph">${L.keep.some(k => owns(k.id)) ? '✦' : '✧'}</span>`]] : []);
     const a = lk.art(L.slug) || {}, out = [['poses', `Poses · ${poses(L).length}`, `<img class="top" src="${esc(lk.hd(L, 'peace'))}" alt="">`],
       ['battle', 'Battle', `<img class="top" src="${esc(lk.frame(L, 'idle', 0))}" alt="">`]];
     if (a.entrance) out.push(['entrance', 'Entrance', `<img src="${RV}entrance/${a.key}.webp?v=${v}" alt="">`]);
@@ -128,7 +133,7 @@
       if (o && yi(L.month) < yi(o.month)) return `The ${MONTHS[L.month - 1]} wish · now in the Thread Box (${RULES.boxS} Red Thread)`;
       return `The ${MONTHS[L.month - 1]} wish · opens in ${MONTHS[L.month - 1]}`;
     }
-    return L.how || 'Earned, not wished for.';
+    return (L.how || 'Earned, not wished for.') + (isSoon(L) ? ' · Art coming' : '');
   }
   const kickOf = L => isOwn(L) ? 'Everyday' : L.month ? `${MONTHS[L.month - 1]} wish` : 'Earned';
 
@@ -157,7 +162,7 @@
     const rail = looks().map((x, k) => {
       const own = isOwn(x) || owns(x.id), wn = isOwn(x) ? !worn : worn && worn.id === x.id, s = isOwn(x) ? sel === OWN : sel === x.id;
       return `<button type="button" class="eqx-wd-ri${s ? ' sel' : ''}${own ? '' : ' not'}${wn ? ' worn' : ''}" style="--k:${k}" data-ew-look="${isOwn(x) ? OWN : esc(x.id)}" aria-pressed="${s}">
-        <span class="no">${ROMAN[k] || k}</span><span class="cam">${faceImg(x)}</span><span class="nm">${esc(nameOf(x))}<small>${esc(own ? kickOf(x) : 'Not yet · ' + kickOf(x))}</small></span><span class="wear">Wearing</span></button>`;
+        <span class="no">${ROMAN[k] || k}</span><span class="cam">${faceImg(x)}</span><span class="nm">${esc(nameOf(x))}<small>${esc(own ? kickOf(x) : (isSoon(x) ? 'Art coming · ' : 'Not yet · ') + kickOf(x))}</small></span><span class="wear">Wearing</span></button>`;
     }).join('');
     const ex = pieces(L).map((p, i) => `<button type="button" class="eqx-wd-ex" style="--d:${i}" data-ew-piece="${p[0]}"><span class="th">${p[2]}</span><b>${esc(p[1])}</b></button>`).join('');
     const w = ws(), scn = lk.facesOn();
@@ -170,7 +175,7 @@
       <div class="eqx-wd-extras">${ex}</div>
       <div class="eqx-wd-acts">
         <button type="button" data-ew-act="wear"${wornIt || !have ? ' disabled' : ''}><kbd>↵</kbd>${isOwn(L) ? (wornIt ? 'Wearing' : 'Take it off') : wornIt ? 'Wearing' : 'Wear'}</button>
-        ${isOwn(L) ? '' : '<button type="button" data-ew-act="try"><kbd>T</kbd>Try it on</button>'}
+        ${isOwn(L) || isSoon(L) ? '' : '<button type="button" data-ew-act="try"><kbd>T</kbd>Try it on</button>'}
         <button type="button" data-ew-act="pose"><kbd>P</kbd>Strike a pose</button>
         <button type="button" class="small" data-ew-act="red" aria-pressed="${w.red !== false}">Red Hour dress: ${w.red !== false ? 'On' : 'Off'}</button>
         <button type="button" class="small" data-ew-act="scenes" aria-pressed="${scn}">In scenes: ${scn ? 'On' : 'Off'}</button>
@@ -292,7 +297,7 @@
       if (isOwn(L)) { if (!lk.worn()) return; lk.wear(null); toast('Back in her own clothes.'); }
       else { if (!owns(L.id)) return; lk.wear(L.id); toast(`Solar wears ${L.name}: in fights, scenes, the menu and the evening.`); }
       sfx('femc-on'); paint();
-    } else if (a === 'try') { if (!isOwn(L)) tryOn(L); }
+    } else if (a === 'try') { if (!isOwn(L) && !isSoon(L)) tryOn(L); }
     else if (a === 'pose') turnPose(true);
     else if (a === 'red') { w.red = w.red === false; save(); paint(); toast(w.red ? 'The Red Hour dress is on: in fights her look turns red.' : 'The Red Hour dress is off: fights show the look as drawn.'); }
     else if (a === 'scenes') { const on = !lk.facesOn(); try { C().setPortraits(on, 'solar'); } catch (e) {} save(); paint(); toast(on ? 'Scenes, the menu and the evening show her look.' : 'Scenes, the menu and the evening show her own clothes; fights still show the look.'); }
@@ -365,7 +370,8 @@
     const lk = LK(), a = isOwn(L) ? { key: 'solar' } : lk.art(L.slug) || {}, v = isOwn(L) ? 1 : lk.v, key = a.key;
     let inner = '', cap = nameOf(L);
     const fr = (s, n) => isOwn(L) ? `${RV}fighters/solar/${s}-${n}.webp` : lk.frame(L, s, n);
-    if (kind === 'poses') inner = `<div class="sheet" style="grid-template-columns:repeat(${Math.min(9, poses(L).length)},1fr)">${poses(L).map(p => `<figure><img src="${esc(hdSrc(L, p))}" alt="" loading="lazy"><figcaption>${esc(p.replace(/-/g, ' '))}</figcaption></figure>`).join('')}</div>`;
+    if (kind === 'soon') inner = `<img src="${esc(lk.showcase(L))}" alt="">`;
+    else if (kind === 'poses') inner = `<div class="sheet" style="grid-template-columns:repeat(${Math.min(9, poses(L).length)},1fr)">${poses(L).map(p => `<figure><img src="${esc(hdSrc(L, p))}" alt="" loading="lazy"><figcaption>${esc(p.replace(/-/g, ' '))}</figcaption></figure>`).join('')}</div>`;
     else if (kind === 'battle') inner = `<div class="sheet" style="grid-template-columns:repeat(6,1fr)">${[['idle', 0, 'Ready'], ['attack', 3, 'Attack'], ['persona', 3, 'Persona'], ['moves', 2, 'Moves'], ['commands', 1, 'Guard'], ['hurt', 1, 'Hurt']].map(f => `<figure><img src="${esc(fr(f[0], f[1]))}" alt=""><figcaption>${f[2]}</figcaption></figure>`).join('')}</div>`;
     else if (kind === 'entrance') inner = `<img class="card" src="${RV}entrance/${key}.webp?v=${v}" alt="">`;
     else if (kind === 'finish') inner = `<img src="${RV}finish/${key}.webp?v=${v}" alt="">`;
@@ -374,7 +380,7 @@
     else if (kind === 'faces') {
       const fs = isOwn(L) ? ['neutral', 'happy', 'sad', 'serious', 'surprised', 'flustered'] : a.faces || [];
       inner = `<div class="sheet" style="grid-template-columns:repeat(${fs.length},1fr)">${fs.map(f => `<figure><img src="${esc(isOwn(L) ? `assets/femc/portraits/solar-equinox/${f}.webp?v=${W.FEMC_PORTRAIT_V || 1}` : lk.faceSrc(L, f))}" alt=""><figcaption>${f}</figcaption></figure>`).join('')}</div>`;
-    } else if (kind === 'keep') { cap = `${nameOf(L)} · keepsakes`; inner = `<div class="keep">${L.keep.map(k => owns(k.id) ? `<div><i>✦</i><b>${esc(k.name)}</b><p>${esc(k.line)}</p></div>` : `<div class="no"><i>✧</i><b>Not yet</b><p>A keepsake from the ${esc(MONTHS[L.month - 1] || '')} wish.</p></div>`).join('')}</div>`; }
+    } else if (kind === 'keep') { cap = `${nameOf(L)} · keepsakes`; inner = `<div class="keep">${L.keep.map(k => owns(k.id) ? `<div><i>✦</i><b>${esc(k.name)}</b><p>${esc(k.line)}</p></div>` : `<div class="no"><i>✧</i><b>Not yet</b><p>${L.month ? `A keepsake from the ${esc(MONTHS[L.month - 1])} wish.` : 'Comes with the look.'}</p></div>`).join('')}</div>`; }
     overlay('big', `<button type="button" class="x" data-x aria-label="Close">×</button><div class="in">${inner}</div><span class="cap">${esc(cap)}<small>${esc(kind === 'keep' ? 'Kept with her things' : kind.replace('card', 'party card'))}</small></span>`);
     sfx('femc-hover');
   }

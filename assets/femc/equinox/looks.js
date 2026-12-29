@@ -5,7 +5,7 @@
      Equinox list, after revamp/index.js, before battle-art.js / gothic.js / encounter.js, which read the merged art at load).
      A no-op unless FEMC_GAME_CONFIG.id === 'equinox' (the frame reads its parent's).
    - Catalog: LOOKS (Showcase looks, one per wish month; `keep` = the wish's keepsakes, collectibles for now) and EARNED (looks
-     from play, never from a wish; none drawn yet: each entry is `{ id, slug, name, line, how, keep, earn: { flag | event | guardian | trials } }`; its keepsakes are granted with it, granted by earnCheck() when the Wardrobe opens). A look counts only once tools/equinox-looks.py has cut
+     from play, never from a wish; none drawn yet: each entry is `{ id, slug, name, line, how, keep, earn: { flag | event | guardian | trials ('all' = every trial) }, preview? }`; its keepsakes are granted with it, granted by earnCheck() when the Wardrobe opens). A look counts only once tools/equinox-looks.py has cut
      its art (EQX_LOOKS_ART.looks[slug]).
    - Save (the shared Wardrobe save, so New Game+ keeps owned looks): S.gacha.cos.own holds the eqx-look-… / eqx-kp-… ids,
      S.gacha.cos.on['eqx-look:solar'] the worn look; the Wish's own state is S.gacha.cos.eqxw (wardrobe.js; `red` = the Red
@@ -21,7 +21,7 @@
      wears the look's -red copies (white turned blood red, black oxblood: tools/equinox-looks.py --red). Daylight screens and
      the Wardrobe show the look as drawn.
    - Act VI: a worn look wins over her awakened art (the player's pick; take it off to see the awakened look again).
-   API window.FemcEqxLooks: LOOKS, EARNED, all(), byId, art(slug), owns, worn(), wornId(), wear(id | null), grant(id), red(),
+   API window.FemcEqxLooks: LOOKS, EARNED, all(), soon() (showcase-only looks, `preview`), byId, art(slug), owns, worn(), wornId(), wear(id | null), grant(id), red(),
    hd(look, pose[, red]), fig(look, pose), faceSrc(look, face), showcase(look), frame(look, sheet, n), hubFig(), earnCheck(),
    facesOn(), wishState(), own (her own clothes: dir, v, poses, fig), SLOT. */
 (function () {
@@ -90,11 +90,20 @@
       how: 'Earned at graduation, March 4. Never wished for.', earn: { event: 'eqx-graduation' },
       keep: [['second-button', 'The Second Button', 'Brass, from a boy\u2019s uniform: the one closest to the heart.'],
         ['corsage', 'Graduation Corsage', 'A red rose and a white lily. Pressed, it keeps its colour.'],
-        ['diploma', 'Diploma Tube', 'Black, tied with red cord. The certificate inside has her name on it, and a date nobody has reached yet.']] }
+        ['diploma', 'Diploma Tube', 'Black, tied with red cord. The certificate inside has her name on it, and a date nobody has reached yet.']] },
+    // Dec 28 (Kat's pick of demo 177 card 5, version A): earned by clearing all seven Velvet Trials (New Game+). Only its showcase
+    // is drawn so far (`preview`: the showcase's figure metrics, from femc-hd-poses.py cut()), so the Wardrobe lists it as
+    // "art coming" with that one picture; it can't be earned or worn until tools/equinox-looks.py cuts its art (prompts L10-*).
+    { id: 'eqx-look-examined', slug: 'examined', name: 'The Examined', ghost: 'Examined', kind: 'Earned',
+      line: 'Oxblood velvet where the attendants wear blue, a capelet edged in tarot-suit lace, and her own record of the trials on a chain at her hip.',
+      how: 'Earned by clearing all seven Velvet Trials. Never wished for.', earn: { trials: 'all' }, preview: [0.445, 0.003, 0.14, 0.592],
+      keep: [['record', 'The Record of Trials', 'A small black book tied shut with one red ribbon. Seven entries, each one signed.']] }
   ];
   LOOKS.concat(EARNED).forEach(L => { L.keep = (L.keep || []).map(k => ({ id: `eqx-kp-${L.slug}-${k[0]}`, name: k[1], line: k[2], look: L.id })); });
   const art = slug => (LA.looks || {})[slug] || null;
   const all = () => LOOKS.concat(EARNED).filter(L => art(L.slug));
+  // Looks with only a showcase picture so far (an entry's `preview`): the Wardrobe shows them as "art coming", nothing else does.
+  const soon = () => LOOKS.concat(EARNED).filter(L => !art(L.slug) && L.preview);
   const byId = id => LOOKS.concat(EARNED).find(L => L.id === id) || null;
 
   /* ── The save ── */
@@ -130,6 +139,12 @@
   const facesOn = () => { const C = W.FemcCosmetics || (P && P.FemcCosmetics); try { return C ? (C.portraitsOn ? C.portraitsOn('solar') : C.cs().portraits !== false) : true; } catch (e) { return true; } };
 
   /* ── Earned looks ── */
+  // earn.trials: 'all' = every Velvet Trial in config.js trials.list cleared (best holds cleared ones only); else any one.
+  function trialsOk(t, best) {
+    if (t !== 'all') return Object.keys(best).length > 0;
+    const ids = ((CFG.trials || {}).list || []).map(x => x.id);
+    return ids.length > 0 && ids.every(id => best[id]);
+  }
   function earnCheck() {
     const g = game(), S = g && g.S; if (!S) return [];
     const got = [];
@@ -138,7 +153,7 @@
       const e = L.earn || {}, flags = S.flags || {}, tt = (S.battleSave || {}).tt || {};
       const ok = (e.flag && flags[e.flag]) || (e.guardian && (tt.guardians || []).includes(e.guardian)) ||
         (e.event && (S.events || []).includes(e.event)) ||
-        (e.trials && Object.keys(((S.gacha || {}).trials || {}).best || {}).length > 0);
+        (e.trials && trialsOk(e.trials, ((S.gacha || {}).trials || {}).best || {}));
       if (ok && grant(L.id)) { got.push(L); (L.keep || []).forEach(k => grant(k.id)); }   // an earned look's keepsakes come with it
     });
     if (got.length && g.save) g.save();
@@ -227,5 +242,5 @@
     }
   }
 
-  W.FemcEqxLooks = { LOOKS, EARNED, SLOT, all, byId, art, owns, worn, wornId, wear, grant, red, hd, fig, faceSrc, showcase, frame, hubFig, earnCheck, facesOn, wishState, own: OWN, v: LV };
+  W.FemcEqxLooks = { LOOKS, EARNED, SLOT, all, soon, byId, art, owns, worn, wornId, wear, grant, red, hd, fig, faceSrc, showcase, frame, hubFig, earnCheck, facesOn, wishState, own: OWN, v: LV };
 })();

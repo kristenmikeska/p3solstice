@@ -126,3 +126,14 @@
 /* Dec 18 2026 (art section 86): a group link's own picture, 3:2 in place of the square portrait box */
 .gs-rank.eqx-rk .eqx-rk-face.grp { aspect-ratio: 3 / 2; height: 70cqh; right: -4cqw; }
 @container (max-width: 720px) { .gs-rank.eqx-rk .eqx-rk-face.grp { height: auto; width: 96cqw; right: -6cqw; } }
+
+/* Dec 28 2026 (art section 112; rankup.js poseArt): a main's moving rank-up pose, its frames stacked in the face box,
+   each crossfading in over the last; reduced motion shows the last frame only (no fades). */
+.gs-rank.eqx-rk .eqx-rk-face.pose img { opacity: 0; transition: opacity .17s linear; }
+.gs-rank.eqx-rk .eqx-rk-face.pose img.on { opacity: 1; }
+.gs-rank.eqx-rk .eqx-rk-face.pose.settled img { animation: none; }
+:root.eqx-still .gs-rank.eqx-rk .eqx-rk-face.pose img { transition: none; }
+/* the pose frames are drawn closer than the scene portraits, so the box is smaller to keep his head the portrait's size */
+.gs-rank.eqx-rk .eqx-rk-face.pose { height: 64cqh; right: 0; }
+@container (max-width: 720px) { .gs-rank.eqx-rk .eqx-rk-face.pose { height: 40cqh; right: -6cqw; } }
+.gs-rank.eqx-rk .eqx-rk-face.pose { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }

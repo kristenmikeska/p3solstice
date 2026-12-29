@@ -1186,8 +1186,8 @@
     { s: 'akihiko', f: 'neutral', t: "Sixty-three twenty-one, the twenty-fifth. Tonight it'll be over sixty-four. I'd bet anything. Forty seconds. In a night that was mostly a full moon." },
     { s: 'akihiko', f: 'serious', t: "It did that in April. Thirteen seconds the night after the guesthouse. I said something got fed. I said it like a joke." },
     { n: "Haechan was on the floor by the stereo with Minji's silver recorder in his hand. He'd taped the red last night, like every night, from the laundry room, a meter from the yard door. He'd listened to it this afternoon. He hadn't said anything about it all day. Now he put it on the coffee table, in the middle, among the cups, and pressed play, and turned it up." },
-    // CG: eqx-hunted — (84C, Dec 18) the lounge round the player
-    { cg: 'eqx-hunted' },
+    // CG: eqx-hunted-v2 — (84C, Dec 18; v2 Dec 28) the lounge round the player
+    { cg: 'eqx-hunted-v2' },
     { n: "The hum of the red. Nothing else, for a long time. Then, under it, far off, through a wall, the way it had been in April: a woman humming. The lullaby. Three up, two down, a long one. Happy. Unhurried." },
     { n: "And under the humming, keeping time with it, a sound. Soft. Wet. Rhythmic. Over and over, patient, the slap and push of something heavy and pale being worked with both hands on a wooden board." },
     { n: "Kneading." },

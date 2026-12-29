@@ -45,7 +45,11 @@ ew = bui.ew
 
 LOOKS = ['funeral-lilies', 'dolls-house',
          # Dec 23 (EQUINOX-WARDROBE-PLAN.md section 12, art list section 111): skipped until Kat's battle master is saved
-         'other-shore', 'dead-of-winter', 'weeping-season', 'devils-food', 'red-corner', 'low-tide', 'second-button']
+         'other-shore', 'dead-of-winter', 'weeping-season', 'devils-food', 'red-corner', 'low-tide', 'second-button',
+         # Dec 28: the earned Velvet Trials look (art list section 120, L10-*); its showcase is Kat's approved demo picture (ALIAS)
+         'examined']
+# A part saved under another name (Kat's approved picture is the showcase itself).
+ALIAS = {('examined', 'showcase'): 'eq-skin-demo-examined-a.png'}
 RV = ROOT / 'assets/femc/equinox/battle/art/revamp'
 ART = ROOT / 'assets/femc/equinox/art'
 PORT = ROOT / 'assets/femc/portraits'
@@ -67,7 +71,7 @@ notes = []
 
 
 def src(slug, part):
-    p = ew.src_one(f'eq-look-{slug}-{part}.png')
+    p = ew.src_one(f'eq-look-{slug}-{part}.png') or (ALIAS.get((slug, part)) and ew.src_one(ALIAS[(slug, part)]))
     if not p: notes.append(f'{slug}: missing eq-look-{slug}-{part}.png')
     return p
 

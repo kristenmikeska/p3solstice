@@ -1173,7 +1173,7 @@ window.FemcGame = (() => {
      flashbacks) stays as chosen. By day, or in the Dark Hour / Velvet Room / Tartarus, it shows as it is. */
   // Bump BG_V whenever a background file is replaced under the same name (Kat, Nov 7: a remade Studio 4B stayed cached
   // through a hard refresh, since backgrounds are set from script). booth.js / scene.js / weather.js read slugs up to '.webp'.
-  const BG_V = 3;
+  const BG_V = 4; // 4: eqx-guesthouse-minji-room remade (Dec 28)
   /* Held light (Dec 19 2026; Equinox Act VI, EQUINOX-TECH "Act VI groundwork"): FEMC_GAME_CONFIG.heldLight(S, time) → true
      while that game's sky holds still: every slot picks the day picture and the 'held' look (its own CSS grade); a scene line
      whose time it refuses (Equinox: The Moon's Hour) keeps the night art. Unset (Solstice): nothing changes. */
