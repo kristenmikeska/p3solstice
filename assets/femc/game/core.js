@@ -19,7 +19,7 @@
      `trueReady` (true-final or true-path). A result may also carry `flags` ({ id: true }, applied like a scene's { flag }) and `choice` (saved as
      route.choices['fight.<op or script>'], e.g. the finale's 'hand' or 'defeat').
    Story events (data/story-*.js, window.FEMC_GAME_EVENTS): { id, date, slot, title, place, time, flag (only if set), link
-     (whose bond the event's `reverse` choices push), consumes, unlock (see unlockMet: fragments / flags / ranks, then it plays on
+     (whose bond the event's `reverse` choices push), consumes, unlock (see unlockMet: fragments / flags / ranks / routes, then it plays on
      the first matching slot on or after `date`), scene }. Door scenes (FEMC_GAME_FLAGS.doorScenes, story-act5.js) play one a
      night in the late slot once due (route.doorsDue → route.doorsSeen). The bad ending (flag route-bad) or a scene's { end }
      jumps to the last night (calendar `end`, 3/7 since the year runs to March) late, where 'end-ending' plays; then the end screen (credits, endings seen in 'kg-femc-revamp-clears',
@@ -2032,12 +2032,14 @@ window.FemcGame = (() => {
   }
   const markEvent = id => { if (!S.events.includes(id)) S.events.push(id); save(); };
   // An event's `unlock` holds it until a condition is met, then it plays on the first matching slot on or after its `date`:
-  //   unlock: { fragments: { R: 3 } | { total: 12 }, flags: ['id', …], ranks: { linkId: n }, until: 'M/D' }
+  //   unlock: { fragments: { R: 3 } | { total: 12 }, flags: ['id', …], ranks: { linkId: n }, routes: { linkId: 'romance' }, until: 'M/D' }
+  //   `routes` (Dec 28 2026, Equinox data/romance-dates.js): that link is on that route, not reversed and not lost.
   function unlockMet(u, d = S.day) {
     if (u.until && d > dayOf(u.until)) return false;
     if (u.fragments && !fragGateMet(u.fragments)) return false;
     if (u.flags && ![].concat(u.flags).every(flag)) return false;
     if (u.ranks && !Object.entries(u.ranks).every(([id, r]) => progress(id).rank >= r)) return false;
+    if (u.routes && !Object.entries(u.routes).every(([id, r]) => { const p = progress(id); return p.route === r && !p.reversed && !deadLink(id); })) return false;
     return true;
   }
   function doorDue(d = S.day) {
