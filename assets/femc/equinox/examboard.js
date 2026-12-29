@@ -19,9 +19,22 @@
      2. Plays version A over the static list, as a full-screen layer: the hallway (or the board close-up once
         EQUINOX-ART-TODO 118A exists), the sheet is dropped and pinned (page + two taps), the rows fill in from the top, friends
         get a small red tick, a red ring hunts down the list (a short pause on each friend) and lands on her name, and a red
-        marker circle is drawn round it. Solar looks up at it from the bottom-left corner: her Equinox bust rising and
-        tilting slightly (code only) until her look-up sheet exists (EQUINOX-ART-TODO 118B, a 3×2 flipbook played once and
-        held on its last frame). Then it fades away to the usual list, its note and Continue.
+        marker circle is drawn round it. Then it fades away to the usual list, its note and Continue.
+     3. Solar (Kat, Dec 28: "Solar should be on top but not covering any names, not hidden behind anything … The animation
+        changes depending on what kind of score she gets."). She has her own column on the left (36% of the width; on a
+        portrait phone the bottom third, under a shorter sheet) and the sheet is centred in the rest, so she's the top layer
+        (z 20, over the sheet, ring and vignette) and never over a name. She looks up while the ring hunts, then reacts when
+        the circle is drawn, by tier from her real place p on a board of n (41 when everyone's there):
+          top3   p ≤ 3                    surprise, then a proud little smirk   (bounce + a glint)
+          top10  p ≤ 10                   pleased, a quiet fist                 (a nod)
+          upper  p ≤ floor(n / 2)  (≤ 20) a relieved exhale                     (a breath in, then settling)
+          lower  above the bottom tier    a wince, then a shrug                 (a slump, a shrug)
+          bottom the last max(3, round(n / 6)) places (35-41)  horror, then hiding her face (a shrink)
+        Art per tier (EQUINOX-ART-TODO 118, EXAM-2A to 2E): assets/femc/equinox/art/exam/solar-<tier>.webp, 3 × 2 frames left
+        to right, top row first; frame 1 is her looking up (held through the hunt), frames 2-6 play when the circle is drawn
+        and the last is held. Until a tier's sheet exists: her Equinox portraits (serious while looking, then the tier's two
+        faces in TIER_FACE crossfading) with the tier's motion in CSS. The ring's hunt and the circle stroke follow the
+        tier too: a quick snap and a firm stroke for top3, a hesitant wobble and a slow stroke for the bottom tier.
    Skip: a click / tap or any key jumps to the end state; a second one (or 2.6 s on the end state) closes it. Keys are
    caught on window in the capture phase so the list's Continue underneath never sees them (and the keyup after the close
    is swallowed too). Reduced motion / `html.eqx-still` / Performance: no drop, hunt or rise; the end state fades in.
@@ -32,6 +45,8 @@
    Loads on femc-equinox-game.html after core.js (anywhere after it; before or after game/ui.js). Returns at once unless
    FEMC_GAME_CONFIG.id === 'equinox'. `?noexamboard=1` turns the animation off (the names stay).
    Debug: window.__eqxExamBoard('midterm1') plays it now over whatever is up (no rewards, nothing saved);
+   __eqxExamBoard('midterm1', 'top3' | 'top10' | 'upper' | 'lower' | 'bottom' | <place>) fakes her place on that board
+   (the scores stay in their slots, the names shift round her);
    window.__eqxExamBoard.board('final2') returns the renamed board; window.__eqxExamBoard.close(). */
 (function () {
   'use strict';
@@ -45,8 +60,34 @@
   const still = () => reduced.matches || root.classList.contains('eqx-still') || root.classList.contains('g-perf');
   const BOARD_BG = 'assets/femc/bg/eqx-exam-board.webp?v=1';
   const HALL_BG = 'assets/femc/bg/eqx-school-hallway.webp';
-  const LOOK_SHEET = 'assets/femc/equinox/art/exam/solar-lookup.webp?v=1';
-  const FACE = 'assets/femc/portraits/solar-equinox/serious.webp';
+  const TIER_SHEET = t => `assets/femc/equinox/art/exam/solar-${t}.webp?v=1`;
+  const FACE_DIR = 'assets/femc/portraits/solar-equinox/';
+  const FACE = 'serious';
+  const TIERS = ['top3', 'top10', 'upper', 'lower', 'bottom'];
+  const TIER_FACE = { top3: ['surprised', 'smirk'], top10: ['serious', 'happy'], upper: ['serious', 'tender'], lower: ['sad', 'neutral'], bottom: ['scared', 'sad'] };
+  const TIER_PACE = { top3: 0.8, top10: 0.9, upper: 1, lower: 1.05, bottom: 1.2 };
+  const bottomCut = n => n - Math.max(3, Math.round(n / 6));
+  function tierOf(place, n) {
+    if (place <= 3) return 'top3';
+    if (place <= 10) return 'top10';
+    if (place <= Math.floor(n / 2)) return 'upper';
+    if (place <= bottomCut(n)) return 'lower';
+    return 'bottom';
+  }
+  // A place inside each tier, for the debug hook.
+  function tierPlace(t, n) {
+    const half = Math.floor(n / 2), cut = bottomCut(n);
+    return Math.max(1, Math.min(n, { top3: 2, top10: 7, upper: Math.round((11 + half) / 2), lower: Math.round((half + 1 + cut) / 2), bottom: n - 2 }[t] || 1));
+  }
+  // The same board with Solar moved to `place` (scores stay in their slots; debug only).
+  function fake(r, place) {
+    if (!r || !r.board) return r;
+    const n = r.board.length, scores = r.board.map(b => b.score);
+    place = Math.max(1, Math.min(n, place | 0));
+    const me = r.board.find(b => b.me), rest = r.board.filter(b => !b.me);
+    rest.splice(place - 1, 0, me);
+    return { ...r, place, board: rest.map((b, i) => ({ ...b, score: scores[i] })) };
+  }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   /* ── Her year ──
@@ -140,16 +181,17 @@
   css.textContent = `
 .eqxb { position: fixed; inset: 0; z-index: 2147482500; overflow: hidden; container-type: size; background: #0a0304; color: #0a0304;
   --bone: #f6efe9; --red: #d7102c; --red2: #ff5a5f; --crim: #8f0b1f; --u: min(1cqh, 1.7cqw);
+  --col: 36cqw; --sw: min(100cqh, 100cqw - var(--col) - 3cqw); --mv: 1cqh;
   font-family: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif; cursor: pointer; opacity: 0; transition: opacity .35s ease; }
 .eqxb.on { opacity: 1; }
 .eqxb.out { opacity: 0; transition-duration: .45s; }
 .eqxb-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(.8); }
 .eqxb.art .eqxb-bg { filter: brightness(.72) saturate(.9); }
-.eqxb-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 58% 45%, transparent 35%, rgba(10, 3, 4, .78) 100%); }
-.eqxb-sheet { position: absolute; left: 58%; top: 5cqh; width: min(60cqw, 100cqh); height: 88cqh; box-sizing: border-box; padding: calc(var(--u) * 3.4) calc(var(--u) * 3) calc(var(--u) * 2.4);
-  transform: translateX(-50%) rotate(-1deg); background: var(--bone); box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7); display: flex; flex-direction: column; }
+.eqxb-vig { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 58% 45%, transparent 35%, rgba(10, 3, 4, .78) 100%); }
+.eqxb-sheet { position: absolute; z-index: 2; left: calc(var(--col) + (100cqw - var(--col) - var(--sw)) / 2); top: 5cqh; width: var(--sw); height: 88cqh; box-sizing: border-box; padding: calc(var(--u) * 3.4) calc(var(--u) * 3) calc(var(--u) * 2.4);
+  transform: rotate(-1deg); background: var(--bone); box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7); display: flex; flex-direction: column; }
 .eqxb.go .eqxb-sheet { animation: eqxb-pin .5s cubic-bezier(.3, 1.4, .5, 1) both; }
-@keyframes eqxb-pin { from { transform: translateX(-50%) translateY(-95cqh) rotate(-8deg); } }
+@keyframes eqxb-pin { from { transform: translateY(-95cqh) rotate(-8deg); } }
 .eqxb-sheet::before, .eqxb-sheet::after { content: ""; position: absolute; top: calc(var(--u) * 1.3); width: calc(var(--u) * 2); height: calc(var(--u) * 2); border-radius: 50%;
   background: var(--red); box-shadow: 0 .4cqh .4cqh rgba(0, 0, 0, .5); }
 .eqxb-sheet::before { left: calc(var(--u) * 2.4); } .eqxb-sheet::after { right: calc(var(--u) * 2.4); }
@@ -179,20 +221,61 @@
   box-shadow: 0 0 2cqh var(--red), inset 0 0 1.4cqh rgba(215, 16, 44, .45); pointer-events: none; opacity: 0;
   transition: transform .26s cubic-bezier(.45, 0, .2, 1), opacity .2s; }
 .eqxb-eye.on { opacity: 1; }
-.eqxb-me { position: absolute; left: -2cqw; bottom: -14cqh; height: 74cqh; aspect-ratio: 899 / 992; transform-origin: 50% 100%; pointer-events: none;
+.eqxb-me { position: absolute; z-index: 20; --ar: .9063; --mw: min(calc(80cqh * var(--ar)), 34cqw); left: calc((var(--col) - var(--mw)) / 2); bottom: -10cqh;
+  width: var(--mw); aspect-ratio: var(--ar); transform-origin: 50% 100%; pointer-events: none;
   filter: drop-shadow(0 0 3cqh rgba(0, 0, 0, .65)) brightness(.92); transition: transform 1.6s cubic-bezier(.3, 0, .2, 1), filter 1.6s ease; }
-.eqxb-me img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-.eqxb.up .eqxb-me { transform: translateY(-3.5cqh) rotate(-3.5deg); filter: drop-shadow(0 0 3cqh rgba(0, 0, 0, .65)) brightness(1.04); }
-.eqxb-me.sheet { bottom: 0; left: 0; height: 80cqh; aspect-ratio: var(--ar, .75); background-repeat: no-repeat; background-size: 300% 200%; transition: none; }
+.eqxb-mi { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.eqxb-mi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transition: opacity .28s ease; }
+.eqxb-mi img.f0, .eqxb.r1 .eqxb-mi img.f1, .eqxb.r2 .eqxb-mi img.f2 { opacity: 1; }
+.eqxb.r1 .eqxb-mi img.f0, .eqxb.r2 .eqxb-mi img.f1 { opacity: 0; }
+.eqxb.up .eqxb-me { transform: translateY(calc(var(--mv) * -3.5)) rotate(-2deg); filter: drop-shadow(0 0 3cqh rgba(0, 0, 0, .65)) brightness(1.04); }
+.eqxb-me.sheet { bottom: 0; --mw: min(calc(84cqh * var(--ar)), 34cqw); background-repeat: no-repeat; background-size: 300% 200%; transition: none; }
+.eqxb-me.sheet .eqxb-mi { display: none; }
 .eqxb.up .eqxb-me.sheet { transform: none; }
 .eqxb.flat .eqxb-me { transition: none; }
-.eqxb-tap { position: absolute; right: 2.4cqw; bottom: 3cqh; font: italic 800 calc(var(--u) * 1.6)/1 "Avenir Next Condensed", "Barlow Condensed", sans-serif; letter-spacing: .2em;
+/* her reaction, by tier (code only; a tier's art sheet replaces it) */
+.eqxb.t-top3 { --end: translateY(calc(var(--mv) * -1)) scale(1.02); }
+.eqxb.t-top10 { --end: translateY(calc(var(--mv) * -.6)); }
+.eqxb.t-upper { --end: translateY(calc(var(--mv) * 1.2)); }
+.eqxb.t-lower { --end: translateY(calc(var(--mv) * 2)) rotate(1deg); }
+.eqxb.t-bottom { --end: translateY(calc(var(--mv) * 4)) scale(.88); }
+.eqxb.react.t-top3 .eqxb-mi { animation: eqxb-r-top3 1.5s cubic-bezier(.3, 0, .3, 1) forwards; }
+.eqxb.react.t-top10 .eqxb-mi { animation: eqxb-r-top10 1.4s ease-in-out forwards; }
+.eqxb.react.t-upper .eqxb-mi { animation: eqxb-r-upper 1.8s ease-in-out forwards; }
+.eqxb.react.t-lower .eqxb-mi { animation: eqxb-r-lower 1.7s ease-in-out forwards; }
+.eqxb.react.t-bottom .eqxb-mi { animation: eqxb-r-bottom 1.8s cubic-bezier(.4, 0, .2, 1) forwards; }
+.eqxb.react.t-bottom .eqxb-me { filter: drop-shadow(0 0 3cqh rgba(0, 0, 0, .65)) brightness(.8) saturate(.85); }
+.eqxb.flat.react .eqxb-mi { animation: none; transform: var(--end); }
+@keyframes eqxb-r-top3 { 0% { transform: none; } 18% { transform: translateY(calc(var(--mv) * 1)) scale(.99); } 38% { transform: translateY(calc(var(--mv) * -4)) scale(1.03); }
+  56% { transform: translateY(calc(var(--mv) * .5)); } 72% { transform: translateY(calc(var(--mv) * -1.8)) scale(1.02); } 100% { transform: var(--end); } }
+@keyframes eqxb-r-top10 { 0% { transform: none; } 22% { transform: translateY(calc(var(--mv) * 1)) rotate(2.5deg); } 42% { transform: translateY(calc(var(--mv) * -.6)); }
+  62% { transform: translateY(calc(var(--mv) * .8)) rotate(2deg); } 100% { transform: var(--end); } }
+@keyframes eqxb-r-upper { 0% { transform: none; } 35% { transform: translateY(calc(var(--mv) * -1.6)) scale(1.012); } 100% { transform: var(--end); } }
+@keyframes eqxb-r-lower { 0% { transform: none; } 20% { transform: translateY(calc(var(--mv) * 3)) rotate(2.5deg) scale(.985); } 45% { transform: translateY(calc(var(--mv) * 2.4)) rotate(2deg); }
+  66% { transform: translateY(calc(var(--mv) * -.8)) rotate(-.5deg); } 100% { transform: var(--end); } }
+@keyframes eqxb-r-bottom { 0% { transform: none; } 12% { transform: translateY(calc(var(--mv) * -1.5)) scale(1.02); } 20% { transform: translateY(calc(var(--mv) * -1.2)) translateX(-.4cqw) scale(1.02); }
+  26% { transform: translateY(calc(var(--mv) * -1.2)) translateX(.4cqw) scale(1.02); } 32% { transform: translateY(calc(var(--mv) * -1.2)) scale(1.02); } 100% { transform: var(--end); } }
+.eqxb-glint { position: absolute; right: 12%; top: 8%; width: 16%; aspect-ratio: 1; opacity: 0; pointer-events: none; }
+.eqxb-glint path { fill: #fff6ee; filter: drop-shadow(0 0 1cqh rgba(255, 90, 95, .9)); }
+.eqxb.react.t-top3 .eqxb-glint { animation: eqxb-glint 1.1s .45s ease-out forwards; }
+.eqxb.flat.react.t-top3 .eqxb-glint { animation: none; opacity: .85; transform: scale(.7); }
+@keyframes eqxb-glint { 0% { opacity: 0; transform: scale(.2) rotate(-40deg); } 35% { opacity: 1; transform: scale(1.1) rotate(10deg); } 100% { opacity: .85; transform: scale(.7) rotate(0); } }
+/* the ring and the circle, by tier */
+.eqxb.t-top3 .eqxb-eye { transition: transform .2s cubic-bezier(.2, 1.5, .4, 1), opacity .2s; }
+.eqxb.t-bottom .eqxb-eye { transition: transform .4s cubic-bezier(.6, -.35, .4, 1.35), opacity .2s; }
+.eqxb.t-top3 .eqxb-circ ellipse { stroke-width: 2.8; animation-duration: .36s; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+.eqxb.t-bottom .eqxb-circ ellipse { stroke-width: 1.9; animation-duration: 1.25s; animation-timing-function: cubic-bezier(.45, .15, .6, .55); }
+.eqxb.t-bottom .eqxb-circ { animation: eqxb-wob 1.25s ease-out; }
+@keyframes eqxb-wob { 0% { transform: rotate(-1.2deg); } 30% { transform: rotate(1deg); } 60% { transform: rotate(-.6deg); } 100% { transform: none; } }
+.eqxb.flat .eqxb-circ { animation: none; }
+.eqxb-tap { position: absolute; z-index: 21; right: 2.4cqw; bottom: 3cqh; font: italic 800 calc(var(--u) * 1.6)/1 "Avenir Next Condensed", "Barlow Condensed", sans-serif; letter-spacing: .2em;
   text-transform: uppercase; color: rgba(246, 239, 233, .55); pointer-events: none; }
 @media (max-aspect-ratio: 1/1) {
-  .eqxb { --u: min(.9cqh, 2cqw); }
-  .eqxb-sheet { left: 50%; width: 94cqw; top: 4cqh; height: 74cqh; }
-  .eqxb-me { height: 34cqh; bottom: -6cqh; left: -4cqw; }
-  .eqxb-me.sheet { height: 30cqh; bottom: 0; }
+  .eqxb { --u: min(.85cqh, 2cqw); --mv: .5cqh; }
+  .eqxb-sheet { left: 3cqw; width: 94cqw; top: 2.5cqh; height: 62cqh; transform: rotate(-.6deg); }
+  .eqxb-me { --mw: min(calc(31cqh * var(--ar)), 62cqw); left: 5cqw; bottom: -3cqh; }
+  .eqxb-me.sheet { --mw: min(calc(32cqh * var(--ar)), 62cqw); bottom: 0; }
+  .eqxb-circ { top: -.5cqh; bottom: -.2cqh; } /* rows are tight here: keep the circle off the names above and below */
 }`;
   (document.head || document.documentElement).appendChild(css);
 
@@ -231,29 +314,43 @@
     const g = G();
     const name = (g.D.q.exams[id] && g.D.q.exams[id].name) || 'Exams';
     const rows = Math.ceil(r.board.length / 2);
+    const tier = tierOf(r.place, r.board.length);
+    const [fa, fb] = TIER_FACE[tier];
+    const SHEET = TIER_SHEET(tier);
     const el = document.createElement('div');
-    el.className = 'eqxb';
+    el.className = `eqxb t-${tier}`;
+    el.dataset.tier = tier;
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', `${name} results: Solar is ranked ${r.place}`);
     const tick = '<svg class="eqxb-tk" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 L6.5 12.5 L13.5 3.5"/></svg>';
     el.innerHTML = `<img class="eqxb-bg" alt="" src="${HALL_BG}"><i class="eqxb-vig"></i>
-      <div class="eqxb-me" aria-hidden="true"><img alt="" src="${FACE}"></div>
+      <div class="eqxb-me" aria-hidden="true"><div class="eqxb-mi"><img class="f0" alt="" src="${FACE_DIR}${FACE}.webp"><img class="f1" alt="" src="${FACE_DIR}${fa}.webp"><img class="f2" alt="" src="${FACE_DIR}${fb}.webp"></div>
+        <svg class="eqxb-glint" viewBox="0 0 20 20"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></div>
       <div class="eqxb-sheet"><p class="eqxb-k">Gekkoukan High School</p><p class="eqxb-h">${esc(name)} · ${esc(CFG.yearLabel || 'Third-year')} rankings</p>
         <div class="eqxb-list" style="--rows:${rows}">${r.board.map((b, i) => `<div class="eqxb-row${b.me ? ' me' : ''}${b.friend ? ' fr' : ''}">${b.friend ? tick : ''}<b>${i + 1}</b><span>${b.me ? '<u class="eqxb-box"></u>' : ''}${esc(b.name)}</span><i>${b.score}</i></div>`).join('')}<i class="eqxb-eye"></i></div></div>
       <p class="eqxb-tap">Tap to skip</p>`;
     document.body.appendChild(el);
     const c = cur = { el, timers: [], done: false, closingKey: false };
+    const T = (ms, fn) => c.timers.push(setTimeout(() => { if (cur === c && !c.done) fn(); }, ms)); // t = ms from now
     const flat = still();
     const rowsEl = [...el.querySelectorAll('.eqxb-row')], eye = el.querySelector('.eqxb-eye'), me = el.querySelector('.eqxb-me');
     const at = k => { const rw = rowsEl[k]; eye.style.transform = `translate(${rw.offsetLeft + rw.offsetWidth * 0.32 - eye.offsetWidth / 2}px, ${rw.offsetTop + rw.offsetHeight / 2 - eye.offsetHeight / 2}px)`; };
     const ring = () => { const rw = rowsEl[r.place - 1]; if (rw && !rw.querySelector('.eqxb-circ')) rw.insertAdjacentHTML('beforeend', '<svg class="eqxb-circ" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="10" rx="48" ry="8.5"/></svg>'); };
     let sheetIm = null, frameAt = -1;
     const frame = n => { if (!sheetIm || n === frameAt) return; frameAt = n; me.style.backgroundPosition = `${(n % 3) * 50}% ${n < 3 ? 0 : 100}%`; };
+    // Her reaction once the circle is drawn: the tier's sheet frames 2-6, else its two faces and its motion (CSS).
+    const react = () => {
+      if (el.classList.contains('react')) return;
+      el.classList.add('react');
+      if (sheetIm) { for (let n = 1; n < 6; n++) T(n * 240, () => frame(n)); return; }
+      el.classList.add('r1');
+      T(tier === 'top3' || tier === 'bottom' ? 560 : 700, () => el.classList.add('r2'));
+    };
     const finish = () => {
       if (c.done || cur !== c) return;
       c.done = true;
       c.timers.forEach(clearTimeout); c.timers = [];
-      el.classList.add('flat', 'up');
+      el.classList.add('flat', 'up', 'react', 'r1', 'r2');
       rowsEl.forEach(x => x.classList.add('in'));
       eye.classList.remove('on');
       frame(5);
@@ -272,15 +369,15 @@
     el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (c.done) close(); else finish(); });
 
     // Art, if it's there (a quick probe: up to 350 ms before the sheet drops; later art still swaps in).
-    const art = Promise.all([probe(BOARD_BG), probe(LOOK_SHEET)]).then(([bg, sh]) => {
+    const art = Promise.all([probe(BOARD_BG), probe(SHEET)]).then(([bg, sh]) => {
       if (cur !== c) return;
       if (bg) { el.querySelector('.eqxb-bg').src = BOARD_BG; el.classList.add('art'); }
       if (sh) {
         sheetIm = sh;
-        me.innerHTML = ''; me.classList.add('sheet');
+        me.classList.add('sheet');
         me.style.setProperty('--ar', ((sh.naturalWidth / 3) / (sh.naturalHeight / 2)).toFixed(4));
-        me.style.backgroundImage = `url("${LOOK_SHEET}")`;
-        frame(c.done || flat ? 5 : 0);
+        me.style.backgroundImage = `url("${SHEET}")`;
+        frame(c.done || flat || el.classList.contains('react') ? 5 : 0);
       }
     });
     await Promise.race([art, new Promise(res => setTimeout(res, 350))]);
@@ -289,16 +386,12 @@
     if (flat) { finish(); return; }
 
     // The script. t = ms from now.
-    const T = (ms, fn) => c.timers.push(setTimeout(() => { if (cur === c && !c.done) fn(); }, ms));
     el.classList.add('go');
     sfx('page');
     T(380, () => sfx('tap'));
     T(560, () => sfx('tap'));
-    // she looks up as it goes up
-    T(250, () => {
-      el.classList.add('up');
-      if (sheetIm) for (let n = 1; n < 6; n++) T(n * 230, () => frame(n));
-    });
+    // she looks up as it goes up (a tier sheet holds its first frame, her looking up, until the circle)
+    T(250, () => el.classList.add('up'));
     let t = 750;
     const fillStep = Math.max(18, Math.min(60, 1500 / rowsEl.length));
     rowsEl.forEach(rw => { T(t, () => rw.classList.add('in')); t += fillStep; });
@@ -306,23 +399,27 @@
     const stop = Math.max(0, Math.min(rowsEl.length - 1, r.place - 1));
     T(t, () => { at(0); eye.classList.add('on'); });
     t += 420;
-    const base = Math.max(55, Math.min(240, 2600 / Math.max(1, stop)));
+    const base = Math.max(55, Math.min(240, 2600 / Math.max(1, stop))) * TIER_PACE[tier];
     for (let k = 1; k <= stop; k++) {
       const left = stop - k;
       T(t, () => at(k));
-      t += left < 3 ? base + (3 - left) * 90 : base;
+      t += left < 3 ? base + (3 - left) * (tier === 'bottom' ? 130 : tier === 'top3' ? 60 : 90) : base;
       if (rowsEl[k].classList.contains('fr') && k < stop) t += 110;
     }
     T(t + 160, () => { eye.classList.remove('on'); ring(); sfx('tap'); });
-    T(t + 900, () => finish());
+    T(t + (tier === 'bottom' ? 700 : 420), react);
+    T(t + 2700, () => finish());
   }
 
-  W.__eqxExamBoard = function (id) {
+  W.__eqxExamBoard = function (id, as) {
     const g = G();
     id = id || (((g.D.cal || {}).exams || [])[0] || {}).id;
-    play(id, g.examResult(id));
+    let r = g.examResult(id);
+    if (as != null && r && r.board) r = fake(r, TIERS.includes(as) ? tierPlace(as, r.board.length) : +as);
+    play(id, r);
     return id;
   };
+  W.__eqxExamBoard.tierOf = tierOf;
   W.__eqxExamBoard.board = id => G().examResult(id);
   W.__eqxExamBoard.close = () => close(true);
 })();
