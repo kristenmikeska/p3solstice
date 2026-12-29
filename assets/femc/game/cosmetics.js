@@ -494,6 +494,8 @@ window.FemcCosmetics = (() => {
     if (wall) { root.dataset.wall = wall.id; root.style.setProperty('--g-wall', wallCss(wall)); } else { delete root.dataset.wall; root.style.removeProperty('--g-wall'); }
     if (title) root.dataset.titletheme = title.id; else delete root.dataset.titletheme;
     try { if (title) localStorage.setItem(TITLE_KEY, title.id); else localStorage.removeItem(TITLE_KEY); } catch (e) {}
+    // Dec 28 2026: the colours too, for a title page that loads no cosmetics (Equinox's Equilux title, equinox/title.js).
+    try { if (title && Array.isArray(title.title)) localStorage.setItem(TITLE_KEY + '-colors', JSON.stringify({ id: title.id, c: title.title })); else localStorage.removeItem(TITLE_KEY + '-colors'); } catch (e) {}
   }
   // The title shows before a save loads: use the last theme this browser saw.
   function applyTitleEarly() { styleSheet(); try { const t = localStorage.getItem(TITLE_KEY); if (t && byId(t)) document.documentElement.dataset.titletheme = t; } catch (e) {} }

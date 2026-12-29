@@ -237,6 +237,21 @@
     e.preventDefault(); if (!panel.hidden && n !== document.activeElement) sfx('femc-hover'); n.focus({ preventScroll: true });
   });
 
+  /* ── The equipped title theme (Dec 28 2026). The game's Wardrobe writes the worn title look's id and colours to
+     'kg-femc-equinox-title-theme' (+ '-colors', cosmetics.js apply); this page loads no cosmetics, so it reads that copy.
+     colours [a, b]: a takes the accent (the hand, the seam, the selected slash), b the night's depth. data-titletheme on
+     <html> lets title.css give a title its own design on top. */
+  (function () {
+    var TK = 'kg-femc-equinox-title-theme', got = null;
+    try { got = JSON.parse(lsGet(TK + '-colors') || 'null'); } catch (e) {}
+    var id = lsGet(TK); if (!id || !got || got.id !== id || !Array.isArray(got.c)) return;
+    var root = document.documentElement, st = T.style, a = got.c[0], b = got.c[1];
+    root.dataset.titletheme = id;
+    st.setProperty('--rose', a); st.setProperty('--rose-2', 'color-mix(in srgb, ' + a + ' 70%, #fff)');
+    st.setProperty('--crim', 'color-mix(in srgb, ' + a + ' 65%, ' + b + ')');
+    st.setProperty('--deep', b); st.setProperty('--plum', 'color-mix(in srgb, ' + a + ' 28%, ' + b + ')');
+  })();
+
   hint.textContent = start() ? 'Your Equinox save is set: Continue shows it' : '';
   paintMenu();
 })();
