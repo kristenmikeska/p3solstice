@@ -373,7 +373,7 @@
       { choose: [
         { t: "Keep rolling. Day one. I'll try to be in every frame.", notes: 3, tally: { cakes: 1, 'asks.minji': 'yes' }, then: [
           { n: "Minji's whole face opened. She put her forehead down on her knees and laughed into them, short, wet, and lifted her head again with her eyes shining, and reached out and touched the top of the camera with two fingers, like you'd pat a dog that had done well." },
-          { s: 'minji', f: 'happy', t: "...Okay. Okay. Day one. That's day one. That one's longer than a second. That one's like forty seconds. I'm keeping all forty. It's the pilot." },
+          { s: 'minji', f: 'laughing', t: "...Okay. Okay. Day one. That's day one. That one's longer than a second. That one's like forty seconds. I'm keeping all forty. It's the pilot." },
           { n: "She didn't turn it off. It ran the whole rest of the afternoon, in the grass, on the tripod, pointed at Solar, and Minji glanced at it now and then the way you'd glance at a clock, and each time she did, something in her face settled a little further, like a house on its foundations." }
         ] },
         { t: "Turn it off. I'm right here. Look at me, not at it.", notes: 2, tally: { 'asks.minji': 'no' }, then: [
@@ -1317,7 +1317,7 @@
           { s: 'minji', f: 'surprised', t: "...Film you and not count." },
           { s: 'solar', f: 'happy', t: "Just film. Like it's a Tuesday. Like there's always going to be another Tuesday." },
           { n: "Minji looked at her for a long time. Then she laughed, a real one, in the wind, and the gulls on the wall opened their eyes at it and shut them again." },
-          { s: 'minji', f: 'happy', t: "That's the hardest thing anybody's ever asked me to do. I'm going to be so bad at it. Okay. Tomorrow. Whatever day it is. I'm calling it Tuesday." }
+          { s: 'minji', f: 'laughing', t: "That's the hardest thing anybody's ever asked me to do. I'm going to be so bad at it. Okay. Tomorrow. Whatever day it is. I'm calling it Tuesday." }
         ] }
       ] },
 
@@ -1399,7 +1399,7 @@
         { s: 'minji', f: 'flustered', t: "...This is the first thing I've ever done that there's no possible footage of. Not one photon. I'm so into it. I'm going to need to lie down. I'm already lying down. In the sheets. The housekeeper's going to kill us." }
       ], else: [
         { n: "She shut the back. It clicked. Minji let out a breath like she'd been holding it since April, and laughed, and the laugh went off the sheets and came back very close in the dark, and Solar laughed too, at nothing, at the two of them folded into a cupboard like a pair of spare pillowcases with a camera between them, and a stack of sheets slid off the shelf onto both their heads." }, // Dec 13 2026 (review) (the sheets on the floor and in their hair below play on both routes)
-        { s: 'minji', f: 'happy', t: "This is the most intimate I've ever been with a piece of equipment. Don't tell Jaehyun. He'll want to know what I've done with his." }
+        { s: 'minji', f: 'laughing', t: "This is the most intimate I've ever been with a piece of equipment. Don't tell Jaehyun. He'll want to know what I've done with his." }
       ] },
       { n: "There was a knock on the cupboard door." },
       { n: "Two. Small, polite, close together, at about the height of somebody's knuckles if they were standing up. Then nothing." },

@@ -267,7 +267,7 @@
       { choose: [
         { t: "(Show her. Look. Let go. Listen for the latch.)", notes: 3, flag: 'eqx-eliz-door-shown', then: [
           { n: "She took Elizabeth's hand off the door, gently, one finger at a time, the way you'd unhook a child's hand from a railing, and then she looked out at the mall. Nobody coming. She looked the other way, into the café. Nobody coming." },
-          { s: 'solar', f: 'happy', t: "You look. Both ways. If somebody's coming, you wait for them. If nobody is, you let go." },
+          { s: 'solar', f: 'tender', t: "You look. Both ways. If somebody's coming, you wait for them. If nobody is, you let go." },
           { n: "She let go. The door swung slowly closed on its heavy hinge, and met the frame, and the latch went into the strike with a small clean click, the sound of something finished." },
           { s: 'solar', f: 'happy', t: "That's it. That's all it is. If somebody comes later, they knock, and you open it again. It's not forever. It's just closed." },
           { n: "Elizabeth stood looking at the closed door with an expression of such complete attention that a man coming toward it with a tray of coffees stopped and went round to the other entrance." },
@@ -831,7 +831,7 @@
         { t: "(Take her fingers off the rail. One at a time.)", notes: 3, then: [
           { n: "She took Elizabeth's hand off the rail, gently, one finger at a time, the way you'd unhook a child's hand from a railing; and Elizabeth watched her do it with an expression of great attention, as if being shown again something she'd learned once and lost." }, // Dec 13 2026 (review) (unhooking her at the café was one rank-2 choice)
           { s: 'elizabeth', f: 'sad', t: "...I was holding it. I didn't know. I keep doing that. My hands have started deciding things without me." },
-          { s: 'solar', f: 'happy', t: "It's just a rail. It'll be here." },
+          { s: 'solar', f: 'tender', t: "It's just a rail. It'll be here." },
           { s: 'elizabeth', f: 'neutral', t: "*It'll be here.* Yes. Things one lets go of are mostly still there. I'll try to remember that's how it usually goes." }
         ] },
         { t: "(Put your hand on the rail beside hers. Hold on with her.)", notes: 3, then: [

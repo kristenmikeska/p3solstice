@@ -114,7 +114,7 @@
           { n: "She laughed so loud that a woman coming out of the shop with a bag jumped, and then looked at the trench, and then at the two of them, and then, for some reason, at her own coat, which was also beige, and walked off quite fast." }
         ] },
         { t: "ur so annoying.", notes: 2, then: [
-          { s: 'hyein', f: 'happy', t: "There she is. There she *is*. I missed that. I missed it so much it's embarrassing. Say it again in like a week. Ration it." }
+          { s: 'hyein', f: 'laughing', t: "There she is. There she *is*. I missed that. I missed it so much it's embarrassing. Say it again in like a week. Ration it." }
         ] },
         { t: "I like the trench.", notes: 1, then: [
           { s: 'hyein', f: 'surprised', t: "You do *not*." },

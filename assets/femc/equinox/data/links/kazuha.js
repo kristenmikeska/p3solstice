@@ -1120,7 +1120,7 @@
           { s: 'kazuha', f: 'serious', t: "So this time we don't wait. Nobody waits to be put in a row. Nobody waits for the count. We find each other. On purpose this time. Whoever wakes up first goes looking. Studios. Music rooms. Stages. Wherever there's a floor." },
           { s: 'kazuha', f: 'neutral', t: "And when you find one of us, and she looks at you like a stranger, you don't explain. You start the count. You do the steps. This step. I'm going to teach it to you now. It's the one from the festival, the last eight, the bit everyone always got wrong. Feet remember. If you do it in front of her, her feet will know you before she does." },
           { n: "Nobody said anything. Then Yunjin laughed, once, roughly, and took her coat off, and threw it on the lantern, and turned out her feet on her stone." },
-          { s: 'yunjin', f: 'happy', t: "On purpose this time. Fine. Count it, ballerina." },
+          { s: 'yunjin', f: 'laughing', t: "On purpose this time. Fine. Count it, ballerina." },
           { s: 'kazuha', f: 'happy', t: "Five. Six. Seven. Eight." },
           { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.eunchae'], min: 1 }, else: [{ cg: 'eqx-five-stones' }] },
           { n: "And they danced it. On five stones, or fewer, on a hill in the blue February dark with the plum shedding over them, the last eight counts of the culture-festival song, the bit everyone always got wrong, and they got it wrong, all of them, somebody's arm going up when everybody's went down, and did it again, and again, Kazuha calling *again* in the voice her teacher had used, warm and dry and patient, the voice that had said it ten thousand times and meant something else by it every time." },

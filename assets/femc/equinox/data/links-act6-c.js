@@ -723,7 +723,7 @@
       { n: "Yunjin breathed in to say it." },
       { s: 'solar', f: 'serious', t: "Up." },
       { n: "Yunjin shut her mouth. She looked at Solar. Then she laughed, the gravel one, out at the gulls, so hard she had to hold on to the wall." },
-      { s: 'yunjin', f: 'happy', t: "...You got there first. You've never got there first. Two years." },
+      { s: 'yunjin', f: 'laughing', t: "...You got there first. You've never got there first. Two years." },
       { s: 'yunjin', f: 'neutral', t: "Okay. Like that. Exactly like that." },
       { n: "She got up when Solar did. Second. She stood on the wall a moment with the gray hand shading her eyes against a sun that hadn't moved in a month, looking down the harbor road toward the river street and the gate at the end of it; and then she put the hand in the pocket of the jacket, and they walked back along the top of the wall, Solar in front, and the water came in behind them." },
       { flag: 'eqx-s6-r13-yunjin' }

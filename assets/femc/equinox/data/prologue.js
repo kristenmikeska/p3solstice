@@ -579,7 +579,7 @@ window.FEMC_GAME_PROLOGUE = {
     ] },
     { ifFlag: 'eqx-from-hoax-council', then: [
       { n: "Jihoon looked across the room at Jungwon in his straight chair and laughed out loud, a short helpless sound." }, // Dec 16 2026 (Kat): play notes (Heeseung isn't here; of the council only Jungwon came through)
-      { s: 'jihoon', f: 'happy', t: "He called the faculty advisor. Before you came in. Twice. There *is* no faculty advisor. He left voicemails for a man in another universe." },
+      { s: 'jihoon', f: 'laughing', t: "He called the faculty advisor. Before you came in. Twice. There *is* no faculty advisor. He left voicemails for a man in another universe." },
       { s: 'cherry', f: 'neutral', t: "Let him. It's how he prays." }
     ] },
     { ifFlag: 'eqx-from-none', then: [ // Dec 23 2026 (Kat): a fresh start is a chosen one

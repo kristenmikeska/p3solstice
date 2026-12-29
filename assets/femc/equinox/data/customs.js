@@ -58,7 +58,7 @@
         ] },
         { t: "(Draw a worm on her other hand, so she has a matching pair.)", notes: 2, then: [
           { n: "Hanni held both hands up in the red and looked at them, two crooked worms in two different pens, and laughed under her breath so as not to wake anyone, though in the red there was nobody in the city to wake but the house, and the house was already up." }, // Dec 13 2026 (Kat's answers) (the household is awake in the red)
-          { s: 'hanni', f: 'happy', t: "Now they're stuck in here with me. Good. Nobody's going anywhere tonight." }
+          { s: 'hanni', f: 'laughing', t: "Now they're stuck in here with me. Good. Nobody's going anywhere tonight." }
         ] }
       ] },
       { cg: null },

@@ -358,7 +358,7 @@
       ] },
       { t: "She'd hate how good these are. She'd look for a mistake for an hour.", flag: 'eqx-bt-hyein-hate', then: [
         { n: "Hyein laughed. Out loud, surprised, with the needle in her teeth. It was the first time she'd laughed all day." },
-        { s: 'hyein', f: 'happy', t: "Good. Let her look. She won't find one. I'm going to make her so annoyed." }
+        { s: 'hyein', f: 'laughing', t: "Good. Let her look. She won't find one. I'm going to make her so annoyed." }
       ] }
     ] },
     { n: "When the last letter was done she bit the thread off and tied it and turned the handle over and looked at it in the lamplight, all three names, red on white, and then she rolled the third stretcher up with the handle inside where you couldn't see it, and tied it, and put it on the stack by the door with the others, and Koromaru lifted his head and let her, and put it back down." },

@@ -109,7 +109,12 @@ window.FEMC_GAME_CONFIG = {
     /* Nov 20: Kat's Equinox remakes of four Solstice faces */
     jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', junkyu: 'junkyu-equinox', hyunsuk: 'hyunsuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox',
     /* art batch 16 (Nov 23): Jay, Sunghoon and Niki's Equinox faces */
-    jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox' },
+    jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox',
+    /* Equinox art 98-99 (Dec 28): side characters Solstice also speaks with get their own folders (the rest use their plain ids),
+       and Kat's Equinox remakes of four one-face Solstice people (98M-P) */
+    fisherman: 'fisherman-equinox', hayashi: 'hayashi-equinox', nurse: 'nurse-equinox', ishida: 'ishida-equinox',
+    hirata: 'hirata-equinox', hana: 'hana-equinox', sakamoto: 'sakamoto-equinox', doi: 'doi-equinox', saeki: 'saeki-equinox', fujii: 'fujii-equinox',
+    edogawa: 'edogawa-equinox', mitsuko: 'mitsuko-equinox', bunkichi: 'bunkichi-equinox', tanabe: 'tanabe-equinox' },
   /* art (art batch 3): Equinox's own picture for a Solstice one, keyed by the path under assets/femc/. Read by battle/data.js
      (the Personas' art: the menu's Personas tab and Forms, the battle frame's cards) and scene.js { summon } lines. */
   art: { 'battle/art/personas/haenim.webp': 'equinox/art/personas/haenim.webp?v=1', 'battle/art/personas/dalnim.webp': 'equinox/art/personas/dalnim.webp?v=1',
@@ -262,7 +267,23 @@ window.FEMC_GAME_CONFIG = {
     yunjin: ['equinox/art/bodies/yunjin.webp?v=1', .667, .008, .148, .493],
     'parents-runners': [['equinox/art/bodies/jaesang.webp?v=1', .4, .01, .105, .37], ['equinox/art/bodies/solji.webp?v=1', .4, .01, .12, .46]],
     'parents-strangers': [['equinox/art/bodies/taejoon.webp?v=1', .4, .013, .122, .46], ['equinox/art/bodies/miseon.webp?v=1', .4, .013, .122, .46]],
-    'parents-hoax': [['equinox/art/bodies/hoax-dad.webp?v=1', .4, .007, .138, .41], ['equinox/art/bodies/hoax-mom.webp?v=1', .4, .003, .132, .42]]
+    'parents-hoax': [['equinox/art/bodies/hoax-dad.webp?v=1', .4, .007, .138, .41], ['equinox/art/bodies/hoax-mom.webp?v=1', .4, .003, .132, .42]],
+    // Equinox art 100 (Dec 28, the Dec 23 audit): everyone else's Equinox body, whole 1024 x 1536 canvas; head top / head-to-chin /
+    // head centre from Vision's face box (Hanne's link is 'unknown': her figure faces away, so hers are by eye)
+    akihiko: ['equinox/art/bodies/akihiko.webp?v=1', .667, .006, .151, .464], shinjiro: ['equinox/art/bodies/shinjiro.webp?v=1', .667, .003, .159, .521],
+    mitsuru: ['equinox/art/bodies/mitsuru.webp?v=1', .667, .008, .148, .508], yukari: ['equinox/art/bodies/yukari.webp?v=1', .667, .018, .155, .501],
+    aigis: ['equinox/art/bodies/aigis.webp?v=1', .667, .01, .164, .501], junpei: ['equinox/art/bodies/junpei.webp?v=1', .667, .006, .133, .506],
+    haechan: ['equinox/art/bodies/haechan.webp?v=1', .667, .007, .147, .487], jungwon: ['equinox/art/bodies/jungwon.webp?v=1', .667, .007, .151, .493],
+    jihoon: ['equinox/art/bodies/jihoon.webp?v=1', .667, .008, .136, .489], minji: ['equinox/art/bodies/minji.webp?v=1', .667, .014, .151, .488],
+    hanni: ['equinox/art/bodies/hanni.webp?v=1', .667, .006, .167, .488], hyein: ['equinox/art/bodies/hyein.webp?v=1', .667, .016, .164, .502],
+    jaehyun: ['equinox/art/bodies/jaehyun.webp?v=1', .667, .007, .148, .486], mark: ['equinox/art/bodies/mark.webp?v=1', .667, .007, .137, .52],
+    danielle: ['equinox/art/bodies/danielle.webp?v=1', .667, .003, .174, .489], cherry: ['equinox/art/bodies/cherry.webp?v=1', .667, .014, .161, .47],
+    elizabeth: ['equinox/art/bodies/elizabeth.webp?v=1', .667, .01, .165, .539], mrsoka: ['equinox/art/bodies/mrsoka.webp?v=1', .667, .023, .173, .537],
+    unknown: ['equinox/art/bodies/hanne.webp?v=1', .667, .02, .14, .47],
+    // the six group links: their rank-up group picture (art 86), centred, sized by one member's head
+    'ken-koromaru': ['equinox/art/bond/group/eq-group-ken-koromaru.webp?v=1', 1.5, .051, .404, .5], 'fuuka-chenle': ['equinox/art/bond/group/eq-group-fuuka-chenle.webp?v=1', 1.5, .08, .468, .5],
+    'rio-saori': ['equinox/art/bond/group/eq-group-rio-saori.webp?v=1', 1.5, .057, .432, .5], 'jaemin-sunoo': ['equinox/art/bond/group/eq-group-jaemin-sunoo.webp?v=1', 1.5, .015, .502, .5],
+    trio: ['equinox/art/bond/group/eq-group-trio.webp?v=1', 1.5, .056, .372, .5], hateclub: ['equinox/art/bond/group/eq-group-hateclub.webp?v=1', 1.5, .107, .338, .5]
   },
   loading(kind, req) {
     const id = (req && (req.script || (req.op && (req.op.id || req.op)))) || '';

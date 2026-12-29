@@ -751,7 +751,7 @@
     { choose: [
       { t: "(Answer it.)", then: [
         { n: "She answered it. Her thumb was shaking." },
-        { s: 'solar', f: 'surprised', t: "...Chenle?" }
+        { s: 'solar', f: 'scared', t: "...Chenle?" }
       ] },
       { t: "(Let it ring once more. Then answer.)", then: [
         { n: "She let it ring once more, because she couldn't make her hand move, and in that ring she heard it, through the speaker, before anyone spoke: breathing. Two people breathing, fast, close to a phone, the way you breathe when you've been running. Then she picked it up." },
@@ -879,7 +879,7 @@
     { n: "She didn't say anything else. She didn't need to. Solar looked at the corner." },
     { n: "Jihoon was at the joystick of an old shooting game with Junkyu hanging off his shoulder shouting instructions, laughing, his hood down, his face lit blue and pink by the screen, looking more like himself than he had since April. Looking, Solar thought, like a boy at home." },
     { s: 'junkyu', f: 'happy', t: "Left. LEFT. Your other left. Oh my god, you're so bad at this, you've gotten so bad at this, what happened to you, what did Japan *do* to you—" },
-    { s: 'jihoon', f: 'happy', t: "Japan made me a better person. Japan gave me clean living and a night manager who made me rice balls. Get off my arm." },
+    { s: 'jihoon', f: 'laughing', t: "Japan made me a better person. Japan gave me clean living and a night manager who made me rice balls. Get off my arm." },
     { n: "Junkyu didn't know about the night manager. None of them did. He laughed, and Jihoon laughed, and didn't explain, and his hand went, for just a second, to the front pocket of his hoodie, and pressed there, flat, the way Mark pressed his coat; and Solar, who knew what was in that pocket, and had known since April, and knew it had gone hard and dry and gray a long time ago, looked away." },
     // Dec 12 2026 (Kat): she's one of them. They've known her since first year at Hanlim, watched her vanish twice, and remember it all.
     { n: "Hyunsuk saw her first. He let a twelve-year-old win in the middle of a combo, which he had never once done in his life, and came across the arcade at a run and picked her up off the floor, all of her, and put her down again and held her by the shoulders at arm's length, like he was checking her for damage." },

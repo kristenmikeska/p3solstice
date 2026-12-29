@@ -1476,7 +1476,7 @@
         { choose: [
           { t: "Every August. Wherever I am. I'll sit down.", notes: 3, then: [
             { n: "He looked at her. Then he laughed. A real one, out loud, the one that came up out of him maybe twice a year and surprised everybody, him most; and it went out over the white roof and the black bay, and he stopped it halfway, embarrassed, and didn't take it back." },
-            { s: 'shinjiro', f: 'happy', t: "...Good. That's good. Gonna hold you to it. Gonna sit up here and know." }
+            { s: 'shinjiro', f: 'laughing', t: "...Good. That's good. Gonna hold you to it. Gonna sit up here and know." }
           ] },
           { t: "(Kiss him. In the snow. Let that be the answer.)", notes: 3, then: [
             { n: "She kissed him. In the middle of the white roof, between the buried planters, with the snow up to her ankles and his coat open and the cold coming off the bay. He made a sound against her mouth that was half a laugh, and put both arms round her, the bad one and the good one, and they both held, and he didn't let go for a long time; and then he did, on his own, first, which he'd never once done." },

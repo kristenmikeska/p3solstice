@@ -1124,7 +1124,9 @@ window.FemcGame = (() => {
     id = faceId(gameFace(id) || seasonFace(id));
     const have = PORTRAITS()[id] || [];
     const b = face && face.replace(/-\d+$/, '');
-    const CLOSE = { blushing: ['flustered', 'happy'], flustered: ['blushing', 'happy'], serious: ['sad', 'neutral'], happy: ['neutral'] };
+    // Dec 28 2026 (Equinox art 101): the second face sheets' names fall back to the nearest everyday face where a set lacks them.
+    const CLOSE = { blushing: ['flustered', 'happy'], flustered: ['blushing', 'happy'], serious: ['sad', 'neutral'], happy: ['neutral'],
+      angry: ['serious', 'sad'], crying: ['sad'], laughing: ['happy'], tender: ['happy'], smirk: ['happy'], scared: ['surprised', 'worried', 'sad'], worried: ['sad', 'serious'] };
     const pick = [face, b, ...(CLOSE[b] || []), 'neutral', have[0]].find(f => f && have.includes(f));
     return pick ? `${base}assets/femc/portraits/${id}/${pick}.webp?v=${W.FEMC_PORTRAIT_V || 1}` : null;
   }

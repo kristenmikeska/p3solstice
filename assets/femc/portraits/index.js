@@ -1973,12 +1973,18 @@ window.FEMC_PORTRAITS = {
   "surprised"
  ],
  "solar-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "mrsoka": [
   "happy",
@@ -2105,28 +2111,46 @@ window.FEMC_PORTRAITS = {
   "surprised"
  ],
  "hanni-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "hyein-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "jungwon-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "ken-equinox": [
   "flustered",
@@ -2145,28 +2169,46 @@ window.FEMC_PORTRAITS = {
   "surprised"
  ],
  "minji-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "shinjiro-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "yunjin-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "fuuka-equinox": [
   "flustered",
@@ -2177,20 +2219,32 @@ window.FEMC_PORTRAITS = {
   "surprised"
  ],
  "jihoon-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "mitsuru-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "yukari-equinox": [
   "flustered",
@@ -2335,5 +2389,169 @@ window.FEMC_PORTRAITS = {
   "sad",
   "serious",
   "surprised"
+ ],
+ "mriori": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "goto": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "arai": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "fisherman-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "hayashi-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "kuroda": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "nozomi": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "therapist": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "nurse-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "stallkeeper": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "ichijo": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "ishida-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "hirata-equinox": [
+  "neutral"
+ ],
+ "hana-equinox": [
+  "neutral"
+ ],
+ "sakamoto-equinox": [
+  "neutral"
+ ],
+ "jbgray": [
+  "neutral"
+ ],
+ "jbtomoe": [
+  "neutral"
+ ],
+ "doi-equinox": [
+  "neutral"
+ ],
+ "jbarima": [
+  "neutral"
+ ],
+ "saeki-equinox": [
+  "neutral"
+ ],
+ "jbkaito": [
+  "neutral"
+ ],
+ "fujii-equinox": [
+  "neutral"
+ ],
+ "jbryo": [
+  "neutral"
+ ],
+ "jbsayo": [
+  "neutral"
+ ],
+ "edogawa-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "mitsuko-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "bunkichi-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
+ ],
+ "tanabe-equinox": [
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised",
+  "worried"
  ]
 };
