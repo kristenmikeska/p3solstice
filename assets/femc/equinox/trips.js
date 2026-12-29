@@ -469,8 +469,11 @@
       const old = F.querySelector('.walkers'); if (old) old.remove();
       if (!sheet('solar', 'walk')) return;
       const ids = ['solar']; if (d && d.who && sheet(d.who, 'walk')) ids.push(d.who);
-      const Wk = dyn(F, 'walkers'), TT = 2.6, GY = `calc(100% - ${PHONE.matches ? 22 : 24}cqh)`; let t = 0, rested = false;
-      const ws = ids.map((id, j) => { const a = actor(Wk, id, 'walk', -12, GY, { i: 2, h: PHONE.matches ? 24 : 34 }); a.to = (PHONE.matches ? 34 : 26) - j * (PHONE.matches ? 16 : 9); return a; });
+      // a place can set its own walk-in (Dec 28 2026, Kat: the river steps' pair looked tiny): place.walk = { h, y, x, gap } —
+      // figure height and ground line (cqh up from the bottom), where the first one stops (% from the left) and the spacing.
+      const P = (d && d.place && d.place.walk) || {}, ph = PHONE.matches;
+      const Wk = dyn(F, 'walkers'), TT = 2.6, GY = `calc(100% - ${P.y != null ? (ph ? P.y * .9 : P.y) : (ph ? 22 : 24)}cqh)`; let t = 0, rested = false;
+      const ws = ids.map((id, j) => { const a = actor(Wk, id, 'walk', -12, GY, { i: 2, h: P.h ? (ph ? P.h * .75 : P.h) : (ph ? 24 : 34) }); a.to = (P.x != null ? P.x : (ph ? 34 : 26)) - j * (P.gap != null ? P.gap : (ph ? 16 : 9)); return a; });
       const put = q => ws.forEach(a => { a.el.style.left = `${-12 + (a.to + 12) * q}%`; });
       const rest = () => ws.forEach(a => { if (T.rest && a.use(T.rest)) a.show(0); else a.show(2); });
       if (RM.matches) { put(1); rest(); return; }

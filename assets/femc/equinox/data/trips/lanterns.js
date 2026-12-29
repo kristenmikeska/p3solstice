@@ -87,7 +87,7 @@
         fuuka: 'Fuuka lights incense at every grave without a visitor. “So nobody’s left out,” she says.',
         mitsuru: 'Mitsuru lights incense with perfect form, then, unexpectedly, hands Solar the next stick and shows her how.',
         jungwon: 'Jungwon bows at the gate, the way his grandmother taught him, and shows Solar how.', _: '' } },
-      { n: 'The river steps', s: 'sitting on the steps, feet near the water', bg: 'eqx-trip-lanterns-steps', ic: 2, who: ['haechan', 'minji', 'aigis'], m: 'neutral', lines: {
+      { n: 'The river steps', s: 'sitting on the steps, feet near the water', bg: 'eqx-trip-lanterns-steps', ic: 2, walk: { h: 54, y: 12, x: 34, gap: 13 }, who: ['haechan', 'minji', 'aigis'], m: 'neutral', lines: {
         haechan: 'He sits a step below her with his back against her knees and doesn’t talk, and it’s the most peaceful she’s seen him.',
         minji: 'Minji skips stones. She says her dad taught her, and doesn’t say anything else about him.', // Dec 13 2026 (review) (Minji has one life, Syracuse; one dad, one world)
         aigis: 'Aigis watches the water. “They come back for three days,” she says. “I would like that.”', _: '' } }] }] };
