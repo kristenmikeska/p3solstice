@@ -135,3 +135,8 @@ html.eqx-calm .g-phone-ov .g-ph-msg.eqx-glitch, html.eqx-still .g-phone-ov .g-ph
 /* Held light (Dec 19 2026; Act VI, config.js heldLight → core.js background() mood 'held'): the day picture with the sky
    stopped: bone white, drained, a little overexposed. Never gold (Kat's palette). */
 .gs-bg.held, .g-bg.held { filter: saturate(.28) brightness(1.1) contrast(.9) sepia(.06) hue-rotate(-8deg); }
+
+/* The Floor Goes Down (Velvet Trial wallpaper eqx-tr-wp-checker; Kat's pick from demo 177, Dec 28 2026: "don't have the spiral
+   cover the text"). The wallpaper keeps its spiral in the bottom-right corner; here the menu's veil stays at full dark over
+   the top and left, where the text sits, and thins only toward that corner so the drain still shows. */
+:root[data-wall="eqx-tr-wp-checker"] .g-fm-ov .g-panel { background: linear-gradient(150deg, rgba(10, 3, 4, .92) 0 55%, rgba(10, 3, 4, .6) 80%, rgba(10, 3, 4, .25)), var(--g-wall); background-color: #0a0304; }

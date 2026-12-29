@@ -86,11 +86,21 @@
 
   /* ── The ticking hand and dusk ── */
   var hand = 30, idle = null;
+  // A worn title theme can change the clock (the theme block at the end sets these before the first tick):
+  // STOP = the hand stays on twelve and only strains against it each second (the Thirteenth Hour); ARC = the 22 arcana
+  // numerals, the one under the hand lit (Every Card Face Up).
+  var STOP = false, ARC = null;
   function setHand(v, how) { T.style.transition = how || ''; T.style.setProperty('--hand', v + 'deg'); }
+  function arcLight() {
+    if (!ARC) return;
+    var k = Math.round((((hand % 360) + 360) % 360) / 360 * 22) % 22;
+    [].forEach.call(ARC, function (svg) { [].forEach.call(svg.querySelectorAll('text'), function (t, i) { t.classList.toggle('on', i === k); }); });
+  }
   if (!REDUCED) { setHand(hand - 330, 'none'); void T.offsetWidth; setHand(hand, '--hand 1.8s cubic-bezier(.16, .84, .24, 1)'); setTimeout(function () { T.style.transition = ''; }, 1850); }
   setInterval(function () {
     if (T.classList.contains('dusk') || document.hidden || REDUCED) return;
-    hand += 6; setHand(hand);
+    if (STOP) { setHand(hand + 2.5, '--hand .09s ease-out'); setTimeout(function () { setHand(hand, '--hand .5s cubic-bezier(.3, 1.9, .45, 1)'); }, 110); }
+    else { hand += 6; setHand(hand); arcLight(); }
     T.classList.add('tock'); setTimeout(function () { T.classList.remove('tock'); }, 120);
   }, 1000);
   function dusk(on) {
@@ -250,6 +260,26 @@
     st.setProperty('--rose', a); st.setProperty('--rose-2', 'color-mix(in srgb, ' + a + ' 70%, #fff)');
     st.setProperty('--crim', 'color-mix(in srgb, ' + a + ' 65%, ' + b + ')');
     st.setProperty('--deep', b); st.setProperty('--plum', 'color-mix(in srgb, ' + a + ' 28%, ' + b + ')');
+    /* Two titles with their own designs (Kat's picks from demo 177, Dec 28 2026; the look is in title.css):
+       eqx-tr-tt-challenger  The Thirteenth Hour: a red 13 where the XII should be, and the hand stopped on it.
+       eqx-tr-tt-champion    Every Card Face Up: the clock renumbered 0 to XXI with the Major Arcana, in gilt. */
+    var faces = T.querySelectorAll('.face12'), NS = 'http://www.w3.org/2000/svg';
+    function ring(build) {
+      return [].map.call(faces, function (f) {
+        var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('class', 'tt-ring'); svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = build(); f.appendChild(svg); return svg;
+      });
+    }
+    if (id === 'eqx-tr-tt-challenger') {
+      ring(function () { return '<text class="x13" x="100.4" y="26.6">13</text>'; });
+      STOP = true; hand = 0; setHand(0, REDUCED ? 'none' : '--hand 1.8s cubic-bezier(.16, .84, .24, 1)');
+    } else if (id === 'eqx-tr-tt-champion') {
+      var R = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
+      ARC = ring(function () {
+        return R.map(function (n, i) { var d = i * 360 / 22; return '<text x="' + (100 + 74 * SIN(d)).toFixed(1) + '" y="' + (100 - 74 * COS(d)).toFixed(1) + '">' + n + '</text>'; }).join('');
+      });
+      arcLight();
+    }
   })();
 
   hint.textContent = start() ? 'Your Equinox save is set: Continue shows it' : '';

@@ -210,3 +210,37 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .night .face12 .cf { opacity: .42; mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg); }
 .f-title.art-clock .face12 :is(.r1, .r2, .m, text) { display: none; }
 .face12 svg { position: relative; }
+
+/* ── Title themes with their own designs (Kat's picks from demo 177, Dec 28 2026). title.js reads the worn title, sets
+      data-titletheme on <html>, maps its two colours onto --rose / --deep, and adds a .tt-ring svg over each clock face.
+      Only the clock changes: the logo, the menu plate and the panels keep their contrast. ── */
+.face12 .tt-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.face12 .tt-ring text { font: italic 900 7px var(--loud); text-anchor: middle; dominant-baseline: central; }
+.f-title.art-clock .face12 .tt-ring text, .f-title .face12 .tt-ring text { display: inline; } /* .art-clock hides the drawn numerals, not these */
+
+/* The Thirteenth Hour (eqx-tr-tt-challenger): a red 13 where the XII should be, and the hand stopped on it (title.js STOP:
+   each second it strains a little past twelve and springs back; reduced motion: it just stands there). */
+:root[data-titletheme="eqx-tr-tt-challenger"] .face12 .cf {
+  -webkit-mask: radial-gradient(ellipse 10% 7.5% at 50.2% 13.2%, transparent 82%, #000 100%);
+          mask: radial-gradient(ellipse 10% 7.5% at 50.2% 13.2%, transparent 82%, #000 100%); }
+:root[data-titletheme="eqx-tr-tt-challenger"] .f-title:not(.art-clock) .face12 svg:not(.tt-ring) text:first-of-type { display: none; }
+.face12 .tt-ring .x13 { font-size: 19px; letter-spacing: -.02em; }
+.day .tt-ring .x13 { fill: #b80d22; }
+.night .tt-ring .x13 { fill: #ff2a3f; filter: drop-shadow(0 0 2px rgba(255, 42, 63, .85)); animation: tt13 4.2s steps(1) infinite; }
+@keyframes tt13 { 0%, 92% { opacity: 1; } 93% { opacity: .35; } 95% { opacity: 1; } 96% { opacity: .5; } 97% { opacity: 1; } }
+
+/* Every Card Face Up (eqx-tr-tt-champion): the clock renumbered 0 to XXI with the Major Arcana in gilt and bone, the red
+   turned old gold (the worn colours), the night still oxblood. The numeral under the hand is lit (title.js ARC). */
+:root[data-titletheme="eqx-tr-tt-champion"] { --foam: #f3e6cc; }
+:root[data-titletheme="eqx-tr-tt-champion"] .f-title { --plum: #5a0a12 !important; }
+:root[data-titletheme="eqx-tr-tt-champion"] .face12 .cf {
+  -webkit-mask: radial-gradient(circle closest-side, #000 0 61%, transparent 63% 85%, #000 87%);
+          mask: radial-gradient(circle closest-side, #000 0 61%, transparent 63% 85%, #000 87%); }
+:root[data-titletheme="eqx-tr-tt-champion"] .face12 svg:not(.tt-ring) text { display: none; }
+:root[data-titletheme="eqx-tr-tt-champion"] .tt-ring text { font-size: 8.2px; transition: fill .3s, opacity .3s; }
+:root[data-titletheme="eqx-tr-tt-champion"] .day .tt-ring text { fill: #7a5a22; opacity: .85; }
+:root[data-titletheme="eqx-tr-tt-champion"] .night .tt-ring text { fill: #e8cf9a; opacity: .8; }
+:root[data-titletheme="eqx-tr-tt-champion"] .day .tt-ring text.on { fill: #4a0a12; opacity: 1; }
+:root[data-titletheme="eqx-tr-tt-champion"] .night .tt-ring text.on { fill: #fff3d2; opacity: 1; filter: drop-shadow(0 0 2px rgba(232, 207, 154, .9)); }
+:root[data-titletheme="eqx-tr-tt-champion"] .night .logo .eq { text-shadow: .045em .045em 0 var(--plum), 0 0 .35em rgba(201, 165, 106, .5); }
+:root[data-titletheme="eqx-tr-tt-champion"] .scan { background: linear-gradient(transparent, rgba(201, 165, 106, .06), transparent); }

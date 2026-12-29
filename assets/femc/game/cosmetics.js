@@ -559,9 +559,13 @@ window.FemcCosmetics = (() => {
     (A.frames || []).forEach(t => { frames[t] = art('assets/femc/game/art/frames/', `${t}.webp`); });
     const bui = onIn('battleui'), evk = onIn('evoker');
     // Equinox is always its own blood red (Kat, Nov 30: she liked the red Well hub and her blue battle theme hid it): its battles
-    // ignore the Battle theme cosmetics; Solstice unchanged.
+    // ignore the Battle theme cosmetics; Solstice unchanged. Except a theme made for Equinox (`eqx: true`; Dec 28 2026, Kat's
+    // Candle Wax pick for the Velvet Trials, config.js trials.looks): it also takes over Equinox's own battle tokens (--eq-*).
     const eqx = window.FEMC_GAME_CONFIG && window.FEMC_GAME_CONFIG.id === 'equinox';
-    if (bui && !eqx) out.css += `:root{${varsCss(bui.pal)}}`;
+    if (bui && (!eqx || bui.eqx)) {
+      const v = PAL[bui.pal], mix = (a, p) => `color-mix(in srgb, ${a} ${p}%, ${v[3]})`;
+      out.css += `:root{${varsCss(bui.pal)}${eqx && v ? `--eq-red:${v[0]};--eq-red2:${v[1]};--eq-bone:${v[2]};--eq-ink:${v[3]};--eq-deep:${mix(v[0], 8)};--eq-blood:${mix(v[0], 18)};--eq-clot:${mix(v[0], 32)};--eq-crim:${mix(v[0], 70)};--eq-ash:${mix(v[2], 55)};` : ''}}`;
+    }
     if (evk) out.css += `.bt-evk-band .gun{filter:${evk.filter}}`;
     return out;
   }

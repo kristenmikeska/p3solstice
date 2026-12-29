@@ -66,13 +66,17 @@ window.FEMC_GAME_CONFIG = {
       { id: 'eqx-bottom', no: 'VII', name: 'The Bottom', lvl: 105, rec: 99, kit: { bead: 2, chewing_soul: 2, revival_bead: 2, patra_gem: 1 }, bosses: ['dsc_super'] }
     ],
     ids: { 'tr-tt-challenger': 'eqx-tr-tt-challenger', 'tr-wp-checker': 'eqx-tr-wp-checker', 'tr-bui-rose': 'eqx-tr-bui-oxblood', 'tr-tt-champion': 'eqx-tr-tt-champion' },
-    pal: { eqxtrial: ['#a3121f', '#d7102c', '#e9dfd0', '#0a0304'] },
+    // Kat's picks from demo 177 (Dec 28 2026): the four rewards redesigned for Equinox. Ids unchanged, so owned copies keep working.
+    // eqxtrial = Candle Wax, the one battle theme Equinox's battles wear (`eqx: true`, cosmetics.js battle()).
+    pal: { eqxtrial: ['#c2410c', '#f0a050', '#efe4c8', '#140b06'] },
     looks: [
-      ['eqx-tr-tt-challenger', 'title', 'Challenger Title', 'SR', 'Bone on black, a card turned face up. For a first Velvet Trial cleared.', { title: ['#e9dfd0', '#0a0304'] }],
-      ['eqx-tr-wp-checker', 'wallpaper', 'Oxblood Checker', 'SR', 'An oxblood and black floor from a room with no doors. For rank A on three Velvet Trials.',
-        { css: 'conic-gradient(from 45deg, #5a0a12 0 25%, #0a0304 0 50%, #5a0a12 0 75%, #0a0304 0) 0 0 / 56px 56px, #0a0304' }],
-      ['eqx-tr-bui-oxblood', 'battleui', 'Trial Oxblood Battle', 'UR', 'Oxblood and bone, the colours of a hard week. For rank S on a Featured Trial.', { pal: 'eqxtrial' }],
-      ['eqx-tr-tt-champion', 'title', 'Champion Title', 'UR', 'Red on midnight, every card face up. For rank S on every Velvet Trial.', { title: ['#ff5a64', '#0a0304'] }]
+      // Titles: title.js / title.css draw each one's own clock on the Equinox title page; [accent, night depth].
+      ['eqx-tr-tt-challenger', 'title', 'The Thirteenth Hour', 'SR', 'A red 13 where the twelve should be, and the hand stopped on it. For a first Velvet Trial cleared.', { title: ['#ff2a3f', '#0a0304'] }],
+      // The checker sinking toward a drain in the bottom-right corner; the top and left (where menus write) stay plain black.
+      ['eqx-tr-wp-checker', 'wallpaper', 'The Floor Goes Down', 'SR', 'The checker floor sinking toward a drain in the corner, rings closing over it like water. For rank A on three Velvet Trials.',
+        { css: 'linear-gradient(118deg, #0a0304 0 34%, rgba(10, 3, 4, .82) 50%, rgba(10, 3, 4, .3) 72%, transparent 88%), radial-gradient(circle at 86% 90%, #0a0304 0 4%, rgba(10, 3, 4, .9) 8%, transparent 30%), repeating-radial-gradient(circle at 86% 90%, transparent 0 22px, rgba(10, 3, 4, .55) 22px 26px), repeating-conic-gradient(from 0deg at 86% 90%, #4a0a12 0 7.5deg, #0a0304 7.5deg 15deg), #0a0304' }],
+      ['eqx-tr-bui-oxblood', 'battleui', 'Candle Wax Battle', 'UR', 'Ember orange and tallow cream on soot: every bar lit by a candle burning down. For rank S on a Featured Trial.', { pal: 'eqxtrial', eqx: true }],
+      ['eqx-tr-tt-champion', 'title', 'Every Card Face Up', 'UR', 'The clock renumbered with all twenty-two Major Arcana, in gilt and bone. For rank S on every Velvet Trial.', { title: ['#c9a56a', '#0a0304'] }]
     ]
   },
   // Link ids Solstice's shared files name that are one link here (Dec 23 2026; core.js `linkOf`): Solstice's Rio and Saori are
