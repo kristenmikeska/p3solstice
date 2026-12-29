@@ -24,7 +24,9 @@
    behind dead.junpei; no Cherry, Aigis, Mark, Kanda-san, no LE SSERAFIM girl); the rope only after 2/19; nothing says which
    door Solar chose on 12/21 or who goes home, and nobody's own door is decided here; Haechan, where he appears, is easy
    about it and needles; places are said by city. American spelling.
-   Art: existing backgrounds only (the fish market is Solstice's `port-island-fish-market`; the monorail is the train car).
+   Art: existing backgrounds until the new ones are in (the fish market is Solstice's `port-island-fish-market`; the monorail is
+   the train car). Art still to make (EQUINOX-ART-TODO 113): `// BG: *` comments mark the three stand-ins to swap, and the
+   three `{ cg: 'eqx-rd-*' }` pairs show once their files exist (scene.js drops a CG whose file is missing).
    [INVENTED — confirm]: Jihoon had never come to her classroom door before February; that he can really sing, and has kept
    it from everyone in Iwatodai; the untitled track in the karaoke queue and the room phone; he cut his own second button
    off with Mrs. Kim's sewing scissors and Mrs. Kim will sew a new one on "Sunday"; frost on the inside of the chained
@@ -154,6 +156,8 @@
       N("His blazer was buttoned, for once, because of the ceremony. It looked buttoned wrong. It wasn't: there was a button missing. Second from the top. Two ends of black thread stood out of the cloth where it had been."),
       S('neutral', "Who got it?"),
       JH('neutral', "Nobody. Three girls from my class asked. One from yours. I said it fell off in January. I said it very sadly."),
+      // CG: eqx-rd-second-button — the school entrance hall in the last orange light, a blond boy in a buttoned blazer with its second button missing holding out one brass button on his open palm to a girl standing against her shoe locker, a diploma tube under his arm, chained frosted doors far down the hall.
+      { cg: 'eqx-rd-second-button' },
       N("He opened his left hand. He'd been holding the button in it since the morning; she could see the round red print of it pressed into his palm, and on the wrist above it the day's number, three hundred and thirty-two, ticked."),
       JH('serious', "I cut it off before breakfast. With your mother's sewing scissors. She watched me do it and didn't say anything, she just moved the good scissors so I'd use the other ones."),
       JH('neutral', "I wanted one thing in my hands today that had a job. All through the speeches. Everybody else had a tube. I had a tube and this."),
@@ -162,6 +166,7 @@
       JH('serious', "...Here's the thing. I'm going in tomorrow with my hands empty. Whatever it is. Whichever way it goes after. I decided. Nothing in them but them. So this can't be in them. So somebody's got to hold it."),
       S('neutral', "If I'm holding it, it goes where I go."),
       JH('neutral', "Yeah. I can do math."),
+      { cg: null },
       { choose: [
         { t: "(Take the red cord off your diploma. Thread it. Tie it at your throat.)", then: [
           N("The cord was meant to keep a certificate rolled. She put the button on it and knotted it at the back of her neck, under her hair, and the brass lay in the hollow of her throat, still warm from his fist."),
@@ -315,8 +320,11 @@
       { music: 'romance' },
       MJ('neutral', "I'm bringing the camera tomorrow. I'm not going to shoot. I just don't know how to climb without the strap round my wrist."),
       MJ('flustered', "So tonight I'm doing coverage. The old way. Don't laugh."),
+      // CG: eqx-rd-no-lens — a guesthouse roof late on a cold clear night, a girl sitting on the low wall in an open black coat and another girl with no camera standing between her knees, foreheads together, breath smoking, one small red glow far across the water.
+      { cg: 'eqx-rd-no-lens' },
       N("She got down off the wall and stood between Solar's knees. *Wide,* she said, and stepped back and looked at all of her, head to foot, for a long moment, in the dark, with the river going by. *Medium.* She came in and kissed her forehead. *Close.* Her mouth, slowly, cold from the air and then not cold. *Closer.* The corner of her jaw, the place under her ear; her hands opening Solar's coat and going inside it, round her, up the back of her blouse, warm palms on bare skin."),
       N("*Insert,* Minji said, unsteadily, against her throat, at the top button, and undid it, and the next, and put her mouth there. *Insert. Insert.* She was laughing and nearly crying again and her fingers were not careful. Solar pulled her in by the lapels until there was no shot size for it, nothing a lens could have got far enough back to hold, only the two of them and the coat round both and the cold on whatever the coat didn't cover; and Minji said *cut* once, into her hair, and didn't mean it, and neither of them stopped."),
+      { cg: null },
       N("They went down the iron stairs before twelve with the coat over both their heads. Nobody walked anybody home. In the morning the camera was where she'd left it, on the desk, with its cap on, and Minji put the strap round her wrist and wound it twice.")
     ] },
 
@@ -361,6 +369,7 @@
           bond('shinjiro')
         ] }
       ] },
+      // BG: eqx-hospital-rooftop-sheets — the hospital rooftop from deep inside the rows of hanging white bedsheets, frozen half stiff, a low orange winter sun glowing through the cotton, a narrow frosted aisle between two rows.
       { place: 'Tatsumi Memorial Hospital · Roof', time: 'After School', bg: 'hospital-rooftop', music: 'romance', soft: true },
       N("He took the stairs. He took them up. Every flight there was, right hand on the rail, and out through the door at the top with the padlock that had never once been shut, onto the roof, where the hospital hung its sheets: line after line of them, white, frozen half stiff, cracking in the wind off the bay like sails."),
       SJ('neutral', "April, all I ever looked at up here was the rail. Never saw they hung the wash. ...Like it better with something between me and the edge."),
@@ -374,6 +383,7 @@
     { id: 'eqx-rd-shinjiro-ten-to-six', date: '2/27', slot: 'early', consumes: false, unlock: ROM('shinjiro', '2/27', LIVED), title: 'ten to six', place: 'Port Island · Fish Market', time: 'Early Morning',
       cast: { solar: 'Solar', shinjiro: 'Shinjiro' },
       scene: [
+      // BG: eqx-port-island-fish-market-dawn — the covered Port Island fish market at dawn in late winter, bare bulbs still lit, steam and crushed ice and silver fish, wet concrete, and at the far end of the row one table under a white cloth with only a bamboo steamer on it.
       { bg: 'port-island-fish-market', music: 'city' },
       N("Somebody banged on her door at ten to six. Twice, flat-handed. A cook's knock."),
       SJ('neutral', "Up. Market. I need hands."),
@@ -405,6 +415,7 @@
       SJ('neutral', "It's been here every Sunday since New Year. Moves down a stall a week. Toward the gate. Nobody's taken one yet. I watch."),
       S('serious', "That's why you come at six."),
       SJ('neutral', "I come for the mackerel. ...And that."),
+      // BG: eqx-monorail-car-morning — the empty monorail car early on a clear cold morning, low gold sun through the windows in long bars across the red seats, the bay shining flat and gold outside.
       { place: 'Moonlight Bridge · Monorail', time: 'Early Morning', bg: 'train-car-inside', music: 'romance', soft: true },
       N("The car back was empty. They sat at the end of it with the bags between their feet, and the bay going by gold and flat underneath, and her hands, which had gone numb on the bag handles, pushed into the pockets of his coat without asking."),
       N("He turned to kiss her and remembered his hands. They were all scales and brine. He held them up and away from her, in the air, like a man being robbed, and kissed her like that, carefully, leaning, nothing touching her but his mouth."),
@@ -445,9 +456,12 @@
       N("She took him up the stairs at nine like something she'd won. He let her take the coat off him. He sat down on the edge of the narrow bed and she stood between his knees and pushed the hair out of his eyes with both hands, and he looked up at her from under them, gray with tiredness, not looking away."),
       N("He wasn't too tired for this. He made that clear. He pulled her down by the waist and kissed her like an argument he'd decided to lose: open-mouthed, slow, his good hand under her sweater in the hollow of her back and the other one working, clumsy and stubborn, at the buttons of his own shirt until she did them for him. She put her mouth on the three lines across his chest, one after another, and felt the breath go out of him, and his head tip back. He said her name to the ceiling. He rolled her under him on the blanket with his weight on his elbows and his mouth at her throat, her collarbone, lower, taking his time, the way he took it over anything that mattered."),
       N("And then he stopped. Not all at once. Like a pot coming off the boil. His forehead came down on her shoulder and his breathing went long. His right hand was closed in the front of her sweater, all the way, a real fist."),
+      // CG: eqx-rd-wake-me — a small dorm bedroom lit by a desk lamp, a tall long-haired young man fallen asleep half across a girl on the low bed, his right hand a closed fist in her sweater, the girl wide awake with her hand in his hair.
+      { cg: 'eqx-rd-wake-me' },
       S('happy', "Shinjiro."),
       SJ('neutral', "...'m awake."),
       N("He wasn't. She lay under the whole warm weight of him and listened to it happen. She'd watched him sleep before: a winter of it, from a plastic chair, with a machine counting for him. This was different. This one he'd asked for."),
+      { cg: null },
       N("She got out from under him an inch at a time. She couldn't get the fist open without waking him. So she left him the sweater, and went back along the hall in her blouse, at half past ten, with her shoes in her hand."),
       N("She set her alarm for half past five. She meant to bang on the door. She didn't have to: when it went off there was a line of light under her own, and the smell of rice coming up the stairs, and a sweater folded square on the floor outside with a note on it in capitals. *SLEPT. WHAT DID I MISS.*"),
       N("She wrote *nothing* under it, and took it down to the kitchen herself.")
