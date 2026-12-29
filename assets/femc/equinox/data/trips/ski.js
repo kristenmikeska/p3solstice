@@ -44,7 +44,16 @@
    Their ski sheets (and Mitsuru's) are unused like the mains': only Solar skis on screen.
    Not used: the ski sheet's jump (no bumps on the run), the other sheets' ski sheets, skikit cells 1-5 (skis, poles, sled,
    tray, goggles).
-   New lines (not in the demo) are marked NEW. */
+   New lines (not in the demo) are marked NEW. 
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click and every part opens on
+   trips.js's fade and place / time card (`at`). New stretches (all NEW, each line only if its speaker came; trips.js `beat`):
+     1/15  early    depart + unpack (boots, bunks, the lodge inside)
+           after    plan + cafe (four o'clock: thawing out)
+           evening  lasttop (the last chair up, the light going) + downhill + supper (the long table, the heap by the fire)
+           late     bunks (the stairs, the window, the night talk) + lodge (a closer line at the fire when she's with them)
+     1/16  early    wake (breakfast, the forts going up) + siege
+           after    pack (the lodge emptied) + home (the bus, a few lines more)
+   A few planner picks have lines more (`more`). Lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -68,25 +77,151 @@
         haechan: 'He claims he can ski. He cannot ski. He falls on her, twice, and says the second time was on purpose.',
         jungwon: 'Jungwon reads the instructor’s sign out loud, follows it exactly, and is somehow the best in the group.',
         hyein: 'Hyein snowploughs the whole morning at the speed of a slow walk, completely serene.',
-        junpei: 'Junpei goes straight down the bunny slope into the instructor. The instructor is fine.', _: '' } },
+        junpei: 'Junpei goes straight down the bunny slope into the instructor. The instructor is fine.', _: '' },
+        sfx: 'steps-snow', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'smirk', t: 'In Syracuse we got four feet of this a week. I walked to class in it. Skiing’s different. Skiing’s the snow fighting back.' },
+            { dating: 'haechan', t: 'The third time he goes down he takes her with him, and they lie in the drift where they landed, his glove on her cheek, until the instructor coughs.' }],
+          jungwon: [{ who: 'jungwon', m: 'neutral', t: 'Bend your knees. Look where you want to go, not where you’re afraid of going. …It says so on the sign. I think it’s good advice generally.' },
+            { dating: 'jungwon', t: 'He skis backward in front of her the whole way down, holding both her hands, and doesn’t look behind him once.' }] } },
       { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift', walk: false, ic: 1, cg: { n: 'eqx-trip-snow-liftride', who: ['akihiko', 'minji'] }, who: ['akihiko', 'minji', 'mitsuru'], lines: {
         akihiko: 'Akihiko races her down the blue run and waits at the bottom pretending he wasn’t out of breath.',
         minji: 'On the lift Minji says, “Look,” and the clouds are below them, flat as a floor.',
-        mitsuru: 'Mitsuru skis like she was born doing it, and slows down without being asked so Solar can keep up.', _: '' } },
+        mitsuru: 'Mitsuru skis like she was born doing it, and slows down without being asked so Solar can keep up.', _: '' },
+        sfx: 'metal', more: { // NEW (Dec 28)
+          akihiko: [{ who: 'akihiko', m: 'competitive', t: 'Again. Best of three. I wasn’t warmed up.' },
+            { dating: 'akihiko', t: 'On the chair back up he puts his arm along the back of the seat, then around her, with the care of a man lifting something heavy for the first time.' }],
+          minji: [{ t: 'The chair stops halfway up, swaying, with nothing under their boots but air and treetops. Minji doesn’t even look down.' },
+            { dating: 'minji', t: 'She leans over in the stopped chair and kisses her, cold nose, warm mouth, forty feet off the ground. Then the lift jolts on, as if it had been waiting for that.' }] } },
       { n: 'Lodge café', s: 'hot chocolate, a window seat', bg: 'eqx-trip-snow-cafe', walk: { h: 58, y: 4, x: 30, gap: 12 }, ic: 2, who: ['fuuka', 'hanni', 'jihoon'], m: 'happy', lines: {
         fuuka: 'Fuuka and Solar watch everyone else fall over from the window. Fuuka keeps a tally on a napkin.',
         hanni: 'Hanni draws faces in the foam and makes Solar guess who they are. They’re all Solar.',
-        jihoon: 'Jihoon brings two hot chocolates and sits, and that is the whole plan, and it’s a good plan.', _: '' } }] },
+        jihoon: 'Jihoon brings two hot chocolates and sits, and that is the whole plan, and it’s a good plan.', _: '' },
+        sfx: 'set-down', more: { // NEW (Dec 28)
+          jihoon: [{ who: 'jihoon', m: 'smirk', t: 'I own skis. They’re outside. We have an understanding. I don’t bother them.' },
+            { dating: 'jihoon', t: 'He kisses the whipped cream off her lip and says, very pleased with himself, that he’s been waiting for it to get there for ten minutes.' }] } }] },
     { k: 'Day 1 · Afternoon', q: 'The light goes early up here.', places: [
       { n: 'Sledding hill', s: 'trays and plastic sleds', bg: 'eqx-trip-snow-sled', walk: { h: 48, y: 10, x: 36, gap: 12 }, ic: 3, who: ['ken', 'koromaru', 'yukari', 'haechan'], lines: {
         ken: 'Ken builds a ramp. The ramp is too good. They go higher than anyone meant to and land in a drift, laughing.',
         koromaru: 'Koromaru chases every sled down the hill and back up and never gets tired.',
         yukari: 'Yukari screams the whole way down every single time and then runs straight back up for another go.',
-        haechan: 'They share one sled. It’s too small. They go anyway, and the crash at the bottom is the best part.', _: '' } },
+        haechan: 'They share one sled. It’s too small. They go anyway, and the crash at the bottom is the best part.', _: '' },
+        sfx: 'run-snow', more: { // NEW (Dec 28)
+          koromaru: [{ who: 'koromaru', m: 'happy', t: '(Koromaru rides the last one down himself, sitting up very straight at the front of the sled like a captain.)' }],
+          haechan: [{ who: 'haechan', m: 'happy', t: 'Again. I steer this time. I know I said that last time. I meant it less last time.' }] } },
       { n: 'Snowman contest', s: 'judged by Mitsuru', bg: 'eqx-trip-snow-snowmen', walk: { h: 54, y: 6, x: 34, gap: 12 }, ic: 4, who: ['hanni', 'jungwon', 'yunjin'], m: 'happy', lines: {
         hanni: 'Their snowman has Junpei’s cap on. Junpei does not know this yet.',
         jungwon: 'Jungwon builds a snowman with a little council armband. Mitsuru gives it an honorable mention.', // Dec 13 2026 (Kat's answers) (American spelling)
-        yunjin: 'Yunjin’s snowman has a microphone and a whole outfit, and wins.', _: '' } }] }] };
+        yunjin: 'Yunjin’s snowman has a microphone and a whole outfit, and wins.', _: '' },
+        sfx: 'soft', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'flustered', t: 'It isn’t me. It’s a general council member. …It has my scarf because it looked cold.' }] } }] }] };
+
+  /* ── NEW (Dec 28) · the stretches between ── */
+  const say = (T, bg, f, lines, done, sn) => { T.setBg(T.F, bg, f || null); if (sn) snow(T); T.say(lines, done); };
+  function unpack(T, done) {
+    say(T, 'eqx-trip-snow-fireplace', 'brightness(1.05)', [
+      { k: 'Day 1 · Morning<small>The lodge</small>', sfx: 'door-open', t: 'Inside, the lodge is all pine and stone and one enormous fireplace already going. It smells of woodsmoke and wet wool. A caretaker nobody sees has left the lights on and the boots out in rows.' },
+      { who: 'mitsuru', m: 'neutral', t: 'Bunk rooms are upstairs. Guesthouse to the left, dorm to the right. Lift passes are on the table. The mountain closes at dusk. It means it.' },
+      { who: 'junpei', m: 'happy', t: 'Top bunk! I’m calling every top bunk! I’ll rotate!' },
+      { who: 'ken', m: 'neutral', t: 'I’ve read about waxing skis. I’d like to try it. Is there a room for that?' },
+      { who: 'koromaru', m: 'happy', t: '(Koromaru does one full lap of the great room, nose down, then lies in front of the fire as if he built it.)' },
+      { who: 'akihiko', m: 'happy', t: 'What’s the altitude here? I can feel it. This is good for the lungs. Everybody breathe.' },
+      { who: 'hanni', m: 'happy', t: 'My boots don’t bend! How do people walk? I’m a robot. I’m a little robot.' },
+      { who: 'hyein', m: 'neutral', t: 'I’m wearing all four of my sweaters. I’m not cold. I can’t put my arms down, but I’m not cold.' },
+      { who: 'yunjin', m: 'happy', t: 'Wifey, hold still, your hat’s crooked. …There. Now you look expensive.' },
+      { who: 'jihoon', m: 'smirk', t: 'I’ll be honest with everyone now, so nobody’s hurt later. I came for the fireplace.' },
+      { who: 'jungwon', m: 'neutral', t: 'The guesthouse has been assigned the left rooms. I’ve made a list of who snores. It’s short. It’s Jihoon.' },
+      { who: 'minji', m: 'neutral', t: 'There’s a ridge up past the top lift where nobody’s been yet. You can see it from the window. No tracks at all.' },
+      { who: 'haechan', m: 'smirk', t: 'Gloves. Give me your hands. No, you’ve got them on the wrong— how do you get gloves wrong? There. Now you’re someone’s problem. Mine.' },
+      { stand: null, sfx: 'latch', t: '(Solar buckles the boots as tight as they go.) Through the big window the mountain is so white it hasn’t got an edge. It just stops being mountain and starts being sky.' }
+    ], () => done());
+  }
+  function cafe(T, done) {
+    say(T, 'eqx-trip-snow-cafe', 'brightness(.9)', [
+      { k: 'Day 1 · Four o’clock<small>The lodge café</small>', sfx: 'set-down', t: 'By four everybody has fallen over enough for one day. The café fills with steam and wet gloves, and the window with a low orange sun going down behind the top lift.' },
+      { who: 'junpei', m: 'neutral', t: 'I’ve got a bruise shaped like Hokkaido. Want to see? No? It’s really accurate.' },
+      { who: 'ken', m: 'happy', t: 'I did the blue run. Twice. Nobody was watching the second time, but I did it.' },
+      { who: 'akihiko', m: 'happy', need: 'ken', t: 'I was watching. Good knees.' },
+      { who: 'mitsuru', m: 'neutral', t: 'The lifts stop at half past five. One more run, for those who want it. After that the mountain belongs to itself.' },
+      { who: 'hyein', m: 'neutral', t: 'I can’t feel my face. Is it still on? Somebody check.' },
+      { who: 'hanni', m: 'happy', need: 'hyein', t: 'It’s on! It’s very red!' },
+      { who: 'yunjin', m: 'neutral', t: 'It gets dark so fast up here. Look, you can watch it. It’s coming up the valley like water.' },
+      { who: 'jungwon', m: 'neutral', t: 'One more run. I’ve nearly got the turn. I’d like to leave having got the turn.' },
+      { who: 'haechan', m: 'smirk', t: 'Last run. Race you. Loser carries both sets of skis back. I’ve done the math and it’s me, so I’m asking nicely now.' },
+      { who: 'minji', m: 'neutral', t: 'Don’t go past the rope on the last one. The light’s flat. You can’t tell the ground from the air.' },
+      { stand: null, t: '(Solar finishes the cocoa and pulls the wet gloves back on.) One more.' }
+    ], () => done());
+  }
+  function lasttop(T, done) {
+    say(T, 'eqx-trip-snow-lift', 'brightness(.7) saturate(.8)', [
+      { k: 'Day 1 · Dusk<small>The top lift</small>', sfx: 'metal', t: 'The last chair up is nearly empty. The cable hums. Under her skis the trees go by in rows, each one carrying its own weight of snow, none of them moving.' },
+      { t: 'From up here the lodge is one yellow window. Everything else is blue. The cold has a sound, a kind of ringing, like a glass somebody has just stopped touching.' },
+      { t: '(Solar looks back down the line of chairs.) They’re all empty behind me. I’m the last one up. I knew that. It’s different, knowing it and seeing it.' },
+      { sfx: 'steps-snow', t: 'At the top the wind takes the first cloud across the run like a sheet being shaken out. The red flags lead away down into it, pair after pair.' }
+    ], () => done(), true);
+  }
+  function supper(T, done) {
+    say(T, 'eqx-trip-snow-fireplace', 'brightness(.9)', [
+      { k: 'Day 1 · Evening<small>The lodge</small>', sfx: 'plate', t: 'Supper is one long table, a pot of stew big enough to bathe in, and bread somebody found already rising in the kitchen. Boots steam in a row by the fire. Everybody’s hair is flat from their hats.' },
+      { who: 'junpei', m: 'happy', t: 'Third bowl. Don’t look at me. I burned eight thousand calories falling down.' },
+      { who: 'mitsuru', m: 'neutral', t: 'My grandfather built this lodge for entertaining. I do not believe it has ever before been used correctly.' },
+      { who: 'akihiko', m: 'neutral', t: 'Who’s up for a dawn run tomorrow? …Nobody. Fine. I’ll wake you all up when I get back.' },
+      { who: 'ken', m: 'neutral', t: 'May I stay up? It isn’t a school night. I checked the calendar on purpose before I asked.' },
+      { who: 'hanni', m: 'happy', t: 'Cards after! Teams! The losers do the dishes, and the winners ALSO do the dishes, because it’s nice!' },
+      { who: 'jihoon', m: 'smirk', t: 'I’d like it noted that I haven’t moved from this fire in six hours and I’m the only one here without a bruise. Who’s the athlete now.' },
+      { who: 'jungwon', m: 'happy', need: 'jihoon', t: 'It’s noted. It’s been filed under “things Jihoon is proud of.” It’s a thin file.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'Council’s loosened up. Must be the altitude. Another thousand feet and he’d tell a joke.' },
+      { who: 'jungwon', m: 'neutral', need: 'haechan', t: 'I told one. Just now. You were in it.' },
+      { who: 'hyein', m: 'neutral', t: 'I’m going to fall asleep in this bowl. Somebody turn my head so I don’t drown.' },
+      { who: 'koromaru', m: 'happy', t: '(Koromaru has been given a bone the size of his own leg. He carries it from person to person, showing it off.)' },
+      { stand: null, sfx: 'tap', t: 'Then cards, on the rug, in a heap, with the fire eating a log an hour. Outside, the snow starts again, and nobody notices it start.' }
+    ], () => done());
+  }
+  function bunks(T, done) {
+    say(T, 'eqx-trip-snow-lodge-night', null, [
+      { k: 'Day 1 · Ten o’clock<small>The lodge</small>', sfx: 'steps-wood', t: 'One by one they give up and go upstairs. The stairs complain about every one of them. The bunk room is cold enough to see your breath until the blankets warm, and the window is a square of falling white.' },
+      { who: 'hanni', m: 'neutral', t: 'It’s so quiet. Is it always this quiet? In the city there’s always a truck. I miss the truck.' },
+      { who: 'yunjin', m: 'neutral', t: 'That’s the snow. It eats the sound. You could yell out there and it wouldn’t go ten feet.' },
+      { who: 'hyein', m: 'neutral', need: 'yunjin', t: 'Don’t say “you could yell out there.” Why would you say that.' },
+      { who: 'minji', m: 'neutral', t: 'The lift’s stopped. You can see the chairs from here, all hanging still. …One’s swinging. Just the wind.' },
+      { who: 'ken', m: 'neutral', stand: null, t: '(From the landing.) Good night, everyone. Koromaru’s sleeping in my room. He decided.' },
+      { stand: null, sfx: 'creak', t: 'The lodge settles around them, beam by beam, like something large lying down. Under the door there’s still a line of orange from the fire downstairs.' },
+      { t: '(Solar lies awake and watches the orange line.) I’m not tired. It seems a waste, a fire that good with nobody at it.' },
+      { sfx: 'steps-wood', t: 'She takes the blanket with her. The stairs complain about her too.' }
+    ], () => done(), true);
+  }
+  function wake(T, done) {
+    say(T, 'eqx-trip-snow-lodge-day', null, [
+      { k: 'Day 2 · Morning<small>The lodge</small>', sfx: 'door-open', t: 'Morning comes up white and blinding. A foot of new snow has rounded off everything, the cars, the railings, yesterday’s tracks. The whole mountain has been made up fresh like a bed.' },
+      { who: 'akihiko', m: 'happy', t: 'I did the dawn run. It was incredible. You all missed it. I’m making eggs.' },
+      { who: 'junpei', m: 'neutral', t: 'Everything hurts. My hair hurts. Is that possible? Mitsuru-senpai, is that medically possible?' },
+      { who: 'mitsuru', m: 'neutral', need: 'junpei', t: 'It is not. Eat your eggs, Iori.' },
+      { who: 'hanni', m: 'happy', t: 'Nobody ski today. I’ve got a better idea. It’s violent. You’ll love it.' },
+      { who: 'jungwon', m: 'neutral', t: 'The guesthouse has been up since seven. I’ll only say that we’ve been busy, and that it has a roof.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'A roof. On a snow fort. That’s not a fort, council, that’s a mortgage.' },
+      { who: 'jihoon', m: 'smirk', t: 'I built the roof. It’s the only work I’ve done all weekend, and I’ll defend it with my life.' },
+      { who: 'minji', m: 'neutral', t: 'I packed forty last night and left them out to freeze over. …What. Nobody said I couldn’t.' },
+      { who: 'ken', m: 'happy', t: 'Koromaru and I walked the field. He says it’s fair. He checked both sides.' },
+      { stand: null, sfx: 'steps-snow', t: '(Solar pulls on gloves still stiff from the fire.) Out on the flat in front of the lodge there are two walls of snow, forty feet apart, and one of them is noticeably nicer.' }
+    ], () => done(), true);
+  }
+  function pack(T, done) {
+    const lv = T.love([T.st.picks.fire]);
+    const LAST = { haechan: 'Haechan carries her bag down with his own and won’t say which one’s heavier. On the step he pulls her hat down over her eyes and kisses her blind, quick, cold-nosed, laughing.',
+      jungwon: 'Jungwon has folded his blankets into a square so exact it looks issued. On the stairs, where nobody is, he stops her with two fingers on her sleeve and kisses her goodbye to the mountain, he says, on its behalf.',
+      minji: 'Minji takes one photograph: the bunk room, empty, the window, the white. Then she turns the camera around and takes one of the two of them, which she never does.',
+      jihoon: 'Jihoon says goodbye to the fireplace out loud, with real feeling. Then he says it to her mouth, briefly, in case she felt left out.',
+      akihiko: 'Akihiko carries four bags at once and still gets the door for her. In the cold of the porch he kisses her forehead, then, after a look around, the rest.' };
+    say(T, 'eqx-trip-snow-fireplace', 'brightness(.8)', [
+      { k: 'Day 2 · Noon<small>The lodge</small>', sfx: 'bag', t: 'Wet things go into bags wet. The bunks are stripped. Somebody sweeps the hearth, and the fire, let alone at last, goes down to gray.' },
+      { who: 'mitsuru', m: 'neutral', t: 'Leave the key on the mantel. The caretaker will see to the rest. …I have never met him, either. The lights are simply always on.' },
+      { who: 'junpei', m: 'sad', t: 'Back to school tomorrow. Say it isn’t so. Somebody say it.' },
+      { who: 'hyein', m: 'neutral', t: 'I’m taking a pinecone. It’s my souvenir. It was free and it’s perfect.' },
+      { who: 'ken', m: 'neutral', t: 'Thank you for letting me come. I know I’m the youngest. Nobody made it feel that way.' },
+      { who: 'koromaru', m: 'happy', t: '(Koromaru takes the bone with him. There was never any question.)' },
+      lv && LAST[lv] ? { stand: null, t: LAST[lv] } : null,
+      { stand: null, sfx: 'door-close', t: '(Solar is the last one out, and pulls the door until the latch catches.) Behind the glass the big room is already somebody else’s, or nobody’s. The lights are still on.' }
+    ], () => done());
+  }
 
   /* ── 1 · the day ── */
   function depart(T, done) {
@@ -246,6 +381,12 @@
     hyein: [{ who: 'hyein', m: 'happy', t: 'Marshmallow. Don’t argue. Hold it closer. Closer. Perfect.' }, 'cg', { stand: null, t: 'It’s on fire. It’s perfect anyway.' }],
     jihoon: [{ who: 'jihoon', m: 'neutral', t: 'Can’t sleep either?' }, 'cg', { stand: null, t: 'They play cards by firelight in total silence and he lets her win the last hand, badly, so she knows he did.' }]
   };
+  // NEW (Dec 28): when she's with them, one closer line at the fire (the CG still up)
+  const FIRE2 = {
+    haechan: 'She falls asleep against him sometime after one. He doesn’t move for an hour, though his arm must be dead, and when she stirs he says “Go back to sleep, Sol” into her hair, and kisses the top of her head, and then, since she’s turned her face up, her.',
+    jungwon: 'He takes her hand and turns it palm up in the firelight and looks at it as if it’s a document. Then he kisses the middle of it, and then, more bravely, her, while the log he’s forgotten to add burns down.',
+    minji: 'Under the blanket Minji’s cold feet find hers, and then her hands, and then she kisses her, slow, tasting of cocoa, with the fire ticking and the whole lodge asleep over their heads.',
+    jihoon: 'He throws the last hand. Then he leans across the cards and kisses her, the fire warm all down one side of them, and says against her mouth that this was the plan, the whole weekend, the fireplace and then this.' };
   // the fire CG per pick: the romances their own, Mitsuru hers, friends the group one (Kat's art list 56D-CG1..6)
   const FIRE_CG = { haechan: 'fire-haechan', jungwon: 'fire-jungwon', minji: 'fire-minji', jihoon: 'fire-jihoon', mitsuru: 'fire-mitsuru', hyein: 'fire-friends' };
   function lodge(T, done) {
@@ -253,8 +394,8 @@
     T.setBg(F, 'eqx-trip-snow-lodge-night'); snow(T);
     const list = T.only(['haechan', 'jungwon', 'minji', 'mitsuru', 'hyein', 'jihoon'], ['yukari', 'hanni', 'fuuka']).filter(w => FIRE[w]);
     const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.fire = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
-      go: [{ stand: { id: w, m: 'happy' } }].concat(FIRE[w].map(l => l === 'cg' ? T.cgLine(`eqx-trip-snow-${FIRE_CG[w]}`) : l), [T.cgLine(null)]) }));
-    let L = [{ bg: 'eqx-trip-snow-lodge-night', k: 'Day 1 · night<small>The lodge</small>', t: 'Dinner, then cards, then everyone in a heap by the fire, then one by one up to bed. The snow keeps coming.' /* NEW */ },
+      go: [{ stand: { id: w, m: 'happy' } }].concat(FIRE[w].map(l => l === 'cg' ? T.cgLine(`eqx-trip-snow-${FIRE_CG[w]}`) : l), T.dating(w) && FIRE2[w] ? [{ stand: null, t: FIRE2[w] }] : [], [T.cgLine(null)]) }));
+    let L = [{ bg: 'eqx-trip-snow-lodge-night', k: 'Day 1 · night<small>The lodge</small>', t: 'Downstairs the great room is dark except for the hearth. The snow keeps coming.' /* NEW */ /* Dec 28: supper and the bunks play before this now */ },
       { bg: 'eqx-trip-snow-fireplace', filter: 'brightness(.8)', k: 'Day 1 · 11 p.m.' }];
     L = L.concat(pick.length ? [{ t: 'The lodge fire is down to red. One other person is still awake.', pick }, { stand: null }]
       : [{ t: 'The lodge fire is down to red. Solar sits up with it alone until it goes to embers, and doesn’t mind at all.' /* NEW */ }]);
@@ -416,7 +557,12 @@
   function home(T, done) {
     const F = T.F;
     T.setBg(F, 'eqx-trip-snow-lodge-day', 'brightness(.6)'); snow(T);
-    T.scene(F, [{ k: 'Day 2 · afternoon<small>The bus</small>', t: 'The bus down the mountain is quiet. Half of them sleep. Solar watches the snow until it turns to rain.' }],
+    T.scene(F, T.beat([{ k: 'Day 2 · afternoon<small>The bus</small>', sfx: 'door-close', t: 'The bus down the mountain is quiet. Half of them sleep. Solar watches the snow until it turns to rain.' },
+      // NEW (Dec 28)
+      { who: 'hanni', m: 'neutral', t: '(Asleep, on Solar’s shoulder.) …five hits… you’re out…' },
+      { who: 'haechan', m: 'neutral', t: 'Hey. Look back. You can still see it.' },
+      { t: 'She looks back. Above the tree line the lodge is one small light, and above that the lift runs up into the cloud, every chair hanging still.' },
+      { t: '(Solar counts the chairs until the road bends.) All still. Good. I didn’t know I was checking until I’d checked.' }]),
       () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Home by four, in time for Sunday supper, everyone’s boots still wet.' /* NEW */ /* Dec 23 2026 (trip spacing) */ }, () => done(), 3200));
   }
 
@@ -428,9 +574,21 @@
     // missing pictures stand in for each other until cut (trips.js realBg; both cut since art batch 225a)
     ph: { 'eqx-trip-snow-sled': 'eqx-trip-snow-lodge-day', 'eqx-trip-snow-whiteout': 'eqx-trip-snow-slope' },
     days: {
-      '1/15': { early: 'depart', after: 'plan', evening: 'downhill', late: 'lodge' },
-      '1/16': { early: 'siege', after: 'home' }
+      '1/15': { early: ['depart', 'unpack'], after: ['plan', 'cafe'], evening: ['lasttop', 'downhill', 'supper'], late: ['bunks', 'lodge'] },
+      '1/16': { early: ['wake', 'siege'], after: ['pack', 'home'] }
     },
-    parts: { depart: Object.assign(depart, { noBegin: true }), plan, downhill, lodge, siege, home }
+    at: { // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click); downhill and siege open on their own cards
+      unpack: { k: 'Day 1 · Morning', t: 'The <span>lodge</span>' },
+      plan: { k: 'Day 1 · Morning', t: 'Fresh <span>powder</span>' },
+      cafe: { k: 'Day 1 · Four o’clock', t: 'Thawing <span>out</span>' },
+      lasttop: { k: 'Day 1 · Dusk', t: 'The last <span>chair</span>' },
+      supper: { k: 'Day 1 · Evening', t: 'The long <span>table</span>' },
+      bunks: { k: 'Day 1 · Ten o’clock', t: 'Up to <span>bed</span>' },
+      lodge: { k: 'Day 1 · 11 p.m.', t: 'The <span>fire</span>' },
+      wake: { k: 'Day 2 · Morning', t: 'A foot of <span>new snow</span>' },
+      pack: { k: 'Day 2 · Noon', t: 'The key on the <span>mantel</span>' },
+      home: { k: 'Day 2 · Afternoon', t: 'The bus <span>down</span>' }
+    },
+    parts: { depart: Object.assign(depart, { noBegin: true }), unpack, plan, cafe, lasttop, downhill, supper, bunks, lodge, wake, siege, pack, home }
   };
 })();

@@ -26,7 +26,20 @@
    Dec 13) their night sheets meet her at 1 a.m. when she spent a planner slot with them (NIGHT lines marked NEW; they walk in
    on their walk sheet, having no sneak sheet; no CG).
    The red light behind Solar in the corridor stays drawn in code (as the demo), and the corridor-red background shows on the
-   rare ending lines. New lines (not in the demo): the three short "lights out" / home lines marked NEW below. */
+   rare ending lines. New lines (not in the demo): the three short "lights out" / home lines marked NEW below.
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click and every part opens on
+   trips.js's fade and place / time card (`at`). New stretches (all NEW, each line only if its speaker came; trips.js `beat`):
+     11/4  early    depart + bento (lunch on the temple steps)
+           after    plan1 + coach (dusk, the class coming back together)
+           evening  inn (its "lights out at ten" card is the pillow fight's place card now) + rooms (the girls' room before
+                    lights out) + pillow
+           late     night1 (the whisper round: one pick, no ♪)
+     11/5  early    morning2 (breakfast) + plan2 · after plan3
+           evening  dinner2 (the last night: the lobby)
+           late     lights2 (midnight to twenty past one, the quiet before the hall) + sneak + oneam (a closer line when
+                    she's with them)
+     11/6  early    home (the room folded away first; the window, after the souvenirs)
+   A few planner picks have lines more (`more`). Lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -38,22 +51,37 @@
         haechan: 'He leans on the rail like he owns the view. “People used to jump off this for luck.” He does not let go of her sleeve the whole time.',
         hanni: 'Hanni photographs every maple leaf and then, very seriously, Solar’s face next to each one.',
         fuuka: 'Fuuka reads every sign out loud, softly, and knows the year each beam went up.',
-        junpei: 'Junpei leans too far over the rail, and three teachers yell at once.', _: '' } },
+        junpei: 'Junpei leans too far over the rail, and three teachers yell at once.', _: '' },
+        sfx: 'steps-wood', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'smirk', t: 'I’m not holding your sleeve. Your sleeve’s holding me. Ask it.' },
+            { dating: 'haechan', t: 'When the teachers look the other way he trades the sleeve for her hand and keeps it in his jacket pocket with his own, all the way along the rail.' }] } },
       { n: 'Thousand red gates', s: 'up the mountain, gate after gate', bg: 'eqx-trip-school-gates', walk: { h: 56, y: 5, x: 50, gap: 12 }, ic: 1, who: ['jungwon', 'minji', 'aigis', 'yukari'], m: 'happy', lines: {
         jungwon: 'Jungwon counts the gates out loud until he loses count, and then pretends he didn’t.',
         minji: 'Minji races her to the next landing and wins, and buys the fox-shaped crackers as a prize.',
         aigis: 'Aigis tells her there are 10,000 of them. She is counting, too. She is at 4,212.',
-        yukari: 'Yukari makes her stop every hundred gates for a photo, and every photo is better than the last.', _: '' } },
+        yukari: 'Yukari makes her stop every hundred gates for a photo, and every photo is better than the last.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'neutral', t: 'Each one was given by somebody. The names are on the backs. You only see them coming down.' },
+            { t: 'So on the way down they read the names out loud, taking turns, like calling a roll of strangers.' }],
+          minji: [{ who: 'minji', m: 'happy', t: 'Loser carries the crackers. …I’ll carry the crackers. You look like you’re dying.' }] } },
       { n: 'Old lanes', s: 'teahouses, sweets, slopes', bg: 'eqx-trip-school-lanes', walk: { h: 52, y: 8, x: 40, gap: 12 }, ic: 2, who: ['hyein', 'jihoon', 'yunjin', 'haechan'], lines: {
         hyein: 'Hyein buys one of every sweet and makes Solar rank them. The rankings are binding.',
         jihoon: 'Jihoon finds the one shop selling old film cameras and talks to the owner for an hour.',
         yunjin: 'Yunjin sings under her breath down every slope. By the bottom, Solar knows the words.',
-        haechan: 'He buys her a hairpin from a stall and makes her wear it at dinner, where everyone sees it.', _: '' } }] },
+        haechan: 'He buys her a hairpin from a stall and makes her wear it at dinner, where everyone sees it.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'neutral', t: 'It’s red. I looked at forty of them and that one was yours. Don’t make it a thing.' },
+            { dating: 'haechan', t: 'He puts it in her hair himself, in the doorway of the shop, taking a great deal longer than a hairpin takes.' }] } }] },
     { k: 'Day 2 · Morning', q: 'A free morning before the bus.', places: [
       { n: 'Bamboo grove', s: 'dark, wind in the tops', bg: 'eqx-trip-school-bamboo', walk: { h: 52, y: 8, x: 40, gap: 12 }, ic: 3, who: ['jungwon', 'hanni', 'haechan'], lines: {
         jungwon: 'The bamboo creaks above them. Jungwon says it sounds like a house settling and walks a little closer.',
         hanni: 'Hanni stands very still with her eyes shut, listening. “It sounds like rain that isn’t coming.”',
-        haechan: 'He pulls her off the path for a picture where nobody else is, then a second, then a fourth.', _: '' } },
+        haechan: 'He pulls her off the path for a picture where nobody else is, then a second, then a fourth.', _: '' },
+        sfx: 'steps-grass', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'flustered', t: 'It’s only that the path is narrow.' },
+            { dating: 'jungwon', t: 'The path isn’t narrow. She takes his arm anyway, and he stops explaining.' }],
+          haechan: [{ who: 'haechan', m: 'smirk', t: 'One more. You blinked. You blinked again. You’re doing it on purpose so I’ll keep you here.' },
+            { dating: 'haechan', t: 'The fifth picture never gets taken. Off the path the bamboo closes behind them like a door, and he kisses her with the camera still in his hand, held out of the way, the strap swinging.' }] } },
       { n: 'Rock garden', s: 'fifteen stones, you only ever see fourteen', bg: 'eqx-trip-school-rockgarden', walk: { h: 56, y: 5, x: 34, gap: 12 }, ic: 4, who: ['fuuka', 'jihoon', 'minji'], m: 'serious', lines: {
         fuuka: 'Fuuka explains the trick: from anywhere you sit, one stone is always hidden. They sit a long time.',
         jihoon: 'Jihoon moves seat by seat, trying to see all fifteen. He never does. It bothers him all day.',
@@ -67,11 +95,18 @@
         junpei: 'Junpei buys a wooden sword and is told, firmly, that it won’t fit on the bus.',
         minji: 'Minji haggles for a keychain in three languages and wins in none of them.',
         jungwon: 'Jungwon buys sweets for his whole council. He keeps the best box. He gives it to her.',
-        hanni: 'Hanni buys matching charms, one for each of the girls, and hides Solar’s in her pocket for later.', _: '' } },
+        hanni: 'Hanni buys matching charms, one for each of the girls, and hides Solar’s in her pocket for later.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'flustered', t: 'It’s the box with the maple ones. They’re the best. I checked every box. It took a while.' }] } },
       { n: 'The river at dusk', s: 'stepping stones, the light going', bg: 'eqx-trip-school-river-dusk', walk: { h: 50, y: 6, x: 20, gap: 10 }, who: ['haechan', 'jihoon', 'aigis'], m: 'neutral', lines: {
         haechan: 'They cross on the turtle-shaped stones. He goes first and turns around on every one, walking backwards, to watch her.',
         jihoon: 'Jihoon skims stones until the light goes. He’s very good at it. He looks surprised to be.',
-        aigis: 'Aigis stands on the last stone and watches the water. “It goes on without anyone asking it to.”', _: '' } },
+        aigis: 'Aigis stands on the last stone and watches the water. “It goes on without anyone asking it to.”', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          haechan: [{ t: 'On the last stone he doesn’t step off. He holds out both hands, and she has to jump the gap to him, and he catches her like it was never in doubt.' },
+            { dating: 'haechan', t: 'He doesn’t put her down right away. “Toll,” he says, and collects it.' }],
+          jihoon: [{ who: 'jihoon', m: 'surprised', t: 'Seven. Did you see that? Seven. I’ve never been good at a thing by accident before.' },
+            { dating: 'jihoon', t: 'She kisses him for the seven. He misses the next four on purpose, in case it works the other way too.' }] } },
       { n: 'Back at the inn', s: 'a nap, a bath, the lobby TV', bg: 'eqx-trip-school-inn-lobby', walk: { h: 50, y: 8, x: 36, gap: 12 }, who: ['hyein', 'fuuka', 'yukari'], lines: {
         hyein: 'Hyein falls asleep mid-sentence on the tatami. Solar puts a blanket over her and steals her sweets.',
         fuuka: 'Fuuka and Solar share earbuds on the floor and don’t talk at all. It’s the best hour of the day.',
@@ -114,7 +149,105 @@
     T.scene(F, [
       { bg: 'eqx-trip-school-inn-outside', filter: 'brightness(.85)', k: 'Night<small>The inn</small>', t: 'The coach drops them at an old inn on a quiet street, every upper window lit behind paper.' },
       { bg: 'eqx-trip-school-inn-lobby', filter: 'brightness(.85)', t: 'Room keys on wooden tags, slippers in rows, a teacher reading the rules off a card. Lights out at ten. Nobody listens past "lights".' }
-    ], () => { T.card(F, { k: 'That night', t: 'Lights out <span>at ten</span>', p: 'Nobody in the girls’ room is going to sleep.' }, done, 1800); });
+    ], done); // (Dec 28) the "lights out at ten" card is the pillow fight's place card now (at.pillow), after the rooms part
+  }
+  /* ── NEW (Dec 28) · the stretches between ── */
+  const say = (T, bg, f, lines, done) => { T.setBg(T.F, bg, f || null); T.say(lines, done); };
+  function bento(T, done) {
+    say(T, 'eqx-trip-school-kiyomizu', 'brightness(.9)', [
+      { k: 'Day 1 · Noon<small>The temple steps</small>', sfx: 'steps-wood', t: 'Lunch is a box each, handed off the back of the coach and eaten on the temple steps in whatever order the class sat down. The maples have turned. The whole hill is the color of the gates.' },
+      { who: 'junpei', m: 'neutral', t: 'Is everybody’s fish this small, or did I get the smallest fish on the trip?' },
+      { who: 'yukari', m: 'neutral', t: 'Group lists! We’re supposed to stay in our groups. …We’re not going to stay in our groups.' },
+      { who: 'fuuka', m: 'happy', t: 'I made a little guide. With the bus times. And a section on what to do if we get separated. …It’s laminated.' },
+      { who: 'aigis', m: 'neutral', need: 'fuuka', t: 'I have memorized the guide. If the guide is lost, I will be the guide.' },
+      { who: 'hanni', m: 'happy', t: 'Trade you my pickle for your egg. No— your egg for my EVERYTHING.' },
+      { who: 'hyein', m: 'neutral', need: 'junpei', t: 'The teacher said no buying swords. She looked right at Junpei when she said it.' },
+      { who: 'jihoon', m: 'smirk', t: 'Other class reporting in. I’ve escaped. They think I’m in the bathroom.' },
+      { who: 'jungwon', m: 'neutral', t: 'I’m here officially. I told my teacher I was checking on inter-class relations.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'He means you. You’re the relations.' },
+      { who: 'yunjin', m: 'happy', t: 'Kyoto! I’ve only ever seen it in dramas. Somebody tragic should be walking past in the rain.' },
+      { who: 'minji', m: 'neutral', t: 'The light’s flat. It’ll be better at four. I’ll wait.' },
+      { who: 'haechan', m: 'smirk', not: 'jungwon', t: 'I slept through three prefectures. I’m rested. I’m dangerous. Where are we going first?' },
+      { stand: null, t: 'A bell goes somewhere up the hill, once, and the whole class looks up at the same time, like birds. Then the teacher blows the whistle for free time.' }
+    ], () => done());
+  }
+  function coach(T, done) {
+    say(T, 'eqx-trip-school-lanes-evening', null, [
+      { k: 'Day 1 · Dusk<small>The old lanes</small>', sfx: 'steps-concrete', t: 'By five the lanterns are coming on down the slopes, and the class comes back together in pieces, carrying bags it didn’t have this morning.' },
+      { who: 'junpei', m: 'neutral', t: 'My feet. My FEET. How many steps is Kyoto? It’s all steps.' },
+      { who: 'hanni', m: 'happy', t: 'Roll call! I’ll do it! Solar! Here! Hanni! Here! We’re all here!' },
+      { who: 'yukari', m: 'neutral', t: 'Don’t tell anyone, but I teared up a little at the top. It’s just really old, you know? It makes you feel like a mayfly.' },
+      { who: 'aigis', m: 'neutral', t: 'I walked twenty-one thousand steps. I have enjoyed each one separately.' },
+      { who: 'jihoon', m: 'smirk', t: 'See you at dinner. If my class asks, I was with them the whole time. I was spiritually with them.' },
+      { stand: null, sfx: 'door-close', t: 'From the coach window the lanes slide by, wet-looking under the lamps. In one doorway a woman in a white kimono stands with her back to the street, perfectly still, facing the wall. Then the coach turns the corner.' },
+      { t: '(Solar doesn’t mention it.) It’s a city a thousand years old. It’s allowed one of those.' }
+    ], () => done());
+  }
+  const BUZZ = { // the one she's with, before lights out (trips.js `love`)
+    haechan: 'Her phone buzzes under the pillow. Haechan: “floor below, third window. don’t wave, junpei’s watching. wave anyway.”',
+    jungwon: 'Her phone buzzes under the pillow. Jungwon: “The council reminds all students that lights out is at ten. The council also misses you. This message is unofficial.”',
+    minji: 'Minji has laid her futon next to Solar’s without discussing it, and squared the two edges together.',
+    jihoon: 'Her phone buzzes under the pillow. Jihoon: “there’s a guy in my room who brought his own rice cooker. i’m thinking about you to cope.”' };
+  function rooms(T, done) {
+    const s = T.st, pin = (s.plan || []).some(p => p.place === 'Old lanes' && p.who === 'haechan'), lv = T.love();
+    say(T, 'eqx-trip-school-room-night', 'brightness(.95)', [
+      { k: 'Night one · Half past eight<small>The girls’ room</small>', sfx: 'door-open', t: 'Dinner was forty trays in a hall and a speech nobody heard. The bath was loud. Now it’s the room: futons, one low table, a kettle, and a window onto somebody’s tiled roof.' },
+      { who: 'hanni', m: 'happy', t: 'Futon by the window! No— by the door! No— in the MIDDLE. I want to be surrounded.' },
+      { who: 'hyein', m: 'neutral', t: 'I’m by the wall. Walls don’t kick.' },
+      { who: 'yukari', m: 'happy', t: 'Okay, face masks. I brought enough for everybody. You too, Aigis. It’s the principle.' },
+      { who: 'aigis', m: 'neutral', need: 'yukari', t: 'I am wearing a face mask. I do not know what it is doing. I approve of it.' },
+      { who: 'fuuka', m: 'neutral', t: 'The boys’ rooms are on the floor below. The teacher’s chair is at the end of our hall. …I only noticed. I’m not planning anything.' },
+      { who: 'yunjin', m: 'happy', t: 'Hair down, everyone. This is the part of the trip where we tell the truth.' },
+      { who: 'minji', m: 'neutral', t: 'I’m not telling the truth. I’ll film other people telling it.' },
+      { stand: null, sfx: 'cloth', t: 'Somebody’s phone goes around with the day’s photos. Somebody dries somebody else’s hair. For a while the loudest thing in the room is the kettle.' },
+      { who: 'hanni', m: 'happy', if: () => pin, t: 'Solar. The hairpin. Who’s it from. I saw it at dinner. EVERYBODY saw it at dinner.' },
+      { who: 'yukari', m: 'happy', need: 'hanni', if: () => pin, t: 'Leave her alone. …No, actually, don’t. Who’s it from?' },
+      { any: ['hanni'], if: () => pin, t: '(Solar says it’s from a stall.) It’s technically true. The room makes a noise like the kettle.' },
+      lv && BUZZ[lv] ? { stand: null, sfx: lv === 'minji' ? 'cloth' : 'tap', t: BUZZ[lv] } : null,
+      { stand: null, sfx: 'steps-wood', t: 'At five to ten a teacher walks the corridor saying “Lights” at every door, in exactly the same voice each time.' }
+    ], () => done());
+  }
+  function morning2(T, done) {
+    say(T, 'eqx-trip-school-inn-lobby', null, [
+      { k: 'Day 2 · Morning<small>The inn</small>', sfx: 'plate', t: 'Breakfast is at seven and nobody is a person yet. Forty third-years in inn slippers eating grilled fish in silence, like a monastery with bed hair.' },
+      { who: 'junpei', m: 'neutral', t: 'I slept on the floor. I mean, we all slept on the floor. I slept on the floor BESIDE the floor.' },
+      { who: 'haechan', m: 'smirk', t: 'Your room was loud last night. We heard it through the ceiling. There’s a feather in your hair. No, leave it. It’s evidence.' },
+      { who: 'jungwon', m: 'neutral', t: 'Officially, I heard nothing. Unofficially, congratulations.' },
+      { who: 'yukari', m: 'neutral', t: 'Free morning, then the bus at noon. Nobody be late. Junpei, I’m looking at you with my whole face.' },
+      { who: 'hyein', m: 'neutral', t: 'I’m wearing a kimono today or I’m not going home.' },
+      { who: 'jihoon', m: 'happy', t: 'The rice-cooker guy in my room made rice. At six. For everyone. I think I love him.' },
+      { who: 'fuuka', m: 'happy', t: 'The lady at the desk says the inn used to be a doctor’s house. A hundred years ago. That’s why the corridor is so long. It was for the beds.' },
+      { who: 'minji', m: 'neutral', need: 'fuuka', t: 'Why did you tell us that.' },
+      { who: 'fuuka', m: 'flustered', need: 'minji', t: 'I thought it was interesting…' }
+    ], () => done());
+  }
+  function dinner2(T, done) {
+    say(T, 'eqx-trip-school-inn-lobby', 'brightness(.8)', [
+      { k: 'Day 2 · Evening<small>The inn</small>', sfx: 'bag', t: 'The last night. Everybody has bought too much, and all of it is on the lobby floor being compared: sweets, charms, fans, and one thing nobody will admit to.' },
+      { who: 'junpei', m: 'happy', t: 'Eleven boxes of the cinnamon things. One’s for my mom. Ten are for the train.' },
+      { who: 'hanni', m: 'happy', t: 'Charm check! Everybody show me your charm. It’s for— never mind what it’s for. It’s for US.' },
+      { who: 'yunjin', m: 'neutral', t: 'I’m not sleeping tonight. I’m staying up to feel it be the last night. You can’t feel it asleep.' },
+      { who: 'yukari', m: 'neutral', t: 'So. The vending machines at the end of our hall. They’ve got the corn soup. I’m only saying where they are.' },
+      { who: 'haechan', m: 'smirk', t: 'They restock the good row at one. I read it on the machine. I can read.' },
+      { stand: null, t: 'Over the next ten minutes several different people find a reason to tell Solar where the vending machines are.' },
+      { who: 'fuuka', m: 'neutral', t: 'The teacher on our floor tonight is the one who falls asleep. I asked around. For no reason.' },
+      { who: 'jungwon', m: 'serious', t: 'In November the red hour ends at about twenty past one. I’ve… had reason to work it out. After that, a hall is only a hall.' },
+      { stand: null, t: 'At ten the lights go out, and this time nobody throws anything. Everybody is saving it.' }
+    ], () => done());
+  }
+  function lights2(T, done) {
+    say(T, 'eqx-trip-school-room-night', 'brightness(.4)', [
+      { k: 'Night two · Midnight<small>The girls’ room</small>', fx: 'redflash', red: true, t: 'At midnight the paper in the window goes red, the way it does everywhere, even here. The whole room lies on its back and looks at it.' },
+      { red: true, t: 'It’s different in a strange building. At home you know which sounds are the house. Here the corridor has opinions the whole length of it, and none of them are footsteps, and you listen to every one.' },
+      { who: 'hanni', m: 'neutral', t: 'Hold my hand. Not because I’m scared. Because you might be.' },
+      { need: 'hanni', keep: true, t: '(Solar holds it.)' },
+      { who: 'minji', m: 'neutral', t: 'Count with me. Four in, four out. It’s only an hour and a bit.' },
+      { who: 'aigis', m: 'serious', t: 'I am awake. I will stay awake. Nothing will open this door.' },
+      { stand: null, red: true, sfx: 'creak', t: 'Around one, something stops outside the room. It isn’t a step. It’s more like the corridor remembering there’s a door here. The paper doesn’t move. Nobody breathes.' },
+      { red: true, t: 'Then it goes on down the hall, or it was never there. The same thing, tonight.' },
+      { t: 'At twenty past one the red goes out of the paper like a held breath let go.' },
+      { who: 'yukari', m: 'neutral', t: '…Okay. Okay. Who’s hungry.' }
+    ], () => done());
   }
 
   /* ── 2 · the pillow fight ── */
@@ -272,7 +405,20 @@
   // NEW (Dec 2): night one ends
   function night1(T, done) {
     T.setBg(T.F, 'eqx-trip-school-room-night', 'brightness(.5)');
-    T.scene(T.F, [{ k: 'Night one<small>The girls’ room</small>', t: 'Lights out, for real this time. Somebody is still whispering under a futon. Solar falls asleep halfway through her answer.' }], done);
+    // NEW (Dec 28): the whisper round (one pick, no ♪), then the Dec 2 line
+    const asks = T.only(['hanni'], ['yunjin', 'yukari'])[0];
+    const pick = [{ t: '(Say a name.)', go: T.beat([{ t: '(Solar says a name.) The whole room goes off like a kettle, and somebody has to be held down with a pillow.' }, { who: 'yukari', m: 'happy', t: 'I KNEW it. I said so on the train. I said so!' }]) },
+      { t: 'Koromaru.', go: T.beat([{ who: 'hyein', m: 'neutral', t: 'Valid.' }, { stand: null, t: 'Nobody can argue. Several people try.' }]) },
+      { t: '(Pretend to be asleep.)', go: T.beat([{ who: 'minji', m: 'neutral', t: 'She’s not asleep. Her breathing’s wrong.' }, { stand: null, t: '(Solar keeps her eyes shut.) I’m asleep. I’m so asleep. I have never been more asleep.' }]) }];
+    T.say([
+      { k: 'Night one<small>The girls’ room</small>', sfx: 'cloth', t: 'Lights out, for real this time. The feathers have been hidden. The room smells of shampoo and tatami, and everybody is lying very still, being obviously awake.' },
+      asks ? { who: asks, m: 'happy', t: 'Okay. Whisper round. Everybody says who they’d marry out of our year. Solar first.', pick } : null,
+      { stand: null },
+      { who: 'fuuka', m: 'neutral', t: 'I like this. All of us in one room. I wasn’t sure I’d get another one of these.' },
+      { who: 'aigis', m: 'neutral', t: 'I am recording the sound of everyone falling asleep. It is my favorite sound so far.' },
+      { stand: null, sfx: 'creak', t: 'Out in the corridor a floorboard takes somebody’s weight and lets it go. The teacher, on her round. Nobody says so out loud.' },
+      { t: 'Somebody is still whispering under a futon. Solar falls asleep halfway through her answer.' }
+    ], done);
   }
 
   /* ── 3 · sneak out ── */
@@ -472,6 +618,12 @@
       { t: 'She has no use for the machine, but she presses each button once anyway to learn its sound, and lets Solar choose a can for her to hold.' } /* NEW */],
     _: [{ t: 'Whoever was coming didn’t make it past the teacher. Solar buys one can of hot cocoa and drinks it alone by the window, watching Kyoto sleep.' }]
   };
+  // NEW (Dec 28): when she's with them, one closer line before the walk back (the CG still up)
+  const CLOSE1 = {
+    haechan: 'Before she goes he hooks two fingers in her sleeve and kisses her, once, slowly, tasting of corn soup. He says that one was for the first two trips.',
+    jungwon: 'At her door he stops. “I’m going to write something down after all,” he says, and kisses her, carefully, like a signature.',
+    minji: 'Minji kisses the grape off her mouth in the machine’s light and says “Peach next time,” like a booking.',
+    jihoon: 'He walks her back to her door and kisses her there with the chocolate still on his tongue, quick, twice, as if once never happened either.' };
   // the 1 a.m. CG per pick: the romances their own, friends the group one (Kat's art list 56A-CG5..9)
   const NIGHT_CG = { haechan: 'vending-haechan', jungwon: 'vending-jungwon', minji: 'vending-minji', jihoon: 'vending-jihoon', hanni: 'vending-friends', yunjin: 'vending-friends' };
   const CANS = { haechan: [0, 0], jungwon: [1, 1], minji: [2, 3], hanni: [0, 1, 2, 3, 4], jihoon: [4, 4], yunjin: [3, 3], yukari: [1, 1], junpei: [0, 0], fuuka: [4, 4], aigis: [2, 3], _: [4] };
@@ -509,7 +661,7 @@
     ['yunjin', 'hanni', 'minji', 'jihoon'].forEach(w => { if (who.length < 5 && who.indexOf(w) < 0 && T.came(w)) who.push(w); });
     const unvend = () => F.querySelectorAll('.vend').forEach(n => n.remove());
     const pick = who.map(w => {
-      const lines = NIGHT[w].flatMap(l => l === 'cg' ? [() => { if (T.cg(`eqx-trip-school-${NIGHT_CG[w]}`) === 'cg') unvend(); }] : l.stand === null ? [unvend, { stand: null }] : [l]).concat([T.cgLine(null)]);
+      const lines = NIGHT[w].flatMap(l => l === 'cg' ? [() => { if (T.cg(`eqx-trip-school-${NIGHT_CG[w]}`) === 'cg') unvend(); }] : l.stand === null ? [unvend, { stand: null }] : [l]).concat(T.dating(w) && CLOSE1[w] ? [{ t: CLOSE1[w] }] : [], [T.cgLine(null)]);
       return { t: T.name(w), fn: () => { s.picks.oneam = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
         go: (T.sheet(w, 'night') || T.sheet(w, 'sneak') ? [() => arrive(T, w)] : [{ stand: { id: w, m: 'happy' } }]).concat(lines) };
     });
@@ -528,11 +680,18 @@
       const S0 = T.prop('souvenirs'); if (!S0) return;
       const R = T.dyn(F, 'souv'); for (let i = 0; i < S0.e.n; i++) { const im = T.el('img', null, null, R); im.alt = ''; im.src = T.propSrc(S0, i); }
     }
-    T.scene(F, [
+    T.scene(F, T.beat([ // NEW (Dec 28): the room folded away, before the train
+      { bg: 'eqx-trip-school-inn-outside', filter: 'brightness(.9)', k: 'Day 3 · Morning<small>The inn</small>', sfx: 'bag', t: 'The futons are folded by eight. The room looks smaller without them, and older, like it has already forgotten.' },
+      { who: 'hanni', m: 'sad', t: 'Nobody cry. I’m not crying. This is preemptive.' },
+      { who: 'yukari', m: 'neutral', t: 'Last school trip. …Huh. That’s a weird sentence. Don’t let me think about that sentence.' },
+      { who: 'jungwon', m: 'neutral', t: 'I’ve written the trip up for the council record. I left out everything that happened.' },
+      { who: 'haechan', m: 'smirk', t: 'Window seat’s yours. I’m going to sleep on your shoulder until Nagoya, and you’re going to let me. I was charming for three whole days. I’ve earned it.' },
+      { stand: null }]).concat([
       souvenirs,
       { bg: 'eqx-trip-school-train', filter: 'brightness(.6)', k: 'Day 3<small>The train home</small>', t: '(Solar lines up everything she bought on the tray table.) Cinnamon sweets for the dorm. A charm for me. The fox for Haechan, the sword for Junpei, who isn’t allowed it. I spent all of it. Worth it.' },
-      () => F.querySelectorAll('.souv').forEach(n => n.remove())
-    ], () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Home by the afternoon. Half the class is asleep before the train leaves the station.' /* NEW (Dec 2) */ }, () => done(), 3200));
+      () => F.querySelectorAll('.souv').forEach(n => n.remove()),
+      { t: 'Past the window Kyoto lets go a roof at a time. (Solar puts her forehead on the glass.) For three days I was a third-year on a school trip, and nothing else. I’d like it written down somewhere that I got that.' } // NEW (Dec 28)
+    ]), () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Home by the afternoon. Half the class is asleep before the train leaves the station.' /* NEW (Dec 2) */ }, () => done(), 3200));
   }
 
   D.school = {
@@ -540,10 +699,26 @@
     cal: { from: '11/4', to: '11/6', place: 'Kyoto', slots: ['early', 'after', 'evening', 'late'], note: 'The third-years’ school trip to Kyoto.' },
     cast: ['haechan', 'hanni', 'hyein', 'minji', 'yukari', 'junpei', 'fuuka', 'aigis', 'jungwon', 'jihoon', 'yunjin'],
     days: {
-      '11/4': { early: 'depart', after: 'plan1', evening: ['inn', 'pillow'], late: 'night1' },
-      '11/5': { early: 'plan2', after: 'plan3', late: ['sneak', 'oneam'] },
+      '11/4': { early: ['depart', 'bento'], after: ['plan1', 'coach'], evening: ['inn', 'rooms', 'pillow'], late: 'night1' },
+      '11/5': { early: ['morning2', 'plan2'], after: 'plan3', evening: 'dinner2', late: ['lights2', 'sneak', 'oneam'] },
       '11/6': { early: 'home' }
     },
-    parts: { depart, plan1: planPart(0, 'eqx-trip-school-kiyomizu'), inn, pillow, night1, plan2: planPart(1, 'eqx-trip-school-inn-outside'), plan3: planPart(2, 'eqx-trip-school-arcade'), sneak, oneam, home }
+    at: { // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click); sneak opens on its own cards
+      bento: { k: 'Day 1 · Noon', t: 'The temple <span>steps</span>' },
+      plan1: { k: 'Day 1 · Afternoon', t: 'Free <span>time</span>' },
+      coach: { k: 'Day 1 · Dusk', t: 'The old <span>lanes</span>' },
+      inn: { k: 'Day 1 · Night', t: 'The <span>inn</span>' },
+      rooms: { k: 'Night one · Half past eight', t: 'The girls’ <span>room</span>' },
+      pillow: { k: 'That night', t: 'Lights out <span>at ten</span>', p: 'Nobody in the girls’ room is going to sleep.' },
+      night1: { k: 'Night one · Late', t: 'Lights out, for <span>real</span>' },
+      morning2: { k: 'Day 2 · Morning', t: 'Seven <span>o’clock</span>' },
+      plan2: { k: 'Day 2 · Morning', t: 'A free <span>morning</span>' },
+      plan3: { k: 'Day 2 · Afternoon', t: 'The afternoon is <span>yours</span>' },
+      dinner2: { k: 'Day 2 · Evening', t: 'The last <span>night</span>' },
+      lights2: { k: 'Night two · Midnight', t: 'The red <span>hour</span>' },
+      oneam: { k: 'Night two · 1:41 a.m.', t: 'The vending <span>machines</span>' },
+      home: { k: 'Day 3 · Morning', t: 'The bus, then the <span>train</span>' }
+    },
+    parts: { depart, bento, plan1: planPart(0, 'eqx-trip-school-kiyomizu'), coach, inn, rooms, pillow, night1, morning2, plan2: planPart(1, 'eqx-trip-school-inn-outside'), plan3: planPart(2, 'eqx-trip-school-arcade'), dinner2, lights2, sneak, oneam, home }
   };
 })();

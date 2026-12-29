@@ -54,7 +54,15 @@
      Mitsuru and Shinjiro (the planner's walk-ins), bell sheets for Aigis and Mitsuru (the queue partner at the bell), fortune
      sheets for Aigis and Junpei (the fortune partner): all used by themselves (still() asks for any id). The S.E.E.S. sunrise
      picks (Yukari, Akihiko) have no fortune sheet: their portraits stand in.
-   New lines (not in the demo) are marked NEW. */
+   New lines (not in the demo) are marked NEW.
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click and every part opens on
+   trips.js's fade and place / time card (`at`); the rare 109th's two timed lines wait for a click like every other line (the
+   log still swings on its own clock). New stretches (all NEW, each line only if its speaker came; trips.js `beat`):
+     12/31 late   eve + walkup (the steps through the graves, the count; not on the custom path: she's already up there)
+                  bell + yard (half past one: the barrel fire, happy new year) + fortune
+                  allnight (3 a.m., the bottom step: resolutions, one pick, no ♪, kept as picks.resolve)
+     1/1   early  walk6 (the road to the bridge) + sunrise (the dorm's front hall, before the card)
+   A special event: nothing here goes past holding hands or a lean. Lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -167,6 +175,95 @@
         });
       });
     }, 2800);
+  }
+
+  /* ══ NEW (Dec 28) · the stretches between ══ */
+  function walkup(T, done) {
+    if (T.st.picks.custom) return done();   // the custom path: they're at the gate already (eve's own lines)
+    setBg(T, BG('line'), 'brightness(.6)');
+    T.say([
+      { k: '11:40 p.m.<small>The temple steps</small>', sfx: 'steps-snow', t: 'The steps go up through the graves, a paper lantern every third stone. Every stroke of the bell comes down the hill and through the chest, and then the quiet comes down after it.' },
+      { who: 'junpei', m: 'neutral', t: 'How many’s that? I lost count at forty. I’ve been saying “forty” for half an hour.' },
+      { who: 'fuuka', m: 'neutral', t: 'Ninety-one. …Ninety-two. One for each thing that weighs on a person. They ring them out so they don’t come with us.' },
+      { who: 'ken', m: 'neutral', t: 'A hundred and eight is a lot of things to have wrong with you.' },
+      { who: 'shinjiro', m: 'neutral', need: 'ken', t: 'It’s about right.' },
+      { who: 'yukari', m: 'neutral', t: 'My feet are blocks. Actual blocks. I’m walking on two blocks.' },
+      { who: 'akihiko', m: 'neutral', need: 'yukari', t: 'Jog in place. It’s free.' },
+      { who: 'hyein', m: 'neutral', t: 'The old man in front of us has done this sixty years running. He told me. He says the trick is don’t think, and bend your knees.' },
+      { who: 'yunjin', m: 'neutral', t: 'It’s a low D. Every time. A little flat by the end. I’ve been tuning to it all the way up.' },
+      { who: 'mitsuru', m: 'serious', t: 'At midnight, stay on the steps, all of us, in sight of one another. It will come here as it comes everywhere.' },
+      { who: 'haechan', m: 'smirk', t: 'You’re up after the old guy with the cane. Don’t let him show you up. He’s got form.' },
+      { stand: null, t: 'Between strokes the hill is so quiet you can hear the snow land on the lanterns. (Solar counts the gaps.) Each one is a little longer than the last. Nobody else seems to be counting.' },
+      { sfx: 'steps-wood', t: 'Ninety-eight. The monk holds the rope out to her with both hands, like something handed over a counter.' }
+    ], () => done());
+  }
+  function yard(T, done) {
+    setBg(T, BG('stalls'), 'brightness(.75)');
+    T.say([
+      { k: '1/1 · 1:30 a.m.<small>The temple yard</small>', sfx: 'steps-snow', t: 'The yard is all breath and paper cups. Somebody has lit a barrel fire by the gate. People who’ve never met are saying it to each other, bowing, laughing: happy new year.' },
+      { who: 'hanni', m: 'happy', t: 'HAPPY NEW YEAR! I found you! I’ve said it to forty people! You’re forty-one, but you’re my favorite!' },
+      { who: 'junpei', m: 'happy', t: 'New year, new Junpei. I’m going to study. …Who’s laughing? Is it all of you?' },
+      { who: 'yukari', m: 'happy', need: 'junpei', t: 'It’s all of us.' },
+      { who: 'akihiko', m: 'happy', t: 'First workout of the year’s done. On the steps. While you were all hugging.' },
+      { who: 'shinjiro', m: 'neutral', t: 'Amazake. Take it. It’s rice, it won’t kill you. …Happy new year. Whatever.' },
+      { who: 'mitsuru', m: 'happy', t: 'I have attended a great many formal New Year receptions. I find I prefer a barrel fire.' },
+      { who: 'ken', m: 'happy', t: 'I stayed awake! All the way to the end! …May I sit down now?' },
+      { who: 'koromaru', m: 'happy', t: '(Somebody’s grandmother has tied a red and white cord around Koromaru’s neck. He wears it with terrible dignity.)' },
+      { who: 'aigis', m: 'neutral', t: 'Everyone is saying the same sentence to everyone. I would like to say it also. Happy new year. It is pleasant to say.' },
+      { who: 'fuuka', m: 'happy', t: 'All my messages from midnight just arrived at once. Sixty of them. My phone thinks it’s still last year.' },
+      { who: 'minji', m: 'neutral', t: 'I got the whole yard at zero. Everybody’s mouths open. It’s a good frame. You’re in the middle of it.' },
+      { who: 'jihoon', m: 'smirk', t: 'I’d make a resolution, but I’m already perfect, and it’d be greedy.' },
+      { who: 'jungwon', m: 'happy', t: 'Happy new year. I’ve said it properly to everyone, in order of seniority. …You weren’t in the order. I was saving you.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'He’s got an order. Of course he has. Am I in the order, council?' },
+      { who: 'jungwon', m: 'neutral', need: 'haechan', t: 'You’re last.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'Good. Big finish.' },
+      { who: 'haechan', m: 'happy', not: 'jungwon', t: 'Happy new year, Sol. That’s two I’ve said it to you in person. I’m keeping count. I intend to run it up.' },
+      { stand: null, t: 'By the bell house there’s a stand with a red box on it and a queue of people shaking it. First fortunes of the year.' }
+    ], () => done());
+  }
+  const WARM = { // the bottom step, the one she's with (the one who queued first; trips.js `love`): a lean at most
+    haechan: 'She’s lost a glove somewhere on the hill. Haechan gives her one of his without a word and keeps the bare hand in his own pocket, as if that had been the plan.',
+    jungwon: 'Jungwon has taken off his scarf and put it around her, on top of her own, and tucked the ends in, and now sits very straight so she can lean on him without it being his idea.',
+    minji: 'Minji sits one step up, behind her, and Solar leans back between her knees. Minji’s chin comes down on the top of her hat and stays.',
+    jihoon: 'Jihoon has gone quiet, the way he does when he’s happy and hopes nobody will notice. His shoulder is against hers from the first can of coffee to the last.',
+    akihiko: 'Akihiko stands, because he doesn’t sit, and somehow he’s between her and the wind every time it changes.',
+    shinjiro: 'Shinjiro sits a step below her, so his back is against her shins and his coat is over her boots. He doesn’t turn around. He doesn’t move, either.' };
+  function allnight(T, done) {
+    const s = T.st, lv = T.love([mate(T)]);
+    const res = (k, go) => ({ fn: () => { s.picks.resolve = k; T.save(); }, go: T.beat(go) });
+    setBg(T, BG('stalls'), 'brightness(.5)');
+    T.say([
+      { k: '1/1 · 3 a.m.<small>The bottom step</small>', sfx: 'can', t: 'Three hours to sunrise is a long time and no time at all. They end up on the temple’s bottom step with canned coffee, watching the stallholders fold the night up and carry it to their vans.' },
+      { who: 'junpei', m: 'neutral', t: '(Asleep sitting up, with his eyes half open.) …forty…' },
+      { who: 'ken', m: 'neutral', stand: null, need: 'akihiko', t: 'Ken has gone to sleep standing against Akihiko’s side like a bicycle leaned on a wall. Akihiko hasn’t moved in twenty minutes.' },
+      { who: 'hanni', m: 'happy', t: 'Resolutions! Go around! Mine’s to learn to whistle. I’ve tried every year. THIS is the year.' },
+      { who: 'hyein', m: 'neutral', t: 'Mine’s to be taller.' },
+      { who: 'yukari', m: 'neutral', need: 'hyein', t: 'That’s not— you can’t resolve that.' },
+      { who: 'hyein', m: 'neutral', need: 'yukari', t: 'Watch me.' },
+      { who: 'fuuka', m: 'neutral', t: 'Mine is to cook one thing that somebody finishes. Just one. The whole plate.' },
+      { who: 'shinjiro', m: 'neutral', need: 'fuuka', t: '…I’ll show you one. Saturday. Don’t make it a thing.' },
+      { who: 'yunjin', m: 'happy', t: 'Write one song I’m not embarrassed by in March. That’s all. It’s harder than it sounds.' },
+      { who: 'mitsuru', m: 'neutral', t: 'To wait in more lines.' },
+      { stand: null, t: 'Then they all look at Solar.', pick: [
+        Object.assign({ t: 'To be here for the next one.' }, res('here', [{ t: 'It comes out more plainly than she meant. For a second nobody says anything, and the last stall’s shutter comes down like a full stop.' },
+          { who: 'haechan', m: 'neutral', t: 'You will be. I’ve decided. It’s handled.' }, { who: 'hanni', m: 'happy', not: 'haechan', t: 'You WILL be. I’ll drag you up these steps myself.' }])),
+        Object.assign({ t: 'To say more things out loud.' }, res('aloud', [{ who: 'yukari', m: 'happy', t: 'Okay. Start now. Say one.' }, { t: '(Solar says she’s glad they’re all here.) It’s harder to say than it ought to be. Somebody bumps her shoulder, and that’s the whole reply, and it’s plenty.' }])),
+        Object.assign({ t: '(Keep it to herself.)' }, res('', [{ who: 'junpei', m: 'neutral', t: '(Still asleep.) …boo…' }, { stand: null, t: 'If you say it, it doesn’t come true. Everyone knows that. (Solar holds on to it like a coin in a fist.)' }]))] },
+      lv && WARM[lv] ? { stand: null, t: WARM[lv] } : null,
+      { stand: null, t: 'At half past five the sky over the harbor turns from black to something that isn’t, quite. Somebody says, “The bridge,” and everybody’s knees crack at once.' }
+    ], () => done());
+  }
+  function walk6(T, done) {
+    T.setBg(T.F, 'eqx-moonlightbridge-night', 'brightness(.8)');
+    T.say([
+      { k: '1/1 · 6:10 a.m.<small>The road to the bridge</small>', sfx: 'steps-concrete', t: 'The town is shut. Every door has its pine and its twist of straw rope, put up yesterday by people now asleep behind it. Their footsteps are the only ones on the whole street.' },
+      { who: 'hanni', m: 'neutral', t: 'I can’t feel my face, and I’m so happy. Is that a thing? Can you be both?' },
+      { who: 'akihiko', m: 'happy', t: 'I’ll meet you there. I’m going to run it. I want to see if I can beat the sun.' },
+      { who: 'koromaru', m: 'happy', t: '(Koromaru trots ahead to the corner, looks back to count them, and trots on.)' },
+      { who: 'jihoon', m: 'neutral', t: 'I’ve never been awake for this bit. The gray bit. It’s like the day hasn’t been given out yet.' },
+      { who: 'haechan', m: 'neutral', t: 'First morning of the year, and you look like you fought the last one and won. It suits you.' },
+      { stand: null, t: 'Then the road opens, and there’s the sea, flat and dark, and the bridge already lined rail to rail with people facing the same way, waiting.' }
+    ], () => done());
   }
 
   /* ══ 12/31 late · the bell (joya no kane) ══ */
@@ -341,14 +438,14 @@
   function the109(T, B, strike109, logPose, BP) {
     const F = T.F;
     return [
-      { t: 'The crowd starts down the steps, laughing, stamping the cold out of their feet. Solar looks back at the bell tower once.', auto: 2600 },
+      { t: 'The crowd starts down the steps, laughing, stamping the cold out of their feet. Solar looks back at the bell tower once.' },
       () => {
         F.classList.add('eer', 'redart'); setBg(T, BG('belltower-red'));
         // the striped rope (bell prop 4) hanging from the log's back end, still
         if (BP && B && B.isConnected && !B.querySelector('.rope')) { const G0 = geo(T), c = BP.e.c[4]; T.cellEl(B, BP, 4, G0.rope, `calc(100% - ${G0.y0.toFixed(2)}cqh)`, { h: G0.sh, s: 0.95, ax: c[2] + c[0] / 2, ay: c[3], cls: 'rope' }); }
         logPose(2); T.later(T.RM.matches ? 150 : 1700, () => { strike109(); T.fx(F, 'redflash'); });
       },
-      { t: 'The log draws back on its own. Nobody is on the rope. The rope isn’t moving.', red: true, auto: 2400 },
+      { t: 'The log draws back on its own. Nobody is on the rope. The rope isn’t moving.', red: true },
       cgIf(T, '109'),
       { t: 'One hundred and nine.', red: true },
       { t: 'Nobody else turns round. The crowd is still cheering the hundred and eighth. The monk at the gate is sweeping snow and doesn’t look up.' /* NEW (split from the demo's) */ },
@@ -506,6 +603,9 @@
         lines.push(() => T.fx(F, 'flash'), { t: T.came('yukari') ? 'Yukari makes everyone squeeze in for the first photo of the year, the sun right behind them. Half of them blink.' : 'Somebody holds a phone up for the first photo of the year, the sun right behind them. Half of them blink.' }, () => { if (s.picks.dawn !== 'yukari' && !(DAWN_CG[s.picks.dawn] === 'dawn-friends')) cgIf(T, 'dawn-friends')(); }, { t: 'It’s the first thing in the album for January.' }, () => T.cg(null));
       if (T.eer) lines.push({ t: 'On the way home they pass the temple. The bell house is roped off. On the log, at the height of a hand, the snow has been wiped away in one long stripe.' /* NEW */ });
       lines.push({ t: 'They walk home in the new light, tired to the bone, through a town that hasn’t woken up yet. It feels like theirs.' });
+      // NEW (Dec 28): the dorm's front hall, before the card
+      lines.push({ bg: 'eqx-iwatodaidorm-front-winter', sfx: 'door-open', t: 'At the dorm the shoes come off in a heap in the hall, and nobody makes it up the stairs. The lounge fills with coats that still have people in them.' },
+        { t: '(Solar shuts her eyes on the couch, between two people already asleep.) The first sleep of the year takes all of them at once, like a hand closing.' });
       // the bridge's actors are cleared when a CG covers them; Solar comes back for the walk home
       T.scene(F, lines, () => {
         if (!T.alive(g)) return; if (L.isConnected) L.remove();
@@ -521,7 +621,13 @@
     cal: { from: '12/31', to: '1/1', place: 'The 108 bells', slots: ['early', 'after', 'evening', 'late'], only: { '12/31': ['late'], '1/1': ['early'] },
       note: 'New Year’s Eve at the temple: the bell rings a hundred and eight times, then the first fortune and the first sunrise.' /* NEW */ },
     cast: CAST,
-    days: { '12/31': { late: ['eve', 'bell', 'fortune'] }, '1/1': { early: 'sunrise' } },
-    parts: { eve, bell, fortune, sunrise }
+    days: { '12/31': { late: ['eve', 'walkup', 'bell', 'yard', 'fortune', 'allnight'] }, '1/1': { early: ['walk6', 'sunrise'] } },
+    at: { // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click); bell, fortune and sunrise open on their own cards
+      walkup: T => (T.st.picks.custom ? null : { k: '11:40 p.m.', t: 'The temple <span>steps</span>' }),
+      yard: { k: '1/1 · 1:30 a.m.', t: 'Happy new <span>year</span>' },
+      allnight: { k: '1/1 · 3 a.m.', t: 'The bottom <span>step</span>' },
+      walk6: { k: '1/1 · 6:10 a.m.', t: 'The road to the <span>bridge</span>' }
+    },
+    parts: { eve, walkup, bell, yard, fortune, allnight, walk6, sunrise }
   };
 })();

@@ -21,7 +21,14 @@
    other side of the net on their volley sheets (mirrored; the drawn figures only if a sheet is missing); Akihiko stands in
    the watermelon crowd (idle); Junpei holds out a slice on a win and Yukari has the blindfold and stick on a miss (their
    melon sheets, cells 4 and 0). Yukari's melon sheet also has a sparkler (cell 5), unused: she isn't a sparkler pick.
-   New lines (not in the demo) are marked NEW. */
+   New lines (not in the demo) are marked NEW.
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click and every part opens on
+   trips.js's fade and place / time card (`at`). New stretches (all NEW, each line only if its speaker came; trips.js `beat`):
+     7/22  early    depart + train (the noon train down the coast)
+           after    arrive (the beach house, the umbrella, sunscreen: one pick, no ♪) + plan (some picks have lines more:
+                    `more`) + lunch (the beach house deck) + volley + melon
+           evening  golden (six o'clock, the beach emptying) + dusk (the last train home has a few lines more)
+   Lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -32,29 +39,53 @@
         haechan: 'He swims out past the buoys and dares her to follow. She does. He pretends to drown, badly, and she lets him.',
         minji: 'Minji races her to the buoy and back. Then again. Then again. Minji does not lose three times in a row.',
         akihiko: 'Akihiko times their laps with his waterproof watch and gives her notes. Very good notes.',
-        junpei: 'Junpei loses his sunglasses in the first wave and spends the morning looking for them.', _: '' } },
+        junpei: 'Junpei loses his sunglasses in the first wave and spends the morning looking for them.', _: '' },
+        sfx: 'steps-grass', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'happy', t: 'You were supposed to save me. That’s the whole bit.' },
+            { t: 'She dunks him. He comes up laughing with his hair in his eyes and salt on his lashes, and for a second neither of them is treading water very well.' },
+            { dating: 'haechan', t: 'Past the buoys nobody on the beach is more than a dot. He kisses her there, slow, tasting of the sea, one arm hooked over the buoy rope so neither of them has to think about swimming.' }],
+          minji: [{ who: 'minji', m: 'happy', t: 'Best of seven.' },
+            { t: 'By the fifth Solar is swimming on spite alone. Minji waits at the buoy with her arms folded on it, not even out of breath, looking delighted.' }] } },
       { n: 'The shallows', s: 'rock pools, crabs, the tide going out', bg: 'eqx-trip-beach-pools', walk: { h: 50, y: 8, x: 34, gap: 12 }, ic: 1, who: ['fuuka', 'hanni', 'ken', 'koromaru'], lines: {
         fuuka: 'Fuuka names every creature in the pools and then apologizes to each one for the shadow she casts.', // Dec 13 2026 (Kat's answers) (American spelling)
         hanni: 'Hanni finds a crab, names it, and makes Solar swear to visit it again before they leave.',
         ken: 'Ken finds a starfish and holds it so carefully it’s like he’s holding someone’s hand.',
-        koromaru: 'Koromaru digs a hole the size of Koromaru and sits in it, very pleased, for an hour.', _: '' } },
+        koromaru: 'Koromaru digs a hole the size of Koromaru and sits in it, very pleased, for an hour.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          hanni: [{ who: 'hanni', m: 'happy', t: 'Gerald. He’s a Gerald. Look at his little responsible face.' }, { t: 'Gerald goes sideways under a rock. Hanni salutes.' }],
+          koromaru: [{ who: 'koromaru', m: 'happy', t: '(He lets Solar sit on the edge of the hole. Not in it. The hole is his.)' }] } },
       { n: 'The beach house', s: 'shade, shaved ice, a fan', bg: 'eqx-trip-beach-beachhouse', walk: { h: 52, y: 8, x: 40, gap: 12 }, ic: 2, cg: { n: 'eqx-trip-beach-beachhouse-cg', who: ['hyein', 'yunjin', 'jihoon'] }, who: ['hyein', 'yunjin', 'jihoon'], m: 'happy', lines: {
         hyein: 'Hyein orders shaved ice in a flavor that isn’t on the menu, and somehow gets it.', // Dec 13 2026 (Kat's answers) (American spelling)
         yunjin: 'Yunjin finds the beach house karaoke machine. The beach house regrets having one.',
-        jihoon: 'Jihoon reads in the shade, and every time she looks over he’s on the same page.', _: '' } }] },
+        jihoon: 'Jihoon reads in the shade, and every time she looks over he’s on the same page.', _: '' },
+        sfx: 'steps-wood', more: { // NEW (Dec 28)
+          jihoon: [{ who: 'jihoon', m: 'smirk', t: 'It’s a good page. I’m thinking about it.' },
+            { t: 'She sits down in the shade beside him. He gives her half the bench and one earbud, and doesn’t turn the page for another ten minutes.' },
+            { dating: 'jihoon', t: 'When the fan turns away he tips her chin up with the corner of the book and kisses her, unhurried, then goes back to the same page with the smuggest face on the coast.' }],
+          yunjin: [{ who: 'yunjin', m: 'happy', t: 'Duet! Wifey, you’re the high part. There’s no low part. We’re both the high part.' }] } }] },
     { k: 'Afternoon', q: 'The hottest part of the day.', places: [
       { n: 'Sandcastle', s: 'the big one, with a moat', bg: 'eqx-trip-beach-afternoon', walk: { h: 46, y: 12, x: 34, gap: 12 }, ic: 3, who: ['jungwon', 'aigis', 'yukari'], lines: {
         jungwon: 'Jungwon draws plans in the sand first. Real plans. The castle has a council chamber.',
         aigis: 'Aigis builds the walls perfectly straight and then, very gently, lets the tide take them.',
-        yukari: 'Yukari’s tower is taller than Solar’s and she wants that written down somewhere.', _: '' } },
+        yukari: 'Yukari’s tower is taller than Solar’s and she wants that written down somewhere.', _: '' },
+        sfx: 'steps-grass', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'neutral', t: 'This is your wing. I’ve given you the tower with the view. It seemed correct.' },
+            { t: 'She digs the moat. He lines it with shells, largest to smallest, and when a wave takes the first wall he only nods, like a man whose minutes have been approved.' },
+            { dating: 'jungwon', t: 'She writes both their names on the gate with a stick. He looks at it for a long time and then, very seriously, adds the date.' }] } },
       { n: 'The pier', s: 'jumping off the end', bg: 'eqx-trip-beach-pier', walk: { h: 48, y: 12, x: 52, gap: 12, from: 'right' }, ic: 4, cg: { n: 'eqx-trip-beach-pier-cg', who: ['haechan', 'junpei', 'hanni'] }, who: ['haechan', 'junpei', 'hanni'], lines: {
         haechan: 'He jumps first and yells up that it’s warm. It is not warm. She jumps anyway, holding his hand.',
         junpei: 'Junpei does a cannonball, then a worse cannonball, then a cannonball that the lifeguard whistles at.',
-        hanni: 'Hanni counts to three and jumps on two, dragging Solar with her, both of them screaming.', _: '' } },
+        hanni: 'Hanni counts to three and jumps on two, dragging Solar with her, both of them screaming.', _: '' },
+        sfx: 'run-wood', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'happy', t: 'Again. I’ll go slower this time, so you can admire the form.' },
+            { t: 'They go off the end four more times. He doesn’t let go of her hand on any of them, including the one where it would have been easier to.' }] } },
       { n: 'Under the umbrella', s: 'sunscreen, cards, a nap', bg: 'eqx-trip-beach-afternoon', walk: { h: 46, y: 12, x: 34, gap: 12 }, ic: 5, who: ['mitsuru', 'minji', 'fuuka'], m: 'neutral', lines: {
         mitsuru: 'Mitsuru plays cards like she’s negotiating a merger. She wins. She looks almost guilty about it.',
         minji: 'Minji falls asleep on Solar’s shoulder and wakes up with a sunburn in the exact shape of the shoulder.',
-        fuuka: 'Fuuka reads aloud from a paperback, and Solar falls asleep somewhere in chapter two.', _: '' } }] }] };
+        fuuka: 'Fuuka reads aloud from a paperback, and Solar falls asleep somewhere in chapter two.', _: '' },
+        more: { // NEW (Dec 28)
+          minji: [{ who: 'minji', m: 'neutral', t: 'Don’t tell anyone I fell asleep. …You stayed that still for an hour?' },
+            { t: 'Solar’s arm is dead to the elbow. She says it was nothing. Minji presses the white mark on her own sunburn and almost smiles.' }] } }] }] };
 
   /* ── 1 · the day ── */
   function depart(T, done) {
@@ -68,6 +99,106 @@
         done();
       });
     }, 2600);
+  }
+  /* NEW (Dec 28): the noon train; the beach house and the umbrella (sunscreen: one pick, no ♪); lunch; six o'clock */
+  function train(T, done) {
+    const F = T.F;
+    T.setBg(F, 'eqx-train-car-inside', 'brightness(.95)');
+    T.say([
+      { k: '7/22 · Noon<small>The coast line</small>', sfx: 'door-close', t: 'The noon train is all beach bags. (Solar gets a window.) The city thins out into laundry and rice fields and then, between two tunnels, there’s the sea, like somebody turned a light on.' },
+      { who: 'junpei', m: 'happy', t: 'I brought a watermelon. It’s got its own seat. Don’t look at me, it paid.' },
+      { who: 'yukari', m: 'neutral', need: 'junpei', t: 'You carried a watermelon across Iwatodai. In July.' },
+      { who: 'akihiko', m: 'neutral', t: 'It’s a six-kilometer shoreline. I looked it up. We could run it before lunch.' },
+      { need: 'akihiko', t: 'Nobody answers him. It’s the kindest thing anybody could do.' },
+      { who: 'hanni', m: 'happy', t: 'SEA. Everybody, left side! SEA!' },
+      { need: 'hanni', t: 'The whole car leans left. A grandmother across the aisle leans too.' },
+      { who: 'hyein', m: 'neutral', t: 'I packed three swimsuits. I’ll decide when I see the light.' },
+      { who: 'jihoon', m: 'smirk', t: 'I burn. I’m telling everyone now. I go from this to a lobster with nothing in between.' },
+      { who: 'jungwon', m: 'neutral', t: 'I’ve brought a first-aid kit, two kinds of sunscreen and a tide table. …It’s a normal amount.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'He brought a tide table. I brought me. You’re welcome, everybody.' },
+      { who: 'minji', m: 'neutral', t: 'Swap seats with me at the next tunnel. I want the sea coming in on the lens.' },
+      { who: 'yunjin', m: 'happy', t: 'Road trip song! …It’s a train. Train trip song!' },
+      { who: 'koromaru', m: 'happy', t: '(Koromaru has his nose pressed to the gap under the window, taking the whole coast in at once.)' },
+      { bg: 'eqx-trip-beach-morning', filter: 'brightness(.9)', sfx: 'steps-concrete', t: 'The station is one platform and a vending machine. The air tastes of salt and hot tar, and the path down is full of people walking the way you only ever walk toward water.' }
+    ], () => done());
+  }
+  const SCREEN = {
+    haechan: [{ who: 'haechan', m: 'smirk', t: 'Turn around. I’m a professional. I’ve done at least one back before, and it was mine.' },
+      { t: 'His hands are warm and he takes his time, and he writes something between her shoulder blades with one finger that she can’t read.' },
+      { who: 'haechan', m: 'smirk', t: 'It says property of the sun. Legally, you can’t burn now.' },
+      { dating: 'haechan', t: 'He ties her strap back where it was himself, slowly, and kisses the top of her spine above the knot, once, where anybody could see and nobody happens to.' }],
+    jungwon: [{ who: 'jungwon', m: 'flustered', t: 'Of course. I’ll— yes. Evenly. I’ll be even about it.' },
+      { t: 'He is extremely even about it. He does it like he’s been asked to restore a painting. His ears burn before anything else on the beach does.' },
+      { dating: 'jungwon', t: '“You missed a spot,” she says. He hasn’t. He does it again anyway, slower, and says “Sorry,” and isn’t.' }],
+    minji: [{ who: 'minji', m: 'neutral', t: 'Hold your hair up.' },
+      { t: 'She’s quick and thorough, like she’s done it a hundred times. Then her thumbs stay a second at the back of Solar’s neck, working out a knot that was none of the sunscreen’s business.' },
+      { dating: 'minji', t: 'She leans in and says “Done” right against her ear, which isn’t how the word is usually said, and Solar forgets what to do with her arms.' }],
+    jihoon: [{ who: 'jihoon', m: 'smirk', t: 'Finally, a job I’m qualified for. I’ve been burnt everywhere a person can be.' },
+      { t: 'He does it carefully, like the opposite of a joke. Then he draws a smiley face in what’s left and says she’ll thank him when it tans in.' },
+      { dating: 'jihoon', t: 'She gets him back: two handfuls, his shoulders, slowly. He goes quiet halfway through a sentence and stays quiet, which she counts as a win.' }] };
+  function arrive(T, done) {
+    const F = T.F;
+    T.setBg(F, 'eqx-trip-beach-beachhouse', 'brightness(.95)');
+    const list = Object.keys(SCREEN).filter(T.came);
+    const pick = list.map(w => ({ t: T.name(w), go: T.beat(T.duo(SCREEN[w])) }));
+    pick.push({ t: '(Do her best alone.)', go: [{ t: 'She gets most of it. The rest she’ll find out about tomorrow.' }] });
+    T.say([
+      { k: 'Midday<small>The beach house</small>', sfx: 'steps-wood', t: 'The beach house is a deck on stilts with a tin roof, lockers that don’t lock, and a radio playing last summer’s songs. Everybody changes in shifts.' },
+      { who: 'yukari', m: 'neutral', t: 'Nobody look at my tan lines. I don’t have any yet. That’s the problem.' },
+      { who: 'junpei', m: 'happy', t: 'Ta-da! …What. They’re lucky trunks.' },
+      { who: 'akihiko', m: 'neutral', t: 'Stretch first. Cold muscles tear. …Why does nobody ever stretch.' },
+      { who: 'hanni', m: 'happy', t: 'Umbrella! The umbrella goes in the BEST sand! I’ll know it when I feel it!' },
+      { stand: null, sfx: 'thud', t: 'The umbrella goes in on the third try. The towels go down around it like petals. Somebody has already lost a sandal.' },
+      { sfx: 'cloth', t: 'The sunscreen goes around. Solar can reach everything but the middle of her back.', pick },
+      { stand: null },
+      { who: 'koromaru', m: 'neutral', t: '(Koromaru has claimed the only shade under the deck and is not accepting visitors.)' },
+      { stand: null, t: 'From the deck the sea looks close enough to step onto. The far end of the beach is empty, all the way down to the rocks. Nobody has put a towel past the last lifeguard flag, and nobody says why.' }
+    ], () => done());
+  }
+  function lunch(T, done) {
+    const F = T.F;
+    T.setBg(F, 'eqx-trip-beach-beachhouse', 'brightness(.9)');
+    T.say([
+      { k: 'Two o’clock<small>The beach house</small>', sfx: 'plate', t: 'Lunch is yakisoba off paper plates on the beach house deck, everybody dripping on the boards. The fan turns. The ketchup bottle is shaped like a tomato.' },
+      { who: 'junpei', m: 'happy', t: 'Curry and ramen and yakisoba. I’m doing all three. It’s called a trifecta.' },
+      { who: 'akihiko', m: 'neutral', t: 'Which one has the most protein? …I’ll have two of that.' },
+      { who: 'yukari', m: 'neutral', t: 'Somebody sit on my towel so it doesn’t blow away. Not you. You’re wet.' },
+      { who: 'hyein', m: 'happy', t: 'This shaved ice is green tea and condensed milk, and it is the only thing I have ever loved.' },
+      { who: 'yunjin', m: 'happy', t: 'The karaoke machine and I have an understanding now. It’s afraid of me.' },
+      { who: 'jungwon', m: 'neutral', t: 'The tide turns at a quarter past four. I only mention it because of the castle.' },
+      { who: 'hanni', m: 'happy', t: 'I’m going back for Gerald after lunch. Don’t ask who Gerald is. You’ll meet him.' },
+      { who: 'jihoon', m: 'smirk', t: 'I’m in the shade. I’m staying in the shade. Send postcards.' },
+      { who: 'minji', m: 'neutral', t: 'The salt’s dried on your shoulders. You look frosted. Don’t wipe it off.' },
+      { who: 'haechan', m: 'smirk', t: 'You’ve got sand on your face. Other side. Other— come here.' },
+      { need: 'haechan', keep: true, t: 'He brushes it off her cheekbone with his thumb and inspects the result like a jeweler.' },
+      { need: 'haechan', dating: 'haechan', keep: true, t: 'Then he licks the salt off his thumb, looking right at her, and goes back to his noodles as if nothing happened. Nothing did. She has to drink a whole glass of water.' },
+      { stand: null, sfx: 'glass', t: 'Somebody opens a round of ramune, and all the marbles rattle down at once.' }
+    ], () => done());
+  }
+  const NEAR = { // a partner in the last of the light, one line each (only when they're together)
+    haechan: 'Haechan is lying with his head on her stomach, eyes shut, one hand keeping her ankle where it is. Every time she breathes his head goes up and down. He says it’s the best boat he’s ever been on.',
+    jungwon: 'Jungwon has fallen asleep sitting up, very correctly, and tips against her shoulder by degrees. She doesn’t move for twenty minutes.',
+    minji: 'Minji is drawing on the inside of Solar’s wrist with a wet finger, the same shape over and over. It dries before Solar can read it.',
+    jihoon: 'Jihoon’s nose has gone pink. She tells him. He says she ought to kiss it better, as a joke, and then goes very still when she does.' };
+  function golden(T, done) {
+    const F = T.F;
+    T.setBg(F, 'eqx-trip-beach-afternoon', 'brightness(.75) sepia(.35)');
+    const L = [
+      { k: 'Six o’clock<small>The beach, emptying</small>', sfx: 'steps-grass', t: 'The families go first, then the lifeguard, who takes his flag with him. By six the beach belongs to whoever’s left, and the light has gone thick and orange and slow.' },
+      { who: 'yukari', m: 'neutral', t: 'I’m not moving. Somebody carry the sea closer.' },
+      { who: 'akihiko', m: 'neutral', t: 'Good day. Everyone drink water. I mean it.' },
+      { who: 'hanni', m: 'surprised', t: 'I have sand in my EARS. How. I didn’t even put my ears in.' },
+      { who: 'jungwon', m: 'neutral', t: 'The castle’s gone. I watched it go. It was very orderly about it.' },
+      { who: 'minji', m: 'neutral', t: 'Golden hour. Everybody look that way. No— not at me. Look at nothing.' }];
+    const lv = T.love(); if (lv && NEAR[lv]) L.push({ t: NEAR[lv] }); // one partner only (she may be with several)
+    L.push(
+      { who: 'junpei', m: 'neutral', t: 'Hey. Is it just me, or is it way quieter than it should be? Like, where’d the gulls go?' },
+      { who: 'yukari', m: 'neutral', need: 'junpei', t: 'Don’t start.' },
+      { who: 'hyein', m: 'neutral', t: 'There’s a kid’s bucket down by the water. Nobody came back for it.' },
+      { need: 'hyein', t: 'It’s red. The tide lifts it and sets it down, lifts it and sets it down, the way you’d rock something to sleep.' },
+      { who: 'koromaru', m: 'neutral', t: '(Koromaru stands at the tide line and barks at the water. Just once. Then he comes back and lies down across Solar’s feet.)' },
+      { stand: null, t: 'The sun touches the sea and starts to go in.' });
+    T.say(L, () => done());
   }
   function eachSlot(T, d) {
     const c = d.place.cg;
@@ -394,7 +525,16 @@
           { who: f, m: 'serious', stand: { id: f, m: 'serious' }, t: 'Let’s… go in now. It’s getting dark. Let’s all go in together.' }, { stand: null },
           () => { F.classList.remove('eer'); F.querySelectorAll('.prn, .feet').forEach(n => n.remove()); }]);
       }
-      L.push({ bg: 'eqx-trip-beach-night', t: '(Solar shakes out her sandals on the night train platform.) Sand in everything. Somebody’s asleep on somebody already. Best day of the summer.' });
+      L.push({ bg: 'eqx-trip-beach-night', sfx: 'steps-concrete', t: '(Solar shakes out her sandals on the night train platform.) Sand in everything. Somebody’s asleep on somebody already. Best day of the summer.' });
+      // NEW (Dec 28): the last train in
+      T.beat([
+        { bg: 'eqx-train-car-inside', filter: 'brightness(.55)', sfx: 'door-close', t: 'The last train is nearly empty. The windows are black, so the car is all reflection: a row of sunburnt people asleep against each other, swaying the same way.' },
+        { who: 'junpei', m: 'happy', t: 'Nobody tell me how the watermelon ended. I want to remember it my way.' },
+        { who: 'haechan', m: 'neutral', t: 'Lean. You’re nodding off. I’ve got a shoulder and nowhere to be.' },
+        { need: 'haechan', keep: true, t: '(Solar leans.) He smells like salt and sparkler smoke. He doesn’t move until Iwatodai.' },
+        { not: 'haechan', t: '(Solar puts her head against the cold glass and lets it rattle her teeth.)' },
+        { stand: null, t: 'I can still feel the water pulling at my heels, a little, the way you do after a whole day in the sea. It’s only that. It’s gone by the third station.' }
+      ]).forEach(x => L.push(x));
       T.scene(F, L, () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'The last train in, the dorm lights still on.' /* NEW */ }, () => done(), 3200));
     }, 1800);
   }
@@ -403,7 +543,14 @@
     id: 'beach', title: 'The beach', place: 'Down the coast', music: 'trip', bg: 'eqx-trip-beach-morning', rest: 'idle',
     cal: { from: '7/22', to: '7/22', place: 'The beach', slots: ['early', 'after', 'evening', 'late'], note: 'A day at the beach down the coast.' },
     /* Trip groups (Kat, Dec 11 2026, EQUINOX-PLAN): the eight mains plus this trip's S.E.E.S. */ cast: ['junpei', 'akihiko', 'yukari', 'koromaru', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
-    days: { '7/22': { early: 'depart', after: ['plan', 'volley', 'melon'], evening: 'dusk' } },
-    parts: { depart: Object.assign(depart, { noBegin: true }), plan, volley, melon, dusk }
+    days: { '7/22': { early: ['depart', 'train'], after: ['arrive', 'plan', 'lunch', 'volley', 'melon'], evening: ['golden', 'dusk'] } },
+    at: { // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click); melon and dusk open on their own cards
+      train: { k: '7/22 · Noon', t: 'The coast <span>line</span>' },
+      arrive: { k: 'Midday', t: 'The beach <span>house</span>' },
+      plan: { k: 'Midday', t: 'Down the <span>coast</span>', p: 'The whole afternoon.' },
+      lunch: { k: 'Two o’clock', t: 'The deck, <span>dripping</span>' },
+      volley: { k: 'Half past two', t: 'The <span>court</span>' },
+      golden: { k: 'Six o’clock', t: 'The beach, <span>emptying</span>' } },
+    parts: { depart: Object.assign(depart, { noBegin: true }), train, arrive, plan, lunch, volley, melon, golden, dusk }
   };
 })();

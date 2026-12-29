@@ -72,6 +72,23 @@ html.eqx-still .eqt .grain, html.eqx-still .eqt .vig { animation: none; }
 .eqt .tcard h3 span { color: var(--red); }
 .eqt .tcard p { margin: 0 auto; max-width: 70cqw; font: 500 2.6cqh/1.35 var(--body); color: #d9c9c3; }
 .eqt .tcard .bar { width: 30cqw; height: .5cqh; margin: 1.6cqh auto 0; background: var(--red); transform-origin: 0 50%; animation: eqt-bar 1.6s var(--swing) both; }
+/* (Dec 28) a card waits for the player: the talk box's ▸ under the bar */
+.eqt .tcard .tnext, .eqt .eqt-veil .tnext { display: block; margin: 1.8cqh auto 0; width: max-content; font: normal 400 3cqh/1 var(--body); color: var(--red2); animation: eqt-nudge 1s ease-in-out infinite; }
+.eqt.t-school .tcard.art .tnext { margin-left: 0; }
+/* (Dec 28) between parts: a fade to black with the place and time, which waits (trips.js `between`) */
+.eqt .eqt-veil { position: absolute; inset: 0; z-index: 36; display: grid; place-content: center; text-align: center; padding: 0 6cqw; background: var(--ink); opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+.eqt .eqt-veil.on { opacity: 1; pointer-events: auto; cursor: pointer; }
+.eqt .eqt-veil.now, .eqt.rm .eqt-veil { transition: none; }
+.eqt .eqt-veil .vc { animation: eqt-tfade .45s; }
+.eqt .eqt-veil .k { display: block; font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.eqt .eqt-veil h3 { margin: 1.4cqh 0 1.2cqh; font: italic 900 8cqh/.95 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .08em .08em 0 var(--clot); }
+.eqt .eqt-veil h3 span { color: var(--red); }
+.eqt .eqt-veil p { margin: 0 auto; max-width: 64cqw; font: 500 2.5cqh/1.35 var(--body); font-style: italic; color: #d9c9c3; }
+.eqt .eqt-veil .bar { display: block; width: 18cqw; height: .4cqh; margin: 1.8cqh auto 0; background: var(--crim); }
+@media (max-width: 720px) { .eqt .eqt-veil h3 { font-size: 5.6cqh; } .eqt .eqt-veil p { font-size: 2.1cqh; max-width: 86cqw; } }
+@media (prefers-reduced-motion: reduce) { .eqt .eqt-veil, .eqt .eqt-veil .vc { transition: none; animation: none; } .eqt .tcard .tnext, .eqt .eqt-veil .tnext { animation: none; } }
+html.eqx-still .eqt .eqt-veil, html.eqx-still .eqt .eqt-veil .vc { transition: none; animation: none; }
+html.eqx-still .eqt .tcard .tnext, html.eqx-still .eqt .eqt-veil .tnext, .eqt.rm .tcard .tnext, .eqt.rm .eqt-veil .tnext, .eqt.rm .eqt-veil .vc { animation: none; }
 @keyframes eqt-bar {from { transform: scaleX(0); }}
 @keyframes eqt-slam {0% { transform: scale(1.8) skewX(-12deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; }}
 .eqt .plan { position: absolute; inset: 0; z-index: 28; display: flex; flex-direction: column; padding: 3cqh 3cqw 2.6cqh; overflow-y: auto; background: linear-gradient(100deg, rgba(10, 3, 4, .95), rgba(10, 3, 4, .72)); animation: eqt-tfade .3s; }

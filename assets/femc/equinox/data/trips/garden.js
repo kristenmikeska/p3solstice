@@ -33,7 +33,12 @@
    picnic, tunnel-haechan / -jungwon / -minji / -jihoon / -friends (Hanni or Yunjin); walk sheets for the eight mains (the
    group walk-in at the gate, the planner's walk-ins); Solar's boat sheet (cells 0-2 at the oars, 3-5 the petal catch); props
    (0 the rowboat side-on, 1 top-down: the map's marker, 2 the near oar, 3 the cascade over the petal catch, 4 the florets,
-   5 the camera); ui-card; ui-places (the planner's badges). Each piece has a drawn stand-in, used only if its file is ever missing. */
+   5 the camera); ui-card; ui-places (the planner's badges). Each piece has a drawn stand-in, used only if its file is ever missing.
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click, every part opens on trips.js's
+   fade and place / time card (`at`, below), and the day has three new stretches (all NEW lines, each only if its speaker
+   came; trips.js `beat`): settle (the sheet goes down on the lawn, after the gate), lull (after lunch, before the boat),
+   closing (the lawn emptying, before the last walk). A few planner picks have lines more (`more`), the train home has a
+   few, and lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -47,13 +52,24 @@
         hyein: 'Hyein walks the whole tunnel with her head tipped back and somehow never hits a post. Solar does it backward. Hyein applauds.',
         jungwon: 'Jungwon has the garden map folded to the right panel already. He reads her the tunnel’s length and the year it was planted, and then forgets both, looking up.',
         aigis: 'Aigis stands under the thickest cluster for four minutes. “I am being rained on by something that is not rain,” she reports. She would like to stay.',
-        '': 'Solar walks the tunnel alone, slowly, with her hand up. The lowest flowers brush her fingers the whole way down.', _: '' } },
+        '': 'Solar walks the tunnel alone, slowly, with her hand up. The lowest flowers brush her fingers the whole way down.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'smirk', t: 'Fourteen. You counted fourteen stops. I counted you counting. We’re even.' },
+            { t: 'At the fifteenth arch he stops on purpose, looks straight at her, and waits to be counted.' }],
+          jungwon: [{ who: 'jungwon', m: 'neutral', t: 'They’re a hundred and forty years old. The oldest vine. I’ve remembered that one.' },
+            { t: 'He says it to the flowers, not to her. A floret lands on the map, and he folds the map round it instead of brushing it off.' }],
+          hyein: [{ who: 'hyein', m: 'neutral', t: 'Twenty-four posts a side. I counted. Out loud. The map says nothing about posts.' }] } },
       { n: 'The boat pond', s: 'the dock, the koi, a ticket for later', bg: BG('pond'), walk: { h: 46, y: 10, x: 22, gap: 11 }, ic: 1, who: ['minji', 'jihoon', 'junpei', 'hanni'], lines: {
         minji: 'Minji films the koi from the dock for ten minutes and Solar for one. She says the koi were better. She keeps the one minute.',
         jihoon: 'Jihoon buys a bag of koi food and the koi follow him down the dock like he owes them money. He says this happens to him a lot.',
         junpei: 'Junpei tries to book the swan boat. There is no swan boat. He describes it to the attendant until the attendant hands over a rowboat ticket to make it stop.',
         hanni: 'Hanni names all three rowboats and gets attached to the oldest one. Solar books it for later, because of course she does.',
-        '': 'Solar sits on the end of the dock with her shoes beside her. A koi the size of her arm comes up to look at her, and stays.', _: '' } },
+        '': 'Solar sits on the end of the dock with her shoes beside her. A koi the size of her arm comes up to look at her, and stays.', _: '' },
+        sfx: 'steps-wood', more: { // NEW (Dec 28)
+          minji: [{ who: 'minji', m: 'neutral', t: 'You looked at the water the whole minute. Not at me. That’s why it’s good.' },
+            { t: 'She watches it back once, with the sound off, and puts the camera away before it can turn into a second minute.' }],
+          jihoon: [{ who: 'jihoon', m: 'smirk', t: 'That gold one’s the boss. Look at him. He’s got my hair.' },
+            { t: 'The gold one takes the last of the food out of his fingers. Jihoon bows to it. It’s only partly a joke.' }] } },
       { n: 'The tea house', s: 'the veranda, matcha, a red umbrella', bg: BG('lawn'), walk: { h: 46, y: 12, x: 40, gap: 12 }, ic: 2, who: ['yunjin', 'fuuka', 'yukari'], m: 'happy', lines: {
         yunjin: 'Yunjin orders for both of them in a voice meant for a much bigger room. The matcha is bitter. She sings one line about it and the veranda claps.',
         fuuka: 'Fuuka folds her hands round the cup and goes quiet in the good way. Then she asks, very carefully, whether the onigiri will be enough. There is enough for a siege.',
@@ -65,7 +81,11 @@
         junpei: 'Junpei lies down to guard the picnic spot and is asleep in forty seconds. Solar builds a small wall of shoes round him. Nobody takes the spot.',
         hanni: 'Hanni teaches her a clapping game from elementary school and then loses at her own game, twice, loudly.',
         haechan: 'He lies on the grass with his headphones off and one side held out to her. One song each. His is good. Hers is better, and he says so, which costs him.',
-        '': 'Solar lies on the sheet with her bag under her head and watches the white move against the sky. Nobody needs her for ten whole minutes.', _: '' } },
+        '': 'Solar lies on the sheet with her bag under her head and watches the white move against the sky. Nobody needs her for ten whole minutes.', _: '' },
+        sfx: 'steps-grass', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'neutral', t: 'One more. My pick. …No, I’m not telling you what it’s called. You’ll look it up and know things about me.' },
+            { t: 'It’s slow, and older than either of them. He shuts his eyes for it. She keeps hers open, because somebody should.' }],
+          hanni: [{ who: 'hanni', m: 'happy', t: 'Best of five! Best of SEVEN. I’m getting better. You’re getting worse. I can feel it.' }] } },
       { n: 'The peony beds', s: 'red, and every one has a name plate', bg: BG('lawn'), walk: { h: 46, y: 12, x: 40, gap: 12 }, ic: 4, who: ['minji', 'hyein', 'yukari', 'jihoon'], lines: {
         minji: 'Minji films one red peony for so long that Solar sits down in the frame to see if she’ll notice. She noticed right away. She kept filming.',
         hyein: 'Hyein holds a peony next to the bow at Solar’s collar to check the red. “Match,” she says, like a judge, and moves on to the next bed.',
@@ -76,7 +96,12 @@
         jungwon: 'Jungwon stops at the top of the bridge to check the map, and she leans on the rail next to him. He holds the map upside down for a full minute. Neither of them mentions it.',
         yunjin: 'Yunjin tests the echo under the bridge from on top of the bridge, which is not how echoes work. A rowboat below sings back anyway.',
         aigis: 'Aigis counts the koi from the bridge. Forty-one. She counts again. Forty-one. She is satisfied with this pond.',
-        '': 'Solar crosses to the island and leaves a five-yen coin at the little shrine. She doesn’t ask it for anything. It seems rude to, the first time.', _: '' } }] }] };
+        '': 'Solar crosses to the island and leaves a five-yen coin at the little shrine. She doesn’t ask it for anything. It seems rude to, the first time.', _: '' },
+        sfx: 'steps-wood', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'flustered', t: 'The shrine on the island is for safe crossings. I read that. I read it the right way up.' },
+            { sfx: 'coins', t: 'He leaves a coin for her and a coin for himself, and stands with his hands together a beat longer than the crossing of a pond requires.' }],
+          yunjin: [{ who: 'yunjin', m: 'happy', t: 'Wifey, harmonize. No, lower. No— that’s the note. Don’t move. Stay on that note forever.' }],
+          '': [{ sfx: 'coins', t: 'The coin makes a small sound going in. Behind the shrine the wisteria has climbed the island’s one pine all the way to the top, white on black. It doesn’t look planted. It looks like it arrived.' }] } }] }] };
 
   /* ── 1 · the morning ── */
   function invite(T, done) {
@@ -130,6 +155,68 @@
     if (c('junpei')) L.push({ who: 'junpei', m: 'surprised', t: '…Okay. They’re white. Nobody say anything.' });
     if (c('junpei') && c('hanni')) L.push({ who: 'hanni', m: 'happy', t: 'JUNPEI. THEY’RE WHITE.' }, { t: 'Everybody says something.' });
     T.scene(F, L, () => { const w = F.querySelector('.walkers'); if (w) w.remove(); done(); });
+  }
+
+  /* NEW (Dec 28): the sheet goes down on the lawn */
+  function settle(T, done) {
+    const F = T.F;
+    T.setBg(F, BG('lawn'), 'brightness(.9)');
+    T.say([
+      { k: 'Late morning<small>The lawn</small>', sfx: 'steps-grass', t: 'Inside the gate the gravel gives way to grass, and the grass is already a quilt of other people’s picnic sheets. (Solar scouts for a gap.) There. Under the maple, with a view of the white.' },
+      { who: 'yukari', m: 'happy', t: 'Shoes off before you step on the sheet. I’m serious. I will check socks.' },
+      { who: 'fuuka', m: 'neutral', sfx: 'set-down', t: 'The boxes go in the shade, please. And nobody opens them before one. …I’ll know.' },
+      { who: 'junpei', m: 'happy', need: 'fuuka', t: 'I’m just gonna look at one. With my hands. And my mouth.' },
+      { who: 'aigis', m: 'neutral', t: 'I will hold down the corner of the sheet. I am heavier than a shoe.' },
+      { who: 'hanni', m: 'happy', t: 'It smells like SOAP. The whole garden smells like nice soap! Is that the flowers?' },
+      { who: 'hyein', m: 'neutral', need: 'hanni', t: 'It’s the flowers. Or a lot of very clean people.' },
+      { who: 'jihoon', m: 'smirk', t: 'I’ve never had a day off with a schedule before. It’s a little like school, except I want to be here.' },
+      { who: 'jungwon', m: 'neutral', sfx: 'page', t: 'The garden closes at half past four. The last boat goes out at three. I’ve marked the map. …I’ve marked two maps. One is for you.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'He marked two maps. I brought a hat. We all contribute in our own way.' },
+      { who: 'haechan', m: 'smirk', not: 'jungwon', t: 'I brought a hat and no plan. Somebody tell me where to stand and what to be impressed by.' },
+      { who: 'minji', m: 'neutral', t: 'Don’t pose. Just put the sheet down like you were going to.' },
+      { who: 'yunjin', m: 'happy', t: 'Wifey, sit by me. I’m declaring this corner the stage.' },
+      { sfx: 'cloth', t: '(Solar shakes the sheet out and lets it settle.) White overhead, green underneath, everyone I like within arm’s reach. For one second it’s so ordinary I don’t trust it.' },
+      { t: 'Then somebody’s sock gets inspected, and it’s fine.' }
+    ], () => done());
+  }
+  /* NEW (Dec 28): after lunch, nobody moving */
+  function lull(T, done) {
+    const F = T.F;
+    T.setBg(F, BG('lawn'), 'brightness(.95)');
+    T.say([
+      { k: 'Early afternoon<small>The lawn</small>', t: 'After lunch the whole lawn goes quiet at once, the way a classroom does in fifth period. Somewhere a baby is crying politely. The wisteria moves, and its shadow moves on everyone.' },
+      { who: 'yukari', m: 'neutral', t: 'Ten minutes. Then boats. I’m setting an alarm, and I’m setting it loud.' },
+      { who: 'aigis', m: 'neutral', t: 'I do not nap. I am lying down so that the sheet remains level.' },
+      { who: 'fuuka', m: 'happy', t: 'I’ve never had everything eaten before. I keep opening the lid to look at the nothing.' },
+      { who: 'hanni', m: 'happy', t: 'Cloud game. That one’s a rabbit. That one’s a rabbit too. They’re all rabbits today.' },
+      { who: 'hyein', m: 'neutral', need: 'hanni', t: 'That one’s a hand.' },
+      { need: ['hanni', 'hyein'], t: 'Everyone looks. It is, a little. Long fingers, reaching down toward the tunnel. Then the wind takes it apart and it’s only weather.' },
+      { who: 'jungwon', m: 'neutral', t: 'I’d like to remember this accurately. It’s seventeen past one, and nothing is happening.' },
+      { who: 'jihoon', m: 'smirk', need: 'jungwon', t: 'He’s timestamping the nap. I’ve never felt so looked after.' },
+      { who: 'minji', m: 'neutral', t: 'I’m not filming. The battery’s resting. So am I.' },
+      { who: 'yunjin', m: 'happy', t: 'Somebody hum something. …Fine. I’ll hum something.' },
+      { who: 'haechan', m: 'neutral', t: 'Your braid’s on my arm. No, leave it. It’s keeping the sun off.' },
+      { need: 'haechan', t: '(Solar leaves it.) He doesn’t move that arm again until the alarm. I know, because I check.' },
+      { need: 'yukari', t: 'The alarm, when it goes, is a rooster. Nobody knew Yukari had a rooster.' },
+      { not: 'yukari', t: '(Solar sits up first.) Two o’clock. The boats.' }
+    ], () => done());
+  }
+  /* NEW (Dec 28): a quarter to four, the lawn emptying (the quiet before the last walk out) */
+  function closing(T, done) {
+    const F = T.F;
+    T.setBg(F, BG('lawn'), 'brightness(.75) sepia(.2)');
+    T.say([
+      { k: 'A quarter to four<small>The lawn</small>', sfx: 'cloth', t: 'The sheets come up off the lawn one by one and leave pale squares in the grass where they were. (Solar folds ours in half, and in half again.) It was a whole room a minute ago.' },
+      { who: 'fuuka', m: 'neutral', sfx: 'set-down', t: 'One, two… all the lids. All the chopsticks. I think that’s everything we came with.' },
+      { who: 'junpei', m: 'neutral', t: 'Man. I could live here. Like a garden guy. With a little hut.' },
+      { who: 'yukari', m: 'neutral', need: 'junpei', t: 'You’d last until dinner.' },
+      { who: 'aigis', m: 'neutral', t: 'The number of visitors has fallen by two thirds in twenty minutes. They all leave by the tunnel. I have not seen one of them look up.' },
+      { who: 'hyein', m: 'neutral', t: 'The birds stopped. Did anyone else notice the birds stopped?' },
+      { who: 'hanni', m: 'happy', need: 'hyein', t: 'They’re napping! Birds nap. Don’t make it weird.' },
+      { who: 'jungwon', m: 'neutral', t: 'The loudspeaker says the gate shuts at half past. It said it twice. The second time was a little slower.' },
+      { who: 'haechan', m: 'smirk', t: 'Last one to the gate buys the cider. I’m walking. I’m only saying it out loud so it counts.' },
+      { t: 'The light’s gone the color of weak tea. From here the mouth of the tunnel is the only white thing left, and it looks further away than it did at lunch.' }
+    ], () => done());
   }
 
   /* ── 2 · the day plan ── */
@@ -625,6 +712,14 @@
         ? [{ k: 'The tunnel · 5/4', t: `(Solar hangs back at the mouth of the tunnel while the others drift toward the gate.) Twenty-four posts a side. ${counted} One more walk through. Who with?`, pick }, { stand: null }]
         : [{ k: 'The tunnel · 5/4', t: '(Solar walks the tunnel one more time on her own.) Twenty-four posts a side. I counted them this morning, coming in. The light comes through in coins.' }].concat(out(null));
       L.push({ bg: 'eqx-station-platform-day', filter: 'brightness(.7) sepia(.2)', k: 'Home<small>The local, two stops down</small>', t: c('junpei') && c('aigis') ? '(Solar shakes a last floret out of her collar on the platform.) Junpei is asleep on Aigis again. The boxes are empty. Home before dark. Good day.' : '(Solar shakes a last floret out of her collar on the platform.) The boxes are empty, and my shoes are full of gravel. Home before dark. Good day.' });
+      // NEW (Dec 28): the local home
+      T.beat([
+        { bg: 'eqx-train-car-inside', filter: 'brightness(.8) sepia(.2)', sfx: 'door-close', t: 'The local is full of people holding flowers they weren’t supposed to pick. Nobody’s talking. It’s the good kind of quiet, mostly.' },
+        { who: 'fuuka', m: 'happy', t: 'Thank you for coming. All of you. Next time I’ll make more. I’ll make so many.' },
+        { who: 'hanni', m: 'happy', t: 'Same time next year! Everybody say it. SAY IT.' },
+        { need: 'hanni', t: 'Everybody says it. (Solar says it too.) You shouldn’t promise a year. I know that better than anyone on this train. I say it anyway.' },
+        { stand: null, t: 'There’s one floret left in my collar after all. I find it at the second stop and close my hand on it, and it’s still white.' }
+      ]).forEach(x => L.push(x));
       T.scene(F, L, () => T.card(F, { k: 'Outing complete', t: 'Back to <span>Iwatodai</span>', p: 'Two stops down the line. The evening is still hers.' }, () => done(), 3200));
     }, 1800);
   }
@@ -635,7 +730,18 @@
       note: 'Greenery Day at the white wisteria garden, two stops up the line. Home before evening.' },
     /* The eight mains plus this outing's S.E.E.S. (EQUINOX-PLAN): Yukari (her idea), Fuuka (the picnic), Junpei, Aigis */
     cast: ['yukari', 'junpei', 'fuuka', 'aigis', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
-    days: { '5/4': { early: ['invite', 'train'], after: ['plan', 'picnic', 'boat', 'petals', 'photo', 'tunnel'] } },
-    parts: { invite: Object.assign(invite, { noBegin: true }), train, plan, picnic, boat, petals, photo, tunnel }
+    days: { '5/4': { early: ['invite', 'train', 'settle'], after: ['plan', 'picnic', 'lull', 'boat', 'petals', 'photo', 'closing', 'tunnel'] } },
+    // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click). picnic, photo and tunnel open on
+    // their own title cards, which wait now too
+    at: {
+      train: { k: '5/4 · Greenery Day', t: 'Iwatodai <span>Station</span>', p: 'The ten o’clock local, two stops up the line.' },
+      settle: { k: 'Late morning', t: 'The <span>lawn</span>' },
+      plan: { k: 'Late morning', t: 'Until <span>four</span>', p: 'Tunnel, pond, tea house, lawn.' },
+      lull: { k: 'Early afternoon', t: 'After <span>lunch</span>' },
+      boat: { k: 'Two o’clock', t: 'The boat <span>pond</span>' },
+      petals: { k: 'Three o’clock', t: 'The <span>tunnel</span>' },
+      closing: { k: 'A quarter to four', t: 'The lawn, <span>emptying</span>' }
+    },
+    parts: { invite: Object.assign(invite, { noBegin: true }), train, settle, plan, picnic, lull, boat, petals, photo, closing, tunnel }
   };
 })();

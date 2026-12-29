@@ -41,6 +41,21 @@
    nothing (the demo's drawn stand-in shows); re-running the tool after new art is cut lists it, and the real picture replaces
    the placeholder with no code change. CGs shown go into S.album.cg (like a scene's).
 
+   Pacing (Dec 28 2026; Kat: "the trips are happening wayyyyy too fast"): nothing in a trip moves on by a timer any more.
+   - Title cards (card()) wait for a click, a tap, Enter or Space, with the talk box's ▸ (the old `ms` argument is ignored);
+     a scene line's `auto` is no longer read.
+   - Between parts: a short fade to black, then the data's `at: { <part>: { k, t, p } | T => ({…} | null) }` place / time
+     card, which waits too (see play()). A slot may list several parts (`days: { 'M/D': { late: ['a', 'b'] } }`); a part
+     placed before one that is already done is never gone back for (due()).
+   - Beats (ctx): T.beat(lines) filters scene lines by who came (`who`, `need`, `any`, `not`, `dating`, `single`, `eer`,
+     `if`) and sets the portraits; T.say(lines, done) = scene(beat(lines)); T.duo(lines) keeps the other person's portrait
+     up through narration; T.love(prefer, pool) is the one partner for a moment only one person can have.
+   - Planner places may carry `more: { <who>: [lines], '': [...], _: [...] }` (played after the pick's own line, through
+     beat) and `sfx`; a place's `walk` may carry `ph: {…}` (phone-only overrides).
+   - Sound: a scene line's `sfx: '<name>' | [names]` plays through scenesfx.js (FemcEqxSfx.play: same sounds, same settings
+     as the story's scenes; names in data/sfx.js); only when the line is shown live, never on a skip, and it stops when the
+     line is left. tools/equinox-check-scenes.py checks every name.
+
    Debug: window.__eqxTrips
      .state()                     S.eqxTrips and today's trip
      .force('eerie' | 'plain' | null)  the rare roll for the next trip that starts (memory only)
@@ -163,8 +178,11 @@
     return out.sort((a, b) => a.k - b.k);
   }
   function due(T, d, slot) {
-    const s = st(T.id), now = at(d, slot);
-    return schedule(T).filter(x => x.k <= now && !s.done[x.p]).map(x => x.p);
+    const s = st(T.id), now = at(d, slot), sch = schedule(T);
+    // (Dec 28) a part that sits before one already played is never gone back for (parts added to a trip a save is halfway
+    // through would otherwise turn up late and out of order); a story event that took a whole slot still pushes its parts on
+    let last = -1; sch.forEach((x, i) => { if (s.done[x.p]) last = i; });
+    return sch.filter((x, i) => i > last && x.k <= now && !s.done[x.p]).map(x => x.p);
   }
 
   /* ── The hook into ui.js's trip day ── */
@@ -236,7 +254,7 @@
     function el(tag, cls, html, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
     function dyn(P, cls, html) { return el('div', `dyn ${cls || ''}`, html, P || F); }
     function onKey(fn, up) { const h = { fn, gen }; (up ? cur.ups : cur.keys).push(h); return () => { const L = up ? cur.ups : cur.keys, i = L.indexOf(h); if (i >= 0) L.splice(i, 1); }; }
-    function clear() { gen++; TM.forEach(clearTimeout); TM = []; F.querySelectorAll('.dyn').forEach(n => n.remove()); F.classList.remove('shake', 'eer', 'dimmed', 'redart'); if (cur) { cur.keys = []; cur.ups = []; cur.skip = null; } paintSkip(); }
+    function clear() { gen++; TM.forEach(clearTimeout); TM = []; hush(); F.querySelectorAll('.dyn').forEach(n => n.remove()); F.classList.remove('shake', 'eer', 'dimmed', 'redart'); if (cur) { cur.keys = []; cur.ups = []; cur.skip = null; } paintSkip(); }
     function setBg(P, name, filter) {
       P = P || F;
       const old = P.querySelectorAll('.bgl');
@@ -251,6 +269,56 @@
     }
     function toast(P, t, dim) { const n = dyn(P || F, `ttoast${dim ? ' dim' : ''}`, t); setTimeout(() => n.remove(), 1900); }
     const name = id => NAMES[id] || (g.name ? g.name(linkOf(id)) : id) || id;
+
+    // ── line sounds (Dec 28; Kat: "more sound effects during scenes like footsteps, running, some motion") ──
+    // a scene line's `sfx: '<name>'` (or a list, played one after another) goes to equinox/scenesfx.js's player
+    // (window.FemcEqxSfx: the same sounds, levels and sound settings as the game's scenes). Like there, a sound waits 140 ms
+    // and is dropped when another line comes first (clicking through fast stays quiet), a new line stops a sequence still
+    // playing, and so does a part ending or the trip closing. A debug play (`__eqxTrips.play`) sounds too.
+    let sfxT = null;
+    function hush(waitingOnly) { if (sfxT) { clearTimeout(sfxT); sfxT = null; } const X = W.FemcEqxSfx; if (!waitingOnly && X && X.stop) X.stop(); }
+    function sfx(names) {
+      hush();
+      const X = W.FemcEqxSfx; if (!X || !names) return;
+      const k = gen;
+      sfxT = setTimeout(() => { sfxT = null; if (k === gen && cur && cur.F === F) X.play(names, () => k === gen && !!cur && cur.F === F); }, 140);
+    }
+
+    // ── a beat (Dec 28): scene lines filtered by who came, so a data file can write a whole moment once ──
+    // each entry is a scene line (or a function, kept). Dropped when: its speaker (`who`, not Solar) didn't come; `need`
+    // (an id or a list: all of them) or `any` (a list: at least one) fails; `not` (an id or a list) came; `dating` (an id)
+    // isn't her partner, or `single: id` is; `eer` (true / false) doesn't match the rare roll; `if` is false / returns false.
+    // A speaker's line brings their portrait up (stand) unless it sets `stand` itself; a narration line clears it unless it
+    // has `keep: true`; Solar's own lines leave whoever she's talking to where they are.
+    function beat(list) {
+      const arr = v => [].concat(v == null ? [] : v), out = [];
+      (list || []).forEach(x => {
+        if (typeof x === 'function') { out.push(x); return; }
+        if (!x) return;
+        if (x.who && x.who !== 'solar' && !came(x.who)) return;
+        if (x.need != null && !arr(x.need).every(came)) return;
+        if (x.any != null && !arr(x.any).some(came)) return;
+        if (x.not != null && arr(x.not).some(came)) return;
+        if (x.dating != null && !dating(x.dating)) return;
+        if (x.single != null && dating(x.single)) return;
+        if (x.eer != null && !!x.eer !== !!s.eer) return;
+        if ('if' in x && !(typeof x.if === 'function' ? x.if() : x.if)) return;
+        const L = Object.assign({}, x);
+        ['need', 'any', 'not', 'dating', 'single', 'eer', 'if', 'keep'].forEach(k2 => delete L[k2]);
+        if (!('stand' in x) && (x.t != null || x.pick)) {
+          if (x.who && x.who !== 'solar') L.stand = { id: x.who, m: x.m || 'neutral' };
+          else if (!x.who && !x.keep) L.stand = null;
+        }
+        out.push(L);
+      });
+      return out;
+    }
+    function say(lines, done, P) { scene(P || F, beat(lines), done); }
+    // a moment between two people: the narration lines keep the other one's portrait up (keep: true unless the line says)
+    // the one she's with, for a moment only one person can have (Solar may be with several): the first of `prefer` (ids, e.g.
+    // the trip's own romance picks) who came and is her partner, else the first of the pool in its order, else null
+    function love(prefer, pool) { const ok = id => !!id && came(id) && dating(id); return [].concat(prefer || []).find(ok) || (pool || ['haechan', 'jungwon', 'minji', 'jihoon', 'akihiko', 'shinjiro']).find(ok) || null; }
+    function duo(list) { return (list || []).map(x => (x && typeof x === 'object' && !x.who && !('keep' in x) && !('stand' in x) ? Object.assign({ keep: true }, x) : x)); }
 
     // ── the talk-box scene player (trip.js scene) ──
     function scene(P, lines, done) {
@@ -288,6 +356,7 @@
         L0 = L;
         if (L.bg) setBg(P, L.bg, L.filter);
         if (L.fx) fx(P, L.fx);
+        if (L.sfx && (L.t != null || L.pick)) sfx(L.sfx); else if (L.t != null || L.pick) hush(true);
         if ('k' in L) { if (tag) tag.remove(); tag = L.k ? dyn(P, 'tslot', L.k) : null; }
         if ('stand' in L) {
           if (stand) stand.remove(); stand = null;
@@ -297,7 +366,7 @@
         box.className = `dyn tbox${L.who ? '' : ' nar'}${L.who === 'solar' ? ' me' : ''}${L.red ? ' red' : ''}`;
         if (L.who) { img.src = face(L.who, L.m); nm.textContent = L.name || name(L.who); } else nm.textContent = '';
         type(L.t || '');
-        if (L.auto) later(L.auto, () => { if (L0 === L) next(); });
+        // (Dec 28, Kat: the trips ran by themselves) a line never moves on by itself: `auto` is no longer read
       }
       function onClick(e) { if (k !== gen) { off(); return; } if (e.target.closest('button')) return; next(); }
       function onK(e) {
@@ -314,15 +383,17 @@
     }
 
     // ── a title card (trip.js card) ──
+    // (Dec 28, Kat: "the trips are happening wayyyyy too fast") a card stays until the player clicks, taps or presses Enter /
+    // Space, with the talk box's ▸; `ms` (the old timer) is no longer read. A press in its first 350 ms is ignored, so the
+    // click or held key that ended the line before it can't take the card with it.
     function card(P, o, done, ms) {
-      P = P || F; const k = gen;
-      const c = dyn(P, 'tcard', `<span class="k">${o.k || ''}</span><h3>${o.t}</h3>${o.p ? `<p>${o.p}</p>` : ''}<i class="bar"></i>`);
+      P = P || F; const k = gen, t0 = performance.now();
+      const c = dyn(P, 'tcard', `<span class="k">${o.k || ''}</span><h3>${o.t}</h3>${o.p ? `<p>${o.p}</p>` : ''}<i class="bar"></i><i class="tnext" aria-hidden="true">▸</i>`);
       if (o.art) { c.classList.add('art'); c.style.backgroundImage = `url(${o.art})`; }
       let went = false;
-      function go() { if (went || k !== gen) return; went = true; c.remove(); offK(); if (done) setTimeout(() => { if (k === gen) done(); }, 0); }
+      function go() { if (went || k !== gen || performance.now() - t0 < 350) return; went = true; c.remove(); offK(); if (done) setTimeout(() => { if (k === gen) done(); }, 0); }
       c.addEventListener('click', go);
-      const offK = onKey(e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      later(ms || 2200, go);
+      const offK = onKey(e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) go(); } });
     }
 
     // ── the day planner (trip.js planner): cfg { title, sub, slots: [{ k, q, places: [{ n, s, bg, icon, who, lines, m, cg }] }], alone, each } ──
@@ -377,8 +448,12 @@
         plan.forEach((d, j) => {
           const sl = cfg.slots[j], p = d.place, line = (p.lines && (p.lines[d.who] || p.lines._)) || '';
           if (cfg.each) L.push(() => cfg.each(d, j));
-          if (d.who) L.push({ bg: p.bg, k: `${sl.k}<small>${p.n}</small>`, stand: { id: d.who, m: p.m || 'happy' }, who: d.who, m: p.m || 'happy', t: line });
-          else L.push({ bg: p.bg, k: `${sl.k}<small>${p.n}</small>`, stand: null, t: (p.lines && p.lines['']) || 'Solar takes it in on her own, slowly, and nobody hurries her.' });
+          if (d.who) L.push({ bg: p.bg, k: `${sl.k}<small>${p.n}</small>`, stand: { id: d.who, m: p.m || 'happy' }, who: d.who, m: p.m || 'happy', t: line, sfx: p.sfx });
+          else L.push({ bg: p.bg, k: `${sl.k}<small>${p.n}</small>`, stand: null, t: (p.lines && p.lines['']) || 'Solar takes it in on her own, slowly, and nobody hurries her.', sfx: p.sfx });
+          // (Dec 28) a place's `more`: a few lines after the pick's own, so the hour there is a small scene. more[who] (or
+          // more[''] on her own, more._ for anyone without their own) is a list of beat lines (see beat()); a string is narration
+          const mo = p.more && (p.more[d.who || ''] || (d.who ? p.more._ : null));
+          if (mo) beat(duo([].concat(mo).map(x => (typeof x === 'string' ? { t: x } : x)))).forEach(x => L.push(x));
         });
         const out = plan.map((d, j) => ({ slot: cfg.slots[j].k, place: d.place.n, who: d.who }));
         out.forEach(o => { s.plan.push(o); if (o.who) bond(o.who, 1); });
@@ -470,6 +545,7 @@
     // a walk-in's figure height and ground line (cqh up from the bottom) for a place's `walk`, scaled down on phones
     function walkDims(P) {
       P = P && typeof P === 'object' ? P : {}; const ph = PHONE.matches;
+      if (ph && P.ph) P = Object.assign({}, P, P.ph); // (Dec 28) a place's own phone values (walk.ph: the same keys)
       // (a phone shows only the middle of the picture, and a cqh is far wider there: the height is capped, the ground kept)
       return { h: P.h ? (ph ? Math.min(36, P.h * .75) : P.h) : (ph ? 24 : 34), y: P.y != null ? (ph ? P.y * .9 : P.y) : (ph ? 22 : 24) };
     }
@@ -484,7 +560,7 @@
       const P0 = o !== undefined ? o : (d && d.place ? d.place.walk : undefined);
       if (P0 === false || !sheet('solar', 'walk')) return;
       const ids = ['solar']; if (d && d.who && sheet(d.who, 'walk')) ids.push(d.who);
-      const P = P0 && typeof P0 === 'object' ? P0 : {}, ph = PHONE.matches, D = walkDims(P), R = P.from === 'right', S0 = R ? 112 : -12;
+      const ph = PHONE.matches, P1 = P0 && typeof P0 === 'object' ? P0 : {}, P = ph && P1.ph ? Object.assign({}, P1, P1.ph) : P1, D = walkDims(P), R = P.from === 'right', S0 = R ? 112 : -12;
       const Wk = dyn(F, 'walkers'), TT = 2.6, GY = `calc(100% - ${D.y}cqh)`; let t = 0, rested = false;
       const ws = ids.map((id, j) => { const a = actor(Wk, id, 'walk', S0, GY, { i: 2, h: D.h, left: R }); a.to = (P.x != null ? (ph ? Math.max(30, Math.min(56, P.x)) : P.x) : (ph ? 34 : 26)) + (R ? 1 : -1) * j * (P.gap != null ? (ph ? Math.max(16, P.gap) : P.gap) : (ph ? 16 : 9)); return a; });
       const put = q => ws.forEach(a => { a.el.style.left = `${S0 + (a.to - S0) * q}%`; });
@@ -509,7 +585,7 @@
     function flag(id) { g.effect({ flag: { [id]: true } }); }
 
     return { F, T, st: s, RM, PHONE, NAMES, name, face, bg, later, loop, alive, now, el, dyn, clear, onKey,
-      setBg, fx, toast, scene, card, planner, sheet, frame, prop, propSrc, uiSrc, scrollSrc, layerSrc, icon, H, pos, actor, cellEl, propEl, burst, placeSprite,
+      setBg, fx, toast, scene, card, planner, beat, say, duo, love, sfx, hush, sheet, frame, prop, propSrc, uiSrc, scrollSrc, layerSrc, icon, H, pos, actor, cellEl, propEl, burst, placeSprite,
       cg, cgLine, walkIn, walkDims, persp, bond, came, only, dating, skippable, music, flag, FIG, md: g.mdOf(g.S.day), save: () => g.save(),
       get eer() { return !!s.eer; }, get who() { return (s.who || []).slice(); } };
   }
@@ -534,7 +610,8 @@
       const F = document.createElement('div');
       F.className = `eqt t-${T.id}`; F.tabIndex = 0; F.dataset.padnav = '';
       F.setAttribute('role', 'application'); F.setAttribute('aria-label', T.title || 'A trip');
-      F.innerHTML = '<i class="redwash"></i><i class="vig"></i><i class="grain"></i><button type="button" class="eqt-skip" hidden>Skip ▸</button>';
+      F.innerHTML = '<i class="redwash"></i><i class="vig"></i><i class="grain"></i><div class="eqt-veil"></div><button type="button" class="eqt-skip" hidden>Skip ▸</button>';
+      F.classList.toggle('rm', RM.matches);
       document.body.appendChild(F);
       cur = { F, keys: [], ups: [], skip: null, asking: false };
       const ctx = makeCtx(F, T, s);
@@ -552,19 +629,42 @@
         cur = null; G().save();
         res(out || { won: true, grade: 'B' });
       };
+      /* (Dec 28, Kat: "the trips are happening wayyyyy too fast … i dont even have time to process whats happening")
+         Between parts the screen fades to black and shows where and when the next one is (the data's `at: { <part>: { k:
+         'Day 1 · Evening', t: 'The campsite', p: 'an optional line' } }`, or a function (ctx) returning one, or nothing),
+         and waits there for a click, a tap, Enter or Space, with the talk box's ▸. The part then starts under the black and
+         the black lifts. A part with no `at` entry gets the fade alone when it follows another part (a slot's first part
+         with none starts as before: those open on their own title card, which waits too). Reduced motion: no fade, the
+         card just appears and still waits. */
+      const V = F.querySelector('.eqt-veil');
+      const between = (p, first, run) => {
+        let a = (T.at || {})[p]; if (typeof a === 'function') a = a(ctx);
+        if (!a && first) { ctx.clear(); return run(); }
+        V.innerHTML = ''; V.classList.toggle('now', first); V.classList.add('on');
+        const lift = () => { V.classList.remove('on', 'now'); V.innerHTML = ''; };
+        setTimeout(() => {
+          if (!cur || cur.F !== F) return;
+          ctx.clear();
+          if (!a) { run(); return lift(); }
+          const t0 = performance.now(); let went = false;
+          V.innerHTML = `<div class="vc"><span class="k">${a.k || ''}</span><h3>${a.t || ''}</h3>${a.p ? `<p>${a.p}</p>` : ''}<i class="bar"></i><i class="tnext" aria-hidden="true">▸</i></div>`;
+          const go = () => { if (went || !cur || cur.F !== F || performance.now() - t0 < 350) return; went = true; V.removeEventListener('click', go); offK(); run(); lift(); };
+          const offK = ctx.onKey(e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) go(); } });
+          V.addEventListener('click', go);
+        }, first || RM.matches ? 0 : 430);
+      };
       const step = () => {
         if (i >= parts.length || s.declined) return close();
-        const p = parts[i++];
-        ctx.clear();
+        const p = parts[i++], first = i === 1;
         if (!T.parts[p].noBegin && !s.declined) begin(T, s);
         let went = false;
-        T.parts[p](ctx, r => {
+        between(p, first, () => T.parts[p](ctx, r => {
           if (went) return; went = true;
           if (!o.test) s.done[p] = true;
           if (r && typeof r === 'object') { s.res = Object.assign(s.res || {}, { [p]: r }); out = { won: r.won !== false, grade: r.grade || 'B' }; }
           G().save();
           step();
-        });
+        }));
       };
       step();
     });

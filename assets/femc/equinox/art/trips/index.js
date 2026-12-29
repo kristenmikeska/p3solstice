@@ -2774,6 +2774,7 @@ window.EQX_TRIPS = {
    "roof",
    "stalls",
    "steps",
+   "steps-v2",
    "temple",
    "writing"
   ],

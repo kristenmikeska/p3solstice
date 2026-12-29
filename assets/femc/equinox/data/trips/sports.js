@@ -43,7 +43,13 @@
    Art batch 240 (Dec 13; EQUINOX-ART-TODO 73G, Kat's trip group): run / relay / events sheets for Yukari, Junpei, Fuuka and
      Aigis, used by themselves: the sign-up montage (act(): Junpei's three-legged race, Yukari's and Aigis's bread race,
      Fuuka's cheer squad) and the relay (RUNNERS). Akihiko, Mitsuru, Ken and Koromaru only watch (no sheets).
-   New lines (not in the demo) are marked NEW. */
+   New lines (not in the demo) are marked NEW.
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click and every part opens on
+   trips.js's fade and place / time card (`at`). New stretches (all NEW, each line only if its speaker came; trips.js `beat`):
+     10/11  early    morning + lunch (the blanket: the graduates' cooler, the other classes visiting)
+            after    relay + breather (the tent: water, the board) + borrow
+            evening  tug (4 p.m., the whole class on one rope: one pick, no ♪, no score) + closing
+   A special event: nothing here goes past holding hands or a lean. A few sign-up picks have lines more (`more`). Lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -79,11 +85,17 @@
         haechan: 'They fall at the first step, then get it, then fly, his arm around her waist, and cross second, laughing so hard they fall again.',
         hanni: 'They count out loud the whole way, “one, two, one, two,” and Hanni starts singing it, and they win.',
         minji: 'Minji sets the pace and doesn’t say a word, and they don’t miss a step.',
-        junpei: 'Junpei insists on the outside leg. They lose. He blames the leg.', _: '' } },
+        junpei: 'Junpei insists on the outside leg. They lose. He blames the leg.', _: '' },
+        sfx: 'run-grass', more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'smirk', t: 'Second place, tied to me. You’d have been first on your own. I’m choosing not to think about it.' },
+            { dating: 'haechan', t: 'He takes his time over the knot at their ankles afterward. It’s a difficult knot. He tied it.' }],
+          minji: [{ who: 'minji', m: 'happy', t: 'Told you. Don’t think about the leg. Think about me.' }] } },
       { n: 'Bread-eating race', s: 'hands behind your back', bg: BG('bread'), ic: 1, pose: 'bread', who: ['hyein', 'yukari', 'aigis'], m: 'happy', lines: {
         hyein: 'Hyein gets the bread first try and runs with it in her teeth like a dog with a prize.',
         yukari: 'Yukari gets jam on her nose and refuses to accept the photo exists.',
-        aigis: 'Aigis jumps exactly the right height every time. The crowd goes silent, then loses its mind.', _: '' } },
+        aigis: 'Aigis jumps exactly the right height every time. The crowd goes silent, then loses its mind.', _: '' },
+        sfx: 'run-grass', more: { // NEW (Dec 28)
+          hyein: [{ who: 'hyein', m: 'happy', t: 'It’s red bean. I’d have run twice as fast if I’d known it was red bean.' }] } },
       { n: 'Cheer squad', s: 'pom-poms and a chant', bg: BG('stands'), ic: 2, pose: 'cheer', cg: 'cheer', who: ['yunjin', 'fuuka', 'hanni'], m: 'happy', lines: {
         yunjin: 'Yunjin choreographs 3-F’s cheer in a lunch break. It is too good. Other classes start copying it.',
         fuuka: 'Fuuka is the loudest person on the squad. Nobody knew. Fuuka didn’t know.',
@@ -92,11 +104,20 @@
       { n: 'Obstacle course', s: 'net, tires, balance beam', bg: BG('obstacle'), ic: 3, pose: 'run', who: ['akihiko', 'jungwon', 'ken'], lines: { // Dec 13 2026 (Kat's answers) (American spelling)
         akihiko: 'Akihiko came back as a graduate just to coach it. He runs beside her shouting splits.',
         jungwon: 'Jungwon is in 3-C, the enemy. He races her through the net and they come out tangled and both disqualified.',
-        ken: 'Ken came to watch and ends up holding the tires steady for everyone, very proud.', _: '' } }, // Dec 13 2026 (Kat's answers) (American spelling)
+        ken: 'Ken came to watch and ends up holding the tires steady for everyone, very proud.', _: '' },
+        sfx: 'run-grass', more: { // NEW (Dec 28)
+          jungwon: [{ who: 'jungwon', m: 'flustered', t: 'That net is a safety hazard. I’ll be raising it at council. …Your elbow is in my collar.' },
+            { dating: 'jungwon', t: 'Nobody hurries to untangle them. He holds the net up off her hair with one hand the whole time, very carefully, looking anywhere else.' }],
+          akihiko: [{ who: 'akihiko', m: 'competitive', t: 'Eleven seconds on the beam. You can do nine. I’ve seen you do harder things in worse shoes.' }] } }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: 'The class tent', s: 'shade, snacks, the scoreboard', bg: BG('tent'), ic: 4, who: ['haechan', 'jihoon', 'fuuka'], m: 'neutral', lines: {
         haechan: 'He’s “saving energy for the relay.” He’s asleep on the bench with his head in her lap.',
         jihoon: 'Jihoon wanders over from 3-D’s tent to “check on the enemy” and stays an hour.',
-        fuuka: 'Fuuka keeps the scores in a notebook and is better at it than the official board.', _: '' } }] }] };
+        fuuka: 'Fuuka keeps the scores in a notebook and is better at it than the official board.', _: '' },
+        sfx: 'set-down', more: { // NEW (Dec 28)
+          haechan: [{ t: 'She doesn’t move for forty minutes. Her leg goes to sleep. The whole of 3-F walks past, one at a time, to look.' },
+            { dating: 'haechan', t: 'When he wakes he doesn’t sit up. He looks at her upside down for a while and says, “Good view from here,” and shuts his eyes again.' }],
+          jihoon: [{ who: 'jihoon', m: 'smirk', t: 'Our tent’s got nothing. No snacks. No shade. Morale’s gone. I’ve defected. Is that juice?' },
+            { dating: 'jihoon', t: 'He sits close enough on the bench that their arms touch from shoulder to wrist, and reads the enemy scoreboard like a man with no stake in anything.' }] } }] }] };
 
   function morning(T, done) {
     const F = T.F;
@@ -114,10 +135,78 @@
           slots: PLAN.slots.map(sl => Object.assign({}, sl, { places: sl.places.map(p => Object.assign({}, p, { who: p.who.filter(T.came), icon: T.icon(p.ic) })) })) };
         T.planner(F, cfg, () => {
           const o = F.querySelector('.sfp'); if (o) o.remove(); T.cg(null);
-          T.scene(F, [{ bg: BG('ground'), k: '12:30 p.m.<small>Lunch on the grass</small>', t: 'The scoreboard says 3-F is third. Somebody from 3-B has already started chanting. The relay is at two.' /* NEW */ }], () => done());
+          T.scene(F, [{ bg: BG('ground'), k: '12:20 p.m.<small>The scoreboard</small>', t: 'The scoreboard says 3-F is third. Somebody from 3-B has already started chanting. The relay is at two.' /* NEW */ }], () => done());
         });
       });
     }, 2800);
+  }
+
+  /* ══ NEW (Dec 28) · the stretches between ══ */
+  const NEAR = { // on the blanket, the one she's with (trips.js `love`): a lean at most
+    haechan: 'Haechan lies back on the grass with his cap over his face and his head an inch from her knee. Then it isn’t an inch.',
+    jungwon: 'Jungwon stays longer than a visit. He sits very upright on the edge of 3-F’s blanket, and his little finger rests against hers on the grass as if by clerical error.',
+    minji: 'Minji sits behind her and retwists her headband without asking, and leaves her chin on Solar’s shoulder when it’s done.',
+    jihoon: 'Jihoon eats 3-F’s food with 3-D’s headband on, leaning back on his hands so that one of them is behind her, not quite touching.',
+    akihiko: 'Akihiko hands her the first rice ball before anyone else gets one, and then looks at the track very hard.' };
+  function lunch(T, done) {
+    const lv = T.love();
+    setBg(T, BG('tent'), 'brightness(.95)');
+    T.say([
+      { k: '12:30 p.m.<small>Lunch on the grass</small>', sfx: 'cloth', t: 'Lunch is blankets on the grass behind the tents, shoes off, lunch boxes open. The dust from the track hangs gold in the air and gets into everything.' },
+      { who: 'akihiko', m: 'happy', t: 'We brought a cooler. Rice balls, barley tea, and protein bars. Nobody’s touched the protein bars. Why has nobody touched the protein bars?' },
+      { who: 'mitsuru', m: 'neutral', t: 'I had not attended one of these as a spectator. It is a great deal more restful. I recommend graduating.' },
+      { who: 'ken', m: 'neutral', t: 'I timed the morning heats. 3-F loses about half a second on every handoff. I wrote it down, if that’s useful.' },
+      { who: 'junpei', m: 'surprised', need: 'ken', t: 'Half a second?! That’s— okay. That’s fair. That’s me. I’m the half a second.' },
+      { who: 'koromaru', m: 'happy', t: '(Koromaru goes from blanket to blanket and is given one bite at every single one. He’s kept careful track of which he hasn’t visited.)' },
+      { who: 'yukari', m: 'neutral', t: 'If we lose to 3-B I’ll never hear the end of it. Their cheer has choreography. It has a key change.' },
+      { who: 'yunjin', m: 'happy', t: 'It has two. I wrote it. I know this is enemy ground, I’m only here for the rice balls.' },
+      { who: 'jungwon', m: 'neutral', t: 'As council president, I’m neutral. As a member of 3-C, I’d like it known that we’re second.' },
+      { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'He crossed a whole field to tell you that. That’s not neutral, council. That’s a visit.' },
+      { who: 'jihoon', m: 'smirk', t: '3-D is last. We’ve made our peace. We’re treating it as a picnic that keeps getting interrupted.' },
+      { who: 'hanni', m: 'happy', t: 'Everybody drink water! I’m the water captain! I made it up, but it’s real now!' },
+      { who: 'hyein', m: 'neutral', t: 'My mom packed me enough for four people. …It was for four people. She said to share. I’ve thought about it, and no.' },
+      { who: 'fuuka', m: 'happy', t: 'If we win the relay and get two slips in the borrowing race, we pass 3-C. I’ve done it three ways. It works all three.' },
+      { who: 'aigis', m: 'neutral', t: 'I have been asked not to run at full speed. I will run at a speed that is polite.' },
+      { who: 'minji', m: 'neutral', t: 'You’re anchor. Don’t look back for me. Hold your hand out and trust it. I’ll put it there.' },
+      lv && NEAR[lv] ? { stand: null, t: NEAR[lv] } : null,
+      { stand: null, t: 'The PA whines, coughs, and calls the class relay teams to the start. All over the field, people in headbands stand up and brush off the grass.' }
+    ], () => done());
+  }
+  function breather(T, done) {
+    const first = (T.st.picks.relay || 2) === 1;
+    setBg(T, BG('tent'), 'brightness(.9)');
+    T.say([
+      { k: '2:40 p.m.<small>The class tent</small>', sfx: 'set-down', t: first ? 'The tent is bedlam for ten minutes and then, all at once, everyone has to sit down. Somebody hands Solar a water bottle. She drinks it without stopping.' : 'Back in the tent everyone is very loud about how close it was. Somebody hands Solar a water bottle. She drinks it without stopping.' },
+      { who: 'junpei', m: 'happy', t: first ? 'ANCHOR! That’s our anchor! I taught her everything she knows! I taught her nothing! It doesn’t matter!' : 'We were robbed. I don’t know by who. By physics. We were robbed by physics.' },
+      { who: 'yukari', m: 'happy', t: 'Okay, borrowing race next. You’re up for us. They put slips in a box, you draw one, you grab whoever it says, you run.' },
+      { who: 'hanni', m: 'happy', t: 'Nobody knows what’s on them! Last year somebody drew “a teacher’s spare glasses”!' },
+      { who: 'fuuka', m: 'neutral', t: 'The third-years’ slips are written by the second-years. So they’ll be… personal. I’m sorry in advance.' },
+      { who: 'haechan', m: 'smirk', t: 'If you draw “someone good-looking,” I’m third row, on the left. I’ll stand up, so you’re not wandering around.' },
+      { who: 'jihoon', m: 'smirk', need: 'haechan', t: 'She’d have to run past me to get to you.' },
+      { who: 'haechan', m: 'smirk', need: 'jihoon', t: 'Past you. Yes. You’ve understood it perfectly.' },
+      { who: 'mitsuru', m: 'neutral', t: 'In my year the slips were approved by the council in advance. I am told standards have relaxed.' },
+      { who: 'jungwon', m: 'flustered', need: 'mitsuru', t: 'I delegated that. I see now that I shouldn’t have delegated that.' },
+      { stand: null, sfx: 'steps-grass', t: '(Solar reties her laces twice.) Out by the stands a second-year is shaking a cardboard box, and grinning in a way I don’t care for.' }
+    ], () => done());
+  }
+  function tug(T, done) {
+    const fallL = [{ sfx: 'fall', t: 'For one long second nobody moves at all, forty people leaning, the rope humming like a wire. Then 3-B’s front man sneezes, and it all goes at once.' },
+      { t: 'Both classes end up in one heap on the grass, laughing too hard to get off each other. The teachers call it a draw, mostly so everyone will stand up.' }];
+    setBg(T, BG('ground'), 'brightness(.9)');
+    T.say([
+      { k: '4 p.m.<small>The last event</small>', sfx: 'steps-grass', t: 'The last event of the day is the tug-of-war, a whole class on each end of a rope as thick as a wrist. 3-F draws 3-B. The sun is low enough now that everyone throws a shadow three times their size.' },
+      { who: 'junpei', m: 'happy', t: 'Dig in! Heels! It’s all heels! I read that somewhere! Probably!' },
+      { who: 'aigis', m: 'neutral', t: 'I have been asked to hold the rope “normally.” Please tell me if I stop doing so.' },
+      { who: 'yunjin', m: 'happy', stand: null, t: '(From the other end.) No hard feelings, wifey! I’m going to pull you into the next ward!' },
+      { who: 'akihiko', m: 'competitive', stand: null, t: '(From the stands.) LOW! Get LOW! Lean back and let your weight do it!' },
+      { stand: null, t: 'Where does Solar take the rope?', pick: [
+        { t: '(Up front, facing them.)', go: [{ t: 'She takes the front, close enough to see every face on 3-B’s end. The whistle goes.' }].concat(fallL) },
+        { t: '(At the back, the anchor.)', go: [{ t: 'She wraps the tail of the rope once around her waist, the way the anchor’s supposed to. The whistle goes.' }].concat(fallL) }] },
+      { who: 'hanni', m: 'happy', t: 'I’ve got grass in my teeth! Best day of my LIFE!' },
+      { who: 'haechan', m: 'smirk', t: 'You’ve got rope burn. Let me see. …Yeah, you’ll live. Hold my hand anyway. Medical reasons.' },
+      { need: 'haechan', dating: 'haechan', keep: true, t: 'She does. He blows across her palm, once, absurdly, and doesn’t give the hand back.' },
+      { stand: null, t: 'Then the PA calls every class back to its tent for the scores, and the whole field goes quiet enough to hear the bunting.' }
+    ], () => done());
   }
 
   /* ══ after · the class relay (the demo's, over Kat's track) ══ */
@@ -409,7 +498,13 @@
     id: 'sports', title: 'Sports festival', place: 'Gekkoukan High · the sports ground', music: 'trip', bg: BG('ground'),
     cal: { from: '10/11', to: '10/11', place: 'Sports festival', slots: ['early', 'after', 'evening', 'late'], note: 'Gekkoukan’s sports festival on Sports Day: class against class.' /* NEW */ },
     cast: CAST,
-    days: { '10/11': { early: 'morning', after: ['relay', 'borrow'], evening: 'closing' } },
-    parts: { morning, relay, borrow, closing }
+    days: { '10/11': { early: ['morning', 'lunch'], after: ['relay', 'breather', 'borrow'], evening: ['tug', 'closing'] } },
+    at: { // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click); relay and borrow open on their own cards
+      lunch: { k: '12:30 p.m.', t: 'Lunch on the <span>grass</span>' },
+      breather: { k: '2:40 p.m.', t: 'The class <span>tent</span>' },
+      tug: { k: '4 p.m.', t: 'The last <span>event</span>' },
+      closing: { k: '4:30 p.m.', t: 'The <span>scores</span>' }
+    },
+    parts: { morning, lunch, relay, breather, borrow, tug, closing }
   };
 })();

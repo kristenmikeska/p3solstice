@@ -61,7 +61,17 @@
    rocks, the paper prints.
    Not used (on purpose): writing, river-lanterns, river-red (Obon pictures); the lantern sheets' lantern cells 3-6; the
    goldfish bag (the 8/14 festival's); fireworks over the bridge scene (it's the walk home, the smoke drifting).
-   New lines (not in the demo) are marked NEW. */
+   New lines (not in the demo) are marked NEW.
+   Dec 28 2026 (Kat: "the trips are happening wayyyyy too fast"): every card waits for a click and every part opens on
+   trips.js's fade and place / time card (`at`). New stretches (all NEW, each line only if its speaker came; trips.js `beat`;
+   the special-event rule still holds: nothing past holding hands or a lean):
+     8/16  early  invite + ready (the lounge, everyone into yukata)
+           after  stalls (each pick has a line or two more: `more`; everyone meets again at the shaved-ice stall before
+                  the hand-off)
+     8/22  after  plan + gather (the riverbank at six: the food run, folding the boats; one small pick, no ♪)
+           evening boats + dark (half past eight, waiting for nine) + fireworks
+           late   bridge (the crowd going home, then the pick) + home (the dorm, then the card)
+   The river steps are Kat's remade picture (steps-v2) everywhere. Lines carry `sfx`. */
 (function () {
   'use strict';
   const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
@@ -82,15 +92,32 @@
         hanni: 'Hanni buys two fox masks and won’t take hers off all afternoon, even to eat, which is a problem.',
         junpei: 'Junpei loses at ring toss eleven times in a row and calls it a warm-up.' /* NEW (the goldfish stays with the 8/14 festival) */,
         hyein: 'Hyein orders one of everything on a stick and makes a tier list on a napkin.',
-        ken: 'Ken wins a ring toss on the first try and gives the prize to Solar without a word.', _: '' } },
+        ken: 'Ken wins a ring toss on the first try and gives the prize to Solar without a word.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          hanni: [{ who: 'hanni', m: 'happy', t: 'Feed me through the mouth hole. It’s a FOX hole. Foxes have them.' },
+            { t: 'Solar feeds a fox takoyaki through a hole meant for breathing. The fox says it’s too hot. The fox was warned.' }],
+          junpei: [{ who: 'junpei', m: 'happy', t: 'Twelve’s the one. I can feel twelve.' }, { t: 'Twelve is not the one.' }],
+          hyein: [{ who: 'hyein', m: 'neutral', t: 'Hold this. And this. And this. I need both hands for judging.' }],
+          ken: [{ sfx: 'click', t: 'It’s a plastic ring with a red stone the size of a bean. Solar puts it on. Ken studies the squid stall very hard for a while.' }] } },
       { n: 'The temple', s: 'incense, the graves tended', bg: 'eqx-trip-lanterns-temple', walk: { h: 50, y: 8, x: 34, gap: 12 }, ic: 1, who: ['fuuka', 'mitsuru', 'jungwon'], m: 'neutral', lines: {
         fuuka: 'Fuuka lights incense at every grave without a visitor. “So nobody’s left out,” she says.',
         mitsuru: 'Mitsuru lights incense with perfect form, then, unexpectedly, hands Solar the next stick and shows her how.',
-        jungwon: 'Jungwon bows at the gate, the way his grandmother taught him, and shows Solar how.', _: '' } },
-      { n: 'The river steps', s: 'sitting on the steps, feet near the water', bg: 'eqx-trip-lanterns-steps', ic: 2, walk: { h: 54, y: 12, x: 34, gap: 13 }, who: ['haechan', 'minji', 'aigis'], m: 'neutral', lines: {
+        jungwon: 'Jungwon bows at the gate, the way his grandmother taught him, and shows Solar how.', _: '' },
+        sfx: 'steps-concrete', more: { // NEW (Dec 28)
+          fuuka: [{ who: 'fuuka', m: 'neutral', t: 'Somebody will be doing it for mine, somewhere. That’s how I think of it.' }],
+          mitsuru: [{ t: 'The smoke goes straight up, then leans, all of it at once, toward the river. Mitsuru watches it go with her hands folded, as still as she ever is.' }],
+          jungwon: [{ who: 'jungwon', m: 'neutral', t: 'You don’t have to believe anything. You only have to be polite. She said that too.' },
+            { t: 'They bow together. Solar holds hers a moment longer than she meant to, for no one she could name out loud.' }] } },
+      { n: 'The river steps', s: 'sitting on the steps, feet near the water', bg: 'eqx-trip-lanterns-steps-v2', ic: 2, walk: { h: 44, y: 31.5, x: 30, gap: 12, ph: { h: 48, y: 13 } } /* (Dec 28) Kat's remade steps (steps-v2): the pair stand on the lowest broad step; on a phone (the middle of the picture, where that step has ended) on the paved landing */, who: ['haechan', 'minji', 'aigis'], m: 'neutral', lines: {
         haechan: 'He sits a step below her with his back against her knees and doesn’t talk, and it’s the most peaceful she’s seen him.',
         minji: 'Minji skips stones. She says her dad taught her, and doesn’t say anything else about him.', // Dec 13 2026 (review) (Minji has one life, Syracuse; one dad, one world)
-        aigis: 'Aigis watches the water. “They come back for three days,” she says. “I would like that.”', _: '' } }] }] };
+        aigis: 'Aigis watches the water. “They come back for three days,” she says. “I would like that.”', _: '' },
+        more: { // NEW (Dec 28)
+          haechan: [{ who: 'haechan', m: 'neutral', t: 'Don’t move your knees. I’ve just got comfortable. This is my seat now. I’m signing a lease.' },
+            { t: 'Somebody upstream is practicing a festival drum, badly. It’s still the best sound of the day. He keeps time with one finger on her ankle and doesn’t seem to know he’s doing it.' }],
+          minji: [{ t: 'Hers go five, six, seven skips. Solar’s go one and a sound. Minji finds her a flatter stone and closes her fingers around it the right way.' }],
+          aigis: [{ who: 'aigis', m: 'neutral', t: 'If I went, I would like to be invited back. I would like there to be a place set.' },
+            { t: 'Solar says there would be. It comes out faster than she expected.' }] } }] }] };
 
   function invite16(T, done) {
     const F = T.F, s = T.st;
@@ -105,6 +132,29 @@
         done();
       });
     }, 2600);
+  }
+  /* NEW (Dec 28): the lounge, everyone into yukata */
+  function ready(T, done) {
+    setBg(T, 'eqx-iwatodaidorm-livingroom', 'brightness(.9)');
+    T.say([
+      { k: '8/16 · Early afternoon<small>The dorm lounge</small>', sfx: 'cloth', t: 'By two the lounge is all sashes. Somebody’s mother’s yukata, somebody’s rental, one still in its plastic. The fan turns its head from one of them to the next like it’s counting.' },
+      { who: 'yukari', m: 'neutral', t: 'Left over right. LEFT over right. The other way is for— just trust me. Not today, of all days.' },
+      { who: 'junpei', m: 'happy', t: 'How’s it look? Be honest. I feel like a rolled-up newspaper.' },
+      { who: 'fuuka', m: 'happy', t: 'I can tie the bow, if you like. I practiced on a pillow.' },
+      { who: 'mitsuru', m: 'neutral', t: 'The house in Kyoto sent these. I asked for four. They sent fourteen. They do not listen, but they do count.' },
+      { who: 'aigis', m: 'neutral', t: 'I am told the sleeves are for carrying small things. I am carrying a small thing. I will not say what.' },
+      { who: 'akihiko', m: 'neutral', t: 'Can you run in these? …Theoretically. I’m asking theoretically.' },
+      { who: 'ken', m: 'neutral', t: 'I can do my own. …Could somebody check the back.' },
+      { who: 'hanni', m: 'happy', need: 'hyein', t: 'Hyein did mine and now I can’t breathe and I look AMAZING.' },
+      { who: 'hyein', m: 'neutral', need: 'hanni', t: 'Beauty is a tight knot.' },
+      { who: 'jihoon', m: 'smirk', t: 'First time in one of these. I look good. That’s going to be a problem for everybody else.' },
+      { who: 'jungwon', m: 'neutral', t: 'I read up on how to walk in geta. Reading has not helped.' },
+      { who: 'yunjin', m: 'happy', t: 'Wifey, sleeves! Look at my SLEEVES. I’m going to gesture so much.' },
+      { who: 'minji', m: 'neutral', t: 'Nobody move. A whole room of us looking like this. It won’t happen twice.' },
+      { who: 'haechan', m: 'smirk', t: 'Hold still. Your collar’s— there. Don’t say thank you. I’ll get ideas.' },
+      { need: 'haechan', keep: true, t: 'His knuckles brush the back of her neck setting it straight. Neither of them mentions that, either.' },
+      { stand: null, sfx: 'door-open', t: 'They go out the front door in a clatter of geta, and the street takes them for exactly what they look like: a festival.' }
+    ], () => done());
   }
   // the daytime chat (every line NEW): whoever she spent the afternoon with, else the friend she's closest to who came
   const CHAT = { /* NEW */
@@ -143,11 +193,24 @@
       const picked = out && out[0] && out[0].who;
       const mate = picked && CHAT[picked] ? picked : CLOSE_ORDER.find(T.came) || null;
       s.picks.chat = mate; if (mate) T.bond(mate, 1); T.save();
-      const L = [{ stand: null, bg: 'eqx-trip-lanterns-steps', k: 'Late afternoon<small>The river steps</small>',
+      const L = [{ stand: null, bg: 'eqx-trip-lanterns-steps-v2', k: 'Late afternoon<small>The river steps</small>',
         t: 'The sun goes long and gold over the water. The incense from the temple drifts all the way down to the river.' /* NEW */ }];
       if (mate) L.push({ stand: { id: mate, m: 'happy' } }, () => dress(T, mate in GOT ? [GOT[mate]] : null), ...CHAT[mate], () => dress(T, null), { stand: null });
+      // NEW (Dec 28): everyone meets again at the shaved-ice stall
+      T.beat([
+        { bg: 'eqx-trip-lanterns-stalls', k: 'Almost dusk<small>Stall street</small>', sfx: 'steps-concrete', t: 'They all find each other again at the shaved-ice stall, the way a dorm does, without anybody arranging it.' },
+        { who: 'junpei', m: 'happy', t: 'Blue Hawaii. It’s not a flavor, it’s a color, and I respect that.' },
+        { who: 'akihiko', m: 'neutral', t: 'Is there one with protein.' },
+        { who: 'yukari', m: 'neutral', need: 'akihiko', t: 'It’s ice, Senpai.' },
+        { who: 'ken', m: 'neutral', t: 'Mine’s melon. …It’s fine if somebody wants to try it.' },
+        { who: 'mitsuru', m: 'neutral', t: 'I have never eaten anything this color. I find I don’t object.' },
+        { who: 'hyein', m: 'happy', t: 'Final tier list. The ice goes above S. I had to draw a new row.' },
+        { who: 'jihoon', m: 'smirk', t: 'My tongue’s blue. Is my tongue blue? Don’t look. …Look.' },
+        { stand: null, t: 'The first paper lanterns are being carried down to the water in boxes, unlit, by people walking carefully. Nobody at the ice stall says anything while they pass.' },
+        { who: 'haechan', m: 'neutral', t: 'Hey. Eat. It’s melting.' }
+      ]).forEach(x => L.push(x));
       // the hand-off: the story's evening scene plays next (the 8/16 evening slot)
-      L.push({ t: 'Before dusk, Solar heads back up to the dorm. The evening is for the river.' /* NEW */ });
+      L.push({ stand: null }, { t: 'Before dusk, Solar heads back up to the dorm. The evening is for the river.' /* NEW */ });
       T.scene(F, L, () => done());
     });
   }
@@ -156,8 +219,11 @@
     id: 'lanterns', title: 'Lantern night', place: 'The riverside stalls', music: 'trip', bg: 'eqx-trip-lanterns-stalls', odds: -1,
     cal: { from: '8/16', to: '8/16', place: 'Obon stalls', slots: ['early', 'after', 'evening', 'late'], note: 'The last day of Obon. The stalls along the river open in the afternoon.' /* NEW */ },
     cast: CAST,
-    days: { '8/16': { early: 'invite', after: 'stalls' } },
-    parts: { invite: Object.assign(invite16, { noBegin: true }), stalls }
+    days: { '8/16': { early: ['invite', 'ready'], after: 'stalls' } },
+    at: { // (Dec 28) where and when each part is (trips.js: a fade to black, this card, a click)
+      ready: { k: '8/16 · Early afternoon', t: 'The dorm <span>lounge</span>' },
+      stalls: { k: '8/16 · Late afternoon', t: 'The <span>riverside</span>' } },
+    parts: { invite: Object.assign(invite16, { noBegin: true }), ready, stalls }
   };
 
   /* ══ 2 · 8/22, the river fireworks festival ══ */
@@ -203,9 +269,51 @@
     });
   }
 
+  /* NEW (Dec 28): the riverbank at six (the food run, folding the boats), and half past eight (waiting for nine) */
+  function gather(T, done) {
+    setBg(T, 'eqx-moonlightbridge', 'brightness(.8) sepia(.25)');
+    T.say([
+      { k: '8/22 · Six o’clock<small>The riverbank</small>', sfx: 'steps-grass', t: 'By six the bank is a patchwork of blue tarps weighted down with shoes, every one with a name on it in tape. The river goes by in the middle, pretending not to be the reason.' },
+      { who: 'hanni', m: 'happy', t: 'Yakisoba, takoyaki, corn, the long potato— I’ll carry! I have two hands and a sleeve!' },
+      { who: 'fuuka', m: 'neutral', sfx: 'page', t: 'I made a list of who wanted what. It’s… four pages. I’ll read fast.' },
+      { who: 'akihiko', m: 'neutral', sfx: 'bag', t: 'I’ll take the heavy bags. …They’re all heavy? Fine. All of them.' },
+      { who: 'ken', m: 'neutral', t: 'I can fold the boats while we wait. I looked up a better hull.' },
+      { who: 'jungwon', m: 'neutral', t: 'The paper’s thinner than I expected. It won’t last the course. …That may be the idea.' },
+      { who: 'jihoon', m: 'smirk', t: 'Mine’s a yacht. Look at the lines on that. That’s old money, that boat.' },
+      { who: 'yunjin', m: 'happy', t: 'Mine has a name. She’s called Encore. She’s going down with dignity.' },
+      { who: 'minji', m: 'neutral', t: 'I’m filming the folding. The race is only what happens to it after.' },
+      { who: 'haechan', m: 'smirk', sfx: 'page', t: 'Give it here, you’ve folded yours inside out. …There. Seaworthy. Write something on it. Not my name. People will talk.',
+        pick: [{ t: '(Write his name on it anyway.)', go: T.beat(T.duo([{ t: 'He reads it upside down and, for once, has no line ready.' }, { who: 'haechan', m: 'flustered', t: '…Sink fast.' }, { t: 'He says it to the boat, and sets it down on the tarp very gently.' }])) },
+          { t: '(Leave it white.)', go: T.beat(T.duo([{ who: 'haechan', m: 'smirk', t: 'Coward.' }, { t: 'He says it fondly, and draws a very small sun on the sail himself.' }])) }] },
+      { stand: null, t: 'The sun goes down behind the bridge the long way, taking its time, and the water turns from tea to ink.' }
+    ], () => done());
+  }
+  const NEAR22 = { // a partner on the tarp, one line each (only when they're together; a lean at most)
+    haechan: 'Haechan lies back on his elbows beside her, close enough that his sleeve is on hers. “Wake me for the big ones,” he says, wide awake.',
+    jungwon: 'Jungwon folded his jacket for her to sit on. He did it before she got here, and denies it.',
+    minji: 'Minji’s head is on her shoulder, the camera in her lap, the lens cap on.',
+    jihoon: 'Jihoon holds her drink so both her hands are free for the camera, and steals a sip every time she looks away.' };
+  function dark(T, done) {
+    const s = T.st;
+    setBg(T, s.picks.spot === 'roof' ? 'eqx-trip-lanterns-roof' : 'eqx-trip-lanterns-fireworks', 'brightness(.5)');
+    const L = [
+      { k: '8/22 · Half past eight<small>Waiting for nine</small>', t: 'After the boats there’s half an hour of nothing, and everyone lies back in it. The stalls have turned their lights down. Children have been told to stop running, and haven’t.' },
+      { who: 'yukari', m: 'neutral', t: 'Okay, who’s got the bug spray. I’m being eaten. I’m being eaten in a yukata.' },
+      { who: 'junpei', m: 'happy', need: 'yukari', t: 'Trade you the bug spray for the last takoyaki.' },
+      { who: 'yukari', m: 'neutral', need: 'junpei', t: 'That’s extortion.' },
+      { who: 'mitsuru', m: 'neutral', t: 'When I was small I believed they launched them from the water so that the river could see too.' },
+      { who: 'hyein', m: 'neutral', t: 'Everybody’s whispering. Why is everybody whispering? We’re outside.' },
+      { who: 'hanni', m: 'happy', need: 'hyein', t: 'Because it’s about to be loud! You have to save up quiet first.' },
+      { stand: null, sfx: 'can', t: 'Out on the dark water one paper boat that should have sunk an hour ago is still afloat, turning slowly in one place, as if deciding. Somebody passes Solar a can of something cold. When she looks back she can’t find it.' }];
+    const lv = T.love([s.picks.spotWho]); if (lv && NEAR22[lv]) L.push({ t: NEAR22[lv] }); // one partner only (she may be with several)
+    L.push({ who: 'aigis', m: 'neutral', t: 'First launch in two minutes. The wind is from the bay. I recommend looking up now.' },
+      { who: 'jungwon', m: 'neutral', t: 'Nine o’clock exactly. They’re never late. I find that very reassuring in an explosion.' });
+    T.say(L, () => done());
+  }
+
   /* ── the paper-boat race (dusk; the demo's lantern river, with a folded boat) ── */
   function boats(T, done) {
-    setBg(T, 'eqx-trip-lanterns-steps', 'brightness(.6)');
+    setBg(T, 'eqx-trip-lanterns-steps-v2', 'brightness(.6)');
     T.card(T.F, { k: 'Dusk · the paper-boat race', t: 'Down the <span>river</span>' /* NEW */, p: 'Everyone folds a boat and sets it on the water. Nudge yours off the rocks: click the left or right side, or ← →. Three knocks and it sinks.' /* NEW (was the lantern) */ }, () => playRiver(T, done), 2600);
   }
   function playRiver(T, done) {
@@ -435,20 +543,36 @@
     const list = Object.keys(BR).filter(T.came);
     const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.bridge = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
       go: [{ stand: { id: w, m: 'happy' } }].concat(BR[w], [{ stand: null }, cgIf(T, BR_CG[w])], T.dating(w) && CLOSE[w] ? [{ t: CLOSE[w] }] : [], [() => T.cg(null)]) }));
-    const L = pick.length ? [{ k: '8/22 · 9:40 p.m.', t: 'On the walk home the bridge rail is still warm from the day. Who’s standing beside her?' /* NEW (was 10:40, "cool") */, pick }, { stand: null }]
-      : [{ k: '8/22 · 9:40 p.m.', t: 'On the walk home Solar stops on the bridge by herself and watches the last of the smoke go out over the bay.' /* NEW */ }];
+    const CROWD = { k: '8/22 · 9:40 p.m.', sfx: 'steps-concrete', t: 'The crowd goes home in one slow river of its own, geta clacking, children asleep on shoulders. The smoke hasn’t decided where to go yet.' }; // NEW (Dec 28)
+    const L = pick.length ? [CROWD, { k: '8/22 · 9:40 p.m.', t: 'On the walk home the bridge rail is still warm from the day. Who’s standing beside her?' /* NEW (was 10:40, "cool") */, pick }, { stand: null }]
+      : [CROWD, { k: '8/22 · 9:40 p.m.', t: 'On the walk home Solar stops on the bridge by herself and watches the last of the smoke go out over the bay.' /* NEW */ }];
     L.push({ t: 'The crowd thins. The stalls pack up. Paper boats keep drifting out under the bridge long after everyone’s gone home.' /* NEW (was lights) */ });
     T.scene(F, L, () => { if (fl.isConnected) fl.remove(); done(); });
   }
   function home(T, done) {
-    T.card(T.F, { k: 'Night complete', t: 'Good<span>night</span>', p: 'Smoke in her hair, a sunk boat, six pictures of the sky.' /* NEW */ }, () => done(), 3000);
+    // NEW (Dec 28): the dorm, before the card
+    setBg(T, 'eqx-iwatodaidorm-livingroom-night-summer', 'brightness(.8)');
+    T.say([
+      { k: '8/22 · Half past ten<small>The dorm</small>', sfx: 'door-close', t: 'The lounge is dark and smells of everybody’s sandals. One by one the yukata go upstairs, sashes trailing.' },
+      { who: 'fuuka', m: 'happy', t: 'I’ll print the pictures tomorrow. Everyone’s. Even the blurry ones.' },
+      { who: 'ken', m: 'neutral', t: 'Goodnight. …Thank you for letting me stay up.' },
+      { who: 'mitsuru', m: 'neutral', t: 'Lights out by eleven. …Half past. It is still summer.' },
+      { who: 'haechan', m: 'smirk', t: 'Night, Sol. You’ve got smoke in your hair. Keep it. It suits you.' },
+      { stand: null, sfx: 'steps-wood', t: 'Up in her room the window still has a little of the noise in it, far off, like a party in another building. Three days until the moon is full. She doesn’t count them. She’s counted them.' }
+    ], () => T.card(T.F, { k: 'Night complete', t: 'Good<span>night</span>', p: 'Smoke in her hair, a sunk boat, six pictures of the sky.' /* NEW */ }, () => done()));
   }
 
   D.fireworks = {
     id: 'fireworks', art: 'lanterns', title: 'River fireworks', place: 'The river', music: 'trip', bg: 'eqx-trip-lanterns-fireworks', odds: -1,
     cal: { from: '8/22', to: '8/22', place: 'River fireworks', slots: ['early', 'after', 'evening', 'late'], note: 'The river fireworks festival: paper boats at dusk, fireworks at nine.' /* NEW */ },
     cast: CAST,
-    days: { '8/22': { early: 'invite', after: 'plan', evening: ['boats', 'fireworks'], late: ['bridge', 'home'] } },
-    parts: { invite: Object.assign(invite22, { noBegin: true }), plan, boats, fireworks, bridge, home }
+    days: { '8/22': { early: 'invite', after: ['plan', 'gather'], evening: ['boats', 'dark', 'fireworks'], late: ['bridge', 'home'] } },
+    at: { // (Dec 28) boats and fireworks open on their own title cards, which wait now too
+      plan: { k: '8/22 · Afternoon', t: 'Where to <span>watch</span>' },
+      gather: { k: '8/22 · Six o’clock', t: 'The river<span>bank</span>' },
+      dark: { k: '8/22 · Half past eight', t: 'Waiting for <span>nine</span>' },
+      bridge: { k: '8/22 · 9:40 p.m.', t: 'The walk <span>home</span>' },
+      home: { k: '8/22 · Half past ten', t: 'The <span>dorm</span>' } },
+    parts: { invite: Object.assign(invite22, { noBegin: true }), plan, gather, boats, dark, fireworks, bridge, home }
   };
 })();

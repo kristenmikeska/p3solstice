@@ -262,6 +262,15 @@ SFX = G.get('FEMC_SCENE_SFX') or {}
 SFX_DIR = ROOT / (SFX.get('dir') or 'assets/femc/sfx/')
 for name in sorted(sfx_refs - set((SFX.get('sounds') or {}).keys())):
     add(*locate(name, ['sfx']), 'sfx')
+# trips build their scenes inside functions, so their lines' `sfx` are read off the source (data/trips/*.js; trips.js sfx())
+TRIP_SFX = re.compile(r"\bsfx:\s*(\[[^\]\n]*\]|'[^'\n]*')")
+for f, body in src_nc.items():
+    if '/data/trips/' not in f:
+        continue
+    for m in TRIP_SFX.finditer(body):
+        for name in re.findall(r"'([^']*)'", m.group(1)):
+            if name not in (SFX.get('sounds') or {}):
+                add(f, body.count('\n', 0, m.start()) + 1, 'sfx')
 for name, s in sorted((SFX.get('sounds') or {}).items()):
     for stem in (s.get('files') or []) if isinstance(s, dict) else []:
         if stem not in (SFX.get('files') or {}) or not all((SFX_DIR / f'{stem}.{x}').is_file() for x in ('ogg', 'm4a')):

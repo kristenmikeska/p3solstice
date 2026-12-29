@@ -15,6 +15,8 @@
    dropped if another line comes first (Skip advances every 50 ms); a new sound line also stops the rest of a sequence still
    playing, and a sequence stops when the scene closes.
    Files are fetched and decoded the first time each is needed (Web Audio buffers, kept for the page).
+   The trips (equinox/trips.js) run on their own screen and never go through scene.js, so they ask this file directly:
+   window.FemcEqxSfx.play(names, up) / .stop() (at the end of this file; trips.js's "line sounds" has the other half).
    Loads on femc-equinox-game.html after equinox/data/sfx.js, before game/ui.js; returns at once unless
    FEMC_GAME_CONFIG.id === 'equinox'. `?nosfx=1` turns it off. Debug: window.__eqxSfx('door-open') plays one now (ignores
    the 140 ms wait and the click lock, still respects the sound settings; returns a Promise of true when it played);
@@ -76,14 +78,14 @@
   }
   const sceneUp = () => !!document.querySelector('.gs');
   // Play one name; resolves with its length in seconds (0 when nothing played).
-  function playName(name, myRun, force) {
+  function playName(name, myRun, force, up) {
     const s = (KEY().sounds || {})[name];
     if (!s || !s.files || !s.files.length) return Promise.resolve(0);
     return Promise.all(s.files.map(load)).then(() => new Promise(done => {
       const n = s.seq || 1, gap = s.gap || 0;
       let i = 0, len = 0;
       const step = () => {
-        if (myRun !== run || (!force && !sceneUp())) return done(len);
+        if (myRun !== run || (!force && !(up ? up() : sceneUp()))) return done(len);
         const v = soundOn(); if (!v) return done(len);
         const jitterV = n > 1 ? 0.85 + Math.random() * 0.3 : 1;
         const d = hit(pick(name, s.files), BASE * (s.vol || 1) * v * jitterV, 0.95 + Math.random() * 0.1);
@@ -96,7 +98,7 @@
       step();
     }));
   }
-  function play(list, force) {
+  function play(list, force, up) {
     const myRun = ++run, names = [].concat(list).filter(x => typeof x === 'string');
     if (!soundOn()) return Promise.resolve(false);
     if (!force && navigator.userActivation && !navigator.userActivation.hasBeenActive) return Promise.resolve(false);
@@ -104,7 +106,7 @@
     let chain = Promise.resolve(0), played = false;
     names.forEach((nm, k) => {
       chain = chain.then(prev => new Promise(r => setTimeout(r, k ? (prev + 0.08) * 1000 : 0)))
-        .then(() => myRun === run ? playName(nm, myRun, force) : 0)
+        .then(() => myRun === run ? playName(nm, myRun, force, up) : 0)
         .then(len => { if (len > 0) played = true; return len; });
     });
     return chain.then(() => played);
@@ -127,6 +129,12 @@
     wrapped.__eqxSfx = true;
     g0.effect = wrapped;
   }
+
+  // For the trips' own screen (equinox/trips.js, whose lines carry `sfx` too): the same player, sounds and sound settings.
+  // play(names, up) → Promise of true when something sounded; `up()` is asked before each hit of a sequence (in place of
+  // "is a scene on screen") and ends it when false. stop() ends whatever is still playing out. The caller does its own
+  // 140 ms wait.
+  W.FemcEqxSfx = { play: (names, up) => play(names, false, up), stop: () => { run++; }, has: name => !!(KEY().sounds || {})[name] };
 
   const api = (name) => play(name, true);
   api.state = () => ({ format: format(), loaded: Object.keys(buffers), errors: errors.slice(), on: !!soundOn(),
