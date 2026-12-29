@@ -134,6 +134,8 @@
     scene: [
     { place: 'Iwatodai · Funeral Hall', time: 'Evening', bg: 'eqx-funeral-hall', music: 'tender' },
     { n: "The Kirijo Group arranged it, which meant Mitsuru arranged it, the night of the Emperor's Birthday, in a small hall near the station that smelled of incense and floor polish and was very warm. There was no body. Elizabeth had taken her brother somewhere none of them could follow and come back without him and said only that it was done." },
+    // CG: eqx-photograph-instead — (96A, Dec 28) the photograph
+    { cg: 'eqx-photograph-instead' },
     { n: "There was a photograph instead. Nobody had known there was one. Junpei had taken it at the culture festival, of somebody else, and Theodore had been in the edge of it by accident, in his black-and-red suit, holding a paper cup of something with both gloved hands as though it might get away; and Mitsuru had had it enlarged and framed, and it stood on the altar among the white chrysanthemums with the corner of a stranger's sleeve still in it." },
     { n: "Elizabeth sat in the front row, on the end, in her black coat. She didn't speak. She hadn't spoken since the Velvet Room. When people bowed to her she bowed back, exactly, the correct depth, and her face stayed exactly where she'd put it." }, // Dec 12 2026 (review)
     { n: "On her lap, both hands on it, was the book." },
@@ -217,6 +219,8 @@
     { n: "Junpei's paper crown sat on the back of his chair. He hadn't put it on. It was the third day." },
     ...chairs({}),
     { n: "At seven, the lounge started to empty in the way that a lounge empties on Christmas Eve, people drifting in twos toward the stairs, the door, their coats, and the parents pretending very hard not to watch who went with whom, and failing; three fathers at the dining table not watching so loudly that Mitsuko down the street could have heard it." },
+    // CG: eqx-christmas-eve-voice — (96B, Dec 28) the tree, before the route branches
+    { cg: 'eqx-christmas-eve-voice' },
     { n: "Solar stood by the tree with her phone in her hand. The flip phone, warm from her pocket, its little outer screen showing the time in red. It was the kind of night you spend with one person. Everybody knew it. She knew it too." },
     // Who fits (Kat, Nov 15: any of the six romances may end staying with her or going home with her): a partner on the romance
     // route (or with a kiss flag), alive, whose world matches the 12/21 answer (any partner for 'stay' and 'equinox').
@@ -599,6 +603,8 @@
     { ifCount: { of: ['eqx-kept-yunjin', 'eqx-kept-hyein', 'eqx-kept-jihoon', 'eqx-kept-hanni', 'eqx-kept-minji', 'eqx-reached-cherry', 'eqx-reached-chaewon', 'eqx-reached-sakura', 'eqx-reached-kazuha', 'eqx-reached-eunchae', 'eqx-reached-mark', 'eqx-reached-iori'], min: 1 }, then: [
       { n: "Solar went room to room with a bag of oranges because nobody could think what else you brought people who'd been planted." },
       { ifFlag: 'eqx-kept-yunjin', then: [
+        // CG: eqx-oranges-ward — (96C, Dec 28) Yunjin's room
+        { cg: 'eqx-oranges-ward' },
         { n: "Yunjin's arm was in a sling, white to the shoulder, the pale lines still in it like a map of rivers. She'd made the nurse leave the light on. She was awake. She looked at Solar coming in and didn't smile and then did, a little, at the oranges." },
         { s: 'yunjin', f: 'sad', t: "I was holding my hand out to someone. In the dream. Somebody on my left. I've always been holding my hand out to someone on my left. I thought it was you. In the dream, I was sure it was you." },
         { s: 'solar', f: 'sad', t: "It was me." }, // Dec 12 2026 (review)
@@ -683,6 +689,8 @@
     { n: "The music was back. That was the first thing. Low, long, the note under everything; it had come back sometime in January, and Solar had stood in the Paulownia passage outside the red door the first night she heard it and cried, a little, for no reason she could have told anyone." },
     { n: "Elizabeth was at her table. The tea things were new. Plain white. She'd thrown the old set away, all of it, every cup, even the ones that hadn't broken." },
     { n: "She hadn't spoken to Solar in six weeks. She'd fused Personas and handed back cards and nodded at requests and never said one word, and her face had been a shut door the whole time." },
+    // CG: eqx-plain-white-cups — (96D, Dec 28) she looks up
+    { cg: 'eqx-plain-white-cups' },
     { n: "Tonight she looked up." },
     { s: 'elizabeth', f: 'neutral', t: "Good evening. I'm afraid I have a request." },
     { n: "Her voice sounded unused. Like a room that's been shut up." },
@@ -724,6 +732,8 @@
     { place: 'Gekkoukan High · Entrance Hall', time: 'After School', bg: 'school-entryhallway', music: 'school' },
     { n: "There was chocolate in her shoe locker. That was normal. It was Gekkoukan on the fourteenth of February and there was chocolate in everybody's shoe locker, even Junpei's, which he'd been telling the whole hall about at volume since eight in the morning." },
     { n: "Three boxes. Hers. One from Yukari and Fuuka together, pink, with a card in Fuuka's round hand. One from the girls, Hanni and Hyein, a joke one shaped like a bowling pin, for reasons." },
+    // CG: eqx-one-more-box — (96E, Dec 28) the locker
+    { cg: 'eqx-one-more-box' },
     { n: "And one more, at the back. Small. Plain white. No card. Tied with a string, the way a cake shop ties a box." },
     { n: "She didn't open it. She stood in front of the locker with it in her hand. It was very light. It smelled of sugar, and rice." },
     { n: "Yukari took it out of her hand without a word, and walked straight out of the entrance hall and across the yard to the incinerator behind the gym, and put it in, and stood there until it caught." },
@@ -833,8 +843,11 @@
         { n: "He took hold of Akihiko's right hand, and opened it. One finger at a time. Pried them off the strand, the first finger, the second, while Akihiko shouted at him, and the third, and the little one, and then shoved the hand across, hard, onto the next strand, the good one, and closed it there for him, and held it shut with his own hand on top until it held." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "Then the left." },
         { n: "He'd got the left onto the good strand. Solar saw it. Akihiko was holding the good strand with both hands. He was safe." },
+        // CG: eqx-gray-strand — (96F, Dec 28) inside ifFlag eqx-junpei-short only
+        { cg: 'eqx-gray-strand' },
         { n: "Junpei was still holding the gray one. He'd had to, to get the leverage. He'd wrapped it round his own wrist to have both hands free for Akihiko's." }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "It came apart." },
+        { cg: null },
         { n: "It didn't snap. It just went soft, all at once, like wet bread, and his wrist came out of it, and he fell. He didn't make a sound. He looked up at all of them on the rope, at Akihiko, with his face very surprised, and then a little embarrassed, the way he looked when he tripped on the stairs in front of people. He was holding the piece of rotten strand still in his hand. And he went down through the falling Well into the dark, past the falling doors, small, smaller, and gone." },
         { s: 'fuuka', f: 'sad', t: "Junpei-kun. Junpei-kun! JUNPEI..." },
         { n: "They heard the rest on comms. Fuuka had his line still open. She couldn't close it. She tried; her hands wouldn't. So they heard, all of them, on the rope, climbing, the whole way up: the long fall end, very far down, and then quiet, and then, in the quiet, in the field at the bottom, something that had been waiting, humming, the lullaby, coming closer through the rows, unhurried, and Junpei's voice, conscious, saying *oh, man*, very quietly, *oh, man, oh, no*." },
@@ -1032,6 +1045,8 @@
       { n: "Shinjiro cooked. Everything. He'd been in the kitchen since noon with the radio off and nobody allowed in but Ken, who was allowed to chop. The table couldn't hold it. They brought the lounge table through and that couldn't hold it either." },
       { n: "The curry was in the middle. The real one. He didn't say anything when he put it down. He stood at the end of the table with his arms folded watching them eat it and his whole face was a dare." }
     ] },
+    // CG: eqx-three-tables-toast — (96G, Dec 28) the Shinjiro-cooks branch (104B is the Ken-cooks one)
+    { ifFlag: 'dead.shinjiro', then: [], else: [{ cg: 'eqx-three-tables-toast' }] },
     { n: "Everyone. Every person left in the house, and the guesthouse, and the girls, and the parents, at three tables pushed end to end down the dining room and out through the lounge door, mismatched chairs, the stools from the kitchen, Koromaru underneath on everyone's feet." },
     ...chairs({}),
     all(ELIGIBLE, [{ n: "At the girls' end of the table there were six cups, not five. Chaewon slid one across in front of Solar without looking up, and went on talking." }]), // Act VI tell
@@ -1056,6 +1071,7 @@
         { n: "*Go home safe.* They drank to it. Some of them didn't drink." }
       ] }
     ] },
+    { cg: null },
     { n: "Later, after, when the tables were cleared and the house was quiet and only the kitchen light was on, she found Hanni and Hyein and Yunjin asleep in a heap on the lounge sofa under one blanket, still in their clothes; and she got in at the end of the heap without waking anyone, and somebody's arm came round her in their sleep and held on." },
     { flag: 'eqx-last-supper-done' }
   ] },
@@ -1102,6 +1118,8 @@
     { n: "She sat down very fast. Then the clapping. The fathers in the back row clapped the loudest, and Mr. Kim stood up, and Jaesang pulled him down." },
     ...chairs({ shinjiro: "In the back row, Akihiko had put his coat on the seat beside him before anyone came in, and kept it there through the whole ceremony, and nobody asked him to move it.", junpei: "There was a chair in the third-year rows with nobody in it and a bunch of white flowers on the seat and a baseball cap on the flowers. Yukari sat beside it. She'd asked to.", aigis: "There was a chair in their class's row with nobody in it and a single white ribbon tied round the back. Nobody had been told to leave it. Nobody sat in it." }),
     { n: "They called the names. The class went up one by one. Hers came near the end, and it was only her first name, the way it had been on the register all year: *Solar*. A pause where the rest should go. Somebody in the back row breathed in, sharp; she didn't know which mother." },
+    // CG: eqx-surname-box-grad — (96H, Dec 28) the certificate
+    { cg: 'eqx-surname-box-grad' },
     { n: "The certificate had a box for the surname. Printed. Empty. The ink was still fresh on everything but that." },
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-box-empty', then: [
@@ -1127,6 +1145,7 @@
     ] },
     { n: "Outside, in the yard, in the thin March sun, everyone. Photographs. The persimmon tree by the gate, bare, with the first fat buds on it." },
     // Nov 27 2026 (sweep): remembered
+    { cg: null },
     { ifFlag: 'eqx-hs-last-roof-held', then: [
       { n: "Haechan found her by the gate between photographs and didn't say anything. He looked at her coat pocket, where the shape of a can was: corn soup, empty, rinsed, from a machine that wasn't on the landing anymore, the system broken on purpose. He looked at it the way you'd look at your own name on something." }
     ] },

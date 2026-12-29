@@ -35,6 +35,8 @@
     { s: 'mrsoka', f: 'neutral', t: "Hyein-chan has to be home by six, haven't you, child? It's your turn in the kitchen at the big house tonight. Curry, isn't it? The little one with the apron makes you all take turns." }, // Dec 12 2026 (review)
     { s: 'hyein', f: 'neutral', t: "...Yeah. Hanni's rota. How did you—" },
     { s: 'mrsoka', f: 'neutral', t: "So that leaves the one of you." },
+    // CG: eqx-two-places — (94C, Dec 28) the table laid for two
+    { cg: 'eqx-two-places' },
     { n: "She came round the end of the counter and stopped at the edge of the pale boards, the way she always stopped, with her hands folded on her apron, and looked at Solar from across that invisible line with an expression so kind it was almost hard to stand in front of." },
     { s: 'mrsoka', f: 'neutral', t: "Stay for supper." },
     { n: "Not a question. Not quite an order either. It was the voice a mother uses at a door when a child has one shoe on, and it went into Solar somewhere under the ribs and sat there, warm, and heavy, and for a moment she couldn't remember any reason in the world to say anything else." },
@@ -176,6 +178,8 @@
         { s: 'minji', f: 'neutral', t: "...I'm showing Mitsuru. She can say it. She's good at saying things to adults." }
       ] }
     ] },
+    // CG: eqx-night-manager — (94D, Dec 28) the tea tray at nine
+    { cg: 'eqx-night-manager' },
     { n: "Mr. Tanabe came round the counter at nine with a tray of tea for the lobby, which he did every night and which nobody had asked for either, and set a cup down in front of each of them, and when he got to Solar he paused, and looked at her over his glasses with a kind of mild interest, as if she reminded him of someone." },
     { n: "\"You're the one with the empty box,\" he said, gently. \"On the school forms. Yang-kun told me. No surname.\" He set her cup down. \"My wife was like that. Not on the forms. In the house. She never answered to Tanabe in her life. Forty years. Said it was my name and she was only borrowing it.\"" },
     { n: "Jungwon had come down the stairs. He stood at the bottom of them with one hand on the rail and watched Mr. Tanabe the way he watched anything he'd decided was his to keep track of." },
@@ -194,6 +198,7 @@
         { n: "\"Got my instructions, anyway. Yang-kun wrote them out.\"" }
       ] }
     ] },
+    { cg: null },
     { n: "He took a card out of the pocket to show her. One of the guesthouse's printed cards, the one about the kitchen locking at nine, and on the back of it, in Jungwon's handwriting, in careful Japanese, Hanni's rule. *Between twelve and one, don't open the door. Not for anyone. Not for any voice.*" },
     { n: "He'd kept it. He'd folded it once, neatly, down the middle, and kept it over his heart, which was, Solar thought, exactly the kind of thing a man does with a note he's too polite to throw away and has no intention of obeying." },
     { n: "\"Very kind boy,\" Mr. Tanabe said, and put it back, and buttoned the pocket, and went back behind his counter to his crossword." },
@@ -488,6 +493,8 @@
     { n: "It was warm. Not summer warm, the first warm of May, the sun hot on the backs of their necks and the sea still far too cold, which didn't stop Junpei, who was in it up to his knees within six minutes yelling about how it wasn't that bad, while the color went out of his legs. It didn't stop Yunjin either, who went in after him to prove a point, all the way up to her waist in her shorts, and came back out blue-lipped and furious and triumphant." },
     { s: 'yunjin', f: 'happy', t: "Incheon's colder. In March. *This* is a bath." },
     { n: "She said it and caught herself, a flicker across her face, the way they all caught themselves now when home came out of their mouths sideways. Then she shook her wet hair over Hanni on purpose, and Hanni screamed, and the moment went where moments went." },
+    // CG: eqx-beach-golden-week — (94E, Dec 28) the beach
+    { cg: 'eqx-beach-golden-week' },
     { n: "Solar lay on her back on the blanket with her eyes shut and the sun red through her eyelids, and listened to all of it. The sea. Junpei. Ken and Aigis arguing gently over the correct way to build a sandcastle, Aigis having strong views on load-bearing walls. Fuuka and Mitsuru talking quietly about something on the far blanket. Minji, who hadn't filmed anything for five days, who'd left the silver camera in a drawer at the guesthouse, lying beside her with her arm over her eyes, breathing." },
     { n: "Someone sat down on her left. Someone else sat down on her right. She didn't have to open her eyes. She knew them by how they sat." },
     { s: 'jungwon', f: 'neutral', t: "You're going to burn." },
@@ -509,6 +516,7 @@
       ] }
     ] },
     { n: "Down by the water, Haechan and Akihiko had found a frisbee." },
+    { cg: null },
     { n: "Nobody knew where from. It was the kind of frisbee that lives in a car boot for ten years. And somehow, in the space of four throws, a game of catch between two boys on a beach had become something else, something that involved running, a great deal of running, diving into the sand, Akihiko throwing the frisbee as if it had personally insulted him and Haechan catching it one-handed behind his back and throwing it straight back harder, both of them sweating, both of them grinning like dogs, neither of them having said one single word to the other the entire time." },
     { s: 'yukari', f: 'neutral', t: "Are they okay? Is that a game? It doesn't look like a game." },
     { s: 'hanni', f: 'serious', t: "It's a game. It's the worst game. They're doing the thing." },
@@ -552,6 +560,8 @@
       ] }
     ] },
     { n: "Mrs. Oka came in with the rice cakes." },
+    // CG: eqx-cards-in-the-rain — (94F, Dec 28) the tin among the cards
+    { cg: 'eqx-cards-in-the-rain' },
     { n: "The tin with the cranes on it, full to the brim, packed in rows, white and soft and dusted, and she set it in the middle of the table among the cards and the teacups and took the lid off, and the smell came up, sweet and plain and warm, and everybody reached." },
     { n: "Everybody. Even Jihoon, who hadn't eaten rice in five days. He reached without thinking, the way you reach for something on a table when you're laughing, and ate it in two bites, and then sat very still with his hand halfway back to the tin, looking at nothing." },
     { s: 'yunjin', f: 'surprised', t: "Oh my god. Oh my *god*. These are better than last time. How are these better than last time? Last time was already the best thing I've ever eaten in my life." },
@@ -571,6 +581,7 @@
         { s: 'aigis', f: 'neutral', t: "He has refused all food from this house. Four times. I am keeping count." }
       ] }
     ] },
+    { cg: null },
     { n: "The rain stopped at six as suddenly as it had started. They walked home in a long straggling line in the wet gold evening light, seventeen people and a dog, the gutters running, and everyone was quiet and full and warm, and Junpei did one impression of Jaehyun counting cards that made even Mitsuru laugh, and it had been, by any measure anyone could have made, a good day." },
     { n: "At the corner Solar looked back. The boarding house sat behind its low gate in the last of the light with every window lit, and Mrs. Oka was standing in the doorway, watching them go, waving, with her gloves on." }
   ] },

@@ -78,6 +78,8 @@
       { s: 'edogawa', f: 'neutral', t: "Ehehe. A diagnosis. Very good. Then by all means listen." }
     ] },
     { s: 'edogawa', f: 'neutral', t: "Now the neck. Under the corner of the jaw. Gently, please, Takeba-kun, you're not strangling anybody. And now, and this is the one nobody knows, the one I want you to remember when you've forgotten everything else I've said this year, which will be by Thursday—" },
+    // CG: eqx-pulse-ankle — (97M, Dec 28) the pulse at the ankle
+    { cg: 'eqx-pulse-ankle' },
     { n: "He put his foot up on the chair at the front. He pulled up the leg of his trousers, which made the whole room make a noise, and pulled down his sock, which made it make a louder one, and put two fingers on the inside of his own ankle, behind the knob of bone." },
     { s: 'edogawa', f: 'neutral', t: "Here. The posterior tibial. It's the furthest place from the heart that the heart still reaches. When a nurse wants to know whether the blood is still getting all the way down, this is where she looks. Not the wrist. Here. If you can find it here, the whole of a person is still being kept." },
     { n: "So 3-F took off its indoor shoes. Yukari said *absolutely not* and did it anyway, red to the ears, with her knee up and her skirt held down with the other hand. Fuuka found hers first and looked up, surprised and pleased, the way she looked when the map came clear. Hanni didn't look for her own. She'd put two fingers on the inside of Hyein's ankle instead, under the desk, the way she'd put them on Hyein's wrist every night since the water, and Hyein let her, and across the aisle Minji watched the two of them and kept both hands flat on her desk, nowhere near the camera. The boy behind Junpei announced that his foot smelled and was told by four people that they knew." },
@@ -89,6 +91,7 @@
     { n: "He blinked. He looked down at the stopwatch as if somebody had handed it to him." },
     { s: 'edogawa', f: 'neutral', t: "Perfectly, Yamagishi-kun. Perfectly. I lost count, that's all. A little tired. I sleep very well these days, which is strange, because I never used to. Ehehe. Like a child. Out like a lamp." },
     { s: 'edogawa', f: 'neutral', t: "Fifty-six. Let's say fifty-six. That's an old man's heart, that is. Slow and very sure of itself." },
+    { cg: null },
     { n: "The bell went. The room broke up into lunch, chairs, the zip of bags, Junpei hopping on one foot trying to get his sock back on. Mr. Edogawa put the plastic heart back together, all but the missing chamber, and looked at the hole where it should have been, and put it under his arm." },
     { s: 'edogawa', f: 'neutral', t: "Solar-kun. A moment. Bring your lunch, if you like. I won't keep you long." },
     { place: 'Gekkoukan High · Corridor', time: 'Lunchtime', bg: 'gekkoukan-stairwell', music: 'mystery', soft: true },
@@ -509,6 +512,8 @@
     { n: "And everybody folded. Solar and Hyein and Haechan and Mr. Kim, round the table, with the wrappers in their palms and a dish of water to wet the edges, and Taejoon at the end, who'd come in from the hall at some point and sat down and started folding without anyone seeing him start." },
     { n: "Hyein's were beautiful. Of course they were. Pleated like the hem of a skirt, eleven pleats each, exactly the same; she lined them up on the tray in rows like a collection. Solar's were not beautiful. Solar's leaked. Mr. Kim's were enormous and he was very proud of them. Taejoon's were small and tight and plain and he made forty of them in the time it took everybody else to make ten, and didn't look at any of them, the way a man doesn't look at a thing his hands have done ten thousand times." },
     { n: "Haechan's were Miseon's." },
+    // CG: eqx-half-moons-again — (97N, Dec 28) the half-moons (Shinjiro alive only)
+    { ifFlag: 'dead.shinjiro', then: [], else: [{ cg: 'eqx-half-moons-again' }] },
     { n: "Solar saw it first. Then Miseon. He was folding them the way she did: a half-moon pinched shut, then the two horns of it brought round and pressed together at the back, so that it sat up on the tray fat and round-bellied like a little hat. Not the way the Korean grocer sold them. Not Hyein's pleats. Miseon's, exactly, the press of the thumb at the back, the twist. He did it without looking, talking the whole time to Mr. Kim about whether you could put cheese in one, his hands just doing it." },
     { n: "Solji, at the counter with her hands in the filling, saw it too." },
     { s: 'solji-runners', f: 'neutral', t: "...Haechan. Where did you learn that? You did them like that in— you did them like that before. Where did you learn it?" },

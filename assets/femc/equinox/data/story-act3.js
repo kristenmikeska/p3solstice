@@ -126,6 +126,8 @@
     { choose: [
       { t: "(Take the rice cake out of her hand.)", flag: 'eqx-wake-box', then: [
         { n: "Solar took it out of her hand. Not gently. The girl looked at her, wet-faced, startled, *what?*, and Solar didn't have anything to say that she could say, so she said *sorry, I— sorry*, and put it back in the box and put the lid on, and tied the string again with her fingers shaking so that it took three tries." },
+        // CG: eqx-twelve-boxes — (95A, Dec 28) the stack of boxes
+        { cg: 'eqx-twelve-boxes' },
         { n: "Then she picked up the whole row of boxes, all twelve, in a stack against her chest that came up to her chin, and walked out of the side door with them into the alley, and stood there in the heat with them, and didn't know what to do next." },
         { n: "Shinjiro found her there. He didn't ask. He took the stack out of her arms, all of it, the way he'd taken the pot off the stove in May, and walked to the bins at the end of the alley, and put them in, one at a time, very neatly, and put the lid on, and stood with his hand flat on the lid for a second, and wiped his hand on his coat." },
         { s: 'shinjiro', f: 'neutral', t: "...Nobody saw. Go back in." }
@@ -165,6 +167,8 @@
     { n: "Three knocks. Then her name, through the door, low. Then his own. Then nothing, which was the part of the procedure that was the point, and she went to her window, as she'd gone to her window every time he'd done it since April, and looked down, and he was standing at the gate under the light where she could see him, with his hands where she could see them, and he lifted the left one and waved, Hanni's addition, the way you'd wave at a ship." },
     { n: "It was twenty to twelve. She went down." },
     { n: "Minji was at the corner, under the next streetlight down, sitting on a low wall with her camera in her lap, not filming. She lifted a hand when Solar came out. Twos. She'd walked him over. She'd walk him back. She was looking very carefully at the other end of the street." },
+    // CG: eqx-through-the-bars — (95B, Dec 28) through the bars
+    { cg: 'eqx-through-the-bars' },
     { n: "Jaehyun didn't come through the gate. He stayed on the other side of it, on the pavement, with the bars between them, his hands on two of them, which was so like him that Solar almost laughed: the boy who'd built a whole procedure out of not being let in." },
     { s: 'jaehyun', f: 'neutral', t: "I owe you something. I've owed you it since June. I keep not giving it to you." },
     { s: 'solar', f: 'neutral', t: "You don't owe me anything." },
@@ -206,6 +210,7 @@
     ] },
     { n: "At twelve, the red came." },
     { dark: true },
+    { cg: null },
     { n: "It came over the street the way it always did, all at once, the lamps going the color of the inside of an eyelid, the hum coming up out of the ground, and down the hill in every house the coffins rose in the beds; and Jaehyun, on the other side of the bars, didn't flinch anymore. Nobody flinched anymore. That was the thing nobody said." },
     { n: "Minji had her camera up. She was filming down the hill, toward the river, the way she filmed every night. She lowered it after a minute and looked at the little screen and then held it up so Solar could see across the gate." },
     { n: "In the window of the house across the street, a coffin on a bed. Standing on its end the way they stood. Turned, not toward the island, not toward the house's own front door, not quite toward the river anymore either, but a few degrees past it, along the bank, downstream." },
@@ -360,6 +365,8 @@
     { s: 'akihiko', f: 'neutral', t: "Left shoulder. Together. On three." },
     { s: 'haechan', f: 'neutral', t: "On *three*, or on the *three*? Because—" },
     { s: 'akihiko', f: 'serious', t: "On three, Lee." },
+    // CG: eqx-three-corks — (95C, Dec 28) the cork stall
+    { cg: 'eqx-three-corks' },
     { n: "They fired on three. Both corks hit the left shoulder in the same instant with a sound like a single slap, and the bear went over backward off the shelf, and Ken said *YES* so loud that the taiko drummers looked round." },
     { n: "Then there was the bear, on the counter, between them. And a pause. And Solar watched both of them understand that there was now going to have to be a conversation about who gave it to her, and both of them decide, in the same second and a half, that they would rather die." },
     { n: "Akihiko picked it up and held it out. To Ken." },
@@ -371,6 +378,7 @@
     { s: 'asahi', f: 'neutral', t: "...They're all facing the same way." },
     { s: 'junkyu', f: 'neutral', t: "Because the guy's got a filter going. It's current. It's physics. Give me another scoop." },
     { s: 'asahi', f: 'neutral', t: "The filter's on that side. They're facing that way. Against it." },
+    { cg: null },
     { n: "Solar looked. Two hundred little red fish in a blue plastic pool under the lanterns, all of them, every one, hanging in the water with their noses pointed the same way, out past the end of the stalls, past the torii, downhill, toward the river." },
     { n: "Mark was at the end of the row, by the mask stall, in his coat." },
     { n: "In August. At a summer festival, at seven in the evening, in a heat that had people fanning themselves with the paper programs. The December coat, buttoned. It was damp all over, the way it had been damp since he came, dark at the shoulders as if he'd just walked in out of snow, in a heat that dried everything else in minutes. He looked at the masks, foxes and cats and a smiling white woman's face, and didn't buy one. His hand was on the front of his coat, the inside pocket on the left, pressed flat. He didn't seem to know it was." },
@@ -484,6 +492,8 @@
     { n: "Not just theirs. All of them. The whole river of lights, the hundred little lanterns going down to the sea: in the middle of the river, about fifty meters down, the leading ones slowed, and turned on the current the way a boat turns at anchor, and stopped. The ones behind came up and bumped against them gently and stopped too. The river kept flowing. You could see it flowing, brown and slow, the reeds at the edge leaning with it. The lanterns sat on top of it, still, as if somebody had put a hand flat on the water." },
     { n: "A murmur went down the bank. People standing up. A woman laughed, uncertainly. Somebody said *the tide*, and somebody else said *it's a river*." },
     { n: "Then the lanterns started to come back." },
+    // CG: eqx-lanterns-come-back — (95D, Dec 28) the lanterns come back
+    { cg: 'eqx-lanterns-come-back' },
     { n: "Slowly. Against the current. All of them, together, the whole long line of little lights turning round and coming back up the river the way they'd gone down it, past the bank where the town stood watching with its matches still in its hands, past the families and the old couples and the children, past Ken, who had taken a step back and then another, and kept coming, upstream, unhurried, steady, the candles not even flickering, toward the bend." },
     { n: "Solar knew the bend before she looked. Where the river curved round behind the gardens of the old houses on the river street. Where the boarding house garden came down to the water in three stone steps, under the persimmon tree." },
     { n: "Mrs. Oka was standing on the bottom step." },
@@ -695,11 +705,14 @@
     { s: 'kim-mom', f: 'serious', t: "Mm." },
     { n: "That was all. She picked up her chopsticks again. She didn't look at him for the rest of breakfast. She didn't need to; everybody at the table could feel her not looking at him. Cherry, beside him, kept her eyes on her bowl and her hand on his sleeve under the table, and Jihoon sat down again very slowly, as if the cushion might not be there." },
     { place: 'The Oka Boarding House · The Long Table', time: 'Morning', bg: 'eqx-oka-kitchen', music: 'eerie', soft: true },
+    // CG: eqx-six-parents — (95E, Dec 28) the six over tea
+    { cg: 'eqx-six-parents' },
     { n: "Mrs. Oka went round with the tea. She knew how they took it. All six. She hadn't asked. Black for Jaesang. Barley for Taejoon, very hot. Milk and two sugars for Mr. Kim, who said *how did you know* in delight and was told *oh, I just knew, I always know*. She stood behind each of them as she poured, close, and when she straightened up she let her gloved hand rest a moment on each mother's shoulder, the way you'd rest a hand on a daughter's." },
     { s: 'mrsoka', f: 'neutral', t: "Such a long way. Such a long way you've all come. For her." },
     { s: 'mrsoka', f: 'neutral', t: "You'll want to take her home, of course. Of course you will. Every mother does." },
     { n: "She said it softly, pouring Miseon's tea. Miseon's hand on her cup went still. Solji, across the table, looked up at Solar. Mrs. Kim, at the end, didn't look up, and her knuckles round her chopsticks went white." },
     { n: "Nobody said anything. Mrs. Oka didn't seem to need anybody to. She went back to the kitchen with the pot, humming." },
+    { cg: null },
     { n: "Three men in dark suits came at nine. Mitsuru met them at the gate and brought them in and stood them at the end of the table, and they bowed together, three of them, in a row." },
     { s: 'mitsuru', f: 'neutral', t: "Mr. Ishida. Mr. Kubo. Mr. Sakai. From the Group. They'll be at the house. Day and night. Wherever you go in the town, one of them will be with you. They're very good. They've worked nights before; they know what nights are like here." },
     { n: "Ishida was the oldest, gray at the temples, with a face like a closed door and very kind eyes. Kubo was young, round-faced, with an earpiece that kept slipping; he pushed it back in twice during the bow. Sakai was tall and said nothing at all. They'd been, Mitsuru told Solar later, in the hall, in the Group's night unit, years ago, before any of this. Men who'd stayed awake when the town went green, and been paid not to talk about it. She'd picked them herself." },
@@ -752,6 +765,8 @@
     { s: 'jaesang-runners', f: 'neutral', t: "...Thank you." },
     { n: "Ishida bowed. Jaesang, after a second, a little stiffly, a little late, bowed back. Solar had never once seen her father bow to anyone." },
     { place: 'Iwatodai Station · Bench', time: 'Daytime', bg: 'iwatodai-station', music: 'joy', soft: true },
+    // CG: eqx-treaty-bench — (95F, Dec 28) the bench
+    { cg: 'eqx-treaty-bench' },
     { n: "They sat on the bench outside the station afterward, all five of them in a row in the heat, three fathers and two children, with rice balls and Kit Kats and a bottle of water, the trains going over, and it was so ordinary that Solar forgot, for nearly ten minutes, to be afraid of anything." },
     { n: "Then Mr. Kim took a small notebook out of his fleece pocket. A small notebook with a stiff cover. With *WHO GETS CAUGHT FIRST: SEASON TWO* on it in marker, and, underneath, newer, in different marker, *WHICH DAD WINS.*" },
     { s: 'solar', f: 'surprised', t: "...Where did you get that." },
@@ -917,6 +932,8 @@
     { s: 'mrsoka', f: 'happy', t: "Look at it. Isn't it lovely. Everyone at one table. I always wanted a big table." },
     { s: 'mrsoka', f: 'neutral', t: "It's the harvest moon on the twenty-third. Did you know? The big one. On the equinox. It hardly ever falls on the equinox; I've only seen it twice. Day and night the same length, and the biggest moon of the year." },
     { s: 'mrsoka', f: 'neutral', t: "We'll have a moon-viewing. All of us. Down by the sea, at the park, where you can see it come up out of the water; I'll do the dango. A hundred dango. Your mothers will help me. Won't you stay for the moon, Solar-chan? All of you. Every one. Stay for the moon." },
+    // CG: eqx-forty-faces — (95G, Dec 28) the gloved hand
+    { cg: 'eqx-forty-faces' },
     { n: "Down the table, every head turned. Forty faces in the lamp light. The mothers, with the dishes in their hands. Haechan, halfway through a bowl of rice, very still. And in the garden doorway, on the step, Koromaru, standing up." },
     { choose: [
       { t: "We'll stay for the moon. Of course we will.", tally: { cakes: 1, 'asks.solar.moon': 'yes' }, flag: 'eqx-moon-stayed', then: [
@@ -944,6 +961,7 @@
     { n: "She held the phone up. One screen. Eleven names on it, since July. Solar read them under the lamp. Her own was on it, once. Shinjiro's, twice. Koromaru's, with a dog emoji, every single day." }, // Dec 12 2026 (review) (Danielle arrived 7/6)
     { s: 'danielle', f: 'neutral', t: "...Your mothers aren't on it. None of them. Not once. I've been watching since the twenty-sixth." },
     { n: "She put the phone away. She didn't say anything else; that was the thing about Danielle, she never said the second thing. She just looked at Solar across a meter of hot pavement with an expression that, on anybody else, Solar would have called pity, and then went back to watching the window." },
+    { cg: null },
     { n: "Inside, through the glass, in the lamp light, the three mothers were laughing at something together at the kitchen door, in Mrs. Oka's aprons, with the persimmon tree black against the last of the light behind them." },
     { n: "Akihiko texted the hour at one. *66:31.* And then: *it went up eight seconds tonight. Eight. Nobody died. I checked. I called round. Everybody's alive.* And then: *so what got fed.*" }
   ] },
@@ -1031,6 +1049,8 @@
     { s: 'mrsoka', f: 'happy', t: "*Open the door. It's only me.*" },
     { n: "Solji laughed. A little too loud. Mrs. Kim laughed. Miseon didn't. Mrs. Oka laughed too, delighted, *oh, I always loved that part, I always did the voice*, and turned back to the steamer, and the three mothers stood with their hands in the dough and looked at each other and then, all at once, as if somebody had said *carry on*, went back to pinching moons." },
     { place: 'The Oka Boarding House · Kitchen Door', time: 'Evening', bg: 'eqx-oka-kitchen', music: 'eerie' },
+    // CG: eqx-four-women-one-bowl — (95H, Dec 28) the four at the counter, Aigis in the door
+    { cg: 'eqx-four-women-one-bowl' },
     { n: "Aigis came at six. With Yunjin; twos. She stood in the kitchen doorway and didn't come in, and Mrs. Oka said *come in, come in, child, there's plenty*, and Aigis said *thank you, I will stand here*, and stood there." },
     { n: "Solar knew what she was doing. She'd known since the funeral hall. She watched Aigis's head tip very slightly to one side, the way it tipped on the dorm roof at midnight; and she watched her eyes, which didn't move, which were fixed on the counter, on the four women at it, the three mothers and the landlady, who'd come away from the stove now with the first steamer of finished moons and was standing among them, shoulder to shoulder, her gloved hands in the same bowl as theirs." },
     { n: "Four women at one counter, close as a family, all their hands in one bowl of white dough, in a cloud of steam and pine and flour so thick it hung in the air like snow in the lamp light." },
@@ -1057,6 +1077,7 @@
         { n: "She threw it in the river on the way home. It didn't float. It went straight down, as if something had been waiting underneath to take it." }
       ] }
     ] },
+    { cg: null },
     { n: "Walking back up the hill at seven, in twos, Aigis said one more thing. She said it to the road ahead of them, not to Solar." },
     { s: 'aigis', f: 'neutral', t: "I'm going to tell Mitsuru-san tonight. She asked to be told first. I'll tell her it was one of four. She'll ask me which four." },
     { s: 'aigis', f: 'sad', t: "...I would very much like to have been interrupted again." },

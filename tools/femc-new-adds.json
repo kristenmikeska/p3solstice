@@ -82337,6 +82337,1697 @@
         "assets/femc/equinox/art/walk/solar-settings-5.webp"
       ],
       "placement": "wired Dec 18 2026 (Act VI art; see the touched files' \"Dec 18\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-piano.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-piano.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "4dde223c9ce3b2b334e48127441320d3c88214e939dba695b4772274e66327f6",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/piano.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-piano (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-piano <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/piano.webp": "b9a4fd90f1c01efe7bb9f5f4806bb98ba8cd6cae6d3ce62720d11f2cadf90855"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-shrine-steps.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-shrine-steps.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0b8d8b2ba8e6fcff57b258e4badbe89702e0160a90c24904e232500125f4df24",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/shrine-steps.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-shrine-steps (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-shrine-steps <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/shrine-steps.webp": "7dcd2afff6041267fd18b6955d2065c4897135815d0f528f1074fdaba54929e7"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-cream-buns.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-cream-buns.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "b643bd6bd9db6021d882f6fe8fbf9d2b9516932636a2ff72065bf5c4b183edd9",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/cream-buns.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-cream-buns (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-cream-buns <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/cream-buns.webp": "7c8c63023ed0c4950285ff45488f28d1c86534883e672af1bc68b29c9f1adbea"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-bucket.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-bucket.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "d6d6c9f16160afd1a939da39e21530f622e9a8fe239d480e161a19cea49e3e5d",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/bucket.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-bucket (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-bucket <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/bucket.webp": "f0f9880b4b468759c1aa667226bbe46deecb562da4fd954c0e573993f9cd4a30"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-shaved-ice.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-shaved-ice.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "bacf01d0156248120bc670e60f4b4cbd12b390f67012b2ef10ab50666b818cfe",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/shaved-ice.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-shaved-ice (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-shaved-ice <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/shaved-ice.webp": "feedbce58c4c331860b445e15b167ad3cb4b6db893d86c00eeea63c448c1390f"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-hand-stamp.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-hand-stamp.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "517a63ee5d564a340a5ddbe359cbcb6ad01585898c789e9ccc4757c65cf58e31",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/hand-stamp.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-hand-stamp (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-hand-stamp <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/hand-stamp.webp": "c2e5ce3422ab5c1e459dbddd04824983dbc3c295a939205f9cb1214f9709896d"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "tp-equinox-folders.png",
+      "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/tp-equinox-folders.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "f6c2c9ec16886d4c778f29d9781dd16f6bbfb7b4a27987e7ab9dcaa72500d992",
+      "status": "integrated",
+      "destination": "assets/femc/game/art/texts/equinox/folders.webp",
+      "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+      "placement": "text photo slot tp-equinox-folders (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+      "tool": "python3 tools/femc-text-photos.py tp-equinox-folders <source>",
+      "outputs": {
+        "assets/femc/game/art/texts/equinox/folders.webp": "0352c2649fccfc44b734d98d6c53ab39a71eae2cf11d69449abcd535fd415a37"
+      }
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-next-bed.png",
+      "size": 2168939,
+      "sha256": "cf4caacdc2ce975ef81e99bec6e89b3e80f7c66f7f338275797cfa5aa53ecb6c",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-next-bed.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-first-midnight.png",
+      "size": 2527137,
+      "sha256": "2f9f6155611594d2691cac97652b8846a0ff421c9bb536000c173f41340368de",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-first-midnight.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-two-places.png",
+      "size": 2526404,
+      "sha256": "9b82ac9a760dfed16a927e113620b1870f458f516360617e17528e93528d050d",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-two-places.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-night-manager.png",
+      "size": 2566196,
+      "sha256": "cd6fdac53232e102017be7d700c2c4278100fb2e58e09abdf5fd197595444ef7",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-night-manager.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-beach-golden-week.png",
+      "size": 3016431,
+      "sha256": "4600f894257a7902cab72b58a9830c449d74251c014ff6602138f036a862fe6a",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-beach-golden-week.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-cards-in-the-rain.png",
+      "size": 2707892,
+      "sha256": "2607157d0a28f50a1f0656f5dd786aee7ffbf2d8052f71e9e30f98b953963f28",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-cards-in-the-rain.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-tin-on-the-counter.png",
+      "size": 2265216,
+      "sha256": "2458484ff98dfcb57438f197430dd57988063dc119319fec80659e6f0cea2e01",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-tin-on-the-counter.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-invisible-bow.png",
+      "size": 2411661,
+      "sha256": "428a100b80bb049b89a9ca2dec6d8793b0c49fdcfe2eee2db914dcefd76117d8",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-invisible-bow.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-long-table-rain.png",
+      "size": 2622317,
+      "sha256": "e7db0ce5e1d7a66e3ed2ff1353b41dfc005f7bf18cb5c37c9b6c0c1a1a71038f",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-long-table-rain.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-thirteenth-call.png",
+      "size": 2092600,
+      "sha256": "9fb43843546cae70c277966186213638f61e6210e9c10fc04291c03b61055900",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-thirteenth-call.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-watch-on-the-step.png",
+      "size": 2919007,
+      "sha256": "89c001906341e2aadb211d26d3f06616874c7f28770a5ec1fa7f7737e0c6c36f",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-watch-on-the-step.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-claw-by-itself.png",
+      "size": 2334340,
+      "sha256": "094b790872621d3aa71528af8b70ab7c46ecf2329ad0afb179f5c637a54dfd18",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-claw-by-itself.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-twelve-boxes.png",
+      "size": 2074337,
+      "sha256": "f207d6740f6f7e4f3fb943e60881f6e96ab9ae0d0203cd4a28f0677fb8a7dd74",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-twelve-boxes.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-through-the-bars.png",
+      "size": 2393220,
+      "sha256": "3a771f580fd5618e43b7b502b32d4583b4a2b9cf69bb0ec8bac8d4a6b98d3537",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-through-the-bars.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-three-corks.png",
+      "size": 2785978,
+      "sha256": "79f0a89d42dd474843eb090f5cddfb17219c39bb5bba503c3066877fcdee6e03",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-three-corks.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-lanterns-come-back.png",
+      "size": 2644908,
+      "sha256": "936071481c442024e6e27001f2961a64250d11841bca294c82a50c5b8553b4da",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-lanterns-come-back.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-six-parents.png",
+      "size": 2876526,
+      "sha256": "af90b29306b6e206f7bf9118bf7c27b73c6ff7e5a8615224102087880918d017",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-six-parents.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-treaty-bench.png",
+      "size": 2748589,
+      "sha256": "1e12a8bf9564a791def2de8c6a859607cdba04ce0989430f9ee9e748b85c6403",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-treaty-bench.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-forty-faces.png",
+      "size": 2942987,
+      "sha256": "577613ce5debef75f08ea9d157eca0f64da3470130eeb730e020f9f57df8138e",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-forty-faces.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-four-women-one-bowl.png",
+      "size": 3015364,
+      "sha256": "4639e1b826b81ebce030532f9730e35329366eb21980c4bef6039de3e2aa014f",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-four-women-one-bowl.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-cream-thread.png",
+      "size": 2522925,
+      "sha256": "ec0f78f1fb0f7cc1bf17717f12594d847a7f3ffd81081a92f98a6756491de390",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-cream-thread.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-washing-line.png",
+      "size": 2985086,
+      "sha256": "cde65e04cf2ea5973c5e6a94bc8f1b2fded06a321716e71baf7c8b6d04ff81f8",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-washing-line.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-double-knots.png",
+      "size": 2554962,
+      "sha256": "581f13d3e233e10095e542fc91f51adddae5d22037f1a4d46abe23533b7d9b7b",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-double-knots.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-road-home-shoes.png",
+      "size": 2448202,
+      "sha256": "885066afc934f09807245a1683b5b7f7abd718fd020162bcda0aa069d8520727",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-road-home-shoes.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-in-her-voice.png",
+      "size": 2168778,
+      "sha256": "6da9b59ffc6e312175dbe3e5230872db74ea184a0c11e46d4628ddeada35bae9",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-in-her-voice.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-seam-dawn.png",
+      "size": 3059980,
+      "sha256": "9f0dd5c84cefbe8637b1aa3f3b9a4b191dce3f5e19618705e298614dacad5359",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-seam-dawn.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-gold-line-door.png",
+      "size": 2055057,
+      "sha256": "e02a056df63dc63a807e1cfb217385c9f21fe85d2b9bca2ec6b33971819a97b3",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-gold-line-door.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-six-meter-banner.png",
+      "size": 2775095,
+      "sha256": "b61585a4b84fbbc574f7aa5a38042afbb0cd71fc1e96cc88f1a7d599f8924470",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-six-meter-banner.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-first-snow-red.png",
+      "size": 2076930,
+      "sha256": "341bff8557f2655bb41f06eafde5a15eb0399cfe96226802771c6025bd65139f",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-first-snow-red.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-photograph-instead.png",
+      "size": 2009333,
+      "sha256": "6b62142c679591b422ecc63b1c51aa09fe91ebf35415dcced40df5e61d8f9904",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-photograph-instead.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-christmas-eve-voice.png",
+      "size": 2402643,
+      "sha256": "0dce248abdf52a51b002a56e6a40c132daa254a4cf2f56d15b3453f6d8981f2b",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-christmas-eve-voice.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-oranges-ward.png",
+      "size": 2043326,
+      "sha256": "b27e7b81c1deb95732d39b951b1ccfbfdb9719fa3658f76b1b3ad354bf291bae",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-oranges-ward.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-plain-white-cups.png",
+      "size": 1821250,
+      "sha256": "7525b953553a7362d01fe0d31a89e0c74fa32a1db8cdd1cfa0b472b04a15dbce",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-plain-white-cups.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-one-more-box.png",
+      "size": 1962844,
+      "sha256": "5e96f6130e9f6287b3bb2882fa8f00b817598928537d67fa8f67a8994e1c5e69",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-one-more-box.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-gray-strand.png",
+      "size": 2256706,
+      "sha256": "9e209fe4528e8ccf17b2b2ba8ffb2114703bb69cf4a6ae0cfd945061d7e70088",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-gray-strand.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-three-tables-toast.png",
+      "size": 2357818,
+      "sha256": "fdb0f1116f838f7d3c4588ad49a313877663350154720566edef703dd57f3e47",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-three-tables-toast.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-off-the-platform.png",
+      "size": 2838875,
+      "sha256": "979ccc69b86b06f2d56b81c8acbbcd58863c73373466310eb4e018e8c2f4b65f",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-off-the-platform.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-persimmon-tree.png",
+      "size": 2889555,
+      "sha256": "5bf0bcdd4e60d82bbe9110544da16154bf8813ee5d3b4cc4991e287fd1be8987",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-persimmon-tree.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-shoebox-chapel.png",
+      "size": 2039587,
+      "sha256": "03ef583541ffaa06750b45a1e4b80e31aa3f812e186bc1919e5c35073b71063b",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-shoebox-chapel.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-boarding-up.png",
+      "size": 2933094,
+      "sha256": "3638a768ee7fe7e7a059e9ca160471205703fc9606399b27d7e460ba986f5293",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-boarding-up.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-tea-for-the-rows.png",
+      "size": 2565762,
+      "sha256": "3ec26ce66c11a3c8d183dc726c73fd203fae0e0ceaf71e9b1bc4b542907abd5c",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-tea-for-the-rows.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-snow-day.png",
+      "size": 2974004,
+      "sha256": "5f0810ecf2e5f3e3b2d068db49c8e3685b3460e6b16913f8f6c93a314bc9be04",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-snow-day.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-dry-place.png",
+      "size": 2570974,
+      "sha256": "ac9859778659cb771ba9441019398f8a1e81c66fe5fa70498aee1762afb037b6",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-dry-place.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-coat-front-steps.png",
+      "size": 2366222,
+      "sha256": "7bdc63e8a4afaf0d25df77f505a12b053845e654cb5027c2c197a8d42255240e",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-coat-front-steps.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-white-saucer.png",
+      "size": 2298456,
+      "sha256": "8442d381bf469bd0b5bc90b632a43b5c297c018a98b4a4b25dffb795583e8b73",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-white-saucer.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-dryer-at-eleven.png",
+      "size": 1983751,
+      "sha256": "796a4e2394961571142ba95307221ab83cc473a48f67d671090ba7e3d3dba69a",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-dryer-at-eleven.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-everybody-look.png",
+      "size": 2707465,
+      "sha256": "1b34f239e6e6672eb62ed8f823e5ae0b8b8e85562b32c6f940200003c7aa1e33",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-everybody-look.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-pulse-ankle.png",
+      "size": 2075098,
+      "sha256": "73d606d10233a99659e68df7d746d76c9106c370629d0ddcd42eeca963115278",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-pulse-ankle.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-half-moons-again.png",
+      "size": 2379897,
+      "sha256": "5edceb45ff251e0f1f66e46026bf90f33f7091e08a33da4d9e43144ffde5a4d9",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-half-moons-again.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-aki-shallows.png",
+      "size": 2358385,
+      "sha256": "3f262244f72590ebf0e53116c051a835a36a0a7de3b0746c6a16c2feecc66844",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-aki-shallows.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-aki-ring-edge.png",
+      "size": 2375894,
+      "sha256": "5051296616ebf6a692296be37ab09f842c0623783d062e522bdaab1c5f9f19c8",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-aki-ring-edge.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-aki-roof-sleet.png",
+      "size": 2554919,
+      "sha256": "ae4b9631fc5741a9a69572aa71a6e76fbc4bad402bfc5859e750ef0f2161579d",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-aki-roof-sleet.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-aki-open.png",
+      "size": 2593695,
+      "sha256": "dde32fc1d84446a877bc54082cb522a7093491e62e874433c85699413fcf20e8",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-aki-open.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-junpei-ballpark.png",
+      "size": 2521731,
+      "sha256": "14b6bd6e96eb88c9320b0375fdfcfd3c7759bba348be3fafc479e3955097eb1e",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-junpei-ballpark.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-junpei-snow-bench.png",
+      "size": 2227871,
+      "sha256": "18c2422af50ad663ee7938b21ee3a5fc97286cc35e94e330c37e1943174858e4",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-junpei-snow-bench.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-kazuha-sprung-floor.png",
+      "size": 2098111,
+      "sha256": "38a1a4a04d015491127cbe345bf6054008abd08850bbc1cb40be3163e5792720",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-kazuha-sprung-floor.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-kazuha-first-position.png",
+      "size": 2572837,
+      "sha256": "cc061af623cf31b4447db28b140ae596b81fd6883ccccee0fb7f120419e6b0c3",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-kazuha-first-position.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-sakura-dead-air.png",
+      "size": 2316447,
+      "sha256": "f47a2b6000733b66884adfcb1ace3841f2b3932c433c125cbbc254a4fc9d7c79",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-sakura-dead-air.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-sakura-highlights.png",
+      "size": 2033589,
+      "sha256": "d3ee6e3050897bdaf769217a038d4f1dbee7d3fdfe0f8f693a24e08e444412dc",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-sakura-highlights.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-one-note.png",
+      "size": 2194827,
+      "sha256": "93897d34a895dccf75a9c831161844ef2d3754ee47a973aec814974d4a3b7957",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-one-note.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-eunchae-1989.png",
+      "size": 2622657,
+      "sha256": "dd332a8ed8bb655a75fa9ce47232886ff4af8b57addcdaf065a536599f6f65c5",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-eunchae-1989.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-kazuha-postcards.png",
+      "size": 2402963,
+      "sha256": "dc8b58ed1c822b21f9dbe7a870289210fdb37d0ae5a153f558a62b09f8200eb3",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-kazuha-postcards.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-surname-box.png",
+      "size": 2239047,
+      "sha256": "96f78a8e608ee0d036d1cf19c9b7bde627f176d5e4c8a928a01e09985f1b368e",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-surname-box-grad.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eqx-seventh-stair.png",
+      "size": 2088434,
+      "sha256": "a755c568e4525ac750e52f467bdc457c3651c1183e73244f2d895c0e76418b7d",
+      "status": "wired",
+      "destination": "assets/femc/cg",
+      "outputs": [
+        "assets/femc/cg/eqx-seventh-stair-bt2.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-mriori-portraits.png",
+      "size": 2145269,
+      "sha256": "cde8f01f8a1768fa30b7d83502715ffb92e186d856be061862d065bf8f2c56c1",
+      "status": "wired",
+      "destination": "assets/femc/portraits/mriori",
+      "outputs": [
+        "assets/femc/portraits/mriori/happy.webp",
+        "assets/femc/portraits/mriori/neutral.webp",
+        "assets/femc/portraits/mriori/sad.webp",
+        "assets/femc/portraits/mriori/serious.webp",
+        "assets/femc/portraits/mriori/surprised.webp",
+        "assets/femc/portraits/mriori/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-goto-portraits.png",
+      "size": 2539115,
+      "sha256": "b4d56d9b76b016634bbabee48e7c47bdf99d023a888fb3078c2df4ac8eaebb03",
+      "status": "wired",
+      "destination": "assets/femc/portraits/goto",
+      "outputs": [
+        "assets/femc/portraits/goto/happy.webp",
+        "assets/femc/portraits/goto/neutral.webp",
+        "assets/femc/portraits/goto/sad.webp",
+        "assets/femc/portraits/goto/serious.webp",
+        "assets/femc/portraits/goto/surprised.webp",
+        "assets/femc/portraits/goto/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-arai-portraits.png",
+      "size": 2421762,
+      "sha256": "9b4caa335e5b5422a8410e9886f92445481b9ed8035eac0f68d11bc2ed8f0e27",
+      "status": "wired",
+      "destination": "assets/femc/portraits/arai",
+      "outputs": [
+        "assets/femc/portraits/arai/happy.webp",
+        "assets/femc/portraits/arai/neutral.webp",
+        "assets/femc/portraits/arai/sad.webp",
+        "assets/femc/portraits/arai/serious.webp",
+        "assets/femc/portraits/arai/surprised.webp",
+        "assets/femc/portraits/arai/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-fisherman-portraits.png",
+      "size": 2428931,
+      "sha256": "76378400533fdbc567031b73ce9b1738ad1ee20cfc2f6cee5487a224bf05081d",
+      "status": "wired",
+      "destination": "assets/femc/portraits/fisherman-equinox",
+      "outputs": [
+        "assets/femc/portraits/fisherman-equinox/happy.webp",
+        "assets/femc/portraits/fisherman-equinox/neutral.webp",
+        "assets/femc/portraits/fisherman-equinox/sad.webp",
+        "assets/femc/portraits/fisherman-equinox/serious.webp",
+        "assets/femc/portraits/fisherman-equinox/surprised.webp",
+        "assets/femc/portraits/fisherman-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-hayashi-portraits.png",
+      "size": 2508727,
+      "sha256": "cb1f9c844e02483503f5f2ef45da89aa10bda39b05260e668d368881030f8ca4",
+      "status": "wired",
+      "destination": "assets/femc/portraits/hayashi-equinox",
+      "outputs": [
+        "assets/femc/portraits/hayashi-equinox/happy.webp",
+        "assets/femc/portraits/hayashi-equinox/neutral.webp",
+        "assets/femc/portraits/hayashi-equinox/sad.webp",
+        "assets/femc/portraits/hayashi-equinox/serious.webp",
+        "assets/femc/portraits/hayashi-equinox/surprised.webp",
+        "assets/femc/portraits/hayashi-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-kuroda-portraits.png",
+      "size": 2336050,
+      "sha256": "101cffa88a330b93838c55893221bfc8a0af5df8cfdbdc5569cdf005d4bc5d41",
+      "status": "wired",
+      "destination": "assets/femc/portraits/kuroda",
+      "outputs": [
+        "assets/femc/portraits/kuroda/happy.webp",
+        "assets/femc/portraits/kuroda/neutral.webp",
+        "assets/femc/portraits/kuroda/sad.webp",
+        "assets/femc/portraits/kuroda/serious.webp",
+        "assets/femc/portraits/kuroda/surprised.webp",
+        "assets/femc/portraits/kuroda/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-nozomi-portraits.png",
+      "size": 2016526,
+      "sha256": "93b4221f1c465273c9e6c59108a47804db55867789ba3bac31fc8a00332c3fbd",
+      "status": "wired",
+      "destination": "assets/femc/portraits/nozomi",
+      "outputs": [
+        "assets/femc/portraits/nozomi/happy.webp",
+        "assets/femc/portraits/nozomi/neutral.webp",
+        "assets/femc/portraits/nozomi/sad.webp",
+        "assets/femc/portraits/nozomi/serious.webp",
+        "assets/femc/portraits/nozomi/surprised.webp",
+        "assets/femc/portraits/nozomi/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-therapist-portraits.png",
+      "size": 2045696,
+      "sha256": "99003acdef7258fdb0ac253117327c24a8517ce2313dfc20dcbb160e79e10502",
+      "status": "wired",
+      "destination": "assets/femc/portraits/therapist",
+      "outputs": [
+        "assets/femc/portraits/therapist/happy.webp",
+        "assets/femc/portraits/therapist/neutral.webp",
+        "assets/femc/portraits/therapist/sad.webp",
+        "assets/femc/portraits/therapist/serious.webp",
+        "assets/femc/portraits/therapist/surprised.webp",
+        "assets/femc/portraits/therapist/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-nurse-portraits.png",
+      "size": 1980984,
+      "sha256": "01d7437af8d98ae09c1312483df50323e5a851dde17f506b062bf931a5a5a5dc",
+      "status": "wired",
+      "destination": "assets/femc/portraits/nurse-equinox",
+      "outputs": [
+        "assets/femc/portraits/nurse-equinox/happy.webp",
+        "assets/femc/portraits/nurse-equinox/neutral.webp",
+        "assets/femc/portraits/nurse-equinox/sad.webp",
+        "assets/femc/portraits/nurse-equinox/serious.webp",
+        "assets/femc/portraits/nurse-equinox/surprised.webp",
+        "assets/femc/portraits/nurse-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-stallkeeper-portraits.png",
+      "size": 2330843,
+      "sha256": "041befe8588c319634d851cbb468ac859f27acbb785b6ed8dc7d68329b37f74c",
+      "status": "wired",
+      "destination": "assets/femc/portraits/stallkeeper",
+      "outputs": [
+        "assets/femc/portraits/stallkeeper/happy.webp",
+        "assets/femc/portraits/stallkeeper/neutral.webp",
+        "assets/femc/portraits/stallkeeper/sad.webp",
+        "assets/femc/portraits/stallkeeper/serious.webp",
+        "assets/femc/portraits/stallkeeper/surprised.webp",
+        "assets/femc/portraits/stallkeeper/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-ichijo-portraits.png",
+      "size": 2141192,
+      "sha256": "9fc992d7c785dc4c71030aadcf0848439aef83992265e4dedb553433db8f0cf3",
+      "status": "wired",
+      "destination": "assets/femc/portraits/ichijo",
+      "outputs": [
+        "assets/femc/portraits/ichijo/happy.webp",
+        "assets/femc/portraits/ichijo/neutral.webp",
+        "assets/femc/portraits/ichijo/sad.webp",
+        "assets/femc/portraits/ichijo/serious.webp",
+        "assets/femc/portraits/ichijo/surprised.webp",
+        "assets/femc/portraits/ichijo/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-ishida-portraits.png",
+      "size": 1956275,
+      "sha256": "623b5301214196b9fb0a4f3baa58c44c6c13191c7acfa8fd1ae865c5233d8459",
+      "status": "wired",
+      "destination": "assets/femc/portraits/ishida-equinox",
+      "outputs": [
+        "assets/femc/portraits/ishida-equinox/happy.webp",
+        "assets/femc/portraits/ishida-equinox/neutral.webp",
+        "assets/femc/portraits/ishida-equinox/sad.webp",
+        "assets/femc/portraits/ishida-equinox/serious.webp",
+        "assets/femc/portraits/ishida-equinox/surprised.webp",
+        "assets/femc/portraits/ishida-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-edogawa-portraits.png",
+      "size": 2130745,
+      "sha256": "6cf7044ba2370d22cb4c3f500034556a705daf58d365eea5fb538bfd75068492",
+      "status": "wired",
+      "destination": "assets/femc/portraits/edogawa-equinox",
+      "outputs": [
+        "assets/femc/portraits/edogawa-equinox/happy.webp",
+        "assets/femc/portraits/edogawa-equinox/neutral.webp",
+        "assets/femc/portraits/edogawa-equinox/sad.webp",
+        "assets/femc/portraits/edogawa-equinox/serious.webp",
+        "assets/femc/portraits/edogawa-equinox/surprised.webp",
+        "assets/femc/portraits/edogawa-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-mitsuko-portraits.png",
+      "size": 2180946,
+      "sha256": "1ec3a59cad7c5458ea93af4fbab0d34c30bc388e73ae0382b1d9b43371c68e3c",
+      "status": "wired",
+      "destination": "assets/femc/portraits/mitsuko-equinox",
+      "outputs": [
+        "assets/femc/portraits/mitsuko-equinox/happy.webp",
+        "assets/femc/portraits/mitsuko-equinox/neutral.webp",
+        "assets/femc/portraits/mitsuko-equinox/sad.webp",
+        "assets/femc/portraits/mitsuko-equinox/serious.webp",
+        "assets/femc/portraits/mitsuko-equinox/surprised.webp",
+        "assets/femc/portraits/mitsuko-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-bunkichi-portraits.png",
+      "size": 2194673,
+      "sha256": "1ef3198887392224a9ad8eb8feb08bf90be9fb4bb7ab7db86c4682a502edb5f4",
+      "status": "wired",
+      "destination": "assets/femc/portraits/bunkichi-equinox",
+      "outputs": [
+        "assets/femc/portraits/bunkichi-equinox/happy.webp",
+        "assets/femc/portraits/bunkichi-equinox/neutral.webp",
+        "assets/femc/portraits/bunkichi-equinox/sad.webp",
+        "assets/femc/portraits/bunkichi-equinox/serious.webp",
+        "assets/femc/portraits/bunkichi-equinox/surprised.webp",
+        "assets/femc/portraits/bunkichi-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-tanabe-portraits.png",
+      "size": 2226860,
+      "sha256": "c41e89e0981a0b8afa0a9794bf66d3a63f1a0d63ec5fcdedaa72ca09ee214f6d",
+      "status": "wired",
+      "destination": "assets/femc/portraits/tanabe-equinox",
+      "outputs": [
+        "assets/femc/portraits/tanabe-equinox/happy.webp",
+        "assets/femc/portraits/tanabe-equinox/neutral.webp",
+        "assets/femc/portraits/tanabe-equinox/sad.webp",
+        "assets/femc/portraits/tanabe-equinox/serious.webp",
+        "assets/femc/portraits/tanabe-equinox/surprised.webp",
+        "assets/femc/portraits/tanabe-equinox/worried.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-hirata-portrait.png",
+      "size": 1792656,
+      "sha256": "90f1ebc75033cd4b67f799c23fd1627f1b891fc9008a7c0d8be361b47c4e10db",
+      "status": "wired",
+      "destination": "assets/femc/portraits/hirata-equinox",
+      "outputs": [
+        "assets/femc/portraits/hirata-equinox/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-hana-portrait.png",
+      "size": 1183204,
+      "sha256": "65999c3c9270535fe6d264dc0d43acbe91f40d685f40ec827f99bb836a3afe57",
+      "status": "wired",
+      "destination": "assets/femc/portraits/hana-equinox",
+      "outputs": [
+        "assets/femc/portraits/hana-equinox/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-sakamoto-portrait.png",
+      "size": 1353564,
+      "sha256": "f3f7e94915138514e89eb36673faa815ff67b07ccaa58c1d4f51cf9ca1b5529b",
+      "status": "wired",
+      "destination": "assets/femc/portraits/sakamoto-equinox",
+      "outputs": [
+        "assets/femc/portraits/sakamoto-equinox/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jbgray-portrait.png",
+      "size": 1482181,
+      "sha256": "d2965c449dc6f026e0614bc6091fd6fe7c3f776cc66bc54eb5508156510615c4",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jbgray",
+      "outputs": [
+        "assets/femc/portraits/jbgray/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jbtomoe-portrait.png",
+      "size": 1294218,
+      "sha256": "5c5e3789724ad506519f08da2966c3996e9d370bbdb04ebf279f208016c20cc0",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jbtomoe",
+      "outputs": [
+        "assets/femc/portraits/jbtomoe/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-doi-portrait.png",
+      "size": 1496941,
+      "sha256": "990d0a71e7fae3a5f2741bc44c82a49859abb55dd42badbe25a5e037fcee0831",
+      "status": "wired",
+      "destination": "assets/femc/portraits/doi-equinox",
+      "outputs": [
+        "assets/femc/portraits/doi-equinox/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jbarima-portrait.png",
+      "size": 1572640,
+      "sha256": "e42e3e73eac23743ba8ecf8a664d83e94ca8632061891112fda444de3cd88b05",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jbarima",
+      "outputs": [
+        "assets/femc/portraits/jbarima/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-saeki-portrait.png",
+      "size": 1537499,
+      "sha256": "cb88f7fc0f8087f6a5feee852e47b5ba9896521306cbcc170a98cf2838480312",
+      "status": "wired",
+      "destination": "assets/femc/portraits/saeki-equinox",
+      "outputs": [
+        "assets/femc/portraits/saeki-equinox/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jbkaito-portrait.png",
+      "size": 1431808,
+      "sha256": "af35e94f97b5f88dda3694109038ec1f132184e5b01022a1d1af512f8a1bb9d8",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jbkaito",
+      "outputs": [
+        "assets/femc/portraits/jbkaito/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-fujii-portrait.png",
+      "size": 1644977,
+      "sha256": "adaa8da69ee40312846eea88842b2055717def440c34935f415d55e7da5ab195",
+      "status": "wired",
+      "destination": "assets/femc/portraits/fujii-equinox",
+      "outputs": [
+        "assets/femc/portraits/fujii-equinox/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jbryo-portrait.png",
+      "size": 1938618,
+      "sha256": "e1ceff0cf7593976be091d54140de4d61d2bdfb04da4bcd91a88cb96e870da62",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jbryo",
+      "outputs": [
+        "assets/femc/portraits/jbryo/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jbsayo-portrait.png",
+      "size": 1357384,
+      "sha256": "cddf6897f4ecd1257b65e67651ddfdec3803c7f1b722a481e21ee8a868581af5",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jbsayo",
+      "outputs": [
+        "assets/femc/portraits/jbsayo/neutral.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-akihiko.png",
+      "size": 1295214,
+      "sha256": "00faeddeefb2d8dc497055aef57a57c7f0ed2887ffb5c30bb780e75456dc6e40",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/akihiko.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-shinjiro.png",
+      "size": 1238839,
+      "sha256": "d2dd837f7c79763b25eeb54c8ac96c01ab520930e631591bcb4b4fe280c83985",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/shinjiro.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-mitsuru.png",
+      "size": 1503447,
+      "sha256": "97cc274631530a3dbd1d574c4fea4eef0dc8a034e78955ad6b1796db78248dde",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/mitsuru.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-yukari.png",
+      "size": 1415068,
+      "sha256": "fb56c88a19e3d5f235c3ecec2f882362a17a1703d991fb13442f84098c36dfe7",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/yukari.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-aigis.png",
+      "size": 1441879,
+      "sha256": "d5c4c667944afe67f9064adc66a704915d4a4a19015ad9aadd6efb80c9575495",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/aigis.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-junpei.png",
+      "size": 1351849,
+      "sha256": "7d6d94ce73bd544c3a2d344d0fe20f2c3bb61be493c76c9f21acccc230e434b3",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/junpei.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-haechan.png",
+      "size": 1220284,
+      "sha256": "4a66958a574414db9054368df3708526869e3cf859bab611b34ee3256657bc8f",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/haechan.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-jungwon.png",
+      "size": 1233012,
+      "sha256": "4e4a3c9dfbe07abce9749bbcb42bf03f79bccb73197dbfb4d1d21495bf1dde68",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/jungwon.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-jihoon.png",
+      "size": 1479059,
+      "sha256": "d7f632bfe9f7a97c99632d6f253ad92e9ece63ae762ece6583bb7fe901c9bc9a",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/jihoon.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-minji.png",
+      "size": 1289525,
+      "sha256": "1260db225f1a90adfeaf411304f96fb15f8083aae9ae42108d9797c5a5f5fb5d",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/minji.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-hanni.png",
+      "size": 1594989,
+      "sha256": "ea182afcce0b90447387b1ef29c69631503ba2a7634f64f15fa92b0da9819886",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/hanni.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-hyein.png",
+      "size": 1344339,
+      "sha256": "864bdd02cffb9ec3e4d20b287d5e7d9a6847de4117b4e01de24a65c1405751fe",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/hyein.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-jaehyun.png",
+      "size": 1261636,
+      "sha256": "b1bfe3513f5018a6b0c156b49b83a06a0886f6f4f8e75cb93f0bbe1bfddf82ee",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/jaehyun.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-mark.png",
+      "size": 1293153,
+      "sha256": "b55841c8670951a1872cc26d0d30cde0eba2b53c5adacc32df100bb6887190a4",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/mark.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-danielle.png",
+      "size": 1634654,
+      "sha256": "08d526b0d0fe8fed87a80b6b6c643ac61fc4e2879a8b0e1466e599113705799b",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/danielle.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-cherry.png",
+      "size": 1370911,
+      "sha256": "6cd7ce5c1bc73ccaa34a45a1519be429e2a392bd6dacd1e3eb2f1a4117972ad3",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/cherry.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-elizabeth.png",
+      "size": 1300350,
+      "sha256": "8a9cf658ed8a04ee9321551e48e9ead304b506e63f94292486e092047a8a47e4",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/elizabeth.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-mrsoka.png",
+      "size": 1570876,
+      "sha256": "3cede1ac01a110abac700890ef2bef48133a6de89959fc096f52c50c5ade725c",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/mrsoka.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-body-hanne.png",
+      "size": 1410819,
+      "sha256": "9865dd463ba3d52cffcc0d51871b5d4cdc051534ab4081b2f9201b412d4ae39d",
+      "status": "wired",
+      "destination": "assets/femc/equinox/art/bodies",
+      "outputs": [
+        "assets/femc/equinox/art/bodies/hanne.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-solar-portraits-2.png",
+      "size": 2522209,
+      "sha256": "c2ea24fb30d95ea95109a1f0ee85179d12461fccb7114f259cd07dd10f30472b",
+      "status": "wired",
+      "destination": "assets/femc/portraits/solar-equinox",
+      "outputs": [
+        "assets/femc/portraits/solar-equinox/angry.webp",
+        "assets/femc/portraits/solar-equinox/crying.webp",
+        "assets/femc/portraits/solar-equinox/laughing.webp",
+        "assets/femc/portraits/solar-equinox/smirk.webp",
+        "assets/femc/portraits/solar-equinox/scared.webp",
+        "assets/femc/portraits/solar-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jungwon-portraits-2.png",
+      "size": 2169889,
+      "sha256": "813824f39ff1d4c0483253334fb83a99ad607fe565193dfa958b3b1106309677",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jungwon-equinox",
+      "outputs": [
+        "assets/femc/portraits/jungwon-equinox/angry.webp",
+        "assets/femc/portraits/jungwon-equinox/crying.webp",
+        "assets/femc/portraits/jungwon-equinox/laughing.webp",
+        "assets/femc/portraits/jungwon-equinox/smirk.webp",
+        "assets/femc/portraits/jungwon-equinox/scared.webp",
+        "assets/femc/portraits/jungwon-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-jihoon-portraits-2.png",
+      "size": 2363790,
+      "sha256": "0c7c7d71edf137c781ef06a16d95f800d9c297f4534468ed40171530471b27c5",
+      "status": "wired",
+      "destination": "assets/femc/portraits/jihoon-equinox",
+      "outputs": [
+        "assets/femc/portraits/jihoon-equinox/angry.webp",
+        "assets/femc/portraits/jihoon-equinox/crying.webp",
+        "assets/femc/portraits/jihoon-equinox/laughing.webp",
+        "assets/femc/portraits/jihoon-equinox/smirk.webp",
+        "assets/femc/portraits/jihoon-equinox/scared.webp",
+        "assets/femc/portraits/jihoon-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-minji-portraits-2.png",
+      "size": 2168308,
+      "sha256": "22e132117a598061ece2cd2a80b323d6d14a5d93f37e3882dc6d8f9aa2f50660",
+      "status": "wired",
+      "destination": "assets/femc/portraits/minji-equinox",
+      "outputs": [
+        "assets/femc/portraits/minji-equinox/angry.webp",
+        "assets/femc/portraits/minji-equinox/crying.webp",
+        "assets/femc/portraits/minji-equinox/laughing.webp",
+        "assets/femc/portraits/minji-equinox/smirk.webp",
+        "assets/femc/portraits/minji-equinox/scared.webp",
+        "assets/femc/portraits/minji-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-shinjiro-portraits-2.png",
+      "size": 2020308,
+      "sha256": "559a259af8c8551efcaf7beadcf07bc4223536ba2f231466376d40d3b8ddd2c6",
+      "status": "wired",
+      "destination": "assets/femc/portraits/shinjiro-equinox",
+      "outputs": [
+        "assets/femc/portraits/shinjiro-equinox/angry.webp",
+        "assets/femc/portraits/shinjiro-equinox/crying.webp",
+        "assets/femc/portraits/shinjiro-equinox/laughing.webp",
+        "assets/femc/portraits/shinjiro-equinox/smirk.webp",
+        "assets/femc/portraits/shinjiro-equinox/scared.webp",
+        "assets/femc/portraits/shinjiro-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-yunjin-portraits-2.png",
+      "size": 2691378,
+      "sha256": "ebbbca5ae96ad9e5c9a388dd1f647bbd990c7d76e45c668ee93f68fbed4c54a1",
+      "status": "wired",
+      "destination": "assets/femc/portraits/yunjin-equinox",
+      "outputs": [
+        "assets/femc/portraits/yunjin-equinox/angry.webp",
+        "assets/femc/portraits/yunjin-equinox/crying.webp",
+        "assets/femc/portraits/yunjin-equinox/laughing.webp",
+        "assets/femc/portraits/yunjin-equinox/smirk.webp",
+        "assets/femc/portraits/yunjin-equinox/scared.webp",
+        "assets/femc/portraits/yunjin-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-hanni-portraits-2.png",
+      "size": 2607573,
+      "sha256": "caf0b0e583b54f1af53ea7903381e966e87d9360d43702e3c382c9d5fef2ab3d",
+      "status": "wired",
+      "destination": "assets/femc/portraits/hanni-equinox",
+      "outputs": [
+        "assets/femc/portraits/hanni-equinox/angry.webp",
+        "assets/femc/portraits/hanni-equinox/crying.webp",
+        "assets/femc/portraits/hanni-equinox/laughing.webp",
+        "assets/femc/portraits/hanni-equinox/smirk.webp",
+        "assets/femc/portraits/hanni-equinox/scared.webp",
+        "assets/femc/portraits/hanni-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-hyein-portraits-2.png",
+      "size": 2564194,
+      "sha256": "375b35495806187588564fbbb55531af70f71fda81b60efd62e5ce0472532a44",
+      "status": "wired",
+      "destination": "assets/femc/portraits/hyein-equinox",
+      "outputs": [
+        "assets/femc/portraits/hyein-equinox/angry.webp",
+        "assets/femc/portraits/hyein-equinox/crying.webp",
+        "assets/femc/portraits/hyein-equinox/laughing.webp",
+        "assets/femc/portraits/hyein-equinox/smirk.webp",
+        "assets/femc/portraits/hyein-equinox/scared.webp",
+        "assets/femc/portraits/hyein-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
+    },
+    {
+      "batch": 250,
+      "source": "Femc Mode Images/Equinox/eq-mitsuru-portraits-2.png",
+      "size": 2300372,
+      "sha256": "abcfb1557783e335872ce6bc4428c4cf766e5d0bd3dc9afc776c76715cc49831",
+      "status": "wired",
+      "destination": "assets/femc/portraits/mitsuru-equinox",
+      "outputs": [
+        "assets/femc/portraits/mitsuru-equinox/angry.webp",
+        "assets/femc/portraits/mitsuru-equinox/crying.webp",
+        "assets/femc/portraits/mitsuru-equinox/laughing.webp",
+        "assets/femc/portraits/mitsuru-equinox/smirk.webp",
+        "assets/femc/portraits/mitsuru-equinox/scared.webp",
+        "assets/femc/portraits/mitsuru-equinox/tender.webp"
+      ],
+      "placement": "wired Dec 28 2026 (the Dec 23 audit art; see EQUINOX-ART-WIRING.md \"94-108\" and the \"Dec 28\" comments)"
     }
   ],
   "batch1Validation": {

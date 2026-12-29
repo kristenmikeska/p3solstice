@@ -108,6 +108,8 @@
         { n: "Mrs. Oka was at the stove. Small. Gray kimono, sleeves tied back, white gloves. Lifting the kettle off the ring. She looked round at Solar with her face crinkling up, pleased, surprised." },
         { s: 'mrsoka', f: 'happy', t: "Oh! You gave me a fright. Did you want more tea, child? It's just coming." },
         { n: "There was nobody else in the kitchen. There was nowhere for anybody else to be. One small room, one window, black; one back door, bolted, the bolt dusty. The kettle. The cutting board. A bowl of white dough under a cloth." },
+        // CG: eqx-cream-thread — (95I, Dec 28) the thread
+        { cg: 'eqx-cream-thread' },
         { n: "On the edge of the shelf above the stove, caught on a splinter of the old wood, a single thread. Cream. Wool. A few centimeters of it, curled, moving a little in the heat coming up off the ring." },
         { n: "Solar looked at it. Mrs. Oka looked at Solar looking at it, and smiled, kind, patient, and reached up, without going on her toes at all, and picked it off the splinter with two gloved fingers, and dropped it into the stove." },
         { s: 'mrsoka', f: 'neutral', t: "The things that get caught on that shelf. I keep meaning to sand it." }
@@ -228,6 +230,8 @@
     { n: "Mr. Kim had the car keys in his left hand. He'd had them in his left hand all afternoon. The keys Mrs. Kim had been holding in her fist on the night of the long table, when she'd come through the dark looking for her daughter with her handbag over her arm and her keys out, ready to drive. He turned them over and over without looking at them, the way you'd worry a stone in your pocket." },
     { s: 'kim-dad', f: 'neutral', t: "She'll want these. She hates it when I drive her car. She moves the seat back the second she gets in. Every time. Like I've done something to it." },
     { n: "Solar looked out of the open screens at the garden so she wouldn't have to look at his face, and that was how she saw it." },
+    // CG: eqx-washing-line — (95J, Dec 28) the washing line
+    { cg: 'eqx-washing-line' },
     { n: "There was washing on the line in the garden. Mrs. Oka's line, strung between the persimmon tree and a post by the wall, past the well with its heavy cap. Sheets. Pillowcases. White, all of it, white, moving a little in the breeze off the river, the light coming through them gold." },
     { n: "A woman was taking it in." },
     { n: "Her back was to the house. She was reaching up to the line with a peg in her teeth. Short. Brisk. Quick, impatient hands, pulling the sheets off the line in one long yank each and folding them against her chest in the air without letting them touch the ground, the way you fold sheets when you've done it ten thousand times and resent every one. Black hair cut blunt at the shoulder. A navy quilted vest over a gray sweater; and over the vest an apron, white; and the apron's strings tied in a hard double knot at the small of her back, the way you tie something you never want to have to untie." },
@@ -396,6 +400,8 @@
         { n: "Taejoon didn't turn round at all. He opened the door, and the night came in." }
       ] },
       { t: "(Go and sit down on the step with them. Put your own shoes on.)", tally: { choose: 1, 'asks.solar.fathers': 'choose' }, flag: 'eqx-choose-fathers', then: [
+        // CG: eqx-double-knots — (95K, Dec 28) the step (her choice to sit with them)
+        { cg: 'eqx-double-knots' },
         { n: "She didn't say anything. She went to the hall and sat down on the step on Taejoon's other side, squeezed in, and took her shoes off the rack, and began to put them on." },
         { n: "Taejoon looked down at her. Jaesang looked at her over his shoulder. On the floor, Mr. Kim made a sound that might have been a laugh." },
         { s: 'solar', f: 'serious', t: "It's yours. You're going. Fine. Then you walk where I tell you and you don't stop and you don't answer anything that talks to you. Not even if it's her. Especially if it's her." },
@@ -448,6 +454,8 @@
     { s: 'kim-dad', f: 'neutral', t: "I'm just saying. That's the story. That's the road in the story." },
     { n: "They walked. Mitsuru's rope between the fathers went taut and slack and taut again. Koromaru walked pressed against Ken's leg with his head low and his hackles up the whole length of his back, and didn't make a sound." },
     { n: "On the second hill there were steps. Stone steps cut into the slope where the road got too steep, going down, worn hollow in the middle by a thousand years of feet, and on the steps there were shoes." },
+    // CG: eqx-road-home-shoes — (95L, Dec 28) the road of shoes
+    { cg: 'eqx-road-home-shoes' },
     { n: "Pairs of them. On every third step, or every fourth. Set neatly side by side at the edge of the stone, toes pointing down the hill, the way you'd leave shoes at a door. Men's shoes, children's, sandals, boots, slippers. Old ones and new ones. Hundreds of them, going down the steps into the dark as far as the red light reached." },
     { n: "Ken stopped. He was looking at a pair of small sneakers. Blue, with a cartoon on the side, the velcro done up." },
     { s: 'ken', f: 'sad', t: "...There are feet in them." },
@@ -465,6 +473,7 @@
     { s: 'fuuka', f: 'surprised', t: "Something's coming up the steps! Three— three signals. Coming up. They're— they're walking. Solar, they're walking up toward you, they're—" },
     { n: "They came up out of the dark at the bottom of the flight." },
     { n: "Clothes. Walking. A cream cardigan, buttoned. A gray house cardigan with a darned elbow. A navy quilted vest over a gray sweater. Each with a white apron tied over it. Coming up the steps one at a time with a slow even tread, filled out, the shape of a woman in each of them, the sleeves swinging. Above the collars, nothing. No heads. The collars open on the dark, and in the dark of each one, very low, something humming." },
+    { cg: null },
     { n: "Behind them, much bigger, coming up the hill on all fours like a cloud of dust coming up a road, something that wanted to be the shape of the hill itself." },
     { s: 'akihiko', f: 'serious', t: "Mitsuru! Get them back up the steps! Ken, Shinji, with me—" },
     { s: 'haechan', f: 'serious', t: "*Dalnim.*" },
@@ -501,6 +510,8 @@
       { n: "*There, there*, she said. In Solji's voice. *There, there.*" },
       { n: "Then she let him go, and he fell down the steps at her feet, and she stepped over him, barefoot, and patted Jaesang's cheek once with a hand that was a hand again, a woman's hand, Solji's, with the wedding ring on it, *another time, honey*, and turned and walked away down the steps into the dark, humming, three up, two down, a long one, the cream cardigan dark to the hem with Shinjiro." },
       { n: "Akihiko got to him first." },
+      // CG: eqx-in-her-voice — (95M, Dec 28) inside ifFlag eqx-shinji-falls only; eqx-road-home follows
+      { cg: 'eqx-in-her-voice' },
       { n: "He came down the steps on his knees, Solar thought afterward; he couldn't have been on his feet, he was just there, on the stone, with Shinjiro across his lap, holding him, one arm under his shoulders and the other hand flat on the front of him, on the opening, pressing, as if you could press that closed, as if there were anything to press. The blood came up between his fingers and over the tape on his knuckles and down his wrists. He didn't look at it. He was looking at Shinjiro's face." },
       { s: 'akihiko', f: 'surprised', t: "Shinji. Shinji. Look at me. Hey. *Hey.* Look at me. Yukari— get Yukari— somebody get—" },
       { n: "Yukari wasn't there. Yukari was at the top of the Well with Fuuka. There was nobody to get. Mitsuru was on the radio saying a name in a voice Solar had never heard her use. Haechan had Jaesang by both arms, holding him up; her father's face was a white sheet, his shirt red down the front where it had splashed. Jaehyun had his back to all of it and was holding his father's coat." },
@@ -1145,12 +1156,15 @@
     { n: "Mr. Kim laughed. He put his face down on her shoulder and laughed into it until it wasn't laughing, and she put one hand up, slowly, shaking, and held the back of his head." }, // Dec 12 2026 (review)
     { n: "Then Taejoon. Miseon's stretcher. He knelt by it. He didn't touch her. He looked at her, at her hair loose over the canvas, which he'd seen, Solar thought, perhaps twice in thirty years; and she looked up at him; and they looked at each other for a long time, and said nothing, very loudly, the both of them." },
     { n: "Then he took off his borrowed coat and put it over her. Carefully. Tucking it at the sides. And she closed her eyes." },
+    // CG: eqx-seam-dawn — (95N, Dec 28) the hand that stops
+    { cg: 'eqx-seam-dawn' },
     { n: "Jaesang knelt by Solji's stretcher. She was lying on her front, on her stomach, her cheek on the canvas, her face turned toward him. He put his hand out to her back. To touch it. The way he touched her back in doorways, at parties, a hand at the small of it, steering." },
     { n: "Solji flinched so hard the stretcher moved." },
     { n: "It wasn't a flinch. It was her whole body going rigid and away from his hand, a sound coming out of her through her teeth, high and thin, the way a dog makes a sound when you touch the leg it's broken." },
     { n: "Jaesang's hand stopped in the air. A centimeter from the seam." },
     { n: "He looked at it. At the stitches. The sorghum stalks through his wife's skin, a finger apart, all the way down, and the puckered red at every one. Solar watched him understand what they were for. What had been opened and closed, and opened, and closed, through October, while he sat at a long table with his back to the kitchen door." },
     { n: "He took his hand back. He put it on her face instead. Her cheek. Her hair. And kept it there, on the parts of her he could touch, and bent down and put his forehead on the canvas beside her face, and Solar had never once heard her father cry, in any year, and she heard it then." },
+    { cg: null },
     { ifFlag: 'dead.aigis', then: [
       { place: 'Gekkoukan High · Courtyard', time: 'Dawn', bg: 'eqx-courtyard-well-day', music: 'tender' },
       { n: "They had to cut Hyein's coat." },
@@ -1207,6 +1221,8 @@
     { n: "Theodore had made tea." },
     { n: "He'd made it before she came in, which was a thing he did now; he knew, somehow, the way the Room knew things, the minute she'd put her hand on the red door in the Paulownia passage, and by the time she was through it there was a cup on the little table by the chair, steaming, in a saucer, with a biscuit on the saucer, the kind she liked, the ones with the jam in the middle." },
     { s: 'theodore', f: 'happy', t: "Good evening. Do sit. My sister will be with you directly. She is— she has been standing in front of the door for some time." },
+    // CG: eqx-gold-line-door — (95O, Dec 28) both hands on the door
+    { cg: 'eqx-gold-line-door' },
     { n: "Elizabeth was standing in front of the door." },
     { n: "The one at the back of the Room. The one with the line of gold light under it that had been there since April. She had her back to them and both her gloved hands flat on it, on the red wood, the way you'd hold a door shut against a wind, or open against one; and her head was bowed, and she didn't turn round." },
     { s: 'elizabeth', f: 'neutral', t: "...You brought them up. The mothers. Three strands, back on the rope. I felt it. I felt the whole book shift on its spine." },
@@ -1216,6 +1232,7 @@
     { ifFlag: 'dead.shinjiro', then: [
       { s: 'elizabeth', f: 'sad', t: "I felt his page close. In October. On the stairs. I didn't tell you then. I didn't know how. I still don't." } // Dec 12 2026 (review)
     ] },
+    { cg: null },
     { n: "She took her hands off the door. Slowly. One, then the other. The door didn't move. The gold line under it went on burning. She turned round, and her face was a face Solar had never seen on her. Not delighted. Not curious. Tired, and guilty, and very young." },
     { s: 'elizabeth', f: 'sad', t: "I have to tell you something. I should have told you in April. I should have told you in March of last year, the night you went home through my doors. I'm going to tell you now, and then you may decide what you think of me. That will be yours." },
     { n: "She sat down. In the chair across from Solar's. She folded her gloved hands in her lap and looked at them." },
@@ -1380,6 +1397,8 @@
     { s: 'junpei', f: 'serious', t: "It's festive! Red is festive! It's Christmas! Christmas is red!" },
     { s: 'yukari', f: 'sad', t: "...Yeah. Okay. Sure." },
     { n: "Nobody said it. Everybody thought it. Solar watched the whole lounge think it at once, looking at the six meters of wet red paint on the floor: that there was no forgetting this year. That this year had a body count you could read off a whiteboard. That half the people in this room were sleeping sitting up, or on the floor at the foot of a chair, or in a hall across a doorway, or not at all." },
+    // CG: eqx-six-meter-banner — (95P, Dec 28) the banner
+    { cg: 'eqx-six-meter-banner' },
     { n: "Junpei knew. Of course Junpei knew. He knelt in the middle of his banner with red paint to his elbows and looked up at all of them, at all their faces, and his own face did something brave and terrible." },
     { s: 'junpei', f: 'sad', t: "...I know. Okay? I know. I know you can't forget it. I can't either. I've got a notebook. I've got names crossed out in it. I'm not trying to forget anything. I just want one night. One night where we eat a lot of food and somebody does karaoke badly and nobody dies. That's it. That's the whole party." },
     { s: 'junpei', f: 'sad', t: "Tuesday. The twenty-first. After school. Everybody. Even the dads. Even Mitsuru-senpai. Please." },
@@ -1484,6 +1503,8 @@
         ] }
       ] }
     ]),
+    // CG: eqx-first-snow-red — (95Q, Dec 28) midnight
+    { cg: 'eqx-first-snow-red' },
     { n: "At midnight the town went red under them. The snow kept falling through it, red now, slow, every flake a little ember. Down the hill, on the river street, behind the bare persimmon tree, the lit window of the boarding house didn't go red. It stayed yellow. Warm. A kitchen light. The only one in town." },
     { n: "Haechan saw it too. He didn't say anything. He took her hand, on the bench between them, and held it, and they watched the yellow window together until the hour was over, and the whole time, something in it, behind the glass, small and patient, was watching them back." }
   ] },

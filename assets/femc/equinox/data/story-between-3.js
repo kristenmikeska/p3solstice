@@ -63,6 +63,8 @@
     cast: { solar: 'Solar', mitsuru: 'Mitsuru', 'taesang-strangers': 'Taejoon', 'kim-dad': 'Mr. Kim', akihiko: 'Akihiko', haechan: 'Haechan', jungwon: 'Jungwon' },
     scene: [
     { place: 'The Oka Boarding House · Gate', time: 'Daytime', bg: 'eqx-oka-gate', music: 'eerie' },
+    // CG: eqx-boarding-up — (97E, Dec 28) the boards go up
+    { cg: 'eqx-boarding-up' },
     { n: "The Group sent a van on the third, with a stack of plywood in the back and two men in gray overalls who had clearly been told nothing and had clearly decided, on the drive over, that they didn't want to be told anything either. Mitsuru met them at the corner with a clipboard and a thermos and a face that made both of them stand up straighter." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "It had been her decision. She'd made it at the dining table on the second, between the New Year's leftovers and the mothers' tea, the way she made all her decisions now, without looking up: the house would be closed. Not sold, not searched, not cleaned. Closed. Boarded, every opening, by daylight, finished before dark. Nobody had argued. Nobody had wanted to say out loud why the last part mattered." },
     { n: "So there were nine of them at one in the afternoon under a sky like dishwater, in the narrow street by the river with the wind coming off the water and finding every gap in every coat. Mitsuru. The two men from the Group. Taejoon, who hadn't been asked and had come anyway, in the cardigan he wore under everything now. Mr. Kim, who'd been asked, because he was the only person in the dorm who owned a drill and knew which end of it was which. Akihiko. Jungwon, who'd turned up at the corner at five to one with a pencil behind his ear, as if he'd been sent a memo. Haechan, who'd followed Solar out of the dorm in his slippers and had to be sent back for shoes." }, // Dec 12 2026 (review) (count: eight listed plus Solar is nine)
@@ -516,6 +518,8 @@
     { ifFlag: 'dead.aigis', then: [
       { n: "Yukari began to count, the way Aigis would have, out loud, row by row, and got to twenty, and stopped, and put her hand over her mouth, and didn't start again. Nobody asked her to." }
     ] },
+    // CG: eqx-tea-for-the-rows — (97F, Dec 28) tea down the rows
+    { cg: 'eqx-tea-for-the-rows' },
     { n: "They did it slowly. One flower, one row. A chrysanthemum tucked into a folded hand, a carnation pushed into the soil at a pair of feet, a cup of tea poured from a thermos into the lid and set down on the earth at the end of a row where somebody had stood, cold before it touched the ground, the steam going straight up and stopping, red. Mitsuru kept a list. Of course she did. Not names. Places. *Fourth row from the rope, east: woman, apron. Flowers.* So someone could come back. So someone would know it had been done." },
     { choose: [
       { t: "(Pour the tea. One cup for every row you can reach.)", flag: 'eqx-bt-a5-tea-poured', then: [
@@ -661,6 +665,8 @@
     { n: "Junpei was on the dorm roof with a camera phone, documenting this as a sports event, and Yukari was on the step below shouting the commentary up to him, and when Jaesang threatened to come up there with the shovel Junpei threw the first snowball, from the roof, and missed him by a meter and hit Akihiko in the back of the head." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "That was the end of peace." },
     { place: 'Iwatodai Dorm · Front', time: 'Daytime', bg: 'iwatodaidorm-front-winter', music: 'joy', soft: true },
+    // CG: eqx-snow-day — (97G, Dec 28) the snowball war
+    { cg: 'eqx-snow-day' },
     { n: "It went on for an hour. It had teams and then it didn't. Hanni organized it with the seriousness of someone who'd once got the whole of a sorority house out of a fire drill in four minutes, and then abandoned her own team the moment Hyein got hit, to go and stand in front of her. Ken built a wall. Koromaru ate the wall. Mitsuru came out once, in a long coat, and stood on the step with a cup of coffee and watched with an expression of perfect disapproval, and was hit by Haechan, and turned, and put the coffee down on the step, very carefully, and made a single snowball with her gloves and threw it at him so hard and so straight that it knocked his hat off, and picked her coffee up and went back in without a word, and the street cheered her for a full minute." }, // Dec 12 2026 (review) (comma: Hanni abandons the team, not the fire drill) · Dec 13 2026 (Kat's answers) (American spelling)
     { n: "Solar laughed until her side hurt. It went through her like something being let out. She hadn't laughed like that since Setsubun, and before Setsubun, she couldn't remember." },
     { n: "And then Haechan, who had been circling her the whole time with his hat in his hand and murder in his eye, got her." },

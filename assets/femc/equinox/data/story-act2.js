@@ -40,6 +40,8 @@
     { n: "He went straight to the kitchen. Before his room, before the lounge, before Junpei had finished the banner he'd made out of printer paper and tape that said WELCOME HOME SENP and then ran out of wall. He walked in, and stood in the middle of it, and looked at it the way she'd seen him look at a ring before a fight, and opened the cupboard under the sink and took out the heavy pot, the good one, which nobody had used since last October, and set it on the stove with his left hand." }, // Dec 12 2026 (review) (the Solstice year was last year; he last cooked in October)
     { n: "Then he saw the tin." },
     { n: "It was on the counter by the rice cooker where it had been all week. Painted cranes, a dent in the lid. Mrs. Oka sent one up every Monday now, full, with whoever had been at the boarding house that day, and every Monday somebody brought the empty one back, and somebody always ate the last one." },
+    // CG: eqx-tin-on-the-counter — (94G, Dec 28) the tin
+    { cg: 'eqx-tin-on-the-counter' },
     { n: "Shinjiro took the lid off and looked in. He picked one up between two fingers, turned it over, and smelled it, the way he'd smelled things at the market last year before he paid for them, close, eyes half shut." },
     { s: 'shinjiro', f: 'neutral', t: "...Who made these." },
     { s: 'ken', f: 'neutral', t: "Mrs. Oka. At the boarding house. She's really nice. Koromaru doesn't like her but Koromaru doesn't like the mailman either." },
@@ -82,6 +84,8 @@
     { s: 'yukari', f: 'neutral', t: "No, and I don't want to, and you're going to tell us anyway." },
     { s: 'junpei', f: 'happy', t: "So you know Kenji's cousin, the one who drives the night bus out to Port Island? He was coming back over Moonlight Bridge last week, real late, like one in the morning, and he says halfway across there's this lady. Standing at the rail. In a coat. In June, dude. A big blue coat buttoned all the way up." },
     { s: 'junpei', f: 'neutral', t: "And she's playing a violin. At one in the morning. On a bridge. With nobody there." },
+    // CG: eqx-invisible-bow — (94H, Dec 28) the chopstick violin
+    { cg: 'eqx-invisible-bow' },
     { n: "He did the violin, under his chin, with a chopstick for the bow. Yukari threw a pickle at him. Aigis watched the pickle's arc with interest." },
     { s: 'yukari', f: 'neutral', t: "That's a ghost story Kenji's cousin made up so people would ride his bus." },
     { s: 'junpei', f: 'serious', t: "No, see, that's the thing. It's not just him. My little cousin's friend's sister heard it too. And the lady at the convenience store by the ramp. And this is the creepy part. Everybody says the same thing. She doesn't stop. You drive past, she's playing. You look back, she's playing. And nobody ever sees her face. She's always got her back to the road, looking out at the water." },
@@ -90,6 +94,7 @@
     { s: 'aigis', f: 'neutral', t: "It is unrelated." },
     { n: "Solar was holding her chopsticks over her rice and not eating it." },
     { n: "A blue coat, buttoned to the throat. She knew a coat like that. She'd walked past it twice on the station steps last year, in June, a woman with a black instrument case and a face like a held breath, and hadn't stopped either time, because nobody did, because that was the whole point of that woman, and then she'd stood on a platform at the end of everything and said her name, and the woman had gone home through a door. Solar had watched it close." }, // Dec 12 2026 (review) (the Solstice year was last year; both sightings were in June)
+    { cg: null },
     { n: "Viola, she'd have said, if anybody had asked. It was never a violin. It was always a viola." },
     { n: "Nobody asked." },
     { s: 'fuuka', f: 'neutral', t: "...I don't hear anything on the bridge." },
@@ -184,6 +189,8 @@
     { n: "It started raining at a quarter to seven. Properly, all at once, the rainy season arriving the way it always did, like someone emptying a bath on the roof, loud on the tiles and loud on the leaves of the persimmon tree and loud on the cap of the old well in the garden, and Mrs. Oka came in from the kitchen with another pot in her gloved hands and looked out at it through the glass and smiled." },
     { s: 'mrsoka', f: 'neutral', t: "Well. Nobody's going anywhere in that. You'll all stay till it stops." },
     { n: "It wasn't a question. Nobody answered it. Nozomi said something with his mouth full that sounded like *best news I've had all week*, and everybody laughed, and the rain came down, and the lamp over the table swung a little in some draft nobody could feel." },
+    // CG: eqx-long-table-rain — (94I, Dec 28) the long table in the rain
+    { cg: 'eqx-long-table-rain' },
     { n: "It was easy to be there. That was the thing Solar would remember. The rice was perfect and the soup was perfect and the lamp made a warm gold room in the middle of all that rain, and the talk went up and down the table the way talk did at the end of a long day, and somewhere in it, without anybody deciding to, they started talking about what they'd do." },
     { s: 'cherry', f: 'neutral', t: "If we stayed? Like, if it turned out you just couldn't go back?" },
     { s: 'jihoon', f: 'neutral', t: "Hypothetically. In a hypothetical rainstorm." },
@@ -743,6 +750,8 @@
     { n: "It said, tonight, 11:58. Which was right. Which it never was." },
     { n: "At twelve the room went red." },
     { n: "And the phone rang." },
+    // CG: eqx-thirteenth-call — (94J, Dec 28) the phone on the pillow
+    { cg: 'eqx-thirteenth-call' },
     { n: "Not the town phone. Hers. On the pillow by her hand, the screen lighting up red-on-red, the old ringtone she'd forgotten she'd ever chosen going off in the dead silence of the red hour so loud that she flinched off the bed. The name on the screen. A name from a contact list she hadn't opened in a year." },
     { n: "*Chenle.*" },
     { n: "And under it, in small gray letters, the way the phone counted when somebody wouldn't stop: *(13)*." },
@@ -766,6 +775,7 @@
     { s: 'jaemin', f: 'neutral', t: "*Why would someone we know be—*" },
     { s: 'solar', f: 'serious', t: "Jaemin. Please." },
     { s: 'jaemin', f: 'neutral', t: "*...Okay. Okay. Nobody's knocking. Nobody's here but coffins and a claw machine.*" },
+    { cg: null },
     { n: "She was already in the hall. Fuuka was coming out of her door at the same moment in her pajamas, with her headphones on and her hand up to the side of her head, and their eyes met, and Fuuka nodded once." },
     { place: 'Iwatodai Dorm · Command Room', time: 'The Dark Hour', bg: 'iwatodaidorm-commandroom', music: 'darkhour' },
     { dark: true },
@@ -826,6 +836,8 @@
     { s: 'jungwon', f: 'neutral', t: "...They know both. Jay and Niki and Sunghoon. Both. All of it. Like me. Like Haechan." }, // Dec 12 2026 (review) (three boys; both means both lives)
     { s: 'jungwon', f: 'neutral', t: "At home, in either one, I'm careful. I've always been careful. I know which one I am in which room. Here I walked in the kitchen this morning and Niki said something about the harbor and Jay said something about the council in the same breath and I answered both of them and nobody looked at me." },
     { s: 'jungwon', f: 'neutral', t: "Nobody needed me to be one or the other. I was just. Me. Both. At breakfast." },
+    // CG: eqx-watch-on-the-step — (94K, Dec 28) the watch strap (ends before the kiss lines)
+    { cg: 'eqx-watch-on-the-step' },
     { n: "He put the watch on. He did up the strap, slowly, carefully, the way he did everything." },
     { s: 'jungwon', f: 'neutral', t: "It's the best morning I've had in two years. I don't trust it." },
     { choose: [
@@ -839,6 +851,7 @@
         { n: "It was a joke. It was the first joke he'd made since April. She laughed, and he looked so pleased with himself, so briefly, that she had to look away." }
       ] },
       { t: "(Kiss him. On the step. In front of the window.)", then: [
+        { cg: null },
         { n: "She kissed him. On the guesthouse step, in the middle of a Sunday, in full view of the kitchen window, where, she was absolutely certain without looking, four boys had all just stopped pouring drinks." },
         { n: "He made a sound against her mouth that was half a laugh. His hand came up to the side of her jaw, careful, and then less careful. Behind the glass somebody, Jay, said something loud in Korean, and somebody else, Niki, hit him." },
         { s: 'jungwon', f: 'neutral', t: "...That's going to be on the agenda." }
@@ -891,6 +904,8 @@
     { s: 'hyunsuk', f: 'neutral', t: "I was going to say *friend*." },
     { s: 'jaehyuk', f: 'neutral', t: "You were not going to say friend, I've known you eleven years." },
     { s: 'asahi', f: 'neutral', t: "...He's been talking about you since Thursday. Without saying your name. It's impressive. It's like a riddle." },
+    // CG: eqx-claw-by-itself — (94L, Dec 28) the claw by itself
+    { cg: 'eqx-claw-by-itself' },
     { n: "Asahi said it to the crane machine. He hadn't turned round. The claw went down, by itself, in the glass, with nobody at the joystick, and came up empty, and he watched it, and nodded, as if it had confirmed something." },
     { choose: [
       { t: "(Go and stand behind Jihoon at the machine.)", then: [

@@ -78,6 +78,8 @@
     { n: "She didn't come up them. She stood at the bottom with the tray, in the light, and waited, and Taejoon reached back without looking and took a cup off it, because he was a man who had been handed cups by women for fifty years and his hand did it on its own, and held it in both hands on his knees." },
     { n: "Haechan didn't take one. He said *thank you, ma'am, I'm all right*, in his politest Japanese, the Japanese he used on the lady at the konbini, and Mrs. Oka said *of course, of course*, and set the tray down on the bottom stair with the other three cups on it and the plate of rice cakes, and patted Taejoon's shoulder with one gloved hand as she went past, and went upstairs past them all, past Solar and Aigis on the landing, so close that the hem of her kimono brushed Solar's sock, and along the upstairs hall to her own door at the front of the house, and knocked on it, twice, before she went in. Her own door." },
     { n: "It shut." },
+    // CG: eqx-seventh-stair-bt2 — (97A, Dec 28) the cup on the seventh stair
+    { cg: 'eqx-seventh-stair-bt2' },
     { n: "On the seventh stair, Taejoon lifted the cup." },
     { choose: [
       { t: "(Go down the stairs. Take the cup out of his hands.)", flag: 'eqx-bt-cup-taken', then: [
@@ -91,6 +93,7 @@
         { n: "Haechan watched too. When the cup was down he reached over and turned it upside down on its saucer, the way you turn a cup in some houses to say you've had enough, and Taejoon looked at it and didn't say anything, and didn't turn it back." }
       ] }
     ] },
+    { cg: null },
     { n: "Nobody touched the rice cakes. At midnight the hour came, and the lamp in the hall went the color of the inside of a mouth, and the four cakes on the plate on the bottom stair stayed white in it. Not red. White. As if the hour didn't reach them." },
     { place: 'Iwatodai Dorm · Command Room', time: 'Early Morning', bg: 'iwatodaidorm-commandroom', music: 'mystery', soft: true },
     { n: "Aigis brought it to Mitsuru first. That was the arrangement. She stood at the command room table at six in the morning in her school uniform with her hands folded and gave it in order, the way she gave everything: the time, the house, the kitchen, the thirty-one degrees, the shadow on the ceiling, the light going off, the door." },
@@ -203,6 +206,8 @@
         { n: "The 4:19 came in between them." },
         { n: "Six cars. Slow. Loud. Its flank sliding past, its windows full of the low sun, the people in them reading, sleeping, looking at their phones, a whole long rattling wall of ordinary afternoon between the clock and the far side of the tracks; and when it had stopped, and opened, and let off a girl in a tennis skirt and closed again, and pulled out, and gone, the strip of concrete beyond the second track was empty." },
         { n: "Except for something lying at the very end of it. At the edge of the reeds. Small. Dark." },
+        // CG: eqx-off-the-platform — (97B, Dec 28) off the end of the platform
+        { cg: 'eqx-off-the-platform' },
         { n: "Mr. Kim saw it. He went down off the end of the platform before either of them could stop him, the way he'd gone into the street after a ball once, a long time ago, in another life, after her, and across the two tracks in his sneakers with Jungwon shouting *Abeonim, the line, the line* behind him, and up onto the old concrete on his knees, and along it to the end, and picked it up." },
         { n: "An umbrella. A folding one, navy, in its sleeve, the strap done up. The kind you keep at the bottom of your handbag and forget about until it rains." },
         { n: "He came back across the tracks with it held against his chest in both hands. His face was shining. Solar had never seen a face do that, in either life. It was like watching a lamp come on in an empty house." },
@@ -217,6 +222,7 @@
         { n: "He didn't turn round. He was looking at the footbridge, for the 4:19." },
         { n: "And after a long time, the woman's head tipped very slightly to one side, the way a head tips at a puzzle it hasn't seen before, and something in the set of her shoulders changed, and it wasn't annoyance anymore; it was patience; and she stepped down off the end of the concrete into the reeds, and the reeds closed over her as if she'd walked into water." },
         { n: "The 4:19 came in. Mr. Kim looked at every face that got off it. None of them was hers." },
+        { cg: null },
         { n: "When it had gone, and he'd said *not her, never mind, she'll be at the next one*, and gone up to the gate to stamp his ticket, Jungwon got up off the bench without a word and went down to the end of the platform, and stood looking across the tracks; and came back with his face very still and his hands empty; and later, on the train, when Mr. Kim was asleep against the window with the keys in his fist, Jungwon opened his school bag on his knees to put the folder away, and Solar saw what was in the bottom of it, which he must have gone back for when she wasn't looking, across the tracks, with the station empty." }, // Dec 12 2026 (review)
         { n: "A navy folding umbrella, in its sleeve, the strap done up." },
         { s: 'jungwon', f: 'sad', t: "...She always forgets one. He's told me. Eleven of them." },
@@ -371,6 +377,8 @@
     scene: [
     { bg: 'eqx-oka-gate-winter-dusk', music: 'badfeeling' },
     { n: "They hadn't meant to go past the boarding house. That was the thing. They'd been at the guesthouse, the two of them, bringing Mark back a sweater he'd left in the lounge, and they'd walked back along the river because the river was the long way and the long way was the only way either of them wanted to go home the night before a full moon; and the river street went past the gate, and the gate was open, and Mrs. Oka was up the tree." },
+    // CG: eqx-persimmon-tree — (97C, Dec 28) up in the tree
+    { cg: 'eqx-persimmon-tree' },
     { n: "Up a ladder in it. A wooden one, old, splayed at the bottom, set against the trunk of the persimmon where it leaned over the wall toward the street, and Mrs. Oka on the fourth rung from the top with a basket hooked over one arm, small and gray against the last of the light, reaching into the branches." },
     { n: "The tree was nearly bare. The leaves had come down in the first week of the month all at once, the way persimmon leaves do, in one red night, and now there was only the fruit. The last of it. Hanging on the black branches against the dusk like lamps somebody had forgotten to turn off, dark orange, gone soft, so ripe they'd started to sag on their stems." },
     { n: "Under the tree, the well, with its heavy stone cap." },
@@ -402,6 +410,7 @@
     ] },
     { n: "She came down with the basket full. Dark soft fruit to the brim, heavy, the skins splitting here and there, the smell of them coming off the basket sweet and thick and a little rotten, like something that had been left in a warm room." },
     { n: "At the bottom she took two off the top. One in each gloved hand. And held them out. One to each of them." },
+    { cg: null },
     { s: 'mrsoka', f: 'neutral', t: "For tomorrow night. Take them. You'll want something sweet in you, going down so far. All of you will. It's such a long way down to the tree." },
     { n: "Solar's whole body went cold, from the scalp, all at once, the way it went cold at the top of the Well." },
     { n: "Nobody had said tomorrow night. Nobody had said the tree. Not here. Not anywhere in this town but the command room with the door shut." },
@@ -459,6 +468,8 @@
     // BG: eqx-kirijo-chapel (in, art batch 205, Nov 29) — a small, plain private chapel on the grounds of a modern research campus at dusk in winter: white walls, pale wooden pews, a tall narrow window of frosted glass, a single low table at the front with a white cloth, a small white box, a framed photograph and white chrysanthemums.
     { n: "The Kirijo chapel in Tatsumi was small and white and very clean, on the far side of the Group's campus from the ward where the mothers had lain for nine days, behind a hedge, down a path of raked gravel that crunched under their shoes so loudly that by the third step everybody was walking on the edges of it." },
     { n: "It was the kind of room the Group built for things it didn't have a department for. White walls. Pale pews, eight of them, four to a side. One tall window of frosted glass that let in the light of four o'clock in December and made it into nothing, gray, even, no shadows. No crosses, no altar, no Buddha. A table at the front with a white cloth on it." },
+    // CG: eqx-shoebox-chapel — (97D, Dec 28) the chapel
+    { cg: 'eqx-shoebox-chapel' },
     { n: "And on the table, a box." },
     { n: "That was what Solar would remember. Not the flowers, white chrysanthemums, two vases of them, which somebody from the Group had chosen and which were perfect. Not the photograph. The box. White wood, plain, its lid closed, the corners joined so finely you couldn't see where. You could have carried it under one arm. You could have put a pair of shoes in it." },
     { n: "Mitsuru had gone down on the Thursday with the divers and the lights and come up after six hours and said nothing about it to anyone. She'd said nothing about it since. She stood now at the front of the chapel beside the table in a black coat done up to the collar and her hands clasped in front of her, and didn't sit, and didn't look at the box, and looked at each of them instead as they came in, one at a time, the way she'd counted heads in the lounge on the first night of April." }, // Dec 12 2026 (review)

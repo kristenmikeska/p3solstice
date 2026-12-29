@@ -538,8 +538,11 @@
       { s: 'akihiko', f: 'earnest', t: "It's warm. Why's it warm? The sea's not supposed to be warm." },
       { s: 'solar', f: 'neutral', t: "It's summer." },
       { s: 'akihiko', f: 'neutral', t: "It's warm like a bath. I don't trust it." },
+      // CG: eqx-aki-shallows — (102A, Dec 28) rank 4, the shallows
+      { cg: 'eqx-aki-shallows' },
       { n: "He stood in it anyway. They both did, up to the knee, then the thigh, the hem of her skirt going dark and clinging, and the two old women in sun hats glanced over and smiled the smile of old women who had seen everything twice, and went back to their conversation. The water was so clear off the groyne that she could see their feet on the bottom, pale and wavering, his twice the size of hers." },
       { n: "It was the stillest she'd seen him since April. He stood with the sea round his legs and his hands resting open on the surface, palms down, as if he were laying them on a table, and the light went gold on the bay, and for a whole minute he didn't count anything. She could tell. She knew what his face looked like when he was counting." },
+      { cg: null },
       { n: "She was hot. The day was in her hair and on the back of her neck and under the collar of her blouse, and the water was right there, and she wasn't thinking about anything at all, which was rare enough this year to feel like a holiday. She took a breath and bent her knees and went under." },
       { n: "Under the water it was gold and green and very quiet. The light came down in slow moving ropes. The beach went away all at once, the gulls and the families and the two women talking, and there was only the sound water makes when it's holding you, a soft enormous hush, like the inside of a shell." },
       { n: "And under the hush, close, as close as somebody's mouth at her ear, a voice said her name." },
@@ -1059,6 +1062,8 @@
           ] }
         ] }
       ] },
+      // CG: eqx-aki-ring-edge — (102B, Dec 28) rank 7, the ring edge
+      { cg: 'eqx-aki-ring-edge' },
       { n: "Afterward they sat on the edge of the ring with their legs hanging over the apron and their hands still wrapped, sharing a bottle of something blue and sweet from the machine by the door, and he told her about March, which he hadn't meant to; she could tell by the way he started it, sideways, looking at the mirror." },
       { s: 'akihiko', f: 'neutral', t: "Mitsuru's making a list. For the end. If there's an end, if there's a door. Who goes where. She's got a column for everybody, in pencil. She's done the girls. She's done Ken." },
       { s: 'akihiko', f: 'neutral', t: "She asked me what to put in mine. I said wherever Solar is. She wrote it down, and then she rubbed it out, and she said *Akihiko, that's not an answer, that's an address.*" },
@@ -1097,6 +1102,7 @@
       { n: "Then someone knocked on the back door." },
       { n: "There was a back door. She hadn't noticed it; it was at the far end past the bags, a steel fire door painted the same tired green as the walls, with a push bar and a bolt, and it gave onto the alley behind the station where the bins were. Someone knocked on it. Two knocks. Then a pause, the length of a breath. Then two more. Polite. Unhurried. The way you knock on a door you know somebody is behind." },
       { n: "It was a quarter to eight in the evening. The city outside was the ordinary color of a city. On the monorail over their heads people were going home with shopping bags, reading their phones. It wasn't the red. It was nowhere near the red." },
+      { cg: null },
       { n: "Akihiko was off the ring before she'd finished turning her head. He stood in the middle of the floor between her and the door with his wrapped hands loose at his sides, not up, not yet, and looked at it." },
       { n: "Two knocks. A pause. Two." },
       { choose: [
@@ -1248,6 +1254,8 @@
       { route: [
         { t: "(Close the inch. Lace your fingers through his. Then kiss him.)", route: 'romance', notes: 3, then: [
           { n: "She closed it. She put her hand down over his on the cold concrete and turned it, slowly, until her fingers were through his, and felt the whole of him go still, the way he went still in the ring the second before a bell." },
+          // CG: eqx-aki-roof-sleet — (102C, Dec 28) rank 8, romance options only
+          { cg: 'eqx-aki-roof-sleet' },
           { n: "Then she kissed him, and he made the sound he'd made under the lamp in April, the sound of a man taking a punch he'd seen coming and decided to stand in, and his free hand came up into her hair, and his other hand, the one in hers, didn't close. She felt it not close. She felt him choose it, every second, the whole time, the hand just holding hers the way a hand holds a hand." },
           { s: 'akihiko', f: 'flustered', t: "...You closed it. Not me. That's on the record. You did that." },
           { s: 'solar', f: 'happy', t: "Noted." }
@@ -1255,6 +1263,7 @@
         { t: "Stay. After March. Wherever I am, stay with me. Please.", route: 'romance', notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-akihiko', then: [
           { n: "His hand came down on hers before she'd finished. The inch went. All of it, at once, and his fingers closed round hers hard and sure and exactly the size of them, as if they'd been measured, and his face did the whole year in one go and didn't stop." },
           { s: 'akihiko', f: 'happy', t: "Yes. Yes. You asked. You never ask anybody and you asked me. Yes." },
+          { cg: 'eqx-aki-roof-sleet' },
           { n: "He kissed her with the whole of it, the pier, the sea, the well, hard and grateful and completely sure, and she kissed him back, and his hand was round hers on the parapet, closed, and wasn't going to open, and it felt, for a whole minute, in the wind on the roof, like the most right thing she had ever said." }
         ] },
         { t: "I've been falling since the shuttle run. Whatever happens in March is mine. Tonight, this is mine too.", route: 'romance', notes: 3, then: [
@@ -1262,6 +1271,7 @@
           { s: 'solar', f: 'happy', t: "Before the ruler. You don't get to have fallen first." },
           { n: "He stared at her. Then he laughed, out loud, into the wind, helplessly, and the inch closed by itself, from both sides at once, and neither of them could have said afterward whose hand had moved." },
           { s: 'akihiko', f: 'happy', t: "That's— you can't just— I've been *winning* that one for a year." },
+          { cg: 'eqx-aki-roof-sleet' },
           { n: "She kissed him in the middle of the complaint. He didn't finish it." }
         ] },
         { t: "(Take his hand the way a friend takes it: hard, once. Then give it back.) You're my best friend, Akihiko. In every year.", route: 'friend', notes: 3, then: [
@@ -1283,6 +1293,7 @@
         { s: 'akihiko', f: 'flustered', t: "My intentions are to be on that pier in nine minutes so he doesn't come back. That's as far as they go." },
         { n: "He went. She watched him from the window, in the gray, run down the hill toward the monorail in his training jacket with his shoes untied; and at breakfast, on the coffee table, the betting book was lying open where Junpei had left it, and under WHO GETS CAUGHT FIRST, in Junpei's capitals, freshly inked, was a new line: *SANADA, BY LEE (SR.). PAID OUT.*" }
       ], else: [
+        { cg: null },
         { n: "The roof door banged. Junpei came out onto the roof in a jacket over his pajamas with three cans of cocoa in his arms and the betting book under one elbow, and stopped, and looked at the two of them at the parapet, and at Akihiko's right hand, which had closed on the cold rail beside him while he talked and hadn't been asked to." },
         { s: 'junpei', f: 'happy', t: "Senpai. Your hand's on the rail again." },
         { s: 'akihiko', f: 'neutral', t: "I know." },
@@ -1601,6 +1612,8 @@
         { s: 'akihiko', f: 'sad', t: "He'd have laughed so hard. He'd have put it in the book. *Sanada runs like a scarecrow. Odds on him falling in the bay.*" }
       ], else: [
         { ifFlag: 'eqx-her-call', then: [
+          // CG: eqx-aki-open — (102D, Dec 28) rank 13, flat out
+          { cg: 'eqx-aki-open' },
           { n: "He was running. Flat out, the whole three hundred and twelve, past eleven white saucers, and Junpei was on the gate post with the stopwatch, because Junpei had taken custody of the stopwatch on the morning of the nineteenth and would not give it back, and was shouting the split at every bollard, and at the last one, as Akihiko slapped it and turned, shouting IT'S HER CALL, which was not a split." },
           { s: 'junpei', f: 'happy', t: "Fifty-two! FIFTY-TWO, senpai! New record! Also it's her call!" },
           { s: 'akihiko', f: 'happy', t: "Will you STOP—" },
@@ -1623,6 +1636,7 @@
           { s: 'akihiko', f: 'neutral', t: "...I think I've been doing that my whole life. I think I might be done." }
         ] }
       ] },
+      { cg: null },
       { n: "On the walk back to the gate he stopped at the bollard nearest it. The saucer on it was the cleanest of all of them. White, thin, a little warm when she put a finger near it, the way a plate is warm when it's come out of a cupboard over a stove. There was a fine pale dust in the dip of it." }, // Dec 13 2026 (review) (the cleanest saucer is the one nearest the gate)
       { s: 'akihiko', f: 'neutral', t: "One more fortnight. Then it's at the gate. On the post. I did the sum again." },
       { s: 'akihiko', f: 'serious', t: "It fell. Down there. Everyone saw it fall. And this still comes. It's like it set a table before it went down and the table's just going to keep being set whether anyone's coming or not." },

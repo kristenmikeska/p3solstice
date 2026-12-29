@@ -175,6 +175,8 @@
     { n: "At twelve the red came." },
     { n: "It came up out of the river first. That was what Solar would remember: not the sky, not the lamps, but the water at her feet going the color of the inside of a cut, all at once, from bank to bank, and going still. Not slow. Still. A brown river stopped mid-slide in its own bed with a skin of red light lying on it like oil, and the weed in it held out in the shapes the current had been pulling it into, and not moving." },
     { n: "Then the garden. The moss went black and the persimmon tree went black against a sky the color of a bruise, and the leaves stopped, every one, mid-turn, the way the sheets on the dorm's roof stopped, and the long veranda at the top of the steps lay there in the red light with nothing on it but the saucer." },
+    // CG: eqx-white-saucer — (97J, Dec 28) the saucer
+    { cg: 'eqx-white-saucer' },
     { n: "The rice in it was very white. It was the whitest thing in the world. It glowed, faintly, the way paper glows in the red." },
     { s: 'chaewon', f: 'neutral', t: "We're fine. All four. Light's gone red. Door shut. Sakura's asleep— no. Sakura's not asleep. She's awake. We're all awake." },
     { s: 'hanni', f: 'neutral', t: "Good. Talk every five minutes. Count if you have to." },
@@ -250,6 +252,8 @@
     { s: 'haechan', f: 'neutral', t: "Don't. I have a system." },
     { s: 'solar', f: 'neutral', t: "I didn't say anything." },
     { s: 'haechan', f: 'neutral', t: "You said it with your whole face. Come in. Shut the door. The machines are loud and Junpei's room is right above, and he talks in his sleep, and tonight he's betting on the weather." },
+    // CG: eqx-dryer-at-eleven — (97K, Dec 28) the laundry room
+    { cg: 'eqx-dryer-at-eleven' },
     { n: "She shut the door and got up on the counter by the sink, where the detergent lived, and sat with her knees up. The room was small and warm and smelled of hot cotton and the cheap lavender softener Aigis had bought by the crate, and the dryer turned, *thump, thump*, a zip going round in it with everything else, and it was the most ordinary sound in the world, and he was listening to it like it was going to tell him something." },
     { s: 'haechan', f: 'neutral', t: "Did you get my text?" },
     { s: 'solar', f: 'neutral', t: "About boats." },
@@ -296,6 +300,7 @@
     ]),
     { n: "At twelve the red came, and the laundry room went the color of the inside of a hand held up to a lamp." },
     { dark: true },
+    { cg: null },
     { n: "The dryer stopped mid-turn, the hot one, which he'd loaded again with the last of the sign-up sheet's towels, with a sound like somebody catching their breath, and the clothes inside it hung in the air behind the round glass door in the shapes they'd been falling in, held out, a sleeve reaching, a towel opened like a wing. Above them Junpei had stopped talking. Everyone above them had stopped. Somewhere through the floor and the walls and the whole of the hill, very far down toward the river, the humming started up, the way it did now, every night, and every night a little longer." },
     { n: "Haechan looked at the dryer. At the shirts hanging in the air inside it, not falling." },
     { s: 'haechan', f: 'neutral', t: "...You think it stays here? When we go? You think we get four nights off?" },
@@ -791,6 +796,8 @@
     { s: 'minji', f: 'neutral', t: "...Jaehyun. You okay?" },
     { s: 'jaehyun', f: 'neutral', t: "Fine. Yeah. Take it. Take it now, while he's doing that." },
     { n: "She took it. Solar heard the shutter go, and go again, three, four, a little burst, and saw Minji's face behind the camera do something she'd only ever seen it do at fireworks." },
+    // CG: eqx-everybody-look — (97L, Dec 28) the family photo
+    { cg: 'eqx-everybody-look' },
     { n: "Solar sat on the step in the middle of all of it, in front of the wall, with three mothers' knees at her back and three fathers' shadows over her head and Haechan and Jungwon and her brother at the ends, everyone talking at once in three languages, the sun going down gold over the river behind Minji, and felt her face doing the bright one. The photograph one. She'd been doing it since she was four. She could do it in her sleep." },
     { n: "And then, somewhere in the middle of the forty minutes, she wasn't doing it. She didn't notice when it stopped. She noticed only that her face hurt, after, the way it hurt when you'd been really laughing, not the other way, and that Mrs. Kim's hand had been on her hair for most of it, and that she hadn't asked it to move." },
     { s: 'minji', f: 'happy', t: "Okay. Okay. Last one. Everybody look at me. Everybody. Even you, Mrs. Lee. Look at me. One, two—" },
@@ -798,6 +805,7 @@
     { n: "Just a step. Up off her path, into the gateway, so that she stood in the open gate directly behind the three mothers, a little above them, her gloved hands folded, smiling over their heads into the lens." },
     { s: 'mrsoka', f: 'happy', t: "Oh, I'll just— don't mind me. Don't mind me. I'll just be in the back." },
     { n: "Minji pressed the shutter. Nothing happened." },
+    { cg: null },
     { n: "Solar heard it. The little whirr of the lens, hunting. In, and out, and in. Minji frowned behind the camera and half-pressed and pressed again, and the lens went *whirr*, in, out, the focus ring turning by itself, back and forth, back and forth, and the shutter wouldn't fire, and Minji lowered the camera and looked at the screen, and looked at the gate, and lifted the camera again." },
     { s: 'minji', f: 'neutral', t: "...Hang on. It's hunting. It won't— it keeps trying to find something and it can't. Hang on." },
     { n: "Whirr. In. Out. Fourteen thousand frames, Solar thought, she's taken fourteen thousand frames this year, she's never once had to say *hang on*." },

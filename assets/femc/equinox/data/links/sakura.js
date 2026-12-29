@@ -130,6 +130,8 @@
       { n: "Just stopped. The word hung there. Solar turned round on the stool. Sakura was standing exactly as she'd been standing, arms folded, chin up, but her face had gone somewhere else, very far away, the way a person's face goes when they've walked into a room and can't remember what they came in for." },
       { s: 'sakura', f: 'neutral', t: "...Sorry. Dead air. Sorry. Long day." },
       { place: 'Paulownia Mall · Atrium', time: 'Night', bg: 'paulownia-atrium-evening', music: 'tender', soft: true },
+      // CG: eqx-sakura-dead-air — (102I, Dec 28) rank 1, the stage edge
+      { ifFlag: 'dead.sakura', then: [], else: [{ cg: 'eqx-sakura-dead-air' }] },
       { n: "They sat on the edge of the stage the mall put up on Sundays for idol events and balloon men, a low square of black boards by the escalators, with two bowls of the fried batter from the stall next door going soft in their paper. The atrium was emptying. Above them the glass roof was dark blue, no moon in it yet, and the fountain was still running, which Solar found she was glad about without knowing why." },
       { n: "Sakura ate one of the batter balls whole, chewed for a long time, and then said it, flat, to the fountain, the way she'd say a score." },
       { s: 'sakura', f: 'neutral', t: "I was in the middle of a sentence. When it happened. Saturday. I told you that, in the atrium. I was on the headset in the booth, eleven thousand on the stream, and I was saying something, and then I was dancing on a floor in the dark with my best friends and I didn't know which best friends." },
@@ -943,10 +945,13 @@
               { n: "She didn't correct it. She held the tape in both hands and looked at the wrong date and didn't correct it." }
             ] },
             { t: "(Take the pen. Write the right date under it. Say nothing.)", notes: 3, flag: 'eqx-sakura-date-fixed', then: [
+              // CG: eqx-sakura-highlights — (102J, Dec 28) rank 8, asleep on her shoulder
+              { ifFlag: 'dead.sakura', then: [], else: [{ cg: 'eqx-sakura-highlights' }] },
               { n: "Solar took the pen and wrote the right date under the wrong one, small, in her own hand. Sakura watched her do it with her head on Solar's shoulder and didn't lift it." }, // Dec 12 2026 (review) (rank can play after 1/11)
               { s: 'sakura', f: 'neutral', t: "...Oh. Huh. Yes. That one. Thank you. You're a good co-caster. You catch my slips." }
             ] },
             { t: "(Let it go. Let her sleep a minute.)", notes: 1, then: [
+              { ifFlag: 'dead.sakura', then: [], else: [{ cg: 'eqx-sakura-highlights' }] },
               { n: "Solar let her. Sakura's breathing went slow and even on her shoulder within a minute, and the dictaphone went on playing their highlights to the dark, two voices in a little speaker, and the attract screens breathed in and out round them, and the label said June." }
             ] }
           ] }

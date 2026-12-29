@@ -560,6 +560,8 @@
       { s: 'mriori', t: "Your leader. Of what?" },
       { s: 'junpei', f: 'happy', t: "Of me, basically. She's the boss of me." },
       { n: "He'd said that last year too. His father laughed this time, which he hadn't last year, a short surprised laugh, and bowed to her, a little too deep, the way people bow when they're sober and very aware of it. She bowed back. She sat on the bench by the backstop, which was warm now instead of cold, warm right through her skirt from the whole day of sun, and became furniture as hard as she could." },
+      // CG: eqx-junpei-ballpark — (102E, Dec 28) rank 5, the ball park
+      { ifFlag: 'dead.junpei', then: [], else: [{ cg: 'eqx-junpei-ballpark' }] },
       { n: "They threw. His father walked out to the bald patch that served as a mound and wound up, slowly, his whole body remembering something halfway, and threw, and it was a better pitch than last year's first one. Junpei caught it barehanded, out of habit, and shook his hand out and swore and grinned, and threw it back, easy, and that was something." },
       { ifBefore: '8/10', then: [ // Dec 13 2026 (Kat's answers) (the counts are right on 8/3 only; rank 5 can play later)
         { s: 'mriori', t: "Three hundred and twenty. Today. Days. Since I— you know." },
@@ -606,6 +608,7 @@
       { n: "Then Junpei picked up the tin, and held it, and didn't open it." },
       { s: 'junpei', f: 'serious', t: "...She was at the meeting hall. She found him at the *meeting hall*, Sol. That's the one place. That's the one room in this whole town where everybody's already said no to something every week." },
       { s: 'junpei', f: 'sad', t: "Suemitsu said yes to supper every night since April. Every single night. I sat behind him in class. I watched him get happier. I thought it was nice." },
+      { cg: null },
       { n: "He walked to the gate with the tin. There was a public bin there, green, with a swing lid. He stood over it for a long time. Then he took the roll of electrical tape out of his jacket pocket, the one he used for the knob on his window, and taped the tin's lid down, round and round, until you couldn't see the cranes, and put it in the bin, and let the lid swing shut on it, and stood there with his hand flat on the lid of the bin, holding it closed." },
       { n: "Something in the long grass behind the backstop moved. Just the grass. Just a breath of air off the river, finally, after the whole hot day. It went through the seed heads in a long slow line, all the way along, as if something low had walked the length of the park and stopped at the gate." },
       { n: "Junpei didn't turn round. He took his hand off the bin and put it in his pocket." },
@@ -977,6 +980,8 @@
         ] }
       ] },
       { n: "They threw for a while. Into the backstop, both of them, the balls hitting the wire with a sound like a hand slapping a fence and dropping, and the snow coming down between them in the light. He didn't talk. That was how she knew. Junpei talking was weather. Junpei not talking was a storm sitting out over the water deciding." },
+      // CG: eqx-junpei-snow-bench — (102F, Dec 28) rank 8, the bench
+      { ifFlag: 'dead.junpei', then: [], else: [{ cg: 'eqx-junpei-snow-bench' }] },
       { n: "Then he sat down on the bench, in the snow, without brushing it off, and took the betting book out of his jacket." },
       { n: "The grid had gone on through November and into December, page after page, the house and the guesthouse and the boarding house and the parents, and the town on its own pages in the frog book folded in at the back. She read the rows the way she read them now, the way you read names on a wall." },
       { ifFlag: 'dead.shinjiro', then: [

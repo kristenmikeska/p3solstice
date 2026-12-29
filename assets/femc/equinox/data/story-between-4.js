@@ -151,6 +151,8 @@
         { n: "When she came back up Haechan held his own umbrella out over her without a word, and got rained on himself, and didn't mention it the whole walk home." }
       ] },
       { t: "(Go down and sit in it. Where she stood.)", flag: 'eqx-bt-b4-steps-sat', then: [
+        // CG: eqx-dry-place — (97H, Dec 28) sitting in the dry place (that choice)
+        { cg: 'eqx-dry-place' },
         { n: "She went down and sat on the step in the dry place. People went round her. Of course they did. She sat in the pale rectangle with the rain falling on every side of her like a curtain and not on her, and the concrete under her was warm." },
         { n: "Warm the way a chair is warm when somebody's just got up from it. Warm right through her jeans. It stayed warm for as long as she sat there, which was a long time, until Haechan came down and sat on the wet step next to her, in the rain, in his good jeans, and said *ow, cold*, and didn't get up either." },
         { n: "She thought, if this is where she stood, she stood here so long the step remembers. She thought, nobody held her. She thought, I could have." }
@@ -162,6 +164,7 @@
     { n: "They walked back to the dorm the long way, by the river, because she didn't want to cross anything. At the corner, at the top of the hill, Haechan looked back once, the way he looked back at a studio door to make sure he'd turned the lights off." },
     { s: 'haechan', f: 'serious', t: "...Sol." },
     { n: "She looked back too. From the top of the hill you could just see the station steps, small, gray, streaming, the umbrellas going up and down them." },
+    { cg: null },
     { n: "The dry place was wet now. Dark and wet like every other step, the rain landing on it, running off it, ordinary." },
     { ifFlag: 'eqx-bt-b4-steps-umbrella', then: [
       { n: "Her umbrella was gone. Nobody would have taken a cheap clear umbrella off a station step in the rain, in that town, where people handed in lost gloves. Somebody had. Or something had folded it up and carried it away with it, carefully, the way you'd take an umbrella somebody had lent you, meaning to give it back." }
@@ -275,8 +278,11 @@
     { n: "Mark thought about it. He actually tried, Solar could see; she watched him go back into the dream for it and come out empty-handed." },
     { s: 'mark', f: 'neutral', t: "...I don't know. Somebody nice. Somebody was asking me if I'd like to stay. For— I don't know. Something. It was snowing. I said sure." },
     { s: 'mark', f: 'neutral', t: "I always say sure. You know me. It's like a reflex. Somebody asks nicely, I'm like, sure. It's a whole problem." },
+    // CG: eqx-coat-front-steps — (97I, Dec 28) he laughs alone
+    { ifFlag: 'dead.mark', then: [], else: [{ cg: 'eqx-coat-front-steps' }] },
     { n: "He laughed. Nobody else did. He looked down at the floor, at the towels and the line of water going across the boards toward the door, and stopped laughing, and his hand went to the pocket again and pressed." },
     { s: 'mark', f: 'sad', t: "...Sorry about the floor. It just won't dry. I've tried. I put it on the radiator at the guesthouse the first night. I woke up and the radiator was wet." }, // Dec 12 2026 (review) (last night he slept on Haechan's floor)
+    { cg: null },
     { choose: [
       { t: "(Get the blanket off the back of the chair and put it round him, over the coat.)", flag: 'eqx-bt-b4-coat-blanket', then: [
         { n: "She got the blanket off the back of Akihiko's chair, the gray one, and put it round his shoulders, over the coat. He looked up at her. It was the look of somebody who'd been cold for so long they'd stopped noticing, and then noticed." },

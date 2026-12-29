@@ -542,6 +542,8 @@
       { s: 'kazuha', f: 'neutral', t: "The house is teaching my feet. I think it's been teaching them since June. The tatami, the veranda, the hall. I thought they'd stopped arguing because they'd agreed. They stopped arguing because they were learning a new step and they needed to be quiet to hear it." },
       { choose: [
         { t: "Then we'll teach them something louder. Stamp.", notes: 3, then: [
+          // CG: eqx-kazuha-sprung-floor — (102G, Dec 28) rank 5, the stamp option
+          { ifFlag: 'dead.kazuha', then: [], else: [{ cg: 'eqx-kazuha-sprung-floor' }] },
           { n: "Kazuha looked at her. Then she lifted one foot and brought it down on the stage, flat, hard, the way no ballet girl was ever allowed to, and the plywood boomed, and the sound went up into the dark of the roof and came back, and she laughed out loud, surprised at herself, and did it again." },
           { s: 'kazuha', f: 'happy', t: "That's terrible. That's so terrible. My teacher would hit me with the stick. Again." }
         ] },
@@ -555,6 +557,7 @@
           { s: 'kazuha', f: 'happy', t: "...You're so loud. You're wonderful. Walk with me. I'll put my feet where you put yours." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "They sat on the edge of the stage with their legs hanging over. Kazuha was quiet for a while. When she spoke it was to the floor." },
         { s: 'kazuha', f: 'sad', t: "I didn't learn his walk. Shinjiro-san's. I'm sorry. I only saw him at the stove in your kitchen, and he didn't walk, he stood. With his back to everybody. He stood like a man holding a door." },
@@ -912,6 +915,8 @@
               { n: "Solar stamped. Flat-footed, hard, out of first position, the way Kazuha had stamped across the courtyard in November, so the snow jumped off the stone and the cat on the fourth one opened both his eyes." },
               { n: "Kazuha jumped too. Her eyes came into focus all at once, like a camera finding a face." },
               { s: 'kazuha', f: 'surprised', t: "...Oh. Loud. Yes. That's me. I do that. I do that on purpose." },
+              // CG: eqx-kazuha-first-position — (102H, Dec 28) rank 8, stamping in the snow
+              { ifFlag: 'dead.kazuha', then: [], else: [{ cg: 'eqx-kazuha-first-position' }] },
               { n: "She stamped back. Then again. They stood there stamping on two stones in the snow like two children waiting for a bus, until she was laughing, a real one, and her cheeks were red, and her eyes were her own." }
             ] },
             { t: "Kazuha. Sleep less. Come here more.", notes: 3, flag: 'eqx-kazuha-pos-here', then: [
@@ -949,6 +954,7 @@
         { s: 'kazuha', f: 'neutral', t: "The body remembers who was in the room. That's all I know this week. So stand there. Heels together. You were in the room." },
         { n: "Solar stood. Kazuha didn't push her heels together this time. She didn't need to." }
       ] },
+      { cg: null },
       { n: "Then it was getting dark. It got dark at five in January as if somebody had pulled a cord. Kazuha came out of the position, and shook out her feet, one and then the other, the way dancers do at the end of class, and the line of her prints on the third stone was a perfect little V of snow-melt in the shape of where she'd stood." },
       { s: 'kazuha', f: 'neutral', t: "Look. First position. You can see where I was." },
       { n: "They went down the steps. At the bottom, under the bare cherries, Kazuha stopped at the first tree, the way she did, and Solar went round her to the tree side, the way she did; and then Kazuha did something new. She put her hand flat on the trunk. Quickly, the way you touch a stove to see if it's hot, and took it away again, and looked at her palm in the streetlight." },

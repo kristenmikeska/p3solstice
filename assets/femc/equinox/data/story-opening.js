@@ -429,10 +429,13 @@
     { n: "He picked at the blanket with his good hand. He didn't look at either of them." },
     { s: 'shinjiro', f: 'neutral', t: "Old guy in the next bed. Mr. Hata. Coffin's flat on the mattress, like they always are. Lid to the ceiling." },
     { s: 'shinjiro', f: 'neutral', t: "Last night it wasn't. Last night it was turned. On its side. Facing the window. Facing *out*." },
+    // CG: eqx-next-bed — (94A, Dec 28) the empty bed beside his
+    { cg: 'eqx-next-bed' },
     { n: "Nobody said anything. In the bright clean April afternoon the next bed was empty and made, and Akihiko looked at it, and Solar watched him decide not to ask where Mr. Hata had gone, and decided not to ask either." },
     { n: "Akihiko sat down on the edge of the bed, heavily, the way he'd sat on the edge of this same bed all winter when the boy in it couldn't hear him, and put his hand on the blanket by Shinjiro's bad hand, not on it, beside it, close enough." }, // Dec 12 2026 (review)
     { s: 'akihiko', f: 'neutral', t: "You're not the only one up anymore." },
     { s: 'shinjiro', f: 'neutral', t: "...Yeah. I can see that. There's like thirty of you. Junpei texted me a picture of breakfast. Couldn't see the table." }, // Dec 12 2026 (review)
+    { cg: null },
     // Nov 20 2026 (Kat: nobody reacted to each other): who's been to see him since Tuesday.
     { s: 'shinjiro', f: 'neutral', t: "And they keep coming. The tea one and the needle one, Wednesday. Fixed my coat in the locker without asking. Yamagishi, Thursday, with a radio. Ken brought me a get well card. He drew a *border*." },
     { s: 'shinjiro', f: 'neutral', t: "And yours came Friday." },
@@ -501,6 +504,8 @@
     { s: 'yunjin', f: 'neutral', t: "Nobody was going to." },
     { dark: true },
     { music: 'mystery' },
+    // CG: eqx-first-midnight — (94B, Dec 28) hands held as it goes red
+    { cg: 'eqx-first-midnight' },
     { n: "Midnight came the way it came now, all at once and without asking. The city went out. Every light, every window, street by street from the bay inward like somebody walking through a house switching them off, and behind the dark the red came up out of nowhere, slow and thick, a rust-dark, clotted red, and settled over the roof and the chairs and the chips and the four of them like a stain coming up through a sheet. The moon swelled in the sky, too big, the dark red of a yolk gone bad. The wind stopped mid-gust. Somewhere below, a car stood dead in the middle of the road with its headlights out." },
     { s: 'yunjin', f: 'serious', t: "...I keep waiting for it to be green. Every night. Like it'll remember." },
     { n: "Nobody let go." },
@@ -508,6 +513,7 @@
     { s: 'hyein', f: 'scared', t: "{....It's so quiet..}" },
     { s: 'yunjin', f: 'neutral', t: "It's always quiet. That's its whole thing." },
     { n: "They sat in it. It went on. The red hummed, very low, the way the green always had, only lower, a note under the note, the sound of a building that's alive and doesn't want you to know, and somewhere under it something else, slower, that could have been the bay and could have been breathing. Solar listened to it, and to the three of them breathing, and to her own heart, and counted, because she always counted, and was up to two hundred and something when she heard it." },
+    { cg: null },
     { n: "Far off. Down in the town, somewhere toward the river, so far it might have been nothing. A knock." },
     { n: "Two knocks. Patient. Polite. Knuckles on wood. The way you'd knock on the door of a house where you knew someone was home." },
     { n: "Then nothing." },

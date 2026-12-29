@@ -1405,7 +1405,29 @@
       // Sweep 2 (Nov 28): was a 1/12-2/8 window that could say "it snowed" on any dry day; calendar.js now fixes 1/11 as snow.
       { id: 'eqa-dorm-winter', from: '1/11', to: '1/12', thread: 'dorm', noFlag: ['dead.junpei'], msgs: [
         { from: 'junpei', t: 'it snowed. who wants to build a snow koromaru' }, { from: 'ken', t: 'Koromaru is already outside eating it.' }, { from: 'junpei', t: 'he is building HIMSELF' }
-      ], reply: [{ t: 'coming', then: [{ from: 'akihiko', t: "I'll make the base. Properly." }, { from: 'haechan', t: "it's a snow dog not a gym" }] }, { t: '(Leave it on read.)', silent: true }] }
+      ], reply: [{ t: 'coming', then: [{ from: 'akihiko', t: "I'll make the base. Properly." }, { from: 'haechan', t: "it's a snow dog not a gym" }] }, { t: '(Leave it on read.)', silent: true }] },
+      // Dec 28 2026 (EQUINOX-ART-TODO 103A-G): seven sent photos from people who never sent one, each with a new text of its own.
+      { id: 'eqa-mark-piano', from: '7/12', to: '8/25', slot: 'evening', thread: 'mark', events: ['eqx-piano'], noFlag: 'dead.mark', msgs: [
+        { from: 'mark', t: 'there is a piano in the concourse. just sitting there. nobody plays it', img: 'tp-equinox-piano' }, { from: 'mark', t: "my jacket's guarding it. come do chopsticks with me" }
+      ], reply: [{ t: 'on my way', link: 'mark', notes: 2, then: [{ from: 'mark', t: "ok. i'll warm it up. it's very out of tune. i love it" }] }, { t: 'you left your jacket?', link: 'mark', notes: 1, then: [{ from: 'mark', t: "it's fine. it's on a break" }] }] },
+      { id: 'eqa-jaehyun-steps', from: '9/1', to: '10/10', slot: 'early', thread: 'jaehyun', msgs: [
+        { from: 'jaehyun', t: 'Shrine steps. 112.', img: 'tp-equinox-shrine-steps' }, { from: 'jaehyun', t: "Nine times up. Did the last one in socks. Don't ask." }
+      ], reply: [{ t: 'why socks', link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: 'Wanted to feel how many there were.' }] }, { t: 'nine??', link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: 'Ten tomorrow.' }] }] },
+      { id: 'eqa-cherry-buns', from: '9/20', to: '11/15', slot: 'after', thread: 'cherry', noFlag: 'dead.cherry', msgs: [
+        { from: 'cherry', t: 'station bakery does cream buns on thursdays', img: 'tp-equinox-cream-buns' }, { from: 'cherry', t: "reserved one for u. there's a card with ur name on it. i wrote it. don't be weird about it" }
+      ], reply: [{ t: 'coming', link: 'cherry', notes: 2, then: [{ from: 'cherry', t: "it has ur name on it. it's legally yours" }] }, { t: 'you have it', link: 'cherry', notes: 1, then: [{ from: 'cherry', t: 'absolutely not. i have my own. i have two' }] }] },
+      { id: 'eqa-danielle-bucket', from: '9/15', to: '10/31', thread: 'danielle', events: ['eqx-tanabata'], msgs: [
+        { from: 'danielle', t: 'someone left a bucket on the pier', img: 'tp-equinox-bucket' }, { from: 'danielle', t: "i've watched it for twenty minutes. nobody's coming back for it. i respect that" }
+      ], reply: [{ t: 'are you ok', link: 'danielle', notes: 2, then: [{ from: 'danielle', t: "i'm wonderful. it's a very good bucket" }] }, { t: '(Leave it on read.)', silent: true, then: [{ from: 'danielle', t: 'mm. the bucket gets it' }] }] },
+      { id: 'eqa-eunchae-ice', from: '8/21', to: '9/12', slot: 'after', thread: 'girls', events: ['eqx-stage'], noFlag: LATER, msgs: [
+        { from: 'eunchae', t: 'STRAWBERRY', img: 'tp-equinox-shaved-ice' }, { from: 'eunchae', t: "the place by the river does it with condensed milk!! who's coming. i'm on my second" }, { from: 'chaewon', t: 'second??' }
+      ], reply: [{ t: 'me!', then: [{ from: 'eunchae', t: 'yay!! window seat!!' }] }, { t: 'save me one', then: [{ from: 'eunchae', t: "can't promise. it's melting. i'm helping it" }] }] },
+      { id: 'eqa-chaewon-stamp', from: '10/1', to: '10/28', slot: 'evening', thread: 'girls', events: ['eqx-stage'], noFlag: LATER, msgs: [
+        { from: 'chaewon', t: 'got us the back room at the live house. saturdays', img: 'tp-equinox-hand-stamp' }, { from: 'chaewon', t: "the stamp's how they know we're on the list. everyone gets one at the door. i'll be counting" }
+      ], reply: [{ t: "i'll be there", then: [{ from: 'chaewon', t: 'six stamps. good' }] }, { t: 'can i just watch', then: [{ from: 'chaewon', t: "you can do the stamping. you're management now" }, { from: 'sakura', t: 'management!!' }] }] },
+      { id: 'eqa-jungwon-folders', from: '11/1', to: '11/30', slot: 'after', thread: 'jungwon', msgs: [
+        { from: 'jungwon', t: "The guesthouse office. I have finished this year's lost-property log.", img: 'tp-equinox-folders' }, { from: 'jungwon', t: 'I bought two coffees out of habit. One is yours, if you come before it is cold. It is already a little cold.' }
+      ], reply: [{ t: 'coming now', link: 'jungwon', notes: 2, then: [{ from: 'jungwon', t: 'I will put it on the radiator.' }] }, { t: 'drink both', link: 'jungwon', notes: 1, then: [{ from: 'jungwon', t: 'I considered it. It felt rude.' }] }] }
     ]
   };
 })();
