@@ -64,16 +64,15 @@
      or a weapon above the head, which only makes that fighter a little smaller, never taller than Solar. A Wardrobe look shares
      Solar's canvas and poses (fam 'solar'). */
   const HT_SOLAR = 1.03;
-  const BODY = { solar: 963, haechan: 922, jungwon: 955, minji: 993 };
+  const BODY = { solar: 963, haechan: 922, jungwon: 955, minji: 1024 };  // minji: her remade frames (Dec 30)
   const HH = { aigis: 994, akihiko: 977, chaewon: 983, eunchae: 973, haechan: 940, 'haechan-awakened': 947, hanni: 983, hyein: 973, jihoon: 987, jungwon: 963,
-    junpei: 906, kazuha: 900, ken: 898, minji: 976, mitsuru: 975, sakura: 973, shinjiro: 982, solar: 977, 'solar-awakened': 968, yukari: 950, yunjin: 975, 'yunjin-awakened': 986 };
+    junpei: 906, kazuha: 900, ken: 898, minji: 972, mitsuru: 975, sakura: 973, shinjiro: 982, solar: 977, 'solar-awakened': 968, yukari: 950, yunjin: 975, 'yunjin-awakened': 986 };
   // Frame height / idle-0 height. The demo's hand measures for its four (Solar's raised hand and the boys standing up out of a crouch);
   // the rest alpha-measured the same way as HH (ratios under .9 are crouches and never resized).
   const FH = {
     solar: { 'moves-8': 1.023, 'commands-5': .977 },
     haechan: { 'idle-6': 1.013, 'moves-2': 1.018, 'moves-8': 1.029, 'moves-4': 1.069, 'commands-5': 1.076 },
     jungwon: { 'moves-2': 1.015, 'moves-8': 1.02, 'moves-4': 1.046, 'commands-5': 1.024 },
-    minji: { 'commands-5': 1.022 },
     aigis: { 'commands-5': .988 }, akihiko: { 'moves-2': 1.115, 'moves-3': 1.091, 'moves-4': 1.125, 'commands-5': 1.064 },
     chaewon: { 'moves-2': 1.1, 'moves-3': 1.1, 'moves-4': 1.098 }, eunchae: { 'moves-3': .958, 'moves-4': .972, 'commands-5': .956 },
     'haechan-awakened': { 'moves-2': 1.15, 'moves-3': 1.146, 'moves-4': 1.149 }, hanni: { 'moves-3': 1.011, 'commands-5': .934 },
@@ -85,7 +84,7 @@
     yunjin: { 'moves-3': .975, 'commands-5': 1.01 }, 'yunjin-awakened': { 'moves-2': .988, 'commands-5': 1.088 }
   };
   // idle-0 head centre, px across the canvas (their little moon sits behind it): the demo's four by eye, the rest alpha-measured
-  const HEADX = { solar: 563, haechan: 659, jungwon: 1061, minji: 562, aigis: 556, akihiko: 547, chaewon: 572, eunchae: 564, 'haechan-awakened': 580, hanni: 569,
+  const HEADX = { solar: 563, haechan: 659, jungwon: 1061, minji: 540, aigis: 556, akihiko: 547, chaewon: 572, eunchae: 564, 'haechan-awakened': 580, hanni: 569,
     hyein: 500, jihoon: 504, junpei: 674, kazuha: 466, ken: 603, mitsuru: 575, sakura: 574, shinjiro: 613, 'solar-awakened': 609, yukari: 505, yunjin: 555, 'yunjin-awakened': 552 };
   // gothic.js DRAWN: these were drawn facing right, so they're mirrored to face the Shadows on the left
   const DRAWN_RIGHT = { haechan: 1, jungwon: 1, minji: 1, yukari: 1, aigis: 1 };

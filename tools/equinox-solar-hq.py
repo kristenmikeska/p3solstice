@@ -3,7 +3,9 @@
 ~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/, only read) placed onto Solar's battle canvas with ONE transform taken
 from the master (eq-battle2-solar-master.png), so every frame shares the same scale, centre line and ground line.
 
-  python3 tools/equinox-solar-hq.py [who] [--dry]      (who: solar (default), haechan (EQUINOX-ART-TODO 91) or jungwon (92))
+  python3 tools/equinox-solar-hq.py [who] [--dry]      (who: solar (default), haechan (EQUINOX-ART-TODO 91), jungwon (92) or minji
+                                                        (MJR-1..54, Dec 30))
+Sources are looked up anywhere under Equinox/ (Kat files art into subfolders), never in Replaced (Claude)/ or a *-try* copy.
 
 OUT  assets/femc/equinox/battle/art/revamp/fighters/solar/<sheet>-<n>.webp (WebP q90 alpha) and index.js's fighters.solar
      (canvas 1000 x 1100, baseline 1073, cx 500, fig 982, sheets = the counts in MAP, hq: true). equinox-battle-ui.py skips
@@ -19,11 +21,12 @@ IDX = ROOT / 'assets/femc/equinox/battle/art/revamp/index.js'
 # Per fighter: canvas W x H, ground line, figure height (head top to feet) and the x band (of the master's width) searched for
 # the head top, so a raised weapon never counts as the head. Haechan keeps his old canvas and fig, so his size doesn't change.
 FIGHTERS = {'solar': (1000, 1100, 1073, 982, (.42, .72)), 'haechan': (1152, 1246, 1238, 946, (.3, .7)),
-           'jungwon': (1740, 1200, 1180, 974, (.38, .68))}  # Dec 20: EQUINOX-ART-TODO 92, his old fig; wider for the rapier's full reach
+           'jungwon': (1740, 1200, 1180, 974, (.38, .68)),  # Dec 20: EQUINOX-ART-TODO 92, his old fig; wider for the rapier's full reach
+           'minji': (1095, 1100, 1088, 976, (.38, .62))}  # Dec 30: MJR-1..54, her old fig and width; taller for the bow raised overhead
 WHO = next((a for a in sys.argv[1:] if not a.startswith('-')), 'solar')
 if WHO not in FIGHTERS: sys.exit('who: ' + ', '.join(FIGHTERS))
 W, H, BASE, FIG, BAND = FIGHTERS[WHO]
-SNAP = WHO in ('haechan', 'jungwon')  # each frame's lowest point on the ground line (his frames drift up to ~30 px; Solar's don't)
+SNAP = WHO in ('haechan', 'jungwon', 'minji')  # each frame's lowest point on the ground line (his frames drift up to ~30 px; Solar's don't)
 FEET = {'haechan': 220}.get(WHO, 30)  # rows above the lowest sole that count as feet (Haechan's wide stance: the back shoe sits ~190 px higher)
 P = f'eq-battle2-{WHO}-'
 OUT = ROOT / f'assets/femc/equinox/battle/art/revamp/fighters/{WHO}'
@@ -38,12 +41,17 @@ MAP = {
 BORROW = {'persona-eyes': 'persona-temple', 'persona-trigger': 'persona-temple', 'persona-settle': 'persona-draw'}
 
 
+def source(name):
+    hits = sorted(f for f in E.rglob(P + name + '.png') if 'Replaced (Claude)' not in f.parts and '-try' not in f.name)
+    return hits[0] if hits else E / (P + name + '.png')
+
+
 def alpha(im, t=40): return im.getchannel('A').point(lambda v: 255 if v > t else 0)
 
 
 def main():
     dry = '--dry' in sys.argv
-    m = Image.open(E / (P + 'master.png')).convert('RGBA')
+    m = Image.open(source('master')).convert('RGBA')
     a = m.getchannel('A').load(); mw, mh = m.size
     bot = alpha(m).getbbox()[3]
     head = next(y for y in range(mh) if any(a[x, y] > 40 for x in range(int(mw * BAND[0]), int(mw * BAND[1]))))  # weapons kept out of the band
@@ -53,9 +61,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True); notes = []
     for st, lst in MAP.items():
         for i, s in enumerate(lst):
-            f = E / (P + s + '.png')
+            f = source(s)
             if not f.exists():
-                b = BORROW.get(s); f = E / (P + b + '.png') if b else f
+                b = BORROW.get(s); f = source(b) if b else f
                 if not f.exists(): sys.exit(f'missing {s}')
                 notes.append(f'{st}-{i} {s}: borrows {b}')
             im = Image.open(f).convert('RGBA')

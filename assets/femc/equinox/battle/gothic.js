@@ -73,7 +73,8 @@
     wave: [S_('commands', [9, 5]), 250], win: [S_('moves', [2, 8, 3, 9, 4]), 145]
   } };
   FLOW.haechan = FLOW.solar; FLOW.jungwon = FLOW.solar;  // Dec 20: Jungwon's remake has the same frame map
-  const IDLE_MS = { solar: 255, haechan: 255, jungwon: 255 }, TICK = 85;
+  FLOW.minji = FLOW.solar;  // Dec 30: Minji's remake (MJR-1..54) too: draw-release shots, analyze point, pass wave, bow-planted win
+  const IDLE_MS = { solar: 255, haechan: 255, jungwon: 255, minji: 255 }, TICK = 85;
   const fw = (f, key, list, ms) => { const x = FLOW[f.mid] && FLOW[f.mid][key]; return x || [list, ms]; };
   const ATK_HITS = [[300, 2], [470, 3], [780, 4], [980, 5]];
   // standing heights, Solar = 1 (body-place.js's sizing targets)
