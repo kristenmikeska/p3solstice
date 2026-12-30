@@ -141,11 +141,13 @@
     reply: [R('ken-koromaru', 'it is. let him', 3, [M('ken', 'I am. I brought the bucket anyway. In case the sea tries something.')]),
       R('ken-koromaru', 'what was the number last night', 2, [M('ken', 'I will tell you in person. Numbers look worse in texts.')])] });
   // ken-koromaru 7: Taejoon throwing the ball in the playground; "Jal-haet-da."; Ken's list
-  ar('ken-koromaru', 7, { slot: 'evening', msgs: [M('ken', 'Taejoon-san came to the playground again. He threw the ball eleven times. Koromaru brought it back eleven times.'), M('ken', 'I said jal-haet-da to Koromaru. Taejoon-san laughed through his nose. Was it right?')],
+  ar('ken-koromaru', 7, { slot: 'evening', msgs: [M('ken', 'Taejoon-san came to the playground again. He threw the ball eleven times. Koromaru brought it back eleven times.'), M('ken', 'I said jal-haet-da to Koromaru. Taejoon-san laughed through his nose. Was it right?'),
+      { from: 'ken', t: 'Nana did not bring anything back. He watched all eleven. I have been told that is also a job.', img: 'tp-equinox-nana-watching' }], // Dec 29 2026 (Kat): bring nana (photo: Nana at the foot of the bench, the ball in the air over him)
     reply: [R('ken-koromaru', 'perfect. he means you were right', 3, [M('ken', 'I am writing it down. Phonetically. With a star.')]),
       R('ken-koromaru', 'say it to yourself too', 3, [M('ken', '...I did. Quietly. Koromaru heard. He wagged.')])] });
   // ken-koromaru 9: THINGS WE DID, the rocket notebook on the kitchen table; the four lines in the doorframe
-  ar('ken-koromaru', 9, { slot: 'evening', msgs: [M('ken', 'Line 112: Solar-san sat on the cold step with me for a long time and did not say it was cold.'), M('ken', 'Line 113: Koromaru sat on everybody\'s feet. Again. Mitsuru-san made me write "again".')],
+  ar('ken-koromaru', 9, { slot: 'evening', msgs: [{ from: 'ken', t: 'Line 111: Nana lay on his back in the frost for twenty minutes. Koromaru supervised.', img: 'tp-equinox-nana-frost' }, // Dec 29 2026 (Kat): bring nana (photo: Nana upside down in the frost, Koromaru watching)
+    M('ken', 'Line 112: Solar-san sat on the cold step with me for a long time and did not say it was cold.'), M('ken', 'Line 113: Koromaru sat on everybody\'s feet. Again. Mitsuru-san made me write "again".')],
     reply: [R('ken-koromaru', 'write 114. ken kept the book', 3, [M('ken', 'That is about me. I am not allowed to write things about me. That is the rule.'), M('ken', '...I wrote it in pencil.')]), // Dec 13 2026 (review) (rank 9 can play after 2/18: no Junpei by name)
       R('ken-koromaru', 'it was cold', 2, [M('ken', 'I know. That is why it is line 112.')])] });
 

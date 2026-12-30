@@ -18,6 +18,20 @@
    [INVENTED — confirm]: the dorm's umbrella stand by the door, the hallway clock everyone checks at 11:59, the lounge's
    one good fan, the kerosene heater in the dorm's front hall. */
 window.FEMC_GAME_VARIANTS = {
+  // Dec 29 2026 (Kat): bring nana. Walk Koromaru (game/data/places.js `walkkoro`, from 8/10) with two dogs: the Kims' dog is in
+  // Iwatodai from 8/28, so these start in September (a pool can't read dates, only months). Solar and the dogs only.
+  dorm: {
+    walkkoro: [
+      { t: "Two dogs to the river now. Koromaru went ahead at the pace he had decided on. Nana came behind at the pace he had decided on, which was slower, and she walked in the gap between them holding a blue lead with nothing urgent on the end of it.", months: [9, 10, 11, 12, 1, 2, 3, 4] },
+      { t: "Koromaru showed Nana every lamppost on the bank, one at a time, in order. Nana smelled each one as if it were new. It took an hour to go four hundred yards, and it was the best hour of her week.", months: [9, 10, 11, 12, 1, 2, 3, 4] },
+      { t: "They sat on the bank, the three of them, a dog against each of her knees: one small and upright and watching the water, one enormous and asleep on her foot before she'd finished sitting down.", months: [9, 10, 11, 12, 1, 2, 3, 4] },
+      { t: "Nana found a drift of ginkgo leaves on the bank and lay down in the middle of it. Koromaru walked a slow circle round the pile, twice, and then lay down at its edge, facing out, on guard over a dog who had never needed guarding in his life.", months: [10, 11] },
+      { t: "On the way back both dogs stopped at the corner by the old shrine steps, at the same moment, and looked down the river street with their ears forward. There was nothing there. A lamp, a gate, a tree. She clicked her tongue and they came, Nana last, looking back over his shoulder.", months: [9, 10, 11] },
+      { t: "Rain. Koromaru trotted through it as if it weren't there. Nana stopped under the bridge and looked at her until she held the umbrella over him instead of herself, and they went home like that, her wet to the skin and him perfectly dry.", months: [9, 10, 11, 3, 4], weather: ['rain'] },
+      { t: "Snow on the riverbank. Nana lay down in it at once, flat, like a white rug somebody had dropped, and would not get up. Koromaru stood over him and looked at her as if this were a staffing problem.", months: [12, 1, 2], weather: ['snow'] },
+      { t: "Cold enough that the river smoked. Koromaru kept to her left knee and Nana to her right, close, the way they'd never once been told to, and she came home with white hair on one side of her coat and red-brown on the other.", months: [12, 1, 2] }
+    ]
+  },
   _replace: ['late.battled'],   // core.js varyAll: drop the engine's built-in line here (it says "the tower"); the pool below has untagged lines
   offDay: {
     sunday: [

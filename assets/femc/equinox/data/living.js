@@ -269,22 +269,34 @@
                   hint: 'Winter break: every evening on the lounge couch under a blanket that isn’t his.' }
   });
 
+  // Dec 29 2026 (Kat): bring nana. The link is Ken, Koromaru & Nana from 8/28 (links/ken-koromaru.js; window.EqxNanaHere reads
+  // the game day). An invite pool is a plain list of strings with no gates, and these texts go out all year, so `both(duo, trio)`
+  // fills a list whose marked entries read the day when they're picked: the first line before Nana comes (and in the jsc
+  // checker, where there is no game), the second once he's here. Everything else about the pools is as core.js expects (an
+  // array, read by index; indexLinks keeps the same array objects).
+  const both = (duo, trio) => ({ duo, trio });
+  const dated = list => { const a = []; list.forEach((x, i) => { if (x && x.duo) Object.defineProperty(a, i, { enumerable: true, configurable: true, get: () => (window.EqxNanaHere && window.EqxNanaHere() ? x.trio : x.duo) }); else a[i] = x; }); return a; };
   put('ken-koromaru', {
     invite: {
-      ask: ["Are you free? Koromaru brought me your shoe. I think that means come to the playground.", "My school finished early. We're at the shrine. Koromaru has the ball.", "Koromaru is sitting by the gate looking at the road. I think he's waiting for you.", "Are you busy? I'm not. I did my homework already. All of it."],
-      ok: ["Thank you! He heard me say your name. He's already wagging.", "We'll wait at the swings."],
+      ask: dated([both("Are you free? Koromaru brought me your shoe. I think that means come to the playground.", "Are you free? Koromaru brought me your shoe. Nana brought me the other one, eventually. I think that means come to the playground."),
+        both("My school finished early. We're at the shrine. Koromaru has the ball.", "My school finished early. We're at the shrine. Koromaru has the ball. Nana has the bench."),
+        both("Koromaru is sitting by the gate looking at the road. I think he's waiting for you.", "Koromaru is sitting by the gate looking at the road. Nana is lying on the lead. I think they're both waiting for you, differently."),
+        "Are you busy? I'm not. I did my homework already. All of it."]),
+      ok: dated([both("Thank you! He heard me say your name. He's already wagging.", "Thank you! They heard me say your name. One of them is wagging. The other one opened an eye."), "We'll wait at the swings."]),
       no: ["That's okay. I'll tell him.", "Okay. Koromaru says next time. He didn't say it. But he would."]
     },
     dayInvite: {
-      ask: ["Will you come to the playground later? Koromaru learned something. I won't say what.", "Later, at the shrine? I'll bring the ball. Koromaru will bring Koromaru.", "Are you free later? I want to show you something Koromaru does now."],
+      ask: dated(["Will you come to the playground later? Koromaru learned something. I won't say what.",
+        both("Later, at the shrine? I'll bring the ball. Koromaru will bring Koromaru.", "Later, at the shrine? I'll bring the ball. Koromaru will bring Koromaru. I'll bring Nana. He doesn't bring himself."),
+        both("Are you free later? I want to show you something Koromaru does now.", "Are you free later? I want to show you something Koromaru does now. It's about Nana. I won't say what.")]),
       ok: ["Thank you! We'll be at the swings.", "Okay! I'll tell him."],
       no: ["That's okay.", "Okay. Next time."],
-      sad: ["Koromaru sat by the gate again. I told him you were busy. He understood. He's very understanding.", "We'll be at the playground anyway. Just so you know where."]
+      sad: dated([both("Koromaru sat by the gate again. I told him you were busy. He understood. He's very understanding.", "Koromaru sat by the gate again. I told him you were busy. He understood. He's very understanding. Nana didn't notice. He's very understanding too."), "We'll be at the playground anyway. Just so you know where."])
     },
     summerHome: { area: 'shrine', spot: 'Playground', slot: 'after', days: ALL,
                   hint: 'Summer break: every day at the Naganaki playground, in the shade of the big tree, one boy, one dog, one ball.' },
     winterHome: { area: 'shrine', spot: 'Playground', slot: 'after', days: ALL,
-                  hint: 'Winter break: the Naganaki playground in the daytime, frost on the slide, Koromaru in a scarf.' },
+                  hint: 'Winter break: the Naganaki playground in the daytime, frost on the slide, Koromaru in a scarf, Nana flat out in the frost.' }, // Dec 29 2026 (Kat): bring nana (winter break is after he comes)
     holidays: {
       '5/5': { rank: 2, title: "children's day", place: 'Naganaki Shrine · Playground', time: 'Daytime', bg: 'eqx-shrine-playground', music: 'day',
         ask: "It's Children's Day. I'm a child, so it's mine. I'd like to spend it at the playground with you. Koromaru agrees.", yes: 'i accept', ok: "Thank you! One o'clock. I'm bringing something. Don't ask.", sorry: "can't today, im sorry", no: "That's okay. I'll send you a picture of what I made.",
@@ -1280,6 +1292,7 @@
 
   add('ken-koromaru', 'hangouts', [
     [ N("Koromaru saw her first, the way he always did, and came across the playground at a dead run with the ball in his mouth and his whole back half going, and dropped it at her feet and sat, very correctly, and looked up at her with an expression of complete and unshakable faith."),
+      { ifAfter: '8/28', then: [N("Nana saw her second. He got up off the foot of the bench, in two stages, and came across the playground at a walk, trailing the blue lead, and arrived, and sat down on her foot.")] }, // Dec 29 2026 (Kat): bring nana
       T('ken', 'neutral', "He's been waiting. He doesn't wait for me like that. I'm trying not to be hurt. I'm a little hurt."),
       C(O("(Throw the ball. As far as you can.)", 3, [
           N("She threw it. It went, by her standards, a very long way, over the swings and into the long grass by the shrine wall, and Koromaru went after it like he'd been fired out of something, and Ken watched him go with his hands in his pockets and smiled the smile he didn't do in front of adults."),
@@ -1290,6 +1303,7 @@
           T('ken', 'neutral', "...Thank you. He likes it more when it's you. But I like throwing it. I didn't know that till now.")
         ])) ],
     [ N("Ken was on the bench doing homework with the textbook balanced on his knees and Koromaru lying across his feet like a warm rug, and he looked up with the particular relief of somebody who has been stuck on question seven for twenty minutes and is too proud to say so."),
+      { ifAfter: '8/28', then: [N("Nana had the other end of the bench, all of it, and his chin on the pencil case.")] }, // Dec 29 2026 (Kat): bring nana
       T('ken', 'neutral', "Solar-san. Hypothetically. If a train leaves Iwatodai at four and another leaves Port Island at a quarter past. Hypothetically."),
       C(O("(Sit down and work it out with him.)", 3, [
           N("They worked it out. It took longer than it should have, because Solar got it wrong first and had to admit it, and Ken was very gracious about it in a way that made it worse, and Koromaru put his chin on the textbook halfway through and refused to move it."),
@@ -1299,7 +1313,31 @@
           T('ken', 'serious', "Everyone's busy. Everyone's always busy now. It's okay. I'm good at doing things myself."),
           N("He said it the way he said everything, very sensibly, and Koromaru lifted his head off Ken's feet and looked at Solar, and she could have sworn the dog looked worried."),
           T('ken', 'neutral', "...But if you're not busy. I wouldn't mind.")
-        ])) ]
+        ])) ],
+    // Dec 29 2026 (Kat): bring nana (a third hangout: the trio's once Nana is here, a plain duo one before)
+    [ { ifAfter: '8/28', then: [
+        N("Ken was coming down the shrine path with the blue lead wound twice round his fist and Nana on the end of it, at Nana's speed, which was the speed of a parade, and Koromaru loose on the other side of him, stopping at every post until they'd caught up."),
+        T('ken', 'neutral', "Solar-san. Good. Would you hold him? I need both hands to throw properly, and he won't be left. He doesn't pull. He just becomes very heavy."),
+        C(O("(Take the blue lead.)", 3, [
+            N("She took it. Nana looked up at her along the length of it, placidly, and then walked round behind her and lay down on her feet, both of them, and that was her for the afternoon. Ken threw. Koromaru fetched. And every time the ball came back he carried it past the big dog's nose first, slowly, in case today was the day."),
+            T('ken', 'happy', "He shows it to him. Every single time. Nana's never wanted it once. Koromaru hasn't given up. I think that's the nicest thing I've ever seen anybody do.")
+          ]),
+          O("(Throw the ball for Nana.)", 2, [
+            N("She threw it for Nana, underarm, gently, a few meters. Nana watched it land. Then he looked at her, with great kindness, the way you'd look at somebody who had dropped something. Koromaru went and got it, and brought it back to her, and gave her a look as well."),
+            T('ken', 'neutral', "He doesn't fetch. Mr. Kim says he's never fetched. At home they throw things and then go and get them themselves, and Nana thinks that's the game.")
+          ]))
+      ], else: [
+        N("Ken was on the swings, not swinging, reading a Featherman magazine out loud, and Koromaru was sitting in front of him with his head on one side, listening to every word as if there'd be a test."),
+        T('ken', 'neutral', "Solar-san. I'm reading him the episode guide. He missed the first season. It isn't his fault. He was busy."),
+        C(O("(Sit on the other swing and listen.)", 3, [
+            N("She sat on the other swing and listened to a boy explain, with footnotes, why the red one had been right all along, and Koromaru looked at her once, sideways, to check she was following."),
+            T('ken', 'happy', "...You stayed for all of episode six. Nobody stays for episode six. It's the one where they ran out of money.")
+          ]),
+          O("Who's his favorite?", 2, [
+            T('ken', 'neutral', "He hasn't said. But he wags at the blue one. I've tested it with the pictures."),
+            N("He held up two pages. Koromaru wagged at the blue one. Ken looked at Solar as though a point had been proved in court.")
+          ]))
+      ] } ]
   ]);
 
   add('fuuka-chenle', 'hangouts', [

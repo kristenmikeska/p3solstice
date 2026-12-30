@@ -287,7 +287,9 @@
     base('eqx-up-ken-milk', '8/17', '10/31', { scene: door(
       "The microwave beeped three times in the kitchen, very quietly, the way you'd make it beep if you'd taped a bit of cloth over the speaker.",
       [
-        { n: "Ken was standing on a chair to reach the honey on the top shelf, in his pajamas, with a mug of warm milk going cold on the counter and Koromaru sitting directly underneath the chair as a precaution." }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { n: "Ken was standing on a chair to reach the honey on the top shelf, in his pajamas, with a mug of warm milk going cold on the counter and Koromaru sitting directly underneath the chair as a precaution." },
+        { ifAfter: '8/28', then: [{ n: "Nana had followed him down. He was lying across the kitchen doorway, so that the only way out was over him." }] }, // Dec 29 2026 (Kat): bring nana
+        // Dec 13 2026 (Kat's answers) (American spelling)
         { s: 'ken', f: 'flustered', t: "I'm not— this isn't because I'm scared. I'm in sixth grade. I just woke up and then I couldn't stop thinking about the gate fire." },
         { s: 'ken', f: 'sad', t: "Do you think they found it? Mom and... everybody? It was a small fire. I keep thinking it should've been bigger." },
         { choose: [

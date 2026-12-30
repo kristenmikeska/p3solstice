@@ -69,7 +69,7 @@
       ]),
       ...L('ken', 'Ken', 'ken-koromaru', {}, [
         { id: 'vm-kn-1', d: '5/2', slot: 'after', at: '17:25', t: "Um, hello, this is Ken Amada. Koromaru found your hair tie. He won't give it back. I'm sorry. He seems really happy about it." },
-        { id: 'vm-kn-2', d: '9/19', slot: 'evening', at: '19:50', rank: 3, t: "It's Ken. I got all the homework you helped me with right except one, and the one was my fault. Koromaru says hi. (One bark, very close to the phone.)" }
+        { id: 'vm-kn-2', d: '9/19', slot: 'evening', at: '19:50', rank: 3, t: "It's Ken. I got all the homework you helped me with right except one, and the one was my fault. Koromaru says hi. (One bark, very close to the phone.) Nana says hi as well. (A second one, lower, further off, a little late.)" } // Dec 29 2026 (Kat): bring nana
       ]),
       ...L('fuuka', 'Fuuka', 'fuuka-chenle', {}, [
         { id: 'vm-fk-1', d: '4/27', slot: 'evening', at: '22:30', t: "Sorry, wrong button! ...Well, since I called. Goodnight, Solar." },

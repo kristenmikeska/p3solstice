@@ -1015,7 +1015,7 @@
       { n: "*Sol-ah. Are you up. I left the light on.* Four words. She knew the light. She knew which one. She held the phone against her mouth for a long time in the dark." }
     ] },
     { ifChoice: { red: 'H' }, then: [
-      { phone: [{ from: 'Mom', t: "Rice in the cooker. Don't wait up." }, { from: 'Mom', t: "Nana keeps sitting by your door. Don't make me tell him you're not coming." }] },
+      { phone: [{ from: 'Mom', t: "Rice in the cooker. Don't wait up." }, { from: 'Mom', t: "And bring the dog back with you. He's had his holiday. His bowl's still down by your door." }] }, // Dec 29 2026 (Kat): bring nana (he is in Iwatodai; she told this number so on 8/28)
       { n: "She laughed, out loud, alone, in the dark, and then didn't." }
     ] },
     { ifChoice: { red: 'equinox' }, then: [
@@ -1174,7 +1174,7 @@
     { place: 'Gekkoukan High · Courtyard', time: 'The Red Hour', bg: 'eqx-courtyard-well-night', music: 'darkhour' },
     { dark: true },
     { n: "The last red hour came at midnight on Saturday, the way all of them had, and they were already standing round the well when it did." },
-    { n: "Everyone. Not only the ones who fought. Mitsuru had said nobody who couldn't fight would go down, and nobody had listened, and in the end she'd stopped saying it. The parents. The girls. The guesthouse. Ken with Koromaru on a lead for the first time in his life. A crowd round a hole in a school courtyard in the red, coats buttoned, quiet, the way people stand at the edge of a platform." },
+    { n: "Everyone. Not only the ones who fought. Mitsuru had said nobody who couldn't fight would go down, and nobody had listened, and in the end she'd stopped saying it. The parents. The girls. The guesthouse. Ken with Koromaru on a lead for the first time in his life. Mr. Kim with a blue lead wound twice round his fist and Nana sitting on his foot. A crowd round a hole in a school courtyard in the red, coats buttoned, quiet, the way people stand at the edge of a platform." },
     { n: "Elizabeth was there. Nobody had seen her come. She stood a little apart, by the persimmon tree, in her black coat, with the book under her arm." },
     { s: 'elizabeth', f: 'neutral', t: "When it's over, if it's over, I'll open the doors. Wherever I can. Go through any one that's yours. Don't hold anything you can't carry." },
     { s: 'elizabeth', f: 'neutral', t: "And don't wait for me. I'm afraid I've got a door of my own to see to." },

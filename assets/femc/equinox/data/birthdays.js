@@ -923,10 +923,13 @@
     scene: [
       { n: "The schedule was on squared paper, folded into eighths, and Ken unfolded it on the bench by the swings with great care while Koromaru sat at his feet and watched the paper the way he watched the ball, as if it might at any second be thrown." },
       { s: 'ken', f: 'neutral', t: "15:30, arrival. 15:35, explanation. 15:40, walk. 16:10, treat. 16:20, cake for people. 16:40, ball. Open-ended." },
+      { s: 'ken', f: 'neutral', t: "Nana isn't on the schedule. He's attending. I've got him after school now; Mr. Kim asked. He was told there'd be a walk, and he's come for the part before the walk." }, // Dec 29 2026 (Kat): bring nana
+      { n: "Nana lay along the foot of the bench with the blue lead looped over the armrest and his eyes shut. He'd been in the town nineteen days. He looked as if he'd been issued with it." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "...The explanation. Koromaru's birthday is the tenth of March. Shinjiro-san says the shrine priest told him once. The tenth of March is after. After the year." },
       { n: "He said *after* the way the household said it now, carefully, the way you'd step round a wet patch on a floor. Nobody knew what came after. Ken had his calendar with every birthday on it and the calendar stopped at the first week of March, because that was where the year stopped, and he'd looked at the empty squares beyond it for a long time, Solar knew, because she'd caught him doing it on the dorm stairs." },
       { s: 'ken', f: 'serious', t: "So I've decided. He has his on mine. Half. Half the day is his. I am giving him half my birthday. I've thought about it and it's fair. He has given me more than half of a lot of things." },
       { s: 'koromaru', f: 'happy', t: "Arf!" },
+      { n: "Nana did the first hundred meters of the walk and then sat down at the foot of the shrine steps, as he did, all at once, like a tent coming down. Ken looped the lead on the railing and told him how long they'd be. He was there when they came back, exactly as left, facing the other way." }, // Dec 29 2026 (Kat): bring nana
       { n: "The walk was the long one, down the shrine steps and along the river path past the boarding house's back fence, where Koromaru stopped dead and wouldn't go on, and stood with his hackles up and his nose to the gap in the boards, very still, not growling, until Ken said his name twice and turned him gently round the other way. Ken didn't say anything about it. He'd stopped saying anything about it in May. They went the long way round by the ball park instead, and Koromaru trotted ahead with his tail up as if the fence had never happened." },
       { n: "The treat was a dog biscuit shaped like a bone, from the pet shop at the mall, which Ken had bought with his own money and wrapped in a piece of a shopping bag tied with string. He made Koromaru sit. He made him wait. He made a short speech, in a low formal voice, about loyalty and the door and every night since April, and Koromaru waited through the whole thing with drool running off his chin, and then Ken said *okay*, and it was gone in one bite." },
       { choose: [
@@ -938,6 +941,7 @@
           { s: 'koromaru', f: 'happy', t: "Arf! Arf!" }
         ] }
       ] },
+      { n: "Nana got the string off the biscuit parcel. He'd wanted it more than anything on the schedule, and he carried it all the way home in the front of his mouth, very carefully, like a man with a telegram." }, // Dec 29 2026 (Kat): bring nana
       { n: "The cake for people was a little square one from the bakery with *KEN* on it in blue, and Ken cut it into exactly four, one for Solar, one for him, one wrapped in a napkin for Shinjiro, who'd taught him how to cut a cake straight, and one for Koromaru, who wasn't allowed cake, which Ken held under his nose for one long ceremonial second and then ate himself, apologizing. Then it was 16:40, and the ball, and the schedule said open-ended, and they stayed until the lamps came on." }
     ] });
 

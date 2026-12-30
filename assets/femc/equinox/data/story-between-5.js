@@ -11,6 +11,7 @@
      eqx-bt5-ash        8/17 Tue  early            Iwatodai · Riverside              the morning after the lanterns
      eqx-bt5-long-way   8/20 Fri  late             Moonlight Bridge (the red hour)   the coffins point; the bridge is longer
      eqx-bt5-forty      8/21 Sat  after (Daytime)  The Oka Boarding House · The Long Table   "I'm expecting family"
+     eqx-nana-door      8/28 Sat  early            Iwatodai Dorm · Second Floor      Dec 29 2026 (Kat): bring nana. The Kims' dog at Solar's door (not counted in the ten; no flag)
      eqx-bt5-rules      9/2  Thu  evening          Iwatodai Dorm · Lounge            Mitsuru gives the six parents the rules
      eqx-bt5-curtain    9/5  Sun  early            Moonlight Bridge                  Ishida off shift at the Iwatodai end
      eqx-bt5-bookworms  9/8  Wed  after            Iwatodai Strip · Bookworms        Bunkichi and Mitsuko are invited
@@ -552,6 +553,53 @@
     { n: "*8/21. No supper. First time since June. Nobody went in.*" },
     { s: 'danielle', f: 'neutral', t: "That's the scariest thing I've written all summer. And it's the only good news." },
     { n: "Akihiko texted the hour at one. *65:38.* And then, *bridge: 11:04.*" }
+  ] },
+
+  /* ── 8/28 Sat · early · the dog at her door ── */
+  // Dec 29 2026 (Kat): bring nana. Nana is in Iwatodai from this morning (texts.js eq-0828-kims is that evening). He lives at the
+  // dorm: across Solar's door at night, Koromaru across the front one. Scenes that can play on either side of today gate on
+  // { ifAfter: '8/28' }, not on this event, so older saves get him too. Sets no flag. He is never hurt or in danger (Kat).
+  { id: 'eqx-nana-door', date: '8/28', slot: 'early', consumes: true, title: 'the side that isn’t yours', place: 'Iwatodai Dorm · Second Floor', time: 'Early Morning',
+    cast: { solar: 'Solar', koromaru: 'Koromaru', nana: 'Nana', ken: 'Ken', 'kim-dad': 'Mr. Kim', 'kim-mom': 'Mrs. Kim' },
+    scene: [
+    { bg: 'eqx-iwatodaidorm-hallway', music: 'tender' },
+    { n: "Saturday. She opened her door and nearly went over him." },
+    { n: "He was lying across the threshold, the whole length of it, on the hall side, with his back against the frame and his chin on his paws. Big. White. Soft as a rolled quilt. One ear was inside out, the way it went when he'd slept on it. He opened one eye and looked up at her from the floor with total calm, as if she were the one with some explaining to do, and his tail went once against the boards." },
+    { n: "Koromaru was sitting beside him. Very upright, front paws together, like something posted at a gate. He looked as if he'd been sitting there for hours. He looked at Solar, and at the dog on the floor, and at Solar again." },
+    // CG: eqx-nana-door — the dorm's upstairs hall in early light, seen from Solar's doorway looking down: a big white Samoyed asleep across her threshold with one eye open and one ear inside out, and Koromaru sitting very upright beside him, front paws together, looking up at the viewer. Solar is not in the picture.
+    { cg: 'eqx-nana-door' },
+    { s: 'solar', f: 'surprised', t: "...Nana?" },
+    { s: 'nana', f: 'happy', t: "Boof." },
+    { n: "She didn't decide to sit down. Her knees did it. She was on the hall floor in her sleep shirt with both arms round his neck and her face in his ruff, and he smelled of the mat by the front door in Seoul, and her mother's fabric softener, and faintly of the squeegee he hated. He bore it with enormous dignity for about four seconds. Then he leaned, all twenty-seven kilos of him, until she went over sideways into the wall with a dog on top of her." },
+    { cg: null },
+    { n: "Nobody had let him in. She asked, after. She asked everyone. The front door had been locked at eleven, and Koromaru had slept across it, as he had every night since April. Nobody had seen him come. Nobody had seen her parents come, either." },
+    { n: "He wasn't thin. He wasn't dirty. There was a blade of grass stuck to his chin that hadn't had time to dry. He looked like a dog who'd been alone in a house for about ten minutes, and had got up, sensibly, and gone to lie where he always lay when she was late." },
+    { s: 'ken', f: 'surprised', t: "Solar-san. There are two." },
+    { n: "Ken was at the top of the stairs in his pajamas with his toothbrush in his hand. Koromaru looked round at him, and shifted over a little on the boards, to make it clear which of them had found the other." },
+    { s: 'ken', f: 'neutral', t: "Koromaru came and got me in the night. I thought he wanted to go out. He wanted to show me. He didn't bark once. ...Is he ours?" },
+    { s: 'solar', f: 'happy', t: "He's mine. From home. Ken, this is Nana. He sleeps by my door." },
+    { s: 'ken', f: 'neutral', t: "I can see that." },
+    { choose: [
+      { t: "(Call your parents. Don't explain. Hold the phone to him.)", then: [
+        { n: "She rang the number her father had been given on Thursday and held the phone down by the dog's face. Nana breathed into it. Then he yawned, the long one, with the squeak at the end." },
+        { n: "There was a silence on the line. Then her father's voice, very small and very high, said the dog's name, and something fell over, and her mother's voice in the distance said *what, what is it, what's he done*, and after that there was only running." },
+        { n: "They came up the hill in eleven minutes, her father in the gray fleece and one slipper, her mother behind him with her handbag on her shoulder and the car keys in her fist, and Kubo thirty yards behind them both, holding his earpiece in." }
+      ] },
+      { t: "(Walk him down the hill to them.)", then: [
+        { n: "She put her shoes on over bare feet and took him down the hill on Yukari's dressing-gown cord, with Koromaru a step ahead. At the corner by the shrine's old steps Koromaru stopped, the way he always stopped. Nana looked at him. Then he sat down in the road." },
+        { n: "She pulled. She pleaded. He lay down. So she stood at the corner in her sleep shirt and shouted, and a hundred yards along the river street a man in a gray fleece dropped a watering can." },
+        { n: "They came up the street at a run, her father in one slipper, her mother behind him with her handbag on her shoulder and the car keys in her fist, and Kubo behind them both, holding his earpiece in." }
+      ] }
+    ] },
+    { n: "Her father got there first. He went down on both knees and said the dog's name eleven times, and the dog washed his whole face for him, glasses and all. Her mother stood over the two of them with her arms folded and her mouth pressed thin." },
+    { s: 'kim-mom', f: 'serious', t: "Three days. That house has been empty three days. Look at him. He hasn't missed a meal. He hasn't missed a nap." },
+    { s: 'kim-dad', f: 'happy', t: "He came to find us, yeobo. All this way." },
+    { s: 'kim-mom', f: 'neutral', t: "He came to find her. Look where he was lying. He walked straight past a house with both of us in it." },
+    { n: "She said it flatly. Then she crouched, in her good jacket, and took the dog's whole face in both her hands and put her forehead against his, hard, for a long moment, and said something to him too low for anyone to hear. She stood up again and brushed the white hair off her knees as if nothing had happened." },
+    { s: 'kim-mom', f: 'neutral', t: "He's not sleeping on your bed. I don't care what country this is." },
+    { s: 'nana', f: 'happy', t: "Boof." },
+    { n: "That night Koromaru lay down across the front door at eleven, as he always did. Nana watched him do it from the foot of the stairs. Then he went up, one stair at a time, at the pace of a dog who had never been hurried in his life, and turned round twice outside her room, and lay down along her door with a sigh she felt through the wood." },
+    { n: "Two doors. Two dogs. She lay awake for a while listening to him breathe on the other side of it. For the first night since April, she didn't get up to check the lock." }
   ] },
 
   /* ── 9/2 Thu · evening · the rules ── */

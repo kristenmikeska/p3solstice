@@ -294,9 +294,9 @@
     [['a ledger', 'jungwon', 2, [['jungwon', "It's very thorough. We're low on barley."]]],
      ['run for something', 'jungwon', 3, [['jungwon', "There's nothing to run for."], ['jungwon', "...I'll find something."]]]]);
   text('eqie-h-0912', 'kims', '9/12', HOX,
-    [['kim-dad', 'At home, Nana slept by your door.'], ['kim-dad', "Every night. On the side that isn't yours."], ['kim-mom', 'He has never once in his life been told which side is whose. He just knows.']], // Dec 13 2026 (review) (Nana stayed home in Hanlim; the Kims are at the boarding house)
+    [['kim-dad', 'At home, Nana slept by your door. He has found the same door here.'], ['kim-dad', "Every night. On the side that isn't yours."], ['kim-mom', 'He has never once in his life been told which side is whose. He just knows.']], // Dec 29 2026 (Kat): bring nana (he is at the dorm from 8/28, across her door)
     [['he always knew', 'parents-hoax', 3, [['kim-dad', 'Yes.']]],
-     ['(Send a photo of Koromaru.)', 'parents-hoax', 2, [['kim-mom', 'Oh, a friend for him.'], ['kim-dad', 'Nana will be jealous. Good. It builds character.']]]]);
+     ['(Send a photo of him and Koromaru.)', 'parents-hoax', 2, [['kim-mom', 'Oh, he has a friend.'], ['kim-dad', 'Nana is pretending not to like him. Good. It builds character.']]]]);
   memory('eqie-h-tteokguk', HOX, '1/1', '1/8', 'early', // Dec 13 2026 (Kat's answers) (not before the new year)
     'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen', [
     { n: "In the first week of the new year she stood in the dorm kitchen trying to remember how many slices of rice cake went into a bowl, and couldn't, and realized she'd never had to." }, // Dec 13 2026 (Kat's answers) (American spelling) · (the first week: the window opens 1/1)
@@ -528,8 +528,8 @@
     { n: "There was no ice. Only a dry street in Iwatodai, and the dorm's lights coming on one window at a time ahead of her. She walked the rest of the way like she was skating anyway, short and careful, and nobody saw." }
   ]);
   text('eqie-h-0215', 'kims', '2/15', HOX,
-    [['kim-mom', 'It snowed a little here. Your father went to the window and said Nana would be digging.'], ['kim-dad', 'The hole you dug last winter. The same shape. He has a very good memory for holes.']], // Dec 13 2026 (review) (Nana stayed home in Hanlim; nobody lives at the guesthouse)
-    [['tell him good boy', 'parents-hoax', 3, [['kim-mom', 'We will, when we are home. He will agree.']]], // Dec 13 2026 (review) (Nana is at home)
+    [['kim-mom', 'It snowed a little here. Your father went to the window and Nana was already digging.'], ['kim-dad', 'The hole you dug last winter. The same shape. He has a very good memory for holes.']], // Dec 29 2026 (Kat): bring nana (he is here, digging)
+    [['tell him good boy', 'parents-hoax', 3, [['kim-mom', 'I told him. He agreed.']]], // Dec 29 2026 (Kat): bring nana
      ["that was jihoon's hole", 'parents-hoax', 2, [['kim-dad', "It was everyone's hole. Nobody will admit to it."]]]]);
   // Stay
   text('eqie-st-0811', 'junpei', '8/14', STY, // Dec 13 2026 (Kat's answers) (8/11 is the Incheon trip; id kept for saves)

@@ -20,7 +20,7 @@
     yukari: { 1: 'Yuka · 3-F again', 4: 'Archery, Mon Wed Fri', 8: 'Photo-booth partner', max: 'Best friend, armed' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     aigis: { 1: 'Aigis · 3-F again', 4: 'Reports the sunset', 8: 'Roof-rail buddy', max: 'Favorite census-taker' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
     junpei: { 1: 'Classmate · Dorm couch', 4: 'Runs the betting book', 8: 'Stupid funny, on call', max: 'Bro for life' },
-    'ken-koromaru': { 1: 'Ken & his very good boy', 4: 'Featherman fan club', 8: 'Tennis-ball duty', max: 'My little brothers' },
+    'ken-koromaru': { 1: 'Ken & his very good boy', 4: 'Featherman fan club', 8: 'Tennis ball, blue lead', max: 'My little brothers' }, // Dec 29 2026 (Kat): bring nana (rank 8 is December: Ken has both dogs)
     'fuuka-chenle': { 1: 'Fuuka & Chenle · Command room', 4: 'Machines & maps', 8: 'Tech support, 24/7', max: 'My navigators' }, // Dec 13 2026 (Kat's answers) (rank 1 reads like what Solar would save someone she already knows)
 
     // ── The searchers ──

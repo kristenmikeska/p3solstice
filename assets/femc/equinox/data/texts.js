@@ -33,6 +33,10 @@
    Glitches, in order: 4/13 the rota's rule stamped 4/6 11:59 PM · 6/18 her first message home comes back, cut off,
    "Returned · unread" · 10/8 Solji's number asks her to supper (Solji is gone) · 12/20 a message from Solar she never sent ·
    1/27 Mrs. Oka's number after the eclipse · 2/25 Akihiko's dot at twelve stamped 4/6.
+   Dec 29 2026 (Kat): bring nana. The Kims' dog is in Iwatodai from 8/28 (story-between-5.js eqx-nana-door) and lives at the
+   dorm, so the Kim chat is "KIM FAMILY (+ nana)". New: eq-0830-dorm, eq-0907-kims, eq-0912-jihoon, eq-1016-kims, eq-1206-kims,
+   eqa-nana-walk. Photo keys wired ahead of their art (plain text until listed): tp-equinox-nana-door, -two-dogs, -nana-road,
+   -nana-two, -shrine-wait. The 4/11 home text ("is nana okay") stays: he is still at home then.
    Group texts never start "name: " (read as a handle) or "name left/added/…" (read as a notice) unless meant.
    Invented here (all [INVENTED — confirm]; also in DO-NOT-OPEN-equinox-plot.md "Invented in the texts pass (Nov 22)"):
    the dorm chat's name DORM: SEASON TWO; Hanni's rota group; the read-receipt times for each home; Jaehyun keeping
@@ -50,7 +54,7 @@
     threads: {
       dorm: 'DORM: SEASON TWO', rota: 'midnight rota', sisters: 'hanni, hyein', girls: 'le sserafim + sol',
       'home-r': 'Mom · New York', 'home-s': '엄마 · Incheon', 'home-h': 'Mom · Seoul',
-      lees: 'Lee family', leehouse: '우리 집', kims: 'KIM FAMILY (no nana)'
+      lees: 'Lee family', leehouse: '우리 집', kims: 'KIM FAMILY (+ nana)' // Dec 29 2026 (Kat): bring nana (was '(no nana)'; he arrives 8/28, story-between-5.js eqx-nana-door)
     },
     handles: { haechan: 'haechanah', minji: 'minjibear', jihoon: 'jihoney', cherry: 'cherryblossoms' },
 
@@ -665,19 +669,33 @@
         close
       ] },
       { id: 'eq-0828-kims', thread: 'kims', date: '8/28', slot: 'evening', events: ['eqx-table-op'], msgs: [
-        { from: 'kim-dad', t: 'dad created the group KIM FAMILY (no nana)' },
+        { from: 'kim-dad', t: 'dad created the group KIM FAMILY (+ nana)' }, // Dec 29 2026 (Kat): bring nana (this whole entry)
+        { from: 'kim-dad', t: 'He is asleep at your door again. I have taken eleven pictures. This is the best one.', img: 'tp-equinox-nana-door' },
         { from: 'kim-mom', t: 'Is this the group. Your father made it.' },
-        { from: 'kim-dad', t: 'I made it.' },
-        { from: 'kim-mom', t: 'He made it. What is ohagi. The landlady keeps giving me ohagi.' }
+        { from: 'kim-dad', t: 'I made it. I named it after everyone.' },
+        { from: 'kim-mom', t: 'He made it. What is ohagi. The landlady keeps giving me ohagi.' },
+        { from: 'kim-mom', t: 'Your father took one up the hill for the dog. The dog looked at it and left the room. That dog eats socks.' },
+        { from: 'kim-mom', t: 'He will not come down to the house. He sits down in the road at the corner. Your father carried him three steps and had to lie down.' },
+        { from: 'kim-dad', t: 'Twenty-seven kilos. I am fine. He stays with you. He has decided.' }
       ], reply: [
         { t: "it's rice and red bean. you'll like it", link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: "I don't like it. I've had four." }] },
-        { t: 'why does the name say no nana', link: 'parents-hoax', notes: 1, then: [{ from: 'kim-dad', t: 'Because he is not here. It is a protest.' }] }
+        { t: 'why does the name say + nana', link: 'parents-hoax', notes: 1, then: [{ from: 'kim-dad', t: 'Because he is here. It is a celebration.' }, { from: 'kim-mom', t: 'He ate. Before you ask. Twice.' }] }
       ] },
       // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0828-home-h', thread: 'home-h', date: '8/28', slot: 'late', events: ['eqx-table-op'], msgs: [RD('home-h', 'Read · 7:45 AM')], reply: [
         { t: "mom. you're here, and you already don't believe a word i say. so the true version goes to this number", then: [{ from: 'solar', t: "it still comes back read. 7:45 am. somebody's at the house. i'd rather she heard it from me" }] },
-        { t: "you'd say why text the house, i'm right down the road. because the house still reads it. that's why", then: [{ from: 'solar', t: 'dad made a group chat. he named it after the dog' }] },
+        { t: "you'd say why text the house, i'm right down the road. because the house still reads it. that's why", then: [{ from: 'solar', t: "dad made a group chat. he named it after the dog. the dog's here, mom. he was at my door" }] }, // Dec 29 2026 (Kat): bring nana
         close
+      ] },
+      // Dec 29 2026 (Kat): bring nana (two dogs in the dorm chat)
+      { id: 'eq-0830-dorm', thread: 'dorm', date: '8/30', slot: 'evening', events: ['eqx-table-op'], msgs: [
+        { from: 'junpei', t: 'SEASON TWO UPDATE. there are TWO dogs now. i said same dog. i was WRONG. bigger budget', img: 'tp-equinox-two-dogs' },
+        { from: 'yukari', t: 'the new one is asleep on my shoes. i need my shoes' },
+        { from: 'ken', t: 'Koromaru showed him the whole building. It took an hour. Nana walks slowly.' },
+        { from: 'mitsuru', t: 'He may stay. I have added him to the walking rota. I have added all of you to the walking rota.' }
+      ], reply: [
+        { t: 'koromaru is being so polite about it', then: [{ from: 'ken', t: 'He is being a host. He takes it seriously.' }] },
+        { t: 'yukari just lift him', then: [{ from: 'yukari', t: 'i tried. he sighed at me' }, { from: 'junpei', t: 'he sighed at me too. i felt judged. 10/10 dog' }] }
       ] },
       { id: 'eq-0829-jaehyun', thread: 'jaehyun', date: '8/29', events: ['eqx-three-dads'], msgs: [
         { from: 'jaehyun', t: 'Dad asked me what my major is.' },
@@ -703,6 +721,24 @@
       ], reply: [
         { t: 'mom you cannot frighten my teachers', link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: 'I can. I did.' }] },
         { t: 'thank you', link: 'parents-hoax', notes: 3, then: [{ from: 'kim-mom', t: 'Eat lunch.' }] }
+      ] },
+      // Dec 29 2026 (Kat): bring nana (the corner; Koromaru stops there too)
+      { id: 'eq-0907-kims', thread: 'kims', date: '9/7', slot: 'evening', events: ['eqx-table-op'], msgs: [
+        { from: 'kim-mom', t: 'Your dog sat down in the road again. At the corner by the old steps. I stood there holding the lead for ten minutes.', img: 'tp-equinox-nana-road' },
+        { from: 'kim-dad', t: 'I took the picture. Both of them looked very dignified.' },
+        { from: 'kim-mom', t: 'Then he barked at the gate. He has never barked at a gate. He barks at the squeegee.' }
+      ], reply: [
+        { t: 'koromaru stops at that corner too', link: 'parents-hoax', notes: 2, then: [{ from: 'kim-dad', t: 'Then they have discussed it.' }] },
+        { t: "it's fine. he can stay with me", link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: 'He already does. He has taken your door. Not the bed.' }] }
+      ] },
+      // Dec 29 2026 (Kat): bring nana (Jihoon's plush meets the real one; he wins it in rank 2 and it has its name by rank 3)
+      { id: 'eq-0912-jihoon', thread: 'jihoon', date: '9/12', rank: { jihoon: 3 }, events: ['eqx-table-op'], msgs: [
+        { from: 'jihoon', t: 'introduced nana to nana two', img: 'tp-equinox-nana-two' },
+        { from: 'jihoon', t: 'he sniffed him once and put his whole head on him. my son is a pillow now' },
+        { from: 'jihoon', t: 'best day of my life. tell no one' }
+      ], reply: [
+        { t: 'which one is your son', link: 'jihoon', notes: 3, then: [{ from: 'jihoon', t: 'BOTH. dont make me pick in front of them' }] },
+        { t: 'are you crying', link: 'jihoon', notes: 2, then: [{ from: 'jihoon', t: 'no' }, { from: 'jihoon', t: 'its allergies. to joy' }] }
       ] },
       { id: 'eq-0905-leehouse', thread: 'leehouse', date: '9/5', events: ['eqx-table-op'], msgs: [
         { from: 'miyeon-strangers', t: "The kimchi here is sweet. I am making our own." },
@@ -789,6 +825,14 @@
       ], reply: [
         { t: "i'll wait with you saturday", link: 'parents-hoax', notes: 3, then: [{ from: 'kim-dad', t: 'Bring the umbrella. She always forgets one.' }] },
         { t: "she'd be so annoyed. she'd love it", link: 'parents-hoax', notes: 3, then: [{ from: 'kim-dad', t: 'Yes. Both.' }] }
+      ] },
+      // Dec 29 2026 (Kat): bring nana (the dogs wait with him)
+      { id: 'eq-1016-kims', thread: 'kims', date: '10/16', events: ['eqx-timetables'], msgs: [
+        { from: 'kim-dad', t: 'Nana comes up to the shrine with me in the afternoons now. He is better at waiting than I am.' },
+        { from: 'kim-dad', t: 'Koromaru came too today. One on each side. I have never been so well guarded.', img: 'tp-equinox-shrine-wait' }
+      ], reply: [
+        { t: "she'd be annoyed the dog waits better than you", link: 'parents-hoax', notes: 3, then: [{ from: 'kim-dad', t: 'She will say so. Loudly. I am looking forward to it.' }] },
+        { t: 'scratch their ears for me. all four', link: 'parents-hoax', notes: 2, then: [{ from: 'kim-dad', t: 'Done. Koromaru accepted it formally.' }] }
       ] },
       // Glitch 3: Solji's number asks her to supper. Solji is gone.
       // Dec 19 2026 (trip audit): the sports festival (data/trips/sports.js, Mon 10/11) is still on; Hyein's banner is the trip's red sun.
@@ -903,6 +947,15 @@
       ], reply: [
         { t: "i'm not making a face", link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: 'You are. Your father is making the same one. Stop it, both of you.' }] },
         { t: 'i love you', link: 'parents-hoax', notes: 3, then: [{ from: 'kim-mom', t: 'I know. Eat.' }] }
+      ] },
+      // Dec 29 2026 (Kat): bring nana (he changes shift at midnight)
+      { id: 'eq-1206-kims', thread: 'kims', date: '12/6', slot: 'evening', events: ['eqx-seams'], msgs: [
+        { from: 'kim-mom', t: 'Your dog has been on my feet since supper. I cannot feel them.' },
+        { from: 'kim-dad', t: 'She has not moved in case she wakes him.' },
+        { from: 'kim-mom', t: 'That is not why.' }
+      ], reply: [
+        { t: 'that is why', link: 'parents-hoax', notes: 3, then: [{ from: 'kim-mom', t: 'Go to sleep.' }] },
+        { t: 'he comes up to my door at midnight', link: 'parents-hoax', notes: 2, then: [{ from: 'kim-dad', t: 'We know. He changes shift. Koromaru has the front.' }] }
       ] },
       // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-1125-home-r', thread: 'home-r', date: '11/25', slot: 'late', events: ['eqx-seams'], msgs: [RD('home-r', 'Read · 3:13 AM')], reply: [
@@ -1077,7 +1130,7 @@
         close
       ] },
       { id: 'eq-0111-home-h', thread: 'home-h', date: '1/11', slot: 'late', events: ['eqx-new-year'], msgs: [RD('home-h', 'Read · 9:09 PM')], reply: [
-        { t: 'nana would hate the snow here. too quiet. nobody to bark at' },
+        { t: "nana's here with us, mom. he lies down in the snow and won't get up. if the house is too quiet that's why" }, // Dec 29 2026 (Kat): bring nana
         { t: "you do the tiger's voice better than anyone. you always did" },
         close
       ] },
@@ -1407,6 +1460,10 @@
       { id: 'eqa-parents-h', from: '9/5', to: '9/20', thread: 'kims', msgs: [
         { from: 'kim-mom', t: 'Your father says the shrine has a sign about foxes. He will not tell me what it says.' }, { from: 'kim-dad', t: 'It says do not feed the foxes.' }, { from: 'kim-mom', t: 'Why wouldn\'t you tell me that.' }
       ], reply: [{ t: 'dad, were you feeding the foxes', link: 'parents-hoax', notes: 2, then: [{ from: 'kim-dad', t: 'One fox. Once.' }] }, { t: '(Laughing.)', link: 'parents-hoax', notes: 1, then: [{ from: 'kim-mom', t: 'Do not encourage him.' }] }] },
+      // Dec 29 2026 (Kat): bring nana (Junkyu gets his walk back)
+      { id: 'eqa-nana-walk', from: '9/9', to: '9/21', slot: 'early', thread: 'kims', msgs: [
+        { from: 'kim-dad', t: 'Junkyu was at the dormitory door at 6:25 for the six-thirty walk. Shoes on. With a list.' }, { from: 'kim-mom', t: 'He cried on the dog. The dog allowed it.' }
+      ], reply: [{ t: 'let him hold the lead', link: 'parents-hoax', notes: 2, then: [{ from: 'kim-dad', t: 'He holds it with both hands.' }] }, { t: 'who walks who', link: 'parents-hoax', notes: 1, then: [{ from: 'kim-mom', t: 'The small white one walks all three of them.' }] }] },
       { id: 'eqa-jaehyun', from: '11/28', to: '12/20', slot: 'early', thread: 'jaehyun', msgs: [
         { from: 'jaehyun', t: '7:16.' }, { from: 'jaehyun', t: "Dad came in at 7:15 and said good morning. In person. I didn't know what to do with my face." }
       ], reply: [{ t: 'did you say it back', link: 'jaehyun', notes: 3, then: [{ from: 'jaehyun', t: 'Eventually. He waited.' }] }, { t: "i'm so glad", link: 'jaehyun', notes: 3, then: [{ from: 'jaehyun', t: 'Me too. Don\'t tell him.' }] }] },

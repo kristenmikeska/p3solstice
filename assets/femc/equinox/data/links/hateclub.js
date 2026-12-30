@@ -61,7 +61,8 @@
    Rank 9 '9: the motion' (after 2/11, Fri, a holiday; Game Panic, the guesthouse roof in February, the third-floor landing,
    the lobby): Setsubun at the guesthouse (Jaehyuk the demon), Junkyu ate a third of a carrot on 2/3. Jaehyuk's roof motion
    "that the club goes home"; Jihoon's answer: decide it yourselves, a reason that isn't me. Votes: Hyunsuk stay (tired),
-   Junkyu home (Nana), Asahi home (by dead.kazuha / dead.cherry / else). Solar: eqx-hc-abstain (choose +1) | eqx-hc-vote-go |
+   Junkyu home (Nana; Dec 29 2026 (Kat): bring nana: the dog is here from 8/28 and goes home with the Kims, so his reason is
+   the six-thirty walk going home without him), Asahi home (by dead.kazuha / dead.cherry / else). Solar: eqx-hc-abstain (choose +1) | eqx-hc-vote-go |
    eqx-hc-vote-stay (cakes +1) | hidden "Don't go. Any of you." (asked +1, cakes +1, eqx-asked-hateclub). Tabled to the last meeting.
    Asahi: Junkyu's count is asking shaped like a list: eqx-hc-told-count | nothing. Count 19.
    Rank 10 '10: a hundred' (MAX; after 2/22, Tue; Game Panic, the photo booth, the dorm corner): the four waited at the
@@ -193,7 +194,12 @@
       { s: 'asahi', f: 'neutral', t: "I was waiting for it to be the right time." },
       { n: "He bent and took the dog out of the chute and held it out to Solar. Not looking at her. Looking at the machine." },
       { s: 'asahi', f: 'neutral', t: "It looks like Nana. A bit. Junkyu kept saying. It doesn't. Nana's fatter. But you should have it." },
-      { s: 'junkyu', f: 'sad', t: "...I miss Nana so much. I miss his six-thirty walks. I miss his face. I miss his stupid little feet." }, // Dec 16 2026 (Kat): play notes (Nana is a boy)
+      // Dec 29 2026 (Kat): bring nana (from 8/28 he is here, and Junkyu has the six-thirty walk back)
+      { ifAfter: '8/28', then: [
+        { s: 'junkyu', f: 'happy', t: "He is fatter. I walked him this morning. Six-thirty. He's enormous. I love his face. I love his stupid little feet." }
+      ], else: [
+        { s: 'junkyu', f: 'sad', t: "...I miss Nana so much. I miss his six-thirty walks. I miss his face. I miss his stupid little feet." } // Dec 16 2026 (Kat): play notes (Nana is a boy)
+      ] },
       { choose: [
         { t: "(Take it. Thank him.)", notes: 3, flag: 'eqx-hc-plush', then: [
           { n: "She took it. It was warm from the machine's lights and smelled of new plastic and arcade, and she held it against her chest, and said thank you to Asahi, and he nodded once at the crane machine as if the crane had been thanked." },
@@ -1140,7 +1146,7 @@
       { s: 'hyunsuk', f: 'sad', t: "I'm sorry. I know. I know what it is here. I know about the field and the stones and all of it. But nobody posts. Nobody posts here, Sol. I sleep. I sleep the whole night. I haven't slept the whole night since I was fifteen. I'm so tired. That's my reason. It isn't him. It's me. I'm just tired." },
       { s: 'jaehyuk', f: 'neutral', t: "Noted. It's a reason. It's yours. Junkyu." },
       { s: 'junkyu', f: 'neutral', t: "Home." },
-      { s: 'junkyu', f: 'sad', t: "Nana. His six-thirty walk. Somebody's walking him wrong. I know they are. They're letting him eat things off the pavement. That's my reason. It's a dog. It's a stupid reason. It's a dog." }, // Dec 16 2026 (Kat): play notes (Nana is a boy)
+      { s: 'junkyu', f: 'sad', t: "Nana. He goes where her mom and dad go, and they're going home. And I do his six-thirty. Every morning since September. If I stay, somebody else walks him, and they'll walk him wrong. They'll let him eat things off the pavement. That's my reason. It's a dog. It's a stupid reason. It's a dog." }, // Dec 16 2026 (Kat): play notes (Nana is a boy) // Dec 29 2026 (Kat): bring nana
       { s: 'asahi', f: 'neutral', t: "It's the best reason anybody's going to say tonight." },
       { s: 'jaehyuk', f: 'neutral', t: "Asahi." },
       { s: 'asahi', f: 'neutral', t: "Home." },
@@ -1247,7 +1253,7 @@
         { s: 'jaehyuk', f: 'neutral', t: "The vote, for the record. The guest asked. On this club's roof. She doesn't ask. Everybody who's known her in any life knows she doesn't ask." },
         { s: 'jaehyuk', f: 'neutral', t: "So the chair votes with the person who never asks. Motion fails. The club stays." },
         { n: "Nobody cheered. Hyunsuk looked at his hands. Junkyu looked at the bean by his shoe, still there, guarded. Asahi was looking at the place on the carpet where the crane had stood, and his white fingers, in his lap, were moving slowly against each other, the way you'd rub a stain you'd given up on." },
-        { s: 'junkyu', f: 'sad', t: "Somebody'll walk Nana. Right? At home. Somebody'll do the six-thirty. My mom'll do it. She hates it, but she'll do it." }, // Dec 12 2026 (review) (mom, as elsewhere in the file)
+        { s: 'junkyu', f: 'sad', t: "Somebody'll walk Nana. Right? When he's home. Somebody'll do the six-thirty. My mom'll do it. She hates it, but she'll do it." }, // Dec 29 2026 (Kat): bring nana // Dec 12 2026 (review) (mom, as elsewhere in the file)
         { s: 'asahi', f: 'neutral', t: "She'll do it." },
         { s: 'junkyu', f: 'neutral', t: "...Okay. Okay. We stay. For him. Wherever he is. With you." },
         { tally: { 'stay.hateclub': 'stay' } }

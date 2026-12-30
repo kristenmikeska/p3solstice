@@ -577,7 +577,8 @@
     W('seoul', "In Seoul we ate soup on New Year's to get a year older. Nobody threw anything.", L('ken', 'serious', "Soup doesn't scare anything. Beans scare things. We're doing beans.")),
     W('syracuse', "In Syracuse they threw snowballs at the frat house windows. Close enough.", L('ken', 'happy', "That's not a festival. That's just Junpei. ...Okay, it's close.")),
     F('eqx-gw-dog', "because you took Koromaru your rice cake", "(Give Koromaru a bean from your cup.)", [N("Koromaru took it very gently from her fingers, the way he took everything, and crunched it, and wagged once, and lay down across the front door again with his chin on his paws, where he'd been every night since April."), L('ken', 'happy', "He's on guard. He's always on guard. Okay. You can have two cups.")]),
-    R('ken-koromaru', 6, 'Ken & Koromaru', "(Put the mask on and be the oni for him.)", [N("Ken threw the first handful so hard it stung, and laughed, really laughed, for the first time since the field, and Koromaru barked at both of them, and the whole hall smelled of roasted beans.")])
+    // Dec 29 2026 (Kat): bring nana (the label names the link as it is by February)
+    R('ken-koromaru', 6, 'Ken, Koromaru & Nana', "(Put the mask on and be the oni for him.)", [N("Ken threw the first handful so hard it stung, and laughed, really laughed, for the first time since the field, and Koromaru barked at both of them, and the whole hall smelled of roasted beans.")])
   ]);
 
   moment('eqx-ans-first-meal', { slot: 'early', after: '2/19', until: '3/2', time: 'Morning',

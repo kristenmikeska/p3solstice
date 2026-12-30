@@ -762,7 +762,7 @@
           T('jaehyuk', 'neutral', "Item two. Each member states his destination. For the record. So that the record can't be tidied."),
           { ifChoice: { 'stay.hateclub': 'stay' }, then: [
             T('hyunsuk', 'neutral', "Staying. I voted it in February. I'm voting it again and this time I've had a nap first, so nobody can say I was tired."),
-            T('junkyu', 'happy', "Staying! My mom's doing the six-thirty walk. She sent a photo. Nana's sat down in the road and she's just standing there holding the lead. It's the best picture I own."),
+            T('junkyu', 'happy', "Staying! My mom's doing the six-thirty walk once he's home. She's promised a photo every morning. I've already got the best one I'll ever own. Nana's sat down in the road and Mr. Kim's just standing there holding the lead."), // Dec 29 2026 (Kat): bring nana
             T('asahi', 'neutral', "Staying."),
             T('jaehyuk', 'neutral', "The chair stays. In his good coat. Four to none. Carried, again, and the chair notes for the minutes that it's a great deal harder the second time, which he takes to mean it's ours.")
           ], else: [

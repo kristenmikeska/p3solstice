@@ -47,7 +47,7 @@
     },
     'ken-koromaru': { s: 'ken',
       5: "Koromaru waits by the door on your nights. I didn't teach him that. He worked it out.",
-      10: "I'm practising. For when it's just us. However many us is. I'd like you to be in it."
+      10: "I'm practising. For when it's just us. However many us is. Koromaru's in. Nana's in; he sat on the list. I'd like you to be in it." // Dec 29 2026 (Kat): bring nana (rank 10 is February)
     },
     'fuuka-chenle': {
       5: { s: 'chenle', t: "That's a good chair. That chair's yours now. I'm not taking questions." },

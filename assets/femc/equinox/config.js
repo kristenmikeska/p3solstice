@@ -110,6 +110,7 @@ window.FEMC_GAME_CONFIG = {
     jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', junkyu: 'junkyu-equinox', hyunsuk: 'hyunsuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox',
     /* art batch 16 (Nov 23): Jay, Sunghoon and Niki's Equinox faces */
     jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox',
+    nana: 'nana-hoax', // Dec 29 2026 (Kat): bring nana (his Seoul faces stand in until portraits/nana-equinox is drawn)
     /* Equinox art 98-99 (Dec 28): side characters Solstice also speaks with get their own folders (the rest use their plain ids),
        and Kat's Equinox remakes of four one-face Solstice people (98M-P) */
     fisherman: 'fisherman-equinox', hayashi: 'hayashi-equinox', nurse: 'nurse-equinox', ishida: 'ishida-equinox',

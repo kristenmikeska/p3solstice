@@ -1,7 +1,7 @@
-/* Persona 3: Equinox · Ken & Koromaru · XI Strength (a duo link). Link data (femc-equinox-game.html). Format: link fields
+/* Persona 3: Equinox · Ken & Koromaru, and from 8/28 Ken, Koromaru & Nana · XI Strength (a duo link that becomes a trio). Link data (femc-equinox-game.html). Format: link fields
    in assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
-   Written: ranks 1–8 (from 4/13; their home is the shrine playground on Sunday, Tuesday, Thursday and Saturday after
-   school, so 4/13 itself). Ranks 4–10 still to write. Shape: the stub fields from assets/femc/equinox/data/links.js
+   Written: ranks 1–10 (MAX) and two afterMax scenes (from 4/13; their home is the shrine playground on Sunday, Tuesday,
+   Thursday and Saturday after school, so 4/13 itself). Shape: the stub fields from assets/femc/equinox/data/links.js
    (members / cast kept; this file wins over the stub). Both members are in every rank: Koromaru doesn't talk, but he's a
    full presence (his lines are barks and what he does).
    Solstice's Ken and Koromaru links are shared memory (Ken: the composition, the Featherman strap, "allowed both"; Koromaru:
@@ -26,13 +26,37 @@
    eqx-ken-for-now, eqx-ken-come, ifChoice asks.ken-koromaru, dead.*, ifEvent eqx-persimmon) sets one of eqx-ken-real-count,
    eqx-ken-stopped-count (choose +1) or eqx-ken-come-used (only with eqx-ken-come), then eqx-floor-ken-koromaru-seen.
    Koromaru is in no danger on the floor: nothing there attacks him. Cast adds shinjiro (rank 7, alive branch).
-   Ranks 9–10 still to write.
-   Ranks 9–10 written (Nov 20, round 5): 9 'things we did' (after 1/4), 10 'allowed both' (MAX, after 2/20) and two afterMax. [INVENTED]: THINGS WE DID is a rocket-covered exercise book on the kitchen table with a pen on a string; the four gouges in the doorframe are kept unfilled at Ken's request and measured daily; Koromaru weighs 22 kg; Ken carries the never-used red lead bought 2/19 (Act V's 3/5 stays his first time on one) and lets the dog wait at the old steps unprompted (eleven minutes) and come back on his own; Ken's list JUNPEI-SAN (dead path) or '203. Everybody climbed'; next year's 10/4 at the corner lot with Akihiko (dead path) or Shinjiro. Ken held the non-fighters on the lower strand on 2/18. Sets eqx-ken-did-solar / -ken, eqx-ken-next-fourth / -fourth-his. CG comment: eqx-allowed-both. */
+   Ranks 9–10 written (Nov 20, round 5): 9 'things we did' (after 1/4), 10 'allowed both' (MAX, after 2/20) and two afterMax. [INVENTED]: THINGS WE DID is a rocket-covered exercise book on the kitchen table with a pen on a string; the four gouges in the doorframe are kept unfilled at Ken's request and measured daily; Koromaru weighs 22 kg; Ken carries the never-used red lead bought 2/19 (Act V's 3/5 stays his first time on one) and lets the dog wait at the old steps unprompted (eleven minutes) and come back on his own; Ken's list JUNPEI-SAN (dead path) or '203. Everybody climbed'; next year's 10/4 at the corner lot with Akihiko (dead path) or Shinjiro. Ken held the non-fighters on the lower strand on 2/18. Sets eqx-ken-did-solar / -ken, eqx-ken-next-fourth / -fourth-his. CG comment: eqx-allowed-both.
+   Dec 29 2026 (Kat): bring nana. The link is a trio from 8/28: Nana, the Kims' dog (male; a big white Samoyed, 27 kg), turns
+   up asleep across Solar's dorm-room door that morning (story event eqx-nana-door) and lives at the dorm from then on. The
+   id stays 'ken-koromaru' (saves, flags, tallies, art keys); `name`, `short`, `members` and `home.hint` are getters that
+   read the game day (window.EqxNanaHere, defined just below: on or after 8/28), so the link is still "Ken & Koromaru" until
+   he arrives and in old saves before that date. CAST (core.js, filled once at load) keeps the old short name.
+   Ranks 1–5 are untouched (rank 5 opens 8/17 and can play either side of 8/28: Nana is simply not at the playground that
+   day). Nana joins in rank 6 (after 10/3, always after he's come) and is in every rank after it and both afterMax scenes:
+     6  the joining beat: Ken has him after school on Mr. Kim's blue lead (Mr. Kim does the six-thirty in the morning),
+        Koromaru loose as ever and checking on him every few steps (CG eqx-two-leads); Nana lies along the corner lot's
+        fence; at night he goes up to Solar's door while Koromaru keeps the front one.
+     7  he watches Taejoon's ball go over him; stops at the torii every dusk (never as far as the river steps); lies
+        across the kitchen doorway on lesson night; Ken keeps him on his own line, outside the count.
+     8  in the frost; half the night on Mrs. Kim's feet and half across Solar's door; taken home and left across her door
+        before the Well floor (he is NEVER in the Well and never out in the red hour).
+     9  on his back in the frost (CG eqx-trio-frost); two lines of THINGS WE DID; on 12/21 he was upstairs on her door.
+     10 on the bench; waits at the torii while Koromaru goes down the steps and comes back, and Koromaru greets him for
+        the first time; the walk home, one on a lead and one not.
+     afterMax: outside the sad-person study (he sits on everybody); the last of the rice in the kitchen doorway.
+   Lead canon kept: Koromaru is never on a lead before Act V's 3/5 and Ken's red lead (2/19) stays unused; the blue lead is
+   Nana's. Nana is on Kat's protected list and an animal: never hurt, frightened or in danger anywhere in this file. He
+   speaks as { s: 'nana', t: "Boof." } (config.js maps nana to the nana-hoax faces until his own sheet exists).
+   No new flags, tallies or gates. */
+// Dec 29 2026 (Kat): bring nana. True once the game day is 8/28 or later (false in the jsc checker, where FemcGame is missing).
+window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcGame; return !!(g && g.S && g.dayOf && g.S.day >= g.dayOf('8/28')); } catch (e) { return false; } });
 (window.FEMC_GAME_LINKS ||= []).push({
-  id: 'ken-koromaru', name: 'Ken & Koromaru', short: 'Ken & Koromaru', arcana: 'Strength', numeral: 'XI', from: 'Persona 3', kind: 'group',
-  romance: null, starts: '4/8', lodging: 'dorm', members: ['ken', 'koromaru'], cast: { ken: 'Ken', koromaru: 'Koromaru', nurse: 'Nurse', shinjiro: 'Shinjiro' },
+  // Dec 29 2026 (Kat): bring nana (name / short / members / home.hint read the day: the trio from 8/28)
+  id: 'ken-koromaru', get name() { return window.EqxNanaHere() ? 'Ken, Koromaru & Nana' : 'Ken & Koromaru'; }, get short() { return this.name; }, arcana: 'Strength', numeral: 'XI', from: 'Persona 3', kind: 'group',
+  romance: null, starts: '4/8', lodging: 'dorm', get members() { return window.EqxNanaHere() ? ['ken', 'koromaru', 'nana'] : ['ken', 'koromaru']; }, cast: { ken: 'Ken', koromaru: 'Koromaru', nana: 'Nana', nurse: 'Nurse', shinjiro: 'Shinjiro' },
   home: { area: 'shrine', spot: 'Playground', slot: 'after', days: [0, 2, 4, 6],
-          hint: 'After school, or in the daytime on Sundays, at the Naganaki Shrine playground: one boy, one dog, one ball.' },
+          get hint() { return window.EqxNanaHere() ? 'After school, or in the daytime on Sundays, at the Naganaki Shrine playground: one boy, two dogs, one ball.' : 'After school, or in the daytime on Sundays, at the Naganaki Shrine playground: one boy, one dog, one ball.'; } },
   approach: "In the little playground below Naganaki Shrine Ken is throwing a tennis ball as far as he can, and Koromaru is bringing it back faster than he can throw it, and neither of them has noticed yet that this isn't a fair fight.", // Dec 13 2026 (Kat's answers) (the map hint names people Solar already knows)
   ranks: [
     { after: '4/13', title: '1: the long way home', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'tender', scene: [
@@ -644,11 +668,15 @@
       // BG: naganaki-shrine-playground-autumn — the small playground below Naganaki Shrine on a clear cold October morning, the ginkgo over the bench gone bright yellow and dropping its fan-shaped leaves in a gold carpet over the sand and the bench.
       { n: "The ginkgo had turned. It did it every year in a week, all at once, and this year it had done it in the week after the bridge, as if it hadn't noticed anything, so that the little playground below the shrine was gold. Gold overhead, gold on the bench, gold on the sand in a thick soft carpet of small fan-shaped leaves that smelled, when you walked through them, faintly and unmistakably of something rotten and sweet, the way ginkgo always did." },
       { n: "Ken was sitting on the bench in his school blazer, buttoned, with a white shirt with a collar under it, and his hair combed flat with water, and a bunch of white chrysanthemums from the florist by the station on his knees in their cellophane, and Koromaru lying on his feet." }, // Dec 13 2026 (Kat's answers) (rank 6 can play on any of his days after 10/3)
+      // Dec 29 2026 (Kat): bring nana (the trio from here: Ken has both dogs after school; Nana is on Mr. Kim's blue lead, Koromaru loose as ever)
+      { n: "And Nana. He lay along the foot of the bench in the leaves like a drift that had come early, the whole white length of him, with a blue lead running from his collar up to Ken's wrist, where it was looped twice and tucked under the cuff of the blazer so it wouldn't show. Three ginkgo leaves had landed on his back. He hadn't seen any reason to do anything about them." },
+      { n: "Mr. Kim did the six-thirty, in the morning. The afternoon one had been Ken's since September, since a conversation on the dorm's front step that had taken, Ken reported, under a minute: he already had a dog, the routes were the same, there would be Kit Kats. The routes weren't the same. Koromaru went where he'd decided, and Nana went where Koromaru had decided, a little later." },
       { ifFlag: 'eqx-bd-ken-shared', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "Koromaru lifted his head off Ken's shoes when he saw her and, without being told, came and sat in front of her and put his nose up to her hand, and Ken said, a little apologetically, that he'd done that to her since the second biscuit in September, and that Koromaru didn't forget who'd held things." }
       ] },
       { n: "He didn't throw the ball. There wasn't a ball. He looked at Solar coming down the path like a boy with something in his pocket he hadn't decided whether to give her." }, // Dec 13 2026 (review) (the April card is only on the eqx-ken-hospital path)
       { s: 'ken', f: 'neutral', t: "Solar-san. Thank you for coming. I'd like to go somewhere. It's not far. I'd like to go today, and I'd like you to come, and Koromaru." }, // Dec 13 2026 (Kat's answers) (rank 6 can play on any of his days)
+      { s: 'ken', f: 'neutral', t: "And Nana. I've got him till six. He doesn't mind where we go. He's never minded where anything was." }, // Dec 29 2026 (Kat): bring nana
       { ifBefore: '10/4', then: [ // Dec 13 2026 (Kat's answers) (played after 10/3 the fourth is behind him)
         { s: 'ken', f: 'neutral', t: "Tomorrow's the fourth. Of October. It's three years tomorrow. My mom." }
       ], else: [
@@ -670,6 +698,13 @@
           { s: 'ken', f: 'neutral', t: "...I'd like to carry them. Thank you. It's the only part I know how to do." }
         ] }
       ] },
+      // Dec 29 2026 (Kat): bring nana (the joining beat: the first time Solar sees Ken walk both)
+      // CG: eqx-two-leads — a twelve-year-old boy in a buttoned school blazer walking out of a small shrine playground carpeted in gold ginkgo leaves, a bunch of white chrysanthemums held against his chest in his left arm, a blue dog lead wound twice round his right fist with a very large fluffy white Samoyed ambling at the end of it, and a smaller white Shiba loose at his left knee, leaning round the boy's legs to look across at the big dog.
+      { cg: 'eqx-two-leads' },
+      { n: "So she saw it for the first time, going out of the playground: how he walked both. The flowers in his left arm, against his chest. The blue lead wound twice round his right fist, the way he'd been shown, and Nana on the end of it, twenty-seven kilos of him, going at the speed of an old gentleman who'd been told there was no hurry and had taken it to heart." },
+      { n: "And Koromaru loose, as he'd always been, on the other side. Every few steps he dropped back half a pace and looked round the boy's legs at the big white dog, and came up again, satisfied, like somebody checking a thing was still in his pocket." },
+      { s: 'ken', f: 'neutral', t: "He checks on him. Every corner. I didn't teach him that. I'd have taught him that, if I'd thought of it." },
+      { cg: null },
 
       { place: 'Iwatodai · Behind the Strip', time: 'Daytime', bg: 'eqx-iwatodai-corner-lot', soft: true },
       // BG: eqx-iwatodai-corner-lot — a quiet back corner of a Japanese town on a bright autumn morning: a small fenced car park where a building used to stand, a utility pole, a vending machine, a few faded bunches of flowers tied to the fence, newer apartment blocks behind.
@@ -681,6 +716,7 @@
         { n: "On the fence, tied with string and rubber bands and wire, there were flowers. Not many. Three bunches, gone brown, from other years, other people. And two bunches of white chrysanthemums tied very neatly with bows, one faded to pink, a year old, Solar thought, and one still white, a few days old, side by side, as if the second had been measured against the first." }
       ] },
       { n: "Ken stood at the fence and looked at the car park. Koromaru sat down beside him on the pavement, not facing the car park. Facing Ken." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into the cold months)
+      { n: "Nana lay down. He did it where he stood, along the bottom of the fence, the way he lay along the bottom of a door, and put his chin on the pavement and breathed out. He didn't know what the place was. He'd only ever known the one thing to do at the edge of somewhere, and he did it." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "It was a building. Four floors. We lived on the second. She was coming home from the shops. It was the Dark Hour, but nobody knew that. Nobody knows about it, when it happens to them. You just go on walking." },
       { s: 'ken', f: 'neutral', t: "I know whose Persona it was. You know I know. I've known since the year before last. I wrote it in my composition. I wrote that I'm allowed both." },
       { s: 'ken', f: 'neutral', t: "Last year I came on my own. I stood here for an hour and I said everything I'd been saving. To the car park. Out loud. A lady with a stroller crossed the road." },
@@ -741,6 +777,7 @@
       ] },
 
       { place: 'Naganaki Shrine · Playground', time: 'Afternoon', bg: 'naganaki-shrine-autumn', soft: true },
+      { n: "Nana went under the bench the moment they were back, as far as he fitted, which was his front half, and was asleep before Ken had sat down. Koromaru looked at the half that was left out, for a while, and then lay down against it." }, // Dec 29 2026 (Kat): bring nana
       { n: "They went back to the playground. Ken wanted to. He sat on the bench in the gold leaves with his blazer still buttoned and took the notebook out of his inside pocket, the small one from April, its cover gone soft and dark with handling, and opened it on his knee, and Solar saw that it had a page now that was all lists." },
       { n: "He didn't hide it. He turned it toward her." },
       { n: "At the top, in his careful pencil, a heading. *PEOPLE WHO WENT.* Under it, the first name, written a long time ago, in a younger hand, gone gray. *Mom.* Then *Shinjiro-san*, and a line through it, and next to the line, small, *came back*. Then *Solar-san*, a line through it, *came back*. Then *Hata-san. Tanabe-san. Suemitsu-san.* Then three names together, close, in very straight letters. *Ishida-san. Kubo-san. Sakai-san.*" },
@@ -806,6 +843,7 @@
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Night', bg: 'iwatodaidorm-livingroom-night-spring', soft: true },
       { n: "At the dorm Koromaru went to the door and turned twice and lay down along the bottom of it. Ken's futon was there. Ken took his blazer off and hung it up and put the notebook in the inside pocket and lay down on the futon in his good shirt, on top of the covers, with his hand on the dog's back." },
+      { n: "Nana went up. He took the stairs the way he took everything, one at a time, with a pause on each, and on the second floor he turned round once outside Solar's door and let himself down across it with a sound like a sofa being sat on. Two doors, then, and a dog on each. Nobody had arranged it. They'd arranged it themselves, the first night, in August." }, // Dec 29 2026 (Kat): bring nana
       { n: "At eleven Solar heard him on the stairs, the landing between the second and third floors, counting under his breath. She heard him get to thirteen. Then stop. Then, after a long pause, go on." },
       { n: "*Fourteen.*" },
       { n: "And then, so quietly that she wasn't sure, afterward, that she'd heard it at all, three more. Not numbers. Three names, said slowly and carefully, the way you'd say the names of people whose own letters you didn't have, and then, after them, very firmly, the way you'd write a thing in pen:" },
@@ -826,10 +864,12 @@
       { n: "Not Ken. Ken was sitting on the bench with his backpack on his knees, very upright, watching. A man in a dark gray coat that had been bought for a different winter, standing in the middle of the playground with his hands in his pockets, and then taking one out, and throwing a tennis ball the length of the shrine hill without any visible effort at all, a long flat throw that went over the swings and the climbing frame and the little fence at the bottom and landed somewhere in the trees, and putting his hand back in his pocket." },
       { n: "Taejoon. Solar's father. One of them." },
       { n: "Koromaru came up out of the leaves like a shot and went after it, and was gone into the trees, and came back with it, and didn't take it to Ken. He took it to Taejoon, and dropped it on his shoe, and sat, and looked up at him with enormous approval." },
+      { n: "Nana was watching from the foot of the bench, with the blue lead looped over Ken's knee and his chin on Ken's shoe. The ball went over him. The ball came back. His eyes followed it both ways and nothing else on him moved. He had the look of somebody at a tennis match who'd been given the ticket." }, // Dec 29 2026 (Kat): bring nana
       { n: "Taejoon looked down at the dog. He looked at him for a long moment, the way he looked at most things, with his whole attention and no expression at all. Then he said, low, in Korean, *잘했다*. Good job. And took the ball, and threw it again, over everything, into the trees." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Good afternoon. Your father's here. Lee-san. The quiet one. Not your other father. He's not quiet." },
       { s: 'ken', f: 'neutral', t: "He came last week. He walks the river path at four, and then one afternoon he came up the hill instead, and stood at the fence, and Koromaru took him the ball. He's been every day since. I don't know how he knows which days. I've never told him. We don't share a language." }, // Dec 13 2026 (Kat's answers) (rank 7 plays on any of his four days)
       { s: 'ken', f: 'serious', t: "I've learned one word. *Jal-haet-da.* I think it means good. He says it to Koromaru. He said it to me once, when I caught the ball. I've written it down phonetically." }, // Dec 13 2026 (Kat's answers) (weekday pin)
+      { s: 'ken', f: 'neutral', t: "He threw it for Nana once. Nana watched it land. Then he looked at Lee-san. Lee-san nodded, and went and got it himself. I think they understood each other straight away." }, // Dec 29 2026 (Kat): bring nana
       { choose: [
         { t: "It means *well done*. He doesn't say it to many people.", notes: 3, then: [
           { n: "Ken looked at the man in the gray coat for a long time. Then he took out his notebook and found the page and corrected something, very small, with his pencil." },
@@ -911,6 +951,7 @@
 
       { place: 'Naganaki Shrine · River Steps', time: 'Evening', bg: 'naganaki-shrine-night', soft: true },
       { n: "At dusk Koromaru got up off Ken's shoes and went. The way he'd gone every evening since May: across the playground, up the stone path, past the torii and the shut hall and its unlit lanterns, to the top of the old steps on the river side of the hill, steep and green-edged, going down through the trees toward the town. He sat at the very top, square, front paws together, and looked down." },
+      { n: "Nana came as far as the torii. That was where he came to, every evening: the red gate, and then he sat down in the middle of the path, all of him, and wouldn't be argued with. Ken had stopped arguing in September. He looped the blue lead over the post of the notice board, which was a formality; Nana had never in his life gone anywhere he hadn't been taken. He'd be there when they came down. He was the one thing in the town you could put down and find again." }, // Dec 29 2026 (Kat): bring nana
       { n: "They followed him up, the way they always did. The sky over the bay was the color of a bruise healing, yellow at the bottom and dark at the top, and the lamps were coming on along the river below, one by one, and the old tiled roofs had gone black, and over one wall the persimmon tree you could always find from here was heavy now, the fruit gone orange, dozens of them, small lit lanterns hanging in the bare branches, with not one bird in it." },
       { n: "Koromaru looked down at it. And then, which he'd never done, he turned his head and looked back. Over his shoulder. At Ken. For a long second. Then down at the river again. Then back at Ken." },
       { s: 'ken', f: 'neutral', t: "...He does that now. Since the twenty-sixth. Since the vans. Every minute or so. Down there, and then me. Down there, and then me." },
@@ -935,6 +976,7 @@
       { place: 'Iwatodai Dorm · Kitchen', time: 'Evening', bg: 'iwatodaidorm-kitchen-night', soft: true },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "At six Ken went into the kitchen and took the black apron off the back of the door. It came down to his shins. He tied it twice round his waist, the way you'd tie it on a child, and stood at the counter with the onions in front of him, three, and the knife, and Solar stood in the doorway because she didn't know what else to do." },
+        { n: "Nana had come down for it. He lay across the kitchen doorway at her feet, exactly across it, the way he lay across a door upstairs, and breathed in the onions with his eyes shut." }, // Dec 29 2026 (Kat): bring nana
         { n: "Taejoon came in at five past six. He didn't say anything. He stood beside Ken at the counter, too big for it, his coat off and his sleeves rolled to the elbow, and took the second onion, and the second knife, and began to cut it, without asking, very fast, very evenly, the way somebody cuts who has cut ten thousand onions in a kitchen a long way from here with the window over the garden." },
         { n: "Ken stopped. He looked at the man's hands. Then he looked up at him. Taejoon didn't look down. He went on cutting." },
         { n: "Ken picked up his own knife again, and went on with his onion, slower, his eyes going sideways every few seconds to watch the big hands, how they held it, how they curled the fingers under; and his own hands, after a while, changed, and curled their fingers under too, and went faster." },
@@ -950,6 +992,8 @@
         { s: 'ken', f: 'neutral', t: "They're under." },
         { s: 'shinjiro', f: 'neutral', t: "I can hear they're not." },
         { n: "Ken was at the counter in the black apron, which came down to his shins, tied twice. He had three onions. He was crying steadily, with no expression at all. Taejoon was standing beside him at the counter, too big for it, sleeves rolled, cutting the second onion very fast and very evenly without having been asked, and Shinjiro, from the floor, had apparently decided not to have a problem with that." },
+        { n: "Nana was lying across the kitchen doorway, exactly across it. Solar was standing more or less in him." }, // Dec 29 2026 (Kat): bring nana
+        { s: 'shinjiro', f: 'neutral', t: "The big one stays in the door. That's the deal. He's not a kitchen dog. He's a doormat with opinions." }, // Dec 29 2026 (Kat): bring nana
         { s: 'shinjiro', f: 'neutral', t: "You. In the door. If you're standing there you're holding something. Get the pot. The big one. Second shelf. Don't hand it to me, I'm not allowed to lift it, I've been told. Put it on the stove and stand back." },
         { n: "She got the pot. Shinjiro watched her put it on the stove from the floor, upside down, with a look of great suffering." },
         { s: 'shinjiro', f: 'neutral', t: "...Upside down. Two years in this kitchen. Ken, write that down. Evidence." },
@@ -965,6 +1009,7 @@
       { n: "At eleven he was on the landing with his notebook, the way he always was. Solar came out for water and stopped on the step below him, the way she always did. Up on the fourth floor, through the banisters, a pair of slippers and the hem of a red dressing gown, and a voice, quiet, giving a number down the stairwell, and Ken saying it back." },
       { s: 'ken', f: 'neutral', t: "...It's what I wanted. Did you notice? On the bench, in the leaves. I said I want everybody behind the door. All of them, all the time, with Koromaru on it." }, // Dec 13 2026 (review) (month pin; rank 6 can play in November)
       { s: 'ken', f: 'neutral', t: "And Mitsuru-san brought the dads. And now everybody I can count is behind the door. More than ever. It's the biggest number I've ever had." },
+      { s: 'ken', f: 'neutral', t: "I don't put Nana in it. He's got his own line. He's the only one in the house who's always exactly where he was the night before. You can't count a thing that never changes. That isn't counting. That's just looking." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'serious', t: "It doesn't help. I want you to know I've checked. It's bigger, and it's still not the same twice, and I still can't sleep until I've done it, and I still lie there afterward and think, but what about the morning, what about when they go out." },
       { ifEvent: 'eqx-1122', then: [
         { s: 'ken', f: 'neutral', t: "And your moms are back. I moved them. In the notebook. Out of TAKEN and into a new column, under *for now*. I'll show you when I've finished the heading. And it's bigger again, and it still doesn't help." }
@@ -997,6 +1042,7 @@
       // BG: naganaki-shrine-playground-frost — the small playground below Naganaki Shrine on a bright frozen December morning, white frost on the bench, the swings and the bare ginkgo, the sand gone hard and pale, long blue shadows, the torii at the top of the stone path.
       { n: "The first hard frost had come in the night, and the playground below the shrine had gone white, every surface, the bench and the swings and the bars of the climbing frame and the bare black ginkgo, all of it furred with a fine pale fur of ice that caught the low sun and threw it back in small hard sparks. The sand had set like concrete. Every step on it crunched. The air smelled of nothing at all, the way very cold air does, clean and empty, and your breath went up in front of you and hung there like a word you hadn't finished saying." }, // Dec 13 2026 (Kat's answers) (rank 8 can play after 12/5)
       { n: "Ken was sitting on the bench in his school coat and a scarf wound three times, on a folded newspaper he'd brought to keep the frost off, with his notebook on his knee and his mittens off, writing. Koromaru was lying on his feet, the whole warm white weight of him across both shoes, which was, Ken said when Solar came down the path, a very sensible arrangement, scientifically." },
+      { n: "Nana had found the one stretch of frost in the playground that nobody had walked on, along the edge of the sandpit, and was lying in the middle of it like a sphinx, licking it, with great thoroughness, a strip at a time. The blue lead ran from his collar across the white to the leg of the bench. It was the first weather all year he'd had no complaints about." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Solar-san. Good morning. Sit on the newspaper, there's a second section. The business section. It's very dry." },
       { s: 'ken', f: 'happy', t: "I've got something to tell you. I've been waiting. I wanted to tell you here, not on the stairs. The stairs are for counting. This is for telling." }, // Dec 13 2026 (Kat's answers) (rank 8 can play after 12/5; the notebook's 12/3 and 12/4 stay)
       { n: "He turned the notebook round. The page with the lists. The old headings, *PEOPLE WHO WENT*, *PEOPLE WHO WERE TAKEN (NOT WENT)*, the three names in careful katakana and under them, gone over twice, in two hands, *for now*." },
@@ -1022,6 +1068,7 @@
       ] },
       { n: "He took the notebook back and turned the page. Another list, on the facing page. Shorter. Newer.", sfx: 'page' },
       { s: 'ken', f: 'neutral', t: "Mrs. Kim sleeps sitting up. In the lounge chair, by the window. She won't lie down. Mr. Kim sleeps on the floor at her feet on a cushion. I bring her tea at six. She says *thank you, Ken-ah* in Korean and something in English I don't understand and holds the cup in both hands until it's cold." },
+      { s: 'ken', f: 'neutral', t: "Nana does half the night on her feet now, and half across your door. He changes over at two. I've heard him on the stairs, one at a time. I've written that down as well. On the good side of the page." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Your Korean mother flinches at gloves. Your American mother can't have anyone behind her. I've written them down. Not to count. So I don't make a mistake. So I never walk up behind anyone wearing gloves." },
       { s: 'ken', f: 'sad', t: "They don't remember the story. Did you know? The sun and the moon. Mrs. Kim asked me what it was about. I told her it was about a girl who was scared of being looked at. I didn't tell her the rest. I didn't tell her the tiger." },
       { ifFlag: 'dead.aigis', then: [
@@ -1045,6 +1092,7 @@
       { n: "And next to them, very small, in the most careful pencil in the whole notebook, two dates. *12/3. 12/4.*" },
       { s: 'ken', f: 'happy', t: "The same one. Twice. Friday and Saturday. Nobody from the guesthouse stayed over and nobody went to the guesthouse and nobody was in the ward and nobody— and it was the same." },
       { s: 'ken', f: 'happy', t: "And one more with Koromaru. Both nights. I counted three times on Saturday to be sure. Mitsuru-san counted the fourth floor twice. She said *confirmed* down the stairwell. Like a memo." },
+      { s: 'ken', f: 'neutral', t: "Nana's on his own line. He was the same both nights as well. But he always is. He doesn't get a star for it." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "At the beach I said I didn't mind what the number was. I'd just like it to be the same one twice. I wanted you to know it happened. I wanted to tell you in a place that wasn't for counting." }, // Dec 13 2026 (review) (month pin; rank 5 can play in September)
       { choose: [
         { t: "(Hold up your hand. High five.)", notes: 3, then: [
@@ -1069,6 +1117,9 @@
           { n: "Koromaru, at his name, got off Ken's shoes and sat up in front of them both on the frozen sand, square, front paws together, ears up, the way he sat at the top of the river steps, and looked from one to the other with great patience, as if he'd been waiting for them to get to this part for some time." }
         ] }
       ] },
+      // Dec 29 2026 (Kat): bring nana (he never goes down, and he is never out in the red: he keeps her door)
+      { n: "They took Nana home first. Ken walked him up to the second floor himself, and stood there until the big dog had turned round once and let himself down across Solar's door, and then he crouched and said something into the white ruff that Solar didn't hear, and came down again with the blue lead coiled in his pocket." },
+      { s: 'ken', f: 'neutral', t: "I've told him where we're going. He isn't coming. He doesn't go out at night; it isn't his job. Somebody ought to be keeping something up here while we're down there. He's very good at it. He doesn't even have to try." },
 
       { place: 'The Well · A Hallway of Doors', time: 'The Red Hour', bg: 'eqx-well-hallway-futons', music: 'eerie' },
       // BG: eqx-well-hallway-futons — an endless narrow apartment-building corridor deep underground in a red half-light, plain front doors in a row down both sides, all shut, and in front of every door a neatly made futon laid on the floor across the threshold, going away into darkness.
@@ -1156,6 +1207,7 @@
       ], else: [
         { s: 'ken', f: 'neutral', t: "...The math book. The back cover. I've been counting down since the spring. I'm going to stop. Not because I know. Because I'd like to find out what it's like not to know a number." } // Dec 13 2026 (review) (the count started at rank 2 (April-May)) // Dec 13 2026 (Kat's answers) (American spelling)
       ] } ] },
+      { n: "Nana was across her door when she went up, exactly where Ken had left him. He lifted his head an inch at whatever was still on her coat from down there, and breathed it in, and then he put his chin down on her foot and kept it there until she'd stood still long enough to satisfy him." }, // Dec 29 2026 (Kat): bring nana
       { n: "At eleven Solar came out for water, and stopped on the stairs out of habit, on the step below the landing. Nobody was on it. The notebook wasn't on it. The landing between the second floor and the third was empty, a square of worn boards in the dark with the line of light under three doors along the corridor and the radio on the third floor playing something soft in English." },
       { n: "Then, from above, slippers. Mitsuru, on the fourth-floor landing, in her red dressing gown, looking down through the banisters at the empty step where a boy usually sat. She stood there a long time. Solar, below, in the dark, saw her open her mouth to give the number down the stairwell, and stop, and look at the empty landing." },
       { n: "And close her mouth, and not give it. And stand there anyway, a little while longer, the way you'd stand on a platform after a train has gone that you were only there to see off." },
@@ -1168,10 +1220,17 @@
     // eqx-ken-did-ken (she asks him to write hers). Cosmetic.
     { after: '1/4', title: '9: things we did', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
       { bg: 'eqx-shrine-playground-frost' },
-      { n: "The holidays had emptied the playground below the shrine of everybody but the two of them. No school runs, no mothers with strollers, no older boys on the climbing frame smoking where they thought nobody could see. Only the frost, which had come back every night since New Year and stayed every day in the shade, and the swings hanging dead still in it, and the bare ginkgo, and a boy and a dog on the bench." },
+      { n: "The holidays had emptied the playground below the shrine of everybody but the three of them. No school runs, no mothers with strollers, no older boys on the climbing frame smoking where they thought nobody could see. Only the frost, which had come back every night since New Year and stayed every day in the shade, and the swings hanging dead still in it, and the bare ginkgo, and a boy and a dog on the bench, and a second, much larger dog out in the white in front of them." }, // Dec 29 2026 (Kat): bring nana
       { n: "Ken had a new notebook. She saw it from the path. Not the small soft one from April, which had gone into his inside pocket for good and stayed buttoned there; a new one, an exercise book from the stationer's on the Strip with a picture of a rocket on the cover and his name on the label in katakana and, underneath, in pen, pressed hard: *THINGS WE DID.*" },
       { s: 'ken', f: 'neutral', t: "Solar-san. Happy New Year. Again. I know I said it on the first. I'm saying it again because on the first the whole house was there and it didn't count." }, // Dec 13 2026 (Kat's answers) (head count loosened)
       { s: 'ken', f: 'neutral', t: "Sit down. I've brought the business section again. It's still the driest." },
+      // Dec 29 2026 (Kat): bring nana
+      // CG: eqx-trio-frost — the small shrine playground white with January frost: in the foreground Nana, a huge fluffy white Samoyed, flat on his back in the frost with all four paws in the air and his tongue out at one side, a blue lead trailing from his collar; behind him Ken on the bench in his school coat and a scarf wound three times, a rocket-covered exercise book open on his knee and a pen in his mittenless hand; Koromaru, the smaller white Shiba, lying across Ken's shoes with his chin on his paws, watching the big dog without blinking, gravely unimpressed.
+      { cg: 'eqx-trio-frost' },
+      { n: "Nana was on his back in the frost. All four feet in the air, the blue lead trailing, his tongue out at one side, and every so often a slow wriggle that took him another hand's width across the white. Koromaru lay on Ken's shoes with his chin on his paws and watched him do it, without blinking, with the expression of somebody whose colleague has let the side down in front of a client." },
+      { s: 'ken', f: 'neutral', t: "He's been like that for twenty minutes. He likes it cold. Mr. Kim says at home he digs a hole in the snow every winter and gets in it. Koromaru tried standing next to him. Then he tried sitting. Now he's just supervising." },
+      { s: 'nana', f: 'happy', t: "Boof." },
+      { cg: null },
       { n: "Koromaru got up off Ken's shoes and came and sat on hers instead, the whole warm weight of him, and looked up at her with his ears soft. He'd done that every time since the twenty-first. Checked. As if she might have come back from somewhere different." },
       { s: 'ken', f: 'neutral', t: "He's been doing that to everybody. Sitting on their feet. Mitsuru-san says it's surveillance. Yukari-san says it's love. I think it's both. I don't think he knows there's a difference." },
       { n: "He opened the rocket notebook on his knee. The pages were full already. Two weeks, and half the book. Numbered lines, one thing each, in his careful hand, and some in other hands: she saw Fuuka's tidy one, and Hyein's round one, and somebody's in Korean, and one in pencil that she was fairly sure was Akihiko's because it was all capitals and had been gone over twice." },
@@ -1193,6 +1252,8 @@
         { n: "*12. Aigis-san let me hold her hand on the bridge so I could feel how warm it was. It was very warm. She was pleased.*" }
       ] },
       { n: "*19. Theodore-san gave me a peppermint at the culture festival and said it was the last one in the world, and it wasn't, because he gave me another one when his sister wasn't looking.*" }, // Dec 13 2026 (Kat's answers) (S.E.E.S. never sees or enters the Velvet Room)
+      { n: "*26. Nana came. Nobody knows how. He was asleep when he got here and he has mostly kept it up.*" }, // Dec 29 2026 (Kat): bring nana
+      { n: "*27. Koromaru showed him the front door. Nana picked a different door. They have agreed to differ.*" }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "It's much better than names. Names are just what's left. This is what happened. I read it in bed. It's the first notebook I've had that I like reading in bed." },
       { s: 'ken', f: 'neutral', t: "Everybody's been writing in it. I leave it on the kitchen table at night with the pen. In the morning there's more. Mr. Kim wrote one in Korean and then drew a picture of it in case I couldn't read it. It's a picture of a ramen cup. I don't know what happened with the ramen cup. I've decided it was good." },
       { choose: [
@@ -1237,13 +1298,16 @@
           { s: 'ken', f: 'happy', t: "He's saying I'm being morbid. He's right. He's usually right. It's very annoying." }
         ] }
       ] },
+      { s: 'ken', f: 'neutral', t: "Nana was upstairs. That night. On your door. He didn't come down. I used to think that was him not knowing. I don't now. I think he was keeping his. Koromaru had the front and he had yours. They shared it out in August and nobody told us." }, // Dec 29 2026 (Kat): bring nana
 
       { place: 'Iwatodai Dorm · Front Step', time: 'Evening', bg: 'iwatodaidorm-front-winter', music: 'tender', soft: true },
       { n: "They walked home the long way, past the station, because Koromaru still wouldn't go past the post office on the river road, and nobody had asked him to since December. The town had lit up early. Rice-straw New Year decorations on the doors, going brown at the edges now, and the konbini's windows full of light, and somebody's radio playing the same New Year song it had played for a week." },
+      { n: "Nana had never gone as far as the post office in the first place. He walked on Ken's right, on the blue lead, at his own speed, and the other two walked at it with him, and at every lit window they passed he stopped and looked in, politely, in case it was his." }, // Dec 29 2026 (Kat): bring nana
       { n: "On the dorm's front step Ken stopped and looked at the doorframe. Everyone looked at the doorframe now; you couldn't not. Four long pale gouges across the wood at the height of a small dog's head, deep, splintered at the edges, where something that wasn't a hand had hit it on the twenty-first. Mitsuru had had a carpenter come. Ken had asked the carpenter not to fill it in. Mitsuru had, after a very long pause, agreed." },
       { s: 'ken', f: 'neutral', t: "I measure it. Every day. With the ruler. In case it changes." },
       { s: 'ken', f: 'neutral', t: "It doesn't change. I know it doesn't change. It's wood. I just like to know it's the same." },
       { n: "Koromaru walked up the step past the gouges without looking at them and lay down across the inside of the door, nose to the gap, the way he did every night, and sighed, the long sigh of a dog who has been out in the cold and is now where he belongs." },
+      { n: "Nana stepped over him. He did it every night, carefully, one foot at a time, the way you'd step over somebody asleep on a train, and Koromaru let him, and didn't lift his head. Then Nana went and stood at the bottom of the stairs and looked up them, and waited for somebody to go first." }, // Dec 29 2026 (Kat): bring nana
       { ifFlag: 'eqx-ken-stopped-count', then: [
         { s: 'ken', f: 'neutral', t: "I don't count the house anymore. Since the corridor. I told you. I count the stairs. Stairs are allowed." },
         { s: 'ken', f: 'neutral', t: "And I measure the door. That's allowed too. I asked myself. I said yes." }
@@ -1267,6 +1331,7 @@
       { bg: 'eqx-shrine-playground' },
       { n: "It was the first day all year that smelled of anything but cold. Not warm. Wet; the frost going out of the ground at last, and the gravel in the playground dark with it, and the bare ginkgo dripping, and somewhere up behind the shrine hall a plum tree the priests had planted forty years ago had come out overnight in a white so sudden it looked like a mistake." }, // Dec 13 2026 (Kat's answers) (rank 10 can play on any of his days after 2/20)
       { n: "Ken was on the swing. He was too big for it and knew he was and was swinging anyway, not high, his school shoes scraping a groove in the wet gravel at the bottom of every arc, and Koromaru was sitting in front of him exactly out of range, watching him go back and forth with the patient expression of a dog who has seen a great many foolish things and loves all of them." },
+      { n: "Nana had the bench. He'd got up on it by himself in January and nobody had had the heart, and he lay along the whole of it now with his chin on the armrest and the blue lead hanging down, watching the swing go, his eyes moving and nothing else." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Solar-san. I'm on a swing. I'm aware. I'm twelve. Twelve's allowed swings. I checked." },
       { n: "His hands, on the chains, were bandaged. Both palms. Rope burn, from the eighteenth; she'd seen them in the courtyard at dawn, raw, and Yukari had done them on the paving with her hands lit up and they hadn't fully taken, because Yukari had been doing everybody's and had run out." },
       { s: 'ken', f: 'neutral', t: "They don't hurt anymore. Much. Mitsuru-san made me show her twice a day. She says rope burn is the most common injury in mountaineering. I said we weren't mountaineering. She said *close enough, Amada*, and wrote it down." },
@@ -1305,6 +1370,7 @@
 
       { place: 'Naganaki Shrine · River Steps', time: 'Evening', bg: 'naganaki-shrine-night', music: 'tender', soft: true },
       { n: "At dusk Koromaru got up and went. The way he'd gone every evening since May; across the playground, up the stone path, past the torii and the shut hall with its unlit lanterns and the new white plum blossom gone gray in the failing light, to the top of the old steps on the river side of the hill. And sat, square, front paws together, and looked down." },
+      { n: "Nana came as far as the torii and sat down in the path, as he did every evening, and Ken looped the blue lead over the post of the notice board, as he did every evening, and went on up without it." }, // Dec 29 2026 (Kat): bring nana
       { n: "Ken had a lead in his coat pocket. New, red, still stiff from the shop, the clasp shiny. He'd bought it on the nineteenth, the morning after the rope, because Mitsuru had said nobody, nobody at all, would go down on the fifth of March without someone holding on to them, and Ken had taken that to include the dog. Koromaru had never worn one in his life. He'd looked at it in the shop with an expression of deep personal betrayal, and Ken hadn't clipped it on since. He carried it everywhere. Practice, he said. For his hands." },
       { n: "Ken knelt beside him on the cold stone at the top of the steps. Below them the town was coming on, light by light, the river going from silver to black, and over the far wall the persimmon tree in a garden nobody lived in any more, bare, black, a shape against the last of the sky." },
       { s: 'ken', f: 'neutral', t: "He was the priest's. You know. He waited here for him. Every day. On his own. For a whole year before I came. Mitsuru-san says he stopped because he understood that the priest wasn't coming." },
@@ -1341,6 +1407,10 @@
       { s: 'ken', f: 'sad', t: "...I didn't make him. You saw. I didn't say anything." },
       { s: 'ken', f: 'happy', t: "It's different. It's completely different. I can feel it in my feet. It's the heaviest he's ever been." },
       { s: 'koromaru', f: 'happy', t: "Wuff." },
+      // Dec 29 2026 (Kat): bring nana
+      { n: "Nana was where they'd left him. He got up when he saw the three of them coming back down the path, the back end first and then the front. And Koromaru, who'd walked past him at that gate every evening for six months without a glance, stopped. He went up to the big dog and put his nose against the side of his face, once, briefly, the way you'd touch somebody's sleeve. Then he went on." },
+      { s: 'nana', f: 'happy', t: "Boof." },
+      { s: 'ken', f: 'neutral', t: "...He's never done that. He's telling him something. I think it's that he went down the steps, and he came back up them." },
 
       { place: 'Iwatodai · Behind the Strip', time: 'Night', bg: 'eqx-iwatodai-corner-lot', music: 'tender', soft: true },
       { n: "On the way home Ken took them past the corner lot. He didn't say he was going to. He just turned down the street behind the Strip, two streets back, where the shops gave out, and stopped at the chain-link fence by the vending machine, and Koromaru sat down facing him, not the car park, the way he always did." },
@@ -1373,8 +1443,10 @@
         ] }
       ] },
       { n: "They walked home with the lead in Ken's pocket and the dog walking beside them without it, at Ken's left knee, close, his shoulder against the boy's leg, the way he walked when the town was crowded, though the town was nearly empty." },
+      { n: "And the other dog on the other side, on the blue lead, at the end of Ken's right arm. One on a lead and one not. Ken looked from one to the other for most of a street, and then said that it was the same thing, really, if you thought about it, and Solar didn't ask him which thing." }, // Dec 29 2026 (Kat): bring nana
       { n: "At the dorm Koromaru went up the step past the four pale gouges in the doorframe, and turned round twice, and lay down across the inside of the door, nose to the gap; and Ken stood in the hall and looked at him lying there for a while, and then didn't lay out his own futon in the hall, for the first time since April." },
       { s: 'ken', f: 'neutral', t: "...He's got the door. He's always had it. I'm going to sleep in my room. In my bed. Upstairs. He knows where I am." },
+      { s: 'ken', f: 'neutral', t: "And Nana's got yours. I've checked. Twice. That's both doors." }, // Dec 29 2026 (Kat): bring nana
       { n: "He went up. Solar heard him counting on the stairs, under his breath, the steps, *eleven, twelve, thirteen*, and on the landing, very firmly, the way you'd write a thing in pen: *that's the stairs, that's all*. And then a door, and quiet, and the dog's tail thumping twice on the boards in the dark hall, to nobody in particular, the way you'd say goodnight to a whole house." }
     ] }
   ],
@@ -1383,24 +1455,31 @@
     { place: 'Naganaki Shrine · Playground', time: 'After School', scene: [
       { bg: 'eqx-shrine-playground', music: 'joy' },
       { n: "Ken was teaching Koromaru a new trick. He'd been teaching him for nine days. The trick was *sit with someone who's sad*, and he'd decided, Ken said, that it was the most important trick a dog could know, and that Koromaru already knew it better than any dog in Japan, and that he was teaching it to him anyway, formally, so it would be on record." },
+      { n: "Nana was lying across the bottom of the slide, so that nobody could have used it. He wasn't in the study. Ken had ruled him out on the first day, as a professional." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Solar-san. You're here. Good. I need a sad person. Can you be sad. Just for a minute. It's for science." },
       { choose: [
         { t: "(Sit on the bench and look tragic.)", notes: 3, then: [
           { n: "She sat on the bench and looked tragic. It wasn't hard; she just thought about the rocket notebook. Koromaru looked at her, and at Ken, and at her again, and then came and sat on her feet, the whole weight, and put his chin on her knee and looked up at her with enormous patient eyes, and Ken wrote something down." },
-          { s: 'ken', f: 'happy', t: "Four seconds. That's a record. He's perfect. He's always been perfect. This trick is completely pointless. I love it." }
+          { s: 'ken', f: 'happy', t: "Four seconds. That's a record. He's perfect. He's always been perfect. This trick is completely pointless. I love it." },
+          { n: "Nana arrived some time after, at his own speed, and sat on her other foot." }, // Dec 29 2026 (Kat): bring nana
+          { s: 'ken', f: 'neutral', t: "That doesn't count. He sits on everybody. He can't tell sad from standing still. I've tested it." }, // Dec 29 2026 (Kat): bring nana
         ] },
         { t: "I'm not sad. I'm here.", notes: 2, then: [
-          { s: 'ken', f: 'neutral', t: "...That's fair. That's a fair answer. He knows the difference. Look. He's not coming. He's staying exactly where he is, because you're not sad. That's also the trick." }
+          { s: 'ken', f: 'neutral', t: "...That's fair. That's a fair answer. He knows the difference. Look. He's not coming. He's staying exactly where he is, because you're not sad. That's also the trick." },
+          { n: "Nana got up off the bottom of the slide, and came over, and sat on her foot anyway." }, // Dec 29 2026 (Kat): bring nana
+          { s: 'ken', f: 'neutral', t: "...Ignore him. He's not in the study." }, // Dec 29 2026 (Kat): bring nana
         ] }
       ] },
-      { n: "Afterwards they threw the ball, the three of them, until it got dark, and the dog brought it back faster than either of them could throw it, and neither of them noticed until the lamps came on that this still wasn't a fair fight." }
+      { n: "Afterwards they threw the ball, the three of them, until it got dark, and the dog brought it back faster than either of them could throw it, and neither of them noticed until the lamps came on that this still wasn't a fair fight." },
+      { n: "Nana watched it go over him, both ways, from the bottom of the slide, until the lamps came on. Then he stood up, and stretched, the front and then the back, and looked at Ken, and at the blue lead on the bench, and at Ken; and the boy, who had never once in his life been told by anybody when it was time to go home, got up and fetched it." }, // Dec 29 2026 (Kat): bring nana
     ] },
     { place: 'Iwatodai Dorm · Kitchen', time: 'Evening', scene: [
       { bg: 'iwatodaidorm-kitchen-night', music: 'dorm' },
       { n: "Ken had the kitchen. He was making onigiri for the whole house, for the morning, for no reason he'd explain; one for everybody and a few over, in rows on the counter on wax paper, salted, every one wrapped in a strip of nori cut to exactly the same width with a ruler. The metal one." }, // Dec 13 2026 (Kat's answers) (head count loosened)
       { s: 'ken', f: 'neutral', t: "I'm practicing. For when it's just us. However many us is. Forty's too many. I know it's too many. I'd like to practice too many while I can." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "She washed her hands and stood beside him and made them badly, lopsided, too much rice, and he didn't correct her, and put hers in their own row at the end, and labeled the row in pencil on the wax paper: *SOLAR-SAN'S (STRUCTURAL)*." }, // Dec 13 2026 (Kat's answers) (American spelling)
-      { n: "Koromaru sat in the kitchen doorway with his nose working, the whole time, perfectly still, a model of restraint; and when they'd finished, Ken gave him the end of the rice off the paddle, which was against Mitsuru's rules, and looked at Solar while he did it, and she didn't say anything, and he wrote it down in the rocket book as a thing they did." }
+      { n: "Koromaru sat in the kitchen doorway with his nose working, the whole time, perfectly still, a model of restraint; and when they'd finished, Ken gave him the end of the rice off the paddle, which was against Mitsuru's rules, and looked at Solar while he did it, and she didn't say anything, and he wrote it down in the rocket book as a thing they did." },
+      { n: "Nana lay across the doorway behind him and wasn't a model of anything. Ken gave him the last of the rice too, off the flat of his hand, and Nana took it the way a bishop takes something he's been handed at a door, and Ken wrote that down as well, on the next line, as a separate thing." }, // Dec 29 2026 (Kat): bring nana
     ] }
   ]
 });

@@ -102,8 +102,11 @@
      groomer); a hundred and twelve shrine steps; the bad-fortune rack keeps her September knot; "Rice in the cooker" was her nightly
      sticky note under the salt cellar; the camcorder tapes counted twentieth / twenty-first; the camcorder not showing the
      fourth knot; shared with the other parent files: the mothers' table (from 1/2) and the tale book.
-   HOAX fences: the triangle stays open (Jungwon is "ours"; Mrs. Kim's verdict on Jihoon is a look, not a ruling); Nana is at
-   home and fine (nobody knows who's walking him, which is only a worry); the hearing and the VP named, nothing decided. */
+   HOAX fences: the triangle stays open (Jungwon is "ours"; Mrs. Kim's verdict on Jihoon is a look, not a ruling); the hearing and the
+   VP named, nothing decided.
+   Dec 29 2026 (Kat): bring nana. Nana is in Iwatodai from 8/28 (story-between-5.js eqx-nana-door) and lives at the dorm,
+   across Solar's door; he is fine, and goes home with the Kims. Changed here: rank 3 (what Mr. Kim tells the dog), rank 7
+   (the squeegee), rank 9 (the list gives him a seat). "Who's walking the dog" in ranks 5 and 6 still reads true. */
 {
   const KISS = {
     jungwon: ['eqx-jw-council-kiss', 'eqx-jw-summer-kiss', 'eqx-jw-room-four', 'eqx-jw-both-names'],
@@ -573,7 +576,7 @@
         { n: "At the bottom of the steps he stopped, as he always stopped now, and turned, and looked back up the path at the lanterns and the falling leaves and the rack of plaques at the top knocking softly in the wind, the way you'd look back for someone who always went ahead and was always waiting at the bottom." },
         { n: "There was nobody at the bottom. He knew. He put his hands in his fleece pockets, the keys in one, and looked at the empty gravel under the torii where she'd have been standing with her arms folded." },
         { s: 'kim-dad', f: 'neutral', t: "Tell the dog I'm coming. That's what I always say. When I'm away. *Tell the dog I'm coming, he likes to know.*" },
-        { s: 'kim-dad', f: 'sad', t: "I don't know who's walking him. I think about it every night. Her sister, maybe. Somebody. He'll be on your bed. He'll have counted." },
+        { s: 'kim-dad', f: 'sad', t: "I say it to him every morning now. At your door. *She's coming, she's only late.* He looks at me exactly the way she does. He's counted the days. He knows it's too many." }, // Dec 29 2026 (Kat): bring nana
         { n: "He said it to the gravel. Then he took Solar's arm again, cheerfully, and walked her home along the river street, past the boarding house gate with its lamp and the persimmon tree heavy and orange over the wall, where someone in the kitchen was humming, and he didn't look at the gate, and she didn't either, all the way up the hill." }
       ] }
     ] },
@@ -1037,7 +1040,7 @@
       ] },
       { n: "He drank it. All of it, in front of her, while she watched his throat. Then she sat down on the step on Solar's other side, with her back to the stone balustrade, and the three of them sat in a row looking out at the town." },
       { n: "She didn't say anything about home. Solar waited for it. In the car, in the back, in my mirror: she'd said one or the other every day she'd been here, and Solar had stopped hearing it the way you stop hearing a clock, and now that it wasn't there she could hear the place where it went." }, // Dec 13 2026 (review) (she was gone 9/23-11/22)
-      { n: "Instead her mother talked about windows. The end of December, at home, was windows. Every year. The whole house, inside and out, with newspaper and vinegar, her husband holding the ladder and complaining, Nana barking at the squeegee as if it had insulted him personally. She said who'd be holding the ladder this year, she didn't know. She said Nana would be at the door. She said it all in her flat bank voice, looking straight ahead, and none of it was a question." },
+      { n: "Instead her mother talked about windows. The end of December, at home, was windows. Every year. The whole house, inside and out, with newspaper and vinegar, her husband holding the ladder and complaining, Nana barking at the squeegee as if it had insulted him personally. She said who'd be holding the ladder this year, she didn't know. She said the squeegee was in the cupboard under the stairs and Nana would find it the minute they were through the door. She said it all in her flat bank voice, looking straight ahead, and none of it was a question." },
       { n: "And her hand came across in the dark between them and took hold of Solar's coat sleeve. At the wrist. A pinch of the cloth between finger and thumb, the way you'd hold a child's sleeve crossing a road. She didn't look at it. She went on talking about vinegar." },
       { choose: [
         { t: "(Let her hold on. Don't say anything about it.)", notes: 3, then: [
@@ -1191,7 +1194,7 @@
       ] },
       { n: "He was reading the signs again. The same ones; he knew them by heart now and read them anyway, out loud under his breath, the way some people pray. When he got to the end of the rules for the fortunes he stopped in front of the drawers and didn't draw one." },
       { s: 'kim-dad', f: 'neutral', t: "I haven't drawn one since November. Twenty-seven, every time. *The person you're waiting for: will come.* And she came. I'm not pushing my luck with a shrine. It's been very decent to me." }, // Dec 13 2026 (Kat's answers) (five times fits only one rank-5 branch)
-      { n: "He took his phone out. The cheap one from the Group, with the crack across the corner. He opened something and held it out to her: a note, in Korean, a long one, a list. *THE DRIVE HOME.* The rest stop on the expressway with the walnut cakes. Nana's groomer on the Friday. Petrol. The car wash with the tag. Her mother's sister on the Sunday, if there was a Sunday. *Solar: back seat, left side (radio).*" },
+      { n: "He took his phone out. The cheap one from the Group, with the crack across the corner. He opened something and held it out to her: a note, in Korean, a long one, a list. *THE DRIVE HOME.* The rest stop on the expressway with the walnut cakes. Nana's groomer on the Friday. Petrol. The car wash with the tag. Her mother's sister on the Sunday, if there was a Sunday. *Nana: back seat, right side (window, two fingers down).* *Solar: back seat, left side (radio).*" },
       { s: 'kim-dad', f: 'neutral', t: "I've been planning it since September. Every night on the third floor, while Jaesang snores. I've changed the rest stop four times. I've timed the walnut cakes." },
       { s: 'kim-dad', f: 'neutral', t: "Do you know how I married your mother?" },
       { s: 'solar', f: 'neutral', t: "In a parking lot. At the lake. In 1991." },

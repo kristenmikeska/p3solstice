@@ -314,6 +314,7 @@
   // ken-koromaru: Solstice card (Koromaru's food, Featherman) + Equinox ranks 1 (front door / hall futon, the tennis ball),
   // 4 ("stay" from the book), 5 (Shinjiro's toast), 6 (every 10/4, next year's calendar), 8 (the count, "the same one twice"),
   // 9 (THINGS WE DID, pen on a string). Days: sixth grade (rank 1 uniform), shrine playground after school (home).
+  // Dec 29 2026 (Kat): bring nana: learned 7 and 9 are Nana's (he joins the link in rank 6, after 10/3); the top fields stay the duo's (shown from April).
   C['ken-koromaru'] = {
     food: { t: "Koromaru: rice and egg, the plum end. Ken: Shinjiro's toast, burnt at the edges on purpose.", rank: 5 },
     hobbies: 'Ken: Featherman, still. Koromaru: bringing the tennis ball back faster than Ken can throw it.',
@@ -322,7 +323,9 @@
       2: 'Koromaru sleeps across the front door now. Ken moved his futon into the hall to match.',
       4: "Ken's teaching Koromaru from a book. Stay is the big one. Koromaru already stays all night.",
       6: 'Ken wants every fourth of October to be a thing we do. It is already in next year\'s calendar.',
+      7: "Ken walks Nana after school on Mr. Kim's blue lead. Koromaru goes loose, and checks on him at every corner.", // Dec 29 2026 (Kat): bring nana
       8: 'Ken counts everyone in the house at night. All he wanted was the same number twice.',
+      9: 'Koromaru keeps the front door. Nana keeps mine. Ken says they shared it out themselves, the first night.', // Dec 29 2026 (Kat): bring nana
       10: 'Ken keeps a notebook on the kitchen table, THINGS WE DID. He tied the pen on a string.'
     }
   };
