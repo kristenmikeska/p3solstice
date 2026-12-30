@@ -3780,6 +3780,1756 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 534
  },
+ "eqx-well-beetle": {
+  "h": 484,
+  "poses": {
+   "frames": [
+    "eqx-well-beetle-pose-0",
+    "eqx-well-beetle-pose-1",
+    "eqx-well-beetle-pose-2",
+    "eqx-well-beetle-pose-3",
+    "eqx-well-beetle-pose-4",
+    "eqx-well-beetle-pose-5"
+   ],
+   "scale": 1.3596,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 516
+ },
+ "eqx-well-bell": {
+  "h": 508,
+  "poses": {
+   "frames": [
+    "eqx-well-bell-pose-0",
+    "eqx-well-bell-pose-1",
+    "eqx-well-bell-pose-2",
+    "eqx-well-bell-pose-3",
+    "eqx-well-bell-pose-4",
+    "eqx-well-bell-pose-5"
+   ],
+   "scale": 1.0763,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 564
+ },
+ "eqx-well-candles": {
+  "h": 514,
+  "poses": {
+   "frames": [
+    "eqx-well-candles-pose-0",
+    "eqx-well-candles-pose-1",
+    "eqx-well-candles-pose-2",
+    "eqx-well-candles-pose-3",
+    "eqx-well-candles-pose-4",
+    "eqx-well-candles-pose-5"
+   ],
+   "scale": 1.0554,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 540
+ },
+ "eqx-well-compact": {
+  "h": 476,
+  "poses": {
+   "frames": [
+    "eqx-well-compact-pose-0",
+    "eqx-well-compact-pose-1",
+    "eqx-well-compact-pose-2",
+    "eqx-well-compact-pose-3",
+    "eqx-well-compact-pose-4",
+    "eqx-well-compact-pose-5"
+   ],
+   "scale": 1.12,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 502
+ },
+ "eqx-well-crane": {
+  "h": 508,
+  "poses": {
+   "frames": [
+    "eqx-well-crane-pose-0",
+    "eqx-well-crane-pose-1",
+    "eqx-well-crane-pose-2",
+    "eqx-well-crane-pose-3",
+    "eqx-well-crane-pose-4",
+    "eqx-well-crane-pose-5"
+   ],
+   "scale": 1.0948,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 534
+ },
+ "eqx-well-cranes": {
+  "h": 568,
+  "poses": {
+   "frames": [
+    "eqx-well-cranes-pose-0",
+    "eqx-well-cranes-pose-1",
+    "eqx-well-cranes-pose-2",
+    "eqx-well-cranes-pose-3",
+    "eqx-well-cranes-pose-4",
+    "eqx-well-cranes-pose-5"
+   ],
+   "scale": 1.2484,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 648
+ },
+ "eqx-well-crow": {
+  "h": 550,
+  "poses": {
+   "frames": [
+    "eqx-well-crow-pose-0",
+    "eqx-well-crow-pose-1",
+    "eqx-well-crow-pose-2",
+    "eqx-well-crow-pose-3",
+    "eqx-well-crow-pose-4",
+    "eqx-well-crow-pose-5"
+   ],
+   "scale": 1.5152,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 564
+ },
+ "eqx-well-dancer": {
+  "h": 492,
+  "poses": {
+   "frames": [
+    "eqx-well-dancer-pose-0",
+    "eqx-well-dancer-pose-1",
+    "eqx-well-dancer-pose-2",
+    "eqx-well-dancer-pose-3",
+    "eqx-well-dancer-pose-4",
+    "eqx-well-dancer-pose-5"
+   ],
+   "scale": 1.0933,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 586
+ },
+ "eqx-well-dark-sun": {
+  "h": 474,
+  "poses": {
+   "frames": [
+    "eqx-well-dark-sun-pose-0",
+    "eqx-well-dark-sun-pose-1",
+    "eqx-well-dark-sun-pose-2",
+    "eqx-well-dark-sun-pose-3",
+    "eqx-well-dark-sun-pose-4",
+    "eqx-well-dark-sun-pose-5"
+   ],
+   "scale": 1.1179,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 490
+ },
+ "eqx-well-dog": {
+  "h": 396,
+  "poses": {
+   "frames": [
+    "eqx-well-dog-pose-0",
+    "eqx-well-dog-pose-1",
+    "eqx-well-dog-pose-2",
+    "eqx-well-dog-pose-3",
+    "eqx-well-dog-pose-4",
+    "eqx-well-dog-pose-5"
+   ],
+   "scale": 1.4721,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 546
+ },
+ "eqx-well-eclipse-moth": {
+  "h": 526,
+  "poses": {
+   "frames": [
+    "eqx-well-eclipse-moth-pose-0",
+    "eqx-well-eclipse-moth-pose-1",
+    "eqx-well-eclipse-moth-pose-2",
+    "eqx-well-eclipse-moth-pose-3",
+    "eqx-well-eclipse-moth-pose-4",
+    "eqx-well-eclipse-moth-pose-5"
+   ],
+   "scale": 1.4411,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 544
+ },
+ "eqx-well-ember": {
+  "h": 564,
+  "poses": {
+   "frames": [
+    "eqx-well-ember-pose-0",
+    "eqx-well-ember-pose-1",
+    "eqx-well-ember-pose-2",
+    "eqx-well-ember-pose-3",
+    "eqx-well-ember-pose-4",
+    "eqx-well-ember-pose-5"
+   ],
+   "scale": 1.3723,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 478
+ },
+ "eqx-well-fish-tank": {
+  "h": 520,
+  "poses": {
+   "frames": [
+    "eqx-well-fish-tank-pose-0",
+    "eqx-well-fish-tank-pose-1",
+    "eqx-well-fish-tank-pose-2",
+    "eqx-well-fish-tank-pose-3",
+    "eqx-well-fish-tank-pose-4",
+    "eqx-well-fish-tank-pose-5"
+   ],
+   "scale": 1.3368,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 592
+ },
+ "eqx-well-gossip": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-well-gossip-pose-0",
+    "eqx-well-gossip-pose-1",
+    "eqx-well-gossip-pose-2",
+    "eqx-well-gossip-pose-3",
+    "eqx-well-gossip-pose-4",
+    "eqx-well-gossip-pose-5"
+   ],
+   "scale": 1.1991,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 540
+ },
+ "eqx-well-grave-keeper": {
+  "h": 520,
+  "poses": {
+   "frames": [
+    "eqx-well-grave-keeper-pose-0",
+    "eqx-well-grave-keeper-pose-1",
+    "eqx-well-grave-keeper-pose-2",
+    "eqx-well-grave-keeper-pose-3",
+    "eqx-well-grave-keeper-pose-4",
+    "eqx-well-grave-keeper-pose-5"
+   ],
+   "scale": 1.0833,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 534
+ },
+ "eqx-well-hall-monitor": {
+  "h": 550,
+  "poses": {
+   "frames": [
+    "eqx-well-hall-monitor-pose-0",
+    "eqx-well-hall-monitor-pose-1",
+    "eqx-well-hall-monitor-pose-2",
+    "eqx-well-hall-monitor-pose-3",
+    "eqx-well-hall-monitor-pose-4",
+    "eqx-well-hall-monitor-pose-5"
+   ],
+   "scale": 1.1752,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 530
+ },
+ "eqx-well-herald": {
+  "h": 514,
+  "poses": {
+   "frames": [
+    "eqx-well-herald-pose-0",
+    "eqx-well-herald-pose-1",
+    "eqx-well-herald-pose-2",
+    "eqx-well-herald-pose-3",
+    "eqx-well-herald-pose-4",
+    "eqx-well-herald-pose-5"
+   ],
+   "scale": 1.1397,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 526
+ },
+ "eqx-well-hwatu": {
+  "h": 446,
+  "poses": {
+   "frames": [
+    "eqx-well-hwatu-pose-0",
+    "eqx-well-hwatu-pose-1",
+    "eqx-well-hwatu-pose-2",
+    "eqx-well-hwatu-pose-3",
+    "eqx-well-hwatu-pose-4",
+    "eqx-well-hwatu-pose-5"
+   ],
+   "scale": 1.1675,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 460
+ },
+ "eqx-well-kendo": {
+  "h": 506,
+  "poses": {
+   "frames": [
+    "eqx-well-kendo-pose-0",
+    "eqx-well-kendo-pose-1",
+    "eqx-well-kendo-pose-2",
+    "eqx-well-kendo-pose-3",
+    "eqx-well-kendo-pose-4",
+    "eqx-well-kendo-pose-5"
+   ],
+   "scale": 1.1269,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 566
+ },
+ "eqx-well-landlady": {
+  "h": 530,
+  "poses": {
+   "frames": [
+    "eqx-well-landlady-pose-0",
+    "eqx-well-landlady-pose-1",
+    "eqx-well-landlady-pose-2",
+    "eqx-well-landlady-pose-3",
+    "eqx-well-landlady-pose-4",
+    "eqx-well-landlady-pose-5"
+   ],
+   "scale": 1.0664,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 580
+ },
+ "eqx-well-lantern-jelly": {
+  "h": 496,
+  "poses": {
+   "frames": [
+    "eqx-well-lantern-jelly-pose-0",
+    "eqx-well-lantern-jelly-pose-1",
+    "eqx-well-lantern-jelly-pose-2",
+    "eqx-well-lantern-jelly-pose-3",
+    "eqx-well-lantern-jelly-pose-4",
+    "eqx-well-lantern-jelly-pose-5"
+   ],
+   "scale": 1.0759,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 530
+ },
+ "eqx-well-ledger": {
+  "h": 498,
+  "poses": {
+   "frames": [
+    "eqx-well-ledger-pose-0",
+    "eqx-well-ledger-pose-1",
+    "eqx-well-ledger-pose-2",
+    "eqx-well-ledger-pose-3",
+    "eqx-well-ledger-pose-4",
+    "eqx-well-ledger-pose-5"
+   ],
+   "scale": 1.0462,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 608
+ },
+ "eqx-well-letterbox": {
+  "h": 508,
+  "poses": {
+   "frames": [
+    "eqx-well-letterbox-pose-0",
+    "eqx-well-letterbox-pose-1",
+    "eqx-well-letterbox-pose-2",
+    "eqx-well-letterbox-pose-3",
+    "eqx-well-letterbox-pose-4",
+    "eqx-well-letterbox-pose-5"
+   ],
+   "scale": 1.0431,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 502
+ },
+ "eqx-well-lion-dance": {
+  "h": 466,
+  "poses": {
+   "frames": [
+    "eqx-well-lion-dance-pose-0",
+    "eqx-well-lion-dance-pose-1",
+    "eqx-well-lion-dance-pose-2",
+    "eqx-well-lion-dance-pose-3",
+    "eqx-well-lion-dance-pose-4",
+    "eqx-well-lion-dance-pose-5"
+   ],
+   "scale": 1.4164,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 546
+ },
+ "eqx-well-lost-child": {
+  "h": 500,
+  "poses": {
+   "frames": [
+    "eqx-well-lost-child-pose-0",
+    "eqx-well-lost-child-pose-1",
+    "eqx-well-lost-child-pose-2",
+    "eqx-well-lost-child-pose-3",
+    "eqx-well-lost-child-pose-4",
+    "eqx-well-lost-child-pose-5"
+   ],
+   "scale": 1.073,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 574
+ },
+ "eqx-well-low-table": {
+  "h": 422,
+  "poses": {
+   "frames": [
+    "eqx-well-low-table-pose-0",
+    "eqx-well-low-table-pose-1",
+    "eqx-well-low-table-pose-2",
+    "eqx-well-low-table-pose-3",
+    "eqx-well-low-table-pose-4",
+    "eqx-well-low-table-pose-5"
+   ],
+   "scale": 1.4807,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 568
+ },
+ "eqx-well-matchmaker": {
+  "h": 432,
+  "poses": {
+   "frames": [
+    "eqx-well-matchmaker-pose-0",
+    "eqx-well-matchmaker-pose-1",
+    "eqx-well-matchmaker-pose-2",
+    "eqx-well-matchmaker-pose-3",
+    "eqx-well-matchmaker-pose-4",
+    "eqx-well-matchmaker-pose-5"
+   ],
+   "scale": 1.2973,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 530
+ },
+ "eqx-well-moon-rabbit": {
+  "h": 516,
+  "poses": {
+   "frames": [
+    "eqx-well-moon-rabbit-pose-0",
+    "eqx-well-moon-rabbit-pose-1",
+    "eqx-well-moon-rabbit-pose-2",
+    "eqx-well-moon-rabbit-pose-3",
+    "eqx-well-moon-rabbit-pose-4",
+    "eqx-well-moon-rabbit-pose-5"
+   ],
+   "scale": 1.1217,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 510
+ },
+ "eqx-well-moth": {
+  "h": 508,
+  "poses": {
+   "frames": [
+    "eqx-well-moth-pose-0",
+    "eqx-well-moth-pose-1",
+    "eqx-well-moth-pose-2",
+    "eqx-well-moth-pose-3",
+    "eqx-well-moth-pose-4",
+    "eqx-well-moth-pose-5"
+   ],
+   "scale": 1.4473,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 590
+ },
+ "eqx-well-mourning-moth": {
+  "h": 498,
+  "poses": {
+   "frames": [
+    "eqx-well-mourning-moth-pose-0",
+    "eqx-well-mourning-moth-pose-1",
+    "eqx-well-mourning-moth-pose-2",
+    "eqx-well-mourning-moth-pose-3",
+    "eqx-well-mourning-moth-pose-4",
+    "eqx-well-mourning-moth-pose-5"
+   ],
+   "scale": 1.2802,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 538
+ },
+ "eqx-well-neighbour": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-well-neighbour-pose-0",
+    "eqx-well-neighbour-pose-1",
+    "eqx-well-neighbour-pose-2",
+    "eqx-well-neighbour-pose-3",
+    "eqx-well-neighbour-pose-4",
+    "eqx-well-neighbour-pose-5"
+   ],
+   "scale": 1.0437,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 544
+ },
+ "eqx-well-overtime": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-well-overtime-pose-0",
+    "eqx-well-overtime-pose-1",
+    "eqx-well-overtime-pose-2",
+    "eqx-well-overtime-pose-3",
+    "eqx-well-overtime-pose-4",
+    "eqx-well-overtime-pose-5"
+   ],
+   "scale": 1.0851,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 556
+ },
+ "eqx-well-patrol": {
+  "h": 504,
+  "poses": {
+   "frames": [
+    "eqx-well-patrol-pose-0",
+    "eqx-well-patrol-pose-1",
+    "eqx-well-patrol-pose-2",
+    "eqx-well-patrol-pose-3",
+    "eqx-well-patrol-pose-4",
+    "eqx-well-patrol-pose-5"
+   ],
+   "scale": 1.1403,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 584
+ },
+ "eqx-well-procession": {
+  "h": 496,
+  "poses": {
+   "frames": [
+    "eqx-well-procession-pose-0",
+    "eqx-well-procession-pose-1",
+    "eqx-well-procession-pose-2",
+    "eqx-well-procession-pose-3",
+    "eqx-well-procession-pose-4",
+    "eqx-well-procession-pose-5"
+   ],
+   "scale": 1.2494,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 544
+ },
+ "eqx-well-red-ink": {
+  "h": 498,
+  "poses": {
+   "frames": [
+    "eqx-well-red-ink-pose-0",
+    "eqx-well-red-ink-pose-1",
+    "eqx-well-red-ink-pose-2",
+    "eqx-well-red-ink-pose-3",
+    "eqx-well-red-ink-pose-4",
+    "eqx-well-red-ink-pose-5"
+   ],
+   "scale": 1.3681,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 554
+ },
+ "eqx-well-ribbon": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-well-ribbon-pose-0",
+    "eqx-well-ribbon-pose-1",
+    "eqx-well-ribbon-pose-2",
+    "eqx-well-ribbon-pose-3",
+    "eqx-well-ribbon-pose-4",
+    "eqx-well-ribbon-pose-5"
+   ],
+   "scale": 1.2488,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 536
+ },
+ "eqx-well-scooter": {
+  "h": 464,
+  "poses": {
+   "frames": [
+    "eqx-well-scooter-pose-0",
+    "eqx-well-scooter-pose-1",
+    "eqx-well-scooter-pose-2",
+    "eqx-well-scooter-pose-3",
+    "eqx-well-scooter-pose-4",
+    "eqx-well-scooter-pose-5"
+   ],
+   "scale": 1.0716,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 524
+ },
+ "eqx-well-sleepwalker": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-well-sleepwalker-pose-0",
+    "eqx-well-sleepwalker-pose-1",
+    "eqx-well-sleepwalker-pose-2",
+    "eqx-well-sleepwalker-pose-3",
+    "eqx-well-sleepwalker-pose-4",
+    "eqx-well-sleepwalker-pose-5"
+   ],
+   "scale": 1.0756,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 566
+ },
+ "eqx-well-sludge": {
+  "h": 460,
+  "poses": {
+   "frames": [
+    "eqx-well-sludge-pose-0",
+    "eqx-well-sludge-pose-1",
+    "eqx-well-sludge-pose-2",
+    "eqx-well-sludge-pose-3",
+    "eqx-well-sludge-pose-4",
+    "eqx-well-sludge-pose-5"
+   ],
+   "scale": 1.1825,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 564
+ },
+ "eqx-well-snow-globe": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-well-snow-globe-pose-0",
+    "eqx-well-snow-globe-pose-1",
+    "eqx-well-snow-globe-pose-2",
+    "eqx-well-snow-globe-pose-3",
+    "eqx-well-snow-globe-pose-4",
+    "eqx-well-snow-globe-pose-5"
+   ],
+   "scale": 1.1514,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 522
+ },
+ "eqx-well-speaker": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-well-speaker-pose-0",
+    "eqx-well-speaker-pose-1",
+    "eqx-well-speaker-pose-2",
+    "eqx-well-speaker-pose-3",
+    "eqx-well-speaker-pose-4",
+    "eqx-well-speaker-pose-5"
+   ],
+   "scale": 1.0704,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 554
+ },
+ "eqx-well-static": {
+  "h": 506,
+  "poses": {
+   "frames": [
+    "eqx-well-static-pose-0",
+    "eqx-well-static-pose-1",
+    "eqx-well-static-pose-2",
+    "eqx-well-static-pose-3",
+    "eqx-well-static-pose-4",
+    "eqx-well-static-pose-5"
+   ],
+   "scale": 1.1396,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 522
+ },
+ "eqx-well-statue": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-well-statue-pose-0",
+    "eqx-well-statue-pose-1",
+    "eqx-well-statue-pose-2",
+    "eqx-well-statue-pose-3",
+    "eqx-well-statue-pose-4",
+    "eqx-well-statue-pose-5"
+   ],
+   "scale": 1.0494,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 514
+ },
+ "eqx-well-stone": {
+  "h": 440,
+  "poses": {
+   "frames": [
+    "eqx-well-stone-pose-0",
+    "eqx-well-stone-pose-1",
+    "eqx-well-stone-pose-2",
+    "eqx-well-stone-pose-3",
+    "eqx-well-stone-pose-4",
+    "eqx-well-stone-pose-5"
+   ],
+   "scale": 1.2828,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 578
+ },
+ "eqx-well-sundial": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-well-sundial-pose-0",
+    "eqx-well-sundial-pose-1",
+    "eqx-well-sundial-pose-2",
+    "eqx-well-sundial-pose-3",
+    "eqx-well-sundial-pose-4",
+    "eqx-well-sundial-pose-5"
+   ],
+   "scale": 1.0692,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 534
+ },
+ "eqx-well-usher": {
+  "h": 518,
+  "poses": {
+   "frames": [
+    "eqx-well-usher-pose-0",
+    "eqx-well-usher-pose-1",
+    "eqx-well-usher-pose-2",
+    "eqx-well-usher-pose-3",
+    "eqx-well-usher-pose-4",
+    "eqx-well-usher-pose-5"
+   ],
+   "scale": 1.0792,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 526
+ },
+ "eqx-well-veil": {
+  "h": 484,
+  "poses": {
+   "frames": [
+    "eqx-well-veil-pose-0",
+    "eqx-well-veil-pose-1",
+    "eqx-well-veil-pose-2",
+    "eqx-well-veil-pose-3",
+    "eqx-well-veil-pose-4",
+    "eqx-well-veil-pose-5"
+   ],
+   "scale": 1.0454,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 546
+ },
+ "eqx-well-vending": {
+  "h": 498,
+  "poses": {
+   "frames": [
+    "eqx-well-vending-pose-0",
+    "eqx-well-vending-pose-1",
+    "eqx-well-vending-pose-2",
+    "eqx-well-vending-pose-3",
+    "eqx-well-vending-pose-4",
+    "eqx-well-vending-pose-5"
+   ],
+   "scale": 1.0506,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 546
+ },
+ "eqx-well-wall-clock": {
+  "h": 526,
+  "poses": {
+   "frames": [
+    "eqx-well-wall-clock-pose-0",
+    "eqx-well-wall-clock-pose-1",
+    "eqx-well-wall-clock-pose-2",
+    "eqx-well-wall-clock-pose-3",
+    "eqx-well-wall-clock-pose-4",
+    "eqx-well-wall-clock-pose-5"
+   ],
+   "scale": 1.0669,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 532
+ },
+ "eqx-well-wardrobe": {
+  "h": 502,
+  "poses": {
+   "frames": [
+    "eqx-well-wardrobe-pose-0",
+    "eqx-well-wardrobe-pose-1",
+    "eqx-well-wardrobe-pose-2",
+    "eqx-well-wardrobe-pose-3",
+    "eqx-well-wardrobe-pose-4",
+    "eqx-well-wardrobe-pose-5"
+   ],
+   "scale": 1.0415,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 534
+ },
  "eqx-worn-audience": {
   "h": 508,
   "poses": {
@@ -3849,6 +5599,76 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 532
+ },
+ "eqx-worn-cardigan": {
+  "h": 522,
+  "poses": {
+   "frames": [
+    "eqx-worn-cardigan-pose-0",
+    "eqx-worn-cardigan-pose-1",
+    "eqx-worn-cardigan-pose-2",
+    "eqx-worn-cardigan-pose-3",
+    "eqx-worn-cardigan-pose-4",
+    "eqx-worn-cardigan-pose-5"
+   ],
+   "scale": 1.2111,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 532
+ },
+ "eqx-worn-chair": {
+  "h": 356,
+  "poses": {
+   "frames": [
+    "eqx-worn-chair-pose-0",
+    "eqx-worn-chair-pose-1",
+    "eqx-worn-chair-pose-2",
+    "eqx-worn-chair-pose-3",
+    "eqx-worn-chair-pose-4",
+    "eqx-worn-chair-pose-5"
+   ],
+   "scale": 1.0887,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 430
  },
  "eqx-worn-glove": {
   "h": 512,

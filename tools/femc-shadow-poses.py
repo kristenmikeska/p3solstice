@@ -465,6 +465,10 @@ for _n in ['granted-'+x for x in 'applause seat return lullaby bloom keepsake st
   [f'sky-guard-{x}{p}' for x in 'encore moon gardener clerk'.split() for p in ('', '-p2')] + \
   'sky-answer sky-answer-p2 sky-answer-p3 sky-solar-syracuse sky-solar-incheon sky-solar-seoul'.split():
  ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Solstice Shadows still in Equinox, their own Equinox look (EQUINOX-ART-TODO 115A-AZ, Dec 30 2026): same 3x2 BOSS_STATES sheets,
+# saved loose at the top of Equinox/ (sources not moved). Read by equinox/battle/well.js (have() swaps name, note and art).
+for _n in 'well-beetle well-bell well-candles well-compact well-crane well-cranes well-crow well-dancer well-dark-sun well-dog well-eclipse-moth well-ember well-fish-tank well-gossip well-grave-keeper well-hall-monitor well-herald well-hwatu well-kendo well-landlady well-lantern-jelly well-ledger well-letterbox well-lion-dance well-lost-child well-low-table well-matchmaker well-moon-rabbit well-moth well-mourning-moth well-neighbour well-overtime well-patrol well-procession well-red-ink well-ribbon well-scooter well-sleepwalker well-sludge well-snow-globe well-speaker well-static well-statue well-stone well-sundial well-usher well-veil well-vending well-wall-clock well-wardrobe worn-cardigan worn-chair'.split():
+ ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Jihoon's returned idle fades at the waist: a lower solid cut keeps his legs in the body so the baseline sits at his feet.
 ALPHA_GRIDS['eq-returned-jihoon.png']['solid']=0.2
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.
