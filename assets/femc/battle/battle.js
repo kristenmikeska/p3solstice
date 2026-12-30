@@ -631,7 +631,17 @@
       shatter: () => { noise(0.3, { v: 0.3, f: 5000, q: 0.5 }); [0, 0.05, 0.11].forEach(at => tone(4200, 0.05, { type: 'triangle', v: 0.04, at })); },
       dissolve: () => noise(0.7, { v: 0.12, f: 700, q: 0.4 })
     };
-    return name => { if (!sfxOn() || !S[name] || ST().sfxVol <= 0) return; try { S[name](); } catch (e) {} };
+    // Dec 29 2026 (Kat): on Equinox the recorded set (equinox/battle/sfx-rec.js, FemcEqxSfx2) plays ON TOP of the old
+    // sound, both together ("keep the old ones … in combination with these recorded ones"). Names without an old sound
+    // (victory) play recorded only; 'hurt' is the old hit + the recorded body hit. Solstice never loads sfx-rec.js.
+    const OLD = { hurt: 'hit' };
+    const rec = () => document.documentElement.dataset.game === 'equinox' && window.FemcEqxSfx2;
+    return name => {
+      if (!sfxOn() || ST().sfxVol <= 0) return;
+      const old = S[name] ? name : OLD[name];
+      try { if (old && S[old]) S[old](); } catch (e) {}
+      try { const R = rec(); if (R && R.names && R.names.includes(name)) R.play(name, { vol: ST().sfxVol }); } catch (e) {}
+    };
   })();
 
   /* ── Party, levels and Haenim's tree (the math lives in engine.js) ── */
@@ -2275,6 +2285,7 @@
     nav(spec.nav, spec.navVars || {});
     // A boss on the field: someone in the party says so.
     // Voices (Equinox): how the fight opened (walk.js __eqxVoiceEnc: 'amb' caught from behind, 'even' face on; none = she found it).
+    try { if (document.documentElement.dataset.game === 'equinox' && window.FemcEqxSfx2 && sfxOn() && ST().sfxVol > 0) window.FemcEqxSfx2.preload(); } catch (e) {} // Dec 29 2026: decode the recorded set once (silent) so first plays aren't dropped
     if (VOX()) { voLow = new Set(); voLast = false; const ek = window.__eqxVoiceEnc; window.__eqxVoiceEnc = null; const kind = ek && Date.now() - ek.at < 30000 ? ek.kind : null; const up = B.party().filter(p => p !== B.leader());
       VOany(up.length ? up : B.party(), kind === 'amb' ? 'ambushed' : !spec.boss && !spec.reaper && kind !== 'even' && Math.random() < 0.4 ? 'advantage' : 'start', { force: true }); }
     if (spec.boss || spec.reaper) { const who = B.party().filter(p => !p.dead && p !== B.leader()); bark(who.length ? who[Math.floor(Math.random() * who.length)] : B.leader(), 'boss', {}, { force: true }); }
@@ -2340,6 +2351,7 @@
       if (!banterAny('win')) { const up = B.party().filter(p => !p.dead); if (up.length) bark(up[Math.floor(Math.random() * up.length)], 'win', {}, { force: true }); }
       B.party().filter(p => !p.dead).forEach(p => { const c = BT.cards.get(p.id); if (c) setFace(c.querySelector('.face img'), p.mid, member(p.mid).faces.win); });
       fighterWin(lastFighter);
+      sfx('victory');
       { const w = winMid ? B.party().find(p => p.mid === winMid && !p.dead) : null; if (!VO(w, 'victory', { force: true })) VOany(B.party(), 'victory', { force: true }); }
       await sleep(1300);
     } else if (result === 'lose') { nav('solarDown'); sfx('ko'); await sleep(1500); }
@@ -3936,7 +3948,7 @@
         if (onEnemy) paintEnemy(t, { hp: e.hp }); else paintCard(t, { hp: e.hp, dead: e.killed });
         if (e.crit) { shake(true); flash(false, FX && FX.hasArt && FX.hasArt('crit') ? 1 / 3 : 1); sfx('crit'); }
         else if (e.aff === 'weak') { shake(false); flash(true); sfx('weak'); }
-        else if (e.amount) sfx('hit');
+        else if (e.amount) sfx(onEnemy ? 'hit' : 'hurt');
         if (e.downed) { sfx('down'); if (onEnemy) { const en = BT.enemies.get(e.tgt); en.classList.add('down'); tip('down'); } else { const fp = posedFighter(t); if (fp && has2(t.mid) && !e.killed) { setTimeout(() => { if (fp._shadowPoses && !fp._shadowAction) restShadow(fp); }, 440); mark('fighter-down'); } } }
         if (e.shatter) { popup(e.tgt, { label: 'SHATTER!', lcls: 'crit' }); fxPlay('shatter', e.tgt); sfx('shatter'); nav('shatter'); mark('shatter'); }
         if (src && src.side === 'party' && onEnemy) {

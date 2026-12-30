@@ -1108,6 +1108,11 @@
     ['Music', 'Shoji Meguro · Atsushi Kitajoh · ATLUS Sound Team', 'From the Persona series by ATLUS'],
     ['Vocals', 'Yumi Kawamura · Lotus Juice · Azumi Takahashi · Shihoko Hirata · Lyn'],
     ['Songs', 'By their original artists', 'chosen by Katarina Grande'],
+    // Dec 29 2026: Equinox only (its battles play the recorded sound set and the S.E.E.S. battle voices).
+    ...(document.documentElement.dataset.game === 'equinox' ? [
+      ['Battle Voices', 'The Persona 3 cast · ATLUS', 'From the Persona series by ATLUS'],
+      ['Sound Effects', 'Little Robot Sound Factory · OpenGameArt contributors', 'CC-BY 3.0 and CC0 sound packs, layered for the game'],
+    ] : []),
     ['Based on', 'Persona 3 · ATLUS', 'Persona is a trademark of ATLUS. A fan work, made with love; not affiliated with ATLUS or SEGA.'],
     ['Code & Assistance', 'Claude · Anthropic'],
     ['Special Thanks', 'The people who made Persona 3 · Everyone who walked through the Dark Hour with her'],
