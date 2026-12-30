@@ -1,0 +1,189 @@
+{
+ "arms-crossed": {
+  "ar": 0.371,
+  "hf": 0.139,
+  "ht": 0.006,
+  "hx": 0.544,
+  "size": [
+   715,
+   1925
+  ],
+  "src": "eq-look-examined-hd-arms-crossed.png"
+ },
+ "cheer": {
+  "ar": 0.559,
+  "hf": 0.139,
+  "ht": 0.005,
+  "hx": 0.506,
+  "size": [
+   932,
+   1668
+  ],
+  "src": "eq-look-examined-hd-cheer.png"
+ },
+ "hair": {
+  "ar": 0.494,
+  "hf": 0.139,
+  "ht": 0.005,
+  "hx": 0.496,
+  "size": [
+   877,
+   1774
+  ],
+  "src": "eq-look-examined-hd-hair.png"
+ },
+ "heart": {
+  "ar": 0.483,
+  "hf": 0.14,
+  "ht": 0.003,
+  "hx": 0.575,
+  "size": [
+   871,
+   1805
+  ],
+  "src": "eq-look-examined-hd-heart.png"
+ },
+ "jump": {
+  "ar": 0.667,
+  "hf": 0.138,
+  "ht": 0.002,
+  "hx": 0.512,
+  "size": [
+   1024,
+   1536
+  ],
+  "src": "eq-look-examined-hd-jump.png"
+ },
+ "lookback": {
+  "ar": 0.431,
+  "hf": 0.139,
+  "ht": 0.005,
+  "hx": 0.572,
+  "size": [
+   808,
+   1874
+  ],
+  "src": "eq-look-examined-hd-lookback.png"
+ },
+ "peace": {
+  "ar": 0.454,
+  "hf": 0.14,
+  "ht": 0.001,
+  "hx": 0.576,
+  "size": [
+   832,
+   1831
+  ],
+  "src": "eq-look-examined-hd-peace.png"
+ },
+ "phone": {
+  "ar": 0.451,
+  "hf": 0.139,
+  "ht": 0.006,
+  "hx": 0.58,
+  "size": [
+   839,
+   1859
+  ],
+  "src": "eq-look-examined-hd-phone.png"
+ },
+ "ramen": {
+  "ar": 0.458,
+  "hf": 0.139,
+  "ht": 0.004,
+  "hx": 0.605,
+  "size": [
+   849,
+   1852
+  ],
+  "src": "eq-look-examined-hd-ramen.png"
+ },
+ "sewing": {
+  "ar": 0.667,
+  "hf": 0.14,
+  "ht": 0.001,
+  "hx": 0.551,
+  "size": [
+   1024,
+   1536
+  ],
+  "src": "eq-look-examined-hd-sewing.png"
+ },
+ "shy": {
+  "ar": 0.418,
+  "hf": 0.139,
+  "ht": 0.004,
+  "hx": 0.517,
+  "size": [
+   811,
+   1938
+  ],
+  "src": "eq-look-examined-hd-shy.png"
+ },
+ "stretch": {
+  "ar": 0.422,
+  "hf": 0.139,
+  "ht": 0.008,
+  "hx": 0.632,
+  "size": [
+   815,
+   1930
+  ],
+  "src": "eq-look-examined-hd-stretch.png"
+ },
+ "study": {
+  "ar": 0.442,
+  "hf": 0.139,
+  "ht": 0.005,
+  "hx": 0.564,
+  "size": [
+   828,
+   1874
+  ],
+  "src": "eq-look-examined-hd-study.png"
+ },
+ "tease": {
+  "ar": 0.422,
+  "hf": 0.14,
+  "ht": 0.0,
+  "hx": 0.582,
+  "size": [
+   758,
+   1798
+  ],
+  "src": "eq-look-examined-hd-tease.png"
+ },
+ "thinking": {
+  "ar": 0.435,
+  "hf": 0.139,
+  "ht": 0.004,
+  "hx": 0.59,
+  "size": [
+   823,
+   1891
+  ],
+  "src": "eq-look-examined-hd-thinking.png"
+ },
+ "watering": {
+  "ar": 0.462,
+  "hf": 0.14,
+  "ht": 0.002,
+  "hx": 0.591,
+  "size": [
+   848,
+   1836
+  ],
+  "src": "eq-look-examined-hd-watering.png"
+ },
+ "wave": {
+  "ar": 0.453,
+  "hf": 0.139,
+  "ht": 0.007,
+  "hx": 0.581,
+  "size": [
+   844,
+   1863
+  ],
+  "src": "eq-look-examined-hd-wave.png"
+ }
+}
