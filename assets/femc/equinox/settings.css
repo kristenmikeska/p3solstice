@@ -40,6 +40,14 @@
 :root:not(.eqx-still) .eqx-set-breath img { transition: opacity .16s linear; }
 :root:not(.eqx-still) .eqx-set-breath { animation: eqxSetBreath 4.2s ease-in-out infinite alternate; }
 @keyframes eqxSetBreath { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-.25%) scaleY(1.007); } }
+/* the high-res set (art/settings, Dec 29 2026): drawn facing left toward the list, so no mirror; taller (up to 84% of the
+   window, capped by the column); the new frame fades in over the old one (which stays opaque under it, then drops), so the
+   crossfade never shows through her. --fade is set per frame by settings.js (70 ms for a blink, ~300 ms for a breath). */
+.eqx-set-solar.hq { transform: none; --h: min(84cqh, calc(var(--st-solar) * 1.9)); }
+.eqx-set-solar.hq .eqx-set-breath img { filter: drop-shadow(0 0 22px rgba(10, 3, 4, .75)); }
+.eqx-set-solar.hq .eqx-set-breath img.top { z-index: 1; }
+:root:not(.eqx-still) .eqx-set-solar.hq .eqx-set-breath img { transition: none; }
+:root:not(.eqx-still) .eqx-set-solar.hq .eqx-set-breath img.top { transition: opacity var(--fade, 260ms) ease-in-out; }
 
 /* ── The panel: a full-screen column on the left ── */
 .g-overlay.g-settings-ov.eqx-set .g-panel { position: relative; z-index: 5; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; overflow: hidden;

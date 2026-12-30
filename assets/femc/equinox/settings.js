@@ -11,12 +11,21 @@
      a thread with a knot per option (click a knot: the row's own ‹ / › buttons are pressed the few times it takes, so the
      engine's change() runs), a slack thread for a range (click / drag sets the engine's own range input and fires its 'input'),
      or a toggle for on / off rows (click = the row's ›). Values are re-read after every engine repaint (MutationObserver).
-   - .eqx-set-stage (aria-hidden): the menu backdrop, the ghost word PAUSE, a floor thread and Solar on the right, playing a
-     gentle loop of her Equinox walk frames (art/walk: idle 0 / 1 breathing with her phone, signal 4 / 3 smiling and "shh"),
-     mirrored to face the list, with a soft breathing bob; she smiles when a value changes. If Kat's dedicated settings sheet
-     is cut (EQX_WALK_INDEX.solar.settings, EQUINOX-ART-TODO 87, tools/equinox-walk.py --kinds settings), it plays that instead.
+   - .eqx-set-stage (aria-hidden): the menu backdrop, the ghost word PAUSE, a floor thread and Solar on the right.
+     High-res set (Dec 29 2026, Kat: "solar just needs an updated high quality anim"): art/settings/solar-<name>.webp, nine
+     registered frames (647 x 1400, one shared crop of Kat's eq-settings2-solar-*.png; tools: none, cut by hand with PIL):
+     master (pocket watch open, looking down), breathin / breathout, blink, glance (looks up at you), wind (winds the watch),
+     click (snaps it shut), shh (closed watch at her lips, a wink), pleased (a small happy bounce). She is drawn facing LEFT,
+     toward the list, so she is NOT mirrored. hqSolar(): idle = master, breathin, master, breathout (700 ms a frame, 300 ms
+     crossfade: the new frame fades in over the old one, which stays opaque underneath, so she never goes see-through); every
+     3-6 s a beat (mostly a blink; now and then a glance or a wind, never the same one twice running); every 20-30 s click →
+     shh → master; a value change = pleased for 0.8 s, then back. If solar-master.webp fails to load, the older walk-frame
+     loop below (walkSolar: art/walk idle / signal frames, or Kat's 3 x 2 settings sheet EQX_WALK_INDEX.solar.settings,
+     mirrored to face the list) plays instead. Below 1000 x 560 (phones) she stays hidden as before, the list needs the
+     width; the high-res set then neither preloads nor swaps frames.
    - .eqx-set-sample: a speaker and a line typed at G.textDelay(); with Auto on, the next line follows at scene.js's pace.
-   Motion: html.eqx-still (reduced motion or Performance) = Solar on one frame, no bob, no bead slide; the sample still types
+   Motion: html.eqx-still (reduced motion or Performance) = Solar on one frame (master), no bob, no crossfade, no bead slide;
+   the only swap left is pleased on a change, as an instant cut and back after 0.8 s; the sample still types
    (it is what the setting shows). Changing Performance / Reduce flashes re-reads equinox/ui.js's flags at once.
    Off switch: ?noeqxsettings=1. Look: equinox/settings.css. Solstice never loads either file. */
 (function () {
@@ -59,7 +68,7 @@
   }
   const src = (k, n) => `${WALK}solar-${k}-${n}.webp?v=${(idx()[k] || {}).v || 1}`;
 
-  function solar(stage, ov) {
+  function walkSolar(stage, ov) {
     const P = plan(); if (!P) return null;
     const I = idx(), fig = (I.idle || I.settings || {}).fig || 493;
     const box = document.createElement('div');
@@ -98,6 +107,106 @@
       react() { if (still() || !ov.isConnected) return; clearTimeout(timer); reacting = 1; tick(); },
       redo() { clearTimeout(timer); tick(); }
     };
+  }
+
+  /* ── Solar, high-res set (art/settings, Dec 29 2026) ── */
+  const HQ = 'assets/femc/equinox/art/settings/solar-', HQ_V = 1;
+  const HQ_NAMES = ['master', 'breathin', 'breathout', 'blink', 'glance', 'wind', 'click', 'shh', 'pleased'];
+  // canvas 647 x 1400; the figure is ~1379 px tall, her feet on y 1385, her middle at x 322
+  const HQ_FIG = { w: 647, h: 1400, ax: 322, gy: 1385, fig: 1379 };
+  const hqSrc = n => `${HQ}${n}.webp?v=${HQ_V}`;
+  const IDLE = ['master', 'breathin', 'master', 'breathout'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function hqSolar(stage, ov) {
+    const box = document.createElement('div');
+    box.className = 'eqx-set-solar hq';
+    box.style.setProperty('--fig', HQ_FIG.fig);
+    box.innerHTML = '<div class="eqx-set-breath"><img alt="" class="a"><img alt="" class="b"></div><i class="eqx-set-shadow"></i>';
+    stage.appendChild(box);
+    const imgs = [...box.querySelectorAll('img')];
+    imgs.forEach(im => { im.decoding = 'async'; im.style.setProperty('--w', HQ_FIG.w); im.style.setProperty('--ax', HQ_FIG.ax); im.style.setProperty('--dy', HQ_FIG.h - HQ_FIG.gy); });
+    // phones / short windows hide her (settings.css): no preload and no frame swaps while hidden, so nothing extra downloads
+    const hidden = () => getComputedStyle(box).display === 'none';
+    let warmed = false;
+    const warm = () => { if (warmed || hidden()) return; warmed = true; HQ_NAMES.forEach(n => { const im = new Image(); im.src = hqSrc(n); }); };
+    warm();
+    let front = 0, timer = 0, cur = '', token = 0, queue = [], breath = 0, lastBeat = '';
+    let beatAt = performance.now() + rnd(3000, 6000), shhAt = performance.now() + rnd(20000, 30000);
+    function show(name, fade) {
+      const u = hqSrc(name), my = ++token;
+      if (still() || !fade) {
+        const im = imgs[0], other = imgs[1];
+        if (im.getAttribute('src') !== u) im.setAttribute('src', u);
+        im.classList.add('on', 'top'); other.classList.remove('on', 'top'); front = 0; cur = name; return;
+      }
+      if (name === cur) return;
+      cur = name;
+      const next = imgs[1 - front], prev = imgs[front];
+      clearTimeout(next._t); next.classList.remove('on', 'top');
+      next.style.setProperty('--fade', fade + 'ms');
+      if (next.getAttribute('src') !== u) next.setAttribute('src', u);
+      const go = () => {
+        if (my !== token) return;
+        void next.offsetWidth;
+        next.classList.add('on', 'top'); prev.classList.remove('top'); front = 1 - front;
+        clearTimeout(prev._t);
+        prev._t = setTimeout(() => { if (!prev.classList.contains('top')) prev.classList.remove('on'); }, fade + 40);
+      };
+      if (next.complete && next.naturalWidth) go(); else next.addEventListener('load', go, { once: true });
+    }
+    function plan() {
+      const now = performance.now();
+      if (now >= shhAt) {
+        shhAt = now + rnd(20000, 30000); beatAt = now + rnd(3500, 6000);
+        return [['master', 300, 200], ['click', 700, 160], ['shh', 1700, 200], ['master', 700, 280]];
+      }
+      if (now >= beatAt) {
+        beatAt = now + rnd(3000, 6000);
+        let b = 'blink';
+        if (Math.random() < 0.3) { b = lastBeat === 'glance' ? 'wind' : lastBeat === 'wind' ? 'glance' : (Math.random() < 0.5 ? 'glance' : 'wind'); }
+        else if (lastBeat === 'blink' && Math.random() < 0.15) b = 'glance';
+        lastBeat = b;
+        if (b === 'blink') return [['blink', 150, 70], ['master', 700, 90]];
+        if (b === 'glance') return [['glance', 1900, 260], ['master', 700, 260]];
+        return [['wind', 1600, 240], ['master', 700, 240]];
+      }
+      return [[IDLE[breath++ % IDLE.length], 700, 300]];
+    }
+    function step() {
+      clearTimeout(timer);
+      if (!ov.isConnected || ov.classList.contains('out')) return;
+      if (still()) { queue = []; show('master', 0); return; }
+      if (hidden()) { queue = []; timer = setTimeout(step, 1500); return; }
+      warm();
+      if (!queue.length) queue = plan();
+      const [n, ms, fade] = queue.shift();
+      show(n, fade);
+      timer = setTimeout(step, ms);
+    }
+    show('master', 0);
+    timer = setTimeout(step, 700);
+    return {
+      react() {
+        if (!ov.isConnected || hidden()) return;
+        clearTimeout(timer); queue = [];
+        if (still()) { show('pleased', 0); timer = setTimeout(() => show('master', 0), 800); return; }
+        show('pleased', 110);
+        queue = [['master', 700, 220]];
+        timer = setTimeout(step, 800);
+      },
+      redo() { clearTimeout(timer); queue = []; cur = ''; if (still()) show('master', 0); else step(); }
+    };
+  }
+
+  // the high-res set when its files are there, else the walk-frame loop; the answer comes after one image probe
+  function solar(stage, ov) {
+    let cur = null;
+    const probe = new Image();
+    probe.onload = () => { if (ov.isConnected) cur = hqSolar(stage, ov); };
+    probe.onerror = () => { if (ov.isConnected) cur = walkSolar(stage, ov); };
+    probe.src = hqSrc('master');
+    return { react() { cur && cur.react(); }, redo() { cur && cur.redo(); } };
   }
 
   /* ── The sample line ── */
@@ -271,5 +380,5 @@
   const each = n => { if (n.nodeType === 1 && n.classList.contains('g-settings-ov')) mount(n); };
   new MutationObserver(recs => recs.forEach(r => r.addedNodes.forEach(each))).observe(document.body, { childList: true });
   document.querySelectorAll('.g-settings-ov').forEach(mount);
-  window.FemcEqxSettings = { plan, mount };
+  window.FemcEqxSettings = { plan, mount, hq: HQ_NAMES };
 })();
