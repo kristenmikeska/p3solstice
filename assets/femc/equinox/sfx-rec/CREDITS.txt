@@ -1,0 +1,13 @@
+Persona 3: Equinox, recorded battle sounds (sfx-rec/, Demo 181, Dec 29 2026)
+Built by tools/equinox-sfx-build.py from these free packs (OpenGameArt). USED.json lists the exact samples behind each sound.
+
+Credit required (CC-BY 3.0, https://creativecommons.org/licenses/by/3.0/):
+  Sound effects include "Fantasy Sound Effects Library" by Little Robot Sound Factory (www.littlerobotsoundfactory.com),
+  CC-BY 3.0, https://opengameart.org/content/fantasy-sound-effects-library
+  Used in: light, dark, almighty, heal, buff, summon, thready, theurgy, level, victory (Spell_00/01/02/04, Jingle_Achievement_00), mixed and edited.
+  When these sounds go into the game, add this line to the end credits too (assets/femc/game/ui.js, the credits list beside "Music").
+
+CC0 (no credit needed, thanked anyway):
+  "80 CC0 RPG SFX" and "100 CC0 SFX" by rubberduck, https://opengameart.org/content/80-cc0-rpg-sfx , https://opengameart.org/content/100-cc0-sfx
+  "RPG Sound Pack" by artisticdude, https://opengameart.org/content/rpg-sound-pack
+  "RPG Sound Effects" by Kenney (www.kenney.nl), https://opengameart.org/content/50-rpg-sound-effects

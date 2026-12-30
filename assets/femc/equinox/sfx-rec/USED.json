@@ -1,0 +1,212 @@
+{
+ "move": [
+  "80:item_gem_02",
+  "ken:metalLatch"
+ ],
+ "ok": [
+  "80:item_gem_03",
+  "80:item_gem_01",
+  "ken:metalLatch"
+ ],
+ "back": [
+  "80:item_gem_01",
+  "rpg:battle/swing3"
+ ],
+ "click": [
+  "ken:metalLatch"
+ ],
+ "hit": [
+  "rpg:battle/swing2",
+  "100:hit_01",
+  "100:hit_03"
+ ],
+ "slash": [
+  "rpg:battle/swing",
+  "80:blade_01",
+  "rpg:battle/sword-unsheathe2"
+ ],
+ "pierce": [
+  "rpg:battle/swing3",
+  "80:item_stone_04",
+  "rpg:inventory/metal-small2"
+ ],
+ "strike": [
+  "rpg:battle/swing2",
+  "100:hit_03",
+  "100:slam_04"
+ ],
+ "weak": [
+  "100:hit_01",
+  "100:glass_01",
+  "100:glass_05",
+  "80:item_gem_01"
+ ],
+ "crit": [
+  "ken:metalLatch",
+  "rpg:battle/swing",
+  "100:explosion",
+  "100:slam_01",
+  "100:metal_06",
+  "100:bell_02"
+ ],
+ "miss": [
+  "rpg:battle/swing",
+  "rpg:battle/swing2"
+ ],
+ "guard": [
+  "100:metal_03",
+  "100:metal_02"
+ ],
+ "down": [
+  "100:slam_03",
+  "100:hit_04",
+  "80:item_gem_01"
+ ],
+ "hurt": [
+  "100:hit_03",
+  "rpg:inventory/cloth-heavy"
+ ],
+ "fire": [
+  "80:spell_fire_06",
+  "100:explosion",
+  "80:spell_fire_04"
+ ],
+ "ice": [
+  "80:item_gem_04",
+  "100:glass_04",
+  "100:glass_05"
+ ],
+ "elec": [
+  "100:metal_11",
+  "80:chain_02",
+  "100:machine_02"
+ ],
+ "wind": [
+  "100:noise_02",
+  "rpg:battle/swing",
+  "ken:cloth1",
+  "rpg:battle/swing2"
+ ],
+ "light": [
+  "100:bell_01",
+  "fsl:Spell_01"
+ ],
+ "dark": [
+  "100:gong_02",
+  "fsl:Spell_04",
+  "100:bell_01"
+ ],
+ "almighty": [
+  "100:noise_02",
+  "100:explosion",
+  "100:gong_01",
+  "fsl:Spell_02"
+ ],
+ "heal": [
+  "100:bell_02",
+  "fsl:Spell_01"
+ ],
+ "cure": [
+  "100:bell_02",
+  "80:item_gem_03"
+ ],
+ "buff": [
+  "80:item_gem_01",
+  "fsl:Spell_01"
+ ],
+ "debuff": [
+  "80:item_gem_01"
+ ],
+ "ail": [
+  "rpg:inventory/bubble3",
+  "100:bell_02"
+ ],
+ "charge": [
+  "80:spell_01",
+  "rpg:battle/sword-unsheathe4"
+ ],
+ "concentrate": [
+  "100:bell_01"
+ ],
+ "summon": [
+  "100:bell_03",
+  "fsl:Spell_00",
+  "fsl:Spell_01"
+ ],
+ "evoker": [
+  "100:shot_01",
+  "100:glass_01",
+  "100:glass_05"
+ ],
+ "onemore": [
+  "ken:metalLatch",
+  "rpg:battle/sword-unsheathe4",
+  "100:metal_02",
+  "100:bell_02"
+ ],
+ "thready": [
+  "80:item_gem_01",
+  "100:bell_01",
+  "fsl:Spell_01"
+ ],
+ "theurgy": [
+  "100:bell_03",
+  "100:explosion",
+  "100:gong_01",
+  "fsl:Spell_01",
+  "100:bell_01"
+ ],
+ "allout": [
+  "100:noise_02",
+  "rpg:battle/swing",
+  "100:hit_01",
+  "rpg:battle/swing2",
+  "100:hit_02",
+  "rpg:battle/swing3",
+  "ken:chop",
+  "100:hit_03",
+  "100:slam_05",
+  "100:metal_06",
+  "100:slam_01",
+  "100:explosion",
+  "100:glass_05"
+ ],
+ "ko": [
+  "80:item_stone_01",
+  "100:glass_04",
+  "80:stones_02",
+  "100:noise_02"
+ ],
+ "shatter": [
+  "100:glass_05",
+  "100:glass_02",
+  "80:item_gem_04",
+  "100:hit_02"
+ ],
+ "dissolve": [
+  "100:noise_02",
+  "80:chain_03",
+  "80:stones_03"
+ ],
+ "level": [
+  "100:bell_02",
+  "100:bell_01",
+  "fsl:Spell_01"
+ ],
+ "unlock": [
+  "100:key_open_01",
+  "100:bell_02"
+ ],
+ "escape": [
+  "rpg:battle/swing",
+  "rpg:battle/swing2",
+  "ken:footstep00",
+  "ken:footstep01",
+  "ken:footstep02",
+  "ken:footstep03"
+ ],
+ "victory": [
+  "fsl:Jingle_Achievement_00",
+  "100:gong_01"
+ ]
+}
