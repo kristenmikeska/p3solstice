@@ -37,7 +37,21 @@
    Save: S.eqxPhone = { v: 1, photos: [{ k, d, slot, id, bg, p }], vm: { got: { id: day }, heard: [id], star: [id] },
      calls: [{ d, slot, at, kind: 'out' | 'ghost', id, name, min, ans }], ring: { last, n, a, g }, ghosts: [{ id, d, v }] }.
      Missing or broken parts are rebuilt (old saves). The engine saves the whole state; this calls G.saveQuiet() after it
-     changes something. Test hooks: window.__eqxRing() rings now; FemcEqxPhone.state(), .sync(). */
+     changes something. Test hooks: window.__eqxRing() rings now; FemcEqxPhone.state(), .sync().
+   Home app (Dec 29 2026, Kat: the three home chats sat in Messages with her real texts, so it looked like she was texting
+     her parents' old numbers): the threads listed in FEMC_GAME_TEXTS.home (data/texts.js: home-r / home-s / home-h) leave
+     Messages and get the dock's fifth button, Home (last, after Jobs; five fit at 390 wide, only the open one shows its word).
+     Messages: the engine still draws their rows (they stay in the DOM, hidden by .eqx-home-row, so the engine's own row click
+     opens them), and the bar's "N unread" / Read all and the dock's Messages count leave their unread out (Read all puts the
+     home threads' unread back). Home is an app of this file over the engine's Messages list: a NO SERVICE line, a dim worn
+     screen, the cracked glass (art/phone/eq-phone-home-crack.webp in .g-panel, a drawn crack if it doesn't load) and one card
+     per home, each over a picture borrowed from that world's epilogue (HOME_INFO: New York = Runners' penthouse living room,
+     Incheon = strangers' Lee kitchen, Seoul = HOAX's Kim kitchen, all at night; darkened toward oxblood in phone.css), that
+     world's mom as the contact picture (game/art/avatars) and three of its polaroids. A card presses the hidden row, so the
+     engine's own thread view runs it (replies, receipts, gates, unread, saving); its ‹ (a real click) comes back to Home, not
+     Messages, also when a banner opened the thread straight away. Dock: a red dot on Home while a home thread has unread or a
+     reply waiting. Icon: art/phone/eq-app-home[-dark].webp over the cut-paper house until it loads. Nothing new is saved;
+     no sound of its own; the static over the screen stands still under reduced motion. Solstice never loads this file. */
 (function () {
   'use strict';
   if (window.FemcEqxPhone) return;
@@ -249,8 +263,113 @@
     voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M6.5 16.5h11"/></svg>',
     calls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>'
   };
-  const NAME = { photos: 'Photos', voice: 'Voicemail', calls: 'Calls' };
+  const NAME = { photos: 'Photos', voice: 'Voicemail', calls: 'Calls', home: 'Home' };
   const TAPE = `<svg class="eqx-tape-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${'<circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M6.5 16.5h11"/>'}</svg>`;
+
+  /* ── Home (Dec 29 2026; the header's "Home app") ── */
+  const HOME = (Array.isArray((window.FEMC_GAME_TEXTS || {}).home) ? window.FEMC_GAME_TEXTS.home : []).slice();
+  // per home: the world (avatars / polaroids folder), its mom's contact picture, the borrowed epilogue picture, three polaroids
+  const HOME_INFO = {
+    'home-r': { w: 'runners', city: 'New York', mom: 'mom', wall: 'assets/femc/bg/epi-r-nyc-living.webp',
+      pol: ['runners-four-seconds', 'runners-napkin-math', 'runners-snow-day-at-the-valley'] },
+    'home-s': { w: 'strangers', city: 'Incheon', mom: 'eomma', wall: 'assets/femc/bg/epi-s-lee-kitchen.webp',
+      pol: ['strangers-good-morning', 'strangers-hot-floor', 'strangers-pleats'] },
+    'home-h': { w: 'hoax', city: 'Seoul', mom: 'mom', wall: 'assets/femc/bg/epi-h-kim-kitchen.webp',
+      pol: ['hoax-four-croissants', 'hoax-sleepover', 'hoax-swings'] }
+  };
+  const HOME_ICON_V = 1, CRACK_V = 1;
+  const threadName = id => { try { return G().D.texts.threads[id] || id; } catch (e) { return id; } };
+  const homeUnread = () => { const s = S(); return s ? HOME.reduce((a, id) => a + (s.phone.unread[id] || 0), 0) : 0; };
+  const homePending = id => { const s = S(); try { return !!(s && s.phone.pending[id] && G().textById(s.phone.pending[id])); } catch (e) { return false; } };
+  const homeDue = () => HOME.some(homePending);
+  // a home thread open in the engine's own thread view (also when a banner opened it straight away)
+  function homeOpen(ov) {
+    if (!HOME.length || ov.dataset.world) return false;
+    const { title, back } = parts(ov);
+    return !!title && !engNav(ov) && !title.dataset.card && !back.hidden && HOME.some(id => threadName(id) === title.textContent);
+  }
+  // the dock's picture: Kat's painted tile over the cut-paper house (or a drawn one) until it loads
+  function homeIcon() {
+    let h = ''; try { h = window.FemcEqxIcons ? window.FemcEqxIcons.html('house', 'eqx-dock-ic') : ''; } catch (e) {}
+    if (!h) h = `<i class="eqx-dock-ic eqx-dock-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${DOCK_SVG.home}</svg></i>`;
+    const src = `${base()}${ART}eq-app-home${dark() ? '-dark' : ''}.webp?v=${HOME_ICON_V}`;
+    return `<span class="eqx-dock-pic" aria-hidden="true">${h}<img alt="" src="${esc(src)}" onload="this.classList.add('ok')" onerror="this.remove()"></span>`;
+  }
+  // Messages: the home rows stay (hidden) for the engine's own click; the bar's count and Read all leave them out
+  function hideHome(ov) {
+    if (!HOME.length || ov.dataset.world) return;
+    const { body } = parts(ov), bar = ov.querySelector('.g-ph-bar');
+    const rows = [...body.querySelectorAll(':scope > .g-ph-row[data-th]')]; if (!rows.length) return;
+    let hid = 0;
+    rows.forEach(r => { if (HOME.includes(r.dataset.th)) { r.classList.add('eqx-home-row'); hid++; } });
+    if (!hid || !bar || bar.querySelector('[data-skip]')) return;
+    let tot = 0; try { tot = G().unread() || 0; } catch (e) {}
+    const n = Math.max(0, tot - homeUnread()), sp = bar.querySelector(':scope > span'), ra = bar.querySelector('[data-readall]');
+    if (sp) sp.textContent = n ? `${n} unread` : rows.length > hid ? 'All caught up' : '';
+    if (ra) ra.disabled = !n;
+    if (rows.length === hid) {
+      bar.hidden = true;
+      if (!body.querySelector(':scope > .eqx-home-none')) rows[rows.length - 1].insertAdjacentHTML('afterend', '<p class="g-note eqx-home-none">No messages.</p>');
+    }
+  }
+  const avUrl = (w, id) => { const A = window.FEMC_AVATARS || {}; return (A[w] || []).includes(id) ? `${base()}assets/femc/game/art/avatars/${w}/${id}.webp?v=${window.FEMC_AVATARS_V || 1}` : ''; };
+  const polUrl = id => ((window.FEMC_POLAROIDS || []).includes(id) ? `${base()}assets/femc/game/art/polaroids/${id}.webp?v=${window.FEMC_POLAROIDS_V || 1}` : '');
+  const SIG = '<svg class="eqx-home-bars" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13h2.5v-3H1zM6 13h2.5V7.5H6zM11 13h2.5V5H11zM16 13h2.5V1.5H16z" fill="currentColor" opacity=".28"/><path d="M1.5 2l6 6M7.5 2l-6 6" stroke="currentColor" stroke-width="1.6"/></svg>';
+  function homeHtml(ov, dh) {
+    const s = S(), { body } = parts(ov);
+    const cards = HOME.map(id => {
+      const I = HOME_INFO[id] || {}, th = (s.phone.threads[id] || []), row = body.querySelector(`:scope > .g-ph-row[data-th="${CSS.escape(id)}"]`);
+      const u = s.phone.unread[id] || 0, due = homePending(id), name = threadName(id);
+      const last = row ? (row.querySelector(':scope > span > small')?.textContent || '') : '';
+      const av = avUrl(I.w, I.mom), wall = I.wall ? urlOf(I.wall) : '';
+      const pols = (I.pol || []).map(polUrl).filter(Boolean);
+      const tag = u ? `<em>${u}</em>` : due ? '<em class="due">Reply</em>' : '';
+      return `<button type="button" class="eqx-home-card${u || due ? ' unread' : ''}${th.length ? '' : ' empty'}" data-home="${esc(id)}" data-w="${esc(I.w || '')}"${th.length ? '' : ' aria-disabled="true"'} aria-label="${esc(`${name}${u ? `, ${u} new` : due ? ', reply waiting' : ''}`)}">` +
+        (wall ? `<img class="wall" src="${esc(wall)}" alt="" loading="lazy">` : '') + '<span class="shade" aria-hidden="true"></span>' +
+        `<span class="row"><i class="av">${av ? `<img src="${esc(av)}" alt="" onerror="this.remove()">` : ''}<b>${esc((name.split(' · ')[0] || '?')[0])}</b></i>` +
+        `<span class="tx"><b>${esc(name)}</b><small>${esc(th.length ? last : 'Nothing sent yet.')}</small></span>${tag}</span>` +
+        (pols.length ? `<span class="pols" aria-hidden="true">${pols.map(u2 => `<img src="${esc(u2)}" alt="" loading="lazy">`).join('')}</span>` : '') +
+        `<span class="city" aria-hidden="true">${esc(I.city || '')}</span></button>`;
+    }).join('');
+    return `<div class="eqx-home"><p class="eqx-home-sig">${SIG}<span>No service</span><span class="t">${dh ? '—:—' : ''}</span></p>` +
+      `<p class="eqx-home-lede">The numbers from home.</p>${cards}</div>`;
+  }
+  // the cracked glass over the whole screen (in .g-panel, so the Dark Hour's invert never touches it); a drawn crack if the art fails
+  const CRACK_SVG = '<svg class="eqx-home-crack drawn" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(246,239,233,.42)" stroke-width=".35" stroke-linecap="round">' +
+    '<path d="M78 22l-9 9-7 4-12 12-5 11-14 9-9 15-14 6"/><path d="M78 22l4 13 1 15 6 12 3 19"/><path d="M78 22l-15-6-14-9-12-7"/><path d="M78 22l13-5 9-9"/>' +
+    '<path d="M69 31l-6 14 2 13-7 12 1 16"/><path d="M62 35l-13-1-10 5"/><path d="M83 50l-10 9-4 12"/><path d="M50 47l-14-3-10 4-12-2"/>' +
+    '<path d="M45 58l3 15-4 14 3 17-5 22 2 34" stroke-width=".25"/><path d="M73 21l3 3m3-5l-2 4m4 1l-3-1" stroke-width=".5"/></g>' +
+    '<circle cx="78" cy="22" r="2.2" fill="none" stroke="rgba(246,239,233,.5)" stroke-width=".4"/></svg>';
+  function crackOn(ov, on) {
+    const pan = ov.querySelector('.g-panel'); if (!pan) return;
+    const old = pan.querySelector(':scope > .eqx-home-glass');
+    if (!on) { old?.remove(); return; }
+    if (old) return;
+    const g = document.createElement('div');
+    g.className = 'eqx-home-glass'; g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = `<i class="eqx-home-static"></i><img class="eqx-home-crack" alt="" src="${esc(`${base()}${ART}eq-phone-home-crack.webp?v=${CRACK_V}`)}">`;
+    g.querySelector('img').addEventListener('error', e => { e.target.outerHTML = CRACK_SVG; }, { once: true });
+    pan.appendChild(g);
+  }
+  function wireHome(ov) {
+    ov.querySelectorAll('.eqx-home-card[data-home]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.home, row = parts(ov).body.querySelector(`:scope > .g-ph-row[data-th="${CSS.escape(id)}"]`);
+      if (!row) { G().sfx('femc-back'); return; }
+      G().sfx('femc-click');
+      closeApp(ov, false);
+      row.click(); // the engine's own thread view
+      paintDock(ov);
+    }));
+  }
+  // back to Home from a home thread (after the engine has drawn Messages under it)
+  function backHome(ov) {
+    const st = ov.__eqx || {}, id = st.wantHome;
+    if (!id || !engNav(ov)) return;
+    st.wantHome = null;
+    if (st.app || engNav(ov).querySelector('[data-tab].on')?.dataset.tab !== 'msgs') return;
+    openApp(ov, 'home'); paintDock(ov);
+    setTimeout(() => ov.querySelector(`.eqx-home-card[data-home="${CSS.escape(id || '')}"]`)?.focus({ preventScroll: true }), 60);
+  }
 
   /* ── The dock (Dec 1 2026; demo 155 "Fewer apps", Kat's pick "open tab only") ──
      Four tabs along the bottom of the screen, icons only; the open one grows into a pill with its word. Messages, People and
@@ -258,14 +377,16 @@
      file's app. People = the engine's Contacts with a "Free today" strip and the album on top ("This week ›" is the engine's
      Who's free, its Go now unchanged; the album is the Photos app, ‹ back to People). Calls = calls and voicemail in one log.
      Red counts: unread texts on Messages, voicemail not heard on Calls. Not in an epilogue world's phone ([data-world]). */
-  const DOCK = [['msgs', 'Messages', 'messages'], ['people', 'People', 'contacts'], ['calls', 'Calls', 'calls'], ['jobs', 'Jobs', 'jobs']];
+  const DOCK = [['msgs', 'Messages', 'messages'], ['people', 'People', 'contacts'], ['calls', 'Calls', 'calls'], ['jobs', 'Jobs', 'jobs'], ['home', 'Home', 'home']];
   const DOCK_SVG = {
     messages: '<path d="M3 4.5h18v11.5H10l-5 4.5V16H3z"/>',
     contacts: '<path d="M4 3h16v18H4z"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7.5 17.5c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3"/>',
     calls: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
-    jobs: '<path d="M3 8.5h18v12H3zM9 8.5V5.5h6v3M3 13h18"/>'
+    jobs: '<path d="M3 8.5h18v12H3zM9 8.5V5.5h6v3M3 13h18"/>',
+    home: '<path d="M2.5 11L12 3.5l9.5 7.5"/><path d="M5 9.5V20.5h14V9.5"/><path d="M10 20.5v-5.5h4v5.5"/>'
   };
   const dockIcon = k => {
+    if (k === 'home') return homeIcon();
     let h = ''; try { h = window.FemcEqxIcons ? window.FemcEqxIcons.html(k, 'eqx-dock-ic') : ''; } catch (e) {}
     return h || `<i class="eqx-dock-ic eqx-dock-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${DOCK_SVG[k]}</svg></i>`;
   };
@@ -283,6 +404,7 @@
   // Which dock tab is lit: an app of ours, else the engine's open tab (Who's free counts as People), a card (People) or a thread.
   function dockKey(ov) {
     const st = ov.__eqx || {}, { title } = parts(ov);
+    if (st.app === 'home' || (!st.app && homeOpen(ov))) return 'home';
     if (st.app === 'calls' || st.app === 'voice') return 'calls';
     if (st.app === 'photos') return 'people';
     const on = engNav(ov)?.querySelector('[data-tab].on');
@@ -293,12 +415,20 @@
     const nav = ov.querySelector('.g-phone > .eqx-dock'); if (!nav) return;
     const k = dockKey(ov);
     let msgs = 0; try { msgs = G().unread() || 0; } catch (e) {}
-    const n = { msgs, calls: unheard() };
+    const hu = homeUnread();
+    const n = { msgs: Math.max(0, msgs - hu), calls: unheard(), home: hu || homeDue() ? '' : 0 };
     nav.querySelectorAll('[data-dock]').forEach(b => {
-      const me = b.dataset.dock === k, c = n[b.dataset.dock] || 0, em = b.querySelector('em');
+      const me = b.dataset.dock === k, em = b.querySelector('em');
       b.classList.toggle('on', me);
       if (me) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       const name = DOCK.find(x => x[0] === b.dataset.dock)[1];
+      if (b.dataset.dock === 'home') { // a dot, not a count
+        const on = n.home === '';
+        b.setAttribute('aria-label', on ? `${name}, something new` : name);
+        if (on && !em) b.insertAdjacentHTML('beforeend', '<em class="eqx-dot" aria-hidden="true"></em>'); else if (!on && em) em.remove();
+        return;
+      }
+      const c = n[b.dataset.dock] || 0;
       b.setAttribute('aria-label', c ? `${name}, ${c} new` : name);
       if (c) { if (em) em.textContent = c; else b.insertAdjacentHTML('beforeend', `<em aria-hidden="true">${c}</em>`); } else if (em) em.remove();
     });
@@ -312,6 +442,16 @@
   function dockGo(ov, k) {
     const st = ov.__eqx || (ov.__eqx = {}), { body } = parts(ov);
     const refocus = () => setTimeout(() => ov.querySelector(`.eqx-dock [data-dock="${k}"]`)?.focus({ preventScroll: true }), 40);
+    if (k === 'home') {
+      if (st.app === 'home') { body.scrollTop = 0; return; }
+      G().sfx('femc-click');
+      if (st.app) closeApp(ov, false);
+      const nav = toList(ov); if (!nav) return;
+      const on = nav.querySelector('[data-tab].on');
+      if (!on || on.dataset.tab !== 'msgs') nav.querySelector('[data-tab="msgs"]')?.click(); // the engine draws Messages under Home
+      if (!engNav(ov)) return;
+      openApp(ov, 'home'); paintDock(ov); return refocus();
+    }
     if (k === 'calls') {
       if (st.app === 'calls' && st.open == null) { body.scrollTop = 0; return; }
       G().sfx('femc-click');
@@ -385,6 +525,7 @@
     const card = body.querySelector(':scope > .g-ph-card:not(.g-epi-card-ct)');
     const cid = card && card.querySelector('[data-msg]')?.dataset.msg;
     if (card && cid && !card.querySelector('.eqx-ct-rel')) { const t = relOf(cid); if (t) card.querySelector('header h3')?.insertAdjacentHTML('afterend', `<p class="eqx-ct-rel">${esc(t)}</p>`); }
+    if (eng === 'msgs') hideHome(ov);
     cpDress(ov);
     const wx = body.querySelector(':scope > .g-ph-wx:not(.eqx-wx-min)');
     if (wx) {
@@ -423,7 +564,7 @@
     const { body, title, back } = parts(ov);
     body?.querySelector(':scope > .eqx-pa')?.remove();
     body?.querySelectorAll('.eqx-tab.on').forEach(b => { b.classList.remove('on'); b.removeAttribute('aria-current'); });
-    ov.classList.remove('eqx-app-on');
+    ov.classList.remove('eqx-app-on', 'eqx-home-on'); crackOn(ov, false);
     if (restore) {
       if (st.engOn && st.engOn.isConnected) { st.engOn.classList.add('on'); st.engOn.setAttribute('aria-current', 'page'); }
       if (st.engTitle != null) title.textContent = st.engTitle;
@@ -438,6 +579,12 @@
     const { back, title } = parts(ov);
     sync();
     const dh = dark(), clock = dh ? '<p class="eqx-pa-clock" aria-label="The clock isn’t counting">—:—</p>' : '';
+    ov.classList.toggle('eqx-home-on', st.app === 'home'); crackOn(ov, st.app === 'home');
+    if (st.app === 'home') {
+      back.hidden = true; title.textContent = 'Home';
+      box.innerHTML = homeHtml(ov, dh); wireHome(ov);
+      return;
+    }
     if (st.app === 'photos') {
       const list = state().photos;
       if (st.open != null && list[st.open]) { back.hidden = false; title.textContent = 'Photo'; box.innerHTML = photoHtml(list[st.open], dh); return; }
@@ -566,8 +713,8 @@
     if (!ov.dataset.world) buildDock(ov); // an epilogue world's phone keeps its own two tabs
     const look = () => {
       const st = ov.__eqx;
-      if (st && st.app && !body.querySelector(':scope > .eqx-pa')) { st.app = null; st.open = null; ov.classList.remove('eqx-app-on'); clearInterval(st.typing); }
-      if (docked(ov)) { dress(ov); paintDock(ov); }
+      if (st && st.app && !body.querySelector(':scope > .eqx-pa')) { st.app = null; st.open = null; ov.classList.remove('eqx-app-on', 'eqx-home-on'); crackOn(ov, false); clearInterval(st.typing); }
+      if (docked(ov)) { if (st && st.wantHome) backHome(ov); dress(ov); paintDock(ov); }
     };
     look();
     new MutationObserver(look).observe(body, { childList: true });
@@ -575,6 +722,18 @@
     // a photo / voicemail.
     ov.addEventListener('click', e => {
       const st = ov.__eqx || (ov.__eqx = {});
+      // Home: a real ‹ out of a home thread comes back to Home (the engine draws Messages first); Read all keeps home unread
+      if (docked(ov) && e.isTrusted && !st.app && e.target.closest('.g-ph-back') && homeOpen(ov)) {
+        const t = parts(ov).title.textContent, id = HOME.find(x => threadName(x) === t);
+        // right after the engine's own ‹ handler, in the same click (no frame of Messages); look() backs it up
+        st.wantHome = id || HOME[0];
+        e.target.closest('.g-ph-back').addEventListener('click', () => backHome(ov), { once: true });
+        return;
+      }
+      if (docked(ov) && HOME.length && e.target.closest('[data-readall]')) {
+        const s = S(), keep = s ? Object.fromEntries(HOME.filter(id => s.phone.unread[id]).map(id => [id, s.phone.unread[id]])) : {};
+        if (Object.keys(keep).length) setTimeout(() => { const t = S(); if (!t) return; Object.assign(t.phone.unread, keep); save(); hideHome(ov); paintDock(ov); }, 0);
+      }
       if (docked(ov) && e.target.closest('.g-ph-back')) {
         // the album's ‹ goes back to People; This week's ‹ (the engine hides it there) too
         if (st.app === 'photos' && st.open == null) {

@@ -212,6 +212,61 @@ html:not(.eqx-still):not(.eqx-calm) .eqx-static { animation: eqx-static .36s ste
 .g-phone-ov.eqx-ph-dh .eqx-static { filter: invert(1) hue-rotate(180deg); mix-blend-mode: normal; }
 
 
+/* ── Home (Dec 29 2026; phone.js "Home app"): the three numbers from home, out of Messages, on a dim cracked screen ── */
+.g-phone-ov .g-ph-body > .g-ph-row.eqx-home-row { display: none !important; } /* kept for the engine's own click */
+.eqx-dock-pic { position: relative; display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; }
+.eqx-dock-pic > img { position: absolute; inset: -2px; width: 30px; height: 30px; object-fit: contain; opacity: 0; transition: opacity .2s; }
+.eqx-dock-pic > img.ok { opacity: 1; }
+.eqx-dock-pic:has(> img.ok) > .eqx-dock-ic { visibility: hidden; }
+.eqx-dock-b em.eqx-dot { min-width: 0; width: 9px; height: 9px; padding: 0; top: 2px; left: 28px; }
+/* the screen: near-black and oxblood, worn */
+.g-phone-ov.eqx-home-on .g-ph-body { background: radial-gradient(120% 70% at 70% 0%, #2a0b0f 0%, #140507 55%, #0b0304 100%); color: #e6d9cf; }
+.g-phone-ov.eqx-home-on .g-ph-top { background: #1a0709; color: #cbbab0; }
+.eqx-home { display: flex; flex-direction: column; gap: 10px; }
+.eqx-home-sig { display: flex; align-items: center; gap: 7px; margin: 0; padding: 2px 2px 6px; border-bottom: 1px dashed rgba(230, 217, 207, .18); color: #a8928a;
+  font: 700 11px/1 -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+.eqx-home-sig .t { margin-left: auto; color: #d7102c; letter-spacing: .08em; }
+.eqx-home-bars { width: 20px; height: 14px; color: #c9b7ad; }
+.eqx-home-lede { margin: 0 2px; color: #8f7a73; font: italic 500 13px/1.3 -apple-system, "Helvetica Neue", sans-serif; }
+.eqx-home-card { position: relative; display: block; width: 100%; min-height: 118px; overflow: hidden; padding: 0; border: 1px solid rgba(230, 217, 207, .14);
+  border-radius: 12px; background: #120506; color: #f0e6dd; text-align: left; box-shadow: 0 6px 14px rgba(0, 0, 0, .45); cursor: pointer; }
+/* the borrowed epilogue picture, pulled toward oxblood / bone / near-black */
+.eqx-home-card img.wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
+  filter: grayscale(.7) sepia(.55) hue-rotate(-22deg) saturate(1.15) brightness(.5) contrast(1.08); }
+.eqx-home-card .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 5, 7, .15) 0%, rgba(20, 5, 7, .35) 45%, rgba(11, 3, 4, .92) 100%),
+  linear-gradient(90deg, rgba(58, 7, 16, .35), transparent 60%); }
+.eqx-home-card .row { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.eqx-home-card .av { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #3a0710;
+  box-shadow: 0 0 0 2px rgba(240, 230, 221, .75), 0 2px 6px rgba(0, 0, 0, .6); }
+.eqx-home-card .av b { color: #f0e6dd; font: italic 900 20px/1 var(--cond, sans-serif); }
+.eqx-home-card .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.45) sepia(.25) brightness(.92); }
+.eqx-home-card .tx b { display: block; font-size: 15.5px; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.eqx-home-card .tx small { display: block; overflow: hidden; color: #c4aea5; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.eqx-home-card .row > em { padding: 3px 8px; border-radius: 99px; background: #d7102c; color: #fff; font: 700 11px/1.2 -apple-system, sans-serif; font-style: normal; }
+.eqx-home-card .row > em.due { background: none; border: 1.5px solid #d7102c; color: #ffb3b6; }
+.eqx-home-card .city { position: absolute; top: 8px; left: 10px; color: rgba(240, 230, 221, .78); font: italic 900 12px/1 var(--cond, "Arial Narrow", sans-serif);
+  letter-spacing: .18em; text-transform: uppercase; text-shadow: 0 1px 3px #000; }
+/* photos from home: three small polaroids, tilted, in the corner */
+.eqx-home-card .pols { position: absolute; top: 8px; right: 10px; display: flex; }
+.eqx-home-card .pols img { width: 30px; height: 36px; margin-left: -8px; object-fit: cover; object-position: 50% 30%; border: 2px solid #e9ddd1; border-bottom-width: 5px;
+  border-radius: 1px; background: #e9ddd1; box-shadow: 0 2px 4px rgba(0, 0, 0, .55); filter: grayscale(.6) sepia(.4) brightness(.8); opacity: .82; transform: rotate(-6deg); }
+.eqx-home-card .pols img:nth-child(2) { transform: rotate(4deg) translateY(2px); } .eqx-home-card .pols img:nth-child(3) { transform: rotate(-2deg); }
+.eqx-home-card.unread { border-color: rgba(215, 16, 44, .7); }
+.eqx-home-card.empty { cursor: default; opacity: .55; }
+.eqx-home-card:not(.empty):is(:hover, :focus-visible) { outline: 2px solid #d7102c; outline-offset: 1px; }
+.eqx-home-card:not(.empty):is(:hover, :focus-visible) img.wall { filter: grayscale(.6) sepia(.5) hue-rotate(-22deg) saturate(1.2) brightness(.62) contrast(1.08); }
+/* the glass: static and the crack over the whole screen, never in the way of a tap */
+.eqx-home-glass { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden; }
+.eqx-home-glass .eqx-home-crack { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
+.eqx-home-glass .eqx-home-static { position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px), radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .45) 100%); }
+html:not(.eqx-still):not(.eqx-calm) .eqx-home-glass .eqx-home-static { animation: eqx-home-flick 6.5s steps(1) infinite; }
+@keyframes eqx-home-flick { 0%, 88%, 93%, 100% { opacity: .5; } 90% { opacity: .2; } 91% { opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { .eqx-home-glass .eqx-home-static { animation: none !important; } }
+/* the Dark Hour: the phone is inverted, so its pictures are pulled back with the invert last (see "The Dark Hour" above) */
+.g-phone-ov.eqx-ph-dh .eqx-home-card img.wall { filter: grayscale(1) sepia(.3) brightness(.4) invert(1) hue-rotate(180deg); }
+.g-phone-ov.eqx-ph-dh .eqx-home-card .pols img { filter: grayscale(1) brightness(.55) invert(1) hue-rotate(180deg); }
+
 /* Text photos in Equinox: these rules lived only in Solstice's epilogue.css, which Equinox doesn't load, so a texted photo
    drew at full size over the screen (Kat, Dec 5 2026). Same layout, Equinox colours. */
 /* Text photos (Nov 11 2026; textphotos.js, FEMC-TEXT-PHOTOS.md): Kat's real photos in a text, on the phone (.g-ph-msg.g-ph-tp)
