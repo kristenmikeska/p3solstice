@@ -763,6 +763,8 @@ window.FEMC_GAME_PROLOGUE = {
     { place: 'Iwatodai Dorm', time: 'Morning', bg: 'solar-dormroom-day', music: 'school', date: '4/7' },
     { n: "She woke at ten with Jungwon's coat over her like a blanket and the lamp still on and somebody else's sock on the floor by the door, which hadn't been there when she fell asleep and which nobody, later, would claim." },
     { n: "The light through the curtains was April light, thin and gold and ordinary. Downstairs, through the floor, there was noise. A lot of it. Somebody arguing about the rice cooker in two languages. Somebody else laughing. The front door opening and closing and opening again. A dog barking, and being told, by at least three different people, to stop." },
+    // Dec 29 2026 (Kat): the flip phone's first appearance (the Home app's three threads start 4/9).
+    { n: "There was a phone in her hand. She had gone to sleep with nothing in it. A flip phone, old, dark red, a little bell on a red ribbon, warm as if she'd been holding it for hours. Three numbers were already saved in it, the three she knew by heart, and under each one, in small gray letters, *No service*." },
     { n: "Her room. Her bed. Her name, all three of them, sitting in her head where they belonged, like keys on a hook by a door." },
     { n: "She lay there for a minute and listened to the house being too full, and found she was smiling at the ceiling, and let herself." },
     { n: "Then she thought about a word, pressed into paper, warm under her fingers, written over and over in a hand she didn't know. She sat up. She turned the lamp off." },
