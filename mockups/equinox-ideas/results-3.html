@@ -162,7 +162,7 @@ canvas.ash { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%
 .ftr .ring.go { animation: f-ring .6s ease-out; }
 @keyframes f-ring { 0% { transform: scale(.25); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
 /* the fighter's own moon: their EXP */
-.ftr .halo { position: absolute; left: calc(var(--hs) / -2 + var(--hx, 0cqw)); top: calc(var(--fh) * var(--ht) * -.97 - var(--hs) * .32); width: var(--hs); height: var(--hs); overflow: visible; opacity: 0; transform: scale(.4); transition: opacity .5s, transform .6s var(--spring);
+.ftr .halo { position: absolute; left: calc(var(--hs) / -2 + var(--hx, 0cqw)); top: calc(var(--fh) * var(--ht) * -1 - var(--hs) * .36); width: var(--hs); height: var(--hs); overflow: visible; opacity: 0; transform: scale(.4); transition: opacity .5s, transform .6s var(--spring);
   filter: drop-shadow(0 0 calc(1.6 * var(--u)) rgba(215, 16, 44, calc(var(--ra, .55) * .9))); }
 .ftr.lit .halo { opacity: 1; transform: none; }
 .halo .dk { fill: #150508; stroke: var(--clot); stroke-width: 1; }
@@ -219,12 +219,13 @@ canvas.ash { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%
 @keyframes sw-go { 0% { opacity: 1; background-position: 120% 0; } 85% { opacity: 1; } 100% { opacity: 0; background-position: -20% 0; } }
 /* Rare: the party's shadows on the moon's face */
 .spl { position: absolute; z-index: 1; left: calc(var(--mx) - var(--md) / 2); top: calc(var(--my) - var(--md) / 2); width: var(--md); height: var(--md); border-radius: 50%; overflow: hidden; pointer-events: none; }
-.spl img { position: absolute; bottom: 9%; height: 38%; width: auto; filter: brightness(0); opacity: 0; transform: translate(-50%, 40%) scaleX(var(--flip)); transition: transform 1.6s cubic-bezier(.3, 0, .2, 1), opacity 1s; }
+.spl { --sh: 32%; --sb: 9%; }
+.spl img { position: absolute; width: auto; filter: brightness(0); opacity: 0; transform: translate(-50%, 40%) scaleX(var(--flip)); transition: transform 1.6s cubic-bezier(.3, 0, .2, 1), opacity 1s; }
 .spl.up img { opacity: .82; transform: translate(-50%, 0) scaleX(var(--flip)); transition-delay: calc(var(--n) * .12s); }
 .spl.gone img { opacity: 0; transition: opacity 1.8s; transition-delay: 0s; }
 .spl p { position: absolute; left: 0; right: 0; bottom: 6%; margin: 0; text-align: center; font: 400 calc(1.9 * var(--u))/1 "Special Elite", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--bone); opacity: 0; transition: opacity .8s .9s; }
 .spl.up p { opacity: 1; } .spl.gone p { opacity: 0; transition-delay: 0s; }
-.st.any .spl img { height: 52%; bottom: 7%; }
+.st.any .spl { --sh: 44%; --sb: 7%; }
 .hd, .tot { transition: opacity .6s; } .st.witness .hd, .st.witness .tot { opacity: 0; }
 
 /* ════ Any fight: a bone moon with a red glow, no eclipse, lighter and quicker ════ */
@@ -342,7 +343,20 @@ canvas.ash { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%
 
   /* ── Fighters: gothic.js DRAWN (Solar drawn facing left; Haechan, Jungwon, Minji facing right, so mirrored: the party faces
      the Shadows on the left). HQ = the remade 8-11 frame sheets (FLOW); Minji has the six-frame sheets. ── */
-  const HT = { solar: 1, haechan: 1.06, jungwon: 1.08, minji: 1 };
+  // Sized by each fighter's measured head-to-sole height in idle-0 (alpha, weapons left out: Solar's glaive tip rises above her
+  // head, so the canvas 'fig' made her small), all the same height on the ground line and Solar a touch taller (Kat: Solar
+  // outshines everyone). Every sheet of a fighter shares one canvas and scale, so the idle, pose and victory frames stay in step.
+  // Eye line to sole in idle-0 x 1.16 (hair volume differs: Minji's long straight hair and Solar's ponytail read taller than
+  // the head), so the faces line up: solar 830, haechan 795, jungwon 823, minji 856 px eye-to-sole.
+  const BODY = { solar: 963, haechan: 922, jungwon: 955, minji: 993 };
+  const HT = { solar: 1.03, haechan: 1, jungwon: 1, minji: 1 };
+  // Measured head-to-sole height of each frame relative to that fighter's idle-0. The boys' victory/command frames stand up
+  // out of a crouch and grow up to 8%, so frames taller than idle are scaled back to idle height; Solar's shorter pose frames
+  // are lifted to hers. Result: Solar is never shorter than anyone in idle, level-up or victory.
+  const FH = { solar: { 'moves-8': 1.023, 'commands-5': .977 }, haechan: { 'idle-6': 1.013, 'moves-2': 1.018, 'moves-8': 1.029, 'moves-4': 1.069, 'commands-5': 1.076 },
+    jungwon: { 'moves-2': 1.015, 'moves-8': 1.02, 'moves-4': 1.046, 'commands-5': 1.024 } };
+  const frameScale = (id, key) => { const h = (FH[id] || {})[key]; if (!h) return 1; return id === 'solar' ? Math.max(1, 1 / h) : Math.min(1, 1 / h); };
+  const HEADX = { solar: 563, haechan: 659, jungwon: 1061, minji: 562 }; // idle-0 head centre, px across the canvas (their moon sits behind it)
   const DRAWN_RIGHT = { haechan: 1, jungwon: 1, minji: 1 };
   const HQ = { solar: 1, haechan: 1, jungwon: 1 };
   const LVP = { solar: 'commands-5', haechan: 'commands-9', jungwon: 'commands-9', minji: 'commands-5' }; // the level-up pose
@@ -446,8 +460,8 @@ canvas.ash { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%
   const phase = p => { const rx = Math.abs(1 - 2 * p) * 50; return `M0,-50A50,50 0 0 1 0,50A${rx.toFixed(2)},50 0 0 ${p < .5 ? 0 : 1} 0,-50Z`; };
   function dims(id) { return ((window.EQX_REVAMP || {}).fighters || {})[id] || { canvas: [1000, 1100], baseline: 1073, cx: 500, fig: 982 }; }
   function figHtml(f) {
-    const d = dims(f.id), k = HT[f.id] / d.fig, flip = DRAWN_RIGHT[f.id] ? -1 : 1;
-    return `<div class="fr" style="--flip:${flip};width:calc(var(--fh) * ${(d.canvas[0] * k).toFixed(4)});height:calc(var(--fh) * ${(d.canvas[1] * k).toFixed(4)});left:calc(var(--fh) * ${(-d.cx * k).toFixed(4)});bottom:calc(var(--fh) * ${(-(d.canvas[1] - d.baseline) * k).toFixed(4)});transform-origin:${(d.cx / d.canvas[0] * 100).toFixed(2)}% 100%">${keysOf(f.id).map(key => `<img alt="" data-k="${key}"${key === landK(f.id) ? ' class="on"' : ''} src="${RV}fighters/${f.id}/${key}.webp">`).join('')}</div>`;
+    const d = dims(f.id), k = HT[f.id] / (BODY[f.id] || d.fig), flip = DRAWN_RIGHT[f.id] ? -1 : 1;
+    return `<div class="fr" style="--flip:${flip};width:calc(var(--fh) * ${(d.canvas[0] * k).toFixed(4)});height:calc(var(--fh) * ${(d.canvas[1] * k).toFixed(4)});left:calc(var(--fh) * ${(-d.cx * k).toFixed(4)});bottom:calc(var(--fh) * ${(-(d.canvas[1] - d.baseline) * k).toFixed(4)});transform-origin:${(d.cx / d.canvas[0] * 100).toFixed(2)}% 100%">${keysOf(f.id).map(key => `<img alt="" data-k="${key}"${key === landK(f.id) ? ' class="on"' : ''}${frameScale(f.id, key) !== 1 ? ` style="transform:scale(${frameScale(f.id, key).toFixed(3)});transform-origin:${(d.cx / d.canvas[0] * 100).toFixed(2)}% ${(d.baseline / d.canvas[1] * 100).toFixed(2)}%"` : ''} src="${RV}fighters/${f.id}/${key}.webp">`).join('')}</div>`;
   }
 
   function build() {
@@ -457,13 +471,14 @@ canvas.ash { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%
       <div class="bar"><i style="width:${f.from * 100}%"></i></div><div class="l3"><span>+${fmt(D.exp)} EXP</span>${tired(f)}</div><div class="gn" data-in>${gains(f)}</div></div>`;
     const ftr = (f, i) => {
       const lx = Math.max(-1, Math.min(1, (50 - X[i]) / 33)).toFixed(2);
-      return `<div class="ftr${i > 1 ? ' r1' : ''}" style="--x:${X[i]}cqw;--lx:${lx};--ht:${HT[f.id]};--bd:${(-i * .8).toFixed(1)}s">
+      const d = dims(f.id), hx = ((HEADX[f.id] || d.cx) - d.cx) / (BODY[f.id] || d.fig) * HT[f.id] * (DRAWN_RIGHT[f.id] ? -1 : 1);
+      return `<div class="ftr${i > 1 ? ' r1' : ''}" style="--x:${X[i]}cqw;--hx:calc(var(--fh) * ${hx.toFixed(3)});--lx:${lx};--ht:${HT[f.id]};--bd:${(-i * .8).toFixed(1)}s">
         <i class="beam"></i>
         <svg class="halo" viewBox="-56 -56 112 112" aria-hidden="true"><defs><clipPath id="h-cp${i}"><path d="${phase(f.from)}"/></clipPath></defs><circle class="dk" r="50"/><image href="${MN}" x="-50" y="-50" width="100" height="100" clip-path="url(#h-cp${i})"/><circle class="rg" r="54"/><circle class="bst" r="50"/></svg>
         <i class="pool"></i><i class="ring"></i>
         <div class="fig">${figHtml(f)}</div></div>`;
     };
-    const spl = P.map((f, i) => { const flip = DRAWN_RIGHT[f.id] ? -1 : 1; return `<img alt="" style="left:${[30, 44, 57, 71][i]}%;--flip:${flip};--n:${i}" src="${RV}fighters/${f.id}/moves-4.webp">`; }).join('');
+    const spl = P.map((f, i) => { const flip = DRAWN_RIGHT[f.id] ? -1 : 1, d = dims(f.id), hk = d.canvas[1] / (BODY[f.id] || d.fig) * HT[f.id], bk = (d.canvas[1] - d.baseline) / d.canvas[1]; return `<img alt="" style="left:${[30, 44, 57, 71][i]}%;--flip:${flip};--n:${i};height:calc(var(--sh) * ${hk.toFixed(3)});bottom:calc(var(--sb) - var(--sh) * ${(hk * bk).toFixed(3)})" src="${RV}fighters/${f.id}/moves-4.webp">`; }).join('');
     return `<i class="sky2"></i><i class="sky"></i>
       <div class="moon"><i class="glow"></i><img class="cor" alt="" src="${RV}ui/burst.webp"><div class="m"><img alt="" src="${MN}"></div><div class="mb"><img alt="" src="${MN}"></div><i class="tint"></i><i class="sh"></i><i class="lim"></i><i class="ecl"></i><i class="dia"></i></div>
       ${rare ? `<div class="spl">${spl}<p>The moon looked back</p></div>` : ''}
