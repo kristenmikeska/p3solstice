@@ -89,7 +89,7 @@
   const DRAWN_RIGHT = { haechan: 1, jungwon: 1, minji: 1, jihoon: 1, hanni: 1, hyein: 1, yunjin: 1, yukari: 1, aigis: 1 };  // jihoon, hanni, hyein, yunjin:
   //   their remade frames (Dec 30)
   const ART_LEFT = { 'yunjin-awakened': 1 };  // an alias drawn facing left though its fighter's own frames face right (gothic.js DRAWN_ART)
-  const BADGE_L = { solar: 1, minji: 1, hanni: 1, hyein: 1, yunjin: 1 }; // the LEVEL UP badge goes on the side away from the raised hand
+  const BADGE_L = { solar: 1, minji: 1, jihoon: 1, hanni: 1, hyein: 1, yunjin: 1 }; // the LEVEL UP badge goes on the side away from the raised hand
 
   /* ── Who stands where, and in which frames ── */
   function fighterOf(api, m) {
