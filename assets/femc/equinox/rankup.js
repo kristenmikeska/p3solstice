@@ -146,9 +146,9 @@
   // `art/rankup/<id>-1..n.webp` (transparent squares, one canvas, aligned on the shoulders; cut from Kat's
   // eq-rankup-anim-<name>-1..4.png). Only when the card's face is the link's own (not a rank line spoken by someone else).
   // Frames not all loaded (or a slow load) → the still face stays / the last frame shows at once. html.eqx-still (reduced
-  // motion / Performance) shows only the last frame. To add the next one (Jungwon, Minji, Yunjin, Hyein, Jihoon, Akihiko,
-  // Shinjiro, Hanni): cut its frames to the same names and add `<id>: 4` here.
-  const POSE = { haechan: 4 }, POSE_V = 1, POSE_AT = [0, 1100, 1600, 2200], POSE_LATE = 1200;
+  // motion / Performance) shows only the last frame. Dec 30: Jungwon, Minji, Yunjin, Hyein, Jihoon, Hanni, Akihiko and
+  // Shinjiro added (same cut: frames 1-3 aligned to frame 4 on the shoulders where the match is sure, else as drawn).
+  const POSE = { haechan: 4, jungwon: 4, minji: 4, yunjin: 4, hyein: 4, jihoon: 4, hanni: 4, akihiko: 4, shinjiro: 4 }, POSE_V = 1, POSE_AT = [0, 1100, 1600, 2200], POSE_LATE = 1200;
   function poseArt(box, inner, id) {
     const k = POSE[id]; if (!k) return;
     const t0 = performance.now(), srcs = [];
