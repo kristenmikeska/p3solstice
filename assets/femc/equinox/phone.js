@@ -277,7 +277,7 @@
     'home-h': { w: 'hoax', city: 'Seoul', mom: 'mom', wall: 'assets/femc/bg/epi-h-kim-kitchen.webp',
       pol: ['hoax-four-croissants', 'hoax-sleepover', 'hoax-swings'] }
   };
-  const HOME_ICON_V = 1, CRACK_V = 1;
+  const HOME_ICON_V = 2, CRACK_V = 1;
   const threadName = id => { try { return G().D.texts.threads[id] || id; } catch (e) { return id; } };
   const homeUnread = () => { const s = S(); return s ? HOME.reduce((a, id) => a + (s.phone.unread[id] || 0), 0) : 0; };
   const homePending = id => { const s = S(); try { return !!(s && s.phone.pending[id] && G().textById(s.phone.pending[id])); } catch (e) { return false; } };
