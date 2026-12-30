@@ -64,7 +64,7 @@
   const FACE_DIR = 'assets/femc/portraits/solar-equinox/';
   const FACE = 'serious';
   const TIERS = ['top3', 'top10', 'upper', 'lower', 'bottom'];
-  const TIER_FACE = { top3: ['surprised', 'happy'], top10: ['serious', 'happy'], upper: ['serious', 'happy'], lower: ['sad', 'neutral'], bottom: ['surprised', 'sad'] }; // Dec 29 (Kat): her second face sheet (smirk, tender, scared...) is off-model until SOLAR-R2; approved faces only
+  const TIER_FACE = { top3: ['surprised', 'smirk'], top10: ['serious', 'happy'], upper: ['serious', 'tender'], lower: ['sad', 'neutral'], bottom: ['scared', 'sad'] }; // Dec 29: second face sheet remade (SOLAR-R2)
   const TIER_PACE = { top3: 0.8, top10: 0.9, upper: 1, lower: 1.05, bottom: 1.2 };
   const bottomCut = n => n - Math.max(3, Math.round(n / 6));
   function tierOf(place, n) {
