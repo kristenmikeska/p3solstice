@@ -110,7 +110,7 @@ window.FEMC_GAME_CONFIG = {
     jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', junkyu: 'junkyu-equinox', hyunsuk: 'hyunsuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox',
     /* art batch 16 (Nov 23): Jay, Sunghoon and Niki's Equinox faces */
     jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox',
-    nana: 'nana-hoax', // Dec 29 2026 (Kat): bring nana (his Seoul faces stand in until portraits/nana-equinox is drawn)
+    nana: 'nana-equinox', // Dec 29 2026 (Kat): bring nana (his Equinox faces, portraits/nana-equinox; nana-hoax stood in before)
     /* Equinox art 98-99 (Dec 28): side characters Solstice also speaks with get their own folders (the rest use their plain ids),
        and Kat's Equinox remakes of four one-face Solstice people (98M-P) */
     fisherman: 'fisherman-equinox', hayashi: 'hayashi-equinox', nurse: 'nurse-equinox', ishida: 'ishida-equinox',
@@ -282,7 +282,9 @@ window.FEMC_GAME_CONFIG = {
     elizabeth: ['equinox/art/bodies/elizabeth.webp?v=1', .667, .01, .165, .539], mrsoka: ['equinox/art/bodies/mrsoka.webp?v=1', .667, .023, .173, .537],
     unknown: ['equinox/art/bodies/hanne.webp?v=1', .667, .02, .14, .47],
     // the six group links: their rank-up group picture (art 86), centred, sized by one member's head
-    'ken-koromaru': ['equinox/art/bond/group/eq-group-ken-koromaru.webp?v=1', 1.5, .051, .404, .5], 'fuuka-chenle': ['equinox/art/bond/group/eq-group-fuuka-chenle.webp?v=1', 1.5, .08, .468, .5],
+    // Dec 29 2026 (Kat): bring nana. From 8/28 (window.EqxNanaHere, links/ken-koromaru.js) the trio's picture with Nana
+    get 'ken-koromaru'() { return window.EqxNanaHere && window.EqxNanaHere() ? ['equinox/art/bond/group/eq-group-ken-koromaru-nana.webp?v=1', 1.5, .1, .404, .5] : ['equinox/art/bond/group/eq-group-ken-koromaru.webp?v=1', 1.5, .051, .404, .5]; },
+    'fuuka-chenle': ['equinox/art/bond/group/eq-group-fuuka-chenle.webp?v=1', 1.5, .08, .468, .5],
     'rio-saori': ['equinox/art/bond/group/eq-group-rio-saori.webp?v=1', 1.5, .057, .432, .5], 'jaemin-sunoo': ['equinox/art/bond/group/eq-group-jaemin-sunoo.webp?v=1', 1.5, .015, .502, .5],
     trio: ['equinox/art/bond/group/eq-group-trio.webp?v=1', 1.5, .056, .372, .5], hateclub: ['equinox/art/bond/group/eq-group-hateclub.webp?v=1', 1.5, .107, .338, .5]
   },

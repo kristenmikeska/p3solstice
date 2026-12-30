@@ -222,4 +222,7 @@
   // places and the three held rooms take no weather (eqx-station-steps-day and eqx-temple-cemetery-spring already match above).
   add('outdoor', 'eqx-s6-courtyard-', 'eqx-gym-door-day');
   add('none', 'eqx-sky-', 'eqx-s6-stage', 'eqx-s6-still-water', 'eqx-s6-garden-bed', 'eqx-s6-hall-court', 'eqx-s6-summit', 'eqx-s6-held-', 'eqx-s6-rows-spring');
+  // Dec 29 2026 (wiring): bring nana. The door (story-between-5.js eqx-nana-door) and the two Ken & Koromaru CGs
+  // (links/ken-koromaru.js): both dogs held in frame; the frost one keeps Nana (left) and the bench (right).
+  Object.assign(P.cgFocus, { 'eqx-nana-door': '50% 60%', 'eqx-two-leads': '48% 55%', 'eqx-trio-frost': '50% 55%' });
 })();

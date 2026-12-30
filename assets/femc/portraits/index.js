@@ -2553,5 +2553,13 @@ window.FEMC_PORTRAITS = {
   "serious",
   "surprised",
   "worried"
+ ],
+ "nana-equinox": [
+  "flustered",
+  "happy",
+  "neutral",
+  "sad",
+  "serious",
+  "surprised"
  ]
 };

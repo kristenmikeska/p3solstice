@@ -181,7 +181,9 @@
       wrap.querySelector('img').src = im.src;
       requestAnimationFrame(() => dispatchEvent(new Event('resize')));
     };
-    im.src = ART + 'group/eq-group-' + l.id + '.webp?v=1';
+    // Dec 29 2026 (Kat): bring nana. Ken & Koromaru's link shows the picture with Nana from 8/28 (window.EqxNanaHere).
+    const nana = l.id === 'ken-koromaru' && window.EqxNanaHere && window.EqxNanaHere() ? '-nana' : '';
+    im.src = ART + 'group/eq-group-' + l.id + nana + '.webp?v=1';
   }
 
   // A, Kat's crack pictures over the card: the last rank's stage underneath, this rank's fading in over it.
