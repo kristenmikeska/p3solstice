@@ -600,6 +600,8 @@
       { n: "Two days ago, after the beach, Solar had carried one of this house's rice cakes out to him on the step in the rain, and he'd lifted his lip at it without a sound and looked away. Aigis had been keeping count. Solar watched him lie across the gate and didn't promise him anything." } // Dec 12 2026 (review)
     ] },
     { place: 'The Oka Boarding House · Veranda', time: 'Evening', bg: 'eqx-oka-veranda-evening', soft: true },
+    // CG: eqx-childrens-day-tale (104A, Dec 30) the veranda, off where the scene ends
+    { cg: 'eqx-childrens-day-tale' },
     { n: "They sat on the veranda in the dusk with the lanterns lit along the eaves, Ken on a cushion with a plate of oak-leaf mochi in his lap, Solar and Yunjin on the step below, and Mrs. Oka on her knees beside him on the boards, with her gloved hands in her lap, and it was very quiet. The river was thirty steps away and you couldn't hear it. The town was all round them and you couldn't hear it either. Only the lanterns ticking as they warmed, and Ken eating, slowly, carefully, peeling each oak leaf off the way he'd been taught by someone once." },
     { s: 'mrsoka', f: 'neutral', t: "Do you know a story about the sun and the moon, Ken-chan?" },
     { s: 'ken', f: 'neutral', t: "...Which one? There's a lot." },
@@ -639,6 +641,7 @@
         { s: 'mrsoka', f: 'neutral', t: "Oh, the rota. Of course. The rota." }
       ] }
     ] },
+    { cg: null },
     { n: "Mrs. Oka got up, then, to clear the plates. She gathered them on a tray and carried it in through the open screen to the kitchen, and as she went, she began to hum." },
     { n: "Low. With her mouth closed. An old tune, slow, rocking, the kind you'd sing over a cot, three notes up and two down and a long one at the end like someone breathing out." },
     { n: "Solar knew it." },

@@ -2153,12 +2153,18 @@ window.FEMC_PORTRAITS = {
   "tender"
  ],
  "ken-equinox": [
+  "angry",
+  "crying",
   "flustered",
   "happy",
+  "laughing",
   "neutral",
   "sad",
+  "scared",
   "serious",
-  "surprised"
+  "smirk",
+  "surprised",
+  "tender"
  ],
  "koromaru-equinox": [
   "flustered",

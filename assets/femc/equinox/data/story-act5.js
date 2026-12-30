@@ -1045,8 +1045,8 @@
       { n: "Shinjiro cooked. Everything. He'd been in the kitchen since noon with the radio off and nobody allowed in but Ken, who was allowed to chop. The table couldn't hold it. They brought the lounge table through and that couldn't hold it either." },
       { n: "The curry was in the middle. The real one. He didn't say anything when he put it down. He stood at the end of the table with his arms folded watching them eat it and his whole face was a dare." }
     ] },
-    // CG: eqx-three-tables-toast — (96G, Dec 28) the Shinjiro-cooks branch (104B is the Ken-cooks one)
-    { ifFlag: 'dead.shinjiro', then: [], else: [{ cg: 'eqx-three-tables-toast' }] },
+    // CG: eqx-three-tables-toast — (96G, Dec 28) the Shinjiro-cooks branch; eqx-three-tables-toast-ken (104B, Dec 30) the Ken-cooks one
+    { ifFlag: 'dead.shinjiro', then: [{ cg: 'eqx-three-tables-toast-ken' }], else: [{ cg: 'eqx-three-tables-toast' }] },
     { n: "Everyone. Every person left in the house, and the guesthouse, and the girls, and the parents, at three tables pushed end to end down the dining room and out through the lounge door, mismatched chairs, the stools from the kitchen, Koromaru underneath on everyone's feet." },
     ...chairs({}),
     all(ELIGIBLE, [{ n: "At the girls' end of the table there were six cups, not five. Chaewon slid one across in front of Solar without looking up, and went on talking." }]), // Act VI tell

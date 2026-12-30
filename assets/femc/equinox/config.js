@@ -291,7 +291,7 @@ window.FEMC_GAME_CONFIG = {
     unknown: ['equinox/art/bodies/hanne.webp?v=1', .667, .02, .14, .47],
     // the six group links: their rank-up group picture (art 86), centred, sized by one member's head
     // Dec 29 2026 (Kat): bring nana. From 8/28 (window.EqxNanaHere, links/ken-koromaru.js) the trio's picture with Nana
-    get 'ken-koromaru'() { return window.EqxNanaHere && window.EqxNanaHere() ? ['equinox/art/bond/group/eq-group-ken-koromaru-nana.webp?v=1', 1.5, .1, .404, .5] : ['equinox/art/bond/group/eq-group-ken-koromaru.webp?v=1', 1.5, .051, .404, .5]; },
+    get 'ken-koromaru'() { return window.EqxNanaHere && window.EqxNanaHere() ? ['equinox/art/bond/group/eq-group-ken-koromaru-nana.webp?v=1', 1.5, .1, .404, .5] : ['equinox/art/bodies/ken-koromaru.webp?v=1', .667, .012, .165, .368]; }, // Dec 30 2026: Ken & Koromaru's own figure (art 104D) before Nana comes
     'fuuka-chenle': ['equinox/art/bond/group/eq-group-fuuka-chenle.webp?v=1', 1.5, .08, .468, .5],
     'rio-saori': ['equinox/art/bond/group/eq-group-rio-saori.webp?v=1', 1.5, .057, .432, .5], 'jaemin-sunoo': ['equinox/art/bond/group/eq-group-jaemin-sunoo.webp?v=1', 1.5, .015, .502, .5],
     trio: ['equinox/art/bond/group/eq-group-trio.webp?v=1', 1.5, .056, .372, .5], hateclub: ['equinox/art/bond/group/eq-group-hateclub.webp?v=1', 1.5, .107, .338, .5]
