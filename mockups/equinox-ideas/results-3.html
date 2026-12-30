@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Moon Lets Go, Take Two</title>
+<!-- DESIGN MOCKUP ONLY (Dec 29 2026). Demo 179, battle. Kat on demo 178 (results-2.html): "I like E the most atmospherically, the
+     animation of the moon is great ... I like B too with the 'boom' / pop of the characters and the level up. I also like how the
+     characters level up and sort of pose in C too. I think I want the characters to appear on E ... animate the characters and
+     spruce up E some more". So: E, with the party standing under the moon.
+       - E kept: the red moon out of eclipse, EXP as moon phases, the red draining to bone at the end.
+       - The party: each fighter slams down as a black silhouette rimmed in red moonlight (B's boom), then pops into colour with a
+         bone flash. They breathe (their idle frames) while the EXP fills. Each one has a small moon of their own behind the head:
+         it waxes with their EXP, and their rim light grows with it. A full moon is a level-up: a shaft of moonlight, the win frames,
+         and a held pose with Kat's LEVEL UP badge (C's pose). The others stay in their idle.
+       - Spruced up: a richer moon (shading, limb glow, clouds crossing, the diamond-ring flash as the eclipse slides off), ash
+         and blood mist drifting (one canvas), rim light on the fighters, loot in E's typewriter / Didot style, and a last beat where
+         the moon lets go: the red drains, the light turns bone, a bone sweep crosses the party and all four settle into their victory
+         frame.
+       - Two versions: Full moon (the special one, about 9 s) and Any fight (a quicker, lighter one for every win: a bone moon with a
+         red glow, no eclipse, about 6 s). Rare: the party's shadows rise onto the moon's face before it lets go (on Any fight the
+         moon turns red for it first).
+     What the screen shows is what battle.js resultsScreen() shows: the title, +EXP, each party row (name, level, EXP bar, LEVEL UP!,
+     TIRED, stat gains, learned skill), the bench line, yen, drops, Skill Points, perk notes, and Continue / Skills / Menu. Numbers
+     are samples. Art already in the game: the Equinox battle frames (fighters/<id>/idle, moves, commands), the red moon
+     (art/fullmoon/eq-fm-moon), the burst (ui/burst), the level-up badge, the ink heads. Facing: everyone faces the Shadows on the
+     left (gothic.js DRAWN: Solar drawn left, Haechan, Jungwon and Minji drawn right, so those three are mirrored). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+@property --dr { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+.frame { --u: 1cqh; cursor: default; }
+.pickrow { margin: 0 0 12px; }
+.cap { margin: 12px 0 0; max-width: 78ch; font-size: 15px; line-height: 1.45; color: #d9c9c3; min-height: 2.9em; }
+.cap b { color: var(--bone); }
+.loading { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; font: italic 800 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.loading[hidden] { display: none; }
+
+/* ── Shared pieces (from demo 178) ── */
+.st { position: absolute; inset: 0; overflow: hidden; background: #0a0304;
+  --mx: 50cqw; --my: -7cqh; --md: 98cqh; --gy: 75cqh; --fh: 31.5cqh; --hs: 17cqh; --drt: 2.6s; }
+.st.ld { visibility: hidden; }
+.st img { max-width: none; user-select: none; -webkit-user-drag: none; }
+.st [data-in]:not(.in) { visibility: hidden !important; animation: none !important; }
+.st [data-in]:not(.in) * { animation: none !important; }
+.flash { position: absolute; inset: 0; z-index: 30; background: var(--red); opacity: 0; pointer-events: none; }
+.flash.go { animation: x-flash .45s ease-out; }
+.flash.bone { background: var(--bone); }
+.flash.bone.go { animation: x-flash2 .5s ease-out; }
+@keyframes x-flash { 0% { opacity: .75; } 100% { opacity: 0; } }
+@keyframes x-flash2 { 0% { opacity: .35; } 100% { opacity: 0; } }
+.st.shk { animation: x-shake .3s steps(6); }
+.st.shk2 { animation: x-shake2 .22s steps(4); }
+@keyframes x-shake { 20% { transform: translate(calc(-.9 * var(--u)), calc(.6 * var(--u))); } 40% { transform: translate(calc(.8 * var(--u)), calc(-.5 * var(--u))); } 60% { transform: translate(calc(-.5 * var(--u)), calc(.3 * var(--u))); } 80% { transform: translate(calc(.3 * var(--u)), 0); } }
+@keyframes x-shake2 { 33% { transform: translateY(calc(.55 * var(--u))); } 66% { transform: translateY(calc(-.25 * var(--u))); } }
+.kick { display: block; font: italic 800 calc(1.9 * var(--u))/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--red2); white-space: nowrap; }
+.rn { display: inline-block; white-space: nowrap; line-height: 1; }
+.rn .l { display: inline-block; padding: .06em .1em .02em; margin-right: -.02em; transform: translateY(var(--dy)) rotate(var(--rt)); box-shadow: .07em .07em 0 var(--ink); animation: rn-pop .32s var(--spring) both; animation-delay: calc(var(--n) * .045s); }
+.rn .sp { display: inline-block; width: .3em; }
+@keyframes rn-pop { from { transform: translateY(-.7em) rotate(calc(var(--rt) * 4)) scale(1.9); opacity: 0; } }
+.f0 { font-family: Anton, Impact, sans-serif; } .f1 { font-family: "Abril Fatface", Didot, "Bodoni 72", serif; } .f2 { font-family: "Special Elite", "Courier New", monospace; } .f3 { font-family: UnifrakturMaguntia, "Old English Text MT", serif; }
+.k0 { background: var(--ink); color: var(--red2); } .k1 { background: var(--red); color: var(--ink); } .k2 { background: var(--bone); color: var(--crim); }
+.btns { display: flex; gap: calc(1.4 * var(--u)); }
+.bb { position: relative; padding: calc(1.1 * var(--u)) calc(2.2 * var(--u)) calc(.9 * var(--u)); background: var(--ink); border: calc(.25 * var(--u)) solid var(--bone); color: var(--bone); font: italic 900 calc(2.5 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transform: skewX(-10deg); }
+.bb small { display: block; margin-top: .35em; font: 600 calc(1.25 * var(--u))/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.bb.on { background: var(--red); border-color: var(--red); color: var(--ink); } .bb.on small { color: var(--blood); }
+.btns.in .bb { animation: bb-in .35s var(--spring) both; animation-delay: calc(var(--n) * .08s); }
+.btns.in .bb.on { animation: bb-in .35s var(--spring) both, bb-pulse 1.1s .5s ease-in-out infinite alternate; }
+.st.let .bb.on { --pc: rgba(246, 239, 233, .4); }
+@keyframes bb-in { from { opacity: 0; transform: skewX(-10deg) translateX(calc(5 * var(--u))); } }
+@keyframes bb-pulse { to { box-shadow: 0 0 0 calc(.7 * var(--u)) var(--pc, rgba(215, 16, 44, .5)); } }
+.lvb { position: absolute; z-index: 9; pointer-events: none; width: calc(15 * var(--u)); height: auto; transform: rotate(var(--r, 12deg)); animation: lvb-in .5s var(--spring) both; filter: drop-shadow(calc(.6 * var(--u)) calc(.8 * var(--u)) 0 rgba(10, 3, 4, .8)); }
+@keyframes lvb-in { 0% { transform: rotate(-40deg) scale(3); opacity: 0; } 55% { opacity: 1; } }
+.tg { display: inline-block; padding: .28em .6em .2em; font: italic 900 calc(1.4 * var(--u))/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-10deg); white-space: nowrap; }
+.tg.up { background: var(--bone); color: var(--crim); animation: tg-in .35s var(--tick) both; } .tg.tired { background: var(--ash); color: var(--ink); }
+@keyframes tg-in { from { transform: skewX(-10deg) scale(2.4); opacity: 0; } }
+.flip { display: inline-block; animation: lv-flip .45s var(--tick); }
+@keyframes lv-flip { 0% { transform: translateY(-.6em) scale(1.8); color: var(--red2); } }
+.tag { position: relative; display: inline-block; padding: calc(.7 * var(--u)) calc(1.4 * var(--u)) calc(.5 * var(--u)) calc(2.4 * var(--u)); background: var(--bone); color: var(--ink); font: 400 calc(1.75 * var(--u))/1 "Special Elite", "Courier New", monospace; letter-spacing: .04em; white-space: nowrap;
+  clip-path: polygon(0 14%, 5% 0, 100% 7%, 97% 100%, 4% 92%); }
+.tag::before { content: ""; position: absolute; left: calc(.8 * var(--u)); top: 50%; width: calc(.8 * var(--u)); height: calc(.8 * var(--u)); margin-top: calc(-.4 * var(--u)); border-radius: 50%; background: var(--crim); }
+.tag.dk { background: rgba(10, 3, 4, .9); color: var(--bone); box-shadow: inset 0 0 0 calc(.2 * var(--u)) var(--crim); clip-path: none; } .tag.dk::before { background: var(--red2); }
+.tag.rare { background: var(--crim); color: var(--bone); } .tag.rare::before { background: var(--bone); }
+.bench { display: flex; flex-wrap: wrap; align-items: center; gap: calc(.6 * var(--u)) calc(1.6 * var(--u)); font: 600 calc(1.6 * var(--u))/1 var(--body); color: #d9c9c3; animation: fade-up .4s ease-out both; }
+.bench small { font: italic 800 calc(1.6 * var(--u))/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--ash); }
+.bench span { display: inline-flex; align-items: center; gap: calc(.5 * var(--u)); white-space: nowrap; } .bench span b { color: var(--bone); } .bench span.up b { color: var(--red2); }
+.bench img { width: calc(3 * var(--u)); height: calc(3 * var(--u)); object-fit: contain; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(calc(1.5 * var(--u))); } }
+.gn span { display: inline-block; white-space: nowrap; } .gn span b { color: var(--red2); font-weight: inherit; }
+
+/* ════ The sky and the moon ════ */
+.sky, .sky2 { position: absolute; inset: 0; }
+.sky { background: radial-gradient(ellipse 80% 90% at 50% 0, #5a0914, #23050a 45%, #0a0304 80%); transition: opacity var(--drt); }
+.sky2 { background: radial-gradient(ellipse 80% 90% at 50% 0, #2e2526, #130c0d 45%, #0a0304 80%); }
+.st.let .sky { opacity: 0; }
+.moon { position: absolute; z-index: 1; left: var(--mx); top: var(--my); width: 0; height: 0; }
+.moon > * { position: absolute; width: var(--md); height: var(--md); left: calc(var(--md) / -2); top: calc(var(--md) / -2); }
+.moon .glow { width: calc(var(--md) * 1.9); height: calc(var(--md) * 1.9); left: calc(var(--md) * -.95); top: calc(var(--md) * -.95); border-radius: 50%; background: radial-gradient(closest-side, rgba(215, 16, 44, .42), rgba(143, 11, 31, .16) 55%, transparent); animation: m-breathe 6s ease-in-out infinite; transition: opacity var(--drt); }
+.st.let .moon .glow { opacity: .18; }
+@keyframes m-breathe { 50% { transform: scale(1.05); opacity: .8; } }
+.moon .cor { width: calc(var(--md) * 1.42); height: calc(var(--md) * 1.42); left: calc(var(--md) * -.71); top: calc(var(--md) * -.71); animation: m-spin 90s linear infinite; opacity: .9; transition: opacity 1.4s; }
+.st.open .moon .cor { opacity: 0; }
+.moon .m img, .moon .mb img { width: 100%; height: 100%; animation: m-spin 400s linear infinite; }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+.moon .m { filter: drop-shadow(0 0 calc(4 * var(--u)) rgba(215, 16, 44, .55)); }
+.moon .mb { --dr: 0%; -webkit-mask: linear-gradient(#000 calc(var(--dr) - 6%), transparent var(--dr)); mask: linear-gradient(#000 calc(var(--dr) - 6%), transparent var(--dr)); transition: --dr var(--drt) cubic-bezier(.4, 0, .4, 1); }
+.moon .mb img { filter: grayscale(1) brightness(1.85) contrast(.95) sepia(.12); }
+.st.let .moon .mb { --dr: 108%; }
+/* sphere shading, the limb, the drain line */
+.moon .sh { border-radius: 50%; background: radial-gradient(circle at 62% 30%, transparent 38%, rgba(10, 3, 4, .32) 66%, rgba(10, 3, 4, .78) 100%); box-shadow: inset calc(-1 * var(--u)) calc(1.4 * var(--u)) calc(3 * var(--u)) rgba(10, 3, 4, .6), inset calc(.6 * var(--u)) calc(-.4 * var(--u)) calc(1.2 * var(--u)) rgba(255, 90, 95, .35); pointer-events: none; transition: box-shadow var(--drt); }
+.st.let .moon .sh { box-shadow: inset calc(-1 * var(--u)) calc(1.4 * var(--u)) calc(3 * var(--u)) rgba(10, 3, 4, .5), inset calc(.6 * var(--u)) calc(-.4 * var(--u)) calc(1.2 * var(--u)) rgba(246, 239, 233, .4); }
+.moon .lim { border-radius: 50%; box-shadow: 0 0 calc(2.5 * var(--u)) calc(.4 * var(--u)) rgba(255, 90, 95, .55), 0 0 calc(9 * var(--u)) calc(1 * var(--u)) rgba(215, 16, 44, .35); transition: box-shadow var(--drt); }
+.st.let .moon .lim { box-shadow: 0 0 calc(2.5 * var(--u)) calc(.3 * var(--u)) rgba(246, 239, 233, .45), 0 0 calc(9 * var(--u)) calc(1 * var(--u)) rgba(246, 239, 233, .12); }
+.moon .ecl { border-radius: 50%; background: radial-gradient(circle, #050102 62%, #12040a); box-shadow: 0 0 calc(3 * var(--u)) calc(.6 * var(--u)) rgba(255, 90, 95, .6); transition: transform 1.25s cubic-bezier(.5, 0, .2, 1); }
+.st.open .moon .ecl { transform: translate(-66cqw, -30cqh); box-shadow: none; }
+.moon .dia { width: calc(var(--md) * .3); height: calc(var(--md) * .3); left: calc(var(--md) * .2); top: calc(var(--md) * .2); opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 4%, rgba(246, 239, 233, .85) 9%, rgba(255, 90, 95, .35) 26%, transparent 55%), linear-gradient(90deg, transparent 49.4%, rgba(246, 239, 233, .9) 50%, transparent 50.6%), linear-gradient(transparent 49.4%, rgba(246, 239, 233, .9) 50%, transparent 50.6%); }
+.moon .dia.go { animation: m-dia 1s ease-out; }
+@keyframes m-dia { 0% { opacity: 0; transform: scale(.2) rotate(0); } 25% { opacity: 1; transform: scale(1.25) rotate(20deg); } 100% { opacity: 0; transform: scale(.8) rotate(45deg); } }
+/* clouds crossing in front of the moon */
+.clouds { position: absolute; z-index: 2; left: 0; top: 0; width: 200%; height: 58cqh; pointer-events: none; animation: cl-drift 70s linear infinite; transition: opacity var(--drt), filter var(--drt);
+  background: radial-gradient(ellipse 14% 3.2% at 18% 30%, rgba(10, 3, 4, .78), transparent), radial-gradient(ellipse 20% 2.6% at 33% 46%, rgba(20, 4, 7, .7), transparent), radial-gradient(ellipse 11% 2.2% at 44% 22%, rgba(10, 3, 4, .6), transparent),
+    radial-gradient(ellipse 14% 3.2% at 68% 30%, rgba(10, 3, 4, .78), transparent), radial-gradient(ellipse 20% 2.6% at 83% 46%, rgba(20, 4, 7, .7), transparent), radial-gradient(ellipse 11% 2.2% at 94% 22%, rgba(10, 3, 4, .6), transparent);
+  filter: blur(calc(.8 * var(--u))); }
+.clouds.c2 { top: 6cqh; opacity: .55; animation-duration: 110s; animation-direction: reverse; transform: scaleY(-1); }
+@keyframes cl-drift { to { transform: translateX(-50%); } }
+.clouds.c2 { animation-name: cl-drift2; } @keyframes cl-drift2 { from { transform: scaleY(-1) translateX(-50%); } to { transform: scaleY(-1) translateX(0); } }
+.st.let .clouds { opacity: .35; }
+/* the ground: a dark floor, a low mist, the moon's path */
+.floor { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--gy) - 5cqh); bottom: 0; background: linear-gradient(rgba(10, 3, 4, 0), rgba(10, 3, 4, .82) 30%, #0a0304); }
+.floor::before { content: ""; position: absolute; left: 20cqw; right: 20cqw; top: 0; height: 12cqh; border-radius: 50%; background: radial-gradient(closest-side, rgba(215, 16, 44, .28), transparent); transition: background var(--drt); }
+.st.let .floor::before { background: radial-gradient(closest-side, rgba(246, 239, 233, .16), transparent); }
+.mist { position: absolute; z-index: 6; left: -10cqw; right: -10cqw; top: calc(var(--gy) - 13cqh); height: 22cqh; pointer-events: none; opacity: .75; transition: opacity var(--drt), filter var(--drt);
+  background: radial-gradient(ellipse 22% 40% at 20% 60%, rgba(110, 10, 26, .35), transparent), radial-gradient(ellipse 26% 35% at 55% 70%, rgba(110, 10, 26, .3), transparent), radial-gradient(ellipse 20% 40% at 85% 55%, rgba(110, 10, 26, .32), transparent);
+  animation: mi-drift 14s ease-in-out infinite alternate; filter: blur(calc(1.5 * var(--u))); }
+@keyframes mi-drift { to { transform: translateX(6cqw); } }
+.st.let .mist { filter: blur(calc(1.5 * var(--u))) grayscale(1) brightness(1.6); opacity: .35; }
+canvas.ash { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; }
+
+/* ════ The party ════ */
+.ftr { position: absolute; left: var(--x); top: var(--gy); width: 0; height: 0; z-index: 4; }
+.ftr .fig { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0;
+  filter: drop-shadow(calc(var(--lx) * .34 * var(--u)) calc(-.42 * var(--u)) 0 rgba(255, 90, 95, var(--ra, .55))) drop-shadow(0 0 calc(1.8 * var(--u)) rgba(215, 16, 44, var(--rg, .3))); }
+.st.let .ftr .fig { transition: filter 1.8s ease; filter: drop-shadow(calc(var(--lx) * .34 * var(--u)) calc(-.42 * var(--u)) 0 rgba(246, 239, 233, .9)) drop-shadow(0 0 calc(2.2 * var(--u)) rgba(246, 239, 233, .32)); }
+.ftr.land .fig { opacity: 1; animation: f-slam .46s cubic-bezier(.55, 0, .7, .2) both; }
+@keyframes f-slam { 0% { transform: translateY(-70cqh) scale(.92, 1.12); opacity: 0; } 60% { transform: translateY(0) scale(.92, 1.1); opacity: 1; animation-timing-function: cubic-bezier(.2, 1.6, .4, 1); } 74% { transform: scale(1.1, .86); } 100% { transform: none; } }
+.ftr .fr { position: absolute; transform: scaleX(var(--flip)); filter: brightness(0); }
+.ftr .fr img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.ftr .fr img.on { opacity: 1; }
+.ftr.lit .fr { filter: brightness(1); animation: f-pop .55s ease-out; }
+@keyframes f-pop { 0% { filter: brightness(0); scale: 1; } 14% { filter: brightness(3.4); scale: 1.09; } 40% { filter: brightness(1.5); scale: .98; } 100% { filter: brightness(1); scale: 1; } }
+.ftr.hop .fr { animation: f-hop .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes f-hop { 0% { scale: 1; } 30% { scale: 1.1; translate: 0 -2.4cqh; } 100% { scale: 1; translate: 0 0; } }
+.ftr.lit.breathe .fig { animation: f-breathe 3.4s ease-in-out infinite; animation-delay: var(--bd); }
+@keyframes f-breathe { 50% { transform: scale(1.006, 1.014); } }
+.st.let .ftr .fr { filter: brightness(1.06) contrast(1.04); transition: filter 1.8s; }
+/* the impact ring and the shadow at the feet */
+.ftr .pool { position: absolute; left: -9cqw; top: -1.6cqh; width: 18cqw; height: 3.2cqh; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), transparent); opacity: 0; transition: opacity .3s; }
+.ftr.land .pool { opacity: 1; }
+.ftr .ring { position: absolute; left: -8cqw; top: -2cqh; width: 16cqw; height: 4cqh; border-radius: 50%; border: calc(.35 * var(--u)) solid var(--red2); opacity: 0; pointer-events: none; }
+.ftr .ring.go { animation: f-ring .6s ease-out; }
+@keyframes f-ring { 0% { transform: scale(.25); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+/* the fighter's own moon: their EXP */
+.ftr .halo { position: absolute; left: calc(var(--hs) / -2 + var(--hx, 0cqw)); top: calc(var(--fh) * var(--ht) * -.97 - var(--hs) * .32); width: var(--hs); height: var(--hs); overflow: visible; opacity: 0; transform: scale(.4); transition: opacity .5s, transform .6s var(--spring);
+  filter: drop-shadow(0 0 calc(1.6 * var(--u)) rgba(215, 16, 44, calc(var(--ra, .55) * .9))); }
+.ftr.lit .halo { opacity: 1; transform: none; }
+.halo .dk { fill: #150508; stroke: var(--clot); stroke-width: 1; }
+.halo .rg { fill: none; stroke: rgba(246, 239, 233, .45); stroke-width: .8; stroke-dasharray: 1 4.2; animation: m-spin 60s linear infinite; transform-origin: 0 0; }
+.halo image { transition: filter 1.6s; }
+.halo.full image { filter: grayscale(1) brightness(2) sepia(.12); transition: none; }
+.st.let .halo image { filter: grayscale(1) brightness(1.75) sepia(.1); }
+.st.let .ftr .halo { filter: drop-shadow(0 0 calc(1.6 * var(--u)) rgba(246, 239, 233, .35)); }
+.halo .bst { fill: none; stroke: var(--bone); stroke-width: 1.6; opacity: 0; transform-origin: 0 0; }
+.halo.full .bst { animation: h-bst .8s ease-out; }
+@keyframes h-bst { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+/* the shaft of moonlight on a level-up */
+.ftr .beam { position: absolute; left: -6cqw; width: 12cqw; bottom: -1cqh; height: 120cqh; background: linear-gradient(90deg, transparent, rgba(246, 239, 233, .55) 35%, rgba(255, 255, 255, .8) 50%, rgba(246, 239, 233, .55) 65%, transparent); -webkit-mask: linear-gradient(transparent, #000 40%, #000 92%, transparent); mask: linear-gradient(transparent, #000 40%, #000 92%, transparent); opacity: 0; mix-blend-mode: screen; pointer-events: none; transform-origin: 50% 100%; }
+.ftr .beam.go { animation: f-beam 1s ease-out; }
+@keyframes f-beam { 0% { opacity: 0; transform: scaleX(.15); } 15% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(.5); } }
+.ftr > .lvb { left: 1cqw; top: calc(var(--fh) * var(--ht) * -1.12); }
+.ftr > .lvb.l { left: -10cqw; --r: -12deg; }
+/* the plate under each fighter */
+.pl { position: absolute; z-index: 8; left: var(--x); top: calc(var(--gy) + 1.6cqh); width: 21cqw; margin-left: -10.5cqw; text-align: center; animation: p-in .45s var(--spring) both; }
+@keyframes p-in { from { transform: translateY(3cqh); opacity: 0; } }
+.pl .l1 { display: flex; align-items: baseline; justify-content: center; gap: calc(1 * var(--u)); }
+.pl .nm { font: italic 900 calc(3.4 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; text-shadow: calc(.3 * var(--u)) calc(.3 * var(--u)) 0 var(--ink); }
+.pl .lv { font: 600 calc(1.7 * var(--u))/1 var(--body); color: var(--ash); } .pl .lv b { font: italic 900 calc(2.6 * var(--u))/1 var(--loud); color: var(--bone); }
+.pl .bar { position: relative; width: 70%; height: calc(.5 * var(--u)); margin: calc(.8 * var(--u)) auto 0; background: rgba(246, 239, 233, .14); }
+.pl .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, var(--crim), var(--red2)); }
+.pl .bar i::after { content: ""; position: absolute; right: calc(-.5 * var(--u)); top: 50%; width: calc(1 * var(--u)); height: calc(1 * var(--u)); margin-top: calc(-.5 * var(--u)); border-radius: 50%; background: var(--bone); box-shadow: 0 0 calc(.8 * var(--u)) var(--red2); }
+.st.let .pl .bar i { background: linear-gradient(90deg, #8a7a74, var(--bone)); }
+.pl .l3 { display: flex; align-items: center; justify-content: center; gap: calc(.8 * var(--u)); margin-top: calc(.8 * var(--u)); font: italic 800 calc(1.7 * var(--u))/1 var(--loud); letter-spacing: .06em; color: var(--red2); white-space: nowrap; }
+.pl .gn { margin-top: calc(.7 * var(--u)); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(.2 * var(--u)) calc(.9 * var(--u)); font: 400 calc(1.5 * var(--u))/1.25 "Special Elite", "Courier New", monospace; color: #e4d6d0; }
+.pl .gn span { animation: g-in .35s ease-out both; animation-delay: calc(var(--n) * .07s); }
+.pl .gn span.lr { padding: .15em .5em .05em; background: var(--bone); color: var(--ink); } .pl .gn span.lr b { color: var(--crim); }
+@keyframes g-in { from { opacity: 0; letter-spacing: .5em; } }
+/* title, total, loot, footer */
+.hd { position: absolute; z-index: 9; left: 0; right: 0; top: 4.2cqh; text-align: center; }
+.hd .kick { color: var(--bone); text-shadow: 0 0 calc(1 * var(--u)) var(--ink); }
+.hd .rn { font-size: calc(6.4 * var(--u)); margin-top: calc(1.5 * var(--u)); }
+.let1 { position: absolute; z-index: 9; left: 0; right: 0; top: 17.4cqh; margin: 0; text-align: center; }
+.let1 span { display: inline-block; padding: .55em .7em .3em 1em; background: var(--ink); font: 400 calc(1.8 * var(--u))/1 "Special Elite", monospace; letter-spacing: .34em; text-transform: uppercase; color: var(--bone); white-space: nowrap; transform: rotate(-1.2deg); animation: e-let 1.6s ease-out both; }
+@keyframes e-let { from { letter-spacing: 1.2em; opacity: 0; } }
+.tot { position: absolute; z-index: 9; left: 0; right: 0; top: 22.6cqh; text-align: center; animation: fade-up .4s ease-out both; }
+.tot small { margin-right: .6em; font: italic 800 calc(2 * var(--u))/1 var(--loud); letter-spacing: .3em; color: var(--bone); }
+.tot b { font: 400 calc(7.2 * var(--u))/1 "Abril Fatface", Didot, serif; color: var(--bone); text-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--ink); font-variant-numeric: tabular-nums; }
+.lootL, .lootR { position: absolute; z-index: 9; top: 5cqh; display: flex; flex-direction: column; gap: calc(1 * var(--u)); }
+.lootL { left: 2.5cqw; align-items: flex-start; } .lootR { right: 2.5cqw; align-items: flex-end; }
+.yen { font: 400 calc(5.2 * var(--u))/1 "Abril Fatface", Didot, serif; font-variant-numeric: tabular-nums; animation: fade-up .4s ease-out both; text-shadow: calc(.4 * var(--u)) calc(.4 * var(--u)) 0 var(--ink); }
+.yen small { display: block; margin-bottom: .5em; font: 400 calc(1.6 * var(--u))/1 "Special Elite", monospace; letter-spacing: .3em; color: var(--ash); text-shadow: none; }
+.lootL .tag, .lootR .tag { transform: rotate(var(--r)); transform-origin: 8% 0; animation: t-fall .9s ease-out both; }
+@keyframes t-fall { 0% { transform: translateY(-9cqh) rotate(28deg); opacity: 0; } 35% { opacity: 1; transform: rotate(-9deg); } 60% { transform: rotate(5deg); } 82% { transform: rotate(-1.5deg); } 100% { transform: rotate(var(--r)); } }
+.foot { position: absolute; z-index: 9; left: 2.5cqw; right: 2.5cqw; bottom: 3cqh; display: flex; align-items: flex-end; justify-content: space-between; gap: 2cqw; }
+/* the bone sweep across the party when the moon lets go */
+.sweep { position: absolute; z-index: 5; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(104deg, transparent 38%, rgba(246, 239, 233, .26) 47%, rgba(255, 255, 255, .4) 50%, rgba(246, 239, 233, .26) 53%, transparent 62%) 120% 0 / 300% 100% no-repeat; }
+.sweep.go { animation: sw-go 1.7s cubic-bezier(.4, 0, .3, 1) both; }
+@keyframes sw-go { 0% { opacity: 1; background-position: 120% 0; } 85% { opacity: 1; } 100% { opacity: 0; background-position: -20% 0; } }
+/* Rare: the party's shadows on the moon's face */
+.spl { position: absolute; z-index: 1; left: calc(var(--mx) - var(--md) / 2); top: calc(var(--my) - var(--md) / 2); width: var(--md); height: var(--md); border-radius: 50%; overflow: hidden; pointer-events: none; }
+.spl img { position: absolute; bottom: 9%; height: 38%; width: auto; filter: brightness(0); opacity: 0; transform: translate(-50%, 40%) scaleX(var(--flip)); transition: transform 1.6s cubic-bezier(.3, 0, .2, 1), opacity 1s; }
+.spl.up img { opacity: .82; transform: translate(-50%, 0) scaleX(var(--flip)); transition-delay: calc(var(--n) * .12s); }
+.spl.gone img { opacity: 0; transition: opacity 1.8s; transition-delay: 0s; }
+.spl p { position: absolute; left: 0; right: 0; bottom: 6%; margin: 0; text-align: center; font: 400 calc(1.9 * var(--u))/1 "Special Elite", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--bone); opacity: 0; transition: opacity .8s .9s; }
+.spl.up p { opacity: 1; } .spl.gone p { opacity: 0; transition-delay: 0s; }
+.st.any .spl img { height: 52%; bottom: 7%; }
+.hd, .tot { transition: opacity .6s; } .st.witness .hd, .st.witness .tot { opacity: 0; }
+
+/* ════ Any fight: a bone moon with a red glow, no eclipse, lighter and quicker ════ */
+.st.any { --my: 4cqh; --md: 66cqh; --drt: 1.6s; }
+.st.any .sky { background: radial-gradient(ellipse 70% 80% at 50% 0, #3a0710, #1a0508 45%, #0a0304 80%); }
+.st.any .moon .ecl, .st.any .moon .cor, .st.any .moon .dia { display: none; }
+.st.any .moon .m img { filter: grayscale(1) brightness(1.85) contrast(.92) sepia(.12); }
+.st.any .moon .m { filter: drop-shadow(0 0 calc(3 * var(--u)) rgba(215, 16, 44, .7)); opacity: 0; transition: opacity .7s; }
+.st.any.open .moon .m { opacity: .9; }
+.st.any .moon .tint { border-radius: 50%; background: radial-gradient(circle at 46% 40%, transparent 42%, rgba(215, 16, 44, .45) 78%, rgba(143, 11, 31, .85)); mix-blend-mode: multiply; transition: opacity var(--drt); }
+.st:not(.any) .moon .tint { display: none; }
+.st.any.let .moon .tint { opacity: 0; } .st.any.let .moon .m { opacity: 1; }
+.st.any .moon .mb { display: none; }
+.st.any.blood .moon .tint { background: radial-gradient(circle at 50% 50%, rgba(215, 16, 44, .9), rgba(143, 11, 31, .95) 80%); mix-blend-mode: color; }
+.st.any .moon .glow { opacity: .7; }
+.st.any .clouds { opacity: .6; }
+
+/* ── Phones: a tall stage, the moon on top, the party in a row, plates under them ── */
+@media (max-width: 720px) {
+  .frame { aspect-ratio: 9 / 16; --u: 1.5cqw; }
+  .st { --my: 0cqh; --md: 112cqw; --gy: 52cqh; --fh: 15.5cqh; --hs: 17cqw; }
+  .ftr.r1, .pl.r1 { --gy: 80.5cqh; }
+  .st.any { --my: 8cqh; --md: 84cqw; }
+  .bb { font-size: calc(2.3 * var(--u)); padding: calc(1.1 * var(--u)) calc(1.4 * var(--u)) calc(.9 * var(--u)); }
+  .hd { top: 3cqh; } .hd .rn { font-size: calc(5.6 * var(--u)); margin-top: calc(1 * var(--u)); } .tot { top: 12.4cqh; } .tot b { font-size: calc(6 * var(--u)); }
+  .let1 { top: 10cqh; } .let1 span { font-size: calc(1.8 * var(--u)); letter-spacing: .22em; }
+  .lootL, .lootR { top: 19cqh; gap: calc(.7 * var(--u)); } .lootL { left: 3cqw; } .lootR { right: 3cqw; } .yen { font-size: calc(4 * var(--u)); }
+  .lootL .tag, .lootR .tag { font-size: calc(1.35 * var(--u)); } .lootR { max-width: 46cqw; }
+  .lootR .tag { white-space: normal; text-align: right; }
+  .pl { width: 44cqw; margin-left: -22cqw; top: calc(var(--gy) + 1cqh); }
+  .pl .nm { font-size: calc(2.8 * var(--u)); letter-spacing: .05em; }
+  .pl .l3 { font-size: calc(1.5 * var(--u)); margin-top: calc(.6 * var(--u)); } .pl .gn { font-size: calc(1.35 * var(--u)); gap: 0 calc(.7 * var(--u)); margin-top: calc(.5 * var(--u)); }
+  .pl .bar { width: 70%; margin-top: calc(.6 * var(--u)); }
+  .ftr .pool { left: -12cqw; width: 24cqw; top: -1.2cqh; height: 2.4cqh; } .ftr .ring { left: -13cqw; width: 26cqw; top: -1.5cqh; height: 3cqh; } .ftr .beam { left: -9cqw; width: 18cqw; }
+  .ftr > .lvb { width: calc(12 * var(--u)); left: 2cqw; } .ftr > .lvb.l { left: -20cqw; }
+  .foot { left: 3cqw; right: 3cqw; bottom: 1.6cqh; flex-direction: column; align-items: stretch; gap: calc(1.4 * var(--u)); } .bench { font-size: calc(1.45 * var(--u)); } .bench img { display: none; }
+  .btns { justify-content: space-between; gap: 0; }
+  .mist { top: 60cqh; height: 26cqh; } .floor { top: 46cqh; } .floor::before { display: none; }
+  .spl p { font-size: calc(1.5 * var(--u)); letter-spacing: .16em; bottom: 42%; text-shadow: 0 0 calc(1 * var(--u)) var(--ink); }
+}
+
+/* ── Reduced motion (the system setting, or the page's switch): crossfades only; nothing travels, shakes, flashes or loops ── */
+.frame.still .st *, .frame.still .st *::before, .frame.still .st *::after { animation-name: rm-fade !important; animation-duration: .5s !important; animation-timing-function: ease !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-direction: normal !important; transition-property: opacity, filter, background, box-shadow !important; }
+@keyframes rm-fade { from { opacity: 0; } }
+.frame.still .vig { animation: none; }
+.frame.still .grain, .frame.still canvas.ash, .frame.still .ftr .beam, .frame.still .ftr .ring, .frame.still .sweep { display: none; }
+.frame.still .ftr .fr { filter: none; } .frame.still .ftr .fig { transition: opacity .6s, filter 1.8s !important; }
+.frame.still .ftr .fr img { transition: opacity .45s !important; }
+.frame.still .ftr .halo { transform: none; }
+.frame.still .moon .ecl { transform: none !important; transition: opacity 1s !important; } .frame.still .st.open .moon .ecl { opacity: 0; }
+.frame.still .moon .mb { --dr: 108%; opacity: 0; transition: opacity 1.8s !important; } .frame.still .st.let .moon .mb { opacity: 1; }
+.frame.still .spl img { transform: translate(-50%, 0) scaleX(var(--flip)); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=7#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 179 · battle</span>
+  <h1>The moon lets go, <span>take two</span></h1>
+  <p>Your pick from 178, E, with the party standing under the moon. They slam in as silhouettes and pop into colour, breathe while their own little moons fill, strike a pose when one turns full, and stand lit in bone when the red drains away. A quicker, lighter version is here too, in case E is every win.</p>
+</header>
+<main class="wrap">
+  <div class="ctrl pickrow" id="cV"><span class="lbl">Version</span>
+    <button type="button" data-v="full" aria-pressed="true">Full moon</button><button type="button" data-v="any" aria-pressed="false">Any fight</button>
+  </div>
+  <div class="frame" id="F" aria-label="Battle results mockup">
+    <div class="st" id="S"></div>
+    <div class="loading" id="L">Loading the art…</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><span class="lbl">Run</span><button type="button" id="bPlay">Play again</button><button type="button" id="bRare" aria-pressed="false">Rare: shadows on the moon</button><button type="button" id="bStill" aria-pressed="false">Reduced motion</button></div>
+  <p class="cap" id="cap"></p>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">1</b><strong>They arrive (B's boom).</strong> The moon slides out of eclipse with a flash at its edge. The title lands, then the four slam down one after another as black silhouettes, rimmed in red moonlight, with a ring at their feet and a jolt. Then they pop into colour, left to right, each with a flash of bone.</li>
+      <li><b class="opt">2</b><strong>Their moons (E's phases).</strong> Each fighter has a small moon behind the head, and that's their EXP: it waxes as the total counts up. The fuller it gets, the stronger the red rim light on them. They breathe in their idle frames the whole time.</li>
+      <li><b class="opt">3</b><strong>Level up (C's pose).</strong> When a moon turns full it flashes bone, a shaft of moonlight drops on that fighter, they jump through their win frames into a held pose (Solar's raised hand, Haechan's peace sign, Jungwon's wave, Minji's hand up), and your LEVEL UP badge lands. Anyone who doesn't level up stays in their idle.</li>
+      <li><b class="opt">4</b><strong>The moon lets go.</strong> Yen and drops fall in on paper tags. Then the red drains off the moon to bone, the sky goes grey, a bone light sweeps across the party, their rim light turns bone and all four settle into their victory frame. Ash drifts the whole time, and turns into pale motes at the end.</li>
+      <li><b class="opt">R</b><strong>Rare: shadows on the moon.</strong> Before the moon lets go, the party's shadows rise up onto its face, hold, and fade as the red drains. On Any fight the bone moon turns blood red for it first, which is the special one breaking into an ordinary night.</li>
+    </ul>
+    <p><strong>Full moon</strong> is the special one (about 9 seconds, 11 with the rare beat). <strong>Any fight</strong> is the same screen lighter and quicker, for every win: a smaller bone moon with a red glow, no eclipse, a quicker entrance and payout (about 6 seconds). A click on the picture or Enter skips to the end. Continue plays it again. Reduced motion turns every move into a crossfade.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed. It uses the Equinox battle frames already in the game (idle, the win frames, a command frame for the pose), the red moon, the burst, the ink heads for the bench and your LEVEL UP badge.</p>
+    <p><strong>Code:</strong> medium. An Equinox-only results screen in place of the one battle.js draws now, with the same numbers, buttons and keys, plus the Reduce motion, Reduce flashes and Performance settings (Performance would drop the ash and the clouds). Full moon for full-moon operations, Any fight for everything else. Worn outfits would need their own frames, so a fighter in an outfit would stand in its pose frames instead.</p>
+    <p class="ask"><strong>Questions for you:</strong> Should Any fight be the everyday screen, or is it still too much for a fight you win every few minutes? Are the level-up poses the right frames for each of them? Is the rare beat (shadows on the moon) a keeper? And should the four all settle into the victory frame at the end, or should the ones who levelled up keep their pose?</p>
+  </div>
+</section>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js"></script>
+<script>
+(function () {
+  'use strict';
+  const AS = '../../assets/femc/', EQ = AS + 'equinox/', RV = EQ + 'battle/art/revamp/', LV = EQ + 'art/levelup/', MN = EQ + 'art/fullmoon/eq-fm-moon.webp';
+  const $ = id => document.getElementById(id), F = $('F'), stage = $('S'), LD = $('L');
+  const RMQ = matchMedia('(prefers-reduced-motion: reduce)'), PHQ = matchMedia('(max-width: 720px)');
+
+  /* ── Sample results, in the shape battle.js results() hands resultsScreen() (same numbers as demo 178) ── */
+  const P = [
+    { id: 'solar', name: 'Solar', lv: 37, up: true, from: .78, to: .22, gains: [['HP', 8], ['SP', 6], ['St', 1], ['Ma', 1], ['Ag', 1]], learned: [] },
+    { id: 'haechan', name: 'Haechan', lv: 37, up: true, from: .86, to: .31, gains: [['HP', 8], ['SP', 4], ['St', 1], ['Ag', 1], ['Lu', 1]], learned: ['Zionga'] },
+    { id: 'jungwon', name: 'Jungwon', lv: 36, up: false, from: .34, to: .71 },
+    { id: 'minji', name: 'Minji', lv: 36, up: false, from: .12, to: .49, tired: true }
+  ];
+  const BENCH = { got: 642, list: [['yunjin', 'Yunjin', 35, false], ['hanni', 'Hanni', 34, true], ['jihoon', 'Jihoon', 35, false]] };
+  const WELL = { title: 'B14F · The Doorstep', exp: 1284, yen: 4860, drops: [['Rusted Cog', 2], ['Mirror Shard', 1], ['Tarot Dust', 3]], pts: 2, notes: ['Yen +15%'], back: 'Back to the map', sp: 5 };
+  const MOON = { title: 'Full Moon · The Knock', exp: 3950, yen: 12400, drops: [['Arcana Fragment', 1]], pts: 2, bonus: 2, restock: 2, notes: [], back: 'Continue', sp: 7 };
+  const CAPS = {
+    full: '<b>Full moon.</b> The moon slides out of eclipse, the party slams in as silhouettes and pops into colour, each fighter\'s own moon waxes with their EXP (full = level up: moonlight, the win frames, a pose), then the red drains to bone.',
+    any: '<b>Any fight.</b> The same screen for every win, lighter and quicker: a smaller bone moon with a red glow and no eclipse, a faster entrance and payout, and a softer let-go.'
+  };
+
+  /* ── Fighters: gothic.js DRAWN (Solar drawn facing left; Haechan, Jungwon, Minji facing right, so mirrored: the party faces
+     the Shadows on the left). HQ = the remade 8-11 frame sheets (FLOW); Minji has the six-frame sheets. ── */
+  const HT = { solar: 1, haechan: 1.06, jungwon: 1.08, minji: 1 };
+  const DRAWN_RIGHT = { haechan: 1, jungwon: 1, minji: 1 };
+  const HQ = { solar: 1, haechan: 1, jungwon: 1 };
+  const LVP = { solar: 'commands-5', haechan: 'commands-9', jungwon: 'commands-9', minji: 'commands-5' }; // the level-up pose
+  const BADGE_L = { solar: 1, minji: 1 }; // the badge goes on the side away from the raised hand
+  const idleN = id => (HQ[id] ? 8 : 6), idleMs = id => (HQ[id] ? 255 : 340);
+  const upSeq = id => (HQ[id] ? ['moves-2', 'moves-8', 'moves-3'] : ['moves-2', 'moves-3']); // into the pose
+  const landK = id => (HQ[id] ? 'moves-3' : 'idle-0'); // the crouch they land in
+  const keysOf = id => [...new Set([...Array(idleN(id)).keys()].map(n => 'idle-' + n).concat(upSeq(id), ['moves-4', LVP[id]]))];
+
+  /* ── The little engine (demo 178's): timers and tweens a replay can cancel, that land at once on a skip ── */
+  let variant = 'full', rare = false, still = false, gen = 0, timers = [], ivs = [], FAST = false, running = false;
+  const q = s => stage.querySelector(s), qa = s => [...stage.querySelectorAll(s)];
+  const show = s => qa(s).forEach(e => e.classList.add('in'));
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const lin = k => k, io = k => (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+  function halt() { gen++; timers.forEach(clearTimeout); ivs.forEach(clearInterval); timers = []; ivs = []; ASH.stop(); }
+  function at(ms, fn) { const g = gen; if (FAST) { fn(); return; } timers.push(setTimeout(() => { if (g === gen) fn(); }, ms)); }
+  function every(ms, fn) { if (FAST) return; const g = gen; ivs.push(setInterval(() => { if (g === gen) fn(); }, ms)); }
+  function tween(a, b, dur, set, end, ease) {
+    const g = gen; if (FAST || dur <= 0) { set(b); if (end) end(); return; }
+    const t0 = performance.now(), e = ease || (k => 1 - Math.pow(1 - k, 3));
+    // next frame, or 120 ms on, whichever comes first (a hidden tab gets no frames, so a level-up would wait for ever)
+    const next = cb => { let fired = false; const f = () => { if (!fired) { fired = true; cb(performance.now()); } }; requestAnimationFrame(f); setTimeout(f, 120); };
+    (function tk(now) { if (g !== gen) return; const k = Math.max(0, Math.min(1, (now - t0) / dur)); set(a + (b - a) * e(k)); if (k < 1) next(tk); else if (end) end(); })(t0);
+  }
+  const count = (el, a, b, dur, pre) => tween(a, b, dur, v => { el.textContent = (pre || '') + fmt(v); });
+  function retrig(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  const flash = bone => { if (still) return; const f = q('.flash'); f.classList.toggle('bone', !!bone); retrig(f, 'go'); };
+  const shake = small => { if (!still) retrig(stage, small ? 'shk2' : 'shk'); };
+  function pay(f, delay, dur, set, onUp, end) {
+    set(f.from, 0);
+    at(delay, () => {
+      if (!f.up) return tween(f.from, f.to, dur, v => set(v, 0), end);
+      tween(f.from, 1, dur * .5, v => set(v, 0), () => { onUp(); at(420, () => tween(0, f.to, dur * .5, v => set(v, 1), end)); }, lin);
+    });
+  }
+
+  /* ── Ash and blood mist: one canvas. Flakes drift down and sideways, mist rolls up slowly; bursts on landings and level-ups;
+     at the end the flakes turn to pale motes rising. Off in reduced motion. ── */
+  const ASH = (() => {
+    let cv = null, cx = null, w = 0, h = 0, dpr = 1, raf = 0, fl = [], mist = [], bursts = [], bone = 0, boneT = 0, last = 0;
+    const R = Math.random;
+    function size() { if (!cv) return; const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function flake(top) { return { x: R() * w, y: top ? -10 : R() * h, s: .6 + R() * 2.2, vx: 4 + R() * 10, vy: 6 + R() * 14, sw: R() * 6.28, ss: .5 + R() * 1.2, r: R() * 6.28, vr: (R() - .5) * 2, a: .25 + R() * .5 }; }
+    function blob() { return { x: R() * w, y: h * (.45 + R() * .6), s: h * (.1 + R() * .16), vx: (R() - .5) * 6, vy: -(2 + R() * 4), a: .05 + R() * .07 }; }
+    function start(canvas, n, m) {
+      stop(); cv = canvas; cx = cv.getContext('2d'); size(); bone = 0; boneT = 0;
+      fl = [...Array(n)].map(() => flake(false)); mist = [...Array(m)].map(blob); bursts = []; last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function stop() { cancelAnimationFrame(raf); raf = 0; cv = null; }
+    function burst(x, y, n, col, up) { for (let i = 0; i < n; i++) { const a = up ? -Math.PI / 2 + (R() - .5) * 2.2 : R() * 6.28, sp = (up ? 60 : 90) + R() * (up ? 160 : 140); bursts.push({ x, y, vx: Math.cos(a) * sp * (up ? .6 : 1.4), vy: Math.sin(a) * sp * (up ? 1 : .35) - (up ? 40 : 30), s: 1 + R() * 2.4, life: 0, max: .6 + R() * .7, col }); } }
+    function letGo() { boneT = performance.now(); }
+    function tick(now) {
+      if (!cv) return;
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (boneT) bone = Math.min(1, (now - boneT) / 2200);
+      cx.clearRect(0, 0, w, h);
+      for (const b of mist) {
+        b.x += b.vx * dt; b.y += b.vy * dt; if (b.y < -b.s) { Object.assign(b, blob()); b.y = h + b.s; }
+        const g = cx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.s), a = b.a * (1 - bone * .8);
+        g.addColorStop(0, `rgba(143,11,31,${a})`); g.addColorStop(1, 'rgba(143,11,31,0)'); cx.fillStyle = g; cx.fillRect(b.x - b.s, b.y - b.s, b.s * 2, b.s * 2);
+      }
+      for (const f of fl) {
+        f.sw += f.ss * dt; f.r += f.vr * dt;
+        const dir = 1 - bone * 1.6; // flakes fall, then the motes rise
+        f.x += (f.vx * (1 - bone * .7) + Math.sin(f.sw) * 8) * dt; f.y += f.vy * dir * dt;
+        if (f.y > h + 10 || f.x > w + 10) Object.assign(f, flake(true));
+        if (f.y < -12) { Object.assign(f, flake(false)); f.y = h + 6; }
+        const c = bone > 0 ? `rgba(${Math.round(154 + 92 * bone)},${Math.round(127 + 112 * bone)},${Math.round(124 + 109 * bone)},${f.a})` : `rgba(154,127,124,${f.a})`;
+        cx.save(); cx.translate(f.x, f.y); cx.rotate(f.r); cx.fillStyle = c; cx.fillRect(-f.s, -f.s * .45, f.s * 2, f.s * .9); cx.restore();
+      }
+      bursts = bursts.filter(p => (p.life += dt) < p.max);
+      for (const p of bursts) {
+        p.vy += 260 * dt; p.vx *= .97; p.x += p.vx * dt; p.y += p.vy * dt;
+        cx.globalAlpha = 1 - p.life / p.max; cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 6.28); cx.fill(); cx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    window.addEventListener('resize', size);
+    return { start, stop, burst, letGo, size };
+  })();
+
+  /* ── Shared markup ── */
+  const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function rn(text, seed) {
+    const r = rng(seed); let out = '', n = 0;
+    for (const ch of text) {
+      if (ch === ' ') { out += '<i class="sp"></i>'; continue; }
+      out += `<span class="l f${Math.floor(r() * 4)} k${Math.floor(r() * 3)}" style="--rt:${((r() - .5) * 14).toFixed(1)}deg;--dy:${((r() - .5) * .14).toFixed(2)}em;--n:${n++}">${ch}</span>`;
+    }
+    return `<span class="rn" role="img" aria-label="${text}">${out}</span>`;
+  }
+  const head = id => `${RV}heads/${id}.webp`;
+  const btns = d => `<div class="btns" data-in><button type="button" class="bb on" style="--n:0" data-go><span>${d.back}</span></button><button type="button" class="bb" style="--n:1"><span>Skills</span><small>${d.sp} SP</small></button><button type="button" class="bb" style="--n:2"><span>Menu</span><small>Party · Equipment</small></button></div>`;
+  const bench = () => `<div class="bench" data-in><small>Bench · +${BENCH.got} EXP</small>${BENCH.list.map(b => `<span${b[3] ? ' class="up"' : ''}><img alt="" src="${head(b[0])}">${b[1]} <b>Lv ${b[2]}${b[3] ? ' ↑' : ''}</b></span>`).join('')}</div>`;
+  const gains = f => (f.gains || []).map((g, i) => `<span style="--n:${i}">${g[0]} <b>+${g[1]}</b></span>`).join('') + (f.learned || []).map(s => `<span class="lr" style="--n:${(f.gains || []).length}">Learned <b>${s}</b></span>`).join('');
+  const dropText = d => d[0] + (d[1] > 1 ? ' ×' + d[1] : '');
+  const extras = d => [].concat(d.pts ? ['+' + d.pts + ' Skill Points'] : [], d.bonus ? ['+' + d.bonus + ' Full-moon bonus'] : [], d.restock ? ['Shops restocked · tier ' + d.restock] : [], d.notes);
+  const tired = f => (f.tired ? '<span class="tg tired">Tired</span>' : '');
+  const phase = p => { const rx = Math.abs(1 - 2 * p) * 50; return `M0,-50A50,50 0 0 1 0,50A${rx.toFixed(2)},50 0 0 ${p < .5 ? 0 : 1} 0,-50Z`; };
+  function dims(id) { return ((window.EQX_REVAMP || {}).fighters || {})[id] || { canvas: [1000, 1100], baseline: 1073, cx: 500, fig: 982 }; }
+  function figHtml(f) {
+    const d = dims(f.id), k = HT[f.id] / d.fig, flip = DRAWN_RIGHT[f.id] ? -1 : 1;
+    return `<div class="fr" style="--flip:${flip};width:calc(var(--fh) * ${(d.canvas[0] * k).toFixed(4)});height:calc(var(--fh) * ${(d.canvas[1] * k).toFixed(4)});left:calc(var(--fh) * ${(-d.cx * k).toFixed(4)});bottom:calc(var(--fh) * ${(-(d.canvas[1] - d.baseline) * k).toFixed(4)});transform-origin:${(d.cx / d.canvas[0] * 100).toFixed(2)}% 100%">${keysOf(f.id).map(key => `<img alt="" data-k="${key}"${key === landK(f.id) ? ' class="on"' : ''} src="${RV}fighters/${f.id}/${key}.webp">`).join('')}</div>`;
+  }
+
+  function build() {
+    const full = variant === 'full', D = full ? MOON : WELL, ph = PHQ.matches, X = ph ? [27, 73, 27, 73] : [17, 39, 61, 83];
+    const ex = extras(D).concat(rare ? ['Rare · The moon looked back · +1 SP'] : []);
+    const pl = (f, i) => `<div class="pl${i > 1 ? ' r1' : ''}" data-in style="--x:${X[i]}cqw"><div class="l1"><b class="nm">${f.name}</b><span class="lv">Lv <b>${f.lv}</b></span></div>
+      <div class="bar"><i style="width:${f.from * 100}%"></i></div><div class="l3"><span>+${fmt(D.exp)} EXP</span>${tired(f)}</div><div class="gn" data-in>${gains(f)}</div></div>`;
+    const ftr = (f, i) => {
+      const lx = Math.max(-1, Math.min(1, (50 - X[i]) / 33)).toFixed(2);
+      return `<div class="ftr${i > 1 ? ' r1' : ''}" style="--x:${X[i]}cqw;--lx:${lx};--ht:${HT[f.id]};--bd:${(-i * .8).toFixed(1)}s">
+        <i class="beam"></i>
+        <svg class="halo" viewBox="-56 -56 112 112" aria-hidden="true"><defs><clipPath id="h-cp${i}"><path d="${phase(f.from)}"/></clipPath></defs><circle class="dk" r="50"/><image href="${MN}" x="-50" y="-50" width="100" height="100" clip-path="url(#h-cp${i})"/><circle class="rg" r="54"/><circle class="bst" r="50"/></svg>
+        <i class="pool"></i><i class="ring"></i>
+        <div class="fig">${figHtml(f)}</div></div>`;
+    };
+    const spl = P.map((f, i) => { const flip = DRAWN_RIGHT[f.id] ? -1 : 1; return `<img alt="" style="left:${[30, 44, 57, 71][i]}%;--flip:${flip};--n:${i}" src="${RV}fighters/${f.id}/moves-4.webp">`; }).join('');
+    return `<i class="sky2"></i><i class="sky"></i>
+      <div class="moon"><i class="glow"></i><img class="cor" alt="" src="${RV}ui/burst.webp"><div class="m"><img alt="" src="${MN}"></div><div class="mb"><img alt="" src="${MN}"></div><i class="tint"></i><i class="sh"></i><i class="lim"></i><i class="ecl"></i><i class="dia"></i></div>
+      ${rare ? `<div class="spl">${spl}<p>The moon looked back</p></div>` : ''}
+      <i class="clouds"></i><i class="clouds c2"></i>
+      <i class="floor"></i>
+      ${P.map(ftr).join('')}
+      <i class="sweep"></i><i class="mist"></i>
+      <canvas class="ash"></canvas>
+      <div class="hd" data-in><span class="kick">${D.title}</span>${rn('CLEARED', full ? 5 : 9)}</div>
+      <div class="tot" data-in><small>EXP</small><b>+0</b></div>
+      <p class="let1" data-in><span>The moon lets go</span></p>
+      ${P.map(pl).join('')}
+      <div class="lootL"><div class="yen" data-in><small>Yen</small><span>¥0</span></div>${D.drops.map((d, i) => `<span class="tag" data-in style="--r:${[-2, 1.5, -1][i % 3]}deg">${dropText(d)}</span>`).join('')}</div>
+      <div class="lootR">${ex.map((t, i) => `<span class="tag ${/^Rare/.test(t) ? 'rare' : 'dk'}" data-in style="--r:${[1.5, -1, 1, -1.5][i % 4]}deg">${t}</span>`).join('')}</div>
+      <div class="foot">${bench()}${btns(D)}</div>`;
+  }
+
+  /* ── The run. Full moon ≈ 9 s (11 rare), Any fight ≈ 6 s (7.6 rare). ── */
+  const TF = { open: 650, dia: 1150, title: 1500, slam: 1750, slamStep: 170, pop: 2650, popStep: 110, tot: 3050, pay: 3250, payStep: 160, payDur: 1900, yen: 5500, dropStep: 160, rare: 6300, rareLen: 2100, let: 6600, bench: 1900, btns: 2250, flakes: 70, mist: 16 };
+  const TA = { open: 0, dia: 0, title: 300, slam: 450, slamStep: 120, pop: 1080, popStep: 80, tot: 1280, pay: 1380, payStep: 110, payDur: 1500, yen: 3400, dropStep: 120, rare: 4000, rareLen: 1700, let: 4300, bench: 1250, btns: 1600, flakes: 38, mist: 8 };
+  function run(done) {
+    const full = variant === 'full', T = full ? TF : TA, D = full ? MOON : WELL;
+    const ftrs = qa('.ftr'), pls = qa('.pl'), halos = qa('.halo'), paths = halos.map(h => h.querySelector('clipPath path')), bars = qa('.pl .bar i');
+    const box = () => stage.getBoundingClientRect();
+    const feet = i => { const b = box(), r = ftrs[i].getBoundingClientRect(); return [r.left - b.left, r.top - b.top]; };
+    const setF = (i, k) => ftrs[i].querySelectorAll('.fr img').forEach(im => im.classList.toggle('on', im.dataset.k === k));
+    const st = P.map(f => ({ n: Math.floor(Math.random() * idleN(f.id)), busy: true }));
+    if (!still) P.forEach((f, i) => every(idleMs(f.id), () => { if (st[i].busy) return; st[i].n = (st[i].n + 1) % idleN(f.id); setF(i, 'idle-' + st[i].n); }));
+    const play = (i, list, ms, then) => { st[i].busy = true; if (still) { const k = list[list.length - 1]; setF(i, k); if (then) then(); return; } list.forEach((k, j) => at(j * ms, () => setF(i, k))); if (then) at(list.length * ms, then); };
+    if (!still) ASH.start(q('canvas.ash'), PHQ.matches ? Math.round(T.flakes * .6) : T.flakes, T.mist);
+
+    // 1. the moon comes out
+    if (full) { at(T.open, () => stage.classList.add('open')); at(T.dia, () => { if (!still) retrig(q('.moon .dia'), 'go'); }); }
+    else at(30, () => stage.classList.add('open'));
+    at(T.title, () => { flash(); shake(); show('.hd'); });
+    // 2. they slam in as silhouettes, then pop into colour
+    P.forEach((f, i) => at(T.slam + i * T.slamStep, () => {
+      ftrs[i].classList.add('land'); setF(i, landK(f.id));
+      at(still ? 0 : 280, () => { retrig(ftrs[i].querySelector('.ring'), 'go'); shake(true); if (!still) { const [x, y] = feet(i); ASH.burst(x, y, 14, 'rgba(154,127,124,.9)'); } });
+      at(still ? 0 : 560, () => { st[i].busy = false; st[i].n = 0; setF(i, 'idle-0'); });
+    }));
+    P.forEach((f, i) => at(T.pop + i * T.popStep, () => {
+      ftrs[i].classList.add('lit'); if (i === 0) flash(true);
+      at(still ? 0 : 600, () => ftrs[i].classList.add('breathe'));
+      pls[i].classList.add('in');
+    }));
+    // 3. EXP: the total counts, each fighter's moon waxes and their rim light grows with it
+    at(T.tot, () => { show('.tot'); count(q('.tot b'), 0, D.exp, T.payDur + 300, '+'); });
+    const draw = (i, v) => { const p = Math.min(.999, Math.max(.001, v)); paths[i].setAttribute('d', phase(p)); bars[i].style.width = v * 100 + '%'; ftrs[i].style.setProperty('--ra', (.35 + .55 * v).toFixed(3)); ftrs[i].style.setProperty('--rg', (.18 + .35 * v).toFixed(3)); };
+    P.forEach((f, i) => pay(f, T.pay + i * T.payStep, T.payDur, v => draw(i, v), () => {
+      // level up: the moon flashes bone, a shaft of moonlight, the win frames into the pose, the badge
+      const fx = ftrs[i], h = halos[i];
+      h.classList.add('full'); at(700, () => h.classList.remove('full'));
+      retrig(fx.querySelector('.beam'), 'go'); flash(true); shake();
+      if (!still) { const [x, y] = feet(i), b = box(); ASH.burst(x, y - b.height * .3, 22, 'rgba(246,239,233,.95)', true); }
+      play(i, upSeq(f.id), HQ[f.id] ? 110 : 170, () => { setF(i, LVP[f.id]); retrig(fx, 'hop'); });
+      fx.insertAdjacentHTML('beforeend', `<img class="lvb${BADGE_L[f.id] ? ' l' : ''}" alt="Level up" src="${LV}badge.webp">`);
+      const b = pls[i].querySelector('.lv b'); b.textContent = f.lv + 1; retrig(b, 'flip');
+      pls[i].querySelector('.l3').insertAdjacentHTML('beforeend', '<span class="tg up">Level up!</span>');
+      pls[i].querySelector('.gn').classList.add('in');
+    }));
+    // 4. the payout, in E's paper and Didot
+    at(T.yen, () => { show('.yen'); count(q('.yen span'), 0, D.yen, 800, '¥'); });
+    qa('.lootL .tag, .lootR .tag').forEach((t, i) => at(T.yen + 150 + i * T.dropStep, () => t.classList.add('in')));
+    // Rare: their shadows rise onto the moon's face (on Any fight the moon turns red for it)
+    let L = T.let;
+    if (rare) {
+      at(T.rare, () => { if (!full) stage.classList.add('blood'); q('.spl').classList.add('up'); stage.classList.add('witness'); if (!full) flash(); });
+      L += T.rareLen;
+    }
+    // 5. the moon lets go: red drains to bone, a bone sweep across the party, everyone settles into the victory frame
+    at(L, () => {
+      stage.classList.add('let'); stage.classList.remove('blood', 'witness'); show('.let1'); ASH.letGo();
+      if (rare) q('.spl').classList.add('gone');
+      at(full ? 500 : 250, () => { if (!still) retrig(q('.sweep'), 'go'); });
+      P.forEach((f, i) => at((full ? 700 : 350) + i * 120, () => play(i, HQ[f.id] ? ['moves-3', 'moves-4'] : ['moves-4'], 130, () => setF(i, 'moves-4'))));
+    });
+    at(L + T.bench, () => show('.bench'));
+    at(L + T.btns, () => { show('.btns'); done(); });
+  }
+
+  /* ── Play: build, wait for the art, run ── */
+  function play(skip) {
+    halt();
+    still = RMQ.matches || $('bStill').getAttribute('aria-pressed') === 'true' || /[?&]rm=1\b/.test(location.search);
+    FAST = !!skip; running = true;
+    F.classList.toggle('still', still);
+    stage.className = 'st ld' + (variant === 'any' ? ' any' : '') + (rare ? ' rare' : '');
+    stage.innerHTML = build() + '<i class="flash"></i>';
+    $('cap').innerHTML = CAPS[variant] + (rare ? ' <b>Rare:</b> the party\'s shadows rise onto the moon before it lets go.' : '');
+    const g = gen, imgs = qa('img');
+    let left = imgs.length, started = false;
+    const go = () => { if (started || g !== gen) return; started = true; LD.hidden = true; stage.classList.remove('ld'); RUN(() => { running = false; }); };
+    const one = () => { if (--left <= 0) go(); };
+    LD.hidden = imgs.every(im => im.complete);
+    imgs.forEach(im => { if (im.complete) one(); else { im.addEventListener('load', one, { once: true }); im.addEventListener('error', one, { once: true }); } });
+    if (!imgs.length) go();
+    setTimeout(go, 6000);
+  }
+  // a skip lands everything at once; the canvas keeps drifting
+  function RUN(done) { run(done); if (FAST && !still) ASH.letGo(); }
+  function pick(v) { variant = v; [...$('cV').querySelectorAll('[data-v]')].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false')); play(); }
+  $('cV').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) pick(b.dataset.v); });
+  $('bPlay').addEventListener('click', () => play());
+  $('bRare').addEventListener('click', e => { rare = !rare; e.currentTarget.setAttribute('aria-pressed', rare ? 'true' : 'false'); play(); });
+  $('bStill').addEventListener('click', e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); play(); });
+  // A click on the picture (or Enter) skips to the end while it plays; Continue plays it again.
+  const skipOrReplay = goBtn => { if (goBtn) play(); else if (running) play(true); };
+  F.addEventListener('click', e => { if (e.target.closest('.bb') && !e.target.closest('[data-go]')) return; skipOrReplay(!!e.target.closest('[data-go]')); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('button, a, input')) return; e.preventDefault(); skipOrReplay(!running); });
+  PHQ.addEventListener('change', () => play());
+  RMQ.addEventListener('change', () => play());
+  window.__res3 = { pick, play, rare: on => { rare = !!on; $('bRare').setAttribute('aria-pressed', rare ? 'true' : 'false'); play(); }, state: () => ({ variant, rare, still, running }),
+    freeze: () => { gen++; timers.forEach(clearTimeout); ivs.forEach(clearInterval); ASH.stop(); document.getAnimations().forEach(x => x.pause()); } }; // test hook (stills)
+  if (/[?&]rare=1\b/.test(location.search)) { rare = true; $('bRare').setAttribute('aria-pressed', 'true'); }
+  pick(/[?&]v=any\b/.test(location.search) ? 'any' : 'full');
+})();
+</script>
+</body>
+</html>
