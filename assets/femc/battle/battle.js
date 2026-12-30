@@ -4788,7 +4788,7 @@
         unit: mid => (B ? B.party().find(p => p.mid === mid) : null), setCtl: c => { ctl = c; } }); } } catch (x) { ctl = null; } }
     let first = true;
     for (;;) {
-      const go = await resultsScreen(o, g, first);
+      const go = await resultsMoon(o, g, first) || await resultsScreen(o, g, first);
       first = false;
       if (go === 'tree') { await new Promise(r => treeScreen(r)); continue; }
       if (go === 'party') { await new Promise(r => partyScreen(r)); continue; }
@@ -4796,6 +4796,28 @@
       if (go === 'menu') { await fieldMenu('party'); continue; }
       return go;
     }
+  }
+  /* Equinox's results screen, "the moon lets go" (equinox/battle/results-moon.js, Kat's demo 179, Dec 29: window.FemcResults =
+     { on(o, g) → bool, run(api) → Promise<'next' | 'tree' | 'party' | 'equip' | 'menu'> }), in place of resultsScreen with the same
+     returns, keys (buttonNav), marks and level-up sound. Unset (Solstice, practice) or a failure: null, so resultsScreen runs. */
+  function bigWin(o) {
+    if (o.op || o.reaper) return true;
+    const sp = curSpec || {};
+    if (sp.op || sp.boss || sp.reaper || sp.nav === 'guardian' || sp.nav === 'superboss') return true;
+    try { return !!(B && B.foes && B.foes().some(f => f.boss || f.reaper || /^(guard_|super_|climb-)/.test(f.kind || ''))); } catch (e) { return false; }
+  }
+  async function resultsMoon(o, g, first) {
+    const FR = window.FemcResults;
+    try { if (!FR || !FR.on(o, g)) return null; } catch (e) { return null; }
+    screen = 'results';
+    root.classList.remove('bt-in-battle');
+    music.play('floor');
+    try {
+      return await FR.run({ o, g, first, save, D, E, need, show, sfx, mark, buttonNav, setCtl: c => { ctl = c; }, pimg,
+        poseFrames: mid => (FIGHTER_POSES[mid] ? posedFrames(mid) : null), wornPose, BR: !!BR, shopTier: shopTier(),
+        tired: mid => !!(run && run.tired && run.tired[mid]), big: bigWin(o), rating: (o.out && o.out.rating) || null,
+        speed: testSpeed || save.speed || 1, rush: !!(rushOn && rushFast()), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, shake: ST().shake !== false, phone });
+    } catch (e) { ctl = null; return null; }
   }
   const OWN_HD = { dir: 'assets/femc/profile/solar-poses/', have: ['peace'] }; // practice (no Wardrobe data): her own HD poses
   /* The handoff hub's figure (Kat, Nov 10: the old femc.webp looked outdated): the worn outfit's HD pose, else her own updated
