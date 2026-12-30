@@ -251,7 +251,7 @@
     { n: "Her own name was in the forties. The surname box on the list was blank, like the register's, a gap with a first name after it. Nobody near her seemed to see it. She'd stopped expecting them to." },
     { s: 'junpei', f: 'surprised', t: "Where's Haechan. Where is he. I need to know. I need to know I beat a guy who's been to *college*." },
     { s: 'hanni', f: 'neutral', t: "Junpei. Look up." },
-    { n: "Junpei looked up. *Lee Donghyuck*, thirty-first, in the middle of the page, in the middle of everything, not good and not bad, exactly the place on a list where nobody looks twice. Junpei was eighty-sixth. He looked at the two numbers for a while as if they might change places if he gave them time." },
+    { n: "Junpei looked up. *Lee Donghyuck*, thirty-first, in the middle of the page, in the middle of everything, not good and not bad, exactly the place on a list where nobody looks twice. Junpei was thirty-ninth, three from the bottom. He looked at the two numbers for a while as if they might change places if he gave them time." },
     { n: "Haechan came out of the classroom behind them with his hands in his pockets and stood at the back of the crowd, taller than most of it, and read the list without any expression at all, and then read it again, and Solar saw him find her name, in the forties, with the gap in front of it, and stop on it." },
     { s: 'junpei', f: 'sad', t: "Thirty-first. *Thirty-first.* You slept through classics for a *month*." },
     { s: 'haechan', f: 'neutral', t: "I've done this before. Twice. The trick is you aim for the middle. Nobody calls your parents about the middle." },
