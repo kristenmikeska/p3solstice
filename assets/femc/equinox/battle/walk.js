@@ -140,7 +140,8 @@
     const bn = blockOf(floor), lay = layout(floor, map);
     const party = (api.units || []).map(u => u.mid).filter(id => id !== 'solar' && has(id, 'walk')).slice(0, 3);
     const landing = !!floor.landing, arrive = map.steps === 0 && !RM();
-    S = { map, floor, bn, lay, party, landing, sky: !!floor.sky, fb: !!floor.descent && bn !== floor.blockId,   // fb: the descent on a borrowed block's layers (no events art, no title card) ush: null, ushN: 0, t: 0, cam: { x: 0 }, shake: { t: 0, m: 0, T: 1, x: 0, y: 0 },
+    S = { map, floor, bn, lay, party, landing, sky: !!floor.sky, fb: !!floor.descent && bn !== floor.blockId,
+      ush: null, ushN: 0, t: 0, cam: { x: 0 }, shake: { t: 0, m: 0, T: 1, x: 0, y: 0 },   // fb: the descent on a borrowed block's layers (no events art, no title card)
       P: mk('solar'), F: party.map((id, i) => Object.assign(mk(id), { i, look: 0, lookT: 2 + i * 1.7 })), crumbs: [], cBase: 0,
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
       aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
