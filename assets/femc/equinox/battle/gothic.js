@@ -53,9 +53,11 @@
   const info = w => { const d = R.fighters[LA(w)]; return d && d.sheets && d.sheets.idle ? d : null; };
   const frameSrc = (w, s, n) => BASE + 'fighters/' + LA(w) + '/' + s + '-' + n + '.webp' + FV;
   // Which way each fighter was drawn (checked by eye, Dec 2); everyone faces the Shadows (left) on screen.
-  const DRAWN = { solar: 'left', haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right', hanni: 'left', hyein: 'left',
-    yunjin: 'left', jihoon: 'right', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
+  const DRAWN = { solar: 'left', haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right', hanni: 'right', hyein: 'right',
+    yunjin: 'right', jihoon: 'right', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
     chaewon: 'left', sakura: 'left', kazuha: 'left', eunchae: 'left' }; // Act VI's four: TODO(Kat) check by eye
+  // An alias's own sheets drawn the other way from its fighter's (Act VI's awakened Yunjin keeps her old left-facing frames)
+  const DRAWN_ART = { 'yunjin-awakened': 'left' };
   const DASH_FLIP = { aigis: 1, mitsuru: 1, junpei: 1 };
   // Solar's remade frames (EQUINOX-ART-TODO 90, Dec 19): her sheets hold 8-11 frames, so her moves run through these longer
   // lists at shorter steps; slots 0-5 of each sheet keep the old meanings (rest poses, single poses), the new in-betweens sit
@@ -75,7 +77,9 @@
   FLOW.haechan = FLOW.solar; FLOW.jungwon = FLOW.solar;  // Dec 20: Jungwon's remake has the same frame map
   FLOW.minji = FLOW.solar;  // Dec 30: Minji's remake (MJR-1..54) too: draw-release shots, analyze point, pass wave, bow-planted win
   FLOW.jihoon = FLOW.solar;  // Dec 30: Jihoon's remake (JHR-1..54) too, drawn facing right now: punch / hook / kick, power punch, hand-in-pocket win
-  const IDLE_MS = { solar: 255, haechan: 255, jungwon: 255, minji: 255, jihoon: 255 }, TICK = 85;
+  FLOW.hanni = FLOW.hyein = FLOW.yunjin = FLOW.solar;  // Dec 30: their remakes (HNR / HYR / YJR-1..54) too, all drawn facing right now:
+  //   Hanni's twin blades, Hyein's rope darts, Yunjin's belled chain
+  const IDLE_MS = { solar: 255, haechan: 255, jungwon: 255, minji: 255, jihoon: 255, hanni: 255, hyein: 255, yunjin: 255 }, TICK = 85;
   const fw = (f, key, list, ms) => { const x = FLOW[f.mid] && FLOW[f.mid][key]; return x || [list, ms]; };
   const ATK_HITS = [[300, 2], [470, 3], [780, 4], [980, 5]];
   // standing heights, Solar = 1 (body-place.js's sizing targets)
@@ -131,7 +135,7 @@
   }
   function face(f) {
     // base: drawn right → mirror so they face left; escape glance turns them; the flipped dash frames turn again
-    let m = DRAWN[f.mid] === 'right';
+    let m = (DRAWN_ART[LA(f.mid)] || DRAWN[f.mid]) === 'right';
     if (f.flip) m = !m;
     if (f.dash && DASH_FLIP[f.mid]) m = !m;
     f.el.classList.toggle('mir', m);

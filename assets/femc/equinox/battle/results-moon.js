@@ -65,8 +65,8 @@
      Solar's canvas and poses (fam 'solar'). */
   const HT_SOLAR = 1.03;
   const BODY = { solar: 963, haechan: 922, jungwon: 955, minji: 1024 };  // minji: her remade frames (Dec 30)
-  const HH = { aigis: 994, akihiko: 977, chaewon: 983, eunchae: 973, haechan: 940, 'haechan-awakened': 947, hanni: 983, hyein: 973, jihoon: 982, jungwon: 963,
-    junpei: 906, kazuha: 900, ken: 898, minji: 972, mitsuru: 975, sakura: 973, shinjiro: 982, solar: 977, 'solar-awakened': 968, yukari: 950, yunjin: 975, 'yunjin-awakened': 986 };
+  const HH = { aigis: 994, akihiko: 977, chaewon: 983, eunchae: 973, haechan: 940, 'haechan-awakened': 947, hanni: 979, hyein: 969, jihoon: 982, jungwon: 963,
+    junpei: 906, kazuha: 900, ken: 898, minji: 972, mitsuru: 975, sakura: 973, shinjiro: 982, solar: 977, 'solar-awakened': 968, yukari: 950, yunjin: 966, 'yunjin-awakened': 986 };
   // Frame height / idle-0 height. The demo's hand measures for its four (Solar's raised hand and the boys standing up out of a crouch);
   // the rest alpha-measured the same way as HH (ratios under .9 are crouches and never resized).
   const FH = {
@@ -75,20 +75,21 @@
     jungwon: { 'moves-2': 1.015, 'moves-8': 1.02, 'moves-4': 1.046, 'commands-5': 1.024 },
     aigis: { 'commands-5': .988 }, akihiko: { 'moves-2': 1.115, 'moves-3': 1.091, 'moves-4': 1.125, 'commands-5': 1.064 },
     chaewon: { 'moves-2': 1.1, 'moves-3': 1.1, 'moves-4': 1.098 }, eunchae: { 'moves-3': .958, 'moves-4': .972, 'commands-5': .956 },
-    'haechan-awakened': { 'moves-2': 1.15, 'moves-3': 1.146, 'moves-4': 1.149 }, hanni: { 'moves-3': 1.011, 'commands-5': .934 },
-    hyein: { 'commands-5': 1.025 },
+    'haechan-awakened': { 'moves-2': 1.15, 'moves-3': 1.146, 'moves-4': 1.149 },
     junpei: { 'moves-2': 1.038, 'moves-3': 1.07, 'moves-4': 1.051, 'commands-5': .988 }, kazuha: { 'moves-2': 1.134, 'moves-3': 1.212, 'moves-4': 1.147, 'commands-5': 1.068 },
     ken: { 'moves-2': 1.12, 'moves-3': 1.088, 'moves-4': 1.108, 'commands-5': 1.062 }, mitsuru: { 'moves-2': .99, 'moves-4': .99, 'commands-5': .935 },
     sakura: { 'moves-2': 1.122, 'moves-3': 1.128, 'moves-4': 1.125, 'commands-5': 1.015 }, shinjiro: { 'moves-3': 1.026, 'commands-5': 1.023 },
     'solar-awakened': { 'moves-2': .985, 'moves-3': 1.022, 'moves-4': 1.02, 'commands-5': .94 }, yukari: { 'moves-2': 1.029, 'moves-3': 1.033, 'moves-4': 1.025, 'commands-5': 1.04 },
-    yunjin: { 'moves-3': .975, 'commands-5': 1.01 }, 'yunjin-awakened': { 'moves-2': .988, 'commands-5': 1.088 }
+    'yunjin-awakened': { 'moves-2': .988, 'commands-5': 1.088 }
   };
   // idle-0 head centre, px across the canvas (their little moon sits behind it): the demo's four by eye, the rest alpha-measured
-  const HEADX = { solar: 563, haechan: 659, jungwon: 1061, minji: 540, aigis: 556, akihiko: 547, chaewon: 572, eunchae: 564, 'haechan-awakened': 580, hanni: 569,
-    hyein: 500, jihoon: 482, junpei: 674, kazuha: 466, ken: 603, mitsuru: 575, sakura: 574, shinjiro: 613, 'solar-awakened': 609, yukari: 505, yunjin: 555, 'yunjin-awakened': 552 };
+  const HEADX = { solar: 563, haechan: 659, jungwon: 1061, minji: 540, aigis: 556, akihiko: 547, chaewon: 572, eunchae: 564, 'haechan-awakened': 580, hanni: 536,
+    hyein: 514, jihoon: 482, junpei: 674, kazuha: 466, ken: 603, mitsuru: 575, sakura: 574, shinjiro: 613, 'solar-awakened': 609, yukari: 505, yunjin: 541, 'yunjin-awakened': 552 };
   // gothic.js DRAWN: these were drawn facing right, so they're mirrored to face the Shadows on the left
-  const DRAWN_RIGHT = { haechan: 1, jungwon: 1, minji: 1, jihoon: 1, yukari: 1, aigis: 1 };  // jihoon: his remade frames (Dec 30)
-  const BADGE_L = { solar: 1, minji: 1 }; // the LEVEL UP badge goes on the side away from the raised hand
+  const DRAWN_RIGHT = { haechan: 1, jungwon: 1, minji: 1, jihoon: 1, hanni: 1, hyein: 1, yunjin: 1, yukari: 1, aigis: 1 };  // jihoon, hanni, hyein, yunjin:
+  //   their remade frames (Dec 30)
+  const ART_LEFT = { 'yunjin-awakened': 1 };  // an alias drawn facing left though its fighter's own frames face right (gothic.js DRAWN_ART)
+  const BADGE_L = { solar: 1, minji: 1, hanni: 1, hyein: 1, yunjin: 1 }; // the LEVEL UP badge goes on the side away from the raised hand
 
   /* ── Who stands where, and in which frames ── */
   function fighterOf(api, m) {
@@ -100,7 +101,7 @@
       const fam = key === 'solar' || (R.lookOwner && R.lookOwner[key] === 'solar') ? 'solar' : key;
       const hq = (d.sheets.idle || 0) >= 8, n = d.sheets.idle;
       const lvp = hq ? (fam === 'solar' ? 'commands-5' : 'commands-9') : 'commands-5';
-      return { kind: 'rv', mid, key, fam, d, hq, flip: DRAWN_RIGHT[mid] ? -1 : 1, ht: mid === 'solar' ? HT_SOLAR : 1,
+      return { kind: 'rv', mid, key, fam, d, hq, flip: DRAWN_RIGHT[mid] && !ART_LEFT[key] ? -1 : 1, ht: mid === 'solar' ? HT_SOLAR : 1,
         idle: [...Array(n).keys()].map(i => 'idle-' + i), idleMs: hq ? 255 : 340, up: hq ? ['moves-2', 'moves-8', 'moves-3'] : ['moves-2', 'moves-3'],
         land: hq ? 'moves-3' : 'idle-0', lvp, end: hq ? ['moves-3', 'moves-4'] : ['moves-4'], win: 'moves-4', src: k => RV + 'fighters/' + key + '/' + k + '.webp' + FV() };
     }
@@ -397,7 +398,7 @@
           flash(true); shake();
           if (stepping) { const [x, y] = feet(i), b = box(); burst(x, y - b.height * .3, 22, 'rgba(246,239,233,.95)', true); }
           playSeq(i, f.up, f.hq ? 110 : 170, () => { setF(i, f.lvp); if (!FAST) retrig(fx, 'hop'); });
-          fx.insertAdjacentHTML('beforeend', `<img class="lvb${BADGE_L[p.id] ? ' l' : ''}" alt="Level up" src="${LVB}">`);
+          fx.insertAdjacentHTML('beforeend', `<img class="lvb${BADGE_L[p.id] && !ART_LEFT[f.key] ? ' l' : ''}" alt="Level up" src="${LVB}">`);
           const b = pls[i].querySelector('.lv b'); b.textContent = p.lv; if (!FAST) retrig(b, 'flip');
           pls[i].querySelector('.l3').insertAdjacentHTML('beforeend', '<span class="tg up">Level up!</span>');
           pls[i].querySelector('.gn').classList.add('in');

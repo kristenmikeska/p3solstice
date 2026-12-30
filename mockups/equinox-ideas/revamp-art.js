@@ -31,8 +31,9 @@
   var RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   // Which way each fighter was drawn (checked by eye on idle-0 / attack-0..3, Dec 2; the game's equinox/battle/gothic.js uses the
   // same map). DASH_FLIP: Aigis's, Mitsuru's and Junpei's dash frames (moves-0 / 1) were drawn the other way; Kat agreed they flip.
-  var DRAWN = { solar: 'left', hanni: 'left', yunjin: 'left', hyein: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
-    haechan: 'right', jungwon: 'right', minji: 'right', jihoon: 'right', yukari: 'right', aigis: 'right' };
+  var DRAWN = { solar: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
+    haechan: 'right', jungwon: 'right', minji: 'right', jihoon: 'right', hanni: 'right', hyein: 'right', yunjin: 'right',
+    yukari: 'right', aigis: 'right' };
   var DASH_FLIP = { aigis: 1, mitsuru: 1, junpei: 1 };
   var ELS = { sl: 'sl', slash: 'sl', st: 'st', strike: 'st', pi: 'pi', pierce: 'pi', fi: 'fi', fire: 'fi', ic: 'ic', ice: 'ic', bu: 'ic', bufu: 'ic',
     el: 'el', elec: 'el', electric: 'el', zio: 'el', wi: 'wi', wind: 'wi', garu: 'wi', li: 'li', light: 'li', bless: 'li', da: 'da', dark: 'da', curse: 'da',
