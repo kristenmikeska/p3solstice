@@ -83,7 +83,7 @@
             { dating: 'haechan', t: 'The third time he goes down he takes her with him, and they lie in the drift where they landed, his glove on her cheek, until the instructor coughs.' }],
           jungwon: [{ who: 'jungwon', m: 'neutral', t: 'Bend your knees. Look where you want to go, not where you’re afraid of going. …It says so on the sign. I think it’s good advice generally.' },
             { dating: 'jungwon', t: 'He skis backward in front of her the whole way down, holding both her hands, and doesn’t look behind him once.' }] } },
-      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift', walk: false, ic: 1, cg: { n: 'eqx-trip-snow-liftride', who: ['akihiko', 'minji'] }, who: ['akihiko', 'minji', 'mitsuru'], lines: {
+      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-trip-snow-lift-r', walk: false, ic: 1, cg: { n: 'eqx-trip-snow-liftride', who: ['akihiko', 'minji'] }, who: ['akihiko', 'minji', 'mitsuru'], lines: {
         akihiko: 'Akihiko races her down the blue run and waits at the bottom pretending he wasn’t out of breath.',
         minji: 'On the lift Minji says, “Look,” and the clouds are below them, flat as a floor.',
         mitsuru: 'Mitsuru skis like she was born doing it, and slows down without being asked so Solar can keep up.', _: '' },
@@ -152,7 +152,7 @@
     ], () => done());
   }
   function lasttop(T, done) {
-    say(T, 'eqx-trip-snow-lift', 'brightness(.7) saturate(.8)', [
+    say(T, 'eqx-trip-snow-lift-r', 'brightness(.7) saturate(.8)', [
       { k: 'Day 1 · Dusk<small>The top lift</small>', sfx: 'metal', t: 'The last chair up is nearly empty. The cable hums. Under her skis the trees go by in rows, each one carrying its own weight of snow, none of them moving.' },
       { t: 'From up here the lodge is one yellow window. Everything else is blue. The cold has a sound, a kind of ringing, like a glass somebody has just stopped touching.' },
       { t: '(Solar looks back down the line of chairs.) They’re all empty behind me. I’m the last one up. I knew that. It’s different, knowing it and seeing it.' },

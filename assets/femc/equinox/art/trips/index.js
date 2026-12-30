@@ -2769,6 +2769,7 @@ window.EQX_TRIPS = {
  "lanterns": {
   "bg": [
    "fireworks",
+   "fireworks-r",
    "river-lanterns",
    "river-red",
    "roof",
@@ -5063,6 +5064,7 @@ window.EQX_TRIPS = {
    "fireplace",
    "lift",
    "lift-night",
+   "lift-r",
    "lodge-day",
    "lodge-night",
    "sled",

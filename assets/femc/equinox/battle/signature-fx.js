@@ -57,7 +57,10 @@ window.FemcSigFX = (() => {
     'sig-solar-low-tide sig-solar-sunrise sig-solar-theurgy sig-solar-victory-lap sig-yukari-gale-arrow sig-yukari-theurgy sig-yunjin-bell-lash ' +
     'sig-yunjin-flower-road sig-yunjin-lantern-road sig-yunjin-spirit-bells sig-yunjin-theurgy ' +
     'sig-minji-focus-pull sig-chaewon-birth-order sig-sakura-stage-fright ' +
-    'sig-haechan-dark-of-moon sig-jungwon-north-wall sig-minji-fill-light sig-jihoon-gold-come-out sig-akihiko-bolt-cross').split(' '));  // Dec 29: the first third-signature sheets
+    'sig-haechan-dark-of-moon sig-jungwon-north-wall sig-minji-fill-light sig-jihoon-gold-come-out sig-akihiko-bolt-cross ' +
+    'sig-akihiko-shadowboxing sig-yukari-headwind sig-yukari-windbreak sig-junpei-bases-loaded sig-junpei-hey-batter sig-mitsuru-winter-rose ' +
+    'sig-mitsuru-balestra sig-aigis-target-lock sig-aigis-strafe sig-shinjiro-tenderize sig-shinjiro-horsebreaker sig-koromaru-wolfsbane ' +
+    'sig-koromaru-komainu sig-ken-retribution sig-ken-turning-wheel sig-chaewon-theurgy').split(' '));  // Dec 29: the first third-signature sheets
   const ART_NAME = { moon_static: 'sig-haechan-moonlit-static', daybreak: 'sig-solar-daybreak' };
   const artOf = (id, who) => { if (!id) return null; const n = id.startsWith('th-') ? `sig-${id.slice(3)}-theurgy` : ART_NAME[id] || (who ? `sig-${who}-${id.replace(/_/g, '-')}` : null); return n && SHEETS.has(n) ? n : null; };
   const imgs = {}; let artOn = true;

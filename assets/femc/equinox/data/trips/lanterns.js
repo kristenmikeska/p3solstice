@@ -230,7 +230,7 @@
   // the demo's 8 p.m. slot (the bridge and the roof), as the afternoon's plan: where to hold a spot
   const SPOT = { title: 'River fireworks · <span>the evening</span>', sub: '8/22 · the river', slots: [
     { k: 'Before dark', q: 'The fireworks start at nine. Who’s holding the good spot?', places: [
-      { n: 'The bridge', s: 'crowded, the best view', bg: 'eqx-trip-lanterns-fireworks', walk: false, ic: 3, spot: 'bridge', who: ['haechan', 'jihoon', 'yunjin', 'junpei'], lines: {
+      { n: 'The bridge', s: 'crowded, the best view', bg: 'eqx-trip-lanterns-fireworks-r', walk: false, ic: 3, spot: 'bridge', who: ['haechan', 'jihoon', 'yunjin', 'junpei'], lines: {
         haechan: 'He holds the spot on the bridge for an hour, elbows out, and won’t let anyone else stand in it.',
         jihoon: 'Jihoon brought a real camera. He gives it to Solar and says she has the better eye.',
         yunjin: 'Yunjin claims the spot by singing until the people next to them move.',
@@ -295,7 +295,7 @@
     jihoon: 'Jihoon holds her drink so both her hands are free for the camera, and steals a sip every time she looks away.' };
   function dark(T, done) {
     const s = T.st;
-    setBg(T, s.picks.spot === 'roof' ? 'eqx-trip-lanterns-roof' : 'eqx-trip-lanterns-fireworks', 'brightness(.5)');
+    setBg(T, s.picks.spot === 'roof' ? 'eqx-trip-lanterns-roof' : 'eqx-trip-lanterns-fireworks-r', 'brightness(.5)');
     const L = [
       { k: '8/22 · Half past eight<small>Waiting for nine</small>', t: 'After the boats there’s half an hour of nothing, and everyone lies back in it. The stalls have turned their lights down. Children have been told to stop running, and haven’t.' },
       { who: 'yukari', m: 'neutral', t: 'Okay, who’s got the bug spray. I’m being eaten. I’m being eaten in a yukata.' },
@@ -392,7 +392,7 @@
   /* ── the fireworks, photographed (9 p.m.) ── */
   const COLS = ['#d7102c', '#f6efe9', '#ff5a5f', '#8f0b1f', '#ffb38a'];
   function burstHtml(c, n, r) { let h = ''; for (let i = 0; i < n; i++) h += `<i style="--a:${i * 360 / n}deg;--c:${c};--r:${r}cqh"></i>`; return h; }
-  const SPOT_BG = { bridge: 'eqx-trip-lanterns-fireworks', roof: 'eqx-trip-lanterns-roof' };
+  const SPOT_BG = { bridge: 'eqx-trip-lanterns-fireworks-r', roof: 'eqx-trip-lanterns-roof' };
   function fireworks(T, done) {
     const s = T.st;
     setBg(T, SPOT_BG[s.picks.spot] || SPOT_BG.bridge, 'brightness(.55)');
@@ -534,7 +534,7 @@
   const BR_CG = { haechan: 'bridge-haechan', jungwon: 'bridge-jungwon', minji: 'bridge-minji', jihoon: 'bridge-jihoon', mitsuru: 'bridge-mitsuru', hyein: 'bridge-friends', hanni: 'bridge-friends', yunjin: 'bridge-friends' };
   function bridge(T, done) {
     const F = T.F, s = T.st;
-    setBg(T, 'eqx-trip-lanterns-fireworks', 'brightness(.45)');
+    setBg(T, 'eqx-trip-lanterns-fireworks-r', 'brightness(.45)');
     // paper boats drifting out under the bridge (the demo's lights on the water, as the race's boats)
     const fl = T.dyn(F, 'flo');
     const bs = [];
@@ -563,7 +563,7 @@
   }
 
   D.fireworks = {
-    id: 'fireworks', art: 'lanterns', title: 'River fireworks', place: 'The river', music: 'trip', bg: 'eqx-trip-lanterns-fireworks', odds: -1,
+    id: 'fireworks', art: 'lanterns', title: 'River fireworks', place: 'The river', music: 'trip', bg: 'eqx-trip-lanterns-fireworks-r', odds: -1,
     cal: { from: '8/22', to: '8/22', place: 'River fireworks', slots: ['early', 'after', 'evening', 'late'], note: 'The river fireworks festival: paper boats at dusk, fireworks at nine.' /* NEW */ },
     cast: CAST,
     days: { '8/22': { early: 'invite', after: ['plan', 'gather'], evening: ['boats', 'dark', 'fireworks'], late: ['bridge', 'home'] } },
