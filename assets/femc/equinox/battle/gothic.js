@@ -54,7 +54,7 @@
   const frameSrc = (w, s, n) => BASE + 'fighters/' + LA(w) + '/' + s + '-' + n + '.webp' + FV;
   // Which way each fighter was drawn (checked by eye, Dec 2); everyone faces the Shadows (left) on screen.
   const DRAWN = { solar: 'left', haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right', hanni: 'left', hyein: 'left',
-    yunjin: 'left', jihoon: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
+    yunjin: 'left', jihoon: 'right', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
     chaewon: 'left', sakura: 'left', kazuha: 'left', eunchae: 'left' }; // Act VI's four: TODO(Kat) check by eye
   const DASH_FLIP = { aigis: 1, mitsuru: 1, junpei: 1 };
   // Solar's remade frames (EQUINOX-ART-TODO 90, Dec 19): her sheets hold 8-11 frames, so her moves run through these longer
@@ -74,7 +74,8 @@
   } };
   FLOW.haechan = FLOW.solar; FLOW.jungwon = FLOW.solar;  // Dec 20: Jungwon's remake has the same frame map
   FLOW.minji = FLOW.solar;  // Dec 30: Minji's remake (MJR-1..54) too: draw-release shots, analyze point, pass wave, bow-planted win
-  const IDLE_MS = { solar: 255, haechan: 255, jungwon: 255, minji: 255 }, TICK = 85;
+  FLOW.jihoon = FLOW.solar;  // Dec 30: Jihoon's remake (JHR-1..54) too, drawn facing right now: punch / hook / kick, power punch, hand-in-pocket win
+  const IDLE_MS = { solar: 255, haechan: 255, jungwon: 255, minji: 255, jihoon: 255 }, TICK = 85;
   const fw = (f, key, list, ms) => { const x = FLOW[f.mid] && FLOW[f.mid][key]; return x || [list, ms]; };
   const ATK_HITS = [[300, 2], [470, 3], [780, 4], [980, 5]];
   // standing heights, Solar = 1 (body-place.js's sizing targets)
