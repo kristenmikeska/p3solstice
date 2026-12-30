@@ -17,6 +17,11 @@
      home-r / home-s / home-h   the three homes (New York, Incheon, Seoul). Every message Solar sends goes out and comes
                    back read, never answered (story-act5.js eqx-three-phones, 3/2, is the one night anything comes back).
                    Each arrives as a read receipt (`sys`) and offers what she writes next; she may close the phone.
+                   Dec 29 2026 (Kat: "why text home if they're here"): from 8/26 the parents here write from the phones
+                   they were given in town (lees / leehouse / kims, new numbers); the home threads stay the numbers at
+                   home, which still come back read. In every entry from 8/26 on Solar says why she keeps writing there
+                   (a `then` line from 'solar' is a second bubble of her own). `home` below lists the three threads for
+                   the phone UI, which is to give them their own place, apart from her everyday messages.
      lees / leehouse / kims     the parents here, from 8/26 (they arrive in the Personaverse 8/25), with Jaehyun / Haechan.
                    Mothers are silent 9/23 → 11/23 (taken; back, seamed, from eqx-seams), fathers carry on.
      1:1 threads by speaker id (haechan, akihiko, jungwon, jihoon, minji, hanni, hyein, yunjin, jaehyun, junpei, yukari,
@@ -41,6 +46,7 @@
 
   window.FEMC_GAME_TEXTS = {
     groups: ['dorm', 'rota', 'sisters', 'girls', 'lees', 'leehouse', 'kims'],
+    home: ['home-r', 'home-s', 'home-h'], // the three homes: one-way threads (receipts only), first entry 4/9; not read by the engine yet
     threads: {
       dorm: 'DORM: SEASON TWO', rota: 'midnight rota', sisters: 'hanni, hyein', girls: 'le sserafim + sol',
       'home-r': 'Mom · New York', 'home-s': '엄마 · Incheon', 'home-h': 'Mom · Seoul',
@@ -637,9 +643,10 @@
         { t: 'hi mom. hi dad', link: 'parents-runners', notes: 2, then: [{ from: 'solji-runners', t: '♡♡♡' }, { from: 'jaehyun', t: 'She found the hearts.' }] },
         { t: '(Send a photo of the fountain.)', link: 'parents-runners', notes: 1, then: [{ from: 'jaesang-runners', t: 'We were there an hour ago. Your mother threw a coin in.' }] }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0826-home-r', thread: 'home-r', date: '8/26', slot: 'late', events: ['eqx-table-op'], msgs: [RD('home-r', 'Read · 7:00 AM')], reply: [
-        { t: "mom. you're here. not you. you. you're asleep down by the river and i'm still texting you at home" },
-        { t: 'dad asked what i like for breakfast. he was right' },
+        { t: "mom. you're asleep down by the river and this still came back read. 7:00 am", then: [{ from: 'solar', t: "the phone they gave you here is a different number. this one's still the one at home. so somebody's up in new york" }, { from: 'solar', t: "if that's you, on some other morning: i'm okay. i'm going to keep telling you" }] },
+        { t: "i know you're here. this isn't for the you here", then: [{ from: 'solar', t: "there's still a you at home reading these. she gets the news" }, { from: 'solar', t: 'dad asked what i like for breakfast. he was right' }] },
         close
       ] },
       { id: 'eq-0827-leehouse', thread: 'leehouse', date: '8/27', slot: 'evening', events: ['eqx-table-op'], msgs: [
@@ -651,9 +658,10 @@
         { t: 'i ate, eomma', link: 'parents-strangers', notes: 2, then: [{ from: 'miyeon-strangers', t: 'What.' }, { from: 'haechan', t: 'she means what did you eat. tell her it was rice or she\'ll come over' }] },
         { t: '.', link: 'parents-strangers', notes: 2, then: [{ from: 'taesang-strangers', t: '.' }, { from: 'haechan', t: 'oh no there are two of them' }] }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0827-home-s', thread: 'home-s', date: '8/27', slot: 'late', events: ['eqx-table-op'], msgs: [RD('home-s', '읽음 · 8:15 PM')], reply: [
-        { t: "you're here. you're at a table across the river and i'm writing to you at home anyway" },
-        { t: 'appa asked if the light was on. i said yes. i lied' },
+        { t: "엄마. you asked if i ate. tonight. from the phone they gave you here. and this one still says 읽음", then: [{ from: 'solar', t: "8:15 at night, whatever night it is at home. somebody's still up reading. i'm not going quiet on her" }] },
+        { t: "i know you're across the river. the you here can see i ate. the one at home can't. so she gets told", then: [{ from: 'solar', t: 'appa asked if the light was on. i said yes. i lied' }] },
         close
       ] },
       { id: 'eq-0828-kims', thread: 'kims', date: '8/28', slot: 'evening', events: ['eqx-table-op'], msgs: [
@@ -665,9 +673,10 @@
         { t: "it's rice and red bean. you'll like it", link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: "I don't like it. I've had four." }] },
         { t: 'why does the name say no nana', link: 'parents-hoax', notes: 1, then: [{ from: 'kim-dad', t: 'Because he is not here. It is a protest.' }] }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0828-home-h', thread: 'home-h', date: '8/28', slot: 'late', events: ['eqx-table-op'], msgs: [RD('home-h', 'Read · 7:45 AM')], reply: [
-        { t: "you're here, and you already don't believe a single thing i say" },
-        { t: 'dad made a group chat. he named it after the dog' },
+        { t: "mom. you're here, and you already don't believe a word i say. so the true version goes to this number", then: [{ from: 'solar', t: "it still comes back read. 7:45 am. somebody's at the house. i'd rather she heard it from me" }] },
+        { t: "you'd say why text the house, i'm right down the road. because the house still reads it. that's why", then: [{ from: 'solar', t: 'dad made a group chat. he named it after the dog' }] },
         close
       ] },
       { id: 'eq-0829-jaehyun', thread: 'jaehyun', date: '8/29', events: ['eqx-three-dads'], msgs: [
@@ -735,8 +744,9 @@
         { t: 'dad', link: 'parents-runners', notes: 1, then: [{ from: 'jaesang-runners', t: 'Twenty-nine.' }] }
       ] },
       // After the equinox: the mothers are gone (9/23 → 11/23). No mother writes in this stretch except the glitch below.
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0925-home-r', thread: 'home-r', date: '9/25', slot: 'late', events: ['eqx-shoes'], msgs: [RD('home-r', 'Read · 12:00 AM')], reply: [
-        { t: 'mom are you there. are you there. is it the same you' },
+        { t: "mom. the you here is gone. the number they gave you doesn't answer. this one still says read", then: [{ from: 'solar', t: 'are you there. is it the same you' }] },
         { t: 'mom' },
         close
       ] },
@@ -747,14 +757,16 @@
         { t: "i'm coming over", link: 'jaehyun', notes: 3, then: [{ from: 'jaehyun', t: 'Bring a coat. He won\'t take mine.' }] },
         { t: 'sit with him', link: 'jaehyun', notes: 3, then: [{ from: 'jaehyun', t: "I am. On the floor. He hasn't noticed. Or he has." }] }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0926-home-s', thread: 'home-s', date: '9/26', slot: 'late', events: ['eqx-shoes'], msgs: [RD('home-s', '읽음 · 12:00 AM')], reply: [
-        { t: '엄마. your shoes were facing home' },
+        { t: '엄마. your shoes were facing home', then: [{ from: 'solar', t: "your number here doesn't answer. this one still says 읽음. so this is where i'm looking" }] },
         { t: '엄마' },
         close
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0927-home-h', thread: 'home-h', date: '9/27', slot: 'late', events: ['eqx-shoes'], msgs: [RD('home-h', 'Read · 12:00 AM')], reply: [
-        { t: 'mom. come home. either one. any one' },
-        { t: "dad's still saying good morning to your chair" },
+        { t: "mom. the you here isn't picking up. so i'm asking the you there. come home. either one. any one" },
+        { t: "dad's still saying good morning to your chair here. somebody at the house should know that" },
         close
       ] },
       { id: 'eq-0928-haechan', thread: 'haechan', date: '9/28', events: ['eqx-shoes'], msgs: [
@@ -892,9 +904,10 @@
         { t: "i'm not making a face", link: 'parents-hoax', notes: 2, then: [{ from: 'kim-mom', t: 'You are. Your father is making the same one. Stop it, both of you.' }] },
         { t: 'i love you', link: 'parents-hoax', notes: 3, then: [{ from: 'kim-mom', t: 'I know. Eat.' }] }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-1125-home-r', thread: 'home-r', date: '11/25', slot: 'late', events: ['eqx-seams'], msgs: [RD('home-r', 'Read · 3:13 AM')], reply: [
-        { t: "she's back. you're back. i held your hand the whole way up" },
-        { t: "you're sewn shut down your back and you asked about your shoes" },
+        { t: "she's back. the you here. i held her hand the whole way up", then: [{ from: 'solar', t: "i can't say any of it to her yet. so it comes to you" }] },
+        { t: "the you here is sewn shut down her back and the first thing she asked about was her shoes", then: [{ from: 'solar', t: "that's how i know she's you" }] },
         close
       ] },
       { id: 'eq-1126-aigis', thread: 'aigis', date: '11/26', noFlag: 'dead.aigis', events: ['eqx-1122'], msgs: [
@@ -911,14 +924,16 @@
         { t: 'keep it', link: 'hyein', notes: 3, then: [{ from: 'hyein', t: "ok. i'll keep it. i'll keep it nice" }] },
         { t: "i'm coming to sit with you", link: 'hyein', notes: 3, then: [{ from: 'hyein', t: "hanni's here. come anyway. the chair's still warm from her" }] }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-1126-home-s', thread: 'home-s', date: '11/26', slot: 'late', events: ['eqx-seams'], msgs: [RD('home-s', '읽음 · 5:00 AM')], reply: [
-        { t: 'she flinched at my gloves. i took them off. i\'m never wearing gloves again' },
-        { t: "appa hasn't let go of her hand. the nurses work around it" },
+        { t: "엄마. the you here flinched at my gloves. i took them off. i'm never wearing gloves again", then: [{ from: 'solar', t: "i can't ask her why. so i'm telling the one who still reads" }] },
+        { t: "appa hasn't let go of your hand. the one here. the nurses work around it", then: [{ from: 'solar', t: 'somebody at home should know that about him' }] },
         close
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-1127-home-h', thread: 'home-h', date: '11/27', slot: 'late', events: ['eqx-seams'], msgs: [RD('home-h', 'Read · 4:20 AM')], reply: [
-        { t: 'you sleep sitting up now. i sat up with you' },
-        { t: 'dad brought the umbrella to the ward. you were annoyed. it was the best thing i ever saw' },
+        { t: "she sleeps sitting up now. the you here. i sat up with her", then: [{ from: 'solar', t: "if i said i was scared she'd tell me to stop it. you can't. so you get it" }] },
+        { t: "dad brought the umbrella to the ward. the you here was annoyed. it was the best thing i ever saw", then: [{ from: 'solar', t: "you'd have been annoyed too" }] },
         close
       ] },
 
@@ -1049,14 +1064,16 @@
         { t: "i'll find my gloves", then: [{ from: 'mitsuru', t: 'There are spares at the lodge. Bring your own anyway.' }] },
         { t: '(Leave it on read.)', silent: true }
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0109-home-r', thread: 'home-r', date: '1/9', slot: 'late', events: ['eqx-new-year'], msgs: [RD('home-r', 'Read · 1:00 AM')], reply: [
-        { t: 'happy new year. three of you tied your fortunes to one branch. you laughed' },
-        { t: "you sit up at night with the other moms now. under a lamp. it's the safest i've felt all year" },
+        { t: "happy new year, mom. i don't know what day it is where you are", then: [{ from: 'solar', t: "here all three moms tied their fortunes to one branch. the you here laughed" }] },
+        { t: "the you here sits up at night with the other moms now. under a lamp. it's the safest i've felt all year", then: [{ from: 'solar', t: "i can't tell her that. it'd sound like i was glad about why" }] },
         close
       ] },
+      // Dec 29 2026 (Kat): why text home if they're here
       { id: 'eq-0110-home-s', thread: 'home-s', date: '1/10', slot: 'late', events: ['eqx-new-year'], msgs: [RD('home-s', '읽음 · 2:02 AM')], reply: [
-        { t: 'happy new year. appa fell asleep at the table with his hand on yours' },
-        { t: 'appa brings you tea at two in the morning now. he thinks nobody sees' },
+        { t: "happy new year, 엄마. whatever night it is there", then: [{ from: 'solar', t: "appa fell asleep at the table here with his hand on hers. on yours" }] },
+        { t: "appa brings the you here tea at two in the morning now. he thinks nobody sees", then: [{ from: 'solar', t: "you'd pretend not to see either" }] },
         close
       ] },
       { id: 'eq-0111-home-h', thread: 'home-h', date: '1/11', slot: 'late', events: ['eqx-new-year'], msgs: [RD('home-h', 'Read · 9:09 PM')], reply: [
