@@ -15,6 +15,16 @@
 .gs-rank.eqx-rk .gs-card { position: absolute; z-index: 3; left: 7cqw; top: 10cqh; width: auto; height: 72cqh; aspect-ratio: 360 / 510; border: .5cqh solid var(--eq-bone); border-radius: 0;
   transform: rotate(-7deg); box-shadow: 0 2cqh 3cqh rgba(0, 0, 0, .8); animation: eqx-rk-card .8s cubic-bezier(.2, 1.2, .4, 1) both; font-size: 8cqh; }
 .gs-rank.eqx-rk .gs-card.art { filter: saturate(.75) sepia(.25) hue-rotate(-12deg); }
+/* Kat's Equinox deck (Dec 30 2026; config.js tarots, core.js tarot): 2:3 cards already graded and framed, so a 2:3 box, no
+   tint. At MAX the card sits inside the mended frame's window (8.9-90.8% across, 7.4-89% down of the frame picture) and the
+   frame's own number plate is masked away (a circle, centre 50% / 95.2%, radius 32.8% / 22.8% of the frame, plus its rim), so
+   the card's numeral arch and name band stay in view; the frame's border below the window stays. */
+.gs-rank.eqx-rk .gs-card[style*="/equinox/art/tarot/"] { aspect-ratio: 2 / 3; min-width: 0; } /* min-width: the hidden numeral / name text mustn't widen it */
+.gs-rank.eqx-rk .gs-card.art[style*="/equinox/art/tarot/"] { filter: none; }
+.gs-rank.eqx-rk .gs-card.mended[style*="/equinox/art/tarot/"] { background-color: #0d0306; background-size: 83% 83%; background-position: 50% 40%; }
+.gs-rank.eqx-rk .gs-card[style*="/equinox/art/tarot/"] > .eqx-rk-mendart {
+  -webkit-mask-image: radial-gradient(ellipse 35% 24.6% at 50% 95.2%, transparent 98%, #000 100%), linear-gradient(to bottom, transparent 89.2%, #000 89.2%);
+  mask-image: radial-gradient(ellipse 35% 24.6% at 50% 95.2%, transparent 98%, #000 100%), linear-gradient(to bottom, transparent 89.2%, #000 89.2%); }
 @keyframes eqx-rk-card { 0% { transform: rotate(-7deg) rotateY(180deg) scale(.6); opacity: 0; } 55% { transform: rotate(-9deg) scale(1.05); opacity: 1; } 100% { transform: rotate(-7deg); } }
 :root.eqx-still .gs-rank.eqx-rk .gs-card { animation: none; }
 .gs-rank.eqx-rk .gs-card > .eqx-rk-cracks, .gs-rank.eqx-rk .gs-card > .eqx-rk-arc { visibility: visible; }

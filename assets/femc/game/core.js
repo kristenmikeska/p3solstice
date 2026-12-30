@@ -1140,7 +1140,13 @@ window.FemcGame = (() => {
      A link listed here shows its alternate; everyone else (and this link, if the file isn't listed) keeps the arcana's card. */
   const TAROT_ALT = { hyein: 'lovers-2', koromaru: 'strength-2', cherry: 'chariot-2', haru: 'empress-2', junkyu: 'fool-2', chenle: 'hermit-2',
     minji: 'moon-2', mymelody: 'star-2', sunoo: 'sun-2' };
+  /* Another game's own card per link (FEMC_GAME_CONFIG.tarots = { dir, v, ids: [link id] }; Equinox's deck, Dec 30 2026): a
+     listed link shows <dir>eq-tarot-<id>.webp ahead of everything below. Unset (Solstice): nothing changes. */
+  const ownTarot = l => { const t = CFG.tarots, id = l && (CFG.linkAlias?.[l.id] || l.id);
+    return t && id && t.ids.includes(id) ? `${base}${t.dir}eq-tarot-${id}.webp?v=${t.v || 1}` : null; };
   function tarot(l) {
+    const own = ownTarot(l);
+    if (own) return own;
     const have = W.FEMC_TAROT || [], alt = l && TAROT_ALT[l.id];
     const k = alt && have.includes(alt) ? alt : String(l?.arcana || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     return have.includes(k) ? `${base}assets/femc/tarot/${k}.webp` : null;

@@ -166,6 +166,14 @@ window.FEMC_GAME_CONFIG = {
     const d = S.day, a = G.dayOf('3/7/2011'), b = G.dayOf('4/10/2011');
     return d >= a && (d < b || (d === b && !/evening|late/.test(S.slot || '') && !/Evening|Night/.test(time || '')));
   },
+  /* tarots (Dec 30 2026; EQUINOX-ART-TODO 129, Kat's Equinox deck): every link its own stained-glass card, 2:3, its numeral
+     arch and name band drawn in (core.js tarot() reads it before the shared arcana cards; Solstice never sets it). Cut by
+     tools/equinox-tarot.py to assets/femc/equinox/art/tarot/eq-tarot-<link id>.webp. A link not listed keeps its arcana's
+     card. The CSS tells these cards apart by their path (/equinox/art/tarot/): 2:3 boxes, no tint (rankup.css, game.css). */
+  tarots: { dir: 'assets/femc/equinox/art/tarot/', v: 1, ids: ['haechan', 'aigis', 'akihiko', 'chaewon', 'cherry', 'danielle',
+    'elizabeth', 'eunchae', 'fuuka-chenle', 'hanni', 'hateclub', 'hyein', 'jaehyun', 'jaemin-sunoo', 'jihoon', 'jungwon', 'junpei',
+    'kazuha', 'ken-koromaru', 'mark', 'minji', 'mitsuru', 'mrsoka', 'parents-hoax', 'parents-runners', 'parents-strangers',
+    'rio-saori', 'sakura', 'shinjiro', 'trio', 'unknown', 'yukari', 'yunjin'] },
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',

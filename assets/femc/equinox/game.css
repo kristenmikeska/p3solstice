@@ -85,6 +85,12 @@
 }
 .g-sl-art.lost .g-sl-fig { filter: grayscale(1) brightness(.6) contrast(.9); opacity: .55; }
 
+/* Kat's Equinox deck (Dec 30 2026; config.js tarots, core.js tarot): each link's own 2:3 card, so the boxes that show it go 2:3
+   and nothing is cropped: the Social Link screen's tilted card, the link meter's small card, the plain rank-up card (rankup.css
+   has the dressed one). Told apart by the path, so a link without a deck card keeps the old box. */
+.g-sl-tarot:has(> img[src*="/equinox/art/tarot/"]) { aspect-ratio: 2 / 3; }
+.gs-card[style*="/equinox/art/tarot/"] { height: auto; aspect-ratio: 2 / 3; min-width: 0; }
+
 /* ── Solar's flip phone (EQUINOX-ART-TODO 18A / 18B, Kat's art Nov 19 2026; art/phone-open.webp, phone-closed.webp) ──
    The phone panel (ui.js openPhone, .g-phone-ov .g-panel) becomes the flip phone's screen: the open phone is drawn behind it,
    scaled so its screen (measured: x .3188, y .0944, w .3624, h .3294 of the art, 963 × 1536) sits exactly on the panel, the
