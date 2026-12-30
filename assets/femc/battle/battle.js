@@ -341,7 +341,7 @@
   /* Settings: the game's one store. Story fights read it from the life sim; practice reads the same key directly. */
   const readUni = () => { if (BR) { try { return JSON.parse(JSON.stringify(BR.settings() || {})); } catch (e) { return {}; } } try { return JSON.parse(localStorage.getItem(UNI_KEY) || '{}') || {}; } catch (e) { return {}; } };
   // battle setting (save.settings.<k>) → the store's key
-  const UNI = { textSpeed: 'text', sfxVol: 'sfxVol', difficulty: 'difficulty', remember: 'remember', rushWhere: 'rushWhere', rushStop: 'rushStop', rushPace: 'rushPace', easySkip: 'easySkip', shake: 'shake', calm: 'calm', numbers: 'numbers', tips: 'tips', pad: 'pad', showtimes: 'showtimes', skinFaces: 'skinFaces', skinFx: 'skinFx', entrance: 'entrance' };
+  const UNI = { textSpeed: 'text', sfxVol: 'sfxVol', voice: 'voice', voiceVol: 'voiceVol', difficulty: 'difficulty', remember: 'remember', rushWhere: 'rushWhere', rushStop: 'rushStop', rushPace: 'rushPace', easySkip: 'easySkip', shake: 'shake', calm: 'calm', numbers: 'numbers', tips: 'tips', pad: 'pad', showtimes: 'showtimes', skinFaces: 'skinFaces', skinFx: 'skinFx', entrance: 'entrance' };
   function pullSettings() {
     const u = readUni(), st = save.settings;
     Object.entries(UNI).forEach(([k, uk]) => {
@@ -377,6 +377,8 @@
   const musicOn = () => save.music !== false;
   const sfxOn = () => save.sfx !== false && lsGet('kg-femc-sound') !== 'off';
   const ST = () => save.settings;
+  // Equinox's battle voices read the live settings (off by default; voice.js stays silent until this bind).
+  if (window.FemcVoice && window.FemcVoice.bind) window.FemcVoice.bind(() => ({ on: ST().voice === true, vol: ST().voiceVol }));
   /* Rush skips cut-ins while it's running; on the Fast pace (the default) it also doubles the battle speed. Normal pace
      ("Auto", Nov 3 2026: Kat found 2x on top of 3x could lag) plays at the chosen battle speed. */
   const rushFast = () => ST().rushPace !== 'normal';
@@ -821,6 +823,9 @@
     { k: 'musicVol', label: 'Music volume', range: true, desc: () => (musicOn() ? 'Music volume.' : 'Music volume (music is switched off).') },
     { k: 'sfx', label: 'Sound effects', opts: ON_OFF, get: () => save.sfx !== false, set: v => { save.sfx = v; }, desc: () => (lsGet('kg-femc-sound') === 'off' ? 'Sound effects (FEMC’s sound switch is off, so they stay quiet).' : 'The same switch as the SFX button.') },
     { k: 'sfxVol', label: 'SFX volume', range: true, desc: () => 'Sound effect volume. Below 100% the menu sounds use the softer built-in versions.' },
+    // Equinox only (voice.js loaded): the party's battle voices, off by default.
+    ...(window.FemcVoice && window.FemcVoice.enabled ? [{ k: 'voice', label: 'Voices', opts: OFF_ON, desc: () => 'Party members speak in battle (S.E.E.S. voice lines). Off by default.' },
+      { k: 'voiceVol', label: 'Voice volume', range: true, desc: () => (ST().voice ? 'Battle voice volume.' : 'Battle voice volume (voices are switched off).') }] : []),
     { k: 'remember', label: 'Remember cursor', opts: ON_OFF, desc: () => 'Each member’s menu reopens on their last command, skill, item and target (if it’s still standing).' },
     { k: 'rushWhere', label: 'Rush allowed in', opts: [['normal', 'Normal rooms'], ['strong', '+ Strong rooms'], ['all', 'Every fight']], desc: v => RUSH_WHERE[v] },
     { k: 'rushStop', label: 'Rush stops below', opts: [[30, '30% HP'], [50, '50% HP']], desc: v => `Rush hands control back when anyone drops below ${v}% HP, or Solar below 50%.` },
@@ -2269,6 +2274,9 @@
     if (CLOCK && CLOCK.mount) { try { CLOCK.mount(BT.root, B); } catch (e) {} tip('dial'); }
     nav(spec.nav, spec.navVars || {});
     // A boss on the field: someone in the party says so.
+    // Voices (Equinox): how the fight opened (walk.js __eqxVoiceEnc: 'amb' caught from behind, 'even' face on; none = she found it).
+    if (VOX()) { voLow = new Set(); voLast = false; const ek = window.__eqxVoiceEnc; window.__eqxVoiceEnc = null; const kind = ek && Date.now() - ek.at < 30000 ? ek.kind : null; const up = B.party().filter(p => p !== B.leader());
+      VOany(up.length ? up : B.party(), kind === 'amb' ? 'ambushed' : !spec.boss && !spec.reaper && kind !== 'even' && Math.random() < 0.4 ? 'advantage' : 'start', { force: true }); }
     if (spec.boss || spec.reaper) { const who = B.party().filter(p => !p.dead && p !== B.leader()); bark(who.length ? who[Math.floor(Math.random() * who.length)] : B.leader(), 'boss', {}, { force: true }); }
     B.party().forEach(p => { if (p.tired) nav('tired', { name: p.name }, { once: true }); });
     // Rush turns itself off for fights it isn't allowed in (bosses by default).
@@ -2332,6 +2340,7 @@
       if (!banterAny('win')) { const up = B.party().filter(p => !p.dead); if (up.length) bark(up[Math.floor(Math.random() * up.length)], 'win', {}, { force: true }); }
       B.party().filter(p => !p.dead).forEach(p => { const c = BT.cards.get(p.id); if (c) setFace(c.querySelector('.face img'), p.mid, member(p.mid).faces.win); });
       fighterWin(lastFighter);
+      { const w = winMid ? B.party().find(p => p.mid === winMid && !p.dead) : null; if (!VO(w, 'victory', { force: true })) VOany(B.party(), 'victory', { force: true }); }
       await sleep(1300);
     } else if (result === 'lose') { nav('solarDown'); sfx('ko'); await sleep(1500); }
     else await sleep(700);
@@ -3547,6 +3556,44 @@
     } else b.classList.add('free');
     return b;
   }
+  /* ── Battle voices (Equinox only, Dec 29 2026): equinox/battle/voice.js sets window.FemcVoice; without it (Solstice, practice
+     outside Equinox) every VO call below does nothing. VO(u, key, opts) speaks for a party unit (its mid names the voice folder;
+     fighters without one stay silent); VOany(units, key, opts) lets a random living member who has the line say it. voice.js
+     holds the throttle, priorities, chance gates and fallbacks; its header lists the keys. Hooks: battle() start, partyTurn
+     (turn), playOne use (attack / summon / skill / heal / buff / debuff), hit (voHit: weak, crit, miss, enemy-down, last-enemy,
+     hurt, lowhp, down, ally-down), miss (miss / dodge), onemore, alloutReady, allout, shift (baton / tagin), theurgy, heal
+     (thanks), revive, ail (ailment), guard, item, escape, victory. */
+  const VOX = () => window.FemcVoice || null;
+  let voLow = new Set(), voLast = false, playEvs = null;
+  function VO(u, key, opts) { const V = VOX(); if (!V || !u || u.side !== 'party' || u.assistOf) return false; try { return V.say(u.mid, key, opts || {}); } catch (x) { return false; } }
+  function VOany(units, key, opts) {
+    const V = VOX(); if (!V) return false;
+    const ids = (units || []).filter(p => p && p.side === 'party' && !p.dead && !p.assistOf).map(p => p.mid);
+    if (!ids.length) return false;
+    try { return V.say(ids, key, Object.assign({ any: true }, opts || {})); } catch (x) { return false; }
+  }
+  function voHit(e, t, src, onEnemy) {
+    if (!VOX() || e.quiet || e.self || !t) return;
+    if (onEnemy) {
+      if (!src || src.side !== 'party') return;
+      const evs = playEvs || [], earns = evs.some(x => (x.t === 'onemore' || x.t === 'alloutReady') && x.src === src.id);
+      if (e.insta) { if (!e.killed) VO(src, 'miss'); }
+      else if (e.crit && e.amount > 0 && !e.allout && !earns) VO(src, 'crit');
+      else if (e.aff === 'weak' && e.amount > 0 && !e.allout && !earns) VO(src, 'weak');
+      else if (((['null', 'repel', 'drain'].includes(e.aff) && !e.reflected) || (e.aff === 'resist' && !e.killed)) && !e.allout) VO(src, 'miss');
+      if (e.killed && !e.allout) {
+        const left = B.foes().filter(f => !f.dead).length;
+        if (left === 1 && !voLast) { voLast = true; if (!VO(src, 'last-enemy', { queue: true })) VOany(B.party(), 'last-enemy', { queue: true }); }
+        else if (left > 1) VO(src, 'enemy-down');
+      }
+      return;
+    }
+    if (t.side !== 'party') return;
+    if (e.killed) { VO(t, 'down', { force: true }); VOany(B.party().filter(p => p !== t), 'ally-down', { queue: true }); return; }
+    if (!(e.amount > 0) || e.aff === 'drain') return;
+    if (e.maxHp && e.hp / e.maxHp < 0.3 && !voLow.has(t.id)) { voLow.add(t.id); VO(t, 'lowhp'); return; }
+    VO(t, 'hurt');
+  }
   function bark(u, key, vars = {}, { force = false } = {}) {
     if (!barkOk() || !u || u.side !== 'party' || u.dead || u.assistOf) return false;
     const pool = ((member(u.mid) || {}).lines || {})[key];
@@ -3763,6 +3810,7 @@
   /* ── Event playback ───────────────────────────────── */
   async function play(evs) {
     evs = withCritStrips(evs);
+    playEvs = evs;
     for (let i = 0; i < evs.length; i++) {
       const ev = evs[i];
       if (window.FemcFXRevamp) { // Equinox's revamp (no-op elsewhere): plan a use / Theurgy; a signature's heals, buffs and misses wait for its effect (4 s cap)
@@ -3839,6 +3887,8 @@
           paintCard(u);
           const fp = posedFighter(u), act0 = E.PHYS.has(e.el) ? 'attack' : 'cast', sk = D.skills[e.skill];
           const act = act0 === 'cast' && sk && SUPPORT_TYPES.has(sk.type) && has2(u.mid) ? 'support' : act0; // sheet 2's support pose
+          if (!e.charmed && VOX()) { const cm = save.cutins || 'first', full = e.summon && !rushActive() && (cm === 'always' || (cm === 'first' && !summoned.has(u.id)));
+            VO(u, full ? 'summon' : !e.summon ? 'attack' : sk && sk.type === 'heal' ? 'heal' : sk && sk.type === 'buff' ? 'buff' : sk && sk.type === 'debuff' ? 'debuff' : 'skill'); }
           if (e.summon && !e.charmed) { GX('use', { u, e, kind: 'persona', act }); if (fp) { holdPose(fp, 'evoke'); mark('fighter-evoke'); } await summonCut(u, e.name); GX('cast', { u, e, act }); if (fp) { animateShadow(fp, act, SPELL_HOLD); mark('fighter-' + act); if (act !== 'attack') await castCharge(u, fp, e, act === 'support'); } banner(e.name, { el: e.el, sub: u.persona }); const sg = D.skills[e.skill]; if (sg && sg.fx && sg.type !== 'dmg' && SIG_FX.has(sg.fx)) e.tgts.forEach(id => fxPlay(sg.fx, id)); }
           else if (e.charmed) { banner(e.name, { el: 'charm', sub: `${u.name} · Charmed` }); await sleep(300); }
           else { const c = BT.cards.get(u.id); c.classList.remove('hit'); banner('Attack', { el: e.el, sub: u.name }); if (fp) { animateShadow(fp, 'attack', 700); mark('fighter-attack'); } await Promise.all([sleep(260), gxWait('use', { u, e, kind: 'attack' })]); }
@@ -3899,10 +3949,12 @@
           else { stat0.ko = true; sfx('ko'); setFace(BT.cards.get(t.id).querySelector('.face img'), t.mid, member(t.mid).faces.ko); if (t !== B.leader()) nav('ko', { name: t.name }); log(`${t.name} was knocked out!`); }
         }
         hitLines(e, t, src, onEnemy);
+        voHit(e, t, src, onEnemy);
         await sleep(next && next.t === 'hit' && !e.crit ? 240 : (e.aff === 'weak' || e.crit ? 700 : 460));
         break;
       }
       case 'miss':
+        { const ms = U(e.src), mt = U(e.tgt); if (ms && mt && ms.side === 'party' && mt.side === 'enemy' && !e.ail) VO(ms, 'miss'); else if (ms && mt && mt.side === 'party' && ms.side === 'enemy' && !e.ail && !e.immune) VO(mt, 'dodge'); }
         blogAdd(`${U(e.tgt).name}: ${e.hidden ? 'can’t be seen' : e.immune ? 'immune' : e.ail && e.has ? 'no effect' : 'miss'}`, 'miss');
         if (e.hidden) { popup(e.tgt, { label: 'CAN’T SEE IT', lcls: 'miss' }); nav('hidden', {}, { once: true }); sfx('miss'); mark('hidden-miss'); await sleep(420); break; }
         popup(e.tgt, { label: e.immune ? 'IMMUNE' : e.ail ? (e.has ? 'NO EFFECT' : 'MISS') : 'MISS', lcls: 'miss' }); sfx('miss'); if (e.insta) mark('insta-miss');
@@ -3917,7 +3969,7 @@
         if (!navSaid.has('th-first')) { navSaid.add('th-first'); nav('theurgyReady', { name: t.name }); }
         mark('th-ready'); break;
       }
-      case 'theurgy': await theurgyCut(e); break;
+      case 'theurgy': VO(U(e.src), 'theurgy', { force: true }); await theurgyCut(e); break;
       case 'bond': await bondCut(e); break;
       case 'bondRest': { const t = U(e.tgt); popup(e.tgt, { label: 'CATCHING BREATH', lcls: 'buff' }); log(`${t.name} is catching their breath after the bond.`); mark('bond-rest'); await sleep(420); break; }
       case 'orgia': popup(e.tgt, { label: 'ORGIA MODE', lcls: 'buff' }); paintCard(U(e.tgt)); await sleep(300); break;
@@ -3942,7 +3994,7 @@
         fxPlay(e.id === 'bind' ? 'bind' : e.id, e.tgt);
         popup(e.tgt, { label: d.name.toUpperCase() + '!', lcls: 'ail', style: `--c:${d.color}` });
         tip('status');
-        if (t.side === 'party') paintCard(t); else paintEnemy(t);
+        if (t.side === 'party') { paintCard(t); VO(t, 'ailment'); } else paintEnemy(t);
         sfx('ail');
         if (e.back) nav('shockBack', { name: t.name });
         else if (e.id === 'bind') nav('bind');
@@ -3988,11 +4040,12 @@
         if (e.sp) popup(e.tgt, { n: `+${e.sp} SP`, cls: 'sp' });
         if (t.side === 'party') paintCard(t, { hp: e.hp, sp: e.spNow != null ? e.spNow : undefined, dead: false }); else paintEnemy(t, { hp: e.hp });
         if (t.side === 'party' && e.amount > 0) GX('heal', { t });
+        if (t.side === 'party' && e.amount > 0 && e.src && e.src !== e.tgt) { const hs = U(e.src); if (hs && hs.side === 'party') VO(t, 'thanks'); }
         sfx('heal');
         await sleep(next && next.t === 'heal' ? 160 : 420);
         break;
       }
-      case 'revive': { const t = U(e.tgt); blogAdd(`${t.name} is back up!`, 'heal'); const c = BT.cards.get(t.id); fxPlay('revive', e.tgt); c.classList.remove('dead'); setFace(c.querySelector('.face img'), t.mid, member(t.mid).faces.idle); popup(e.tgt, { label: 'REVIVED', lcls: 'buff' }); mark('revive'); await sleep(300); break; }
+      case 'revive': { const t = U(e.tgt); VO(t, 'revived', { force: true }); blogAdd(`${t.name} is back up!`, 'heal'); const c = BT.cards.get(t.id); fxPlay('revive', e.tgt); c.classList.remove('dead'); setFace(c.querySelector('.face img'), t.mid, member(t.mid).faces.idle); popup(e.tgt, { label: 'REVIVED', lcls: 'buff' }); mark('revive'); await sleep(300); break; }
       case 'buff': {
         const t = U(e.tgt);
         const lv = Math.min(D.buffRules.cap, Math.abs(e.v || 0));
@@ -4045,13 +4098,14 @@
       case 'onemore': {
         const u = U(e.src);
         sfx('onemore');
+        VO(u, 'onemore', { force: true });
         if (u.side === 'party') { tip('onemore'); RVH('word', { kind: 'onemore', u, api: rvApi() }); { const om = oneMoreStrip(u); await bigWord('1 MORE!', { band: [u.mid, member(u.mid).faces.idle], strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : ONE_MORE_MS }); } { const hush = !!(curSpec && curSpec.rules && curSpec.rules.mute && u === B.leader()); if (hush) mark('epi-mute'); log(`${u.name}: “${hush ? '…' : member(u.mid).lines.onemore}”`, 'say'); } blogAdd(`${u.name} gets One More!`, 'pf'); mark('onemore'); }
         else { blogAdd(`${u.name} gets One More.`, 'ef'); banner('1 More', { enemy: true, sub: u.name }); await sleep(500); }
         break;
       }
-      case 'alloutReady': { tip('allout'); blogAdd('All foes are Down!', 'sys'); nav('allDown'); sfx('onemore'); const au = U(e.src), om = au && au.side === 'party' ? oneMoreStrip(au) : null; RVH('word', { kind: 'alldown', u: au, api: rvApi() }); await bigWord('ALL DOWN', { sub: 'They’re wide open', strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : 900 }); break; }
+      case 'alloutReady': { tip('allout'); blogAdd('All foes are Down!', 'sys'); nav('allDown'); sfx('onemore'); const au = U(e.src), om = au && au.side === 'party' ? oneMoreStrip(au) : null; VO(au, 'allout-ready', { force: true }); RVH('word', { kind: 'alldown', u: au, api: rvApi() }); await bigWord('ALL DOWN', { sub: 'They’re wide open', strip: om, ms: om && om.includes(' two"') ? ONE_MORE_MS2 : 900 }); break; }
       case 'critStrip': { const u = U(e.src); const om = u ? oneMoreStrip(u) : null; if (om) { mark('crit-strip'); sfx('onemore'); await bigWord('CRITICAL!', { strip: om, ms: om.includes(' two"') ? ONE_MORE_MS2 : ONE_MORE_MS }); } break; }
-      case 'allout': stat0.allout = true; await allOutSequence(e); break;
+      case 'allout': stat0.allout = true; if (!VO(U(e.src), 'allout', { force: true })) VOany(B.party(), 'allout', { force: true }); await allOutSequence(e); break;
       case 'perk': await perkCut(e); break;
       case 'status': { const t = U(e.tgt); if (t) { popup(e.tgt, { label: e.label, lcls: e.cls || 'buff' }); if (t.side === 'party') paintCard(t); } blogAdd(`${t ? t.name : ''}: ${e.label}`, 'buff'); mark('status-' + String(e.label).toLowerCase().replace(/\s+/g, '-'));
         // Default-off hook (Equinox's battle threads, equinox/battle/battle-threads.js): a status may carry a tip id and a navigator
@@ -4063,6 +4117,7 @@
       case 'shift': {
         const a = U(e.src), b = U(e.tgt);
         sfx('summon');
+        VO(a, 'baton'); VO(b, 'tagin', { queue: true });
         { const w = gxWait('shift', { a, b }, 1500); if (w) await w; } // Equinox: the pass-it-on hands (null elsewhere)
         // Sheet 2: the fighter taking the baton dashes onto the field.
         if (FIGHTER_POSES[b.mid] && has2(b.mid) && !b.dead) { BT.fighter.dataset.id = b.id; paintFighter(); const fp = posedFighter(b); if (fp) { animateShadow(fp, 'dash', 900); mark('fighter-dash'); } }
@@ -4073,9 +4128,9 @@
         mark('shift');
         break;
       }
-      case 'guard': { const u = U(e.src); GX('guard', { u }); log(`${u.name} guards.`); paintCard(u); { const fp = posedFighter(u); if (fp && has2(u.mid)) { releasePose(fp); mark('fighter-guard'); } } popup(e.src, { label: 'GUARD', lcls: 'buff' }); sfx('guard'); await sleep(360); break; }
-      case 'item': { const u = U(e.src); GX('item', { u, e }); banner(e.name, { el: 'item', sub: u.name }); log(`${u.name} used ${e.name}.`); await sleep(420); break; }
-      case 'escape': GX('escape', { ok: !!e.ok }); if (e.ok) { blogAdd('Escaped!', 'sys'); sfx('escape'); nav('escape'); await bigWord('ESCAPED', { ms: 800 }); } else { nav('escapeFail'); log('Couldn’t escape!'); await sleep(500); } break;
+      case 'guard': { const u = U(e.src); VO(u, 'guard'); GX('guard', { u }); log(`${u.name} guards.`); paintCard(u); { const fp = posedFighter(u); if (fp && has2(u.mid)) { releasePose(fp); mark('fighter-guard'); } } popup(e.src, { label: 'GUARD', lcls: 'buff' }); sfx('guard'); await sleep(360); break; }
+      case 'item': { const u = U(e.src); VO(u, 'item'); GX('item', { u, e }); banner(e.name, { el: 'item', sub: u.name }); log(`${u.name} used ${e.name}.`); await sleep(420); break; }
+      case 'escape': GX('escape', { ok: !!e.ok }); if (e.ok) { VOany(B.party(), 'escape', { force: true }); blogAdd('Escaped!', 'sys'); sfx('escape'); nav('escape'); await bigWord('ESCAPED', { ms: 800 }); } else { nav('escapeFail'); log('Couldn’t escape!'); await sleep(500); } break;
       case 'telegraph': { const u = U(e.src); paintEnemy(u); BT.enemies.get(u.id).classList.add('charging'); nav(e.charge ? 'charge' : 'telegraph'); log(e.charge ? `${u.name} is powering up…` : `${u.name} is gathering moonlight…`); sfx('summon'); await sleep(900); mark('telegraph'); break; }
       case 'veil': {
         const u = U(e.tgt);
@@ -4622,6 +4677,7 @@
   async function partyTurn(u, forced) {
     if (forced === 'charm') { setActive(u); await sleep(300); await play(B.forcedAct()); return; }
     let said = false;
+    VO(u, 'turn');
     for (let n = 0; n < 12; n++) {
       setActive(u);
       paintCard(u);

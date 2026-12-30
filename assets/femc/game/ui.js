@@ -2395,6 +2395,9 @@
       { k: 'music', label: 'Music volume', range: true, desc: v => (v ? 'Music, everywhere.' : 'Music is off.') },
       { k: 'sfx', label: 'Sound effects', opts: ONOFF, desc: () => 'Menu sounds, text blips and battle sounds.' },
       { k: 'sfxVol', label: 'SFX volume', range: true, desc: () => 'Battle sound effect volume. Below 100% the menu sounds in battle use softer built-in versions.' },
+      // Equinox only (Dec 29 2026): the party's battle voices (equinox/battle/voice.js reads `voice` / `voiceVol` through battle.js). Off by default.
+      ...((window.FEMC_GAME_CONFIG || {}).id === 'equinox' ? [{ k: 'voice', label: 'Voices', opts: OFFON, desc: () => 'Party members speak in battle (S.E.E.S. voice lines). Off by default.' },
+        { k: 'voiceVol', label: 'Voice volume', range: true, get: () => { const v = G.settings().voiceVol; return typeof v === 'number' ? v : 70; }, desc: v => (G.settings().voice ? (v ? 'Battle voice volume.' : 'Voices are silent at 0%.') : 'Battle voice volume (voices are switched off).') }] : []),
       { k: 'wxSound', label: 'Weather sound', range: true, desc: v => (v ? 'Rain, storms and wind under the music, softer indoors. Sound effects and SFX volume apply too.' : 'Weather is silent.') }
     ];
   };

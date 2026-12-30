@@ -1270,6 +1270,7 @@
           const back = Math.sign(w.x - P.x) === -P.f;
           if (back) banner('ui-caught');   // it came at her back
           W.__eqxEnc = { kind: back ? 'amb' : 'even', at: Date.now() };   // encounter.js: which cut into the fight plays (demo 117 G)
+          W.__eqxVoiceEnc = { kind: back ? 'amb' : 'even', at: Date.now() };   // battle.js voices: ambushed / start (read once at the fight's start)
           use(n);
         }
         else if (d > SH * 3.2 || !live(n) || calm) { w.st = 'wander'; w.cd = 3; cue('?', w.x, GY - hgt * 1.05, 'far', 2); }

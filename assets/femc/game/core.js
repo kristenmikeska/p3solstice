@@ -400,7 +400,7 @@ window.FemcGame = (() => {
   // own names): battleSpeed, cutins, showtimes, difficulty, remember, rushWhere, rushStop, rushPace, shake, calm, numbers, tips, pad, perf, skinFaces, skinFx, entrance. Both:
   // text (also the battle's text speed), music (0-100, 0 = off; musicLast remembers the volume), sfx, sfxVol.
   const DEFAULTS = { text: 'normal', music: 60, musicLast: 60, sfx: true, sfxVol: 100, auto: 'off', dateCard: true, battles: 'ask', quickClass: false, wxFx: true, wxSound: 60, glitchFx: 'full',
-    battleSpeed: 1, cutins: 'first', showtimes: 'on', difficulty: 'normal', remember: true, rushWhere: 'normal', rushStop: 30, rushPace: 'fast', easySkip: 'on', shake: true, calm: false, numbers: true, tips: true, pad: 'auto', perf: false, skinFaces: true, skinFx: true, entrance: true, seasonLook: true, uiScale: '1' };
+    battleSpeed: 1, cutins: 'first', showtimes: 'on', difficulty: 'normal', remember: true, rushWhere: 'normal', rushStop: 30, rushPace: 'fast', easySkip: 'on', shake: true, calm: false, numbers: true, tips: true, pad: 'auto', perf: false, skinFaces: true, skinFx: true, entrance: true, seasonLook: true, uiScale: '1', voice: false, voiceVol: 70 };
   let settingsRaw = (() => { try { return JSON.parse(lsGet(SETTINGS_KEY) || '{}') || {}; } catch (e) { return {}; } })();
   // The merge: battle preferences come from the playthrough's battle save the first time (difficulty, Rush, cut-ins…).
   if (!('difficulty' in settingsRaw) && S.battleSave && S.battleSave.settings) {
