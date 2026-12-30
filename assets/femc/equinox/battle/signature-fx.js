@@ -56,7 +56,8 @@ window.FemcSigFX = (() => {
     'sig-sakura-theurgy sig-shinjiro-haymaker sig-shinjiro-theurgy sig-solar-ascendant-sun sig-solar-daybreak sig-solar-encore sig-solar-golden-rope ' +
     'sig-solar-low-tide sig-solar-sunrise sig-solar-theurgy sig-solar-victory-lap sig-yukari-gale-arrow sig-yukari-theurgy sig-yunjin-bell-lash ' +
     'sig-yunjin-flower-road sig-yunjin-lantern-road sig-yunjin-spirit-bells sig-yunjin-theurgy ' +
-    'sig-minji-focus-pull sig-chaewon-birth-order sig-sakura-stage-fright').split(' '));  // Dec 29: the first third-signature sheets
+    'sig-minji-focus-pull sig-chaewon-birth-order sig-sakura-stage-fright ' +
+    'sig-haechan-dark-of-moon sig-jungwon-north-wall sig-minji-fill-light sig-jihoon-gold-come-out sig-akihiko-bolt-cross').split(' '));  // Dec 29: the first third-signature sheets
   const ART_NAME = { moon_static: 'sig-haechan-moonlit-static', daybreak: 'sig-solar-daybreak' };
   const artOf = (id, who) => { if (!id) return null; const n = id.startsWith('th-') ? `sig-${id.slice(3)}-theurgy` : ART_NAME[id] || (who ? `sig-${who}-${id.replace(/_/g, '-')}` : null); return n && SHEETS.has(n) ? n : null; };
   const imgs = {}; let artOn = true;
