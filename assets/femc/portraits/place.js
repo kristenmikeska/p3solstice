@@ -162,7 +162,7 @@ window.FEMC_PORTRAIT_PLACE = {
   "jeno": [0.489, -1.5, 2.5, 1.04, 0],
   "jeno-runners": [0.614, 0, 0.5, 1.2, 0],
   "jihoon": [0.434, 0.5, 12.5, 1.12, 0],
-  "jihoon-equinox": [0.509, 1.5, 18.5, 1.14, 0],
+  "jihoon-equinox": [0.518, 1.5, 6, 1.14, 0],
   "jihoon-hoax": [0.501, -2, 3.5, 1.26, 0],
   "jihoon-hoax-christmas": [0.495, -2, 3, 1.26, 1],
   "jihoon-hoax-newyear": [0.508, -1, 3, 1.3, 1],
@@ -355,7 +355,7 @@ window.FEMC_PORTRAIT_PLACE = {
   "yukari-winter": [0.475, -0.5, 4, 1.04, 0],
   "yuna-hoax": [0.527, -1.5, 5.5, 1.06, 0],
   "yunjin": [0.495, -4.5, 11, 1.14, 1],
-  "yunjin-equinox": [0.498, 1.5, 28.5, 1.16, 0],
+  "yunjin-equinox": [0.508, 1.5, 15.9, 1.16, 0],
   "yunjin-strangers": [0.539, 2.5, 7, 1.24, 0],
   "yunjin-strangers-daeboreum": [0.526, 2.5, 7, 1.34, 0],
   "yuzu": [0.489, -3, 8, 1.32, 0]
