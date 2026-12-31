@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move saves between computers</title>
+<style>
+  :root { --ox: #6e1a1f; --ox2: #8f2a2f; --bone: #ece3d2; --dim: #b9ad98; --ink: #0f0c0c; --panel: #1a1414; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--ink); color: var(--bone);
+         font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; display: flex; justify-content: center; padding: 40px 16px; }
+  main { width: 100%; max-width: 620px; }
+  h1 { font-size: 28px; letter-spacing: .04em; margin: 0 0 6px; text-transform: uppercase; }
+  .sub { color: var(--dim); margin: 0 0 28px; }
+  section { background: var(--panel); border-left: 4px solid var(--ox); padding: 20px 22px; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+  p { margin: 0 0 12px; }
+  small { color: var(--dim); }
+  button, label.btn { display: inline-block; background: var(--ox); color: var(--bone); border: 0; padding: 10px 18px;
+         font: 700 15px "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+  button:hover, label.btn:hover { background: var(--ox2); }
+  input[type=file] { display: none; }
+  ul { margin: 8px 0 12px; padding-left: 20px; color: var(--dim); font-size: 14px; }
+  #msg { min-height: 24px; font-weight: 700; }
+  code { background: #000; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Move saves</h1>
+  <p class="sub">Solstice and Equinox keep their saves inside the browser, so each computer has its own. This page copies them across as a file.</p>
+
+  <section>
+    <h2>1 · On this computer: save to a file</h2>
+    <p>Downloads one file with every Solstice and Equinox save, slot, clear and setting.</p>
+    <p id="found"><small>Checking…</small></p>
+    <button type="button" id="exp">Download save file</button>
+  </section>
+
+  <section>
+    <h2>2 · On the other computer: load the file</h2>
+    <p>Open this same page there (same address you play the game at), then pick the file. Its saves replace the ones on that computer.</p>
+    <p><small>Before anything changes, that computer's own saves download as a backup file first.</small></p>
+    <label class="btn" for="imp">Load save file</label>
+    <input type="file" id="imp" accept=".json,application/json">
+  </section>
+
+  <p id="msg"></p>
+</main>
+<script>
+(function () {
+  var PREFIX = 'kg-';
+  var msg = document.getElementById('msg');
+
+  function keys() {
+    var out = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(PREFIX) === 0) out.push(k);
+    }
+    return out.sort();
+  }
+  function snapshot() {
+    var data = {};
+    keys().forEach(function (k) { data[k] = localStorage.getItem(k); });
+    return { kind: 'kg-femc-saves', v: 1, at: new Date().toISOString(), data: data };
+  }
+  function stamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+  function download(obj, name) {
+    var blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function describe(list) {
+    var eq = list.indexOf('kg-femc-equinox') >= 0;
+    var slots = list.filter(function (k) { return /^kg-femc-equinox-slot\d+$/.test(k); }).length;
+    var sol = list.indexOf('kg-femc-game') >= 0;
+    var bits = [];
+    bits.push(eq ? 'Equinox autosave' : 'no Equinox autosave');
+    bits.push(slots + ' Equinox slot' + (slots === 1 ? '' : 's'));
+    bits.push(sol ? 'Solstice save' : 'no Solstice save');
+    return bits.join(' · ') + ' (' + list.length + ' items in all)';
+  }
+
+  document.getElementById('found').innerHTML = '<small>Found here: ' + describe(keys()) + '</small>';
+
+  document.getElementById('exp').addEventListener('click', function () {
+    var snap = snapshot();
+    if (!Object.keys(snap.data).length) { msg.textContent = 'No saves found on this computer at this address.'; return; }
+    download(snap, 'femc-saves-' + stamp() + '.json');
+    msg.textContent = 'Downloaded. Move that file to the other computer (USB, Google Drive, email to yourself).';
+  });
+
+  document.getElementById('imp').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var obj;
+      try { obj = JSON.parse(reader.result); } catch (err) { msg.textContent = 'That file isn\'t a save file.'; return; }
+      if (!obj || obj.kind !== 'kg-femc-saves' || !obj.data) { msg.textContent = 'That file isn\'t a save file from this page.'; return; }
+      var incoming = Object.keys(obj.data).filter(function (k) { return k.indexOf(PREFIX) === 0; });
+      if (!confirm('Load ' + describe(incoming) + ', saved ' + new Date(obj.at).toLocaleString() +
+                   '?\n\nThis computer\'s current saves download as a backup first, then get replaced.')) { e.target.value = ''; return; }
+      var here = snapshot();
+      if (Object.keys(here.data).length) download(here, 'femc-saves-BACKUP-before-load-' + stamp() + '.json');
+      keys().forEach(function (k) { localStorage.removeItem(k); });
+      incoming.forEach(function (k) { localStorage.setItem(k, obj.data[k]); });
+      e.target.value = '';
+      document.getElementById('found').innerHTML = '<small>Found here: ' + describe(keys()) + '</small>';
+      msg.textContent = 'Loaded! Open the game and hit Continue.';
+    };
+    reader.readAsText(file);
+  });
+})();
+</script>
+</body>
+</html>
