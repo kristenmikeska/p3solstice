@@ -1007,6 +1007,8 @@ window.FemcGame = (() => {
     else if (line.ifRomance) ok = progress(line.ifRomance).route === 'romance';
     else if (line.ifReversed) ok = [].concat(line.ifReversed).every(id => !!progress(id).reversed);
     else if (line.ifHeading) ok = headingIs(line.ifHeading);
+    // Shifts worked at a job (S.jobs, read-only): { ifJob: { bookworms: 1 } } (Dec 31 2026).
+    else if (line.ifJob) ok = Object.entries(line.ifJob).every(([id, n]) => (S.jobs?.[id]?.shifts || 0) >= n);
     else if (line.ifCrush) ok = crushIs(line.ifCrush);
     else if (line.ifCrushed) ok = crushedAt(line.ifCrushed);
     else if (line.ifTaken) ok = takenBy(line.ifTaken);

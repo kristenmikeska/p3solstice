@@ -91,7 +91,7 @@ window.FEMC_GAME_FLAGS = {
     'eqx-hanni-looked', 'eqx-hanni-more-nights', 'eqx-hanni-page-blank', 'eqx-hanni-page-laugh', 'eqx-hanni-page-looked',
     'eqx-hanni-said-name', 'eqx-hanni-slot', 'eqx-hanni-split', 'eqx-hanni-strip-date', 'eqx-hanni-strip-mine',
     'eqx-hanni-strip-more', 'eqx-hanni-two-bells', 'eqx-hc-gap-sang', 'eqx-hc-learn-voice', 'eqx-hc-never-say', 'eqx-hc-plush',
-    'eqx-hc-roof-kiss', 'eqx-hc-take-erased', 'eqx-hc-take-kept', 'eqx-hc-true-tape',
+    'eqx-hc-roof-kiss', 'eqx-hc-take-erased', 'eqx-hc-take-kept', 'eqx-hc-five-late', 'eqx-hc-true-tape',
     'eqx-hyein-dress-keep', 'eqx-hyein-dress-make', 'eqx-hyein-hanni-cardigan', 'eqx-hyein-hum-asked', 'eqx-hyein-let-ring',
     'eqx-hyein-matching', 'eqx-hyein-phone-kept', 'eqx-hyein-picked-up', 'eqx-hyein-slept-over', 'eqx-hyein-two-person',
     'eqx-hyein-voicemail', 'eqx-hyein-yukata-hers', 'eqx-hyein-yukata-navy', 'eqx-hyein-yukata-red', 'eqx-jaehyun-answered',
@@ -151,7 +151,7 @@ window.FEMC_GAME_FLAGS = {
     'eqx-mitsuru-noodles', 'eqx-mitsuru-stayed-up', 'eqx-oka-edogawa-asked', 'eqx-oka-name-mine', 'eqx-oka-name-yes',
     'eqx-oka-parcel', 'eqx-oka-room-mine', 'eqx-oka-room-yes', 'eqx-oka-tale-told', 'eqx-rs-names', 'eqx-rs-secret',
     'eqx-rs-theirs', 'eqx-rs-told-go', 'eqx-shinji-first-snow', 'eqx-shinji-lent-his', 'eqx-shinji-lent-no',
-    'eqx-shinji-seed-kiss', 'eqx-shinji-slow-hand', 'eqx-yukari-door-held', 'eqx-yukari-door-hers', 'eqx-yukari-mom-hers',
+    'eqx-shinji-seed-kiss', 'eqx-shinji-slow-hand', 'eqx-yukari-door-held', 'eqx-yukari-door-hers', 'eqx-yukari-mom-hers', 'eqx-yukari-mom-late',
     'eqx-yukari-mom-newyear', 'eqx-yukari-mom-spring', 'eqx-yunjin-bridge', 'eqx-yunjin-tell-held', 'eqx-yunjin-tell-mine',
     'eqx-yunjin-tell-them', 'eqx-yunjin-ticket-back', 'eqx-yunjin-wifey',
     // Round 4 (Nov 17): summer arrivals' and parents' ranks 4-6.

@@ -589,24 +589,24 @@ Object.assign((window.FEMC_GAME_JOB_SCENES_MORE ||= {}), {
 
   /* ── Respawn (Port Island Station) · world R ── */
   respawn: {
-    cast: { daichi: 'Daichi', ayane: 'Ayane', ishida: 'Mr. Ishida', oldman: 'Old man', foxgirl: 'Girl in a fox mask', brother: 'Kid' },
+    cast: { daichi: 'Daichi', ayane: 'Ayane', 'ishida-arcade': 'Mr. Ishida', oldman: 'Old man', foxgirl: 'Girl in a fox mask', brother: 'Kid' },
     shifts: [
       { id: 'rs-s-lanyards', scene: [
         { place: 'Port Island Station · Respawn', time: 'Evening' },
         { n: "The Lanyards came in at seven sharp, five men from the same accounting firm on the eleventh floor of a building across the concourse, in five nearly identical gray suits, with their blue company lanyards still around their necks, which they had decided to keep on out of solidarity, or forgetfulness, or the conviction that a team should have a uniform, and which had become, against all their wishes, their name." },
-        { s: 'ishida', t: "Five hot teas, please. One with lemon. Fujimoto has a throat." },
+        { s: 'ishida-arcade', t: "Five hot teas, please. One with lemon. Fujimoto has a throat." },
         { n: "Mr. Ishida was the captain, forty-four, a tank, and he planned their matches on a yellow legal pad with a mechanical pencil, and they had won the spring cup that way, methodically, without once raising their voices, and every high-schooler in the basement hated them with a pure and beautiful hatred." },
         { s: 'manager', t: "Full night, every week, gone by nine. Best customers I've got. Don't tell them I said that." },
         { n: "Tonight they were losing a scrimmage to a team of fourteen-year-olds, badly, and Ishida called a timeout the way another man would call a meeting, and the five of them turned their chairs inward and conferred in low voices over the legal pad while the fourteen-year-olds stood on their own chairs and jeered, and Solar, bringing the teas, looked at the minimap over Ishida's shoulder for half a second too long." },
         { choose: [
           { t: "Your healer's standing in front of your tank.", then: [
             { n: "Five gray heads turned to look at her, then at the screen, then at Fujimoto, who went the color of his lemon tea. Ishida wrote it down. *Healer: behind tank.* He underlined it twice. They won the next round by a distance that made the fourteen-year-olds sit down on their chairs again." },
-            { s: 'ishida', t: "Noted. Thank you. You're very observant for a barista." },
+            { s: 'ishida-arcade', t: "Noted. Thank you. You're very observant for a barista." },
             { stat: { proficiency: 1 } }
           ] },
           { t: "(Set down a bowl of rice crackers with the teas. Say nothing.)", then: [
             { n: "They ate the crackers with grave concentration, the way you'd eat at a funeral reception, and something in the five sets of shoulders came down a centimeter, and they lost the next round anyway, but by less, and Ishida came to the bar afterward to pay for the crackers and would not be talked out of it." },
-            { s: 'ishida', t: "Morale is a resource. You managed a resource. Thank you." },
+            { s: 'ishida-arcade', t: "Morale is a resource. You managed a resource. Thank you." },
             { stat: { charm: 1 } }
           ] }
         ] },
@@ -832,11 +832,11 @@ Object.assign((window.FEMC_GAME_JOB_SCENES_MORE ||= {}), {
         { n: "The Winter Cup filled the basement past what the fire code would have liked, people standing two deep behind the rows and sitting on the stairs, the bracket up on the big screen by the bar, the manager in an actual tie, and the air thick with nerves and instant ramen and the cheap cologne of boys who had decided tonight was the night they became famous." },
         { n: "Daichi's team had named themselves SEAT NINE. Ayane had objected to this by writing *NO* on a napkin and holding it up, and had been overruled four to one, and had sat through the whole vote with her face in her cardigan, and Solar was fairly sure she was secretly delighted." },
         { n: "They made the semifinal. Across from them, in their real suits, with their real lanyards, sat the Lanyards, five men who planned every match on a legal pad and had not lost a cup since spring." },
-        { s: 'ishida', t: "Good luck. We'll be playing seriously. It would be disrespectful not to." },
+        { s: 'ishida-arcade', t: "Good luck. We'll be playing seriously. It would be disrespectful not to." },
         { n: "It went to the last fight. Of course it did. Everything in the basement stopped, the keys at the other rows, the espresso machine, the manager's pen, and on the big screen the two teams came together in the middle of the map, and Daichi's neck went red, and his hand came up, and went back down, and he breathed, and on the left of the screen a small figure at the back held still, and held, and held, while everything in her wanted to run." },
         { n: "And moved. Late. Exactly late enough. And was there." },
         { n: "The basement went up like a firework. People were standing on chairs. Daichi had both hands on his head and was making a noise like a kettle. And Mr. Ishida took off his headset, very calmly, and stood up, and came around the row, and took off his own blue company lanyard and put it over Ayane's head." },
-        { s: 'ishida', t: "Your positioning was correct. Noted." },
+        { s: 'ishida-arcade', t: "Your positioning was correct. Noted." },
         { n: "Behind him the other four Lanyards stood, and took theirs off too, and put them, one by one, around the necks of the other four, and then applauded, politely, five accountants in a row, and the whole basement lost its mind." },
         { n: "They lost the final. A university team, faster and colder and better, and it wasn't close, and when the last fight went gray on the big screen Solar braced, from behind the bar, for the smack." },
         { n: "It didn't come. Daichi took his headset off and set it down on the desk, gently, and stood up, and went down the row and shook hands with all five of the university players, one at a time, with his face red and his jaw tight and his eyes wet, and came back, and sat down, and put his hands in his lap." },

@@ -212,6 +212,10 @@
       { s: 'haechan', f: 'neutral', t: "You were gone. Now you're not. I'm double-checking. It's a technical thing. Audio guys double-check." }
     ] }] }] }] }] }] }] }
   ];
+  const appaWalk = [
+    { n: "Taejoon had been in. She could tell because the laundry room had been tidied the way a man tidies a room he doesn't live in: every bottle turned label-out, the lint trap emptied, the dryer door left precisely open at ninety degrees." },
+    { s: 'haechan', f: 'neutral', t: "Appa does a walk-through. Every night. He checks the locks, then he checks me. He doesn't say anything. I'm a lock to him. It's the nicest thing he's ever done." }
+  ];
   const hangouts = [
     // 1 · the count
     [LR,
@@ -221,11 +225,16 @@
       { n: "He said it flat, the way he said everything that mattered, so it would slide past if she wanted it to. She didn't want it to. She felt it land somewhere under her ribs and stay there, warm, like the dryer's breath." },
       { choose: [
         { t: "(Hold out your hands, palms up, so he can count them properly.)", notes: 3, then: [
-          { n: "He looked at them for a long moment. Then he put his own over them, not holding, just laid there, the weight of them, and counted out loud in two languages, very slowly, all the way to ten, and took them back." },
-          { s: 'haechan', f: 'happy', t: "Ten. Checks out. Same as yesterday." }
+          { n: "He looked at them for a long moment. Then he put his own over them, not holding, just laid there, the weight of them, and counted out loud in two languages, very slowly." },
+          { s: 'haechan', f: 'neutral', t: "Hana. Two. Set. Four." },
+          { n: "All the way to ten. Then he took his hands back, and the place where they'd been went cool." },
+          { s: 'haechan', f: 'happy', t: "Ten. Checks out. Same as yesterday." },
+          { s: 'solar', f: 'smirk', t: "What was it the day before?" },
+          { s: 'haechan', f: 'neutral', t: "Ten. You've had a very stable week. I'm proud of you." }
         ] },
         { t: "You can stop counting. I'm not going anywhere.", notes: 2, then: [
-          { s: 'haechan', f: 'serious', t: "I know. I'm not counting because I think you're going. I'm counting because I like the number." }
+          { s: 'haechan', f: 'serious', t: "I know. I'm not counting because I think you're going. I'm counting because I like the number." },
+          { n: "The dryer turned. He counted her again anyway, with his eyes, and didn't pretend he wasn't." }
         ] }
       ] }
     ],
@@ -237,10 +246,14 @@
       { s: 'haechan', f: 'neutral', t: "Every room's got a sound when there's nobody in it. And a different one when there's somebody. I'm collecting the second kind." },
       { choose: [
         { t: "(Tap a rhythm on the dryer lid. Quietly.)", notes: 3, then: [
-          { n: "He went very still. Then he turned the gain up a fraction with one finger without looking at it and let her play, three bars, four, and when she stopped he didn't say anything, he just saved the file and didn't show her what he called it." }
+          { n: "He went very still. Then he turned the gain up a fraction with one finger without looking at it and let her play, three bars, four. When she stopped he saved the file, and tilted the screen away before she could see what he'd called it." },
+          { s: 'solar', f: 'neutral', t: "What's it called?" },
+          { s: 'haechan', f: 'smirk', t: "Untitled. They're all untitled. This one's untitled with a capital letter." }
         ] },
         { t: "What does it sound like with me in it?", notes: 2, then: [
-          { s: 'haechan', f: 'neutral', t: "Busier. Warmer. A little out of tune. In a good way. The good way's my favorite way." } // Dec 13 2026 (Kat's answers) (American spelling)
+          { s: 'haechan', f: 'neutral', t: "Busier. Warmer. A little out of tune. In a good way. The good way's my favorite way." }, // Dec 13 2026 (Kat's answers) (American spelling)
+          { s: 'solar', f: 'neutral', t: "Out of tune." },
+          { s: 'haechan', f: 'neutral', t: "A little. That's why it's worth the tape. In tune I can get anywhere." }
         ] }
       ] }
     ],
@@ -257,7 +270,10 @@
       { s: 'haechan', f: 'neutral', t: "System's simple. I get two. One's mine. One's for whoever comes in. You're always whoever comes in. It's a very exclusive system." },
       { choose: [
         { t: "(Take yours. Hold it till it isn't hot. The rule.)", notes: 3, then: [
-          { n: "She held it in both hands until it was just warm, the way she'd done in April, and he watched her do it, and didn't drink his either, so they sat there holding two cans going cold together like it was a contest nobody wanted to win." }
+          { n: "She held it in both hands until it was just warm, the way she'd done in April, and he watched her do it, and didn't drink his either, so they sat there holding two cans going cold together like it was a contest nobody wanted to win." },
+          { s: 'haechan', f: 'neutral', t: "They're for drinking, you know. It's on the can. There's a little picture." },
+          { s: 'solar', f: 'smirk', t: "You first." },
+          { n: "Nobody went first." }
         ] },
         { t: "What if somebody else came in first?", notes: 2, then: [
           { s: 'haechan', f: 'smirk', t: "Then I'd drink both and act surprised. I've practiced the face. Want to see the face?" }, // Dec 13 2026 (Kat's answers) (American spelling)
@@ -275,11 +291,16 @@
       { s: 'haechan', f: 'neutral', t: "...Some nights it has two barley teas. Those are the ones with feelings in them." },
       { choose: [
         { t: "(Read tonight's over his shoulder.)", notes: 3, then: [
-          { n: "*Barley tea ×2.* And the date. And under it, very small, in pen, where the receipt had a blank strip at the bottom: *her.* He folded it before she could be sure she'd read it right, and put it in his pocket, and didn't look at her for a while." }
+          { n: "*Barley tea ×2.* And the date. And under it, very small, in pen, where the receipt had a blank strip at the bottom: *her.* He folded it before she could be sure she'd read it right, and put it in his pocket, and didn't look at her for a while." },
+          { s: 'haechan', f: 'flustered', t: "...That's a typo." },
+          { s: 'solar', f: 'smirk', t: "In pen." },
+          { s: 'haechan', f: 'flustered', t: "The worst kind. Can't be helped. It's in the record now." }
         ] },
         { t: "Can I have one? Any one.", notes: 2, then: [
           { s: 'haechan', f: 'slight-surprise', t: "...You want a receipt." },
-          { s: 'haechan', f: 'neutral', t: "Okay. Not tonight's. You get tonight's when it's old. That's the rule. I just made the rule." }
+          { s: 'haechan', f: 'neutral', t: "Okay. Not tonight's. You get tonight's when it's old. That's the rule. I just made the rule." },
+          { s: 'solar', f: 'neutral', t: "When's it old?" },
+          { s: 'haechan', f: 'smirk', t: "When there's a newer one on top of it. So, tomorrow. It's not a long wait. I just like having a rule." }
         ] }
       ] }
     ],
@@ -295,11 +316,16 @@
       { s: 'haechan', f: 'smirk', t: "In Syracuse they don't have a word for it. They have 'ugh'. One word for every weather. It's very efficient." },
       { choose: [
         { t: "(Say it back to him. Bo-seul-bi.)", notes: 3, then: [
-          { n: "She said it. He made her say it again. On the third time he stopped correcting her and just listened, with his chin on his fist, like he was recording it somewhere she couldn't see." }
+          { n: "She said it." },
+          { s: 'haechan', f: 'neutral', t: "Again. Softer in the middle. It's rain, not a parking ticket." },
+          { n: "She said it again. On the third time he stopped correcting her and just listened, with his chin on his fist, like he was recording it somewhere she couldn't see." }
         ] },
         { t: "Teach me the one for when it won't stop.", notes: 2, then: [
           { s: 'haechan', f: 'serious', t: "*Jang-ma.* That's a season. That's when it's decided to stay." },
-          { n: "He heard himself say it. He looked at the window instead of her. *Bad word*, he said. *Pick a different one.* And she did." }
+          { n: "He heard himself say it. He looked at the window instead of her." },
+          { s: 'haechan', f: 'neutral', t: "...Bad word. Pick a different one." },
+          { s: 'solar', f: 'neutral', t: "The one for when the sun's still out." },
+          { s: 'haechan', f: 'smirk', t: "*Yeo-u-bi.* Fox rain. Sun's out and it rains anyway. Somewhere a fox is getting married. That one you can keep." }
         ] }
       ] }
     ],
@@ -309,29 +335,43 @@
       { n: "She'd hardly ever seen him asleep in this life, not like this, with the lights on. In the others, yes, more than once, never for long. Here he slept like somebody who'd decided it was safe, and she stood in the doorway a long moment, deciding not to wake him, and then not deciding anything." }, // Dec 13 2026 (Kat's answers) (true on paths where she's already slept beside him)
       { choose: [
         { t: "(Put your cardigan over him and sit on the cold dryer till he wakes.)", notes: 3, then: [
-          { n: "He woke after twenty minutes all at once, the way he did, and found the cardigan, and found her, and looked at her a long time without saying anything." },
+          { n: "He woke after twenty minutes all at once, the way he did, and found the cardigan, and found her, and looked at her a long time." },
           { ifRomance: 'haechan', then: [
-            { n: "Then he reached out without sitting up and hooked two fingers in her sleeve and pulled, gently, and she let herself be pulled, down onto the warm metal beside him, the dryer turning under them both, his face in her hair, his voice wrecked with sleep: *don't let me sleep through you.* She didn't." }
+            { n: "Then he reached out without sitting up and hooked two fingers in her sleeve and pulled, gently, and she let herself be pulled, down onto the warm metal beside him, the dryer turning under them both, his face in her hair, his voice wrecked with sleep." },
+            { s: 'haechan', f: 'neutral', t: "Don't let me sleep through you." },
+            { n: "She didn't." }
           ], else: [
             { s: 'haechan', f: 'flustered', t: "...How long have you been there. Don't answer that. Don't tell anyone. This is the night version of me. He doesn't exist.", cutin: 'flustered' } // Dec 12 2026 (Kat): cut-in
           ] }
         ] },
         { t: "(Take one earbud out and listen.)", notes: 2, then: [
-          { n: "It was the loop. The room's sound. And somewhere under it, quiet, very low in the mix where you'd only hear it if you'd been in the room, three soft taps on a dryer lid. Hers." }
+          { n: "It was the loop. The room's sound. And somewhere under it, quiet, very low in the mix where you'd only hear it if you'd been in the room, a breath held in a doorway and then let go. Hers." },
+          { n: "He'd told her to breathe a little. Then he'd kept it." }
         ] }
       ] }
     ],
     // 7 · the rota
     [LR,
-      { n: "Tuesday. Hanni's rota had them on the midnight check together, which meant walking the dorm's four doors at five to twelve and then sitting at the top of the stairs till the hour went, and he'd brought snacks for it like it was a stakeout." },
-      { s: 'haechan', f: 'serious', t: "Front, back, side, roof. All shut. I'm putting a tick. Hanni wants ticks." },
-      { s: 'haechan', f: 'smirk', t: "Hyein wants a little drawing next to each tick. I've been doing a frog. She hasn't noticed it's the same frog." },
+      { n: "Hanni's rota had them on the midnight check together again. It had started as Tuesdays. It hadn't stayed Tuesdays. It meant walking the dorm's four doors at five to twelve and then sitting at the top of the stairs till the hour went, and he'd brought snacks for it like it was a stakeout." },
+      { ifFlag: 'eqx-kept-hanni', then: [
+        { s: 'haechan', f: 'serious', t: "Front, back, side, roof. All shut. I'm putting a tick. Hanni's going to want to see ticks." }
+      ], else: [
+        { s: 'haechan', f: 'serious', t: "Front, back, side, roof. All shut. I'm putting a tick. Hanni wants ticks." }
+      ] },
+      { ifFlag: 'eqx-kept-hyein', then: [
+        { s: 'haechan', f: 'neutral', t: "Hyein gets a little drawing next to each tick. I've been doing a frog. It's the same frog. I'm saving them up for her." }
+      ], else: [
+        { s: 'haechan', f: 'smirk', t: "Hyein wants a little drawing next to each tick. I've been doing a frog. She hasn't noticed it's the same frog." }
+      ] },
       { choose: [
         { t: "(Draw the frog a hat.)", notes: 3, then: [
-          { n: "She drew the frog a hat. He drew it a friend. By the time the red came down and the stairwell went quiet as the inside of a shell, the frog had a hat, a friend, a car and a mortgage, and they were both laughing without any sound, foreheads nearly touching over the clipboard, in the stopped dark." }
+          { n: "She drew the frog a hat. He drew it a friend." },
+          { n: "By the time the red came down and the stairwell went quiet as the inside of a shell, the frog had a hat, a friend, a car and a mortgage, and they were both laughing without any sound, foreheads nearly touching over the clipboard, in the stopped dark." }
         ] },
         { t: "Thanks for always taking Tuesdays.", notes: 2, then: [
-          { s: 'haechan', f: 'neutral', t: "I don't always take Tuesdays. I take your Tuesdays. Different shift." }
+          { s: 'haechan', f: 'neutral', t: "I don't always take Tuesdays. I take your Tuesdays. Different shift." },
+          { s: 'solar', f: 'neutral', t: "What's the difference?" },
+          { s: 'haechan', f: 'smirk', t: "Pay's worse. Company's better. I've made my peace." }
         ] }
       ] }
     ],
@@ -342,7 +382,9 @@
       { s: 'haechan', f: 'neutral', t: "...Kiriko's fine. Kiriko's great. Kiriko saved my life once a match. I'm not saying it louder than that." },
       { choose: [
         { t: "Say it louder.", notes: 3, then: [
-          { s: 'haechan', f: 'flustered', t: "Kiriko's great. *The person who plays her* is great. That's louder. That's as loud as it goes. The dryer's louder than that." }
+          { s: 'haechan', f: 'flustered', t: "Kiriko's great. *The person who plays her* is great. That's louder. That's as loud as it goes. The dryer's louder than that." },
+          { s: 'solar', f: 'laughing', t: "The dryer's off." },
+          { s: 'haechan', f: 'flustered', t: "Then it was the loudest thing in the room. Enjoy it. It's not coming back." }
         ] },
         { t: "You'd be nothing without your support.", notes: 2, then: [
           { s: 'haechan', f: 'neutral', t: "...Yeah. Not just in the game. Don't make me say the rest." }
@@ -354,14 +396,18 @@
       { n: "He'd propped the laundry room's back door open on a brick and was sitting on the step with his feet in the yard, in the dark, looking at nothing, and he moved over without looking up so there was exactly enough step for two." },
       { ifAfter: '11/15', then: [
         { ifBefore: '3/1', then: [{ n: "It was cold enough that their breath went up together in one cloud. Neither of them suggested going in." }] }
+      ], else: [ { ifAfter: '10/1', then: [
+        { n: "The night had an edge on it, leaf smoke and the river, the first cold coming up off the yard." }
       ], else: [
         { n: "The night was warm and smelled of somebody's cut grass and the river." }
-      ] },
+      ] }] },
       { s: 'haechan', f: 'neutral', t: "In Syracuse I sat on the back porch like this. At the house. Every party, sooner or later, there I was. Same posture." },
       { s: 'haechan', f: 'neutral', t: "In Incheon it was the back step by the garden. Till your father came out and said *in*. One word. I went in." },
       { choose: [
         { t: "Which one was better?", notes: 2, then: [
-          { s: 'haechan', f: 'serious', t: "This one. This step. Don't tell either house." }
+          { s: 'haechan', f: 'serious', t: "This one. This step. Don't tell either house." },
+          { s: 'solar', f: 'smirk', t: "They'd be hurt." },
+          { s: 'haechan', f: 'neutral', t: "The porch would get over it. The step holds a grudge. It's a very Incheon step." }
         ] },
         { t: "(Lean your shoulder against his and say nothing.)", notes: 3, then: [
           { n: "He let her. He didn't lean back, exactly; he just stopped holding himself up quite so carefully, and they sat there with their shoulders touching until the yard light timed out and left them in the dark, and neither of them reached to wave it on." }
@@ -372,6 +418,8 @@
     [LR,
       { n: "He was folding her laundry. Hers. She knew it was hers because it was her laundry, in a basket she'd left on the cold dryer, and he was folding it badly, and with great confidence." },
       { s: 'haechan', f: 'smirk', t: "You left it. It's a public room. This is a public service." },
+      { s: 'solar', f: 'neutral', t: "That's a sock. You've folded a sock." },
+      { s: 'haechan', f: 'neutral', t: "It's a sock now. Ten seconds ago it was a mystery. You're welcome." },
       { s: 'haechan', f: 'neutral', t: "Both of me can fold a T-shirt in the dark in four seconds. Different reasons. Don't ask which reasons." },
       { choose: [
         { t: "Those are my— give me those.", notes: 2, then: [
@@ -389,15 +437,20 @@
     // 11 · the parents' year
     [LR,
       { ifAfter: '8/26', then: [
-        { n: "Taejoon had been in. She could tell because the laundry room had been tidied the way a man tidies a room he doesn't live in: every bottle turned label-out, the lint trap emptied, the dryer door left precisely open at ninety degrees." },
-        { s: 'haechan', f: 'neutral', t: "Appa does a walk-through. Every night. He checks the locks, then he checks me. He doesn't say anything. I'm a lock to him. It's the nicest thing he's ever done." }
+        { ifAfter: '9/23', then: [ { ifBefore: '11/23', then: [
+          { n: "The laundry room had been tidied the way a man tidies a room he doesn't live in: every bottle turned label-out, the lint trap emptied, the dryer door left open at very nearly ninety degrees. Taejoon's way. Taejoon hadn't done it. He hadn't walked the dorm at night since the mothers went." },
+          { s: 'haechan', f: 'neutral', t: "Appa used to do a walk-through. Every night. Locks, then me. He never said anything. I was a lock to him. It was the nicest thing he's ever done." },
+          { s: 'haechan', f: 'neutral', t: "...So somebody does it his way till he's doing it again. I'm bad at it. Look at that door. That's eighty-five degrees. He'd know from the hall." }
+        ], else: appaWalk }], else: appaWalk }
       ], else: [
         { n: "Somebody had tidied the laundry room. Every bottle label-out. He was sitting in the middle of it looking personally wronged." },
         { s: 'haechan', f: 'neutral', t: "Aigis. She organized it by weight. My system was by vibes. Vibes are a system." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] },
       { choose: [
         { t: "(Mess one bottle up for him. Just one.)", notes: 2, then: [
-          { n: "She turned the fabric softener round so its label faced the wall. He looked at it. Then at her. *Thank you*, he said, with enormous feeling, *now it's home.*" }
+          { n: "She turned the fabric softener round so its label faced the wall. He looked at it. Then at her." },
+          { s: 'haechan', f: 'happy', t: "Thank you. Now it's home." },
+          { n: "He said it with enormous feeling. He looked at the bottle for the rest of the night like a man with a secret." }
         ] },
         { t: "Who checks on you, then?", notes: 3, then: [
           { s: 'haechan', f: 'slight-surprise', t: "...You do. Every night you come in here. That's checking. I counted it." }
@@ -408,10 +461,15 @@
     [LR,
       { n: "He put the headphones on her without asking, which wasn't like him, and then sat back and watched her face while she listened, which was." },
       { n: "Ten seconds of something. A chord, a gap, a voice that wasn't a voice yet. Then he took them back, gently, before she could hear the eleventh second." },
-      { s: 'haechan', f: 'neutral', t: "That's all you get. It's not done. You'll get the rest when it's done. Or when I'm brave. Whichever's first. Probably done." },
+      { ifRank: { haechan: 15 }, then: [
+        { s: 'haechan', f: 'neutral', t: "That's all you get. That's a new one. You've had your ending. This one doesn't even have a middle." }
+      ], else: [
+        { s: 'haechan', f: 'neutral', t: "That's all you get. It's not done. You'll get the rest when it's done. Or when I'm brave. Whichever's first. Probably done." }
+      ] },
       { choose: [
         { t: "That gap. Leave the gap.", notes: 3, then: [
-          { s: 'haechan', f: 'serious', t: "...Yeah. I was going to. Nice to know somebody else hears it too." }
+          { s: 'haechan', f: 'serious', t: "...Yeah. I was going to. Nice to know somebody else hears it too." },
+          { n: "He hung the headphones back round his neck and kept one hand on them, as if the gap might get out." }
         ] },
         { t: "Ten more seconds. Please.", notes: 2, then: [
           { s: 'haechan', f: 'smirk', t: "Ten more seconds next week. It's a subscription now. You can't cancel." }
@@ -442,14 +500,23 @@
   // Rank 10+ (late January into February): the wrapped hands, the last month.
   hc.stretchHangouts = [...(hc.stretchHangouts || []),
     [LR,
-      { n: "His hands were still taped at the knuckles, white tape gone gray at the edges, and he was practicing with a pick anyway, the same four bars, over and over, wincing a little on the stretch and not stopping." }, // Dec 13 2026 (Kat's answers) (American spelling)
+      { ifBefore: '2/5', then: [
+        { n: "His hands were still taped at the knuckles, white tape gone gray at the edges, and he was practicing with a pick anyway, the same four bars, over and over, wincing a little on the stretch and not stopping." }
+      ], else: [
+        { n: "The tape was off his hands, and the new skin across his palms was pink and shiny, and he was practicing with a pick, the same four bars, over and over, wincing a little on the stretch and not stopping." }
+      ] },
       { s: 'haechan', f: 'neutral', t: "They work. They're ugly. Ugly and working is my whole brand." },
       { choose: [
         { t: "(Take one of his hands and look at it properly.)", notes: 3, then: [
-          { n: "He let her. She turned it over in the fluorescent light and looked at the tape and the healing and the calluses from two lives of holding things too hard, and he watched her do it, and said, very low, *it's fine. it held. that's what it's for.*" }
+          { n: "He let her. She turned it over in the fluorescent light and looked at the tape and the healing and the calluses from two lives of holding things too hard, and he watched her do it." },
+          { s: 'haechan', f: 'neutral', t: "It's fine. It held. That's what it's for." },
+          { n: "Very low. He didn't take the hand back until she gave it to him." }
         ] },
         { t: "Play me the four bars.", notes: 2, then: [
-          { n: "He played them. Badly, at first. Then less badly. By the tenth time they were the best four bars she'd ever heard in a laundry room, and she told him so, and he said that was a very specific category, and smiled anyway." }
+          { n: "He played them. Badly, at first. Then less badly. By the tenth time they were the best four bars she'd ever heard in a laundry room." },
+          { s: 'solar', f: 'smirk', t: "Best four bars I've ever heard in a laundry room." },
+          { s: 'haechan', f: 'smirk', t: "That's a very specific category." },
+          { n: "He smiled anyway. He played them an eleventh time, for the category." }
         ] }
       ] }
     ],
@@ -462,7 +529,7 @@
       ] }
     ],
     [LR,
-      { n: "He'd fallen asleep sitting up on the floor against the dryer with a pen still in his hand and a receipt on his knee half-dated. *2/* and then nothing." },
+      { n: "He'd fallen asleep sitting up on the floor against the dryer with a pen still in his hand and a receipt on his knee half-dated. The month, a slash, and then nothing." },
       { choose: [
         { t: "(Finish the date for him. Carefully. In your own hand.)", notes: 3, then: [
           { n: "She took the pen out of his fingers and wrote the day after the slash, small, and put the pen back, and he didn't wake, and in the morning there was a receipt on her door with her handwriting on it and his underneath: *ok. this one's ours.*" }
@@ -510,18 +577,21 @@
           { s: 'haechan', f: 'neutral', t: "...I'm fine. I'm reading. You can sit. You don't have to." },
           { choose: [
             { t: "(Sit one step below him and lean back against his knees.)", notes: 1, then: [
-              { n: "She sat. He put the phone face down on the step and rested his chin on the top of her head, very lightly, the way you'd rest your chin on a wall, and at nine minutes to midnight he typed one word into the chat with his thumb over her shoulder and sent it to nobody who could read it. *Ate.*" }
+              { n: "She sat. He put the phone face down on the step and rested his chin on the top of her head, very lightly, as he might have on a wall, and at nine minutes to midnight he typed one word into the chat with his thumb over her shoulder and sent it to nobody who could read it. *Ate.*" }
             ] },
             { t: "Did you eat?", notes: 1, then: [
               { s: 'haechan', f: 'sad', t: "...No. Thanks for asking. That's twice tonight somebody's asked. You and the phone." },
-              { n: "They went down to the kitchen together and she made him rice with an egg on it, badly, and he ate all of it, slowly, standing up." }
+              { n: "They went down to the kitchen together and she made him rice with an egg on it, badly." },
+              { s: 'haechan', f: 'neutral', t: "That egg's been through something." },
+              { s: 'solar', f: 'neutral', t: "Eat it." },
+              { n: "He ate all of it, slowly, standing up, and washed the bowl after, and stood it upside down on the rack to dry." }
             ] }
           ] }
         ], "She went back to her room and lay awake with her door open an inch so the light from his phone, on the stairs, came in across the floor, faint, until it went out.") },
     { id: 'eqhp-up-last', after: '2/19', until: '3/3', kind: 'dorm', place: 'Iwatodai Dorm · Laundry Room', time: 'Late Night', music: 'tender', bg: 'iwatodaidorm-laundryroom-night', rank: 10,
       scene: door("The laundry room light was on at one in the morning. It was always on at one in the morning. In a few days it wouldn't be, and she found she'd been coming down the stairs before she'd decided to.",
         [
-          { n: "He was there. Of course he was. On the cold dryer, both of them in their coats because the building's heating had given up for the year, the shoebox beside him and two cans on the lid, one for whoever came in." },
+          { n: "He was there. On the cold dryer, both of them in their coats because the building's heating had given up for the year, the shoebox beside him and two cans on the lid, one for whoever came in." },
           { s: 'haechan', f: 'neutral', t: "You're whoever came in. Still. Whole year. That's three hundred-something nights of being whoever came in. You should get a plaque." },
           { choose: [
             { t: "(Take your can. Hold it till it isn't hot. One more time.)", notes: 1, then: [

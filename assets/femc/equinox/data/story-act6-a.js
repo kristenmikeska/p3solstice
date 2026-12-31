@@ -1508,7 +1508,7 @@
         T('mitsuru', 'serious', "I know. I have seen Mr. Kim's tapes. That is not a thing I'm prepared to brief on tonight, and I don't believe you are either. It's on my list.")
       ])),
     T('mitsuru', 'neutral', "Which brings me to the list. I keep a record of this year's dead. I have since April. It seemed the least one could do. I'd like it read into the minutes, so that we are clear who has come back and is therefore at risk a second time."),
-    N("She took it from the folder. A card, cream, the good stock. Solar had seen it once before, in a hall full of incense, in that same hand; Mitsuru hadn't needed to look at it then. *Hata Isamu. Tanabe Kōji.* She'd said every name to the room, one at a time, with a breath between, in a voice that didn't shake once."),
+    N("She took it from the folder. A card, cream, the good stock. Solar had seen it once before, in a hall full of incense, in that same hand; Mitsuru hadn't needed to look at it then. *Hata Isamu. Tanabe Koji.* She'd said every name to the room, one at a time, with a breath between, in a voice that didn't shake once."),
     N("Mitsuru unfolded it and held it out to the light from the blinds."),
     T('mitsuru', 'neutral', "As of the fifth of March, the following."),
     N("And she read nothing."),
