@@ -2,11 +2,13 @@
    The Equilux title from the approved mockup (mockups/equinox-ui/equilux.html, screen A): a 12-hour clock whose hand ticks
    once a second and splits the bone day from the red-black night; any pointer movement, touch or key brings the night over
    the whole screen (dusk) until six seconds of rest.
-   Menu: Continue (once an Equinox save exists) · New Game · Import from Solstice · The Story So Far (the recap) · Back to Solstice.
+   Menu: Continue (once an Equinox save exists) · Load (once a slot is signed; Dec 31 2026) · New Game · Import from Solstice · The Story So Far (the recap) · Back to Solstice.
      New Game   → a fresh start (nothing carried over).
      Import     → FemcEquinoxImport.slots() (Solstice's autosave and slots, read only); a finished year can be picked; its
                   preview is FemcEquinoxImport.read(key) (looks, leftover Velvet Plumes, album, finished epilogues).
      Continue   → femc-equinox-game.html?go=continue (the Equinox autosave, 'kg-femc-equinox').
+     Load       → the signed slots ('kg-femc-equinox-slot1' to 10, read only here); a pick asks first, then opens
+                  femc-equinox-game.html?go=load&slot=N (config.js titleScreen: the engine's own loadSlot).
    New Game and Import write the starting point to localStorage 'kg-femc-equinox-start' = { v: 1, at, fresh: true } or
    { v: 1, at, from: { slot, savedAt }, import: <read() result> }, then open femc-equinox-game.html?go=new, which starts the
    year from it (config.js: newGame, FemcEquinoxImport.apply, the eqx-from-* flags) and deletes it. Solstice's keys are never
@@ -29,6 +31,10 @@
   // The Equinox autosave (the engine's save: femc-equinox-game.html, config.js key 'kg-femc-equinox').
   var GAME = '../p3equinox/femc-equinox-game.html', SAVE_KEY = 'kg-femc-equinox';
   function hasSave() { try { var s = JSON.parse(lsGet(SAVE_KEY) || 'null'); return !!(s && s.started); } catch (e) { return false; } }
+
+  // The ten slots (core.js saveSlot: { at, label, state }), the signed ones only.
+  function readSlot(n) { try { var x = JSON.parse(lsGet(SAVE_KEY + '-slot' + n) || 'null'); return x && x.state && x.state.v ? x : null; } catch (e) { return null; } }
+  function slotList() { var out = []; for (var n = 1; n <= 10; n++) { var x = readSlot(n); if (x) out.push({ n: n, at: x.at, label: x.label || '' }); } return out; }
 
   /* ── Sound (Nov 23 2026, Kat: the title had none). Menu sounds are Solstice's (entrance-sounds.js, as femc-mode.js plays them);
      the title song loops at the game's music volume. Both follow the shared settings ('kg-femc-revamp-settings': music 0-100,
@@ -114,6 +120,7 @@
   /* ── The menu ── */
   var ITEMS = [
     { id: 'continue', label: 'Continue', hide: function () { return !hasSave(); } },
+    { id: 'load', label: 'Load', hide: function () { return !slotList().length; } },
     { id: 'new', label: 'New Game' },
     { id: 'import', label: 'Import from Solstice' },
     { id: 'story', label: 'The Story So Far' },   // Dec 1 2026: the recap pages (../p3equinox/femc-equinox-story.html)
@@ -142,6 +149,7 @@
     var go = b.dataset.go;
     sfx(go === 'back' ? 'femc-back' : go === 'continue' ? 'femc-on' : 'femc-click');
     if (go === 'new') openNew();
+    else if (go === 'load') openLoad();
     else if (go === 'import') openImport();
     else if (go === 'continue') leave(GAME + '?go=continue');
     else if (go === 'story') leave('../p3equinox/femc-equinox-story.html');
@@ -160,11 +168,14 @@
     if (e.target === panel) return closePanel();
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     var a = b.dataset.act;
-    if (a !== 'close') sfx(a === 'begin' ? 'femc-on' : 'femc-click');
+    if (a !== 'close') sfx(a === 'begin' || a === 'load-go' ? 'femc-on' : 'femc-click');
     if (a === 'close') closePanel();
     else if (a === 'fresh') { lsSet(START_KEY, JSON.stringify({ v: 1, at: Date.now(), fresh: true })); openSummary(start()); }
     else if (a === 'slot') previewSlot(b.dataset.key);
     else if (a === 'import-list') openImport();
+    else if (a === 'load-list') openLoad();
+    else if (a === 'load-pick') confirmLoad(+b.dataset.n);
+    else if (a === 'load-go') leave(GAME + '?go=load&slot=' + (+b.dataset.n));
     else if (a === 'import-go') doImport(b.dataset.key);
     else if (a === 'begin') leave(GAME + '?go=new');
   });
@@ -189,6 +200,22 @@
       '<p>A new year with nothing carried over from Solstice: no looks, no plumes.</p>' +
       (s ? '<p><small>This replaces the starting point you already set' + (s.import ? ' (your Solstice import)' : '') + '.</small></p>' : '') +
       '<div class="eq-acts"><button type="button" class="eq-btn main" data-act="fresh">Start fresh</button><button type="button" class="eq-btn" data-act="close">Back</button></div>');
+  }
+
+  function slotName(n) { return 'Slot ' + (n < 10 ? '0' : '') + n; }
+  function openLoad() {
+    var list = slotList().sort(function (a, b) { return b.at - a.at; }), newest = list[0]; // newest first
+    openPanel('<span class="kick">Load</span><h2>Pick a save</h2><div class="eq-list">' + (list.map(function (s) {
+      return '<button type="button" class="eq-row" data-act="load-pick" data-n="' + s.n + '"><b>' + slotName(s.n) + (s.label ? ' · ' + esc(s.label) : '') + '</b><em>' + (s === newest ? 'Newest' : '') + '</em>' +
+        '<span>Saved ' + esc(when(s.at)) + '</span></button>';
+    }).join('') || '<div class="eq-empty">No saved slots yet.</div>') + '</div>' +
+      '<div class="eq-acts"><button type="button" class="eq-btn" data-act="close">Back</button></div>');
+  }
+  function confirmLoad(n) {
+    var x = readSlot(n); if (!x) return openLoad();
+    openPanel('<span class="kick">Load</span><h2>' + slotName(n) + '</h2><p>' + esc(x.label || '') + '</p>' +
+      (hasSave() ? '<p><small>Continue will pick up from this save. Anything you played since you last saved to a slot is left behind.</small></p>' : '') +
+      '<div class="eq-acts"><button type="button" class="eq-btn main" data-act="load-go" data-n="' + n + '">Load</button><button type="button" class="eq-btn" data-act="load-list">Back</button></div>');
   }
 
   function openImport() {

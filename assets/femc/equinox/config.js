@@ -11,6 +11,7 @@
                                                   'kg-femc-equinox-start' (newGame, FemcEquinoxImport.apply, the eqx-from-*
                                                   flags below), deletes that key and plays the prologue;
                                     ?go=continue  picks the autosave up where it was;
+                                    ?go=load&slot=N  loads that slot (the title's Load);
                                     anything else (no save, "Title" from the in-game menu) goes back to femc-equinox.html.
    The eqx-from-* flags (read by the opening's { ifFlag } lines, data/prologue.js): eqx-from-none on a fresh start, or for the
    most recently finished Solstice epilogue in the import: eqx-from-<world> and eqx-from-<world>-<route> (runners: haechan /
@@ -362,6 +363,12 @@ window.FEMC_GAME_CONFIG = {
       clean();
       if (G.S.phase === 'title') G.S.phase = 'play';
       G.save();
+      return UI.run();
+    }
+    // Load on the title page (Dec 31 2026): the picked slot becomes the autosave, as the sign-out book's own load does.
+    if (go === 'load' && G && UI && G.loadSlot(+new URLSearchParams(location.search).get('slot'))) {
+      clean();
+      if (G.S.phase === 'title') { G.S.phase = 'play'; G.save(); }
       return UI.run();
     }
     location.replace(C.titlePage);
