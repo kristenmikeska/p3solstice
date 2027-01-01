@@ -161,6 +161,21 @@ window.FemcMenu = (() => {
     G.saveQuiet(); G.sfx('femc-click'); render(`[data-pm="${id}"]`);
     return true;
   }
+  // Dec 31 2026 (Equinox drag and drop on Solar's skill list, Kat): src = { lib: skillId } or { slot: i }; to = a slot index
+  // (the engine swaps if the skill is already in another slot, or replaces what's there) or -1 to take it out of her slots.
+  function skillDrop(src, to) {
+    if (!o || tab !== 'skills' || sel.sk !== 'solar' || !src) return false;
+    const k = kitOf('solar'), id = src.lib || (src.slot != null ? k.slots[src.slot] : null);
+    if (!id) return false;
+    E().seenSkill(bsave(), id);
+    if (to < 0) {
+      if (!k.slots.includes(id)) return false;
+      E().unequipSkill(bsave(), id); sel.libSlot = null; sel.pick = null; sel.lib = id; G.sfx('femc-hover'); G.saveQuiet();
+      G.toast('note', `${D().skills[id].name} is back in her list.`); render(`[data-lib="${id}"]`); return true;
+    }
+    if (k.slots[to] === id) return false;
+    const ok = libEquip(id, to); render(`[data-slot="${Math.min(to, kitOf('solar').slots.length - 1)}"]`); return ok;
+  }
   function personasTab() {
     const b = bsave(), list = roster();
     const id = sel.persona && list.some(m => m.id === sel.persona) ? sel.persona : 'solar';
@@ -1643,7 +1658,7 @@ window.FemcMenu = (() => {
     G.sfx('femc-click');
     return true;
   }
-  return { open, close: () => o?.close(), isOpen: () => !!o, partyPlace, TABS, extras, albumCarry, peek, LINK_FIG, // LINK_FIG: the Wardrobe's fitting room (fitting.js)
+  return { open, close: () => o?.close(), isOpen: () => !!o, partyPlace, skillDrop, TABS, extras, albumCarry, peek, LINK_FIG, // LINK_FIG: the Wardrobe's fitting room (fitting.js)
     // For tests: what the album and the Theater would show now.
     albumData, albumList, theaterItems, replayRow: (k, back) => replay(theaterItems()[k], null, back), viewer };
 })();

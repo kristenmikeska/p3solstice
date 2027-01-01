@@ -165,6 +165,82 @@
   document.addEventListener('keydown', e => { if (drag && drag.live && e.key === 'Escape') { e.stopPropagation(); endDrag(e, true); } }, true);
   document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.eqx-pa')) e.preventDefault(); }, true);
 
+  /* ── Solar's skill list (menu.js Skills → Skill list; Dec 31 2026, Kat: "the same thing on the skills list", "right clicking
+     the skill in my slots would remove it"). Drag a skill from "Every skill she knows" onto a slot (it goes there; one
+     already slotted swaps places), a slot onto another slot (swap), or a slot back onto the list (taken out). Right-click a
+     filled slot to take it out. FemcMenu.skillDrop applies the engine's own equip rules. The ghost is a small name tag on
+     document.body (fixed, styled inline, so it doesn't need the menu's scoped CSS). ── */
+  let sd = null;
+  function sdTarget(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el || !sd || !sd.lib.contains(el)) return null;
+    const slot = el.closest('.g-lib-slot[data-slot]');
+    if (slot) return { el: slot, to: +slot.dataset.slot };
+    const all = el.closest('.g-lib-all');
+    return all ? { el: all, to: -1 } : null;
+  }
+  function sdMark(t) {
+    if (sd.over && sd.over !== (t && t.el)) sd.over.classList.remove('eqx-sd-over');
+    sd.over = t ? t.el : null; if (sd.over) sd.over.classList.add('eqx-sd-over');
+  }
+  function sdEnd(ev, cancel) {
+    const d = sd; sd = null;
+    if (!d) return;
+    document.removeEventListener('pointermove', sdMove, true);
+    document.removeEventListener('pointerup', sdUp, true);
+    document.removeEventListener('pointercancel', sdCancel, true);
+    if (!d.live) return;
+    if (d.over) d.over.classList.remove('eqx-sd-over');
+    d.ghost.remove(); d.btn.classList.remove('eqx-sd-lifted'); document.documentElement.classList.remove('eqx-sd-dragging');
+    const eat = e => { e.stopPropagation(); e.preventDefault(); };
+    document.addEventListener('click', eat, true); setTimeout(() => document.removeEventListener('click', eat, true), 0);
+    if (cancel) return;
+    const t = sdTarget(ev.clientX, ev.clientY), M = W.FemcMenu;
+    if (!t || !M || !M.skillDrop) return;
+    if (t.to < 0 && d.src.lib) return;                                   // list to list: nothing to do
+    M.skillDrop(d.src, t.to);
+  }
+  function sdMove(ev) {
+    if (!sd || ev.pointerId !== sd.pid) return;
+    const dx = ev.clientX - sd.x0, dy = ev.clientY - sd.y0;
+    if (!sd.live) {
+      if (dx * dx + dy * dy < 64) return;
+      sd.live = true;
+      const g = document.createElement('div'), al = sd.btn.getAttribute('aria-label') || '', nm = sd.src.slot != null && al ? al.replace(/^Slot \d+:\s*/, '') : ((sd.btn.querySelector('b') || sd.btn).textContent || '').replace(/\s*NEW\s*$/, '').trim();
+      g.setAttribute('aria-hidden', 'true'); g.textContent = nm;
+      g.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;padding:6px 14px;background:#0a0304;color:#f6efe9;' +
+        'border:2px solid #d7102c;box-shadow:5px 5px 0 #8f0b1f;font:italic 800 15px/1.1 "Avenir Next Condensed","Barlow Condensed","Arial Narrow",sans-serif;' +
+        'letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transform-origin:0 0';
+      document.body.appendChild(g); sd.ghost = g;
+      sd.btn.classList.add('eqx-sd-lifted'); document.documentElement.classList.add('eqx-sd-dragging');
+      try { const gm = G(); if (gm && gm.sfx) gm.sfx('femc-hover'); } catch (e) {}
+    }
+    ev.preventDefault();
+    sd.ghost.style.transform = `translate(${ev.clientX + 12}px, ${ev.clientY - 14}px) rotate(-4deg)`;
+    sdMark(sdTarget(ev.clientX, ev.clientY));
+  }
+  function sdUp(ev) { if (sd && ev.pointerId === sd.pid) sdEnd(ev, false); }
+  function sdCancel(ev) { if (sd && ev.pointerId === sd.pid) sdEnd(ev, true); }
+  document.addEventListener('pointerdown', ev => {
+    if (sd || drag || ev.button > 0 || !ev.target.closest) return;
+    const btn = ev.target.closest('.g-lib .g-lib-sk[data-lib], .g-lib .g-lib-slot[data-slot]'), lib = btn && btn.closest('.g-lib');
+    if (!btn || !lib) return;
+    const src = btn.dataset.lib ? { lib: btn.dataset.lib } : { slot: +btn.dataset.slot };
+    if (src.slot != null && /empty\s*$/i.test(btn.getAttribute('aria-label') || '')) return;   // nothing in that slot to lift
+    sd = { btn, lib, src, pid: ev.pointerId, x0: ev.clientX, y0: ev.clientY, live: false, over: null, ghost: null };
+    document.addEventListener('pointermove', sdMove, true);
+    document.addEventListener('pointerup', sdUp, true);
+    document.addEventListener('pointercancel', sdCancel, true);
+  }, true);
+  document.addEventListener('contextmenu', ev => {
+    const btn = ev.target.closest && ev.target.closest('.g-lib .g-lib-slot[data-slot]');
+    if (!btn) return;
+    ev.preventDefault(); ev.stopPropagation();
+    if (/empty\s*$/i.test(btn.getAttribute('aria-label') || '')) return;
+    const M = W.FemcMenu; if (M && M.skillDrop) M.skillDrop({ slot: +btn.dataset.slot }, -1);
+  }, true);
+  document.addEventListener('keydown', e => { if (sd && sd.live && e.key === 'Escape') { e.stopPropagation(); sdEnd(e, true); } }, true);
+
   /* ── Equipment ── */
   function equip(eq) {
     eq.dataset.eqxPe = '1';

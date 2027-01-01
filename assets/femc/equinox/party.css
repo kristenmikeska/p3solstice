@@ -208,3 +208,9 @@
 .g-fm-ov.is-page .g-fm-body .eqx-pa :is(.eqx-pa-card, .eqx-pa-open).eqx-pa-over { outline: .45cqh solid var(--p-bone); outline-offset: .3cqh; }
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-row.eqx-pa-over, .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-bench.eqx-pa-over { box-shadow: inset 0 0 0 .4cqh var(--p-red2); }
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-bench h4 small { display: block; margin-top: .6cqh; font: italic 700 max(10px, 1.3cqh)/1 var(--p-body); letter-spacing: .12em; text-transform: none; color: var(--p-ash); }
+/* Dec 31 2026: Solar's skill list drag and drop (party.js sd*). */
+.g-lib .g-lib-sk[data-lib], .g-lib .g-lib-slot[data-slot] { touch-action: none; }
+html.eqx-sd-dragging, html.eqx-sd-dragging * { cursor: grabbing !important; }
+.g-lib .eqx-sd-lifted { opacity: .4; }
+.g-lib .g-lib-slot.eqx-sd-over { outline: 3px solid #f6efe9; outline-offset: 2px; }
+.g-lib .g-lib-all.eqx-sd-over { box-shadow: inset 0 0 0 3px #ff5a5f; }
