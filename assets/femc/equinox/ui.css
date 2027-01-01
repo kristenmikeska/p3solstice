@@ -337,3 +337,10 @@
   .g-cal-grid i em.eqx-bd { display: block !important; font-size: 0 !important; }
   .g-cal-grid i em.eqx-bd::before { content: '✦'; font-size: 11px; }
 }
+
+/* Dec 31 2026 (Kat, 1920×1080 PC: "in battle it feels awkward"): the battle / Well frame is laid out for laptop-shaped
+   screens (checked at 1440×900, 16:10). A wide browser window (1920 wide, ~940 tall once Chrome's tabs and the taskbar
+   take their share) stretched it past 2:1 and pushed everything into the corners. Cap the frame at 16:9, centred; the
+   sides get the frame's own near-black with a faint oxblood edge. Fullscreen (F11) on a 1080p monitor is exactly 16:9. */
+.g-dh-frame { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 50%, #1a0508 0%, #07030a 70%); }
+.g-dh-iframe { width: min(100%, 177.78vh); height: min(100%, 56.25vw); flex: none; box-shadow: 0 0 0 1px rgba(122, 14, 24, .35); }
