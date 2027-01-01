@@ -980,8 +980,11 @@
     { choose: [
       { t: "(Ask her to show you the last one.)", flag: 'eqx-bt-b5-photo-seen', then: [
         { n: "Minji looked at her. Then she turned the camera round and held the screen out between them, and they looked at it together, their heads close, in the last of the gold light." },
+        // CG: eqx-camera-good (134A, Dec 31, Kat) / eqx-camera-blur (134B): the camera's screen
+        { cg: 'eqx-camera-good' },
         { n: "It was beautiful. That was the first thing. It was the best photograph Solar had ever been in. Three mothers on a wall in white aprons, three fathers behind, three boys at the ends, and her on the step in the middle with her face doing nothing at all, not the bright one, not any of them, just her face." },
         { n: "Mrs. Kim's hand on her hair. And Miseon finally, finally, looking at the lens." },
+        { cg: 'eqx-camera-blur' },
         { n: "Minji scrolled back one. The frame before. The one where the shutter wouldn't fire, the one the camera had taken anyway, at the end, when she'd switched to manual: soft, out of focus, the whole family a warm blur." },
         { n: "And in the gateway behind the wall, where Mrs. Oka had been standing, very sharp, perfectly in focus, the only thing in the frame that was, the garden wall behind her. The stones of it. The moss in the joins. Every crack." },
         { n: "In front of the wall, where a woman had stood smiling over three mothers' heads, a pale soft shape like breath on glass." },
@@ -989,7 +992,8 @@
         { s: 'minji', f: 'neutral', t: "I'm keeping this one. Not the good one. Well, the good one too. But this one. I'm putting it with the others." },
         { s: 'solar', f: 'serious', t: "Don't show it to my mothers." },
         { s: 'minji', f: 'neutral', t: "I wasn't going to show it to anybody's mothers." },
-        { n: "She didn't say what the others were. She didn't have to. Solar had seen the folder on her laptop at the guesthouse in July, with no name on it." }
+        { n: "She didn't say what the others were. She didn't have to. Solar had seen the folder on her laptop at the guesthouse in July, with no name on it." },
+        { cg: null }
       ] },
       { t: "Print the good one. Just the good one. Give it to me.", flag: 'eqx-bt-b5-photo-ours', then: [
         { n: "Minji looked at her for a long moment. Then she nodded, and didn't look at the screen, and turned the camera off." },

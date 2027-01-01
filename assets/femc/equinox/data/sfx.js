@@ -25,7 +25,9 @@
     'book-open': 3.21, 'book-close': 0.78, 'page-1': 0.85, 'page-2': 1.44, 'set-down': 0.69,
     'latch': 0.85, 'click': 1.89, 'coins': 0.85, 'bag': 3.24, 'bag-drop': 0.86,
     'glass-1': 3.28, 'glass-2': 2.12, 'metal': 1.73, 'metal-light-1': 1.75, 'metal-light-2': 1.15, 'metal-light-3': 2.07,
-    'plate': 1.17, 'thud': 2.9, 'soft': 1.41, 'fall': 1.18, 'hit': 0.72, 'can': 4.0, 'tap': 5.9, 'chop': 0.83, 'pot': 0.47
+    'plate': 1.17, 'thud': 2.9, 'soft': 1.41, 'fall': 1.18, 'hit': 0.72, 'can': 4.0, 'tap': 5.9, 'chop': 0.83, 'pot': 0.47,
+    // Dec 31 2026 (Kat: more sounds): from the same Kenney packs + Kenney Interface Sounds (CC0)
+    'bell-1': 1.59, 'bell-2': 1.55, 'bell-3': 1.57, 'punch-1': 0.79, 'punch-2': 0.75, 'punch-3': 0.7, 'glass-break-1': 3.18, 'glass-break-2': 2.44, 'glass-break-3': 3.84, 'glass-clink-1': 4.27, 'glass-clink-2': 4.2, 'knife-draw-1': 12, 'knife-draw-2': 10.34, 'knife-slice-1': 0.99, 'knife-slice-2': 0.82, 'wood-slam-1': 1.9, 'wood-slam-2': 1.98, 'plank-1': 0.98, 'plank-2': 0.96, 'metal-heavy-1': 5.05, 'metal-heavy-2': 4.76, 'plate-heavy': 1.02, 'crack-1': 0.96, 'crack-2': 0.95, 'buckle': 1.42, 'handle': 1.24, 'glitch-1': 0.56, 'glitch-2': 1.1, 'glitch-3': 0.68, 'glitch-4': 0.69, 'tick-1': 12, 'tick-2': 1.57, 'chime-1': 1.74, 'chime-2': 1.79, 'chime-3': 0.84, 'switch-1': 0.95, 'switch-2': 1.09, 'bong': 1.39, 'scratch-1': 0.41, 'scratch-2': 0.39, 'drop-1': 11.37, 'drop-2': 2.26, 'pluck': 2.42, 'beep-1': 12, 'beep-2': 0.38, 'error': 0.78
   };
   const one = (f, vol) => ({ files: [].concat(f), vol: vol || 1 });
   const sounds = {
@@ -55,7 +57,30 @@
     'can': one('can', 0.75),
     'tap': one('tap', 0.7),
     'chop': { files: ['chop'], seq: 4, gap: 0.3, jitter: 0.04, vol: 0.6 },
-    'pot': one('pot', 0.6)
+    'pot': one('pot', 0.6),
+    // Dec 31 2026 (Kat: "add lots of new sounds")
+    'bell': one(['bell-1', 'bell-2', 'bell-3'], 0.7),           // shrine / temple / school bell
+    'punch': one(['punch-1', 'punch-2', 'punch-3'], 0.85),      // a blow landing, a fist on a table
+    'glass-break': one(['glass-break-1', 'glass-break-2', 'glass-break-3'], 0.8),
+    'clink': one(['glass-clink-1', 'glass-clink-2'], 0.6),      // glasses touching, a toast, a cup on a saucer
+    'knife': one(['knife-draw-1', 'knife-draw-2'], 0.7),        // a blade drawn
+    'slice': one(['knife-slice-1', 'knife-slice-2'], 0.7),      // cutting, a blade through something
+    'slam': one(['wood-slam-1', 'wood-slam-2'], 0.9),           // a door or lid slammed, a hand slammed down
+    'plank': one(['plank-1', 'plank-2'], 0.8),                  // a board knocked, a floorboard struck
+    'clang': one(['metal-heavy-1', 'metal-heavy-2'], 0.75),     // a heavy metal hit, a gate, a pipe
+    'smash': one('plate-heavy', 0.8),                           // a dish or plate breaking
+    'crack': one(['crack-1', 'crack-2'], 0.75),                 // stone or wood cracking
+    'buckle': one('buckle', 0.7), 'handle': one('handle', 0.7),
+    'glitch': one(['glitch-1', 'glitch-2', 'glitch-3', 'glitch-4'], 0.6), // something wrong, a signal breaking up
+    'tick': { files: ['tick-1', 'tick-2'], seq: 4, gap: 0.5, jitter: 0.01, vol: 0.5 }, // a clock ticking
+    'chime': one(['chime-1', 'chime-2', 'chime-3'], 0.6),       // a small bell, a shop door chime, a realisation
+    'switch': one(['switch-1', 'switch-2'], 0.7),               // a light switch, a lamp
+    'bong': one('bong', 0.6),                                   // a low clock strike
+    'scratch': one(['scratch-1', 'scratch-2'], 0.6),            // pen scratching, nails on wood
+    'drip': one(['drop-1', 'drop-2'], 0.55),                    // a drop of water
+    'pluck': one('pluck', 0.6),                                 // a string plucked
+    'beep': one(['beep-1', 'beep-2'], 0.5),                     // a phone / machine beep
+    'error': one('error', 0.5)                                  // a machine refusing
   };
   ['wood', 'concrete', 'grass', 'snow', 'carpet'].forEach(s => {
     const f = [1, 2, 3, 4].map(n => `step-${s}-${n}`);

@@ -28,7 +28,7 @@
   const CFG = W.FEMC_GAME_CONFIG;
   if (!CFG || CFG.id !== 'equinox') return;
   const G = () => W.FemcGame, KEY = () => W.FEMC_SCENE_SFX || { files: {}, sounds: {} };
-  const BASE = 0.42, WAIT = 140;
+  const BASE = 0.75, WAIT = 140; // Dec 31 2026 (Kat: barely noticed any): was 0.42
   let ctx = null, ext = null, pending = null, lastLine = 0, run = 0;
   const buffers = {}, loading = {}, errors = [], lastPick = {};
 
