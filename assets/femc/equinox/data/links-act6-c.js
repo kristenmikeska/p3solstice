@@ -88,7 +88,7 @@
           { s: 'chaewon', f: 'neutral', t: "Eleven. Then I did it again with it, to check, and it was eleven. I'm not telling you which one I believed." }
         ] }
       ] },
-      { n: "A couple came up the escalator the long way, on foot, and Chaewon unhooked the rope for them and her lips moved, *twelve, thirteen*, and her thumb pressed air. The doorman watched her do it. He had the face of a man watching somebody else park his car." },
+      { n: "A couple came up the escalator the long way, on foot, and Chaewon unhooked the rope for them and her lips moved, *twelve, thirteen*, and her thumb pressed air. The doorman watched her do it. He had the face of a man watching somebody else park his car.", sfx: 'metal' },
       { n: "Through the door behind her the lights were down as far as they would go and it made no difference. The fire exit at the back was propped open and the noon came through it in a long bar across the floor, and the few people there were danced on either side of the bar and never in it." },
       { n: "There was a man at the end of the counter with a glass in front of him. He was sitting very well. His hand was round the glass and the knuckles had gone the color of the napkins." },
       { s: 'chaewon', f: 'neutral', t: "He's in the number. I count him in at eight and I count him out at two and he hasn't been off that stool since the twenty-sixth. He's still one. I decided that last week. I decided who I count." },
@@ -110,8 +110,8 @@
           { s: 'chaewon', f: 'neutral', t: "...You do that on purpose. Standing there like a hook with nothing on it. Fine. I'm getting to it." }
         ] }
       ] },
-      { n: "She unzipped the pocket of her jacket and took it out. The doorman's. The Kanto Precision, eleven years on his door and a month and a bit on hers, heavier than the spare, the chrome worn yellow in the one place where a thumb went. She didn't press it. She held it flat on her palm with the window up." },
-      { n: "0001." },
+      { n: "She unzipped the pocket of her jacket and took it out. The doorman's. The Kanto Precision, eleven years on his door and a month and a bit on hers, heavier than the spare, the chrome worn yellow in the one place where a thumb went. She didn't press it. She held it flat on her palm with the window up.", sfx: 'cloth' },
+      { n: "{!0001!}." },
       { s: 'chaewon', f: 'neutral', t: "That's you." },
       { s: 'chaewon', f: 'neutral', t: "I did it at the guesthouse before I came out. I turned it back to nothing and I pressed it once and I said your name, out loud, in the corridor, and Chae-ya came out of the bathroom with a toothbrush in her mouth and asked who I was talking to." },
       { s: 'chaewon', f: 'serious', t: "You're where I should have started. Every time. Not the door. You. And then everybody else, off you, in whatever order they like." },
@@ -121,8 +121,8 @@
         { s: 'chaewon', f: 'happy', t: "Good. Not tonight. This isn't the last door. I'll know that one when I'm standing in it, and you'll have it, and I'll have everything." }
       ] },
       { n: "She took the notebook out of her back pocket with her other hand and thumbed it open against her hip without looking. RULES. She knew the page. Her own square hand, pressed hard enough to dent." },
-      { n: "*The counter is not for me.*" },
-      { n: "She put the pencil through it. One line, slowly, left to right. She didn't rub it out. You could still read every word under the stroke, and that was how she wanted it; you didn't rub out a rule you'd been wrong about, you left it where you could see it." },
+      { n: "{_*The counter is not for me.*_}" },
+      { n: "She put the pencil through it. One line, slowly, left to right. She didn't rub it out. You could still read every word under the stroke, and that was how she wanted it; you didn't rub out a rule you'd been wrong about, you left it where you could see it.", sfx: 'scratch' },
       { s: 'chaewon', f: 'neutral', t: "You don't count the one holding it. I made that up so nobody would ever have to count me. It's a bad rule. It means whoever's got this is never in the room." },
       { s: 'chaewon', f: 'neutral', t: "So the one holding it goes first. That's how it's been set since six o'clock. I'm not writing that one down. It isn't a rule. It's just what it says in the window." },
       { n: "She held it out on her open hand." },
@@ -150,7 +150,7 @@
       { s: 'chaewon', f: 'neutral', t: "Now count us. From where it is. I want to hear somebody else do it." },
       { choose: [
         { t: "Chaewon.", notes: 3, flag: 'eqx-s6-b-chaewon-names', then: [
-          { n: "*Click.* 0002. Chaewon's face did nothing at all. Solar said the rest, a name and a press, toward the far glass doors and the guesthouse somewhere beyond them, Yunjin, Sakura, Kazuha, Eunchae, and didn't hurry, and Chaewon's lips moved on every one." }
+          { n: "*Click.* 0002. Chaewon's face did nothing at all. Solar said the rest, a name and a press, toward the far glass doors and the guesthouse somewhere beyond them, Yunjin, Sakura, Kazuha, Eunchae, and didn't hurry, and Chaewon's lips moved on every one.", sfx: 'click' }
         ] },
         { t: "(Press it for her first. Looking at her.)", notes: 3, flag: 'eqx-s6-b-chaewon-quiet', then: [
           { n: "*Click.* Solar didn't say the name. She looked at Chaewon and pressed, the way Chaewon did it, eyes on the person and not on the window, and Chaewon heard it and her chin went up a little, like someone hearing herself read off a list. Then four more, for the four who weren't at the door, a breath between each." }
@@ -158,7 +158,7 @@
         { t: "And Chaewon.", notes: 2, flag: 'eqx-s6-b-chaewon-and', then: [
           { s: 'chaewon', f: 'flustered', t: "Not *and*. Don't do my *and*. Just the name." },
           { s: 'solar', f: 'happy', t: "Chaewon." },
-          { n: "*Click.* Then the others, a name and a press, Yunjin, Sakura, Kazuha, Eunchae, and no *and* in front of any of them." }
+          { n: "*Click.* Then the others, a name and a press, Yunjin, Sakura, Kazuha, Eunchae, and no *and* in front of any of them.", sfx: 'click' }
         ] }
       ] },
       { n: "The window turned over the last time and stopped." },
@@ -166,7 +166,7 @@
       // NEEDS: CG eqx-s6-counted-in — Solar's hand holding a worn chrome hand counter reading 0006, a strip of white stage tape pressed along its back, Kim Chaewon facing her at a velvet rope outside a nightclub door inside a shopping mall, her own hands empty and open, flat white noon light from a glass roof though the mall clock says eight. (The engine drops a CG with no file.)
       { cg: 'eqx-s6-counted-in' },
       { n: "Chaewon looked at it for a long time. Her right hand had stopped." },
-      { s: 'chaewon', f: 'neutral', t: "...Six." },
+      { s: 'chaewon', f: 'neutral', t: "...{.Six.}." },
       { s: 'chaewon', f: 'happy', t: "And I didn't press any of them. I was just in it. That's what it's like. Nobody told me that's what it's like." },
       { n: "Behind them the doorman got off his stool. It was the first time Solar had seen him do it for anything but closing. He looked at the counter in her hand, and at the tape on it, and at Chaewon, and sat back down, and found something on the ceiling that needed his attention." },
       { n: "Something stood up behind Chaewon then. Not for long. She had always stood a little bent, the old woman with the thread and the bowl, bent the way you bend over a cot to see if it's breathing; and for the length of a breath she straightened, and went on straightening, taller than the door, taller than the sign, with her hands empty and her sleeves full of hills, looking down at Chaewon the way Chaewon looked at a room that had come out right." },
@@ -207,7 +207,7 @@
       { n: "She unhooked the rope and hooked it. Her lips moved. Her thumb didn't." },
       { s: 'chaewon', f: 'neutral', t: "I did the guesthouse this morning from the middle. I stood in the kitchen and I started with your chair. You weren't in it. I started with it anyway. It came out right faster." },
       { s: 'chaewon', f: 'neutral', t: "Yunjin watched me do it. She didn't say anything. She moved her own chair over a bit. To the right." },
-      { n: "That night, late, in the dark that came down now like a shutter, the phone went on Solar's chest. It didn't say *here?* It said a number, and then, a minute later, as if she'd had to think about whether it was allowed, her own name." },
+      { n: "That night, late, in the dark that came down now like a shutter, the phone went on Solar's chest. It didn't say *here?* It said a number, and then, a minute later, as if she'd had to think about whether it was allowed, her own name.", sfx: 'beep' },
       { phone: [
         { from: 'chaewon', t: "6" },
         { from: 'chaewon', t: "chaewon. here" }
@@ -233,7 +233,7 @@
       { s: 'sakura', f: 'serious', t: "He's baiting me. He knows. He's done it all week. He stands in the corner and does nothing, because it's the cruellest thing you can do to a caster. I taught him everything he knows and this is what he does with it." },
       { choose: [
         { t: "(Sit on her right. Say nothing either.)", notes: 3, then: [
-          { n: "Solar sat on the right-hand stool and folded her arms the same way. They watched Kouta do nothing for forty seconds. It was the longest forty seconds in the building. At the end of it the girl in the cardigan lost patience and walked into a throw, and Sakura's hand came down flat on the table, once, and she still didn't say it." }
+          { n: "Solar sat on the right-hand stool and folded her arms the same way. They watched Kouta do nothing for forty seconds. It was the longest forty seconds in the building. At the end of it the girl in the cardigan lost patience and walked into a throw, and Sakura's hand came down flat on the table, once, and she still didn't say it.", sfx: 'hit' }
         ] },
         { t: "And he's gone to the corner. Bold.", notes: 2, then: [
           { s: 'sakura', f: 'flustered', t: "You can't call it for me. That isn't not narrating. That's outsourcing." },
@@ -259,7 +259,7 @@
           { s: 'sakura', f: 'neutral', t: "It's the hardest thing I've done here. Harder than the field. In the field somebody else was doing it to me. This I have to do on purpose, every second, with my own mouth." }
         ] },
         { t: "(Pick up the sheet on the table.)", notes: 2, then: [
-          { n: "There was a sheet under the microphone, folded in four, gone soft at the folds. Solar opened it. SOLAR, at the top, in the tiny slanted hand, and under it a column. *Holds doors. Blocks. Late, never early. Never keeps the mic.* That one was underlined twice." },
+          { n: "There was a sheet under the microphone, folded in four, gone soft at the folds. Solar opened it. SOLAR, at the top, in the tiny slanted hand, and under it a column. *Holds doors. Blocks. Late, never early. Never keeps the mic.* That one was underlined twice.", sfx: 'page' },
           { s: 'sakura', f: 'flustered', t: "That's research. Put that down. That's a working document." }
         ] }
       ] },
@@ -271,7 +271,7 @@
       { s: 'sakura', f: 'happy', t: "Good evening, Paulownia Mall. This is Miyawaki Sakura at Game Panic, on the record, at eight o'clock at night in broad daylight, and that's all the weather you're getting." },
       { n: "The booth voice. Bright and level and quick, the laugh just under it. Kouta's head came round at once. So did the other three. Somebody's fighter died on the screen with nobody at the stick." },
       { s: 'sakura', f: 'happy', t: "Thanks tonight to the house, who taped up his own windows so we could see the screens. To twelve middle-schoolers, eight of whom have been kept home by their mothers and are missed. To Kouta, who learned not to jump and has been unbearable about it ever since." },
-      { n: "Kouta bowed from his stool. Asahi, who had been at the claw machine by the stairs the whole time without Solar seeing him, put a coin in and didn't look round." },
+      { n: "Kouta bowed from his stool. Asahi, who had been at the claw machine by the stairs the whole time without Solar seeing him, put a coin in and didn't look round.", sfx: 'coins' },
       { s: 'sakura', f: 'neutral', t: "To the crew at the guesthouse and the one up the hill at the dorm. Six of us. I'm in that. I'm allowed to thank myself, I checked the rules, the rules are in a notebook and I've seen the notebook." },
       { s: 'sakura', f: 'neutral', t: "And on my right." },
       { n: "She stopped." },
@@ -302,11 +302,11 @@
       { s: 'sakura', f: 'neutral', t: "Well. Tonight it is. I've got one more." },
       { n: "She took the pencil from behind the dictaphone and pulled the soft folded sheet toward her and wrote at the bottom of the column, under the line she'd underlined twice. Two words, small and slanted. *Hands it back.* She didn't underline it. She put the pencil down." },
       { n: "Then she lifted the microphone, and sat up, and looked straight ahead at where a camera would have been." },
-      { s: 'sakura', f: 'serious', t: "This is Miyawaki Sakura. On the record. And that's" },
+      { s: 'sakura', f: 'serious', t: "This is Miyawaki Sakura. {!On the record!}. And that's" },
       { n: "She stopped." },
       { n: "She stopped herself, this time. Solar saw her do it: the breath held, the mouth still open on the next word, the eyes going sideways to the cardboard and the white lines round it, waiting. The tape turned. The speaker hissed. Four kids on four stools didn't move." },
       { n: "Nothing finished it for her. Nothing in the room had an ending ready. There was the cabinet's small music, and the claw machine's motor, and Solar on her right, and the sentence standing open in the air where she'd left it." },
-      { n: "Ten seconds. Sakura began to grin." },
+      { n: "Ten seconds.{|} Sakura began to grin." },
       { s: 'sakura', f: 'happy', t: "It can't. Look at that. It can't get in. Not with you sat there." },
       { s: 'sakura', f: 'happy', t: "I'm leaving that one open. I'd like to find out how it ends the long way round." },
       { n: "She pressed stop. Behind her stool something was standing with its sleeves down. The one who had danced on the upturned tub until the whole dark laughed and the light came out to see why. She wasn't dancing now. She was standing at a fork in a road with her chin up, staring something enormous in the face, and not looking away, until it told her its name." },
@@ -320,7 +320,7 @@
       { s: 'sakura', f: 'happy', t: "I won't know why either. I'll just keep doing it. It'll be in my tendencies." },
       { n: "Kouta had got down off his stool. He'd lost the last round with nobody at the desk and he had come to find out whether anyone had seen." },
       { s: 'sakura', f: 'neutral', t: "I saw. I'm not saying it. Ask me tomorrow." },
-      { n: "He went back. She set the microphone down on its side on the table between the two stools, with the handle pointing at neither of them, and folded her arms, and watched the next match start, and her jaw was perfectly still." },
+      { n: "He went back. She set the microphone down on its side on the table between the two stools, with the handle pointing at neither of them, and folded her arms, and watched the next match start, and her jaw was perfectly still.", sfx: 'set-down' },
       { flag: 'eqx-s6-r13-sakura' }
     ] }
   ]);
@@ -366,7 +366,7 @@
       { n: "Noon on the flat stones. It was always noon on them now. The lantern's shadow lay in a small dark ring round its own foot and had not moved in a month, and the stones were warm all the way through, like bread." },
       { n: "Six of them. Solar counted from the offering hall's steps without meaning to, the way you count the stairs in a house you used to live in. The sixth was at the end of the row by the maple, where the earth had been left, paler than the others and a little too clean. Nobody had set it. Kazuha had gone over it in March with the priest's spirit level, and it was true to the bubble." },
       { n: "Kazuha was sitting on the first stone tying her shoes." },
-      { n: "Practice shoes, the soft kind, gone gray at the toes. She had her right foot in her lap and was crossing the ribbons over the ankle, behind, round to the front, knotting them on the inside where the knot wouldn't show, and tucking the ends under. She did it without looking. She was talking to the cat." },
+      { n: "Practice shoes, the soft kind, gone gray at the toes. She had her right foot in her lap and was crossing the ribbons over the ankle, behind, round to the front, knotting them on the inside where the knot wouldn't show, and tucking the ends under. She did it without looking. She was talking to the cat.", sfx: 'cloth' },
       { ifFlag: 'eqx-s6-third-rope', then: [
         { n: "The left shoe had no ribbons. She had tied it on with two lengths of kitchen string, crossed the same way and knotted in the same place, the ends tucked under just as carefully. The string was already going gray." }
       ], else: [
@@ -394,7 +394,7 @@
       ] },
       { s: 'kazuha', f: 'neutral', t: "I asked them to come. All of them. Not for the festival thing. Not the eight. I don't want to dance." },
       { s: 'kazuha', f: 'neutral', t: "I asked the priest for the stones for an hour. He shut his screens himself. He said he had a great deal of lying down to do." },
-      { n: "They came up the steps. Yunjin first, two at a time, with Haechan's jacket zipped to her chin. Chaewon behind her with her hands in her pockets and her lips moving on every step. Sakura with her mouth shut, visibly, like someone holding water in it. Eunchae last, running, saying sorry to the steps." },
+      { n: "They came up the steps. Yunjin first, two at a time, with Haechan's jacket zipped to her chin. Chaewon behind her with her hands in her pockets and her lips moving on every step. Sakura with her mouth shut, visibly, like someone holding water in it. Eunchae last, running, saying sorry to the steps.", sfx: 'run-grass' },
       { s: 'yunjin', f: 'neutral', t: "What is this. It's noon. It's been noon for a month, Kazu. You can't keep telling people *noon*." },
       { s: 'kazuha', f: 'serious', t: "First position. All of us. Once. That's all it is. Then you can go." },
       { s: 'eunchae', f: 'neutral', t: "Can I. Just one. From the lantern." },
@@ -417,7 +417,7 @@
         ] },
         { t: "Who takes the sixth?", notes: 2, flag: 'eqx-s6-b-kazuha-sixth', then: [
           { s: 'kazuha', f: 'happy', t: "Me. I'm the one at the end. I've always been the one at the end, by the window. And somebody has to stand next to Grandma." },
-          { n: "Solar stepped onto the fourth stone. It was warm through her shoes." }
+          { n: "Solar stepped onto the fourth stone. It was warm through her shoes.", sfx: 'steps-grass' }
         ] },
         { t: "(Stand on it. Heels together, before she says.)", notes: 3, flag: 'eqx-s6-b-kazuha-heels', then: [
           { n: "Solar stood on the fourth stone with her heels together and her toes out, and didn't wait to be told. Kazuha watched her feet arrive, and her whole face changed, the way it changed when a floor said *hm*." },
@@ -426,7 +426,7 @@
       ] },
       { n: "Sakura took the next one down. Kazuha walked the length of the row behind them, heel, ball, the little pause, and stepped up onto the sixth, the pale one, beside the maple. It had eleven leaves. It had had eleven since the seventh of March." },
       { n: "Six on six stones. Nobody had a phone out. Nobody was counting, or if she was, her lips weren't moving. Down on the hill road a delivery scooter went by and didn't slow." },
-      { s: 'kazuha', f: 'neutral', t: "First position." },
+      { s: 'kazuha', f: 'neutral', t: "{_First position_}." },
       { n: "Heels together. Toes out. Arms low and round, the warm bowl of nothing. Six pairs of feet on six warm stones, and no two pairs alike. Yunjin's turned out too far, as if daring someone to mention it. Eunchae's hardly at all. Chaewon's exact, to the degree. Sakura's a half beat early, already on the way to the next thing." },
       { ifFlag: 'eqx-kazuha-barre', then: [
         { n: "Solar's knees remembered the lantern. A hand at the small of her back, in the cold, moving her an inch." }
@@ -438,7 +438,7 @@
       // NEEDS: CG eqx-s6-six-stones — six girls in a row on six flat stepping stones behind a small shrine's offering hall at high white noon, all in first position at the bottom of a plié, seen from behind and a little above so no face is turned to the viewer: Hong Eunchae, Kim Chaewon, Huh Yunjin, Solar (fourth), Miyawaki Sakura, and Nakamura Kazuha on the pale sixth stone beside a tiny red maple; a white plum in full flower, a stone lantern with its shadow in a ring at its foot, a phone lying face down on the hall's step. (The engine drops a CG with no file.)
       { cg: 'eqx-s6-six-stones' },
       { n: "That was all of it. Heels together. Arms low. On the third stone Yunjin's shoulder was against Solar's, and it stayed there." },
-      { n: "By the maple, behind Kazuha, the one with the lute sat down. She had always stood, on her rock in her pool, with the instrument held across her body like a thing to be admired. Now she sat on the bare ground with it in her lap, and water came out from under her knees in every direction at once, thin and quick, finding its own way between the stones; and she tuned one string, the lowest, and did not play." },
+      { n: "By the maple, behind Kazuha, the one with the lute sat down. She had always stood, on her rock in her pool, with the instrument held across her body like a thing to be admired. Now she sat on the bare ground with it in her lap, and water came out from under her knees in every direction at once, thin and quick, finding its own way between the stones; and she tuned one string, the lowest, and did not play.", sfx: 'drip' },
       // NEEDS: evolved Persona card art + fighters.js evolution hook for kazuha (name is a proposal; Kat picks)
       { summon: 'kazuha-evolved', name: 'Sarasvati', sub: 'Where it starts.' },
       { flag: 'eqx-s6-evolved-kazuha' },
@@ -449,7 +449,7 @@
       { s: 'chaewon', f: 'neutral', t: "Six. Out." },
       { n: "She said it to the stones, and followed Sakura." },
       { s: 'yunjin', f: 'neutral', t: "Ballerina." },
-      { n: "That was the whole remark. Yunjin went down the steps two at a time and stopped at the bottom, and waited there with her back to the hill." },
+      { n: "That was the whole remark. Yunjin went down the steps two at a time and stopped at the bottom, and waited there with her back to the hill.", sfx: 'steps-concrete' },
       { n: "Kazuha sat down on the sixth stone and began to untie her shoes. The ends came out from under, the knot on the inside, round the back, across." },
       { s: 'kazuha', f: 'neutral', t: "My grandmother says you don't learn the first position. You remember it late. Everything after that is learning." },
       { s: 'kazuha', f: 'neutral', t: "I'd like to be the one who takes the first class. After. Wherever it is. The little ones, who can't find their own heels. I'd stand at the end by the window and say *heels together, like friends*, and I'd leave a place in the middle of the barre, and whoever owns the studio would tell me off for wasting it." },
@@ -459,7 +459,7 @@
         ] },
         { t: "(Heels together, where you stand.)", notes: 3, then: [
           { n: "Solar put her heels together on the fourth stone. Kazuha looked up from her laces, and looked for longer than the feet needed." },
-          { s: 'kazuha', f: 'neutral', t: "...Yes. That. That's the whole class." }
+          { s: 'kazuha', f: 'neutral', t: "...Yes.{|} That. That's the whole class." }
         ] },
         { t: "They'd come. The little ones.", notes: 2, then: [
           { s: 'kazuha', f: 'neutral', t: "One would. On a wet Tuesday, when nobody else does. That's enough to keep a class open. I've checked." }
@@ -491,7 +491,7 @@
         { t: "And down.", notes: 2, then: [
           { n: "Kazuha went down. She went down wrong on purpose, knees dropping in, bottom out, and held it there, shaking with it, waiting to see what Solar would do about it." },
           { s: 'solar', f: 'neutral', t: "Again." },
-          { s: 'kazuha', f: 'happy', t: "...Oh, that's the voice. Where did you get the voice." }
+          { s: 'kazuha', f: 'happy', t: "...Oh, that's the voice.{|} Where did you get the voice." }
         ] }
       ] },
       { n: "They took the class. It was ten minutes long. Solar gave every correction she'd ever been given at this lantern, in the order she'd been given them, and Kazuha got each thing wrong first and then right, patiently, like someone folding a letter back along its own creases." },
@@ -518,8 +518,8 @@
       { n: "Eunchae was on the monorail steps with the tripod, the little one, its three legs splayed on the stone like a crab. The phone was clipped on top, pointing down into the hall. Her hands were up on either side of it, not touching." },
       { s: 'eunchae', f: 'neutral', t: "Eleven seconds. Don't come up. Stay there. No, not *stay*, I've gone off that word. Just be there. Like you would." },
       { n: "Solar stood at the bottom of the steps and tried to be like she would. She could feel herself getting it wrong. She put her weight on one foot and then on the other. A man with a suitcase went round her without seeing her." },
-      { n: "The phone made its small sound. Eunchae's hands came down." },
-      { s: 'eunchae', f: 'happy', t: "Done! Come and see. You're going to hate it. I love it." },
+      { n: "The phone made its small sound. Eunchae's hands came down.", sfx: 'beep' },
+      { s: 'eunchae', f: 'happy', t: "{^Done!^} Come and see. You're going to hate it. I love it." },
       { n: "The concourse was a pale river. Everyone who had crossed it in thirty seconds was drawn out into one long smear of coats, the color of weak tea. And in the river, sharp as pins, the ones who hadn't moved. You could read the pattern on the woman's cup. You could count the man's eyelashes. The boy on the stairs had a thread loose at his cuff." },
       { n: "At the bottom of the steps, where Solar had been standing, there was a brightness. No edges to it. A place where the picture looked as if somebody had breathed on it." },
       { s: 'eunchae', f: 'happy', t: "That's you. And you were standing still! You were, I was watching. And you come out like that. Every time. I've got a year of you all over the guesthouse floor and you're like that in every one. Even the ones where you're asleep." },
@@ -541,7 +541,7 @@
       { n: "The woman with the cup turned her head. It took a while. It was the first thing she had done in a long time, and she did it beautifully, the way a door opens in an advertisement." },
       { n: "*You don't have to*, the woman said. To Eunchae. Kindly. It was a nice voice, somebody's mother's, and it sat a half tone to one side of itself, like a record with the hole punched off center." },
       { s: 'eunchae', f: 'serious', t: "I know I don't. I'm going to." },
-      { n: "She opened the shutter. Her hands shook in the air on either side of the tripod for the whole thirty seconds, and she didn't put them down. By the time it closed the woman had gone back to her cup." },
+      { n: "She opened the shutter. Her hands shook in the air on either side of the tripod for the whole thirty seconds, and she didn't put them down. By the time it closed the woman had gone back to her cup.", sfx: 'click' },
       { s: 'eunchae', f: 'flustered', t: "...I hate when they do that. Sorry. Sorry. I'm fine. It's the voice. It's always nearly somebody." },
       { n: "She sat down hard on the step and wiped her palms on her knees, one, then the other." },
       { s: 'eunchae', f: 'neutral', t: "Did you bring it? I said bring it. You brought it." },
@@ -553,7 +553,7 @@
         { n: "Her nails had grown nearly all the way in. She had stopped holding things as if they were wet." }
       ] },
       { n: "She had a second album in her coat pocket. The thirty-fifth. She had bought one over in February in case she'd counted wrong, and she hadn't counted wrong, and it had been in her drawer at the guesthouse ever since with nobody's name on it. She had cut one sleeve out of it with nail scissors. Now she fitted the sleeve into the back of Solar's, behind the last page, and ran a line of the print-shop man's clear tape down the spine side, and pressed it with the edge of her thumb, three times, hard." },
-      { s: 'eunchae', f: 'neutral', t: "There. You've got a page after the last page." },
+      { s: 'eunchae', f: 'neutral', t: "There.{|} You've got a page after the last page." },
       { s: 'eunchae', f: 'neutral', t: "The last one's me. You took it. That one stays where it is, it's the best picture of me there's ever been. This is the one after. It hasn't got anything on it." },
       { s: 'eunchae', f: 'flustered', t: "I'm telling you now so that when you get home and open it you don't think one fell out. Nothing fell out. It's empty on purpose." },
       { n: "She turned round on the step and held the back cover open for her, only the back, with her whole forearm laid across everything in front of it. A clear sleeve with nothing in it. You could see the cream card of the cover through it, and Eunchae's hand underneath, holding the book up." },
@@ -579,10 +579,10 @@
       { s: 'eunchae', f: 'sad', t: "They'll be sharp in every picture anyone ever takes of this station. And you'll be weather." },
       { s: 'eunchae', f: 'happy', t: "So I'm finished with it. Staying. As a thing to want. I want the smudge. I want the picture ruined because somebody wouldn't keep still." },
       { n: "She lifted the phone, close, at Solar's face." },
-      { s: 'eunchae', f: 'neutral', t: "Don't blink." },
+      { s: 'eunchae', f: 'neutral', t: "{.Don't blink.}." },
       { n: "The flash. Solar's eyes swam green. Eunchae lowered the phone and looked at Solar, and not at the screen. Her two fingers were already together to spread the picture. She looked at them. She put the hand in her lap." },
       { s: 'eunchae', f: 'neutral', t: "...I said the last day. It's near enough. I can tell from here." },
-      { n: "The girl who stood behind Eunchae had always carried her luck in front of her in both arms, like a bowl too full to walk with. She set it down. On a station step, among the cigarette ends, with nobody minding it. Then she stood up with her hands swinging and walked a little way off down the concourse, and did not once look back to see whether it was still there." },
+      { n: "The girl who stood behind Eunchae had always carried her luck in front of her in both arms, like a bowl too full to walk with. She set it down. On a station step, among the cigarette ends, with nobody minding it. Then she stood up with her hands swinging and walked a little way off down the concourse, and did not once look back to see whether it was still there.", sfx: 'set-down' },
       // NEEDS: evolved Persona card art + fighters.js evolution hook for eunchae (name is a proposal; Kat picks)
       { summon: 'eunchae-evolved', name: 'Jeonsangsin', sub: 'The page left empty.' },
       { flag: 'eqx-s6-evolved-eunchae' },
@@ -590,7 +590,7 @@
       { s: 'eunchae', f: 'neutral', t: "I'll keep it, though. I know me. I'll carry it about. I'll be early everywhere, with an empty page, saving a seat." },
       { n: "She shut the album and put it into Solar's hands, and closed Solar's fingers round it one at a time." },
       { s: 'eunchae', f: 'neutral', t: "Not till home." },
-      { n: "Then she set the tripod up once more, low, on the bottom step, and opened the shutter, and did the thing she had never done. She walked into it. Down off the steps and out across the concourse, small and quick, between the ones who were crossing and round the ones who weren't, saying *sorry, sorry* to both kinds, all the way to the kiosk and back, for thirty seconds, without once standing still." },
+      { n: "Then she set the tripod up once more, low, on the bottom step, and opened the shutter, and did the thing she had never done. She walked into it. Down off the steps and out across the concourse, small and quick, between the ones who were crossing and round the ones who weren't, saying *sorry, sorry* to both kinds, all the way to the kiosk and back, for thirty seconds, without once standing still.", sfx: 'steps-concrete' },
       { n: "The phone made its small sound. She unclipped it and put it in her pocket without looking." },
       { s: 'eunchae', f: 'happy', t: "I know what's on it." },
       { flag: 'eqx-s6-r13-eunchae' }
@@ -613,9 +613,9 @@
           { n: "Solar took her hand and Eunchae went, in no line at all, a loop, a swerve, a dead stop that turned at the last instant into a spin on one heel because stopping wasn't allowed. Solar's arm was nearly pulled out of her coat." }
         ] }
       ] },
-      { n: "The phone made its small sound. They stood at the bottom of the steps getting their breath, and Eunchae unclipped it, and this time she looked." },
+      { n: "The phone made its small sound. They stood at the bottom of the steps getting their breath, and Eunchae unclipped it, and this time she looked.", sfx: 'beep' },
       { n: "The pale river of the hall. The pins standing in it: the man, the woman, the boy on the stairs. And across the whole width of the picture two bright smears with no edges, tangled, one a little lower than the other, like a signature." },
-      { s: 'eunchae', f: 'happy', t: "That's us. You can tell because you can't tell." },
+      { s: 'eunchae', f: 'happy', t: "That's us.{|} You can tell because you can't tell." },
       { s: 'eunchae', f: 'neutral', t: "I'm not printing it. I thought about it. It's not for the page. The page isn't for one I took." },
       { n: "She held the phone against her chest with both hands, the screen inward, the way she'd held the albums. Behind her the board turned over. All the places went somewhere else." },
       { s: 'eunchae', f: 'neutral', t: "Again tomorrow? I want to see if we ever come out the same twice. I don't think we do. I think that's how you know." }
@@ -636,7 +636,7 @@
       { n: "The flats lay out brown and shining to the channel markers, and the gulls walked about on them with their shadows tucked directly under their feet." },
       { n: "She was on the wall where she always was. Haechan's old jacket, both arms in it today and zipped to the neck, in a month of noon. Two cans beside her on the concrete. One was open." },
       { s: 'yunjin', f: 'neutral', t: "Sol. Sit. It's spring." },
-      { n: "Solar sat down on her left. The can was put into her hand without either of them looking at it." },
+      { n: "Solar sat down on her left. The can was put into her hand without either of them looking at it.", sfx: 'can' },
       { ifFlag: 'eqx-yunjin-spring', then: [
         { s: 'yunjin', f: 'neutral', t: "Same one, technically. The one I told you to ask me in. It turned up, and then it just stood there. It's been the first soft day for a month." }
       ], else: [
@@ -691,13 +691,13 @@
       { s: 'yunjin', f: 'neutral', t: "And you. On this wall, in another April, with a can. I sat down next to you and handed you one. You hadn't asked. You didn't know me." },
       { s: 'yunjin', f: 'sad', t: "I'm always the one who walks in. Every time. I'm good at it. I'd know any of you from behind in a crowd, in the rain, in a coat I'd never seen. I'm not complaining." },
       { s: 'yunjin', f: 'sad', t: "I'm tired, Sol. Not of you. Of being the one who knows first, and stands there, and waits for everybody else's face to change." },
-      { n: "She put the can down. She put it down exactly on the ring it had left on the concrete." },
+      { n: "She put the can down. She put it down exactly on the ring it had left on the concrete.", sfx: 'set-down' },
       { s: 'yunjin', f: 'serious', t: "So. Next time. You come and get me." },
       { n: "She said it to the flats. Then she turned her head and said it again, to Solar's face, in case the first one hadn't counted." },
       { s: 'yunjin', f: 'serious', t: "Next time, you come and get me. I'll be somewhere. I'll be sat on something with a bad coffee. I won't know I'm waiting. You walk in. You do the finding. Once. That's the question. Will you." },
       { choose: [
         { t: "Yes.", notes: 3, flag: 'eqx-s6-b-yunjin-yes', then: [
-          { s: 'yunjin', f: 'surprised', t: "...That's it? Just yes." },
+          { s: 'yunjin', f: 'surprised', t: "...That's it?{|} Just yes." },
           { n: "Solar drank some of the coffee and made the face." },
           { s: 'yunjin', f: 'happy', t: "Okay. Yes. Good. I'll take a yes. I had a whole second half ready in case you argued." }
         ] },
@@ -721,7 +721,7 @@
       { cg: null },
       { n: "Out on the flats the water had stopped going. You could see it if you'd watched as long as they had. The thin bright edge standing still at the channel marker, for a breath, making up its mind." },
       { n: "Yunjin breathed in to say it." },
-      { s: 'solar', f: 'serious', t: "Up." },
+      { s: 'solar', f: 'serious', t: "{!Up!}." },
       { n: "Yunjin shut her mouth. She looked at Solar. Then she laughed, the gravel one, out at the gulls, so hard she had to hold on to the wall." },
       { s: 'yunjin', f: 'laughing', t: "...You got there first. You've never got there first. Two years." },
       { s: 'yunjin', f: 'neutral', t: "Okay. Like that. Exactly like that." },
@@ -753,7 +753,7 @@
       { s: 'solar', f: 'happy', t: "You're late." },
       { s: 'yunjin', f: 'happy', t: "...Oh, I see. I see what this is. I'm being practiced on." },
       { n: "She climbed up. She stood over the space for a moment with the can at her feet, and Solar watched her look at it. A meter of concrete, on somebody's right, kept. Then she sat down in it, and picked up the can, and didn't drink it yet." },
-      { s: 'yunjin', f: 'neutral', t: "So that's what it's like." },
+      { s: 'yunjin', f: 'neutral', t: "{.So that's what it's like.}." },
       { s: 'yunjin', f: 'sad', t: "...It's good. It's really good, Sol. Do it again in a bit. Do it somewhere I've never been." }
     ] }
   ]);
@@ -772,7 +772,7 @@
   add('elizabeth', 'ranks', [
     { after: '4/4/2011', until: '4/8/2011', ready: true, title: '11: the day', place: 'Iwatodai Dorm · Front', time: 'Daytime', music: 'tender', scene: [
       { bg: 'iwotodaidorm-outside' },
-      { n: "The card was under her door when she came up from the kitchen. Red paper, folded once. The copperplate was quick, and there was less of it than there had ever been." },
+      { n: "The card was under her door when she came up from the kitchen. Red paper, folded once. The copperplate was quick, and there was less of it than there had ever been.", sfx: 'page' },
       { n: "*I am at your gate. It is the day. — E.*" },
       { n: "And under it, smaller, as if she'd meant to leave it there and couldn't: *The one I mentioned under the plum trees. I said I would decide it on the day. I have looked at this one very carefully and it is the day.*" },
       { n: "It was noon outside. It had been noon outside for a month, near enough, and the street had the flat overlit look of a photograph of a street; the gatepost's shadow lay in a small dark puddle round its own foot, and the dog across the road was asleep in the only shade it could find, which was under itself." },
@@ -785,7 +785,7 @@
           { s: 'elizabeth', f: 'neutral', t: "It's the one he gave me. I can't tell you whose that makes it. I've been turning it over since Friday. He put it in my hands and said it was my turn, and a thing can't be your turn and still be somebody else's. I've checked that sentence from both ends." }
         ] },
         { t: "(Stand on her free side.)", notes: 3, then: [
-          { n: "She came through the gate and stood on that side of her, the side with the empty hand. Elizabeth looked down at the space between her fingers and Solar's sleeve with the grave attention she gave to buses." },
+          { n: "She came through the gate and stood on that side of her, the side with the empty hand. Elizabeth looked down at the space between her fingers and Solar's sleeve with the grave attention she gave to buses.", sfx: 'creak' },
           { s: 'elizabeth', f: 'happy', t: "Oh. Yes. That's what it's for. You leave one side open and somebody can come and stand in it. Nobody told me that about arms." }
         ] },
         { t: "What did you decide?", notes: 2, then: [
@@ -827,7 +827,7 @@
           { ifFlag: 'eqx-eliz-held-book', then: [
             { n: "The second one she'd been handed. The first had been in February, under the plums, and Elizabeth had held that one out at the full length of both arms." }
           ] },
-          { s: 'elizabeth', f: 'surprised', t: "...Oh. Both of them. Look." },
+          { s: 'elizabeth', f: 'surprised', t: "...Oh.{|} Both of them. Look." },
           { n: "She turned her hands over in the noon, backs and palms. She closed them and opened them. Then she took the book back and put it under her other arm, the left this time, to see." },
           { s: 'elizabeth', f: 'neutral', t: "Thank you. I wanted to know it could be put down. It can. I don't know what the door does, and I haven't read ahead, and I'm keeping it anyway." }
         ] },
@@ -837,7 +837,7 @@
         ] }
       ] },
       { n: "She pushed back her cuff. There was one line of red on the inside of her wrist, gone brown, most of it rubbed away by five weeks of sleeves. The last word had been inked over. More than once." },
-      { n: "*Keep.*" },
+      { n: "{!*Keep.*!}" },
       { s: 'elizabeth', f: 'neutral', t: "I wrote that in February about something else entirely. I've let it stay. I think a word's allowed to change what it's about." },
       { n: "Then she took something else out of the pocket and held it flat on her palm. A wedge of gray rubber with the price still on it. A hundred and eighty yen." },
       { s: 'elizabeth', f: 'neutral', t: "From the hardware shop on the strip. The man said it's for a door you would like to stay exactly as it is. I bought it so that I'd know what I was turning down." },
@@ -849,7 +849,7 @@
         ] },
         { t: "Put it under the dorm's. That door's been nervous all year.", notes: 3, flag: 'eqx-s6-b-eliz-dormdoor', then: [
           { s: 'elizabeth', f: 'happy', t: "Three locks. Yes. Oh, yes. Let it have one afternoon of standing open and seeing that nothing comes." },
-          { n: "She went up the step with it herself. She opened the front door as far as it went and bent, stiffly, from the waist, book and all, and kicked the wedge in under it with the side of her shoe as if she'd seen it done once from a bus. The hall behind it filled with noon to the foot of the stairs. Somewhere inside somebody said *who left the* and then didn't finish." }
+          { n: "She went up the step with it herself. She opened the front door as far as it went and bent, stiffly, from the waist, book and all, and kicked the wedge in under it with the side of her shoe as if she'd seen it done once from a bus. The hall behind it filled with noon to the foot of the stairs. Somewhere inside somebody said *who left the* and then didn't finish.", sfx: 'door-open' }
         ] },
         { t: "Keep it. In case you change your mind.", notes: 1, then: [
           { s: 'elizabeth', f: 'serious', t: "No. That's exactly the case I bought it against." },
@@ -860,7 +860,7 @@
       { s: 'elizabeth', f: 'neutral', t: "I can tell you where I'll be. If you come down by the courtyard, I'll be at the door. If you come down some other way, I'll have kept it for nothing, and I'll be delighted to hear about it." },
       { n: "She shifted the book higher under her arm. Then she lifted the other hand, no glove on it, fingers together, in her small formal wave; the girl at a station seeing somebody off. She was standing a meter away." },
       { s: 'elizabeth', f: 'happy', t: "That's for later. I'm doing it now so that it's good." },
-      { n: "She went down the hill toward the school with the book under one arm and the other arm swinging, a little too much, like someone who'd read about walking. At the corner a woman with a dog was coming the other way. The dog sat down. Elizabeth waved at it." },
+      { n: "She went down the hill toward the school with the book under one arm and the other arm swinging, a little too much, like someone who'd read about walking. At the corner a woman with a dog was coming the other way. The dog sat down. Elizabeth waved at it.", sfx: 'steps-concrete' },
       { n: "Solar stood at the gate in the noon. Low in her chest the red card that had gone all the way round in February turned over, once, quietly, the way a card does when someone picks it up to see what's on the back." },
       { flag: 'eqx-s6-r11-elizabeth' }
     ] }
@@ -884,7 +884,7 @@
       { n: "He slid a can along the lid toward her. It was still hot. She got up on the cold dryer, where she'd sat since last April, and the metal was cold through her skirt, and the warm one ticked beside her under him." },
       { s: 'haechan', f: 'neutral', t: "Longest one yet, by the way. I timed last night's. I'm not telling you the number. It's obscene. I'm very proud." },
       { s: 'haechan', f: 'neutral', t: "Yang's at the guesthouse, standing in a doorway. I'd put money on it. He's been in doorways for a month and he thinks it's manners. I'm not going to tell him. He can find out the way I did, which is badly, in the middle of the night, with nobody around to be smug at." },
-      { n: "The dryer turned. Something with a zip went round in it and clicked on every pass. He let it click four or five times." },
+      { n: "The dryer turned. Something with a zip went round in it and clicked on every pass. He let it click four or five times.", sfx: 'click' },
       { s: 'haechan', f: 'neutral', t: "Forecast. Since I've got you. I know I said the last one was the last one. That was before the weather changed." },
       { s: 'haechan', f: 'neutral', t: "After Saturday. If Saturday goes the way I think. I've been working out what I am on the other side of it, and it's short. Two lives. No moon." },
       { n: "He said it the way he read out the back of a receipt. Flat, and a little pleased with the handwriting." },
@@ -897,7 +897,7 @@
       ] },
       { s: 'haechan', f: 'neutral', t: "That's not asking. You know the rule. It's just what the sky's doing on my side, so you're not guessing. Bring a coat." },
       { ifRoute: 'romance', then: [
-        { n: "She put her can down. She reached past his shoulder, close enough that he stopped turning the ring, and found the cord of the bulb, and pulled it." },
+        { n: "She put her can down. She reached past his shoulder, close enough that he stopped turning the ring, and found the cord of the bulb, and pulled it.", sfx: 'can' },
         { n: "The room went. All of it; the machines, the cat, his face. There was the dryer's one orange light at the height of her knee, and the hum, and the window, which was the same black as the wall now, so that the room had no edges and neither did they." },
         { s: 'haechan', f: 'slight-surprise', t: "...Okay. That's one way to read a forecast." },
         { choose: [
@@ -919,7 +919,7 @@
         { s: 'solar', f: 'happy', t: "It isn't." },
         { s: 'haechan', f: 'smirk', t: "No." },
         { n: "Her sweater went somewhere. His shirt she did herself, by feel, and got a button wrong and he let her get it wrong, breathing against her ear, his hands spread on her bare back as if he were keeping her from going anywhere, which she wasn't. He said her name against her collarbone. The short one. When the cycle shuddered to its end and stopped, the quiet was so complete that she could hear the ring tick on the lid where his hand had come down to hold himself up." },
-        { s: 'haechan', f: 'blushing', t: "...Upstairs. I'm not doing this in front of a cat in a sink." },
+        { s: 'haechan', f: 'blushing', t: "...{.Upstairs.}. I'm not doing this in front of a cat in a sink." },
         { place: 'Iwatodai Dorm · Haechan’s Room', time: 'Late Night', bg: 'haechan-bedroom', music: 'tender', soft: true },
         { n: "His room was as dark as the stairs had been. He didn't put the lamp on. The chair went under the handle by feel, and after that there was nothing left to do by sight, so they did it all by hand: the last of her clothes, the last of his, the edge of the bed at the backs of her knees, his mouth on her shoulder, her ribs, the inside of her elbow, slow, as if he'd decided the dark was long enough tonight to take his time in. It was. It was the longest one yet. She got a fist in his hair and pulled him back up and he came, laughing, and then neither of them was laughing, and the window stayed black, and nobody anywhere could have said where either of them was." },
         { n: "She woke when the dark lifted. It went the way it came, at once, and it was noon in the window, white and straight down, and he was on his back beside her with his forearm over his eyes and the ring on that hand catching all of it." },
@@ -944,7 +944,7 @@
         { n: "He went back to sleep with his face in her neck. The noon stood in the window. She lay under it with his arm across her, heavy, and counted nothing; and downstairs on the cold dryer two cans stood where they'd been left, one open and one not." }
       ], else: [
         { n: "She drank her coffee. He drank his. The dark stood in the window and neither of them said anything for the length of a spin cycle, which was how they'd always measured it." },
-        { s: 'solar', f: 'neutral', t: "Ordinary." },
+        { s: 'solar', f: 'neutral', t: "{.Ordinary.}." },
         { s: 'haechan', f: 'neutral', t: "Ordinary. I've heard good things." },
         { s: 'haechan', f: 'neutral', t: "I've never been it. Not once. In Syracuse I'm the guy with the voice. In Incheon I'm a lot of things, none of them restful. Here I had a dryer, and then I had a job. I'm about to find out what I'm like with nothing on." },
         { choose: [
@@ -952,7 +952,7 @@
             { s: 'haechan', f: 'smirk', t: "I'm unbearable now. I'm going to be unbearable and available. Think about that." }
           ] },
           { t: "(Tap your can against his.)", notes: 3, flag: 'eqx-s6-b-hc-cans', then: [
-            { n: "She reached across the gap between the machines and knocked her can against his. It made a small flat sound, two half-empty things." },
+            { n: "She reached across the gap between the machines and knocked her can against his. It made a small flat sound, two half-empty things.", sfx: 'can' },
             { s: 'haechan', f: 'neutral', t: "What's that for." },
             { s: 'solar', f: 'happy', t: "The shift." },
             { s: 'haechan', f: 'slight-surprise', t: "...Nobody's ever tipped me before." }
@@ -989,7 +989,7 @@
       { n: "He was in the doorway. One shoulder on the frame, in a shirt with the sleeves turned back twice, the gray book in his hand with a finger in it to keep the place." },
       { s: 'jungwon', f: 'neutral', t: "Good afternoon. Go in. Sit anywhere. I've made tea; it's on the desk. I'd have brought it down, but I didn't want to miss you on the stairs." },
       { n: "She went past him into the room. Everything in it was squared. The bed, with hospital corners. Two cups on the desk with their handles pointing the same way. The black diary on the shelf, spine out, between two books it had nothing to do with. The noon came through the window and lay on the floor in a white square that hadn't moved since March, and he had put nothing in it; the rug stopped exactly at its edge." },
-      { n: "She sat down on the end of the bed. He stayed where he was." },
+      { n: "She sat down on the end of the bed. He stayed where he was.", sfx: 'soft' },
       { s: 'jungwon', f: 'flustered', t: "I have a confession. It's procedural. In March, in the council room, I said the gray book wouldn't have a list in it. I said that if I started one you were allowed to take it off me. I'd like the record to show that I lasted eleven days." },
       { n: "He held the book up by its spine, shut." },
       { s: 'jungwon', f: 'neutral', t: "It's a list. Your name's still at the top. I didn't move it. I wrote under it." },
@@ -1002,7 +1002,7 @@
         ] },
         { t: "Read me one.", notes: 3, then: [
           { s: 'jungwon', f: 'neutral', t: "One. Chosen by the chair." },
-          { n: "He opened it against the door frame and ran his thumb down the page, and stopped, and went back up two, and stopped again." },
+          { n: "He opened it against the door frame and ran his thumb down the page, and stopped, and went back up two, and stopped again.", sfx: 'page' },
           { s: 'jungwon', f: 'flustered', t: "Item six. *Be late to something. Once. On purpose.* I've left the something blank. I thought I'd know it when I was late to it." }
         ] },
         { t: "How long is it?", notes: 2, then: [
@@ -1015,7 +1015,7 @@
       { ifRomance: 'jihoon', then: [
         { s: 'jungwon', f: 'neutral', t: "And nine is Jihoon's. It says *let him drive.* It cost me a great deal to write." }
       ] },
-      { n: "A door went downstairs. He turned his head toward it, down the hall, and waited until whoever it was had come through and it had shut behind them. Then he looked back at her." },
+      { n: "A door went downstairs. He turned his head toward it, down the hall, and waited until whoever it was had come through and it had shut behind them. Then he looked back at her.", sfx: 'door-close' },
       { s: 'jungwon', f: 'neutral', t: "Sorry. Where was I." },
       { s: 'jungwon', f: 'neutral', t: "None of them are about you. I checked that twice. Not one item has you in it, because then it would be asking, with numbering. You're only at the top. It's a heading. Everything under a heading is under it. That's all a heading does." },
       { s: 'jungwon', f: 'neutral', t: "Item one is *sleep through a night.* I haven't managed it since March. I wake up at three and I'm on my feet before I know why. It's very inefficient." },
@@ -1042,13 +1042,13 @@
         ], else: [
           { n: "The gray book was against her back. He'd forgotten he was holding it. She could feel the spine of it between her shoulder blades, pressing, every time he breathed in." }
         ] },
-        { s: 'jungwon', f: 'flustered', t: "...I should shut the door." },
-        { n: "He didn't. He didn't come out of it, either. He stood in it with his forehead against hers and his palm flat on the wood beside her head, and down the hall the stairwell door opened, and somebody started along the corridor and stopped, and after a moment went back down the stairs very quietly." },
+        { s: 'jungwon', f: 'flustered', t: "...{.I should shut the door.}." },
+        { n: "He didn't. He didn't come out of it, either. He stood in it with his forehead against hers and his palm flat on the wood beside her head, and down the hall the stairwell door opened, and somebody started along the corridor and stopped, and after a moment went back down the stairs very quietly.", sfx: 'door-open' },
         { s: 'solar', f: 'happy', t: "Is that on the list?" },
-        { s: 'jungwon', f: 'happy', t: "It is now. Forty-two. *Leave it open.*" },
+        { s: 'jungwon', f: 'happy', t: "It is now.{|} Forty-two. *Leave it open.*" },
         { n: "She pulled him by the shirt and he came as far as the frame and no further, laughing, and kissed her again there, slower, with the white noon behind her and the hall behind him, his thumb moving at the hinge of her jaw as if he were learning where it was. That was where they still were an hour later, more or less; on the floor of the doorway with their backs against either side of it and their legs across each other and the tea gone cold on the desk, when Niki came past with a towel round his neck and stepped over them without a word." }
       ], else: [
-        { n: "She took her tea off the desk and brought him his, round the square of noon and across to the door. He took it by the saucer. He drank it standing where he was." },
+        { n: "She took her tea off the desk and brought him his, round the square of noon and across to the door. He took it by the saucer. He drank it standing where he was.", sfx: 'clink' },
         { s: 'jungwon', f: 'neutral', t: "Thank you. I've been trying to find the word for what we are when we're this. Jihoon has *oldest friend*; that's taken. *Near*'s the closest I've got, and your mother's ruled it out." },
         { choose: [
           { t: "Colleague.", notes: 3, then: [
@@ -1059,14 +1059,14 @@
             { s: 'jungwon', f: 'happy', t: "...This is a very irregular meeting." }
           ] },
           { t: "You don't need one. Put it on the list.", notes: 3, then: [
-            { n: "He put the cup down on top of his bag. He opened the book against the frame and wrote, with his head bent, in the plain hand." },
+            { n: "He put the cup down on top of his bag. He opened the book against the frame and wrote, with his head bent, in the plain hand.", sfx: 'book-open' },
             { s: 'jungwon', f: 'neutral', t: "Forty-two. *Find the word.* No deadline." }
           ] }
         ] },
         { s: 'jungwon', f: 'neutral', t: "You'll have one too. A list. You won't write it down; you never do. I'd like to know one item. Only one. I won't minute it." },
         { s: 'solar', f: 'neutral', t: "Watch it get dark at the right time." },
         { s: 'jungwon', f: 'neutral', t: "...That's everybody's item one. I asked round the house. I'd assumed yours would be stranger." },
-        { n: "She left when the tea was gone. He said goodbye in two languages and didn't bow, and she went down the hall past the bags to the stairwell door, and at it she looked back. He was in the doorway of Room 4 with the book open against the frame, writing, his head down, the noon from his window reaching as far as his heels and stopping." }
+        { n: "She left when the tea was gone. He said goodbye in two languages and didn't bow, and she went down the hall past the bags to the stairwell door, and at it she looked back. He was in the doorway of Room 4 with the book open against the frame, writing, his head down, the noon from his window reaching as far as his heels and stopping.", sfx: 'steps-wood' }
       ] },
       { flag: 'eqx-s6-r16-jungwon' }
     ] }
@@ -1088,7 +1088,7 @@
       { bg: 'gamepanic-inside' },
       { n: "Game Panic had no windows. It never had; and this spring that made it the one room in Iwatodai where you couldn't tell. The same purple carpet, the same dark, the rhythm game in the corner screaming PERFECT at nobody. She stood inside the door with the noon shut out behind her and let her eyes come down." },
       { n: "There was a man at the crane game. He had one hand on the stick and his face turned up to the claw, smiling, and he was the color of chalk. A delivery jacket with SATO stitched over the pocket. A crack as fine as a hair ran from under his ear down into his collar, and something white had sifted out of it onto his shoulder." },
-      { n: "Jihoon was brushing it off. With his sleeve pulled down over his hand, lightly, the way you'd get snow off somebody's coat without waking them. Then he dropped a hundred-yen coin in the slot, and the claw lit, and jerked, and waited." },
+      { n: "Jihoon was brushing it off. With his sleeve pulled down over his hand, lightly, the way you'd get snow off somebody's coat without waking them. Then he dropped a hundred-yen coin in the slot, and the claw lit, and jerked, and waited.", sfx: 'coins' },
       { s: 'jihoon', f: 'neutral', t: "Hey. One sec. It times out if nobody pays, and then it plays the losing music at him. I don't think he needs that." },
       { s: 'jihoon', f: 'neutral', t: "He was going for the white dog. Third from the left. I know the angle he wants; I've stood here enough. I could get it for him in two. I'm not going to. It's his go." },
       { n: "He stepped back to look. There was an OUT OF ORDER sign taped to the glass, crooked, where it covered nothing, in his handwriting, and a smaller line under it: *leave him alone, he's concentrating.*" },
@@ -1109,7 +1109,7 @@
       { s: 'jihoon', f: 'neutral', t: "Everybody got something this spring. You've seen it. Stuff handed back. Fixed. Like the whole town had its coat brought round from the cloakroom." },
       { s: 'jihoon', f: 'neutral', t: "I waited for mine. I'm not proud of it. The first week, every morning, I lay there and checked. Like you check a tooth. Do I still want it. Is it gone. Did somebody come in the night and take the wanting off me." },
       { s: 'jihoon', f: 'neutral', t: "Still there. Every morning. Seven o'clock, wanting it, same as the day before. Nobody'd touched it." },
-      { n: "Behind him the crane's light went out. He got up, put in another coin, and came back and sat down in the same place. He didn't break off to do it." },
+      { n: "Behind him the crane's light went out. He got up, put in another coin, and came back and sat down in the same place. He didn't break off to do it.", sfx: 'coins' },
       { s: 'jihoon', f: 'neutral', t: "Which means this is mine. All of it. Every one of these I did with the wanting still on. If it'd been handed to me I wouldn't need to write it down, would I. You don't count a present." },
       { s: 'jihoon', f: 'neutral', t: "I was so angry for about a day. Then I looked at him over there. And I thought, no. I'll take the one where I have to do it again tomorrow." },
       { n: "He turned the wrist to the pink light of the drum game and read it himself, as if somebody else had written it. Then he pulled the sleeve down, not to cover it; because his arm was cold." },
@@ -1121,18 +1121,18 @@
       { s: 'jihoon', f: 'neutral', t: "Saturday you're all going up that thing in the courtyard. I'm not; somebody has to be at the bottom who can drive. So that's where I'll be. School gate, bottom of the hill. Engine running. In case anybody comes down that rope and needs to be somewhere fast. Hospital. Home. The sea. I don't care. I'll have a full tank." },
       { s: 'jihoon', f: 'neutral', t: "That's not watching. I want that clear. I'm not going to look up once. I'm going to look at the road." },
       { ifRoute: 'romance', then: [
-        { n: "He opened the passenger door for her, which he'd never done, and went round. Nana Two was on the dashboard, facing in. The seat was warm from a sun that hadn't moved off it in a month. He put his hands on the wheel at ten and two and didn't drive anywhere." },
+        { n: "He opened the passenger door for her, which he'd never done, and went round. Nana Two was on the dashboard, facing in. The seat was warm from a sun that hadn't moved off it in a month. He put his hands on the wheel at ten and two and didn't drive anywhere.", sfx: 'door-open' },
         { choose: [
           { t: "(Put your hand over his on the gearstick.)", notes: 3, then: [
             { n: "He'd dropped one hand to it out of habit. She put hers over it. His knuckles moved under her palm, and the stick trembled a little with the engine, and he looked at the two hands as if he were being shown how something worked." }
           ] },
           { t: "Lights off.", notes: 3, flag: 'eqx-s6-b-jihoon-lights', then: [
-            { s: 'jihoon', f: 'surprised', t: "They are off." },
+            { s: 'jihoon', f: 'surprised', t: "{.They are off.}." },
             { s: 'solar', f: 'happy', t: "I know." },
             { n: "It took him a second. Then he laughed, low, and reached up and turned Nana Two round on the dashboard to face the windshield." }
           ] },
           { t: "(Turn the engine off.)", notes: 2, then: [
-            { n: "She reached across him and turned the key. The quiet came down over the lot like a cloth. A gull. The tick of the metal cooling." },
+            { n: "She reached across him and turned the key. The quiet came down over the lot like a cloth. A gull. The tick of the metal cooling.", sfx: 'tick' },
             { s: 'jihoon', f: 'neutral', t: "...Okay. But it goes back on after. I mean it. It's a principle." }
           ] }
         ] },
@@ -1143,7 +1143,7 @@
         { s: 'jihoon', f: 'neutral', t: "Bottom of the hill. I'm not going to ask you where to. I'll just drive till you say stop. That's the whole plan. It fits on a wrist." },
         { n: "They stayed in the end bay a long time. The noon didn't move, so there was no telling how long; the fuel gauge was the only clock in the car, and when she finally looked at it the needle had come down the width of a finger, and her mouth was sore, and his collar was wrong. He drove her up the hill with one hand, the other in hers on the gearstick, at exactly the limit, like a boy with a list of conditions and somebody to get home." }
       ], else: [
-        { n: "He opened the driver's door and stood back from it, holding it, like a valet." },
+        { n: "He opened the driver's door and stood back from it, holding it, like a valet.", sfx: 'door-open' },
         { s: 'jihoon', f: 'happy', t: "Get in. Lesson two. You stalled it six times in February and I said we'd come back to it. It's already running. I've done the hard part." },
         { choose: [
           { t: "(Get in. Ten and two.)", notes: 3, then: [
@@ -1188,7 +1188,7 @@
         { t: "(Watch it again. Find one.)", notes: 3, flag: 'eqx-s6-b-minji-cut', then: [
           { n: "She took the camera and ran it back. The dog. The bicycle. And then, about two-thirds through, the gull on the lamppost was suddenly a different gull. Smaller. Facing the other way." },
           { s: 'solar', f: 'happy', t: "There." },
-          { s: 'minji', f: 'surprised', t: "...Where." },
+          { s: 'minji', f: 'surprised', t: "...{.Where.}." },
           { n: "She showed her. Minji watched it four times with her nose nearly on the screen." },
           { s: 'minji', f: 'happy', t: "That's a cut. That's a jump cut. Oh, I'm so happy. That's the worst edit I've ever made and I'm so happy." }
         ] },
@@ -1217,9 +1217,9 @@
           { s: 'minji', f: 'neutral', t: "Yeah. Like that. Like evidence." }
         ] },
         { t: "Put it on. One second. See.", notes: 2, then: [
-          { n: "Minji went still, the way she did for a shot. Then she fitted the cap over the lens with both thumbs, and it clicked, and the little screen went black. She counted one. She took it off." },
+          { n: "Minji went still, the way she did for a shot. Then she fitted the cap over the lens with both thumbs, and it clicked, and the little screen went black. She counted one. She took it off.", sfx: 'click' },
           { n: "The bay. The rail. The lamppost." },
-          { s: 'minji', f: 'sad', t: "...Same. Okay. So it doesn't do anything." },
+          { s: 'minji', f: 'sad', t: "...Same.{|} Okay. So it doesn't do anything." },
           { s: 'minji', f: 'neutral', t: "Okay. Then it's just a thing I own. I can live with owning a thing. Hold it anyway." }
         ] }
       ] },
@@ -1236,13 +1236,13 @@
             { s: 'minji', f: 'flustered', t: "I'm in none of these. A whole month. That was on purpose. This is so illegal." }
           ] },
           { t: "(Kiss her before she presses it.)", notes: 3, then: [
-            { n: "She leaned in first. Minji made a small sound against her mouth, like a question with no words left in it, and her thumb came down on the button by itself." }
+            { n: "She leaned in first. Minji made a small sound against her mouth, like a question with no words left in it, and her thumb came down on the button by itself.", sfx: 'click' }
           ] }
         ] },
         { n: "The red light came on. One second is a long time when you know where it starts. Somewhere inside it there was Minji's mouth, warm, and the hand that wasn't holding the camera coming up cold against Solar's cheek, and the gulls; and then the red light going off, which she saw through her eyelashes, sideways." },
         { s: 'minji', f: 'flustered', t: "...That's the cut. That's the one anybody could find. The last second, the whole frame jumps. People are going to think the tripod got kicked." },
         { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Daytime', bg: 'eqx-guesthouse-minji-room', music: 'tender', soft: true },
-        { n: "She'd taped bin bags over her window. Three layers, with gaffer tape all the way round, so that when the door shut the room was black; properly black, the only night in Iwatodai that somebody had made by hand." },
+        { n: "She'd taped bin bags over her window. Three layers, with gaffer tape all the way round, so that when the door shut the room was black; properly black, the only night in Iwatodai that somebody had made by hand.", sfx: 'door-close' },
         { s: 'minji', f: 'neutral', t: "I couldn't sleep in it. The noon. I kept waking up thinking I'd left something recording. So. It's a dark I picked." },
         { n: "She didn't turn on the fairy lights. She found Solar by the sleeve and then by the wrist and then didn't need to find her; her careful hands went under the hem of Solar's shirt and up, cold and then not, over each rib like something she was threading, and her mouth was at the corner of Solar's jaw, saying *is this okay* against it, every few seconds, quieter each time, until Solar said *stop asking* and she laughed and said *never*, and asked again, lower down." },
         { n: "The camera was on the low table with its lens toward the bin bags and nothing over it. It didn't get anything. There was nothing to get. It was too dark, and they were out of frame." },
@@ -1261,12 +1261,12 @@
             { s: 'minji', f: 'sad', t: "...She's not by herself in that one. I think that's different. I've decided that's different." }
           ] },
           { t: "(Shoot the sea. Only the sea.)", notes: 2, then: [
-            { n: "She pointed it at the bay and pressed. One second of white water with nobody in it." },
+            { n: "She pointed it at the bay and pressed. One second of white water with nobody in it.", sfx: 'click' },
             { s: 'minji', f: 'neutral', t: "The one shot in the whole month with no people. Director's cut. It's the only one that's going to look fake." }
           ] }
         ] },
         { s: 'minji', f: 'happy', t: "My best friend shot today. That's going in the credits. Item five." },
-        { n: "They sat on the wall until it went dark. It went the way it went now, all at once, a shutter; and every lamp along the boardwalk came on in the same instant, steady, not one of them catching." },
+        { n: "They sat on the wall until it went dark. It went the way it went now, all at once, a shutter; and every lamp along the boardwalk came on in the same instant, steady, not one of them catching.", sfx: 'switch' },
         { s: 'minji', f: 'neutral', t: "They don't flicker. None of them. I checked every one. I never thought I'd miss it." },
         { n: "She had the camera on the wall beside her with the screen shut and the lens toward the water. The cap was off. She left it off." }
       ] },

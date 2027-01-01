@@ -82,10 +82,10 @@
     T('chaewon', 'serious', "The thing up there counts us without asking. That's the whole difference. It looked down and went, six, lovely, hold still."),
     N("She wrote the date at the top. Then a column of six short lines, and, well over to the right, by itself, the wide one. She didn't write any names. She held the pen over the first line and looked at Solar."),
     T('chaewon', 'neutral', "I'm going to ask you every night. You're going to find it tiresome. Here?"),
-    T('solar', 'neutral', "Here."),
+    T('solar', 'neutral', "{.Here.}."),
     N("A tick. It was small, with a flick on it. It was the tick from a dance camp, down a column headed with a dash."),
-    T('chaewon', 'happy', "One. See, that I can close."),
-    N("She picked the chrome counter up and thumbed it back to nothing, and clicked it once, and set it in front of Solar with the window showing. *0001.* Out in the club the music went on, low and blue, round a man in a chalk ring. She had five more to ask before she slept. She'd get an answer from each, and the same number at the end as the night before. She put the lid on her pen as if it were the best thing that had happened to her all week.")
+    T('chaewon', 'happy', "One.{|} See, that I can close."),
+    { n: "She picked the chrome counter up and thumbed it back to nothing, and clicked it once, and set it in front of Solar with the window showing. *0001.* Out in the club the music went on, low and blue, round a man in a chalk ring. She had five more to ask before she slept. She'd get an answer from each, and the same number at the end as the night before. She put the lid on her pen as if it were the best thing that had happened to her all week.", sfx: 'click' }
   ] });
 
   /* ── Sakura · 12 · dead air ── */
@@ -104,7 +104,7 @@
     C(O("(Wind it. Sit in it with her.)", 3, [
         N("She wound the egg. It ticked. Sakura shut her mouth and looked straight ahead at the dark glass, and Solar looked at it too, at two girls on two stools, and didn't say anything."),
         N("At nine seconds Sakura's knee began to go. At fourteen her mouth opened and she shut it with her fingers. At nineteen she made a small high noise through her nose."),
-        T('sakura', 'happy', "Nineteen! That's with a witness! That counts double!")
+        T('sakura', 'happy', "{^Nineteen!^} That's with a witness! That counts double!")
       ]),
       O("What are you scared is in the gap?", 3, [
         T('sakura', 'neutral', "Me. Obviously. Just me, sitting there, without the voice-over. I've never met her. What if she's boring?"),
@@ -118,10 +118,10 @@
     N("The clock over the change counter said nineteen forty. Sakura glanced up at it, and wound the egg all the way round, to the hour, and set it down."),
     T('sakura', 'neutral', "Okay. Watch this. This is the bit I actually brought you for."),
     N("Nineteen forty-one. The cabinets talked. Up on the mezzanine something won a jackpot and her voice congratulated it."),
-    N("Nineteen forty-two."),
+    N("{_Nineteen forty-two_}."),
     N("It was like a hand closing on a throat. Every speaker in the room stopped in the middle of a word. The screens stayed lit, and the demo fights went on, small and bright, with their own tinny punches; and over them there was nobody. Up the stairs and out through the mall doors, the white was gone from the glass."),
-    N("Sakura had her mouth open. She shut it."),
-    N("The egg ticked. A coin dropped somewhere in a machine. A long way off, in the atrium, a shutter came down. Solar could hear her own sleeve when she moved. She could hear Sakura swallow."),
+    N("Sakura had her mouth open.{|} She shut it."),
+    { n: "The egg ticked. A coin dropped somewhere in a machine. A long way off, in the atrium, a shutter came down. Solar could hear her own sleeve when she moved. She could hear Sakura swallow.", sfx: 'tick' },
     N("It went on. One minute. Two. Sakura sat rigid, then less so. Her hands turned over on her knees. At some point she looked sideways, and Solar was looking back, and neither of them had a thing to say about it, and for once that was all it was. Sakura's ears went slowly red."),
     N("She reached into her jacket without a word. The dictaphone. She set it on the panel between them, and pressed the red key, and the little wheels began to turn."),
     N("They sat in it till the tape clicked off."),
@@ -129,7 +129,7 @@
     N("Her voice had come out hoarse, and unready, and a size too small for the room."),
     T('sakura', 'neutral', "He does that. The other one. Every night at nineteen forty-two he takes the mic off it. I don't think he knows he's doing me a favor. Don't tell him, he's unbearable enough."),
     T('sakura', 'happy', "That's the best tape I've ever made. There's nothing on it. I'm going to label it."),
-    N("She popped the cassette and wrote on the paper strip with the pen from behind her ear. She showed it. *3/24. SAKURA AND SOLAR. DEAD AIR. (4:00)* Then she put it in Solar's hand and closed her fingers on it, as she had with the other one."),
+    { n: "She popped the cassette and wrote on the paper strip with the pen from behind her ear. She showed it. *3/24. SAKURA AND SOLAR. DEAD AIR. (4:00)* Then she put it in Solar's hand and closed her fingers on it, as she had with the other one.", sfx: 'click' },
     T('sakura', 'neutral', "Keep it with the first one. If I ever sound finished, play me that. That's what I sound like when I'm in it.")
   ] });
 
@@ -160,7 +160,7 @@
     { ifFlag: 'eqx-kazuha-barre', then: [
       T('kazuha', 'neutral', "You still have mine. Don't you? From August. At the stone lantern. I gave you the barre to hold because it was leaving me, and you've held it eight months."),
       T('kazuha', 'happy', "You were so bad at it. I've never said. Your pliés went out over your toes and you stuck your chin forward like a hen."),
-      N("She stepped down off the fifth stone and went to the lantern, and put one hand on it, and turned round."),
+      { n: "She stepped down off the fifth stone and went to the lantern, and put one hand on it, and turned round.", sfx: 'steps-grass' },
       T('kazuha', 'neutral', "Teach it to me. Yours. The way you've kept it. I want to learn it off you from the beginning, with the hen in it."),
       N("So Solar did. She stood at the lantern and showed what her legs remembered. Heels together, as far as they'd go, which wasn't far. Down, with her knees wandering. Up, with a lurch. Kazuha watched very gravely. Then she closed her perfect feet in to a small, mean angle, a beginner's angle, and held them there by force, with the muscle standing in her thigh, and copied it."),
       N("It cost her. Solar could see that it cost her. It took more strength to hold those hips half shut than it would have to let them fall open. A flush came up her neck. At the bottom of the fourth plié her knee shook."),
@@ -170,7 +170,7 @@
       N("She stepped down off the fifth stone and went to the stone lantern, and put one hand on it. She closed her perfect feet in to a small, mean angle, the angle of a child of six on her first morning, and held them there by force, with the muscle standing in her thigh."),
       T('kazuha', 'neutral', "Count me in, please. Slowly. A teacher's count. And say *again* when it's poor."),
       N("Solar counted. Kazuha went down, with her knees held narrow, and up. It cost her. It took more strength to hold those hips half shut than it would have to let them fall open. A flush came up her neck. At the bottom of the fourth her knee shook."),
-      T('solar', 'neutral', "Again."),
+      T('solar', 'neutral', "{_Again_}."),
       T('kazuha', 'happy', "Yes. Thank you. That's mine. That shake. I've missed it since Monday.")
     ] },
     T('kazuha', 'neutral', "An hour every morning. Here, in the white, where it can watch. I'll earn it backwards. I'll put in every day I didn't pay for it, and when I've paid I'll see what I'm owed, and I expect it will be much less than this."),
@@ -193,11 +193,11 @@
     N("She was in a great many. Once she'd found the first she found them all. And in every one she was the thing that hadn't held still."),
     N("Here was the long table, and five faces turned to the lens, sharp, mid-laugh; and at the end of it a smear in Solar's colors, leaning out of frame to pass somebody a dish. Here was the school roof, three people posed against the fence, and a blur at the edge that was her arm, reaching to pull a fourth in. Here was a festival. Here was a hospital corridor. A birthday. In frame after frame there was a streak of dark hair where she had turned to look at someone, the back of a head, or a hand going out, or half a face gone soft with speed. She was already on her way to whoever was beside her."),
     N("There were more than a thousand squares on that floor. She was not looking at the camera in one."),
-    T('eunchae', 'happy', "You see it! You went quiet! That's the face I did!"),
+    T('eunchae', 'happy', "{^You see it!^} You went quiet! That's the face I did!"),
     T('eunchae', 'neutral', "I used to think I was just bad at you. I'd get the sheet back and go, ugh, Solar moved again. I've got a whole year of *Solar moved again* in my handwriting on the backs."),
     T('eunchae', 'neutral', "And then last night I had them all out on the floor of our room and Kazuha-unnie stepped over them to get to the window and said, *she's always going toward someone*. Like it was nothing. And went and did her stretches."),
     C(O("I ruined a year of your pictures.", 2, [
-        T('eunchae', 'surprised', "No! No, no. Unnie. You're the only bit that's alive!"),
+        T('eunchae', 'surprised', "No! No, no. Unnie. {!You're the only bit that's alive!}!"),
         T('eunchae', 'neutral', "Everybody else is doing their camera face. Even me, when I set the timer. You never once stopped what you were doing to be in my photo. You were too busy being in the room.")
       ]),
       O("Which one's the worst?", 3, [
@@ -256,12 +256,12 @@
     T('yunjin', 'neutral', "It's a fare. That's how I think of it. You don't get across for nothing, nobody ever did. Somebody has to pay, and it shouldn't be them. They've paid."),
     T('yunjin', 'neutral', "The old women where I grew up had a story about a girl who went down to fetch something for people who'd thrown her out. She did nine years of laundry for it. Carried water. Cut wood. Nobody in the story ever says *that's not fair*. I used to hate that story. I thought she was a mug."),
     T('yunjin', 'happy', "She's not a mug. She's the only one in it who gets to walk both ways. That's the wage. You pay on the way down and they let you back up."),
-    N("She picked the can up, with the gray hand, on purpose. It took her two tries to close on it. She drank, and made the face, and set it down, and looked at the fingers as you'd look at a new dog."),
-    T('yunjin', 'neutral', "I'll tell you the part I mind. It's not the cold."),
+    { n: "She picked the can up, with the gray hand, on purpose. It took her two tries to close on it. She drank, and made the face, and set it down, and looked at the fingers as you'd look at a new dog.", sfx: 'set-down' },
+    T('yunjin', 'neutral', "I'll tell you the part I mind.{|} It's not the cold."),
     T('yunjin', 'sad', "It's that it's this side. The outside one. I've had a draft on my left my whole life, and you shut it, and now there's one on the right, and that one's not going to shut. It's not meant to. That's the door I hold."),
     N("She shifted on the wall. Her left shoulder came over against Solar's, the full weight of it, as it always did. On her other side there was only the flat white water, and the gull."),
     T('yunjin', 'neutral', "So you stay where you are. Left. That's all I'm asking you today. I can do the right if I've got the left."),
-    T('solar', 'neutral', "I'm here."),
+    T('solar', 'neutral', "{.I'm here.}."),
     T('yunjin', 'happy', "I know you are. I can tell without looking. I just like hearing you say it. Finish your peach."),
     T('solar', 'neutral', "It's disgusting."),
     T('yunjin', 'happy', "Isn't it? Tomorrow's grape.")
@@ -277,7 +277,7 @@
     N("*She has not asked me. I see her on the other side of the street some nights with her hands in her pockets, and she does not cross. She is waiting until I want to be asked. That is good manners. I did not expect manners.*"),
     N("She turned a peg. She did it with the new fingers, and frowned at how easily it went."),
     N("*I will tell you what I have been doing. I have been making a list. I am told that your small one makes lists.* The corner of her mouth moved. *Mine has one line.*"),
-    N("She drew a paper from her sleeve. It was music paper, a strip torn from the foot of a page, and on it, in a hand Solar couldn't read, a single line of writing and nothing else."),
+    { n: "She drew a paper from her sleeve. It was music paper, a strip torn from the foot of a page, and on it, in a hand Solar couldn't read, a single line of writing and nothing else.", sfx: 'page' },
     N("*It says: one more. That is the whole program.*"),
     C(O("One more what?", 3, [
         N("*One more evening that I choose,* Hanne said. *I chose one thing, I told you. They took it and they said, there, there. So I will choose another, and this time I will do it slowly and in front of people, so that nobody can say that she did not mean it.*")
@@ -290,7 +290,7 @@
         N("*You have learned not to help,* she said. *Good. It took you long enough. Listen, then.*")
       ])),
     N("*I played on these steps half a year,* she said. *For whoever stopped. A baker. A woman with a dog. They are kind and they do not know what they are hearing. I played them one tune with a hole in it and they clapped the hole.*"),
-    N("*I have never played for anyone who knew me.*"),
+    N("{.*I have never played for anyone who knew me.*.}"),
     N("She said it to the scroll of the viola. Her voice was level."),
     N("*My mother listened for mistakes. My teacher listened for my mother. I have been alive twice now, and nobody has ever sat down in front of me and wanted to hear what I would do.*"),
     N("*There are six of you. I have counted too. I do not know what you are to each other and I do not wish to be told. I know that when one of you sits down the other five look to see where.*"),
@@ -313,7 +313,7 @@
       ])),
     N("She folded the strip of music paper and held it out. Solar took it. The one line of writing meant nothing to her eye. She knew it anyway, as she had known the tag on a flower."),
     N("*Give it to the small one who counts,* Hanne said. *She will want it in a book. Tell her that it is not a list of who. It is a list of when.*"),
-    N("Then she lifted the viola to her shoulder, and set the bow, and played for the people on the steps, as on any night. The long slow thing. The baker stood with his bag. The woman with the dog stood. The two in their chalk rings stood and smiled. At the end of the phrase she lifted her hand from the neck, and left the gap, and the open string rang on in the cold and went sour."),
+    { n: "Then she lifted the viola to her shoulder, and set the bow, and played for the people on the steps, as on any night. The long slow thing. The baker stood with his bag. The woman with the dog stood. The two in their chalk rings stood and smiled. At the end of the phrase she lifted her hand from the neck, and left the gap, and the open string rang on in the cold and went sour.", sfx: 'pluck' },
     N("Across the street, under the awning of the shut bakery, somebody tall leaned on the wall with her collar up and one hand deep in her pocket. She didn't cross. Hanne didn't look. The shoe stayed against Solar's hip, and pressed, once, in time.")
   ] });
 
@@ -321,7 +321,7 @@
   add('haechan', { rank: 17, after: '3/24/2011', title: '17: the long dark', place: 'Iwatodai Dorm · Laundry Room', time: 'Evening', music: 'night', scene: [
     { bg: 'eqx-iwatodaidorm-laundryroom-night' },
     N("The towel was off the window. He'd folded it and put it on the shelf with the detergent, with some ceremony, and the little square of glass over the sink was black. A real black, with a streetlamp in it."),
-    N("He was on the warm dryer with his knees up. The pull cord hung by his ear and he hadn't pulled it. The only light in the laundry room was the streetlamp, and the red eye of the machine, and her. She saw him see that as she came in. The white came through the door ahead of her like somebody carrying a candle."),
+    { n: "He was on the warm dryer with his knees up. The pull cord hung by his ear and he hadn't pulled it. The only light in the laundry room was the streetlamp, and the red eye of the machine, and her. She saw him see that as she came in. The white came through the door ahead of her like somebody carrying a candle.", sfx: 'door-open' },
     T('haechan', 'smirk', "Two hours forty. I want that noted. That's thirty minutes up on yesterday. Yesterday was twenty-five up on Tuesday. I'm on a curve."),
     T('haechan', 'neutral', "Sakura's got a chart going. She does the handover every night like it's a title fight. *And at nineteen forty-two, he's done it again.* I don't do anything. I stand in the yard. It just gets dark near me."),
     N("He was pleased. He was so pleased that he could hardly sit on it. The flat black disc leaned against the side of the dryer by his foot, where another boy might have left a skateboard."),
@@ -333,7 +333,7 @@
     T('haechan', 'neutral', "*Shade.* Same thing. I wasn't walking into the shade. I was dragging it round with me and it hadn't come out of the box yet."),
     T('haechan', 'neutral', "*4:12.* Shift change. Don't ask me which shift. I've got it down as on and as off, and they're both right."),
     T('haechan', 'neutral', "*Fourth stair.* There's a stair I used to skip, some place, 'cause it creaked and somebody was asleep. I don't know whose house. I've got three houses now and it's not in any of them. Still skipping it."),
-    N("He tapped the last line. *the tune. 4th bar.* The stroke through that one was lighter than the others."),
+    { n: "He tapped the last line. *the tune. 4th bar.* The stroke through that one was lighter than the others.", sfx: 'tap' },
     T('haechan', 'neutral', "And that. I can hear it now. It's not a tune. It's feet. It's somebody coming up a path at the end of the day, and I'd know the walk anywhere, and I've been trying to put chords under it since I was fifteen."),
     T('haechan', 'smirk', "So that's embarrassing. That's my whole catalogue. It's all one person getting home."),
     N("He said it as he'd have said that he had found his keys. He folded the strip. He didn't look at her to see how it had gone over. He'd never needed to."),
@@ -372,8 +372,8 @@
       N("It came on like a switch. Noon, through a foot of glass, straight into both their faces. He swore. She laughed, with her arm over her eyes. Her shirt was buttoned one hole wrong. His was on inside out. The disc had slid down the wall and lay on the floor like a dropped tray."),
       T('haechan', 'smirk', "Two forty. That's not enough. I'm going to management."),
       T('haechan', 'neutral', "It's three-oh-five tomorrow. I'm just saying. In case you've got laundry."),
-      N("He walked her up. On the third-floor landing the step was empty. A newspaper lay folded on it, square to the edge, where a big man had left it."),
-      T('haechan', 'neutral', "Evening, sir. It got dark. I told you it would."),
+      { n: "He walked her up. On the third-floor landing the step was empty. A newspaper lay folded on it, square to the edge, where a big man had left it.", sfx: 'steps-wood' },
+      T('haechan', 'neutral', "Evening, sir. It got {!dark!}. I told you it would."),
       N("He said it to the newspaper, politely, and went on up.")
     ], [
       N("He took the hand away. Her cheek lit again. He looked at his own palm, front and back, like a man checking it for paint."),
@@ -385,7 +385,7 @@
       C(O("Do it now. I'm tired.", 3, [
           N("He bent, and picked the black disc up off the floor, and held it over her head, at arm's length, as you'd hold a newspaper over somebody in the rain."),
           N("The dark came down round her like a tent. She hadn't known how tired her eyes were. She let them shut. He stood there with his arm up, and talked about nothing, about a bass line and a vending machine that had eaten his coins, and didn't once say that his shoulder hurt. When she opened her eyes again the clock over the sink had gone forty minutes on."),
-          T('haechan', 'neutral', "You snore. Tiny bit. I'm putting it on the list.")
+          T('haechan', 'neutral', "You snore.{|} Tiny bit. I'm putting it on the list.")
         ]),
         O("What do you get out of it?", 3, [
           T('haechan', 'neutral', "I get to be the guy who does the lights. Have you met a band? Nobody thanks the guy who does the lights. He's got the best seat in the house."),
@@ -410,7 +410,7 @@
     T('jaesang-runners', 'neutral', "We weren't ourselves. I've looked at my notes for March. They're not my notes. There's a page with one word on it."),
     N("He turned the notebook round on his knee, not to that page. To a new one. He had ruled it down the middle, as he ruled every page, and headed the columns in his small exact capitals. *IF SHE STAYS.* *IF SHE GOES.*"),
     N("Under each heading there was one line. It was the same line."),
-    N("*Ask in autumn.*"),
+    N("{_*Ask in autumn.*_}"),
     T('jaesang-runners', 'neutral', "I had eleven under each. I had flights. I had a column for the cost of a second apartment. Your mother read it over my shoulder this morning and took the pen out of my hand."),
     T('solji-runners', 'neutral', "I crossed out twenty-two lines. It was the most satisfying thing I've done since we got here."),
     N("She sat down, finally, on Solar's other side. She didn't lean back against the bench. She sat forward with her elbows on her knees and looked at the water."),
@@ -430,8 +430,8 @@
         T('solji-runners', 'neutral', "And you tell me. Not *fine*. How you are. Where you're sleeping and who's feeding you and whether you've laughed that week. And I'll listen to all of it and I won't say come home at the end."),
         T('solji-runners', 'neutral', "That's the whole plan. It fits on one line. Your father's furious.")
       ])),
-    T('jaesang-runners', 'neutral', "I'm not furious. I'm underemployed."),
-    N("He capped the pen. He looked at it, and then he held it out to her, across the notebook, clip first. It was the black one with the brass band. He'd had it in his breast pocket for every day of her life."),
+    T('jaesang-runners', 'neutral', "I'm not furious.{|} I'm underemployed."),
+    { n: "He capped the pen. He looked at it, and then he held it out to her, across the notebook, clip first. It was the black one with the brass band. He'd had it in his breast pocket for every day of her life.", sfx: 'click' },
     T('jaesang-runners', 'neutral', "There's a second line free under each. I left room. They're not mine to fill in."),
     N("She took the pen. It was warm from his hand; the hand that had gone to sleep on him at the top of a staircase last night, and that he kept looking at. She didn't write anything. She held it. He seemed to think that was correct."),
     T('solji-runners', 'neutral', "I had a dream this month that you never left. I keep getting bits of it back. You were so easy. You never frowned at me once. You never turned a question round."),
@@ -444,8 +444,8 @@
   /* ── Parents (strangers) · 11 · autumn ── Miseon and Taejoon at the bathhouse; the strangers fences hold ── */
   add('parents-strangers', { rank: 11, after: '3/31/2011', title: '11: autumn', place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
     { bg: 'iwatodai-bathhouse' },
-    N("The bathhouse had its lamp lit over the door, and the dark beyond the strip was real. Her father was on the bench in front with two bottles of coffee milk from the cooler. He'd set them down side by side, with the labels turned the same way. He was looking at the second one."),
-    T('taesang-strangers', 'neutral', "Sol-ah."),
+    { n: "The bathhouse had its lamp lit over the door, and the dark beyond the strip was real. Her father was on the bench in front with two bottles of coffee milk from the cooler. He'd set them down side by side, with the labels turned the same way. He was looking at the second one.", sfx: 'clink' },
+    T('taesang-strangers', 'neutral', "{.Sol-ah.}."),
     N("He moved the bottle a hand's width toward the empty end of the bench. That was the invitation. She sat, and he took the paper cap off hers with his thumbnail and squared the cap on the wood between them."),
     N("He didn't say anything else for a while. He'd used up a good many words the night before. She drank. It was cold, and too sweet, and it had been her drink on this bench all year."),
     T('taesang-strangers', 'neutral', "I slept."),
@@ -453,7 +453,7 @@
     N("He frowned at the street. A cat went along the gutter. He watched it the whole way to the corner, as he watched everything that moved after dark."),
     T('taesang-strangers', 'serious', "I didn't like it. I don't sleep. I sit up. That's what I'm for. A month, and I don't know who came down that street."),
     T('taesang-strangers', 'neutral', "Last night I sat up. Three o'clock, four. I heard the paper come. I felt better."),
-    N("The door slid behind them. Her mother came out in her coat with her hair wet at the neck, pinned up. All seven pins were in. The long one was a little off true, as she always set it herself. She had a small towel folded over her arm, and she flicked Solar's ear with a corner of it, not gently."),
+    { n: "The door slid behind them. Her mother came out in her coat with her hair wet at the neck, pinned up. All seven pins were in. The long one was a little off true, as she always set it herself. She had a small towel folded over her arm, and she flicked Solar's ear with a corner of it, not gently.", sfx: 'door-close' },
     T('miyeon-strangers', 'neutral', "You're thin. I said so last night and nobody listened. Move over."),
     N("She sat on Solar's other side. She sat close, hip to hip, which she did with nobody else alive. She took Solar's wrist and turned it over and looked at the inside of it under the lamp, front and back, as if she were buying fish."),
     T('miyeon-strangers', 'neutral', "A whole month I didn't look at you. I can't account for it. You'd come in and say you were home and I'd say good, and I'd go back to what I was doing. Me. I check you for fever when you sneeze."),
@@ -480,7 +480,7 @@
     T('miyeon-strangers', 'neutral', "If you're there, you carry the salt. If you're not, the jar keeps. It keeps a year. Longer, in the cold."),
     T('miyeon-strangers', 'neutral', "And in autumn I'll ask how you are. Not the other thing. Only that. And you'll tell me the way you did just now, short, like a telegram, and I'll believe it."),
     N("Her father had finished his coffee milk. He stood the bottle beside hers, and looked at the two of them, and for once did not turn the labels to match."),
-    T('taesang-strangers', 'neutral', "Autumn."),
+    T('taesang-strangers', 'neutral', "{_Autumn_}."),
     N("It was all he said. He said it as he would have said the name of a street he meant to be standing on at a certain hour. He would be there. He'd be early, with his hands at his sides."),
     T('miyeon-strangers', 'neutral', "Now get up, the pair of you. I'm cold and there's soup. Sol-ah, walk in front where I can see you."),
     N("They went back along the strip like that. Solar in front, under the lamps, throwing her faint light on the shutters; her mother a pace behind with the towel; her father last, on the street side, looking into each doorway as they passed it. Nobody held anybody's hand. It was the closest the three of them had walked all year.")
@@ -489,7 +489,7 @@
   /* ── Parents (HOAX) · 11 · autumn ── the Kims at the shrine; three knots, gray ── */
   add('parents-hoax', { rank: 11, after: '3/31/2011', title: '11: autumn', place: 'Naganaki Shrine · Grounds', time: 'Evening', music: 'tender', scene: [
     { bg: 'naganaki-shrine-night' },
-    N("The shrine had its lanterns lit for the first time in three weeks, and somebody had forgotten how many there were; two were dark. Her father stood under the eaves of the fortune stall with a hundred-yen coin held up between finger and thumb, showing it to the old woman at the gingko pan as if she might want to inspect it."),
+    { n: "The shrine had its lanterns lit for the first time in three weeks, and somebody had forgotten how many there were; two were dark. Her father stood under the eaves of the fortune stall with a hundred-yen coin held up between finger and thumb, showing it to the old woman at the gingko pan as if she might want to inspect it.", sfx: 'coins' },
     T('kim-dad', 'happy', "Solar-ya! You're in time. I'm drawing. Your mother says I'm not to read it aloud till she's finished at the rack."),
     N("Her mother was at the rack by the offering hall, on her toes, with her planner under her arm and her keys in her fist. She was counting. She counted the branch every week."),
     T('kim-mom', 'neutral', "Three."),
@@ -497,7 +497,7 @@
     T('kim-mom', 'neutral', "I've had it in my head there were four. I'd have sworn to it in a court. I stood here in January and said *still four* like a fool. Three. As many as we tied."),
     N("She came down off her toes. She unclipped her purse, frowning, and went through it with two fingers, past the coin pocket and the bank book, and drew out a folded slip of white paper."),
     T('kim-mom', 'neutral', "And then there's this. I found it this morning. I don't keep rubbish in my purse. I had an idea it was a good one. That I'd brought a good one home."),
-    N("She unfolded it under the lantern. It was blank. Plain white paper, both sides, with a crease in it where it had once been knotted."),
+    { n: "She unfolded it under the lantern. It was blank. Plain white paper, both sides, with a crease in it where it had once been knotted.", sfx: 'page' },
     T('kim-mom', 'neutral', "Nothing. Not a number. I must have picked up a spare from the box."),
     T('kim-dad', 'happy', "Cheap ink!"),
     T('kim-mom', 'neutral', "Not everything is cheap, Jaeseok."),
@@ -521,18 +521,18 @@
     T('kim-dad', 'neutral', "It's sixty-one. I've never had sixty-one. I've had twenty-seven since September. I've had twenty-seven so many times the old lady stopped giving me the paper, she'd just nod."),
     N("The old woman at the gingko pan reached behind her without looking, and took a slip from a drawer he had never seen opened, and held it out. He read it aloud. He read everything aloud."),
     T('kim-dad', 'neutral', "*Half blessing. Health: mind the knees. Travel: a delay. Lost things: look again where you looked first. The person you are waiting for: comes late. Do not wait at the door.*"),
-    T('kim-dad', 'happy', "Half! Yeobo! I've been demoted! *Mind the knees!*"),
+    T('kim-dad', 'happy', "{^Half! Yeobo! I've been demoted!^} *Mind the knees!*"),
     N("He was delighted. He read it again, to the old woman, who had heard it. He folded it in four and put it in his shirt pocket, behind his pens, and patted the pocket."),
     T('kim-dad', 'neutral', "That's a real one. You can tell. The good ones all sound the same. A real one's got knees in it."),
-    N("Her mother had opened her planner on the lid of the offering box. She did it wherever she stood; she'd have opened it on a moving bus. Solar looked, because she was meant to. The week was full, in three colors of ink. So was the next. Then her mother turned the pages forward, and there was April, ruled and empty. May. The whole of the summer, white. She turned until she came to the first week of October."),
+    { n: "Her mother had opened her planner on the lid of the offering box. She did it wherever she stood; she'd have opened it on a moving bus. Solar looked, because she was meant to. The week was full, in three colors of ink. So was the next. Then her mother turned the pages forward, and there was April, ruled and empty. May. The whole of the summer, white. She turned until she came to the first week of October.", sfx: 'page' },
     N("There was one entry in it, in pencil."),
-    N("*Ask Solar how she is.*"),
+    N("{_*Ask Solar how she is.*_}"),
     T('kim-mom', 'neutral', "I don't leave months blank. Ask your father. I've had my Tuesdays filled in since nineteen eighty-eight."),
     T('kim-mom', 'neutral', "I spent this March standing in a doorway being pleased. I don't remember one thing I did. It's all in here, in my writing, and I couldn't tell you what any of it was for. So I'm leaving these. I want to see what goes in them if I'm not the one who puts it."),
     T('kim-mom', 'serious', "I'm not going to ask you the other thing. I've asked it every way there is, all year, with every note under the salt. You've read them. That's enough asking for one mother."),
     T('kim-mom', 'neutral', "In autumn, the one in pencil. And you'll tell me, and it had better be more than *fine*."),
     T('kim-dad', 'neutral', "And if you're late, we won't be at the door. It says so. We'll be inside. With the light on."),
-    N("He tapped his shirt pocket. Her mother shut the planner on its ribbon. She looked at the keys in her fist, and then she put them in her coat pocket and kept her hand in there with them. For her that was a good deal."),
+    { n: "He tapped his shirt pocket. Her mother shut the planner on its ribbon. She looked at the keys in her fist, and then she put them in her coat pocket and kept her hand in there with them. For her that was a good deal.", sfx: 'tap' },
     T('kim-mom', 'neutral', "Rice in the cooker."),
     N("She didn't say the second half. Solar waited for it, and it didn't come. Her mother looked up at the branch, with its three gray knots and its bare end, and then walked on toward the steps. Her father followed. He was reading his fortune to himself again, with his lips moving, and at *knees* he laughed.")
   ] });

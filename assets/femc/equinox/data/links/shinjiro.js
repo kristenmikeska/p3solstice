@@ -89,7 +89,7 @@
   ranks: [
     { after: '4/13', title: '1: the next bed', place: 'Tatsumi Memorial Hospital · Ward', time: 'After School', music: 'tender', scene: [
       { bg: 'hospital-room' },
-      { n: "The ward smelled the way it had smelled all last winter, when she'd come here after school with Akihiko and sat in the chair and talked to a boy who couldn't hear her: disinfectant and warm plastic and the rice the trolley brought round at five, and under it the flat, patient smell of a room where people lay still for a long time. She'd thought she'd forgotten it. Her body hadn't. It walked her to the last bed by the window without asking her." },
+      { n: "The ward smelled the way it had smelled all last winter, when she'd come here after school with Akihiko and sat in the chair and talked to a boy who couldn't hear her: disinfectant and warm plastic and the rice the trolley brought round at five, and under it the flat, patient smell of a room where people lay still for a long time. She'd thought she'd forgotten it. Her body hadn't. It walked her to the last bed by the window without asking her.", sfx: 'steps-wood' },
       { n: "He was sitting up. That was still the thing that stopped her every time, for a whole second, in the doorway. Sitting up, in a gray hospital shirt with the sleeves pushed past the elbow, his hair falling in his face, a tray table across his lap, and on the tray table a lump of pale green therapy putty that he was squeezing in his right hand, slowly, his whole forearm working, with the expression of a man strangling something he'd been told was his friend." },
       { n: "The bed next to his was made up. Fresh sheets, tight corners, a folded blanket at the foot, the pillow plumped and square. Nobody in it. Nobody's things on the locker. It had been made up like that on Sunday, when she'd come with Akihiko, and it was made up like that now, as if the ward were keeping it for someone, or as if nobody wanted to be the one to put a person in it." },
       { choose: [
@@ -123,7 +123,7 @@
       ], else: [
         { n: "She'd held this hand all winter, in this ward, while it couldn't hold anything back. She'd talked to it. She'd told it about exams and the weather and what Koromaru had eaten off the counter. It had never once closed. It was closing now." }
       ] },
-      { s: 'therapist', t: "Look at that! Look at that grip. That's a real improvement. Hold it. Five more seconds. Four." },
+      { s: 'therapist', t: "{^Look at that!^} Look at that grip. That's a real improvement. Hold it. Five more seconds. Four." },
       { choose: [
         { t: "(Don't flinch. Hold still for him.)", notes: 3, then: [
           { n: "She held still. It hurt a little, the way a good grip does, and she didn't let her face say so. He was watching her face. He'd have let go the instant it did. She knew that the way she knew where the stove was in the dorm kitchen, in the dark, by heart." }
@@ -137,7 +137,7 @@
           { n: "She put her free hand over his, over the shaking knuckles, and held it there. His fingers jumped once under her palm and then steadied, the whole hand, as if it had been waiting for something to brace against." },
           { s: 'therapist', t: "Oh, *that* helped. Did you feel that? Aragaki-kun, your hand stopped shaking." },
           { s: 'shinjiro', f: 'neutral', t: "...Didn't feel anything." },
-          { n: "His ears had gone red. The therapist looked at his ears, and at Solar, and wrote something on her clipboard with a little smile that Solar decided she'd rather not know about." }
+          { n: "His ears had gone red. The therapist looked at his ears, and at Solar, and wrote something on her clipboard with a little smile that Solar decided she'd rather not know about.", sfx: 'scratch' }
         ] }
       ] },
       { n: "When he let go there were four marks on the inside of her wrist, pink, fading, and a fainter one from the thumb. He looked at them. He looked away out of the window. His jaw did something complicated." },
@@ -169,10 +169,10 @@
       ] },
       { n: "For a while they sat. The ward did its afternoon things around them. A trolley. Someone's radio, low. The old woman in the bed by the door telling the nurse the same thing about her son twice. Shinjiro's eyes kept going to the bed beside his, the made-up one, and away again, the way your tongue goes to a missing tooth." },
       { s: 'shinjiro', f: 'neutral', t: "I told Aki the coffin turned. That's not all of it." },
-      { s: 'shinjiro', f: 'neutral', t: "...Somebody came to the door. In the red. Saturday night. I was awake. I'm always awake in it now." },
+      { s: 'shinjiro', f: 'neutral', t: "...Somebody came to the door. {!In the red.!} Saturday night. I was awake. I'm always awake in it now." },
       { s: 'shinjiro', f: 'neutral', t: "Didn't see anybody. Heard 'em. At the ward door, there, where the light switch is. A woman. Talking soft. Like you'd talk to a kid who was sleeping. She said a name. Not his name. Something he must've got called once. Something nobody'd called him in years." },
       { s: 'shinjiro', f: 'neutral', t: "And the coffin next to me turned over on the bed. Toward the door. Slow. Like a guy rolling over 'cause he heard his wife." },
-      { n: "He said it all to the window. He didn't look at the bed. His right hand had closed on the blanket while he talked, slowly, all the way, and she didn't think he knew." },
+      { n: "He said it all to the window. He didn't look at the bed. His right hand had closed on the blanket while he talked, slowly, all the way, and she didn't think he knew.", sfx: 'cloth' },
       { s: 'shinjiro', f: 'sad', t: "I didn't look. That's the thing. I lay there and I didn't look at the door. I could've said something. I could've thrown my water jug at it. I lay there with my eyes shut like a kid and I listened to it be nice to him." },
       { s: 'shinjiro', f: 'neutral', t: "In the morning he was in his bed. Buttoned up in his pajamas. They pulled the curtain round quick, but I saw his face. It was..." },
       { n: "He stopped. He looked for the word and didn't like any of the ones he found." },
@@ -222,7 +222,7 @@
           { s: 'shinjiro', f: 'neutral', t: "...Yeah. Tomorrow. Bring something real. Not Hyein's. Hyein puts sugar in things that don't want it." }
         ] }
       ] },
-      { n: "At midnight, in her room at the dorm, with the red coming up through the window like something rising through water, her phone buzzed once on her chest." },
+      { n: "At midnight, in her room at the dorm, with the red coming up through the window like something rising through water, her phone buzzed once on her chest.", sfx: 'beep' },
       { n: "A dot." },
       { n: "At one, when the lights came back, it buzzed again. Another dot. And then, a minute later, a third message, which wasn't a dot, which he'd had to type with the slow hand, one letter at a time, she could tell from the minute it took." },
       { phone: [
@@ -242,7 +242,7 @@
           { s: 'shinjiro', f: 'neutral', t: "...Forty. Nobody tell her I cheated at thirty." }
         ] },
         { t: "(Stay at the door. Let him do it without an audience.)", notes: 2, then: [
-          { n: "She stayed where she was, half behind the curtain, and looked at the floor, and listened to the drip of the water and his breathing and nothing else, until she heard the cup go down on the sill." },
+          { n: "She stayed where she was, half behind the curtain, and looked at the floor, and listened to the drip of the water and his breathing and nothing else, until she heard the cup go down on the sill.", sfx: 'drip' },
           { s: 'shinjiro', f: 'neutral', t: "...You can come in. I know you're there. You breathe like you're trying not to." }
         ] }
       ] },
@@ -252,7 +252,7 @@
       { n: "When she'd gone he sat down on the edge of his bed with his good hand round the wrist of his bad one, the way you'd hold the collar of a dog that wanted to go somewhere, and didn't look at the tray table, where the goal sheet was still lying face down under his water jug, exactly where it had been the week before, with a ring of water dried on the back of it." },
       { choose: [
         { t: "You haven't turned it over.", notes: 2, then: [
-          { s: 'shinjiro', f: 'neutral', t: "It's turned over. It's just turned over the wrong way." },
+          { s: 'shinjiro', f: 'neutral', t: "It's turned over. It's just turned over {_the wrong way_}." },
           { s: 'shinjiro', f: 'sad', t: "...I wrote it. That was the deal. Nobody said I had to look at it after." }
         ] },
         { t: "(Don't look at the sheet. Look at his hand.)", notes: 3, then: [
@@ -280,7 +280,7 @@
       ] },
       { choose: [
         { t: "(Put the blanket back over it.)", notes: 2, then: [
-          { n: "She folded the blanket back over it, carefully, the corner tucked in the way it had been, so the bed looked made and empty again. He watched her do it and nodded, once, as if that were the right answer." }
+          { n: "She folded the blanket back over it, carefully, the corner tucked in the way it had been, so the bed looked made and empty again. He watched her do it and nodded, once, as if that were the right answer.", sfx: 'cloth' }
         ] },
         { t: "Tell Mitsuru.", notes: 2, then: [
           { s: 'shinjiro', f: 'neutral', t: "Told Aki. Aki'll tell Mitsuru. Mitsuru'll write it on that board of hers in red and nobody'll know what it means. Same as everything else." }
@@ -293,12 +293,12 @@
         { s: 'shinjiro', f: 'neutral', t: "Wasn't him. I knew it wasn't him. It was a good impression, though. Right down to the way he says it like he's about to tell me off." },
         { s: 'shinjiro', f: 'neutral', t: "...Didn't tell him. Don't you tell him either." }
       ], else: [
-        { s: 'shinjiro', f: 'neutral', t: "I stay up for it. The red. Every night. Sit up in the bed with the light off and watch the door." },
+        { s: 'shinjiro', f: 'neutral', t: "I stay up for it. The red. Every night. Sit up in the bed with the light off and {_watch the door_}." },
         { s: 'shinjiro', f: 'neutral', t: "Don't look at me like that. Somebody on this ward should be awake when it comes. Last time nobody was, except me with my eyes shut. I'm not doing that twice." }
       ] },
 
       { place: 'Tatsumi Memorial Hospital · Roof', time: 'After School', bg: 'hospital-rooftop', soft: true },
-      { n: "He took her up to the roof after. He wasn't supposed to. He walked the corridor to the fire stairs with his good hand on the rail and his bad one in his pocket, slow, not leaning on her, and she didn't offer, and he was glad she didn't, she could tell. The door at the top had a padlock on it and a sign about authorized personnel. The padlock was open. He said it had been open since the sixth. He said nobody had noticed. He said he'd been up here every afternoon since he could do the stairs." },
+      { n: "He took her up to the roof after. He wasn't supposed to. He walked the corridor to the fire stairs with his good hand on the rail and his bad one in his pocket, slow, not leaning on her, and she didn't offer, and he was glad she didn't, she could tell. The door at the top had a padlock on it and a sign about authorized personnel. The padlock was open. He said it had been open since the sixth. He said nobody had noticed. He said he'd been up here every afternoon since he could do the stairs.", sfx: 'steps-concrete' },
       { n: "It was windy on the roof. The bay laid out below them, gray-blue and wrinkled, and the monorail going over it, and far off, on its island, the school. The wind got into her uniform and his hospital shirt and flattened his hair back off his face, which he hated; she watched him push it out of his eyes with the bad hand and not quite manage." },
       { s: 'shinjiro', f: 'neutral', t: "Woke up there. At the rail. Six floors. Didn't climb. Didn't walk. Just there, on my feet, in the red, with my hand shut, and it was hot, like a stove. Like I'd been holding something that burned." }, // Dec 12 2026 (review) (prologue: he woke standing at the railing)
       { s: 'shinjiro', f: 'neutral', t: "Told her I'd come get her. That's the last thing I said, before. At home. In the other place." },
@@ -338,7 +338,7 @@
       ] },
 
       { place: 'Iwatodai Dorm', time: 'Late Night', bg: 'solar-dormroom-night', soft: true },
-      { n: "At twelve her phone buzzed on her chest. A dot. She lay in the dark with the red coming up through the window and her hand flat on the phone and waited for the hour to be over, the way she waited every night now." },
+      { n: "At twelve her phone buzzed on her chest. A dot. She lay in the dark with the red coming up through the window and her hand flat on the phone and waited for the hour to be over, the way she waited every night now.", sfx: 'beep' },
       { n: "At one it buzzed again. Not a dot." },
       { phone: [
         { from: 'shinjiro', t: "you eat" }
@@ -367,7 +367,7 @@
           { s: 'shinjiro', f: 'happy', t: "...Smart." }
         ] }
       ] },
-      { n: "Eleven beans in five minutes. The therapist wrote it down and said it was three more than last week, and he said it was three beans, and she said three beans was three beans, in the tone of a woman who'd had this exact conversation with a great many large angry men and had never once lost it." },
+      { n: "Eleven beans in five minutes. The therapist wrote it down and said it was three more than last week, and he said it was three beans, and she said three beans was three beans, in the tone of a woman who'd had this exact conversation with a great many large angry men and had never once lost it.", sfx: 'scratch' },
       { n: "Then she took a sheet out of her folder and put it on the table in front of him, face up, with a pen on top." },
       { s: 'therapist', t: "New one. Summer's nearly done as far as your hand's concerned, so we look further. Same as before. You set the goal. I'm just the one with the clipboard." },
       { n: "*What do you want to be able to do by winter?*" },
@@ -379,7 +379,7 @@
       { n: "He folded the new one in half without writing anything on it and put it in the other pocket. Not the one with the first one in it. The other one. As if they shouldn't be kept together. As if they might talk." },
 
       { place: 'Tatsumi Memorial Hospital · Hill Road', time: 'Afternoon', bg: 'hospital-outside', soft: true },
-      { n: "The walk down the hill was the hard part. The rain had eased to a drizzle and the pavement was slick with it, and he went down it the way he'd gone down the stairs on the day he left, carefully, all his weight on the left, his right hand in his coat pocket closed round the folded sheet as if it might try to get out." },
+      { n: "The walk down the hill was the hard part. The rain had eased to a drizzle and the pavement was slick with it, and he went down it the way he'd gone down the stairs on the day he left, carefully, all his weight on the left, his right hand in his coat pocket closed round the folded sheet as if it might try to get out.", sfx: 'cloth' },
       { n: "She didn't take his arm. She'd done that once in the first week and he'd gone so still and so polite that she'd let go at once and never tried again. She walked on his right side instead, close, and slow, and every so often their shoulders touched, and he didn't move away, and she understood that that was the arm." },
       { ifEvent: 'eqx-second-hill', then: [
         { s: 'shinjiro', f: 'neutral', t: "My hand went twice. On the rope. On the full moon." },
@@ -404,10 +404,10 @@
 
       { place: 'Iwatodai Dorm · Kitchen', time: 'Evening', bg: 'iwatodaidorm-kitchen', soft: true },
       { n: "He went straight to the kitchen. He always went straight to the kitchen now, before his room, before his coat was off; it was where he took his coat off, over the back of the chair by the door, the one nearest the hall, which had become his chair the way chairs became people's in a house without anybody deciding." },
-      { n: "Ken was at the table doing homework. He looked up when they came in and his whole face lit, and then he looked at Shinjiro's hand in his coat pocket and at the rain on his shoulders and the light in his face went careful, the way a child's does when it has learned too early to read a room." },
+      { n: "Ken was at the table doing homework. He looked up when they came in and his whole face lit, and then he looked at Shinjiro's hand in his coat pocket and at the rain on his shoulders and the light in his face went careful, the way a child's does when it has learned too early to read a room.", sfx: 'drip' },
       { s: 'ken', f: 'happy', t: "How many beans?" },
       { s: 'shinjiro', f: 'neutral', t: "Eleven." },
-      { s: 'ken', f: 'happy', t: "That's three more than last week!" },
+      { s: 'ken', f: 'happy', t: "{^That's three more than last week!^}" },
       { s: 'shinjiro', f: 'neutral', t: "...Why does everybody know about the beans." },
       { ifEvent: 'eqx-last-grain', then: [
         { n: "There was a plate at Ken's elbow with two slices of toast on it, burnt black at the edges, cut into triangles. Ken hadn't eaten anything soft since the river street. Not rice, not bread unless it had been made hard first, not the omelet Fuuka tried on the second morning, which he'd pushed away so politely it had made her cry. Shinjiro burnt him toast. Every afternoon, every morning, on purpose, black at the edges, and put it down beside him without saying anything, and Ken ate all of it, every time, crusts and all, and that was all either of them had ever said about it." }
@@ -420,14 +420,14 @@
       { s: 'shinjiro', f: 'neutral', t: "Sit. You're eating. Don't argue, you didn't have lunch, I watched you not have it." },
       { choose: [
         { t: "(Sit. Let him cook.)", notes: 2, then: [
-          { n: "She sat at the table by Ken and let him cook, and watched him do it, which was its own kind of meal: the slow left hand and the stubborn right, the eggs cracked one-handed on the edge of the bowl with a click and a twist he'd never lost, the chopsticks going round, the hiss of the pan, the long patient business of rolling, folding, pouring again, rolling. The right hand dropped the chopsticks twice. He picked them up twice without looking round." }
+          { n: "She sat at the table by Ken and let him cook, and watched him do it, which was its own kind of meal: the slow left hand and the stubborn right, the eggs cracked one-handed on the edge of the bowl with a click and a twist he'd never lost, the chopsticks going round, the hiss of the pan, the long patient business of rolling, folding, pouring again, rolling. The right hand dropped the chopsticks twice. He picked them up twice without looking round.", sfx: 'crack' }
         ] },
         { t: "(Get up. Hold the pan handle steady for him.)", notes: 3, flag: 'eqx-shinji-pan', then: [
           { n: "She got up and stood beside him at the stove and put her hand on the pan handle, just over his, where his right hand was holding it with three fingers and the fourth on strike, and he stiffened, and didn't take his hand away, and didn't tell her to sit down." },
           { n: "They rolled it together. His hand under hers on the handle, hers steadying it, his left doing the chopsticks, and the pan tilted when he needed it tilted, because she could feel in the back of his hand when he needed it before he did, and he could feel her feel it, and neither of them looked at the other for the whole length of the omelet." },
           { s: 'shinjiro', f: 'neutral', t: "...You're not bad at this." },
           { s: 'solar', f: 'happy', t: "You taught me." },
-          { s: 'shinjiro', f: 'sad', t: "I taught you to cut onions. This I never showed anybody." }
+          { s: 'shinjiro', f: 'sad', t: "I taught you to cut onions. {.This I never showed anybody.}." }
         ] }
       ] },
       { n: "He put it in front of her on a plate, cut into thick yellow slices, steaming, sweet with the mirin, the edges just brown. He put the second plate in front of Ken. He didn't make one for himself. He leaned on the counter with his arms folded and watched her eat, and she ate all of it, because she knew she was being watched for exactly that, and when the plate was empty something in his shoulders let go." },
@@ -440,7 +440,7 @@
       { s: 'shinjiro', f: 'neutral', t: "Fill it in. Write something. Whatever you want. She said I don't have to look at it. I'll hand it in. I'll do whatever it says." },
       { n: "He said it to the sheet. He said it fast and flat, the way he'd said *bring an egg* on the roof in April, as if it were costing him money, and she understood that it was the second thing he'd asked anybody for in a very long time, and that it wasn't for him. It was the opposite. He was asking her to want something for him so he wouldn't have to." },
       { s: 'shinjiro', f: 'sad', t: "I'm no good at that question. I never was. Nobody ever asked it and I never thought there'd be a winter to ask it about. You're good at it. You want things for people all the time. Just do one for me." },
-      { n: "The pen lay on the paper between them. The gas ring ticked. Outside, the rain had picked up again and was running down the window in long bent lines, and the lamp over the counter made a warm circle with the two of them inside it and the sheet in the middle, white, empty, waiting, like a plate set for somebody who hadn't come yet." },
+      { n: "The pen lay on the paper between them. The gas ring ticked. Outside, the rain had picked up again and was running down the window in long bent lines, and the lamp over the counter made a warm circle with the two of them inside it and the sheet in the middle, white, empty, waiting, like a plate set for somebody who hadn't come yet.", sfx: 'tick' },
       // CG: eqx-by-winter — a dorm kitchen at evening in the rain, a tall young man in a long coat leaning on a counter, a blank form and a pen lying between him and a girl under a single warm lamp, an empty omelet pan on the stove behind them.
       { cg: 'eqx-by-winter' },
       { choose: [
@@ -460,7 +460,7 @@
         { t: "It's yours. Whatever you put, it's yours. I'll stand here while you write it.", notes: 2, tally: { choose: 1, 'asks.shinjiro': 'choose' }, then: [
           { s: 'shinjiro', f: 'neutral', t: "...That's not what I asked." },
           { s: 'solar', f: 'neutral', t: "I know." },
-          { n: "He stared at her. For a second she thought he'd walk out. His jaw went, and his good hand closed on the edge of the counter, and he looked at the sheet as if it had insulted him personally, and then, with an enormous slow bad-tempered sigh that seemed to come up from his boots, he picked up the pen. With the right hand." },
+          { n: "He stared at her. For a second she thought he'd walk out. His jaw went, and his good hand closed on the edge of the counter, and he looked at the sheet as if it had insulted him personally, and then, with an enormous slow bad-tempered sigh that seemed to come up from his boots, he picked up the pen. With the right hand.", sfx: 'scratch' },
           { n: "It took him twenty minutes. He held the pen in his fist like a child and his arm shook from the shoulder and he swore under his breath at every letter and twice threw the pen down and twice picked it up, and she stood at the counter beside him the whole time and didn't help and didn't look, and the omelet pan went cold on the stove, and the rain went on, and Ken came down once and saw them and went back up without a sound." },
           { n: "When he'd finished he turned the sheet face down on the counter without letting her see it, and sat down hard in his chair by the door, and put his face in his good hand." },
           { s: 'shinjiro', f: 'sad', t: "...That was worse than the beans." },
@@ -479,7 +479,7 @@
           { n: "She sat in the chair beside his, and the one by the door stayed empty all through dinner, and every time somebody went to sit in it he looked up, and they changed their minds, and nobody knew why, and nobody asked." }
         ] }
       ] },
-      { n: "At one, after the red had come and gone, her phone buzzed on her chest." },
+      { n: "At one, after the red had come and gone, her phone buzzed on her chest.", sfx: 'beep' },
       { phone: [
         { from: 'shinjiro', t: "you ate" }
       ], contact: 'Shinjiro Aragaki' },
@@ -512,7 +512,7 @@
         { n: "He said it lightly. He'd said everything lightly since that night. He'd gone up and down the stairs lightly and carried Ken's schoolbag lightly and stood at the stove at six in the morning lightly, and Solar watched him go out into the hall to get his boots on, and thought that she'd never once seen him move like a man with nothing in his pockets, and that she didn't like it as much as she'd have guessed." } // Dec 12 2026 (review) (she has known him a year, not two)
       ] },
       { ifChoice: { 'asks.shinjiro': 'no' }, then: [
-        { n: "He got up. On the way past the counter he picked up a mug from the drying rack with his right hand, a full one, somebody's cold tea, and held it out level in front of him for three seconds without spilling, and put it down again, and didn't look at her while he did it." },
+        { n: "He got up. On the way past the counter he picked up a mug from the drying rack with his right hand, a full one, somebody's cold tea, and held it out level in front of him for three seconds without spilling, and put it down again, and didn't look at her while he did it.", sfx: 'clink' },
         { s: 'shinjiro', f: 'neutral', t: "*Hold a cup.* Handed it in Friday. She gave me a gold star. An actual sticker. I'm nineteen." },
         { n: "He said it flat, like a weather report. It had been a week. Neither of them had said anything about the kitchen since, and the mug sat on the counter between them being a mug, and he went out to find his boots." }
       ] },
@@ -528,7 +528,7 @@
       { s: 'shinjiro', f: 'neutral', t: "...Used to carry two of those. One each shoulder. From here to the dorm without putting 'em down. Mitsuru timed me once. Don't remember why." },
       { choose: [
         { t: "(Take one off the stack before he can try.)", notes: 2, then: [
-          { n: "She hauled one off the top and dropped it into the cart with a thud that made the whole cart roll a foot, and he watched it go, and his jaw did the thing it did, and then he let out a breath through his nose that might, in a better light, have been a laugh." },
+          { n: "She hauled one off the top and dropped it into the cart with a thud that made the whole cart roll a foot, and he watched it go, and his jaw did the thing it did, and then he let out a breath through his nose that might, in a better light, have been a laugh.", sfx: 'thud' },
           { s: 'shinjiro', f: 'neutral', t: "...Left shoulder on the way back. I'm not having you carry rice up the hill. Ken'll never let me hear the end of it." }
         ] },
         { t: "Try the left. Just the left.", notes: 3, then: [
@@ -541,7 +541,7 @@
       { n: "She didn't know him. Shinjiro did; she felt him know him, a hitch in his stride beside her. A small man in a cardigan buttoned wrong, a hospital bracelet still on his wrist that nobody had cut off, a basket on his arm with a single box of green tea in it. The old man with the hip, from the ward in April, who'd sat in a wheelchair in the corridor for six hours sooner than sleep in the bed by the window. He was standing up now. He looked well. He looked, if anything, a little too well, pink in the cheeks, his cardigan tight over a stomach that she didn't remember." },
       { s: 'shinjiro', f: 'neutral', t: "...Kuroda-san." },
       { n: "The old man looked at him for a moment as if he couldn't place him, and then could, and smiled, wide, the smile of a man who'd been somewhere nice." },
-      { s: 'kuroda', t: "The big lad from the window bed! On your feet. Look at that. They said you'd never." },
+      { s: 'kuroda', t: "The big lad from the window bed! {^On your feet.^} Look at that. They said you'd never." },
       { s: 'kuroda', t: "I'm only in for tea. Don't need much else these days. There's a widow on the river side does supper for anybody who turns up, you'll have heard. Lovely house. Old. She took one look at me in the rain on Tuesday and said, *stay till the rain stops, grandfather*. And it's June, isn't it. It hasn't stopped." },
       { n: "He laughed. It was a good laugh, a warm one, the laugh of a man who'd been fed. Shinjiro didn't laugh. He'd gone still beside her, the cart handle in his left hand, the way he'd gone still in the kitchen on the day of the discharge with a rice cake between two fingers." },
       { s: 'kuroda', t: "I've been every night since. Wouldn't miss it. She keeps a cup for me. You know the way they do, for a guest. Upside down by the plate, so the dust won't get in." },
@@ -589,7 +589,7 @@
           { s: 'shinjiro', f: 'neutral', t: "...Wanting's not the same as anything. You can want a lot of stuff. Doesn't mean you get to have it." },
           { s: 'solar', f: 'serious', t: "That's not what I said. I said you want it." },
           { n: "He looked at her sideways, under the wet edge of his hair. For a second she thought he'd tell her to drop it. Then he looked back at the pan." },
-          { s: 'shinjiro', f: 'sad', t: "...Yeah. Okay. I want it. There. Happy." },
+          { s: 'shinjiro', f: 'sad', t: "...Yeah. Okay. {_I want it._} There. Happy." },
           { s: 'shinjiro', f: 'neutral', t: "Felt stupid saying it. Felt stupid all the way down. Don't know how you lot do it every day." }
         ] },
         { t: "(Pretend you didn't see him stop.)", notes: 1, then: [
@@ -634,7 +634,7 @@
       ] },
       { choose: [
         { t: "(Kiss him. Properly this time.)", notes: 3, flag: 'eqx-shinji-awning-kiss', then: [
-          { n: "She went up on her toes and kissed him, and it wasn't the corner of his mouth this time, and it wasn't quick. He went absolutely still. Then the rice sack slid off his shoulder and landed on the bags with a thump that must have flattened the bread, and he didn't look down at it, and his left hand came up and held the back of her head, carefully, the way he'd hold an egg, and his right came up too, slower, and found her waist through her wet uniform, and held on there with all four fingers and the thumb, and didn't shake." },
+          { n: "She went up on her toes and kissed him, and it wasn't the corner of his mouth this time, and it wasn't quick. He went absolutely still. Then the rice sack slid off his shoulder and landed on the bags with a thump that must have flattened the bread, and he didn't look down at it, and his left hand came up and held the back of her head, carefully, the way he'd hold an egg, and his right came up too, slower, and found her waist through her wet uniform, and held on there with all four fingers and the thumb, and didn't shake.", sfx: 'thud' },
           { n: "It went on for a while. The rain didn't care. When he pulled back his forehead stayed against hers, and he breathed out, long, as if he'd been underwater, and his hair was dripping onto her face." },
           { s: 'shinjiro', f: 'flustered', t: "...Flattened the bread." },
           { s: 'solar', f: 'happy', t: "I'll buy more bread." },
@@ -655,12 +655,12 @@
       { n: "He told her everything. That was the strange thing. He'd never told anybody anything about how he cooked, he'd stood at a stove for two years with his back to the room like the room had no business knowing. Now he told her when to put the meat in and why, and how much water by the second knuckle, and the apple, grated, a whole one, and the square of dark chocolate at the end that nobody would ever guess, and the spoon of instant coffee, and how long to leave it off the heat before anyone was allowed near it." },
       { s: 'shinjiro', f: 'neutral', t: "Write it down. The chocolate and the coffee. You'll forget the coffee." },
       { s: 'solar', f: 'neutral', t: "Why do I need it written down? You make it." },
-      { s: 'shinjiro', f: 'neutral', t: "...If I'm not around. Somebody should know how it goes. Nineteen people. Somebody's got to." },
+      { s: 'shinjiro', f: 'neutral', t: "...{.If I'm not around.}. Somebody should know how it goes. Nineteen people. Somebody's got to." },
       { n: "He said it to the pot. He said it the way he'd said *I'm not being sad, I'm counting*, in April, on the ward, and stirred, and didn't look up, and the curry went round and round in the big pot, dark and slow." },
       { choose: [
         { t: "You'll be around.", notes: 2, then: [
           { s: 'shinjiro', f: 'neutral', t: "Sure. Write it down anyway." },
-          { n: "She wrote it down. On the back of his list, under the onions and the pork and the tea he hadn't bought, in her neat print, *coffee*, underlined. He watched her underline it. He didn't say anything else." }
+          { n: "She wrote it down. On the back of his list, under the onions and the pork and the tea he hadn't bought, in her neat print, *coffee*, underlined. He watched her underline it. He didn't say anything else.", sfx: 'scratch' }
         ] },
         { t: "(Write it down. Then write *ask Shinjiro* under it.)", notes: 3, then: [
           { n: "She wrote it on the back of his list, the whole thing, in her neat print, and at the bottom, under *one spoon instant coffee*, she wrote *if in doubt, ask Shinjiro*, and turned it round so he could read it." },
@@ -681,7 +681,7 @@
       { s: 'shinjiro', f: 'neutral', t: "Nine. Was twelve Friday. Somebody likes 'em." },
       { n: "He didn't say who. He didn't say anything about the old man in the tea aisle, or the cup upside down by the plate. He stood with his hand flat on the lid of the tin a second longer than he needed to, and then took his hand off it and wiped it on his apron, and called up the stairs that it was ready, and the whole house came down at once like water." }, // Dec 13 2026 (Kat's answers) (head count loosened)
       { place: 'Iwatodai Dorm', time: 'Late Night', bg: 'solar-dormroom-night', soft: true },
-      { n: "At twelve, a dot. At one, after the red, with the rain still going on the window, which it had done all hour without touching the glass, hanging there in the air like beads on threads, the phone buzzed again on her chest." },
+      { n: "At twelve, a dot. At one, after the red, with the rain still going on the window, which it had done all hour without touching the glass, hanging there in the air like beads on threads, the phone buzzed again on her chest.", sfx: 'beep' },
       { ifFlag: 'eqx-shinji-iron-pan', then: [
         { phone: [
           { from: 'shinjiro', t: "seasoned it" },
@@ -747,7 +747,7 @@
         { n: "He'd tied it to the tomato's stake. She didn't ask why. She thought she knew, and didn't like knowing: so he'd see it, every night, while he watered, and remember that something in this town didn't need his permission to write on him." }
       ] },
       { ifEvent: 'eqx-last-grain', then: [
-        { n: "He sat back on his heels and wiped his face with the back of his wrist. Below them, through the open window of the kitchen, they could hear Ken at the sink, washing up on his own, the plate and the knife and the toast rack, which he did every night now without being asked, carefully, the way you do a thing so you won't have to think about another one." },
+        { n: "He sat back on his heels and wiped his face with the back of his wrist. Below them, through the open window of the kitchen, they could hear Ken at the sink, washing up on his own, the plate and the knife and the toast rack, which he did every night now without being asked, carefully, the way you do a thing so you won't have to think about another one.", sfx: 'plate' },
         { s: 'shinjiro', f: 'neutral', t: "Kid's eating burnt toast. Since the river street. I keep burning it. Can't get it black enough for him some mornings." },
         { s: 'shinjiro', f: 'sad', t: "...He found him. You know that. Nobody says it. He was out with the dog at half five and he found him at her table, and he came back up the street with his face like a sheet of paper and asked Aki not to bring Junpei. Eleven. Twelve. Whatever he is. Thinking about Junpei." }
       ] },
@@ -763,16 +763,16 @@
       { n: "It came from the river. The city's lights went out in a wave from the water inland, street by street, block by block, and where they'd been the red came up, slowly, through everything, the way dye comes up through cloth: the sky first, then the roofs, then the dark mass of the trees along the street, until the whole of Iwatodai lay under them the color of the inside of a closed eyelid in the sun. The cicadas stopped mid-note. The wind stopped. The heat didn't; that was the thing she'd never get used to. The red hour in summer was a held breath in a hot room." },
       { n: "Below them, on the street, the bicycle that had been going past was standing up by itself with nobody on it. And in the windows across the way, in the beds, there were coffins." },
       { n: "He didn't look at the city. He was looking at his right hand. He'd held it up in front of his face, in the red, and was opening and closing it, slowly. All five. All at once. The way a hand opens and closes when there's nothing wrong with it." },
-      { s: 'shinjiro', f: 'serious', t: "...Watch." },
+      { s: 'shinjiro', f: 'serious', t: "...{|}Watch." },
       { n: "He picked up the watering can, the full one, with his right hand, and held it out straight at arm's length, level, and it didn't shake. Not at all. Not the long fine tremor she'd watched in the ward with the cup, not the drop at thirty seconds. Nothing. It hung there in the red at the end of his arm as steady as the bicycle in the street." },
-      { s: 'shinjiro', f: 'serious', t: "Every night. In here. It works. Like it never happened." },
+      { s: 'shinjiro', f: 'serious', t: "Every night. In here. It works. Like it {_never happened_}." },
       { s: 'shinjiro', f: 'neutral', t: "...And then one o'clock comes and it goes back. Like somebody lending you something and taking it back at the door." },
       // CG: eqx-steady-hand — a rooftop garden in the red hour, everything lit blood red and black, a tomato plant staked with dish-towel strips, a tall young man sitting on a thin futon holding a full watering can perfectly level at arm's length with his right hand, staring at it, a girl beside him watching his face.
       { cg: 'eqx-steady-hand' },
       { choose: [
         { t: "That's a good thing. Isn't it?", notes: 1, then: [
-          { s: 'shinjiro', f: 'neutral', t: "That's what it wants me to think." },
-          { n: "He put the can down. Carefully. As if it might go off." },
+          { s: 'shinjiro', f: 'neutral', t: "That's what {%it wants me to think%}." },
+          { n: "He put the can down. Carefully. As if it might go off.", sfx: 'set-down' },
           { s: 'shinjiro', f: 'serious', t: "Nothing in here gives you anything for free. I know what free looks like. I took pills for two years that gave me everything I wanted for free. This feels like that. Like the first one. *Here. Look what you can do. You could stay like this.*" }
         ] },
         { t: "(Put your hand on his arm. Feel it not shake.)", notes: 3, then: [
@@ -858,7 +858,7 @@
       { s: 'shinjiro', f: 'neutral', t: "...Need somebody to count. Somebody who won't cheat at thirty." },
       { n: "He'd asked. She heard it go past. She didn't say so. She came and stood beside him at the stove." },
       { ifFlag: 'eqx-shinji-iron-pan', then: [
-        { n: "The pan was on the back burner. The cast one, from the ironmonger's in the rain, black now, properly black, seasoned to a shine like a beetle's back from two months of oil and oven and him standing over it at one in the morning. He'd filled it. Rice, cooked, packed in hard, and on top of the rice, so it wouldn't be cheating, the big stone mortar from the bottom cupboard. It must have weighed as much as a baby." },
+        { n: "The pan was on the back burner. The cast one, from the ironmonger's in the rain, black now, properly black, seasoned to a shine like a beetle's back from two months of oil and oven and him standing over it at one in the morning. He'd filled it. Rice, cooked, packed in hard, and on top of the rice, so it wouldn't be cheating, the big stone mortar from the bottom cupboard. It must have weighed as much as a baby.", sfx: 'pot' },
         { s: 'shinjiro', f: 'neutral', t: "It's yours. You bought it. So you count." }
       ], else: [
         { n: "The dorm's big pan was on the back burner, the steel one with the long handle that took two hands on a good day, and he'd filled it. Rice, cooked, packed in hard, and on top of the rice, so it wouldn't be cheating, the big stone mortar from the bottom cupboard. It must have weighed as much as a baby." }
@@ -890,7 +890,7 @@
       { n: "He picked up the sheet off the counter, the salt and the soy sauce and the eggs going over, and folded it, carefully, along the old soft creases, into sixteen, and put it back in his coat on the back of the chair. Not the right pocket. The left. The pocket that was his, without anything in it from anybody else." },
       { s: 'shinjiro', f: 'neutral', t: "Now sit down. I said I'd make you something real when I could hold a pan. So." },
 
-      { n: "He made ginger pork. In the pan, once he'd tipped the rice out of it into the big bowl for tomorrow's breakfast, the thin slices hissing as they went in, the ginger grated so fine it was nearly water, the sauce going dark and sticky at the edges. Rice. Miso, with tofu cut in cubes so small and so square she didn't know how he'd done it with that hand. Pickles he'd made himself, in a jar at the back of the fridge, cucumbers from the roof." },
+      { n: "He made ginger pork. In the pan, once he'd tipped the rice out of it into the big bowl for tomorrow's breakfast, the thin slices hissing as they went in, the ginger grated so fine it was nearly water, the sauce going dark and sticky at the edges. Rice. Miso, with tofu cut in cubes so small and so square she didn't know how he'd done it with that hand. Pickles he'd made himself, in a jar at the back of the fridge, cucumbers from the roof.", sfx: 'pot' },
       { ifFlag: 'eqx-shinji-roof-dawn', then: [
         { n: "And on a small saucer at the edge of her tray, on its own, cut in four, a tomato. Red. Properly red, all the way through, the skin split a little at the top from too much sun. He put it down without a word." },
         { s: 'shinjiro', f: 'neutral', t: "First one. Don't make a thing of it." }
@@ -912,7 +912,7 @@
       { n: "He sat down across from her at last, in his chair, the one by the door that he'd moved a place in, toward hers, in June, and put his elbows on the table and looked at her across it, and it took him a long time to say the next thing. She could see it take him. She didn't help." },
       { s: 'shinjiro', f: 'serious', t: "...You know what I figured out. Up on the roof. In the red, with the hand working." },
       { s: 'shinjiro', f: 'serious', t: "It doesn't want me to stay. Not like the old guy. It doesn't care if I eat at her table. It's not after that." },
-      { s: 'shinjiro', f: 'serious', t: "It wants me not to want anything. That's all. Let somebody else want it for me. Hold the pan in the red, where it doesn't cost. Write whatever on the sheet, doesn't matter, somebody'll fill it in. Never ask for a thing. Then nothing can get taken, 'cause you never had it." },
+      { s: 'shinjiro', f: 'serious', t: "It wants me {!not to want anything!}. That's all. Let somebody else want it for me. Hold the pan in the red, where it doesn't cost. Write whatever on the sheet, doesn't matter, somebody'll fill it in. Never ask for a thing. Then nothing can get taken, 'cause you never had it." },
       { s: 'shinjiro', f: 'sad', t: "...And that's me. That's just me. That's how I've lived since I was fifteen. It doesn't even have to ask me for anything. I already said yes to that years ago." },
       { n: "He said it to the table. He said it the way he'd said *like a glove*, in April, looking for the word and not liking any of them. And she understood, sitting across from him with the empty tray between them, that she knew now what it was asking him, the thing in the hour, the thing at the bend in the river: not *stay*. It had never needed to ask him to stay. It was asking him to keep wanting nothing, quietly, the way he always had, until there was nothing left of him to hold on with." },
       { flag: 'eqx-floor-shinjiro' },
@@ -926,7 +926,7 @@
         { s: 'shinjiro', f: 'neutral', t: "*Hold a cup* was a cop-out. I know. I'll write a real one. For winter. Myself. Some time." }
       ] },
       { ifChoice: { 'asks.shinjiro': 'choose' }, then: [
-        { n: "His hand went to his coat on the back of the chair. The right pocket. The winter sheet, the twenty minutes, still face in. He didn't take it out. He put his hand flat over the pocket, outside the cloth." },
+        { n: "His hand went to his coat on the back of the chair. The right pocket. The winter sheet, the twenty minutes, still face in. He didn't take it out. He put his hand flat over the pocket, outside the cloth.", sfx: 'cloth' },
         { s: 'shinjiro', f: 'neutral', t: "...That one's mine. I wrote it. Not reading it to you. Not yet. Not 'cause I don't want to." },
         { s: 'shinjiro', f: 'sad', t: "'Cause if I say it out loud and then I don't get there. That's all. That's the whole reason. Stupid." }
       ] },
@@ -951,7 +951,7 @@
         ] }
       ] },
 
-      { n: "It was late. The thin cicadas had stopped. Upstairs the television had gone off and Junpei's door had banged and the dorm had gone to the sounds of a dorm going to bed, a tap, a toilet, Yukari telling somebody to turn off the hall light. The red was an hour off. He got up and turned off the kitchen lamp, and they stood in the dark kitchen with the window open and the street light coming in orange across the floor." },
+      { n: "It was late. The thin cicadas had stopped. Upstairs the television had gone off and Junpei's door had banged and the dorm had gone to the sounds of a dorm going to bed, a tap, a toilet, Yukari telling somebody to turn off the hall light. The red was an hour off. He got up and turned off the kitchen lamp, and they stood in the dark kitchen with the window open and the street light coming in orange across the floor.", sfx: 'slam' },
       { ifEvent: 'eqx-lanterns', then: [
         { s: 'shinjiro', f: 'neutral', t: "...Sent Hata home. On the river. Wrote his name with this hand. Took me an hour." },
         { s: 'shinjiro', f: 'serious', t: "And she took him out of the water. Like picking up a fork somebody dropped. Blew him out." },
@@ -966,9 +966,9 @@
           { s: 'shinjiro', f: 'flustered', t: "...You sure. I'm not asking. I'm just. You sure." },
           { n: "She didn't answer. She crossed the room and kissed him against the door, and he made a sound into her mouth she'd never heard him make, low, half a laugh and half nothing like a laugh, and his hands came up, both of them, the steady one and the trying one, and took her face, and held on." },
           { n: "He kissed like he cooked. Slowly. Like he'd read the packet after and decided to do it properly anyway. His right hand shook against her jaw and then against her neck and then at the small of her back, under her shirt, flat, warm, every finger trying, and she felt him notice it shaking and decide not to care, and that was the thing that undid her, more than his mouth, more than the door at her back when he turned them round. That he let it shake." },
-          { n: "The red came at midnight. Neither of them got up to look at it." },
+          { n: "{!The red!} came at midnight. Neither of them got up to look at it." },
           { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Early Morning', bg: 'green-bedroom', soft: true },
-          { n: "She woke on the square futon with the light coming gray through the blind, and the sheet tangled round her knees, and his arm over her, heavy, the right one, lying across her waist with the hand open and still, asleep, the first time she'd ever seen it still that wasn't the red and wasn't her palm. Just asleep. Just a hand." },
+          { n: "She woke on the square futon with the light coming gray through the blind, and the sheet tangled round her knees, and his arm over her, heavy, the right one, lying across her waist with the hand open and still, asleep, the first time she'd ever seen it still that wasn't the red and wasn't her palm. Just asleep. Just a hand.", sfx: 'cloth' },
           { n: "He was awake. Of course he was. He was lying on his side watching her, his hair all over his face, with an expression she'd have given a great deal to have a word for, and when he saw her see it he didn't put it away." },
           { s: 'shinjiro', f: 'neutral', t: "...You eat yet?" },
           { s: 'solar', f: 'happy', t: "It's five in the morning." },
@@ -977,13 +977,13 @@
           { n: "She got up in his shirt and picked it up. It was a page from Junpei's book. It said, in Junpei's big round hand, *WHO GETS CAUGHT FIRST: SEASON TWO*, and under that a column of names with odds, crossed out, rewritten, crossed out again, and at the very bottom, newly added, underlined three times, in pen: *Shinjiro-senpai. NO BET. I'M NOT STUPID. (congrats tho)*" },
           { s: 'shinjiro', f: 'flustered', t: "...I'm gonna kill him.", cutin: 'flustered' }, // Dec 12 2026 (Kat): cut-in
           { s: 'solar', f: 'happy', t: "You're going to make him breakfast." },
-          { s: 'shinjiro', f: 'flustered', t: "I'm gonna make him breakfast and *then* I'm gonna kill him." },
+          { s: 'shinjiro', f: 'flustered', t: "I'm gonna make him breakfast and *then* {^I'm gonna kill him^}." },
           { n: "He didn't get up. He lay back on the futon with his arm over his eyes and the right hand, his, lying open on the sheet beside him, and after a while it moved, and found her ankle where she stood, and held on to it, loosely, the way you'd hold a rope at the top of a well just to know it was there." }
         ] },
         { t: "(Kiss him at the foot of the stairs and go up alone.)", notes: 2, then: [
           { n: "She kissed him at the foot of the stairs, in the orange street light from the kitchen door, his back against the banister and his good hand on the rail, and he kissed her back like a man who'd decided something, and then he let go first. That was the thing she took up the stairs with her. That he let go first, gently, on purpose, and stood at the bottom and watched her go up." },
           { s: 'shinjiro', f: 'neutral', t: "...Night. Text you at twelve." },
-          { n: "At twelve, a dot. At one, after the red, the phone buzzed on her chest." },
+          { n: "At twelve, a dot. At one, after the red, the phone buzzed on her chest.", sfx: 'beep' },
           { phone: [
             { from: 'shinjiro', t: "held it ten" },
             { from: 'shinjiro', t: "twelve. i counted the extra" }
@@ -1013,7 +1013,7 @@
       { s: 'shinjiro', f: 'neutral', t: "...Homework. Don't." },
       { s: 'shinjiro', f: 'neutral', t: "Last appointment Friday. She signed me off. Monthly now. Said the hand's done all the getting better it's going to do on its own and the rest is up to me. Gave me this. Said catch it ten times running with the right before winter and she'd buy me lunch." },
       { s: 'shinjiro', f: 'neutral', t: "Haven't caught it once." },
-      { n: "He threw it again. It bounced. His right hand came up and opened and the ball hit the heel of it and went sideways into the cupboard under the sink with a hollow knock, and he looked at the cupboard as if it had said something about his mother." },
+      { n: "He threw it again. It bounced. His right hand came up and opened and the ball hit the heel of it and went sideways into the cupboard under the sink with a hollow knock, and he looked at the cupboard as if it had said something about his mother.", sfx: 'thud' },
       { choose: [
         { t: "(Sit down across from him. Watch.)", notes: 2, then: [
           { n: "She took her water to the table and sat across from him and watched, and he threw it four more times and dropped it four more times, and every time it went under the table she moved her feet out of the way for him without being asked, and on the fifth time he caught her doing it and the corner of his mouth went." }
@@ -1031,7 +1031,7 @@
         ] }
       ] },
       { n: "It was too small, the kitchen. The ball kept going under things." },
-      { n: "After the third time it went behind the fridge and he had to lie on the floor with a broom handle to get it out, he stood up and put his coat on without a word and jerked his head at the ceiling, and she followed him up." },
+      { n: "After the third time it went behind the fridge and he had to lie on the floor with a broom handle to get it out, he stood up and put his coat on without a word and jerked his head at the ceiling, and she followed him up.", sfx: 'cloth' },
 
       { place: 'Iwatodai Dorm · Rooftop', time: 'Evening', bg: 'iwatodaidorm-roof-evening', soft: true },
       { n: "The roof garden was finishing. She hadn't been up since the summer, and it had gone on without her the way gardens did: the shiso gone to seed in tall purple spikes, the onions fallen over in their row like soldiers who'd been told they could lie down now." },
@@ -1073,15 +1073,15 @@
         { n: "He said it easily. It was the easy that was wrong, and she couldn't have told anyone why: a man doing his homework for a teacher, cheerfully, because it was set." }
       ] },
       { n: "She sat down beside him on the planter. The concrete was still warm from the day. The tomato leaves smelled green and bitter on her hands where she'd brushed them. He was quiet for a long time. The wind went over the roof, and the fence sang a little in it, one high wire note." },
-      { s: 'shinjiro', f: 'serious', t: "...I came up here last night. In the red." },
+      { s: 'shinjiro', f: 'serious', t: "...I came up here last night. {!In the red.!}" },
       { s: 'shinjiro', f: 'serious', t: "Don't. I know. Hanni's rule. I know. I couldn't sleep, and I had the ball, and I thought. I just thought I'd see." },
       { s: 'shinjiro', f: 'serious', t: "Thirty out of thirty." },
       { n: "She'd known it was coming from the way he'd sat down. She still felt it go into her stomach like cold water." },
       { s: 'shinjiro', f: 'neutral', t: "Every one. Didn't even have to look. It's not my hand up here in the red, it's a hand. Somebody's good hand. Comes on at twelve like the street lights and goes off at one." },
       { s: 'shinjiro', f: 'neutral', t: "I stood there by that tank and caught it thirty times like a pro and I felt like a kid at a fair who won the big bear." },
       { s: 'shinjiro', f: 'serious', t: "...And then somebody said, from over by the stairs, you could keep it." },
-      { s: 'shinjiro', f: 'serious', t: "Not loud. Nice. Like somebody's mother in the next room. *You could keep it, child. Just stay up here in it a while. Nobody'll mind.*" },
-      { n: "He'd turned the ball over in his left hand while he said it. He put it down on the planter beside him now, very carefully, as if it might go off." },
+      { s: 'shinjiro', f: 'serious', t: "Not loud. Nice. Like somebody's mother in the next room. {%*You could keep it, child. Just stay up here in it a while. Nobody'll mind.*%}" },
+      { n: "He'd turned the ball over in his left hand while he said it. He put it down on the planter beside him now, very carefully, as if it might go off.", sfx: 'set-down' },
       { ifEvent: 'eqx-equinox', then: [
         { s: 'shinjiro', f: 'sad', t: "And I wanted it. That's what I came up to tell you. I stood on that bridge. Three of 'em." },
         { s: 'shinjiro', f: 'sad', t: "I had the kid's head in my coat so he wouldn't look, and I had one hand to do it with, and the other one was hanging off me like a bag of sand. If I'd had a hand. If I'd had two." },
@@ -1106,7 +1106,7 @@
           { s: 'solar', f: 'neutral', t: "No." },
           { s: 'shinjiro', f: 'sad', t: "Hate that. You know I hate that." },
           { n: "He was quiet. The fence sang its one note. Then he picked the ball up again, with the right hand, slowly, and closed his own bad fingers on it, and held it up between them in the dusk, as if showing it to somebody who'd asked." },
-          { s: 'shinjiro', f: 'neutral', t: "...This one. I decide this one. It's crap and it drops things and it's mine." }
+          { s: 'shinjiro', f: 'neutral', t: "...This one. I decide this one. It's crap and it drops things and {_it's mine_}." }
         ] },
         { t: "(Don't say anything. Take his right hand. The slow one. Hold it.)", notes: 3, flag: 'eqx-shinji-slow-hand', then: [
           { n: "She took his right hand where it hung between his knees and held it. It was cold from the evening and shaking, and it lay in hers the way it had on the hospital roof in April, fingers half curled, trying; and then, slowly, the slow ones last, it closed." },
@@ -1117,7 +1117,7 @@
         ] }
       ] },
       { cg: null },
-      { n: "Koromaru came back out of the tomatoes with the ball in his mouth and leaves in his ears and a split tomato squashed red down one side of his white coat, delighted with himself, and dropped the ball at Shinjiro's feet this time, not hers, and sat, and waited." },
+      { n: "Koromaru came back out of the tomatoes with the ball in his mouth and leaves in his ears and a split tomato squashed red down one side of his white coat, delighted with himself, and dropped the ball at Shinjiro's feet this time, not hers, and sat, and waited.", sfx: 'soft' },
       { s: 'shinjiro', f: 'neutral', t: "...Yeah, yeah. You're a good dog. Nobody else up here can catch worth a damn." },
       { n: "He threw it for him, left-handed, out over the garden. Then he got up and went to the tomatoes and began picking the last of them, the small split dark ones, with his right hand, slowly, dropping one in four, and put them in the front of his coat, held up like an apron." },
       { s: 'shinjiro', f: 'neutral', t: "Going over. The plants. Last week of 'em. Gonna save seed off the best one." },
@@ -1129,7 +1129,7 @@
       { n: "In the kitchen he cut it open on the board and scraped the seeds out with the back of a teaspoon, into a glass of water." },
       { s: 'shinjiro', f: 'neutral', t: "My grandmother did it like this. Only thing anybody in my family ever taught me that I kept." },
       { s: 'shinjiro', f: 'neutral', t: "They sit in the water three days. Go off. Stink. The good ones sink. Then you dry 'em." },
-      { n: "He set the glass on the windowsill over the sink, behind the dish soap, where nobody would knock it, and tore a strip off the edge of a newspaper and wrote on it with the pencil from the shopping list and propped it against the glass." },
+      { n: "He set the glass on the windowsill over the sink, behind the dish soap, where nobody would knock it, and tore a strip off the edge of a newspaper and wrote on it with the pencil from the shopping list and propped it against the glass.", sfx: 'page' },
       { n: "*DON'T TOUCH. SEED.*" },
       { n: "And under it, smaller, after a second, as if it had got out of him before he could stop it." },
       { n: "*next year*" },
@@ -1146,7 +1146,7 @@
           { n: "She washed the knife and the board, and he dried them, standing close enough that his elbow touched hers every time he reached for the next thing, and neither of them moved away, and the tap ran, and the seed glass sat on the sill with its strip of newspaper, and that was all, and it was a great deal." }
         ] }
       ] },
-      { n: "At midnight her phone buzzed on her chest. A dot. The red came up through the window, and she lay in it and listened to the dorm, and didn't hear the stairwell door to the roof, and didn't hear it, and didn't hear it, all hour." },
+      { n: "At midnight her phone buzzed on her chest. A dot. The red came up through the window, and she lay in it and listened to the dorm, and didn't hear the stairwell door to the roof, and didn't hear it, and didn't hear it, all hour.", sfx: 'beep' },
       { n: "At one, the lights came back, and the phone buzzed again." },
       { phone: [
         { from: 'shinjiro', t: "stayed in bed" },
@@ -1180,7 +1180,7 @@
           { n: "He took it out with the tongs, at arm's length, and knotted it in two bags, and took it out to the bins himself and was gone a long time." }
         ] }
       ] },
-      { n: "When he came back he washed the pot. Twice." },
+      { n: "When he came back he washed the pot. Twice.", sfx: 'pot' },
       { n: "Then he filled the sink with hot water and soaked it and went at it a third time with the steel wool, hard, like something that had had something dead in it, and dried it, and put it away at the back of the cupboard, not at the front where it lived." },
       { n: "He didn't fill it again. She noticed, and let it go." },
       { s: 'shinjiro', f: 'neutral', t: "...Not sending it down there anymore. Not to her step. If the dads want stew they can come up the hill and get it. I'll tell 'em. I'll tell 'em myself." },
@@ -1205,14 +1205,14 @@
       { n: "On the fourth one it got away from him." },
       { n: "Wet, peeled, slick as soap, it shot out of his left hand and off the edge of the table, and his right hand, which had been holding the peeler a second before, wasn't holding the peeler anymore; it had let go of it, she never saw it let go, and gone down, fast, and caught the persimmon a foot above the floor." },
       { n: "Caught it. Closed on it. All four fingers and the thumb, round the cold wet fruit, and held." },
-      { n: "He didn't move. Neither did she. The peeler, which had dropped, finished rolling across the table and fell off the other side with a small clatter." },
+      { n: "He didn't move. Neither did she. The peeler, which had dropped, finished rolling across the table and fell off the other side with a small clatter.", sfx: 'fall' },
       { s: 'shinjiro', f: 'surprised', t: "..." },
       { s: 'shinjiro', f: 'surprised', t: "...That's the first thing it ever caught. In the light. The first thing it ever caught that it wasn't trying to." },
       { ifFlag: 'eqx-shinji-lent-no', then: [
         { s: 'shinjiro', f: 'neutral', t: "Haven't been up on the roof in the red. Not since that night. Didn't need to. Look. Didn't need it." }
       ] },
       { ifFlag: 'eqx-shinji-lent-his', then: [
-        { s: 'shinjiro', f: 'neutral', t: "Haven't been up on the roof in the red. Not since that night. Decided. Didn't tell you. Didn't have to tell you. It was mine." }
+        { s: 'shinjiro', f: 'neutral', t: "Haven't been up on the roof {!in the red!}. Not since that night. Decided. Didn't tell you. Didn't have to tell you. It was mine." }
       ] },
       { ifFlag: 'eqx-shinji-slow-hand', then: [
         { s: 'shinjiro', f: 'neutral', t: "Thought about you. That night on the roof. Caught your hand. Figured if it could do that it could do a ball. Didn't figure it'd do a persimmon." }
@@ -1253,7 +1253,7 @@
         { s: 'shinjiro', f: 'neutral', t: "...Still doing what it says. Easiest thing I ever did. Somebody else wanted it." },
         { choose: [
           { t: "Write your own. Please. Under it. Anything.", notes: 3, then: [
-            { n: "He looked at the space under her line. He picked up the pencil from the shopping list." },
+            { n: "He looked at the space under her line. He picked up the pencil from the shopping list.", sfx: 'scratch' },
             { n: "He held it over the paper in his fist, the way he'd held it in April, and his arm shook, and nothing came out of the end of it, not a letter, not a mark; he held it there so long the tip touched down and left one small gray dot, and he looked at the dot, and put the pencil down." },
             { s: 'shinjiro', f: 'sad', t: "...Can't think of anything. Isn't that funny. Had a whole thing. Now I go to look and there's nothing in there. Like a cupboard somebody cleaned out." },
             { s: 'shinjiro', f: 'neutral', t: "Yours is fine. Yours is good. Later. I'll do one later." }
@@ -1268,7 +1268,7 @@
         { s: 'shinjiro', f: 'sad', t: "...Slept through the last one. All of it. December, January, the snow, New Year. Lay in that bed by the window with my eyes shut while it snowed on the bay, and you came every day and sat in the chair and told me about it, and I didn't hear a word." },
         { s: 'shinjiro', f: 'neutral', t: "Want to see it. That's all. Want to be up for it. Want to be standing in a kitchen when it starts, with something in the oven, and look out the window, and go, huh, there it is." },
         { n: "He folded the sheet and put it in the left pocket. Then he looked at her, straight at her, for the first time since he'd taken it out, and she watched it take him, the whole length of him, a man who had never once in his life asked anybody for anything he could have done without." },
-        { s: 'shinjiro', f: 'serious', t: "...First snow. When it comes. Wake me up for it. Bang on the door. I don't care what time it is." },
+        { s: 'shinjiro', f: 'serious', t: "...First snow. When it comes. {_Wake me up for it._} Bang on the door. I don't care what time it is." },
         { s: 'shinjiro', f: 'serious', t: "That's me asking. For me. Not for anybody else. Don't make it a thing." },
         { choose: [
           { t: "I'll wake you up. Whatever time it is.", notes: 3, flag: 'eqx-shinji-first-snow', then: [
@@ -1286,7 +1286,7 @@
         ] }
       ] },
 
-      { n: "It was late. The persimmons turned in the window. Upstairs a door banged, and Junpei called down the stairs to ask if anyone had seen his charger, and nobody answered, and he went away again. The red was two hours off and getting nearer every night." },
+      { n: "It was late. The persimmons turned in the window. Upstairs a door banged, and Junpei called down the stairs to ask if anyone had seen his charger, and nobody answered, and he went away again. The red was two hours off and getting nearer every night.", sfx: 'slam' },
       { n: "Shinjiro sat down in his chair by the door. The chair he'd moved a place in, in June, toward hers." },
       { n: "He put his elbows on the table and looked at her across it, and his right hand lay on the wood between them, open, still, the hand that had caught one ball in thirty and one persimmon in twelve." },
       { s: 'shinjiro', f: 'neutral', t: "...Everybody in this house wants something off you. You notice? You walk in a room and they all turn round. Your three dads. Aki. The girls. The lady down the hill, God knows." },
@@ -1303,7 +1303,7 @@
           { s: 'shinjiro', f: 'flustered', t: "...Don't say that kind of thing to a guy who can't feel half his hand. He's gonna drop something." },
           { n: "Then he kissed her. Not slowly, this time. Not like he'd read the packet. Like something he'd held at the back of a cupboard for a long time, behind the good pot, and had finally decided to take down and use, and to hell with saving it." },
           { n: "His good hand in her hair and the other at her waist, shaking, holding on, pulling her in against him until the edge of the counter was at her back and the whole cold kitchen had gone warm." },
-          { n: "She heard the persimmon strings creak on their hooks. She heard her own breath, and his, and a sound he made against her throat that she was going to keep for the rest of her life, whichever life that was." },
+          { n: "She heard the persimmon strings creak on their hooks. She heard her own breath, and his, and a sound he made against her throat that she was going to keep for the rest of her life, whichever life that was.", sfx: 'creak' },
           { ifFlag: 'eqx-shinji-stayed-night', then: [
             { s: 'shinjiro', f: 'flustered', t: "...Upstairs. Before Junpei finds his charger." },
             { n: "They went up the back stairs in the dark with her hand in his, his right one, his own, the grip that dropped twenty-nine in thirty and didn't drop her once, and the last thing she saw before his door shut behind them was the strip of light under it from the hall, and his coat, falling off the hook." }
@@ -1318,7 +1318,7 @@
           { n: "He was awake. He'd been watching the window. The sky in it was going from black to the dark blue that comes before anything else, and he was looking at it with an expression she hadn't seen on him before, careful, patient, like a man watching a pot he'd been told not to lift the lid off." },
           { s: 'shinjiro', f: 'neutral', t: "...Not yet. Too warm. Checked." },
           { s: 'solar', f: 'neutral', t: "Checked what?" },
-          { s: 'shinjiro', f: 'neutral', t: "Snow." },
+          { s: 'shinjiro', f: 'neutral', t: "{.Snow.}." },
           { s: 'shinjiro', f: 'happy', t: "...It's nowhere near. I know. I just looked. Gonna look every morning now. You did that. Don't make it a thing." } // Dec 13 2026 (Kat's answers) (rank 8 plays 10/2 to 10/22: it has to be reached before 10/23)
         ] },
         { t: "You're family. You were family before any of this. You're stuck with it.", route: 'friend', notes: 3, then: [
@@ -1331,7 +1331,7 @@
           { s: 'shinjiro', f: 'neutral', t: "Yeah. So you're cutting. Family cuts." },
           { s: 'solar', f: 'smirk', t: "You've seen me with an onion." },
           { s: 'shinjiro', f: 'neutral', t: "Yeah. That's why you start now. Carrots first. Carrots forgive you." },
-          { n: "He reached across the table and put his right hand over hers, briefly, like a man tapping a counter to say *done*, and took it back. It was shaking. It didn't stop for her. Nobody had asked it to." },
+          { n: "He reached across the table and put his right hand over hers, briefly, like a man tapping a counter to say *done*, and took it back. It was shaking. It didn't stop for her. Nobody had asked it to.", sfx: 'tap' },
           { n: "He told her how thin the dough had to go, twice, and showed her on the edge of the table with his thumb, and she didn't remind him he'd said it already. It was more than he'd ever said to her about a day that far off." }
         ] }
       ] },
@@ -1366,7 +1366,7 @@
       { n: "She hadn't set an alarm. She hadn't needed to." },
       { n: "She'd been waking at four for two weeks, every morning, and going to her window, and looking at the sky over the bay for anything in the dark that moved differently from rain; and every morning there'd been nothing, and she'd got back into bed with her feet cold and lain there till seven." }, // Dec 13 2026 (Kat's answers) (rank 9 can play after 12/19)
       { n: "This morning she went to the window and something went past it. Slowly. One. Then another. Big, soft, lit from below by the streetlamp, coming down out of the dark the way paper comes down out of a high window, turning." },
-      { n: "She didn't put shoes on. She went down the hall in her socks and didn't knock. She'd been told not to. *Bang on the door,* he'd said. She banged on the door." },
+      { n: "She didn't put shoes on. She went down the hall in her socks and didn't knock. She'd been told not to. *Bang on the door,* he'd said. She banged on the door.", sfx: 'steps-carpet' },
       { n: "He opened it before her hand had come down the second time. He was dressed. Coat and all. The long one, mended now down the front where it had come apart in three ribbons on the steps in October." },
       { n: "Miseon had taken it off the back of his chair in November without a word to anyone and given it back three days later with the seams so small you'd have had to look for them, and he'd stood in the kitchen holding it and not said thank you, and worn it every day since." },
       { s: 'shinjiro', f: 'neutral', t: "...Been up since three. Didn't want to miss it. Figured if I was up you couldn't wake me, and then it wouldn't count. So I sat on the bed. In the dark. Like an idiot. Waiting for you to bang." },
@@ -1431,7 +1431,7 @@
       { s: 'solar', f: 'smirk', t: "Who wins?" },
       { s: 'shinjiro', f: 'neutral', t: "She does. Every time. Don't ask me how you win at that." },
       { s: 'shinjiro', f: 'neutral', t: "...Your dad came down last week. The American one. Sat where you're sitting. Ate a bowl. Didn't say anything. Then he put his hand on the table. Like that. Next to mine. Not on it. Next to it. Sat there with his hand next to mine for ten minutes. Then went to bed." },
-      { s: 'shinjiro', f: 'flustered', t: "Weirdest thing that ever happened to me. And I've been dead. Basically." },
+      { s: 'shinjiro', f: 'flustered', t: "Weirdest thing that ever happened to me. And I've been dead. {|}Basically." },
       { choose: [
         { t: "He doesn't know how to say thank you. Neither do you.", notes: 3, then: [
           { s: 'shinjiro', f: 'neutral', t: "...Nope. Neither of us. Good. Then we're square. He sits there, I sit here. Nobody has to say anything." },
@@ -1448,10 +1448,10 @@
         { s: 'shinjiro', f: 'neutral', t: "...I'm gonna say a thing and you're gonna not make it a thing." },
         { s: 'shinjiro', f: 'serious', t: "I thought about the steps. In October. A lot. I think about 'em every night. I got my hand on your dad's collar and I pulled and I thought, that's it, that's the trade, I go down instead, fine. That's what I was built for. I didn't think about anything else." },
         { s: 'shinjiro', f: 'sad', t: "And then it caught me across the front and I sat down on the steps and I was still there. And I didn't know what to do. Nobody ever told me what you do after you didn't die." },
-        { s: 'shinjiro', f: 'neutral', t: "...This, I guess. Persimmons. Snow. Banging on doors. You." },
+        { s: 'shinjiro', f: 'neutral', t: "...This, I guess. Persimmons. Snow. Banging on doors. {.You.}." },
         { n: "She went to him. She put her hands flat on his chest, inside the open shirt, on the three pale lines, very lightly, the way he'd put his hand on the cold glass that morning, to feel it breathing." },
         { n: "He went still under them. Then he breathed out, long and rough through his nose, and put his own hand over both of hers and held them there." },
-        { n: "He kissed her by the window with the snow behind him, slow, the way you'd eat something you'd waited eleven weeks for; and then not slow; and the stew pot ticked in the sink as it cooled, and somewhere upstairs somebody was laughing at something on the television, and Shinjiro said against her mouth *upstairs*, and then, *now*, and then, *I'm not asking, I'm telling you where I'm going*, which he'd stolen from Mitsuru, and she laughed, and he took her hand, his right, his own, and went." },
+        { n: "He kissed her by the window with the snow behind him, slow, the way you'd eat something you'd waited eleven weeks for; and then not slow; and the stew pot ticked in the sink as it cooled, and somewhere upstairs somebody was laughing at something on the television, and Shinjiro said against her mouth *upstairs*, and then, *now*, and then, *I'm not asking, I'm telling you where I'm going*, which he'd stolen from Mitsuru, and she laughed, and he took her hand, his right, his own, and went.", sfx: 'tick' },
         { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'green-bedroom', soft: true },
         { n: "She woke at three because the window was open a crack, the way he kept it, and the snow-cold had come in over them and found every place the blanket didn't. He was awake. Of course he was." },
         { n: "He was lying on his back with her head on the three lines on his chest, rising and falling, and his right hand in her hair, and he was looking at the window, where it had started again, softly, in the dark." },
@@ -1463,7 +1463,7 @@
         { n: "He pulled the blanket up over her shoulder instead, with the bad hand, and got it there on the second try." }
       ], else: [
         { ifFlag: 'dead.junpei', then: [
-          { n: "Later, the whole house came through the kitchen one by one, the way it did on nights he'd made stew, bowl in hand, Ken and the girls and the fathers, and he served every one of them himself and didn't let anybody else touch the ladle." }
+          { n: "Later, the whole house came through the kitchen one by one, the way it did on nights he'd made stew, bowl in hand, Ken and the girls and the fathers, and he served every one of them himself and didn't let anybody else touch the ladle.", sfx: 'pot' }
         ], else: [
           { n: "Later, the whole house came through the kitchen one by one, the way it did on nights he'd made stew, bowl in hand, Junpei and Ken and the girls and the fathers, and he served every one of them himself and didn't let anybody else touch the ladle." }
         ] },
@@ -1489,7 +1489,7 @@
       { bg: 'iwatodaidorm-kitchen-night' },
       { n: "In January he cleared the windowsill. The one over the sink, where the persimmons had hung, where the jar with the seed in it had sat since the autumn, dried now, with its strip of newspaper taped to the side, *DON'T TOUCH. SEED.* and under it, smaller, *next year*." },
       { n: "Nobody had touched it. Ken had dusted round it. Koromaru had once sniffed it and been told, quietly, that he'd be eating kibble till he was dead." },
-      { n: "Now the jar was on the table. Beside it, an egg carton. Twelve cells. A bag of compost from the hardware shop on the Strip. A spoon. And a sheet of paper, face down." },
+      { n: "Now the jar was on the table. Beside it, an egg carton. Twelve cells. A bag of compost from the hardware shop on the Strip. A spoon. And a sheet of paper, face down.", sfx: 'bag' },
       { ifFlag: 'xmas-shinjiro', then: [
         { n: "He'd made the curry on Christmas Eve. For her. It had tasted of nothing but food. She'd said so." },
         { n: "He'd turned round to the sink and stood with his hands on the edge of it for a while, and she'd put her forehead between his shoulder blades. She thought about that every time she came into the kitchen now; she thought he did too." }
@@ -1512,12 +1512,12 @@
       { s: 'solar', f: 'smirk', t: "And if I guess?" },
       { s: 'shinjiro', f: 'neutral', t: "You'll guess. Keep it to yourself." },
       { n: "He picked up the pencil. In his right hand. Not in his fist. In his fingers, as a pencil is meant to be held, the thumb and the first two, and it shook, a little, and he waited for it to stop, and it mostly did." },
-      { n: "He wrote. She didn't look. She looked at his face instead, while he did it, and that was worse, and better: the concentration, the jaw set, the tongue just at the corner of his mouth like Ken's, the hair in his eyes he didn't push back, a man doing a hard thing slowly and on purpose and not for anybody else." },
+      { n: "He wrote. She didn't look. She looked at his face instead, while he did it, and that was worse, and better: the concentration, the jaw set, the tongue just at the corner of his mouth like Ken's, the hair in his eyes he didn't push back, a man doing a hard thing slowly and on purpose and not for anybody else.", sfx: 'scratch' },
       { n: "It took a minute and a half. She counted, without meaning to." },
       { n: "He put the pencil down and folded the sheet in half, and in half again, and put it in his left pocket, the one that was his, and patted it, as if for keys." },
       { flag: 'eqx-shinji-sheet-his' },
       { s: 'shinjiro', f: 'neutral', t: "...There. Done. A minute and a half. Getting faster." },
-      { s: 'shinjiro', f: 'neutral', t: "It's not for anybody. It's not *be here for her*. It's not *don't let 'em down*. It's not even *be awake*. It's mine. A thing I want. By summer. For me." },
+      { s: 'shinjiro', f: 'neutral', t: "It's not for anybody. It's not *be here for her*. It's not *don't let 'em down*. It's not even *be awake*. It's mine. {_A thing I want._} By summer. For me." },
       { s: 'shinjiro', f: 'flustered', t: "...Took me twenty years to want a thing for me. And a minute and a half to write it down. Don't make it a thing." },
       { choose: [
         { t: "I'm not making it a thing. I'm just proud of you.", notes: 3, then: [
@@ -1548,7 +1548,7 @@
         ] }
       ] },
       { n: "He put the carton on the sill over the sink, where the persimmons had hung, and turned it a quarter turn toward the window, and stood back and looked at it with his arms folded, the way he looked at a pan he'd just seasoned." },
-      { n: "Then he wrote a new strip of tape and stuck it on the front of the carton, and she read it upside down." },
+      { n: "Then he wrote a new strip of tape and stuck it on the front of the carton, and she read it upside down.", sfx: 'scratch' },
       { n: "*DON'T TOUCH. SUMMER.*" },
       { s: 'solar', f: 'smirk', t: "How long before I'm allowed to look?" },
       { s: 'shinjiro', f: 'neutral', t: "Look all you want. Looking's free. Seven days, the lady at the hardware shop said. If it's warm. She said a lot of things. Sold me the big bag." },
@@ -1566,7 +1566,7 @@
       { s: 'shinjiro', f: 'sad', t: "...That's what's on the sheet. Sort of. Don't ask." },
       { ifRoute: 'romance', then: [
         { s: 'shinjiro', f: 'serious', t: "I'm gonna ask you one thing. Then I'm never asking it again. Not 'cause I'm scared to. 'Cause I want you to know I only needed to ask it once." },
-        { s: 'shinjiro', f: 'serious', t: "Not *stay*. I'm never asking that. You know I'm never asking that. Aki asks that with his whole body every day and I'm not gonna be another guy doing it." },
+        { s: 'shinjiro', f: 'serious', t: "Not *stay*. I'm never asking that. You know {_I'm never asking that_}. Aki asks that with his whole body every day and I'm not gonna be another guy doing it." },
         { s: 'shinjiro', f: 'neutral', t: "Just: wherever you are. In August. Whatever world. Sit in a chair. One evening. Do nothing. And think, there's a guy on a roof somewhere doing the same thing, 'cause he wanted to." },
         { s: 'shinjiro', f: 'neutral', t: "That's it. That's the ask. Two chairs. Don't have to be the same roof." },
         { choose: [
@@ -1577,7 +1577,7 @@
             { s: 'shinjiro', f: 'flustered', t: "...Roof did that. Wasn't me." }
           ] },
           { t: "(Kiss him. In the snow. Let that be the answer.)", notes: 3, then: [
-            { n: "She kissed him. In the middle of the white roof, between the buried planters, with the snow up to her ankles and his coat open and the cold coming off the bay." },
+            { n: "She kissed him. In the middle of the white roof, between the buried planters, with the snow up to her ankles and his coat open and the cold coming off the bay.", sfx: 'steps-snow' },
             { n: "He made a sound against her mouth that was half a laugh, and put both arms round her, the bad one and the good one, and they both held, and he didn't let go for a long time; and then he did, on his own, first, which he'd never once done." },
             { s: 'shinjiro', f: 'neutral', t: "...That's a yes. I'm counting that as a yes. Two chairs." }
           ] }
@@ -1600,7 +1600,7 @@
       ] },
       { n: "When they went down the kitchen was dark and warm and the stove ticked and the egg carton sat on the sill turned a quarter toward the window, toward the dark, toward where the light would be in the morning." },
       { n: "He stopped in the doorway and looked at it, and then went across in the dark without turning the light on, and turned it another quarter, and stood there with his hand on it." },
-      { n: "At one, upstairs, her phone buzzed." },
+      { n: "At one, upstairs, her phone buzzed.", sfx: 'beep' },
       { phone: [
         { from: 'shinjiro', t: "you eat" },
         { from: 'shinjiro', t: "dont answer. i know you did. i made it" },
@@ -1634,7 +1634,7 @@
       { s: 'shinjiro', f: 'neutral', t: "Old man gave me this. I was sixteen. Never gave it back. He never asked for it." },
       { place: 'Port Island · Boxing Gym', time: 'Evening', bg: 'eqx-station-boxing-gym', soft: true },
       { n: "It went in stiff and turned twice. Inside it was colder than the street, the specific cold of a room where nobody had breathed in days, and it smelled the way it must have smelled for forty years, of leather and old sweat and liniment and the radiator dust that burns when somebody finally turns it on." },
-      { n: "He found the switch without looking. The one long tube buzzed and stuttered and came on, and the bags hung still on their chains in a row, and the ring sagged in the middle like a bed, and on the bench by the ropes the cushion had a dent in it, deep, long, a shape somebody tall had worn into it lying on his side." },
+      { n: "He found the switch without looking. The one long tube buzzed and stuttered and came on, and the bags hung still on their chains in a row, and the ring sagged in the middle like a bed, and on the bench by the ropes the cushion had a dent in it, deep, long, a shape somebody tall had worn into it lying on his side.", sfx: 'switch' },
       { s: 'shinjiro', f: 'neutral', t: "...That's mine. The dent." },
       { s: 'shinjiro', f: 'neutral', t: "Two winters. After I left the dorm. Before. I'd let myself in at two, three in the morning, and lie down on that, and he'd come in at seven and I'd still be on it with my coat over my head, and he'd put the kettle on in the back, and put a cup down by my head, on the floor, and go and do his skipping." },
       { s: 'shinjiro', f: 'neutral', t: "Two winters. Never asked me once what I was doing there. Not once. Not where I slept the nights I didn't. Not why my hands looked like that. Just put the cup down." },
@@ -1656,7 +1656,7 @@
       ] },
       { n: "What he'd come for was in the back. A narrow room behind a curtain with a hot plate on a shelf and a sink and a kettle and two cups upside down on a tea towel, and a small fridge, the old kind, humming, with a calendar from a rice shop stuck to the front of it still on January." },
       { s: 'shinjiro', f: 'serious', t: "Nobody should open a dead guy's fridge. Not the nephew. Not the landlord. Somebody opens it in March, it's been six weeks, he's standing there with his hand on the door. Nobody should have to." },
-      { n: "So he opened it, for them, whoever they'd be, kneeling on the cold lino with his weight on the left, and took everything out one thing at a time with his right hand and looked at each properly before it went in the bag." },
+      { n: "So he opened it, for them, whoever they'd be, kneeling on the cold lino with his weight on the left, and took everything out one thing at a time with his right hand and looked at each properly before it went in the bag.", sfx: 'bag' },
       { n: "Half a carton of milk, gone. Two eggs. A tube of mustard rolled up from the bottom with great care, by somebody who didn't waste. And at the back, a jar, with a hand-lettered label." },
       { n: "*Plums. 2009. K.*" },
       { s: 'shinjiro', f: 'neutral', t: "...He made these. Every June. Brought 'em in in a jar and made me eat one with my rice and watched me do it. Told me they were too salty. They were too salty. I told him. He looked so happy." },
@@ -1698,14 +1698,14 @@
       { s: 'shinjiro', f: 'serious', t: "Every morning. Week now. I turn 'em to the window at night, a quarter turn, like you do. Come down at six, they're like that. All of 'em. Toward the door." },
       { s: 'shinjiro', f: 'serious', t: "Plants go to the light. That's all they know. That's all they've got in 'em, go to the light. So I want to know what's out there in the hall at night that's brighter than a window." },
       { n: "The hall door faced the front of the house. Past it, the hall, and the front door, and the step, and the road down the hill. And at the bottom of the road the river, and along the river, behind a bare tree, a house with every window dark." },
-      { n: "Neither of them said it. He put the kettle on, and they sat down, and waited." },
+      { n: "Neither of them said it. He put the kettle on, and they sat down, and waited.", sfx: 'pot' },
       { dark: true },
       { music: 'darkhour' },
       { n: "At twelve the fridge stopped mid-hum. That was always how it began in the kitchen; you didn't see it, you heard the quiet arrive. Then the light over the stove went, and the clock, and the red came up." },
       { n: "It came the way it always came, from the river, up through the house like dye through cloth. But in the kitchen it didn't come in through the window. It came in under the hall door." },
       { n: "A line of it on the floorboards first, thin and bright, the color of the inside of a mouth, the way light lies under a door when somebody's left a lamp on in the next room." },
       { n: "Then brighter. Then brighter than that, brighter than anything else in the dark kitchen, as if the lamp in the hall were being carried closer." },
-      { n: "On the sill, in the egg carton, the seedlings moved." },
+      { n: "On the sill, in the egg carton, {%the seedlings moved%}." },
       { n: "Slowly. You could watch it, if you'd waited up to watch, which nobody should." },
       { n: "The way a sunflower goes round in a field over a whole day, only done in a minute, ten pale stalks bending in their cells on the windowsill all together, their first jagged leaves opening toward the hall door, turning their small faces to the red coming in under it, the way anything that grows turns to whatever feeds it." },
       // CG: eqx-toward-the-light — a dorm kitchen in the red hour, everything blood red and black: an egg carton of pale tomato seedlings on a windowsill all bending the same way, away from the black window, toward a closed hall door with bright red light pouring out from under it across the floorboards; a tall young man in a long coat sitting very still at the table beside it, and a girl across from him, both watching the seedlings.
@@ -1720,7 +1720,7 @@
       { ifFlag: 'eqx-shinji-slow-hand', then: [
         { n: "He didn't lift it. He looked at it, steady on the table in the red, and then at her, and she knew he was thinking about the roof in the autumn, and her hand, and a slow catch, and he put the steady hand in his lap under the table where neither of them would have to look at it." }
       ] },
-      { s: 'shinjiro', f: 'serious', t: "...Don't touch 'em. I mean it. Don't put your hand near 'em. Not in this." },
+      { s: 'shinjiro', f: 'serious', t: "...Don't touch 'em. I mean it. Don't put your hand near 'em. {!Not in this.!}" },
       { choose: [
         { t: "(Get the cardboard box from under the sink. Put it over them.)", notes: 3, flag: 'eqx-shinji-box-hers', then: [
           { n: "She got up. She didn't go near the hall door." },
@@ -1731,8 +1731,8 @@
         ] },
         { t: "It's yours. Your call what to do.", notes: 3, flag: 'eqx-shinji-coat-over', then: [
           { n: "He looked at her across the table for a long time, in the red, with his steady hand in his lap." },
-          { n: "Then he stood up, his weight on the left, and took his coat off the back of the chair by the door, the long one, the only one, Miseon's seams in it, and went to the sill, and laid it over the egg carton, all of it, carefully, and tucked the hem in round the edges as if round somebody small." },
-          { n: "Under it, nothing to turn to." },
+          { n: "Then he stood up, his weight on the left, and took his coat off the back of the chair by the door, the long one, the only one, Miseon's seams in it, and went to the sill, and laid it over the egg carton, all of it, carefully, and tucked the hem in round the edges as if round somebody small.", sfx: 'cloth' },
+          { n: "Under it, {_nothing to turn to_}." },
           { s: 'shinjiro', f: 'neutral', t: "...Warmer, too. They like warm." }
         ] },
         { t: "(Turn them back to the window. Yourself. One cell at a time.)", notes: 1, then: [
@@ -1775,7 +1775,7 @@
         { s: 'shinjiro', f: 'neutral', t: "Floor's fine. Floor never let anybody down." },
         { n: "At some point she fell asleep against his shoulder and woke at five with his coat over her and him still awake beside her, watching the window go from black to blue." }
       ] },
-      { n: "At one, before any of that, her phone had buzzed on the kitchen table, face down. He'd sent it from three feet away." },
+      { n: "At one, before any of that, her phone had buzzed on the kitchen table, face down. He'd sent it from three feet away.", sfx: 'beep' },
       { ifFlag: 'eqx-shinji-coat-over', then: [
         { phone: [
           { from: 'shinjiro', t: "you eat" },
@@ -1822,7 +1822,7 @@
         { s: 'ken', f: 'serious', t: "...The curry. *The* curry. The Christmas one." }
       ] },
       { s: 'shinjiro', f: 'neutral', t: "There's only one. The others are just curry." },
-      { n: "He didn't start, though. He stood at the stove with the big pot on the back ring, the dented lid, and his hand on the handle, and looked at the book on the counter, at Ken's pencil, at the clean page waiting with its faint blue lines, and something went across his face that Solar had seen on it once before, in another year, in this kitchen, over a plain white card slid across the steel under two fingers." },
+      { n: "He didn't start, though. He stood at the stove with the big pot on the back ring, the dented lid, and his hand on the handle, and looked at the book on the counter, at Ken's pencil, at the clean page waiting with its faint blue lines, and something went across his face that Solar had seen on it once before, in another year, in this kitchen, over a plain white card slid across the steel under two fingers.", sfx: 'pot' },
       { n: "*So you can make it. If I'm not around.*" },
       { n: "She'd kept it in the inside pocket of her blazer, flat, where it wouldn't bend. All autumn. All winter, beside a bed by a window. She didn't know where it was now. Wherever she'd been when the last door took her; a pocket in another life." },
       { s: 'shinjiro', f: 'neutral', t: "...Last time I wrote one of these down for somebody, I figured I wasn't gonna be around to make it. Gave it to her. A card. Both sides. Told her that's why." },
@@ -1832,7 +1832,7 @@
       { s: 'ken', f: 'serious', t: "I asked so I could make it while you're standing right there. And you can tell me I'm doing it wrong. And then one day I'll do it right and you'll eat it and not say anything and I'll know." },
       { s: 'shinjiro', f: 'neutral', t: "...Yeah. I know. That's why I'm doing it. Different reason. Same pot." },
       { s: 'shinjiro', f: 'neutral', t: "Write this down. Onions. Four. No. Five. Big ones. You cut 'em thin, thinner than you think, and then you cook 'em till you're bored, and then you cook 'em till you're angry, and then that's about halfway." },
-      { n: "Ken wrote it down. All of it. *Till you're bored. Till you're angry. Then halfway.*" },
+      { n: "Ken wrote it down. All of it. *Till you're bored. Till you're angry. Then halfway.*", sfx: 'scratch' },
       { s: 'shinjiro', f: 'neutral', t: "You. Peel. No talking. He's writing." },
       { s: 'solar', f: 'smirk', t: "I didn't say anything." },
       { s: 'shinjiro', f: 'neutral', t: "That's talking." },
@@ -1853,7 +1853,7 @@
         ] }
       ] },
       { s: 'ken', f: 'neutral', t: "Can you write your name at the top. Please. So it says whose it is." },
-      { n: "Shinjiro looked at him for a long moment. Then he took the pencil, in his right hand, in his fingers, not his fist, and wrote it at the top of the page above *CURRY*, slowly, the strokes leaning and lurching and gone over twice: *ARAGAKI*. A minute, nearly. Ken watched every stroke." },
+      { n: "Shinjiro looked at him for a long moment. Then he took the pencil, in his right hand, in his fingers, not his fist, and wrote it at the top of the page above *CURRY*, slowly, the strokes leaning and lurching and gone over twice: *ARAGAKI*. A minute, nearly. Ken watched every stroke.", sfx: 'scratch' },
       { n: "He turned to the back of the book to start the index. Ken liked an index. And stopped." },
       { n: "The last page wasn't empty." },
       { n: "There was writing on it. Not Ken's. Not Shinjiro's." },
@@ -1873,7 +1873,7 @@
       { choose: [
         { t: "(Hand Ken the matches. Let him be the one.)", notes: 3, flag: 'eqx-shinji-ken-burned', then: [
           { n: "She took the box out of Shinjiro's hand and held it out to Ken instead. Shinjiro let her." },
-          { n: "Ken looked at the matches, and at her, and then took one out and struck it on the side of the box, first go, and held it, and his hand was steady, and Shinjiro held the page over the sink by one corner and Ken put the flame to the other." },
+          { n: "Ken looked at the matches, and at her, and then took one out and struck it on the side of the box, first go, and held it, and his hand was steady, and Shinjiro held the page over the sink by one corner and Ken put the flame to the other.", sfx: 'scratch' },
           { n: "It went up fast. Flour-dry. It burned blue at the edges for a second, a wrong color, and then yellow, and then it was black and curling and falling apart into the sink in flakes, and Ken ran the tap on it until there was nothing in the sink but water." },
           { s: 'ken', f: 'neutral', t: "...I'm going to write that in the book. That I burned it. On the inside of the cover. So it's in there." }
         ] },
@@ -1891,7 +1891,7 @@
         { s: 'ken', f: 'neutral', t: "...It's very good. It's better than Christmas." }
       ] },
       { s: 'shinjiro', f: 'neutral', t: "It's the same as Christmas. You're just hungrier. Bowl in the sink. Homework." },
-      { n: "Ken took his bowl to the sink. On the way past the hall door he stopped, and opened it, and looked down the dark hall to the front door for a long moment, and then shut it again, firmly, and went up the back stairs instead to do his homework, with the dog at his left knee." },
+      { n: "Ken took his bowl to the sink. On the way past the hall door he stopped, and opened it, and looked down the dark hall to the front door for a long moment, and then shut it again, firmly, and went up the back stairs instead to do his homework, with the dog at his left knee.", sfx: 'plate' },
       { ifBefore: '2/18', then: [
         { ifRank: { junpei: 8 }, then: [], else: [
           { s: 'shinjiro', f: 'neutral', t: "...Iori's doing the jokes too loud. You notice? Since the field. Every joke, he does it like he's shouting it down a stairwell. Go sit with him. Before the next full moon. Don't say why. Just sit." }
@@ -1903,7 +1903,7 @@
       { ifRoute: 'romance', then: [
         { n: "She stayed to wash the pot. He let her, which was a first, and stood at her shoulder and told her not to use soap on it, which she'd known since another life, and she let him tell her." },
         { n: "And then his hands came round her from behind and rested on the edge of the sink either side of hers, in the hot water, not holding her, just there, and his chin came down on the top of her head, and stayed." },
-        { s: 'shinjiro', f: 'neutral', t: "...Scared the hell out of me. That page. Don't tell the kid." },
+        { s: 'shinjiro', f: 'neutral', t: "...{~Scared the hell out of me.~} That page. Don't tell the kid." },
         { s: 'solar', f: 'neutral', t: "I won't." },
         { s: 'shinjiro', f: 'neutral', t: "Wanted to put my fist through the window. Didn't. Stood there and tore it out slow so it wouldn't take his onions with it. Got the onions. Whole page." },
         { s: 'solar', f: 'tender', t: "You saved the onions." },
@@ -1915,8 +1915,8 @@
         { n: "The three pale lines across his chest were cold under her mouth." },
         { n: "He said her name against her hair the way he'd written *ARAGAKI* on the page, slowly, every stroke gone over twice, and after that he didn't say anything, and neither did she, and somewhere very late Ken's torch went past the bottom of the door on its way down to cover the seedlings, a minute to twelve, very seriously, and they lay there in the dark holding their breath like children until it had gone back up." }
       ], else: [
-        { n: "She stayed to wash the pot. He let her, which was a first, and dried, and they didn't talk until it was done and on its hook." },
-        { s: 'shinjiro', f: 'neutral', t: "...Scared the hell out of me. That page. Don't tell the kid." },
+        { n: "She stayed to wash the pot. He let her, which was a first, and dried, and they didn't talk until it was done and on its hook.", sfx: 'pot' },
+        { s: 'shinjiro', f: 'neutral', t: "...{~Scared the hell out of me.~} That page. Don't tell the kid." },
         { s: 'solar', f: 'neutral', t: "I won't." },
         { s: 'shinjiro', f: 'neutral', t: "Thing is, he'd have eaten 'em. If they'd turned up. On a plate. With his name on. He's twelve. He'd have eaten 'em to be polite." },
         { s: 'shinjiro', f: 'serious', t: "So I'm cooking for him every night till March. Real food. So he's never hungry enough to be polite to anybody." },
@@ -1977,7 +1977,7 @@
           { s: 'shinjiro', f: 'neutral', t: "Dog doesn't need telling about coats." }
         ] },
         { t: "(Get your coat. The thick one.)", notes: 3, then: [
-          { n: "She got up and went and got her coat, the thick one, not the school one, and came back with it on and stood in the kitchen door, and he looked at her, and got up." }
+          { n: "She got up and went and got her coat, the thick one, not the school one, and came back with it on and stood in the kitchen door, and he looked at her, and got up.", sfx: 'cloth' }
         ] }
       ] },
       { place: 'Iwatodai Dorm · Rooftop', time: 'Night', bg: 'iwatodaidorm-roof-night', music: 'night', soft: true },
@@ -1998,9 +1998,9 @@
       { n: "His right hand came up in front of his face." },
       { n: "It opened and closed. All five. All at once. Not a tremor in it. The hand of a boy of fifteen who could roll an omelet in one go, who could hold a full pan at arm's length for as long as anybody liked, who could catch thirty in thirty with his eyes shut." },
       { n: "He looked at it as if at a photograph of somebody who'd died." },
-      { s: 'shinjiro', f: 'neutral', t: "...There it is. Every night. Twelve to one. Never missed once." },
-      { n: "Behind them the stairwell door was shut. She'd shut it herself, she'd heard the latch go. And from the other side of it, from the top of the stairs, close, so close it was like somebody with their mouth to the crack, a woman's voice." },
-      { n: "*You could keep it, child.*" },
+      { s: 'shinjiro', f: 'neutral', t: "...There it is. Every night. {!Twelve to one.!} Never missed once." },
+      { n: "Behind them the stairwell door was shut. She'd shut it herself, she'd heard the latch go. And from the other side of it, from the top of the stairs, close, so close it was like somebody with their mouth to the crack, a woman's voice.", sfx: 'latch' },
+      { n: "{%*You could keep it, child.*%}" },
       { n: "*You've kept so little. Keep this one. Nobody would mind.*" },
       { n: "Solar's whole body went cold from the back of the neck down, in a line, the way it went cold in the field at the sound of the lullaby. She didn't turn round." },
       { n: "Every part of her that had been eaten at by a voice at a door, this year, in three lives, told her not to turn round. She looked at his face instead." },
@@ -2038,7 +2038,7 @@
       { s: 'shinjiro', f: 'serious', t: "So here's me wanting something. Out loud. Listen good, 'cause I don't do it twice." },
       { s: 'shinjiro', f: 'serious', t: "I want mine back. The slow one. The one that drops stuff. I want to drop twenty-nine in thirty and catch the thirtieth myself and know I did it." },
       { s: 'shinjiro', f: 'serious', t: "I want to take a minute and a half to write my name. I want to be sitting on this roof in August in a chair with a bad hand, doing nothing, 'cause I wanted to." },
-      { s: 'shinjiro', f: 'serious', t: "That's mine. That's all mine. You can't have it, 'cause nobody gave it to you. I'm not giving it to you. I'm keeping it." },
+      { s: 'shinjiro', f: 'serious', t: "That's mine. That's all mine. You can't have it, 'cause nobody gave it to you. I'm not giving it to you. {^I'm keeping it.^}" },
       { s: 'shinjiro', f: 'serious', t: "...And this is yours. Take it back. I don't want it. I never wanted it." },
       { n: "For a long moment nothing happened. The red lay on everything. The air didn't move. Her hair hung in front of her face where the wind had left it." },
       { n: "Then his hand shook." },
@@ -2050,7 +2050,7 @@
       { cg: null },
       { n: "Behind the door, something let out a breath. A long one, through the crack, the way a person breathes out when they've been told no by a child and have decided, for now, to be patient about it. Then footsteps. Going down the stairs. Slow. Light." },
       { n: "A woman's, in house slippers, one step at a time, all the way down, past the third floor, the second, the first, and the front door, which didn't open, and then nothing." },
-      { n: "When the red went off at one, the wind came back mid-gust and hit them both in the face, and the laundry line sang, and the town's lights came on again in a wave from the river inland." },
+      { n: "When the red went off at one, the wind came back mid-gust and hit them both in the face, and the laundry line sang, and the town's lights came on again in a wave from the river inland.", sfx: 'switch' },
       { dark: false },
       { music: 'night' },
       { n: "He went to the stairwell door before she could. On the inside of it, the warm side, the side that faced the stairs, there was frost. Not on the outside, where the cold was. Inside." },
@@ -2064,7 +2064,7 @@
         { n: "He went down first. Outside Ken's door he stopped and stood in the dark hall with his bad hand flat on the wood, not knocking, listening, the way the thing on the stairs had listened; only it wasn't the same, it wasn't anything like the same, and she watched him stand there until he'd heard the boy breathe." },
         { n: "Then he went down to the last landing and looked over the banister into the front hall, where a white dog lay across the inside of the door with his nose to the gap and his eyes open, and the dog looked up at him and thumped his tail twice on the boards." }
       ], else: [
-        { n: "He went down first, all the way, to the last landing, and stopped there, and looked over the banister into the front hall." },
+        { n: "He went down first, all the way, to the last landing, and stopped there, and looked over the banister into the front hall.", sfx: 'steps-wood' },
         { n: "Ken was asleep on his futon by the shoe shelf, where he'd slept since April, one arm flung out; and across the inside of the front door, between the boy and the gap, a white dog lay with his nose to the crack and his eyes open." },
         { n: "Shinjiro stood on the landing with his bad hand on the rail until he'd heard the boy breathe, and the dog looked up at him and thumped his tail twice on the boards." }
       ] },
@@ -2076,7 +2076,7 @@
         { s: 'shinjiro', f: 'flustered', t: "...That's disgusting. It's shaking all over you." },
         { s: 'solar', f: 'happy', t: "It's yours." },
         { s: 'shinjiro', f: 'neutral', t: "...Yeah. It's mine." },
-        { n: "He pulled her up onto the bed by her coat, both hands, the good one and the bad one, clumsy, impatient, the bad one losing its grip on the wool twice and finding it again, and she laughed, and he said *don't* and kissed her to stop her, and it didn't stop her, and he didn't really want it to." },
+        { n: "He pulled her up onto the bed by her coat, both hands, the good one and the bad one, clumsy, impatient, the bad one losing its grip on the wool twice and finding it again, and she laughed, and he said *don't* and kissed her to stop her, and it didn't stop her, and he didn't really want it to.", sfx: 'cloth' },
         { n: "He made love to her that night with a hand that shook the whole time and didn't once pretend it wasn't, and every time it lost its hold on her it found her again, slower, on its own, and every time it did he made a sound like a man who couldn't believe his luck." },
         { n: "She woke at five because he was talking in his sleep. Not words. A name, she thought, very quiet, and then *sorry*, and then nothing. She put her hand over his right one on the blanket. In his sleep, slowly, one finger at a time, it closed." }
       ], else: [
@@ -2111,7 +2111,7 @@
       { n: "Across the palm, from the heel of the thumb to the base of the little finger, a rope burn, raw, weeping a little, shiny with the ointment Yukari had put on it on the frozen paving, the dawn they came up, and across the fingers, the slow ones, the same, the skin taken off in a stripe where the gold had run through them." },
       { n: "The left was worse. The left was bandaged to the wrist. The left had done most of the work. But it was the right one he'd put on the table." },
       { s: 'shinjiro', f: 'neutral', t: "...Held. All the way up. Didn't slip once. Didn't think about it. Just went. Hand over hand, the whole Well coming down round my ears, and the bad one held every time I put it on the rope." },
-      { s: 'shinjiro', f: 'neutral', t: "First thing I ever climbed with it. In the dark, too. In the red. With mine. Not the loan. Mine." },
+      { s: 'shinjiro', f: 'neutral', t: "First thing I ever climbed with it. In the dark, too. In the red. With mine. {_Not the loan. Mine._}" },
       { ifFlag: 'eqx-shinji-red-hand', then: [
         { s: 'shinjiro', f: 'neutral', t: "Thought about you holding the other one. On the roof. That's what I was thinking, halfway up. That you held the wrong one so I'd know which was the right one." }
       ] },
@@ -2128,7 +2128,7 @@
         { choose: [
           { t: "(Sit down at the end of the bench. In his place. Stay there.)", notes: 3, then: [
             { n: "She sat down at the left end of the bench, where Junpei had sat, and put her feet up on the next chair the way he did, which she'd never done in her life, and the chair scraped, and the sound of it was so exactly his that Shinjiro turned away to the sink for a while." },
-            { n: "When he turned back he put one of the walnut rice balls in front of her on a saucer, and stood there with his arms folded, braced, until she'd eaten it." }
+            { n: "When he turned back he put one of the walnut rice balls in front of her on a saucer, and stood there with his arms folded, braced, until she'd eaten it.", sfx: 'plate' }
           ] },
           { t: "He'd have bet on you. The whole climb. Odds on the bad hand.", notes: 3, then: [
             { s: 'shinjiro', f: 'neutral', t: "...Yeah. He would. He had me in that book all year. Odds on everything I did." },
@@ -2177,7 +2177,7 @@
         { s: 'shinjiro', f: 'neutral', t: "Told me first. You weren't listening." },
         { n: "Then back over the water for ten seconds, five, and off again, and up to thirty-one, and not a degree past." },
         { s: 'shinjiro', f: 'neutral', t: "That's all it is. Heat it up, let it cool, bring it back. Not too much either way. You rush it, it goes gray. It's got a memory. It remembers if you were careless with it." }, // Dec 13 2026 (Kat's answers) (American spelling)
-        { n: "He dipped the back of a spoon in it and laid the spoon on the cold marble and they both stood and looked at it for two minutes, which was a very long time to look at a spoon, until the chocolate on it set, glossy and dark, and he picked it up and broke the shell off it, and it snapped. Clean. A small bright sound in the kitchen." },
+        { n: "He dipped the back of a spoon in it and laid the spoon on the cold marble and they both stood and looked at it for two minutes, which was a very long time to look at a spoon, until the chocolate on it set, glossy and dark, and he picked it up and broke the shell off it, and it snapped. Clean. A small bright sound in the kitchen.", sfx: 'crack' },
         { s: 'shinjiro', f: 'happy', t: "...Hear that? That's the whole thing. That snap." },
         // CG: eqx-tempered — a dorm kitchen at night, warm light over the stove, a white marble pastry board with a glossy pool of dark chocolate on it and a thermometer in a cup; a tall young man with a bandaged left hand and a rope-burned right holding a broken shell of chocolate up to the light, half smiling, and a girl beside him with chocolate on her fingers, laughing.
         { cg: 'eqx-tempered' },
@@ -2185,7 +2185,7 @@
           { t: "Again. Let me do it.", notes: 3, then: [
             { n: "She did it. She rushed it. It went gray." },
             { n: "He scraped it back in the bowl and put it over the water and handed her the spoon again, and stood at her shoulder, and on the third try, at thirty-one, not a degree past, with his raw hand over hers on the spoon not steering, just resting there, it snapped." }, // Dec 13 2026 (Kat's answers) (American spelling)
-            { s: 'shinjiro', f: 'neutral', t: "...There. You heard it. That's yours. Nobody did that for you." }
+            { s: 'shinjiro', f: 'neutral', t: "...There. You heard it. {_That's yours._} Nobody did that for you." }
           ] },
           { t: "(Dip your finger in it. Taste it.)", notes: 3, then: [
             { n: "She dipped her finger in the bowl, at thirty-one, and he made a sound of real pain, as if she'd licked the good knife, and she put it in her mouth, and it was dark and smooth and bitter at the back and not gray at all." }, // Dec 13 2026 (Kat's answers) (American spelling)
@@ -2199,10 +2199,10 @@
         { n: "By the time the tray went through to the lounge it had eleven on it, and by the time it came back it had none, and Koromaru, who was never given chocolate, never ever, was given a dog biscuit from the jar instead so as not to feel left out, and took it to the front door to eat facing the street." },
         { ifRoute: 'romance', then: [
           { n: "Later, with the kitchen dark and the marble washed and the bowl soaking, there was still chocolate on the back of his wrist, a streak of it, set, above the bandage, and she took his wrist and put her mouth on it and he stopped breathing." },
-          { s: 'shinjiro', f: 'flustered', t: "...Hands are wrecked. Both of 'em. I can't do anything with 'em. I can't even..." },
+          { s: 'shinjiro', f: 'flustered', t: "...Hands are wrecked. Both of 'em. I can't do anything with 'em. {~I can't even...~}" },
           { s: 'solar', f: 'neutral', t: "Then don't." },
           { n: "He looked at her in the dark for a long moment, his hair in his eyes, and then he laughed, low, rough, and backed against the counter, and let her. He let her do everything." },
-          { n: "He held his ruined hands out to either side of him on the edge of the counter like a man on a rope who's just been told it's all right to let go, and let her undo his shirt and put her mouth on the three pale lines on his chest one at a time, and tip her head back for him, and take him up the back stairs by his wrist, not his hand, so as not to hurt it." },
+          { n: "He held his ruined hands out to either side of him on the edge of the counter like a man on a rope who's just been told it's all right to let go, and let her undo his shirt and put her mouth on the three pale lines on his chest one at a time, and tip her head back for him, and take him up the back stairs by his wrist, not his hand, so as not to hurt it.", sfx: 'steps-wood' },
           { n: "And in his room she didn't let him use them at all, and he said into her neck, somewhere very late, that it was the worst thing anybody had ever done to him and could she please do it again." },
           { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Early Morning', bg: 'eqx-shinjiro-room', soft: true },
           { n: "In the morning there was chocolate on his pillow, a fingerprint of it, hers, and he looked at it for a long time with an expression she'd only seen on him at the window in December, and didn't let her wash the pillowcase." }
@@ -2273,7 +2273,7 @@
         { n: "There was a name near the bottom with nothing beside it at all. There never had been. She'd never eaten. He'd laid her a place anyway, every night of last year, and she'd sat at it very straight. He'd left the line blank, and left the name." }
       ] },
       { s: 'shinjiro', f: 'neutral', t: "Come on. Roof. Bring that. The other one." },
-      { n: "*That* was a folding chair. Two of them, the old metal ones from the command room that nobody had sat in since Ikutsuki, leaning by the back door. He took one under his left arm, and she took the other, and they went up the back stairs with them banging on every step." },
+      { n: "*That* was a folding chair. Two of them, the old metal ones from the command room that nobody had sat in since Ikutsuki, leaning by the back door. He took one under his left arm, and she took the other, and they went up the back stairs with them banging on every step.", sfx: 'steps-wood' },
 
       { place: 'Iwatodai Dorm · Rooftop', time: 'Evening', bg: 'iwatodaidorm-roof-evening', music: 'tender', soft: true },
       { ifBefore: '3/1', then: [
@@ -2307,14 +2307,14 @@
       ] },
       { s: 'shinjiro', f: 'neutral', t: "Just so you've got it. So you're not wondering about a guy in a kitchen when you've got enough to wonder about." },
       { ifChoice: { red: ['R', 'S', 'H'] }, then: [
-        { s: 'shinjiro', f: 'neutral', t: "You said a door. Down there, in the red, in the field. Your home. One of 'em. I heard you say it." },
+        { s: 'shinjiro', f: 'neutral', t: "You said a door. Down there, {!in the red!}, in the field. Your home. One of 'em. I heard you say it." },
         { s: 'shinjiro', f: 'neutral', t: "Good. Go home. Eat something. Somebody there's gonna cook for you and you're gonna let 'em, and you're not gonna poke it." },
         { s: 'shinjiro', f: 'neutral', t: "And I'll be here. In that kitchen. I'm gonna keep a pot on. Low. Every night. Not 'cause you're coming back. 'Cause that's how a kitchen's supposed to be. Somebody comes in out of the cold, there's something on." }
       ] },
       { ifChoice: { red: 'stay' }, then: [
         { s: 'shinjiro', f: 'neutral', t: "You said you're staying. Down there. 'Cause you want to. I heard it. The whole field heard it and didn't have anything to say back." },
         { s: 'shinjiro', f: 'serious', t: "I'm not gonna tell you I'm glad. 'Cause then it's weight. Then it's on you. I'm not putting a single thing on you." },
-        { s: 'shinjiro', f: 'flustered', t: "...I'm glad. Hah. There. Said it. That's mine, though. That's not yours to carry. I'm holding that one myself." },
+        { s: 'shinjiro', f: 'flustered', t: "...I'm glad. {|}Hah. There. Said it. That's mine, though. That's not yours to carry. I'm holding that one myself." },
         { s: 'shinjiro', f: 'neutral', t: "I'll be in the kitchen. Pot on. Low. Every night. Same as I would anyway." }
       ] },
       { ifChoice: { red: 'equinox' }, then: [
@@ -2336,7 +2336,7 @@
           { s: 'shinjiro', f: 'sad', t: "...Was Iori's job." }
         ] }
       ] },
-      { n: "He got up. He went down the stairs without a word and was gone long enough for the orange to go out of the sky, and came back up with something in his good hand, held against his chest the way he'd carried the jar of plums across the bridge." },
+      { n: "He got up. He went down the stairs without a word and was gone long enough for the orange to go out of the sky, and came back up with something in his good hand, held against his chest the way he'd carried the jar of plums across the bridge.", sfx: 'steps-wood' },
       { n: "A tin. A peach tin, with holes in the bottom, and dirt in it, and one plant, a hand tall, the stem gone purple at the base, the jagged leaves out." },
       { ifFlag: 'eqx-shinji-seed-hers', then: [
         { n: "*PUSHY,* said the tape. *(hers).*" }
@@ -2359,7 +2359,7 @@
           { s: 'shinjiro', f: 'happy', t: "...Hah. That's my line." }
         ] },
         { t: "(Pinch off one leaf. Put it in your inside pocket. Give him back the plant.)", notes: 3, flag: 'eqx-shinji-pot-leaf', then: [
-          { n: "She pinched off one leaf, a small one, low on the stem, the way she'd seen him do it in July with the yellow ones, and put it in the inside pocket of her coat, flat, where it wouldn't bend, over her heart; and gave him the tin back." },
+          { n: "She pinched off one leaf, a small one, low on the stem, the way she'd seen him do it in July with the yellow ones, and put it in the inside pocket of her coat, flat, where it wouldn't bend, over her heart; and gave him the tin back.", sfx: 'cloth' },
           { n: "The smell of it was on her fingers. Green and sharp." },
           { n: "He looked at the pocket. He'd seen her put a card in a pocket like that once, in another year. His face did a thing she'd never seen it do, very quickly, and then he looked at the tomato instead." },
           { s: 'shinjiro', f: 'neutral', t: "...It'll go brown. In a day. A leaf." },
@@ -2372,7 +2372,7 @@
         { n: "He reached across the arm's length between the two chairs, the plate's width, and took her by the front of her coat in his bad hand, slowly, the slow fingers last, and pulled, and she came, out of her chair and into his lap in a clatter of cold metal, and he kissed her there on a folding chair on a roof in February like it was August and he had all the time in the world and wasn't going to hurry any of it." },
         { s: 'shinjiro', f: 'flustered', t: "...This is a terrible chair. This is the worst chair. Who sits in these." },
         { s: 'solar', f: 'happy', t: "You're doing nothing in it." },
-        { s: 'shinjiro', f: 'happy', t: "...Hah. Yeah. This is doing nothing. Best nothing I ever did." },
+        { s: 'shinjiro', f: 'happy', t: "...Hah. Yeah. This is doing nothing. {.Best nothing I ever did.}." },
         { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', music: 'romance', soft: true },
         { n: "In his room he let her in first and shut the door and stood with his back to it, the way he'd stood on the roof with his back to the stairwell, the one door, and looked at her in the dark, all of her, the way he'd looked at the first snow, for a long time, as if there might be a second one.", sfx: 'door-close' },
         { n: "It was slow. He wanted it slow, and didn't say so, and she knew; his hands shaking on her and not hiding it, the bad one losing her and finding her and the good one never letting her go, the three pale lines on his chest warm under her palms, and his breath going rough against her throat the way it went over a pot he'd been told not to lift the lid off." },
@@ -2384,7 +2384,7 @@
       ], else: [
         { n: "It was dark by then. The town's lights came on below them, ordinary, gold, and the bay went black, and they sat in the two cold chairs an arm's length apart and did nothing, on purpose, together, for a long time, until she looked over and he'd fallen asleep. Sitting up." },
         { n: "His chin on his chest and his hands on his knees and his hair in his eyes, on a roof, in the cold, in a folding chair, doing nothing so well that he'd gone to sleep in the middle of it." },
-        { n: "She took his coat off the back of his chair, where he'd hung it, and put it over him, the long one, Miseon's seams, the hem frayed where it caught on the rope." },
+        { n: "She took his coat off the back of his chair, where he'd hung it, and put it over him, the long one, Miseon's seams, the hem frayed where it caught on the rope.", sfx: 'cloth' },
         { ifFlag: 'eqx-shinji-coat-over', then: [
           { n: "She tucked it in round his shoulders the way he'd tucked it round ten seedlings in a carton in the red. He didn't wake. He said something, low, asleep." }
         ], else: [
@@ -2431,7 +2431,7 @@
     { place: 'Iwatodai Dorm · Kitchen', time: 'Late Night', noFlags: ['dead.junpei'], scene: [
       { bg: 'iwatodaidorm-kitchen-night', music: 'night' },
       { n: "He was teaching Akihiko to cook. This was, Akihiko said, a terrible idea, and he'd agreed to it at once. One dish. Rolled omelet." },
-      { n: "Shinjiro stood at his shoulder with his arms folded and watched Akihiko break the fourth egg into the bowl with a fist that was built to break other things, and said nothing, and said nothing." },
+      { n: "Shinjiro stood at his shoulder with his arms folded and watched Akihiko break the fourth egg into the bowl with a fist that was built to break other things, and said nothing, and said nothing.", sfx: 'crack' },
       { s: 'shinjiro', f: 'neutral', t: "...Gentler." },
       { n: "Once, very quietly, as if to a dog." },
       { s: 'akihiko', f: 'earnest', t: "I AM being gentle. This is me being gentle. This is the gentlest I've ever been with anything." },
@@ -2439,7 +2439,7 @@
       { n: "The omelet came out in three pieces and slightly gray. Akihiko looked at it on the plate as if it had betrayed him personally. Shinjiro took a fork and ate a piece of it standing at the counter, slowly, all of it, all three pieces, and put the fork down." },
       { s: 'shinjiro', f: 'neutral', t: "Good." },
       { n: "Akihiko stared at him, and then at Solar in the doorway, and then put his hand over his face." },
-      { s: 'akihiko', f: 'flustered', t: "...He's never said good about anything I've made. In fourteen years. It's gray, Shinji. It's GRAY.", cutin: 'flustered' },
+      { s: 'akihiko', f: 'flustered', t: "...He's never said good about anything I've made. In fourteen years. It's gray, Shinji. {^It's GRAY.^}", cutin: 'flustered' },
       { s: 'solar', f: 'laughing', t: "It's very gray." },
       { s: 'akihiko', f: 'earnest', t: "Thank you. Somebody in this kitchen is honest." }, // Dec 12 2026 (Kat): cut-in
       { s: 'shinjiro', f: 'neutral', t: "You made it. You're here. It's good. Shut up and make another one." }
@@ -2458,7 +2458,7 @@
       { choose: [
         { t: "(Wait up with them. Till one.)", notes: 3, then: [
           { n: "She sat down at the table. Ken sat down at the table." },
-          { n: "Shinjiro put the kettle on and didn't ask either of them if they wanted tea, and at twelve the fridge stopped mid-hum and the red came up under the hall door like a lamp in the next room, and nobody looked at it, and under the cover on the sill nothing had anything to turn to, and at one the fridge started again, and Ken lifted the cover and said *straight*, and went to bed." }
+          { n: "Shinjiro put the kettle on and didn't ask either of them if they wanted tea, and at twelve the fridge stopped mid-hum and the red came up under the hall door like a lamp in the next room, and nobody looked at it, and under the cover on the sill nothing had anything to turn to, and at one the fridge started again, and Ken lifted the cover and said *straight*, and went to bed.", sfx: 'pot' }
         ] },
         { t: "Goodnight, Ken.", notes: 2, then: [
           { s: 'ken', f: 'happy', t: "Goodnight, Solar-san. Goodnight, Shinjiro-san. Goodnight, tomatoes." },

@@ -94,7 +94,7 @@
           { n: "The doorman, hearing the word *Monday* in the middle of Korean, lifted his rice ball at Solar in a small, defeated salute." }
         ] },
         { t: "(Watch her count the next three.)", notes: 3, then: [
-          { n: "Three more. A man in a linen shirt. Two girls holding hands. *Click. Click, click.* Each time her eyes followed them all the way into the purple, past the cloakroom, to the corner where the light swallowed them, and only then came back. It wasn't a job. It was something she needed to see done properly." }
+          { n: "Three more. A man in a linen shirt. Two girls holding hands. *Click. Click, click.* Each time her eyes followed them all the way into the purple, past the cloakroom, to the corner where the light swallowed them, and only then came back. It wasn't a job. It was something she needed to see done properly.", sfx: 'click' }
         ] }
       ] },
       { n: "She explained it between clicks, the way someone explains a thing they've already explained to themselves many times in the dark." },
@@ -116,7 +116,7 @@
           { s: 'chaewon', f: 'serious', t: "No. Yes. It scares me that it doesn't scare me. It feels normal. It feels like I always had three and somebody only just turned the light on." }
         ] },
         { t: "(Take the pencil. Write a five, the way you write it.)", notes: 3, then: [
-          { n: "Solar took the pencil and made a gate of five strokes at the bottom of the third column, without thinking, the way she'd made them in three different classrooms in three different years. Her fifth stroke had a hook at the end. They both looked at it. Chaewon didn't say anything. She shut the notebook very gently, as if it might wake up." }
+          { n: "Solar took the pencil and made a gate of five strokes at the bottom of the third column, without thinking, the way she'd made them in three different classrooms in three different years. Her fifth stroke had a hook at the end. They both looked at it. Chaewon didn't say anything. She shut the notebook very gently, as if it might wake up.", sfx: 'book-close' }
         ] }
       ] },
       { cg: null },
@@ -125,7 +125,7 @@
       { s: 'chaewon', f: 'neutral', t: "Five. That's the number I like." },
       { s: 'chaewon', f: 'neutral', t: "Kazuha, Sakura, Eunchae, me. And Yunjin, who comes down the hill for breakfast before school. Five. In the boarding house, at breakfast, there are five of us at the end of the table. Every morning. I count it every morning and it's five every time." },
       { s: 'chaewon', f: 'happy', t: "Do you know how many times in my whole life that's happened? Counting all three? It's happened since we came. That's it. That's all the times." },
-      { n: "She said it brightly. She was holding the can in both hands, her thumbs running round and round its rim, and Solar knew that brightness, knew it from the inside, the face you put on over a thing so heavy that if you let it show on your face you'd have to sit down." },
+      { n: "She said it brightly. She was holding the can in both hands, her thumbs running round and round its rim, and Solar knew that brightness, knew it from the inside, the face you put on over a thing so heavy that if you let it show on your face you'd have to sit down.", sfx: 'can' },
       { s: 'chaewon', f: 'neutral', t: "At home, in two of them, I walk past Sakura and don't know her. In one I've never seen Kazuha at all. In one, Eunchae's a girl from a different school. It's only in Songdo we're all in a room. And Songdo isn't..." },
       { n: "She stopped. She didn't finish it. She didn't have to; Solar had been in Songdo, in the winter, and knew what was on the other side of the studio's window at night, and what Yunjin carried home from it, and that Chaewon, as far as anyone in that city ever let her know, knew nothing about any of it at all." },
       { s: 'chaewon', f: 'neutral', t: "Here we're all at one table. All five. No missing. I can count to five without anybody missing." }, // Dec 12 2026 (review) (Yunjin lives at the dorm)
@@ -145,7 +145,7 @@
       { s: 'chaewon', f: 'neutral', t: "Can I tell you a stupid thing? It's stupid. I haven't told the others." },
       { s: 'chaewon', f: 'neutral', t: "At the club. When it closes. At two. Everybody goes out the front and I count them out, backward, from whatever it was, down to nothing, the way you're supposed to. Zero. Everyone's gone. Then the doorman locks up." },
       { s: 'chaewon', f: 'serious', t: "It's never zero. Every night since Monday, I get down to the end and the counter says one. One person still inside." },
-      { s: 'chaewon', f: 'neutral', t: "So I go back in. I've gone back in three times. The lights are up, the floor's sticky, it's just a room. The toilets, the cloakroom, the little office. Nobody. One time the cloakroom girl had left a coat on a hanger and I stood and looked at it for a long time because it was the only thing in there and it was something." },
+      { s: 'chaewon', f: 'neutral', t: "So I go back in. I've gone back in three times. The lights are up, the floor's sticky, it's just a room. The toilets, the cloakroom, the little office. {_Nobody._} One time the cloakroom girl had left a coat on a hanger and I stood and looked at it for a long time because it was the only thing in there and it was something." },
       { s: 'chaewon', f: 'neutral', t: "The doorman thinks I miscount. I don't miscount. I've never miscounted in my life. In any of them." },
       { n: "The water in the fountain lay flat and black. Nothing moved in it. The coins at the bottom lay where they'd been thrown, hundreds of them, the small change of everybody's wishes, and for a moment Solar had the absurd feeling that if she counted them they'd come out one wrong too." },
       { choose: [
@@ -162,8 +162,8 @@
         ] },
         { t: "Don't go back in. Next time, just leave it at one.", notes: 2, then: [
           { s: 'chaewon', f: 'sad', t: "Leave somebody in a room? Even if there's nobody?" },
-          { s: 'solar', f: 'serious', t: "Especially if there's nobody." },
-          { n: "Chaewon thought about it for a long time, frowning, and then wrote it in her notebook, on the back page, under a heading that just said RULES, in the square hard hand. Solar couldn't read the rules above it. There were a lot of them." }
+          { s: 'solar', f: 'serious', t: "{.Especially if there's nobody..}" },
+          { n: "Chaewon thought about it for a long time, frowning, and then wrote it in her notebook, on the back page, under a heading that just said RULES, in the square hard hand. Solar couldn't read the rules above it. There were a lot of them.", sfx: 'scratch' }
         ] }
       ] },
       { place: 'Iwatodai · River Street', time: 'Night', bg: 'eqx-oka-gate', music: 'eerie' },
@@ -175,7 +175,7 @@
         { s: 'chaewon', f: 'neutral', t: "...Four in. Four's the right number. For tonight. I checked." }
       ], else: [
         { s: 'chaewon', f: 'happy', t: "Three in. Plus me. Four. Plus Yunjin up the hill. Five." },
-        { s: 'chaewon', f: 'neutral', t: "...She left the gate open again. She always leaves it open for us. Isn't that nice. Like we're always expected." }
+        { s: 'chaewon', f: 'neutral', t: "...She left the gate open again. She always leaves it open for us. Isn't that nice. {!Like we're always expected.!}" }
       ] },
       { n: "She went in. She shut the gate behind her and dropped the latch, which Mrs. Oka never did, and stood on the far side of it for a second with her hand flat on the wood.", sfx: ['door-close', 'latch'] },
       { n: "Then the kitchen door opened, and the landlady's voice came out into the hall, warm, glad, calling her *child*, asking had she eaten, and Chaewon called back *yes, Oka-san, I'm home*, the way you'd answer your own mother, and went up the path toward the light, and Solar, standing in the dark on the other side of the gate, heard the spare hand counter in her pocket, the second one, the one she'd forgotten to give back, go *click*, once, all on its own.", sfx: 'door-open' }
@@ -201,7 +201,7 @@
       { s: 'chaewon', f: 'neutral', t: "Groups, you click as they go, not after. Don't try and count a group from behind. You'll get the tall one twice. Couples who hold hands are two. Obviously. People always want to count them as one. They're two." },
       { choose: [
         { t: "(Click on the sill. Exactly on the sill.)", notes: 3, then: [
-          { n: "She clicked on the sill. A boy in a soaked T-shirt, then his friend, then a girl with a paper fan. *Click. Click. Click.* The metal was warm from the doorman's pocket and the little wheel turned over under her thumb with a feeling like a lock giving. Chaewon watched her do three and then stopped watching, which Solar understood, after a second, was the highest thing she had to give." }
+          { n: "She clicked on the sill. A boy in a soaked T-shirt, then his friend, then a girl with a paper fan. *Click. Click. Click.* The metal was warm from the doorman's pocket and the little wheel turned over under her thumb with a feeling like a lock giving. Chaewon watched her do three and then stopped watching, which Solar understood, after a second, was the highest thing she had to give.", sfx: 'click' }
         ] },
         { t: "Couples who hold hands are two. Got it.", notes: 2, then: [
           { s: 'chaewon', f: 'neutral', t: "Say it like you mean it. Everybody says *got it*. Then a couple comes and they count it as one because it's cute." },
@@ -222,13 +222,13 @@
       { s: 'chaewon', f: 'neutral', t: "I do this every night. I come up here at quarter to. He lets me. He thinks I'm checking the fire exits." },
       { n: "At twelve the music stopped." },
       { dark: true },
-      { n: "Not faded. Stopped. In the middle of a bar, with the bass halfway down, and the lights went at the same time, every one, the strobes and the purple and the little green exit signs over the doors, and for one second there was nothing at all, no sound, no light, only the heat and the smell of two hundred people; and then the red came up through the high windows along the back wall like something filling a glass." },
+      { n: "Not faded. Stopped. In the middle of a bar, with the bass halfway down, and the lights went at the same time, every one, the strobes and the purple and the little green exit signs over the doors, and for one second there was nothing at all, no sound, no light, only the heat and the smell of two hundred people; and then the red came up through the high windows along the back wall like something filling a glass.", sfx: 'glitch' },
       { n: "On the dance floor there were no people." },
       { n: "There were coffins. Tall and black and close-packed, standing on their ends where the dancers had stood, two hundred of them and more, packed shoulder to shoulder the way the bodies had been, filling the floor from the bar to the stage. Not one of them moved. And every one of them, Solar saw, after a second, with the hair lifting on her arms, was turned the same way. Not toward the stage. Not toward the doors. Toward the back wall of the club, a few degrees off true, the way a crowd turns toward a sound none of the rest of the room has heard yet. Downstream." },
       { s: 'chaewon', f: 'neutral', t: "Don't talk yet. I lose my place." },
       { n: "She was counting. Her lips moving, her pencil moving, little gates of five going down the page, her eyes going row by row across the red floor, steady, unhurried, the way you'd count sheep in a field if the sheep had been made out of the dark. Solar counted too. She didn't decide to. Her eyes just went where Chaewon's went, and the number came up in her, row by row, one, two, three, the way her body had known Yunjin's bridge part." },
-      { n: "It took a long time. It took so long the red seemed to get thicker. When Chaewon finally put the pencil down, the page was full." },
-      { s: 'chaewon', f: 'neutral', t: "...Two hundred and five." },
+      { n: "It took a long time. It took so long the red seemed to get thicker. When Chaewon finally put the pencil down, the page was full.", sfx: 'set-down' },
+      { s: 'chaewon', f: 'neutral', t: "...{_Two hundred and five._}" },
       { s: 'solar', f: 'serious', t: "Two hundred and five." },
       { n: "Two hundred and six had gone in. Two hundred and five were standing on the floor, in their coffins, facing the wall. Solar looked at the counter in her own hand, dead now, its little window black in the red. She didn't need it. She knew what it said." },
       // CG: eqx-coffin-count — two girls in a cramped sticker-covered DJ booth looking down through its small window at a nightclub floor packed with upright black coffins all turned the same way, a notebook full of tally marks on one girl's knees, the whole room lit deep red.
@@ -239,7 +239,7 @@
       { choose: [
         { t: "People like us don't turn into those.", notes: 3, then: [
           { n: "Chaewon looked at her. She'd thought of it, Solar could see; she'd thought of it a long time ago, in the first week, and put it away somewhere and not taken it out again, the way you don't take out a letter you already know says the wrong thing." },
-          { s: 'chaewon', f: 'sad', t: "...I know. I looked. Every night. I look at the floor in the red for somebody standing up. Somebody like us. There's nobody standing up." },
+          { s: 'chaewon', f: 'sad', t: "...I know. I looked. Every night. I look at the floor in the red for somebody standing up. Somebody like us. {.There's nobody standing up..}" },
           { s: 'chaewon', f: 'neutral', t: "Just them. Facing that way." }
         ] },
         { t: "Maybe someone leaves by the back before twelve.", notes: 2, then: [
@@ -254,7 +254,7 @@
       { n: "They sat in the red for more than an hour. Neither of them looked at the floor more than they had to. Chaewon told her about the studio in Songdo instead, quietly, in a voice for a library, the radiator that knocked, the sticker over the pipe that said DO NOT TOUCH in three languages and had been touched by everyone, Yunjin lying on her back in the middle of the floor after class with her arms out saying *I'm dead, leave me here, tell my mother*. She talked like somebody keeping a fire going with whatever was to hand." },
       { n: "A few minutes past one, the red went." },
       { dark: false },
-      { n: "It went the way it came, all at once, and the music came back in the exact middle of the bar it had stopped in, the bass finishing its fall, the lights slamming on, and two hundred and five people went on dancing as if nothing had happened, because for them nothing had, and the DJ came back up the ladder with his cigarette behind his ear and looked at the two girls on his floor and decided, visibly, not to ask." },
+      { n: "It went the way it came, all at once, and the music came back in the exact middle of the bar it had stopped in, the bass finishing its fall, the lights slamming on, and two hundred and five people went on dancing as if nothing had happened, because for them nothing had, and the DJ came back up the ladder with his cigarette behind his ear and looked at the two girls on his floor and decided, visibly, not to ask.", sfx: 'switch' },
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Late Night', bg: 'clubescapade-outside', music: 'tension', soft: true },
       { n: "At two the lights came up, ugly and white, and the floor was suddenly a floor, sticky and scattered with cups, and the crowd went out past the rope blinking like people coming up out of a cinema in the afternoon." },
@@ -270,7 +270,7 @@
         { s: 'chaewon', f: 'serious', t: "...It's not me. It's not me. You got one too." },
         { s: 'solar', f: 'serious', t: "Then we leave. Now. Together." }
       ] },
-      { n: "They didn't go back in. That was the thing Chaewon would say later, more than once, as if it were the surprising part: that for the first time since she'd come, she didn't go back in. She gave the doorman his counter, and Solar gave him hers, and the shutter came down with a long iron rattle between them and the empty room, and the doorman turned the key, and Chaewon took Solar's wrist and walked, fast, the way you walk in a dream when you're not allowed to run, all the way down the mall and out of the doors and into the hot night, and only at the bottom of the steps did she stop, and breathe, and let go." },
+      { n: "They didn't go back in. That was the thing Chaewon would say later, more than once, as if it were the surprising part: that for the first time since she'd come, she didn't go back in. She gave the doorman his counter, and Solar gave him hers, and the shutter came down with a long iron rattle between them and the empty room, and the doorman turned the key, and Chaewon took Solar's wrist and walked, fast, the way you walk in a dream when you're not allowed to run, all the way down the mall and out of the doors and into the hot night, and only at the bottom of the steps did she stop, and breathe, and let go.", sfx: 'rattle' },
 
       { place: 'Port Island Station · Konbini', time: 'Late Night', bg: 'port-island-konbini-night', music: 'tender' },
       { n: "There were no trains until five, so they bought two cartons of strawberry milk and a bag of rice crackers from the all-night konbini by the station and sat on the step outside under the buzzing white sign, with the moths going round it and the moon low and yellow over the bay." },
@@ -278,7 +278,7 @@
       { s: 'chaewon', f: 'neutral', t: "Can I tell you the reason? For all of it? I never told anyone the reason. In any of them." },
       { s: 'chaewon', f: 'neutral', t: "When I was nine, there was a school trip. A bus. We stopped at a rest stop on the motorway so everybody could pee. I went to the toilet and there was a queue and I was the last one, and when I came out, the bus was going. Pulling out. I saw the back of it. I saw my friend's head in the back window." },
       { s: 'chaewon', f: 'neutral', t: "The teacher counted. She stood at the front and counted us. She got the right number. She'd counted the driver. Or a bag. Or she counted somebody twice. She got the right number, and I wasn't on the bus." },
-      { s: 'chaewon', f: 'sad', t: "I waited two hours. On a bench outside a rest stop, by the vending machines. Nobody noticed I was gone until they counted again at the hotel. Two hours. I didn't cry. I sat very straight so I'd look like somebody who was meant to be there." },
+      { s: 'chaewon', f: 'sad', t: "I waited two hours. On a bench outside a rest stop, by the vending machines. Nobody noticed I was gone until they counted again at the hotel. Two hours.{|} I didn't cry. I sat very straight so I'd look like somebody who was meant to be there." },
       { n: "She turned the crushed carton round on the step with one finger, a quarter turn, another quarter." },
       { s: 'chaewon', f: 'neutral', t: "And here's the thing. Here's the thing that made me sit down on the floor in the atrium, in June, the night we came." },
       { s: 'chaewon', f: 'serious', t: "It happened in all three. Everything else is different. Different schools, different cities, different mothers, practically. But that day is the same in all three of me. The same rest stop. The same bench. The same can of grape soda I bought with the coins in my pocket and didn't drink. It's the one day I've got three of, and they're exactly the same." },
@@ -294,7 +294,7 @@
           { s: 'chaewon', f: 'flustered', t: "...Oh my God. I do. I'm doing it now. I've done it my whole life. Nobody ever said." }
         ] },
         { t: "(Don't say anything. Open the rice crackers and give her the first one.)", notes: 2, then: [
-          { n: "Solar tore the bag open and held it out. Chaewon took one, and ate it, and took another, and they sat crunching in the buzzing light for a long time, which seemed to be what she'd wanted, someone who heard it and didn't make it into anything." }
+          { n: "Solar tore the bag open and held it out. Chaewon took one, and ate it, and took another, and they sat crunching in the buzzing light for a long time, which seemed to be what she'd wanted, someone who heard it and didn't make it into anything.", sfx: 'bag' }
         ] }
       ] },
       { n: "After a while she took the notebook out of her back pocket and turned it over, to the back page, to the heading in the small hard hand. RULES. There were a lot of them now. Solar could read some, upside down. *Don't open for voices.* *Twos.* *Light on.* *Count the stairs going down as well as up.* *If Kazu's saucer is upside down don't touch it, let her.*" },
@@ -306,8 +306,8 @@
           { n: "She drew a box round it. Then a second box round the first." }
         ] },
         { t: "(Write: *Never count alone.*)", notes: 3, flag: 'eqx-chaewon-rule-twos', then: [
-          { n: "Solar wrote it, and underlined *alone*, and gave the pencil back. Chaewon looked at it and nodded, the way you nod at a doctor's instructions you know you'll follow." },
-          { s: 'chaewon', f: 'neutral', t: "Never count alone. Okay. Then you'll have to come back. That's how rules work. You wrote it. You're in it now." }
+          { n: "Solar wrote it, and underlined *alone*, and gave the pencil back. Chaewon looked at it and nodded, the way you nod at a doctor's instructions you know you'll follow.", sfx: 'scratch' },
+          { s: 'chaewon', f: 'neutral', t: "{!Never count alone.!} Okay. Then you'll have to come back. That's how rules work. You wrote it. You're in it now." }
         ] },
         { t: "(Write: *Somebody counts Chaewon.* Then underneath, small, your initial.)", notes: 3, flag: 'eqx-chaewon-rule-counted', then: [
           { n: "Chaewon read it upside down while Solar was still writing it, which was cheating, and by the time Solar got to the *S* her hand had come up over her own mouth." },
@@ -325,13 +325,13 @@
       { s: 'chaewon', f: 'neutral', t: "...She doesn't sleep, I think. I've never once come in and found her asleep. I count her too. Every time. She's always one." },
       { s: 'chaewon', f: 'neutral', t: "Go home in the light, Solar. It's light now. That's the rule." },
       { n: "She stepped over the sill. Into the garden, past Mrs. Oka, who touched her hair as she went by with one gloved hand, lightly, the way you'd straighten a picture; and Chaewon, on the path, without turning round, held up one finger over her shoulder at Solar in the gate, the way the doorman had lifted his rice ball. One in." },
-      { n: "Mrs. Oka smiled at Solar across the threshold. She didn't ask her in again. She only stood there with the open gate beside her and the steam coming out past her, warm and kind and patient, as if she had all the mornings in the world to wait, and after a moment she knocked, lightly, twice, on the gatepost, the way you'd tell a child supper was on the table." }
+      { n: "Mrs. Oka smiled at Solar across the threshold. She didn't ask her in again. She only stood there with the open gate beside her and the steam coming out past her, warm and kind and patient, as if she had all the mornings in the world to wait, and after a moment she knocked, lightly, twice, on the gatepost, the way you'd tell a child supper was on the table.", sfx: 'knock-2' }
     ] },
     { after: '10/1', title: '3: zero', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'tender', scene: [
       { bg: 'clubescapade' },
       { n: "At six o'clock, before it opened, Club Escapade was the saddest room on Port Island, and Chaewon loved it." },
       { n: "The doorman let her in at a quarter to with the shutter halfway up, so you had to duck under it, and then pulled it down again behind you, and inside there was only the work light, one bare bulb in a cage hanging over the bar, and everything else was gray: the floor mopped and drying in long swirls, the chairs upside down on the tables with their legs in the air like dead beetles, the stage with nothing on it but a coil of cable and a broom. It smelled of bleach and old beer and the cold breath of the air conditioning, which they ran for an hour before the doors to get the room down from the heat of the day. October had turned, but the afternoons hadn't heard." },
-      { n: "Chaewon stood in the middle of the empty floor with the counter in her hand and pressed the little reset button on its side with her thumb, and the numbers in the window rolled back, *click-click-click-click*, all the way down." },
+      { n: "Chaewon stood in the middle of the empty floor with the counter in her hand and pressed the little reset button on its side with her thumb, and the numbers in the window rolled back, *click-click-click-click*, all the way down.", sfx: 'click' },
       { ifFlag: 'eqx-bd-chaewon-none', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "Eleven minutes. That was the record, from the beach steps in August, eleven whole minutes of not counting anything, and Chaewon had told her since that she went for it some mornings, here, before the doors, with the counter in her pocket and her thumb off the button. She'd never beaten it. She said that was all right. She said it was nice to have a number that was only hers." }
       ] },
@@ -354,7 +354,7 @@
           { s: 'chaewon', f: 'happy', t: "...Same number. Look at that. Two people, same number." }
         ] }
       ] },
-      { n: "They set the chairs down together, because there was nothing else to do until eight and because Chaewon couldn't stand still in a room for long anymore. Every chair came down off a table with a little wooden knock, and she counted them under her breath as they landed, and Solar let her." },
+      { n: "They set the chairs down together, because there was nothing else to do until eight and because Chaewon couldn't stand still in a room for long anymore. Every chair came down off a table with a little wooden knock, and she counted them under her breath as they landed, and Solar let her.", sfx: 'thud' },
       { ifFlag: 'dead.shinjiro', then: [
         { s: 'chaewon', f: 'sad', t: "At the funeral I counted. I didn't want to. I stood at the back with the girls and I counted everyone in the hall, and then I counted again, and I kept getting one less than the chairs." },
         { s: 'chaewon', f: 'sad', t: "...That one was right, though. That's the worst one I ever got right." }
@@ -375,7 +375,7 @@
           { s: 'chaewon', f: 'neutral', t: "The fathers sleep through it. Their rooms are at the front. Mr. Kim snores. I count his snores too, sometimes, just to have a number that's only one man." }
         ] }
       ] },
-      { n: "She'd set down the last chair. She stood with both hands on its back, looking at the empty floor, at the gray swirls of the mop drying on it, and Solar watched her hold the thought and not let it go anywhere, the way you hold a glass of something too hot to put down and too hot to drink." },
+      { n: "She'd set down the last chair. She stood with both hands on its back, looking at the empty floor, at the gray swirls of the mop drying on it, and Solar watched her hold the thought and not let it go anywhere, the way you hold a glass of something too hot to put down and too hot to drink.", sfx: 'set-down' },
       { choose: [
         { t: "Chaewon. Why are you still in that house?", notes: 3, then: [
           { s: 'chaewon', f: 'neutral', t: "I don't know." },
@@ -401,12 +401,12 @@
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Evening', bg: 'clubescapade', music: 'eerie', soft: true },
       { n: "They sat on the edge of the stage with their legs hanging over, in the cold air, in the one light. Seven o'clock. Out beyond the shutter the mall was filling up for the evening; you could hear it faintly, a muffled sea of voices and the music from the shoe shop, as if the whole world were happening in another room." },
-      { n: "Chaewon had the notebook open on her knees to the back page. RULES. It had gone onto a second page. Solar could see her own handwriting near the top of the first one, in among all of Chaewon's, leaning forward, looping." },
+      { n: "Chaewon had the notebook open on her knees to the back page. RULES. It had gone onto a second page. Solar could see her own handwriting near the top of the first one, in among all of Chaewon's, leaning forward, looping.", sfx: 'book-open' },
       { s: 'chaewon', f: 'neutral', t: "In two of them I go home and walk past Sakura in the street and don't know her. I've seen it. I remember it. I remember not saying hello. In one I've never once seen Kazuha's face. It's only in Songdo we're all in a room, and Songdo's... Songdo's one out of three. That's not good odds. I know odds." },
       { s: 'chaewon', f: 'sad', t: "Here's the only place I can count to five. I said that to you. In the summer. On the fountain. I said it like it was a joke." }, // Dec 12 2026 (review) (rank 1 can fall in July)
       { s: 'chaewon', f: 'neutral', t: "It's not a joke. It's the only thing I've got that's true every morning. Five at the end of the table. Five of us at breakfast, and I count it, and it's five." },
       { n: "She turned to look at Solar. Her face in the work light was very young and very tired and set, the face of a girl on a bench at a rest stop with her back straight and her hands folded, waiting to look like someone who was meant to be there." },
-      { s: 'chaewon', f: 'serious', t: "So give me a number. Please. Just one. *Five.* Five at breakfast, every morning, here, where I can count us. You know how this place works better than anybody. Give me five and I'll write it at the top. Above everything. Rule one. And I'll stop unpacking the bag and I'll stop lying awake. I'll just. Stop counting. For once. It'll already be counted." },
+      { s: 'chaewon', f: 'serious', t: "So give me a number. Please. Just one. {!*Five.*!} Five at breakfast, every morning, here, where I can count us. You know how this place works better than anybody. Give me five and I'll write it at the top. Above everything. Rule one. And I'll stop unpacking the bag and I'll stop lying awake. I'll just. Stop counting. For once. It'll already be counted." },
       { choose: [
         { t: "Five. Five at breakfast, every morning, here. Write it at the top.", notes: 3, tally: { cakes: 1, 'asks.chaewon': 'yes' }, then: [
           { n: "It was the easiest number she'd ever given anyone. Word for word what Chaewon had asked for, and she watched it go in: the counter-hand loosened first, then the jaw, then Chaewon bent over the notebook and wrote it at the top of the first page, above everything, in the round careful hand, and boxed it, twice." },
@@ -415,15 +415,15 @@
         ] },
         { t: "Not for you. For me. I need to know where you are. All five of you, every morning.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.chaewon': 'yes' }, flag: 'eqx-asked-chaewon', then: [
           { n: "It wasn't a number. It wasn't what Chaewon had asked for. It was bigger than that. It was Solar's own, and Chaewon heard that it was, and stared at her." },
-          { s: 'chaewon', f: 'surprised', t: "...You need to know? You?" },
+          { s: 'chaewon', f: 'surprised', t: "...You need to know? {~You?~}" },
           { s: 'chaewon', f: 'happy', t: "Okay. Then that's— okay. Then we're staying because you need it. That's a better rule than mine. That's rule one." },
           { n: "She wrote it at the top and boxed it twice and laughed while she did it, a little wet, and then took Solar's hand without looking and held it on the stage between them, hard, the way you'd hold the rail on a bus; and Solar felt the grip close, and felt herself counted, one, pressed, and something small and warm go down her arm and into Chaewon's cold fingers like change into a till." }
         ] },
         { t: "We all go home, Chaewon. That's the only way anyone's ever counted right.", notes: 2, tally: { 'asks.chaewon': 'no' }, then: [
           { n: "Chaewon looked at her for a long moment. Then she nodded, once, the way she'd nodded at the procedure for a fire." },
-          { s: 'chaewon', f: 'sad', t: "...Home. Two out of three where I don't know anyone. Okay. I know. I know that's the answer. I knew it before I asked." },
+          { s: 'chaewon', f: 'sad', t: "...Home. Two out of three where I don't know anyone. Okay. I know. I know that's the answer. {.I knew it before I asked..}" },
           { s: 'chaewon', f: 'neutral', t: "I just wanted one person to give me the wrong number on purpose. So I'd know what it looked like written down." },
-          { n: "She didn't write anything. She closed the notebook and put her thumb back on the counter and kept it there, and didn't take it off again all night." }
+          { n: "She didn't write anything. She closed the notebook and put her thumb back on the counter and kept it there, and didn't take it off again all night.", sfx: 'book-close' }
         ] },
         { t: "That rule's yours to write. Not mine. You get to say where you stay.", notes: 2, tally: { choose: 1, 'asks.chaewon': 'choose' }, then: [
           { n: "Chaewon didn't say anything. She looked at the notebook, at the empty space at the top of the page above all the other rules, and held the pencil over it, and Solar watched her not write in it, the way you watch someone not step off a ledge." },
@@ -435,7 +435,7 @@
       ] },
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Evening', bg: 'clubescapade-outside', music: 'city', soft: true },
-      { n: "At eight the shutter went up and the purple came on and the bass came up through the floor, and the doorman took his place on his stool with his rice ball, and the line was already there, out past the shuttered flower shop, fanning itself with flyers in the last of the warm weather." },
+      { n: "At eight the shutter went up and the purple came on and the bass came up through the floor, and the doorman took his place on his stool with his rice ball, and the line was already there, out past the shuttered flower shop, fanning itself with flyers in the last of the warm weather.", sfx: 'rattle' },
       { n: "Solar counted the first ten in with her. *Click.* On the sill, not the step. Couples were two. Chaewon didn't watch her doing it this time, only stood beside her with her own counter going, and once, between people, without looking round, leaned over very slightly so their shoulders touched, and leaned back." },
       { s: 'chaewon', f: 'neutral', t: "You're one I always get right. Did you know that? Every time you come, I count you in and I count you out and it's right. Every single time." },
       { s: 'chaewon', f: 'neutral', t: "So come. That's all. Just come. I like having one I get right." },
@@ -454,7 +454,7 @@
         { n: "She'd been at the dorm gate at six in the morning on Sunday. Solar had seen her there, coming up the hill from the school with the others in the red-gray dawn: a small straight figure at the gatepost in a borrowed coat with the counter in her fist, who hadn't been told anything and had come anyway, and who had pressed it, once, for every person who came up the road." },
         { ifFlag: 'dead.shinjiro', then: [
           { s: 'chaewon', f: 'sad', t: "I knew before anybody said. On Sunday. I counted you all up the hill and I got one less than I counted down on Saturday night, and I stood there and I counted again, and I counted again, and Ken-kun came past me last with his hand in Koromaru's fur and looked at the counter in my hand and I put it in my pocket." },
-          { s: 'chaewon', f: 'sad', t: "...I'm sorry. I'm sorry I counted. Somebody should've been looking at your faces and I was looking at a number." }
+          { s: 'chaewon', f: 'sad', t: "...I'm sorry. {~I'm sorry I counted.~} Somebody should've been looking at your faces and I was looking at a number." }
         ], else: [
           { s: 'chaewon', f: 'neutral', t: "I counted you up the hill. On Sunday. Everybody I counted down on Saturday came back up. Bandaged. Somebody carrying somebody. But the same number. I stood at the gate and said it out loud to nobody, *same number*, and Mitsuru-ssi heard me and put her hand on my head going past. She didn't say anything. She's never touched me before." }
         ] }
@@ -472,7 +472,7 @@
       ], else: [
         { ifChoice: { 'asks.chaewon': 'no' }, then: [
           { n: "She didn't look rested. She looked like somebody who'd been holding something heavy at arm's length for three weeks and couldn't find anywhere to put it down: the straight back straighter, the knuckles of her counting hand white, a little blue under both eyes that the purple light made worse. She was pressing the counter even between people. Solar watched her do it twice, *click*, on nothing, and catch herself, and wind it back with her thumbnail." },
-          { s: 'chaewon', f: 'neutral', t: "You said home. In the club. That's the answer. I wrote it down, you know. Not at the top. Further down. *Home is the answer.* I believe it. I do." },
+          { s: 'chaewon', f: 'neutral', t: "You said home. In the club. That's the answer. I wrote it down, you know. Not at the top. Further down. {_*Home is the answer.*_} I believe it. I do." },
           { s: 'chaewon', f: 'serious', t: "So until home I need to know where everybody is. All the time. Every minute. Because if we're going, we're going all together, on the same day, and nobody gets left on a bench." }
         ], else: [
           { n: "She had the pencil behind her ear. Still. Three weeks on, worn down shorter, the end of it chewed flat, and she kept touching it between people the way she'd touched it on the stage in the work light, as if checking a key." },
@@ -496,7 +496,7 @@
         { n: "Further up, between Ken and Akihiko, one name, and the boxes after the twenty-third of October. Nothing in them. Not a cross, not a circle. Just a line ruled under the name, very straight, with the ruler, and the boxes beyond it left white." }, // Dec 12 2026 (review) (date: 10/23)
         { s: 'chaewon', f: 'sad', t: "I didn't have a mark for that. I never needed one. I sent to him the first night after, by accident. My thumb did it. And nobody answered, and it was the right number, it was the only number that was right." }
       ] },
-      { n: "She turned to the next page and held out the pencil. Solar's own name wasn't anywhere in the column." },
+      { n: "She turned to the next page and held out the pencil. Solar's own name wasn't anywhere in the column.", sfx: 'page' },
       { s: 'chaewon', f: 'flustered', t: "I didn't put you on. I didn't know if I was allowed. You're the one who goes down there. You've got enough people knowing where you are." },
       { s: 'chaewon', f: 'neutral', t: "...Can I put you on? You don't have to say yes. You can say no. I'll still count you in my head. I'll just be quieter about it." },
       { choose: [
@@ -517,13 +517,13 @@
 
       { place: 'Paulownia Mall · Fountain', time: 'Night', bg: 'paulownia-mall-night', music: 'mystery', soft: true },
       { n: "At ten to twelve she sent it." },
-      { n: "She did it with the notebook open on her knee and the phone in her right hand and her lips moving, the way she did everything, sending each one by hand, name by name, one word each, because a group message, she said, didn't count, you couldn't tell who'd seen it. Solar's own phone buzzed in her pocket halfway down. *here?* She sent back *here*, lowercase, no full stop, with Chaewon right beside her, and watched her put the first tick of the night in the top box of the column in the round careful hand." },
+      { n: "She did it with the notebook open on her knee and the phone in her right hand and her lips moving, the way she did everything, sending each one by hand, name by name, one word each, because a group message, she said, didn't count, you couldn't tell who'd seen it. Solar's own phone buzzed in her pocket halfway down. *here?* She sent back *here*, lowercase, no full stop, with Chaewon right beside her, and watched her put the first tick of the night in the top box of the column in the round careful hand.", sfx: 'scratch' },
       { n: "Then they came. Back down the island in the cold, one after another, little lights on the screen. Hanni in four seconds, *here*, the way she'd answer a fire alarm. Mitsuru, *Present.*, with a capital and a full stop, every night, Chaewon said, she couldn't help herself. Akihiko, *Here. 11k today*. Junpei and his dancing man. Haechan, *here. go to bed*. Sakura, *present and accounted for, and that's*, and nothing after it, and Chaewon looked at that one a little longer than the rest before she ticked it. Kazuha, the same word in two languages. Eunchae, a photograph of the ceiling of the big room, with the light on." },
       { n: "Chaewon ticked. Her lips moved. The column filled from the top down. The circles at the bottom stayed circles. And at four minutes to, she put the pencil down on the notebook and let out a breath that seemed to come up from her shoes, the way it had in August with two counters side by side in the purple light." },
       { s: 'chaewon', f: 'neutral', t: "All in. All of them. That's every one there is." },
       { n: "At twelve the town went red." },
       { dark: true },
-      { n: "It came the way it always came, all at once, the lamps along the mall dying in one breath and the hum of the vending machines stopping dead, and the dry fountain basin filling up with the color like a dish being filled from below; and on the far side of the mall, by the shuttered shoe shop, a coffin stood upright where a night cleaner had been pushing his machine, turned a few degrees off true, toward the water." },
+      { n: "It came the way it always came, all at once, the lamps along the mall dying in one breath and the hum of the vending machines stopping dead, and the dry fountain basin filling up with the color like a dish being filled from below; and on the far side of the mall, by the shuttered shoe shop, a coffin stood upright where a night cleaner had been pushing his machine, turned a few degrees off true, toward the water.", sfx: 'glitch' },
       { cg: 'eqx-one-over' },
       { n: "Chaewon's phone lit up on the notebook." },
       { n: "It shouldn't have. Nothing lit up in the red; you learned that the first week. The screen came on anyway, the color of the hour, dim and wrong, the way a screen looks from under water. One new message. No name above it. No number. A blank line where the sender should have been, as if whoever it was had come in without being counted at the door." },
@@ -538,7 +538,7 @@
       { cg: null },
       { choose: [
         { t: "It's not ours. Don't count it.", notes: 3, flag: 'eqx-chaewon-over-not-ours', then: [
-          { n: "Chaewon looked at her. Then she turned the notebook over, to the back, to RULES, and wrote it under the last one in the square hard hand, pressing so hard the pencil squeaked: *Over is not ours.*" },
+          { n: "Chaewon looked at her. Then she turned the notebook over, to the back, to RULES, and wrote it under the last one in the square hard hand, pressing so hard the pencil squeaked: *Over is not ours.*", sfx: 'scratch' },
           { s: 'chaewon', f: 'neutral', t: "Okay. Not ours. It doesn't get a box. It doesn't get a tick. It doesn't get a circle." },
           { s: 'chaewon', f: 'neutral', t: "...It doesn't get anything. That's the worst thing I can do to somebody. Leave them off. I know exactly how bad that is." }
         ] },
@@ -564,7 +564,7 @@
         { place: 'Kirijo Guesthouse', time: 'Late Night', bg: 'kirijo-guesthouse-night', music: 'tender' },
         { n: "She walked Chaewon back to the guesthouse, because it was twos after dark, and because the guesthouse was on the way to nowhere and Solar didn't care. Up the station road with the wind in their faces, the two of them in step, past the shuttered bakery and the bins, to the glass doors and the night manager's empty desk and the stairs." },
         { n: "Chaewon stopped on the second step and counted the windows of the second floor from the inside, with her eyes on the ceiling, the way you'd count rooms you knew by heart." },
-        { s: 'chaewon', f: 'neutral', t: "Three in. Plus me. Four. Nobody in the kitchen downstairs. I listen. Every night. Nobody. You've no idea how good a nobody sounds." }
+        { s: 'chaewon', f: 'neutral', t: "Three in. Plus me. Four. Nobody in the kitchen downstairs. I listen. Every night. Nobody. {.You've no idea how good a nobody sounds..}" }
       ], else: [
         { place: 'Iwatodai · River Street', time: 'Late Night', bg: 'eqx-oka-gate', music: 'eerie' },
         { n: "She walked Chaewon home, because it was twos after dark, down off the island and over the bridge with every lamp lit and the wind coming up the river hard enough to make their eyes run, down the river street to the boarding house gate." },
@@ -608,11 +608,11 @@
           { s: 'chaewon', f: 'neutral', t: "I wore it down. To nothing. It's a stub in my pocket now. I keep it. I'm not using a new one for that. That one's the one I'll write it with. If I write it. When. If." }
         ] }
       ] },
-      { n: "Solar gave her own coat in. Chaewon tore her a ticket, *eighty*, and pinned the other half to the collar, and hung it on the rail, and then, instead of handing the ticket over, she leaned across the half-door and tucked it into the pocket of Solar's shirt herself, and patted it flat, the way you'd tuck a note into a child's lunchbox." },
+      { n: "Solar gave her own coat in. Chaewon tore her a ticket, *eighty*, and pinned the other half to the collar, and hung it on the rail, and then, instead of handing the ticket over, she leaned across the half-door and tucked it into the pocket of Solar's shirt herself, and patted it flat, the way you'd tuck a note into a child's lunchbox.", sfx: 'page' },
       { s: 'chaewon', f: 'neutral', t: "Come round. Through the flap. You can help me. You're allowed back here, I'm saying you are." },
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Night', bg: 'clubescapade-cloakroom', music: 'tender', soft: true },
-      { n: "The cloakroom was a narrow room behind the counter that smelled of wet wool and other people's perfume, with a single caged bulb in the ceiling and one long chrome rail down the length of it, and the coats hanging in their numbered rows, dark and damp and heavy, shoulder to shoulder, so that when you walked down the middle of the room you walked between them, and they moved a little as you passed, as if they'd turned to look." },
+      { n: "The cloakroom was a narrow room behind the counter that smelled of wet wool and other people's perfume, with a single caged bulb in the ceiling and one long chrome rail down the length of it, and the coats hanging in their numbered rows, dark and damp and heavy, shoulder to shoulder, so that when you walked down the middle of the room you walked between them, and they moved a little as you passed, as if they'd turned to look.", sfx: 'steps-wood' },
       { n: "Chaewon had a stool at the back, between the end of the rail and the wall. On the wall beside it was a hook, low down, with a black sports bag hanging on it. Big. Zipped. With a ticket pinned to the strap, like a coat." }, // Dec 12 2026 (review) (a hook is on the wall)
       { s: 'chaewon', f: 'neutral', t: "Forty-one. It's mine. I packed it again. The third time." },
       { s: 'chaewon', f: 'neutral', t: "I brought it here so it wouldn't be in the house when I decide. That's all. I don't want to decide in that house. I want to decide somewhere with a ticket on it." },
@@ -632,16 +632,16 @@
       { n: "There was a coat on it. A man's raincoat, gray, belted, the kind every office worker on the island wore from October to March, with the collar turned up as if somebody had just taken it off against the rain. The ticket pinned to its collar was yellowed. The ink had run. You could still read it." },
       { n: "*1*." },
       { s: 'chaewon', f: 'neutral', t: "It was here in June. On my first night. The cloakroom girl said it was here when she started, in the spring. Nobody's ever come for it. The manager says throw it out. I said I'd do it. I haven't." },
-      { s: 'chaewon', f: 'neutral', t: "Ticket one. The first one. Before anybody. I count it every night when I do the rail and it's always there, and it's always one, and I think, that's one. That's one still inside." },
+      { s: 'chaewon', f: 'neutral', t: "Ticket one. The first one. Before anybody. I count it every night when I do the rail and it's always there, and it's always one, and I think, that's one. {.That's one still inside..}" },
       { choose: [
         { t: "(Go and check the pockets.)", notes: 2, flag: 'eqx-chaewon-coat-pockets', then: [
-          { n: "Solar went down the rail between the wet coats to the first hook and put her hand in the right-hand pocket of the gray raincoat. It was cold. Not damp. Cold, the way a stone is cold, all the way through the cloth. There was something in the bottom." },
+          { n: "Solar went down the rail between the wet coats to the first hook and put her hand in the right-hand pocket of the gray raincoat. It was cold. Not damp. Cold, the way a stone is cold, all the way through the cloth. There was something in the bottom.", sfx: 'cloth' },
           { n: "A rice cake. White, round, in a twist of wax paper. She took it out and held it on her palm under the caged bulb. Five months on a hook, at least. It should have been hard as a tooth. She pressed it with her thumb and it gave, soft and fresh and yielding, the way they were on the plate on the table at the boarding house, still faintly warm, as if somebody had made it that afternoon." },
           { n: "She put it back in the pocket. She didn't know why. It seemed important that it be back where it had been. Chaewon, on her stool at the other end of the rail, had watched the whole thing, and didn't ask what it was, which meant she knew." }
         ] },
         { t: "Leave it on its hook. It's not ours.", notes: 3, flag: 'eqx-chaewon-coat-left', then: [
           { s: 'chaewon', f: 'neutral', t: "...Not ours. Like the one over." },
-          { s: 'chaewon', f: 'neutral', t: "Okay. It can stay. It can stay there till spring. I'll count around it. I'm good at counting around things." },
+          { s: 'chaewon', f: 'neutral', t: "Okay. It can stay. It can stay there till spring. I'll count around it. {_I'm good at counting around things._}" },
           { n: "She didn't look at it again. Solar did, once, going past. The collar was turned up. As if against weather. As if somebody had only just taken it off and stepped out of it into the room, and was somewhere in the room now, without it." }
         ] },
         { t: "Why do you keep it, Chaewon?", notes: 3, flag: 'eqx-chaewon-coat-why', then: [
@@ -650,11 +650,11 @@
           { s: 'chaewon', f: 'neutral', t: "...So it can stay. Everybody who comes in gets to go out with what they came in with. Even ticket one." }
         ] }
       ] },
-      { n: "Out on the floor the DJ had started. The bass came through the wall and through the coats, so that the whole rail hummed with it, the hangers ticking very faintly against the chrome." },
+      { n: "Out on the floor the DJ had started. The bass came through the wall and through the coats, so that the whole rail hummed with it, the hangers ticking very faintly against the chrome.", sfx: 'metal' },
       { n: "Chaewon sat on her stool with her knees together and her hands folded on them. Straight back. Solar sat on the floor against the wall beside the bag, the way she'd sat on the floor of the DJ booth in August." },
       { s: 'chaewon', f: 'neutral', t: "Can I tell you the end? Of the rest-stop thing. I never told you the end." },
       { s: 'chaewon', f: 'neutral', t: "The teacher's husband came and got me. In his car. He drove me to the hotel. He gave me a whole packet of mints in the car and said I was very brave, and I ate all of them, and was sick in the car park." },
-      { s: 'chaewon', f: 'neutral', t: "And my mother found out at the end of the trip. When I got home. In all three, she found out at the end. And in all three— it's three different women, Solar, they don't look alike, they don't cook alike, one of them doesn't even like me very much— in all three of them, she said the same thing." },
+      { s: 'chaewon', f: 'neutral', t: "And my mother found out at the end of the trip. When I got home. In all three, she found out at the end. And in all three— it's {!three different women!}, Solar, they don't look alike, they don't cook alike, one of them doesn't even like me very much— in all three of them, she said the same thing." },
       { s: 'chaewon', f: 'sad', t: "*But you're fine. Look at you. You were always fine.*" },
       { n: "The coats hummed on the rail. Somebody laughed out on the floor, high, too loud, and the bass rolled over it." },
       { s: 'chaewon', f: 'neutral', t: "And I was. Look at me. I'm always fine. I'm so good at fine. I'm the best at it of anybody I know, except maybe you." },
@@ -674,19 +674,19 @@
       ] },
 
       { place: 'Paulownia Mall · Club Escapade', time: 'The Red Hour', bg: 'clubescapade-cloakroom', music: 'eerie' },
-      { n: "They didn't leave before twelve. Neither of them suggested it. The red came while they were sitting there, between one bass note and the next: the bulb in its cage went out, and the hum in the wall stopped, and the coats stopped ticking on the rail, and the color came in under the cloakroom door like water under a door in a flood, and filled the room from the floor up." },
+      { n: "They didn't leave before twelve. Neither of them suggested it. The red came while they were sitting there, between one bass note and the next: the bulb in its cage went out, and the hum in the wall stopped, and the coats stopped ticking on the rail, and the color came in under the cloakroom door like water under a door in a flood, and filled the room from the floor up.", sfx: 'glitch' },
       { dark: true },
       { n: "In the red the coats were only coats. Wet wool, in rows, hanging very still. Chaewon got up off her stool without a word and walked down the rail between them with her lips moving, counting, the way she counted the floor from the booth, and Solar got up and went after her, because she'd written *never count alone* or *wait however long* or *somebody counts Chaewon* on the back page of a notebook in August and whatever she'd written she'd meant." },
       { n: "Eighty. Seventy-two. Forty-one, the bag. Down the numbers, down the rail, to the far end, to the first hook." },
       { n: "The first hook was empty." },
-      { n: "No gray coat. No yellowed ticket. A bare chrome hook in the red light with nothing on it, and on the floor under it, on the boards, a small damp patch the shape of somebody standing, as if a person had stood there for a long time in a wet raincoat, dripping, and had only just now walked away." },
+      { n: "No gray coat. No yellowed ticket. A bare chrome hook in the red light with nothing on it, and on the floor under it, on the boards, a small damp patch the shape of somebody standing, as if a person had stood there for a long time in a wet raincoat, dripping, and had only just now walked away.", sfx: 'drip' },
       { s: 'chaewon', f: 'neutral', t: "...Don't go and look." },
       { s: 'chaewon', f: 'serious', t: "That's a rule. That's always been a rule. You don't go looking for the one that's still inside. You sit and you wait for the lights." },
       { n: "They sat and waited for the lights. On the floor, at the far end, by the bag, with their backs to the wall and their shoulders touching and the empty hook in front of them where they could see it the whole time. Chaewon held the counter in both hands in her lap. She didn't press it. Out on the dance floor, beyond the wall, two hundred and something coffins stood facing the water, and somewhere among them, or not among them, something in a gray raincoat walked about in the red with its collar turned up, and Solar listened for it the whole hour, and never once heard it, and that was worse." },
       { dark: false },
       { n: "At one the bulb came back on. The bass came back mid-bar. The coats ticked against the rail." },
       { n: "On the first hook, the gray raincoat hung where it had always hung, collar up, ticket one pinned to it, perfectly dry." },
-      { n: "Chaewon looked at it. She didn't say anything for a long time. Then she took the pencil stub out of her pocket and opened the notebook to the back page and wrote, very small, in the square hard hand, under all the others: *Now I know what it wears.*" },
+      { n: "Chaewon looked at it. She didn't say anything for a long time. Then she took the pencil stub out of her pocket and opened the notebook to the back page and wrote, very small, in the square hard hand, under all the others: *Now I know what it wears.*", sfx: 'book-open' },
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Late Night', bg: 'clubescapade-outside', music: 'tender', soft: true },
       { n: "At two she gave the coats back. Every one, to every ticket, in the ugly white light, and every person who came to the half-door went out into the rain with what they'd come in with, and she counted them out on the counter, backward, and at the end there was one, and they both knew which one, and neither of them said it." },
@@ -708,7 +708,7 @@
           { s: 'chaewon', f: 'happy', t: "...Okay. Two people, same number. That's better than paper. Paper gets wet." }
         ] }
       ] },
-      { n: "She walked out with Solar to the top of the escalator, where the rota said Hanni would be waiting at the bottom with an umbrella, and was, arms folded, waving from the shoulder. Chaewon stopped at the top. She held the counter up where Solar could see it, the way she had in October, and pressed it, once, deliberately. One out." },
+      { n: "She walked out with Solar to the top of the escalator, where the rota said Hanni would be waiting at the bottom with an umbrella, and was, arms folded, waving from the shoulder. Chaewon stopped at the top. She held the counter up where Solar could see it, the way she had in October, and pressed it, once, deliberately. One out.", sfx: 'steps-concrete' },
       { n: "And then, after a second, as if she'd thought better of it, or worse, she pressed it again." },
       { n: "Two. Solar looked back at her from halfway down the moving steps. Chaewon was looking at the counter in her own hand, at the number in its little window, frowning at it, as if she didn't know who the second one was, and didn't know why her thumb had done it, and wasn't sure, yet, whether to wind it back." }
     ] },
@@ -721,19 +721,19 @@
       { s: 'chaewon', f: 'happy', t: "True. It's true. Nobody here." },
       { n: "Solar had seen her do it in October, and had thought it was the saddest and sweetest thing in the building. She looked at the counter. Zero. She looked at Chaewon, standing in the room, in her coat, holding it, her breath going up white in the work light." },
       { n: "And the thing that had been sitting at the back of her head since the cloakroom, since the second click at the top of the escalator, turned round and showed her its face." },
-      { s: 'solar', f: 'surprised', t: "...Chaewon. You're in the room." },
+      { s: 'solar', f: 'surprised', t: "...Chaewon.{|} You're in the room." },
       { s: 'chaewon', f: 'neutral', t: "What?" },
       { s: 'solar', f: 'serious', t: "It says zero. You're standing in it." },
       { n: "Chaewon looked down at the counter. Then at the room. Then at her own feet, on the gray floor, in the middle of the swirls of the dried mop, as if she'd been asked to find something in a drawer she'd thought was empty." },
       { s: 'chaewon', f: 'neutral', t: "...That's not— no. That's not how it works. The counter's not for me. I'm the one holding it. You don't count the one holding it." },
       { s: 'solar', f: 'neutral', t: "Who says?" },
       { n: "Chaewon opened her mouth to say who said. Nothing came out. She stood there with her mouth open in the cold, and Solar watched it go through her, slowly, the way cold goes through you when you step out of a warm room: the club at two every night, counting everyone out, and the number at the end that was always one, and never once, in five months, the number that would have been two if she'd counted herself out too. The bench at the rest stop. The teacher at the front of the bus. The right number, and her not on it." },
-      { s: 'chaewon', f: 'sad', t: "...I don't. I never do. Rooms, buses, the table. I count everybody else and I don't— I'm not in it. I'm never in it." },
+      { s: 'chaewon', f: 'sad', t: "...I don't. I never do. Rooms, buses, the table. I count everybody else and I don't— I'm not in it. {_I'm never in it._}" },
       { s: 'chaewon', f: 'sad', t: "I didn't know. Solar, I didn't *know*. I thought I counted everything." },
       { choose: [
         { t: "(Take her hand, the one with the counter in it. Put her thumb on the button. Press.)", notes: 3, flag: 'eqx-chaewon-self-pressed', then: [
           { n: "Solar took her hand. It was cold, the way it had been cold in August in the booth, and it didn't resist. She put Chaewon's own thumb on the little chrome button, and put her own thumb over it, and pressed." },
-          { n: "*Click.*" },
+          { n: "*Click.*", sfx: 'click' },
           { n: "The window rolled over. 0001. Chaewon looked at it with her face very still." }
         ] },
         { t: "Count the room again. Properly. Everyone in it.", notes: 3, flag: 'eqx-chaewon-self-counted', then: [
@@ -747,17 +747,17 @@
           { n: "Chaewon stared at it. Then, slowly, as if somebody had told her the procedure for a fire, she lifted her own counter and pressed it too. Two windows. Both one. She'd said it in August: same number." }
         ] }
       ] },
-      { s: 'chaewon', f: 'neutral', t: "...One." },
+      { s: 'chaewon', f: 'neutral', t: "...{.One..}" },
       { s: 'chaewon', f: 'sad', t: "That's me. That's— oh. Oh, that's so weird. That's so weird, I'm a number." },
       { n: "She laughed. It wasn't a light laugh or an easy one. It came out of her wet and startled and too loud for the empty room, and she put the back of her wrist against her mouth to stop it, and it didn't stop, and she sat down on the edge of the nearest upside-down table with the chair legs sticking up round her like a fence and laughed into her wrist until it turned, the way laughing does when it's gone on long enough, into the other thing. Solar sat down next to her on the table and didn't say anything. The counter sat in Chaewon's lap with its one in the window." },
       { n: "*You're one I always get right*, she'd said, at the rope, in October. Solar thought about it, sitting there. About all the nights she'd been counted in and counted out, and all the nights Chaewon had been the one at the door, and never in the number." },
 
       { place: 'Paulownia Mall · Club Escapade', time: 'Evening', bg: 'clubescapade', music: 'tender', soft: true },
-      { n: "They set the chairs down. Chaewon counted them under her breath. When they were done she turned the counter round in her fingers and didn't reset it. It still said one. She left it like that and put it in her pocket." },
+      { n: "They set the chairs down. Chaewon counted them under her breath. When they were done she turned the counter round in her fingers and didn't reset it. It still said one. She left it like that and put it in her pocket.", sfx: 'set-down' },
       { ifFlag: 'eqx-girls-left', then: [
         { s: 'chaewon', f: 'neutral', t: "We're at the guesthouse now. Since the tree. You know. Everybody knows." },
         { s: 'chaewon', f: 'neutral', t: "I didn't leave one sock. I made sure. I went round every room after the others were in the van with a bin bag and I took everything, hair ties, the soap, the sticker off the inside of the door, the marker writing I couldn't take so I scrubbed it till it went. I said *don't open for voices* to that door every night for five months and it heard me say it. I didn't want it to keep that." },
-        { s: 'chaewon', f: 'sad', t: "...And I cried in the van. Yunjin probably told you. I wasn't sad. I didn't want to go. I didn't *want* to go, Solar, there was a man in the tree and I didn't want to go. It was like being pulled out of a bath that's gone cold and you didn't notice it had gone cold." },
+        { s: 'chaewon', f: 'sad', t: "...And I cried in the van. Yunjin probably told you. I wasn't sad. I didn't want to go. I didn't *want* to go, Solar, {!there was a man in the tree!} and I didn't want to go. It was like being pulled out of a bath that's gone cold and you didn't notice it had gone cold." },
         { s: 'chaewon', f: 'neutral', t: "The guesthouse has a heater that clanks. Every hour, on the hour, three clanks. I count them. It's very relaxing. It's the only thing in my life that's never once been one over." }
       ], else: [
         { s: 'chaewon', f: 'neutral', t: "We're still there. In the house. Mitsuru-ssi's said twice we can move. I keep saying soon. Kazu won't leave the saucer. Eunchae won't leave without Kazu. Sakura won't say. And I keep counting, and it keeps coming out four, and four's right, so." },
@@ -790,7 +790,7 @@
 
       { place: 'Iwatodai Dorm · Solar\'s Room', time: 'The Red Hour', bg: 'solar-dormroom-night', music: 'mystery' },
       { n: "Solar answered it from her bed. *here*. Lowercase, no full stop. She lay in the dark with the phone on her chest and waited, the way you wait for a kettle." },
-      { n: "At twelve the room went red, and the phone, which should have gone dark with everything else, buzzed once against her breastbone instead." },
+      { n: "At twelve the room went red, and the phone, which should have gone dark with everything else, buzzed once against her breastbone instead.", sfx: 'beep' },
       { dark: true },
       { n: "Not Chaewon. Chenle, from the command room, where he sat with Fuuka every night with his hand-drawn map of the Well spread out on the desk and the comms headset round his neck." },
       { phone: [
@@ -806,7 +806,7 @@
       { n: "*Everybody's here.* Of course that was what it would say. It was the one thing it could say to her that she'd get on for." },
       { n: "She thought about the counter in Chaewon's pocket, still saying one. About how she'd have to go down there, and how she'd want Chaewon beside her when she did, not behind, not at the door with a clicker, but in the number, counted, for once in her life on the right side of the window. She'd tell her. She'd find a way to say it that wasn't asking. Tomorrow." },
       { dark: false },
-      { n: "At one the light came back, and at a quarter past the phone buzzed again." }, // Dec 12 2026 (review) (the red ends at one)
+      { n: "At one the light came back, and at a quarter past the phone buzzed again.", sfx: 'beep' }, // Dec 12 2026 (review) (the red ends at one)
       { phone: [
         { from: 'chaewon', t: "here?" }
       ], contact: 'chaewon' },
@@ -848,7 +848,7 @@
           { n: "And then she told her the rest. The rest stop. The bus. The woman at the front, and what she said at the end of the list. Somebody went past the rope uncounted. The doorman started counting on his fingers for her without being asked." }
         ] }
       ] },
-      { s: 'chaewon', f: 'neutral', t: "...A rest stop." },
+      { s: 'chaewon', f: 'neutral', t: "...{~A rest stop.~}" },
       { s: 'chaewon', f: 'sad', t: "Of course it's a rest stop. Of course it is. Where else would it be." },
       { n: "She handed the counter to the doorman. She did it without looking at him, the way you'd hand your coat to someone in a hurry, and he took it and went on clicking and didn't say anything, and she walked away from the rope to the dark glass of the closed flower shop and stood with her back to it and her hands in the jacket's long sleeves." },
       { s: 'chaewon', f: 'neutral', t: "I was nine. The class trip. The next morning, at the hotel, the teacher counted us back on and got to the end and said *and Chaewon* like she'd only just remembered me, like I was an extra, and the doors shut, and I sat at the back. Every year after that I made sure I was the one with the list. I didn't tell you that part. I told you about the bench." }, // Dec 12 2026 (review) (ranks 2 and 5: the bus left her at the stop, in all three)
@@ -871,16 +871,16 @@
       { n: "On the step, with a clipboard, there was a woman." },
       { n: "She had a gray raincoat on with the hood up. It came down to her shins. Solar couldn't see her face; she was turned to the coach's open door, reading names off the clipboard in a warm, pleasant, patient voice, a teacher's voice at the end of a long trip, and with every name a small sleepy face appeared at a window and smiled down and went back behind its curtain." },
       { n: "Chaewon stopped walking." },
-      { s: 'chaewon', f: 'neutral', t: "...That's the coat." },
+      { s: 'chaewon', f: 'neutral', t: "...{_That's the coat._}" },
       { s: 'chaewon', f: 'neutral', t: "Hook one. In the cloakroom. Since spring. That's it, that's the actual coat, there's the button that doesn't match. I put it on a hanger every night for five months." },
       { n: "Yunjin had moved without seeming to, a step, so she was a little in front of Chaewon on the left. Haechan had his hands out of his pockets. Nobody said anything about the coat. They all looked at it, and none of them looked at the face it didn't show." },
-      { n: "The woman got to the bottom of the clipboard. She turned the page back to the top. And without looking round she said it, kindly, gladly, the way you'd say it to a child you'd been waiting for at a gate." },
+      { n: "The woman got to the bottom of the clipboard. She turned the page back to the top. And without looking round she said it, kindly, gladly, the way you'd say it to a child you'd been waiting for at a gate.", sfx: 'page' },
       { n: "*And Chaewon. Everybody's here. We're all together.*" },
       { n: "And the door stayed open, and the engine ran, and she started the list again." },
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
         { n: "Chaewon walked toward it." },
         { n: "Not fast. Not like someone pulled. Like someone who'd heard her stop called and was picking up her bag. She went across the wet tarmac between the lamps with her hands loose at her sides, and Yunjin said her name once, sharp, and she didn't turn, and Solar didn't grab her, and didn't know why she didn't, and found out later it was because she'd have had to say *stay* to do it, and her mouth wouldn't." },
-        { n: "Chaewon put one foot on the coach's step. Then the other. She stood there, on the bottom step, inside the warm, with the coat beside her, so close the gray sleeve brushed her shoulder, and she closed her eyes, and her whole face went smooth." },
+        { n: "Chaewon put one foot on the coach's step. Then the other. She stood there, on the bottom step, inside the warm, with the coat beside her, so close the gray sleeve brushed her shoulder, and she closed her eyes, and her whole face went smooth.", sfx: 'steps-concrete' },
         { s: 'chaewon', f: 'happy', t: "...It's warm. Oh, it's so warm in here. Solar, it's warm and everybody's on. I can hear them breathing. Rule one. We said." },
         { ifFlag: 'eqx-asked-chaewon', then: [
           { s: 'chaewon', f: 'happy', t: "You said you needed to know where we are. I'm here. You know where I am. That's what you asked." },
@@ -889,7 +889,7 @@
         { n: "Then her eyes opened. Her hand had gone into her pocket by itself. The counter. Her thumb was already on it." },
         { n: "She turned on the step, slowly, and looked down the length of the coach, and started to count." }
       ], else: [
-        { n: "Chaewon took the counter out of her pocket. She reset it with her thumb, *click-click-click-click*, down to nothing, and held it up, and walked toward the coach, not fast, and stopped at the foot of its step, a yard from the gray coat, close enough to smell it, and looked up at the windows." },
+        { n: "Chaewon took the counter out of her pocket. She reset it with her thumb, *click-click-click-click*, down to nothing, and held it up, and walked toward the coach, not fast, and stopped at the foot of its step, a yard from the gray coat, close enough to smell it, and looked up at the windows.", sfx: 'click' },
         { n: "And started to count." }
       ] },
       { n: "Window by window. Curtain by curtain. The small sleepy faces, each one coming forward to smile as she reached it and going back; children, mostly, but not all, an old man in a good coat, a woman in an apron, a girl in a school blazer from a school Solar didn't know. Chaewon's thumb went *click* for every one. Her lips moved. Her breath went up white. She counted the driver's seat, which was empty. She counted the woman on the step." },
@@ -914,22 +914,22 @@
       { n: "She didn't turn round. The hood stayed toward the door. But her gloved hand came up off the clipboard, slowly, the way a hand comes up to wave someone over, a joint too long at the finger, white with flour at the cuff, and held there in the air, waiting." },
       { n: "*Everybody's here, child. Come on. We've waited for you.*" },
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
-        { n: "Chaewon stepped down off the coach. One step. Then the ground." },
+        { n: "Chaewon stepped down off the coach. One step. Then the ground.", sfx: 'steps-concrete' },
         { n: "It cost her. Solar saw what it cost: her whole body leaned back toward the warm as she came out of it, the way you lean toward a fire, and her face, when it turned out into the cold red air, was the face of somebody woken too early, betrayed, about to cry. She stood on the tarmac and shook." },
-        { s: 'chaewon', f: 'sad', t: "...It's wrong. It's warm and it's wrong. I wrote rule one and it's *wrong*, Solar, and I don't— I still want to get on. I'm counting it wrong and I still want to get on." }
+        { s: 'chaewon', f: 'sad', t: "...It's wrong. {%It's warm and it's wrong.%} I wrote rule one and it's *wrong*, Solar, and I don't— I still want to get on. I'm counting it wrong and I still want to get on." }
       ], else: [
         { n: "Chaewon took one step back. Off the painted line of the bay. Then another." }
       ] },
       { s: 'chaewon', f: 'serious', t: "No. Nobody's getting on. Everybody's *not* here. You don't get to say that. You can't even count." },
       { n: "She pressed the counter. Once. Down. Thirty-eight." },
-      { n: "And the coach's lights went out, all along its side, one window after another, front to back, like a row of people closing their eyes, and the engine kept running in the dark, and the door stayed open, and the woman on the step went back to the top of the page and began to read the list again in her warm patient voice to nobody, as if nothing at all had happened, as if she'd do it every night until there was somebody there to hear it." },
+      { n: "And the coach's lights went out, all along its side, one window after another, front to back, like a row of people closing their eyes, and the engine kept running in the dark, and the door stayed open, and the woman on the step went back to the top of the page and began to read the list again in her warm patient voice to nobody, as if nothing at all had happened, as if she'd do it every night until there was somebody there to hear it.", sfx: 'glitch' },
       { s: 'haechan', f: 'serious', t: "...Okay. We're going. Right now. I'm not being dramatic. Sol. Now." },
       { cg: 'eqx-everybody-here' },
       { n: "They walked back across the car park. They didn't run. Yunjin said you don't run, you walk, and nobody argued. Chaewon walked in the middle of them, between Solar and Yunjin, with Haechan behind, and she didn't look back once, and her lips moved the whole way to the slip road, and Solar knew without asking what she was doing. Four. Four. Four. Four." },
       // CG: eqx-everybody-here — a long-distance coach at night in an empty motorway rest stop under a red sky, all its windows dark, its door open, a figure in a gray hooded raincoat on the step reading a clipboard with her back turned; in the foreground, walking away across the wet tarmac, Chaewon between Solar and Yunjin, Haechan a step behind, nobody looking back.
 
       { place: 'Kirijo Guesthouse · Lobby', time: 'Late Night', bg: 'kirijo-guesthouse-lobby', music: 'tender' },
-      { n: "The red went at one, as it always did, and the lights in the guesthouse lobby came back on with a buzz, and the vending machine by the stairs, which was a perfectly ordinary vending machine that had been there all year, lit up its front, and all four of them flinched at it." }, // Dec 12 2026 (review) (the red ends at one)
+      { n: "The red went at one, as it always did, and the lights in the guesthouse lobby came back on with a buzz, and the vending machine by the stairs, which was a perfectly ordinary vending machine that had been there all year, lit up its front, and all four of them flinched at it.", sfx: 'switch' }, // Dec 12 2026 (review) (the red ends at one)
       { n: "Haechan bought four peach sodas out of it, with great ceremony, out of spite, he said, and handed them round, and went out to wait on the front step with his own unopened and Yunjin's hand on his shoulder as far as the door, which neither of them mentioned." }, // Dec 12 2026 (review) (Haechan lives at the dorm)
       { n: "Chaewon sat on the bottom step with her can held in both hands. Solar sat beside her. The notebook was on Chaewon's knees, open at the back. RULES. She took the pencil out from the spiral." },
       { n: "She wrote, small and square and hard: *Don't get on for \"everybody.\"* And under it, in the round hand, after a long time: *Count the one at the front.*" },
@@ -950,7 +950,7 @@
         ] }
       ] },
       { ifFlag: 'eqx-chaewon-ticket', then: [
-        { n: "Before she went up she reached over and tapped the back of Solar's phone, where ticket 41 was, behind the plastic, without asking to see it. Just to know it was there." }
+        { n: "Before she went up she reached over and tapped the back of Solar's phone, where ticket 41 was, behind the plastic, without asking to see it. Just to know it was there.", sfx: 'tap' }
       ] },
       { n: "Solar walked back up the hill with Haechan at half past one, and Chaewon had watched them from the guesthouse door all the way to the corner and would have the number ready." }, // Dec 12 2026 (review) (Haechan lives at the dorm)
       { place: 'Iwatodai Dorm · Solar\'s Room', time: 'Late Night', bg: 'solar-dormroom-night', music: 'tender', soft: true },
@@ -984,7 +984,7 @@
         { ifFlag: 'eqx-asked-chaewon', then: [
           { s: 'chaewon', f: 'happy', t: "And you needed to know where we are. So I stay where you can find me. That's it. That's the whole job now. I've never had such an easy job." }
         ] },
-        { s: 'chaewon', f: 'neutral', t: "I'm sleeping so well. The others say I don't even turn over. Sakura says I talk. She says I say *everybody* in my sleep, happy, like a person at a party. I don't remember. I don't dream. I just go under, and it's warm, and then it's morning." },
+        { s: 'chaewon', f: 'neutral', t: "I'm sleeping so well. The others say I don't even turn over. Sakura says I talk. She says I say {%*everybody*%} in my sleep, happy, like a person at a party. I don't remember. I don't dream. I just go under, and it's warm, and then it's morning." },
         { s: 'chaewon', f: 'happy', t: "I slept through roll call on Tuesday. The first time ever. I woke up at seven with the phone in my hand. I didn't even feel bad. Isn't that good? I think that's good." },
         { n: "Solar took her hand to say hello, the way they'd started doing in December, a squeeze, quick. It was warm." },
         { n: "Chaewon's hands had been cold all year. In August in the booth, in October at the rope, on the stage, in the empty club with the work light on. Cold the way the hands of people who are always slightly braced are cold. Solar had held a cold hand every time and had got used to it the way you get used to anything. This one was warm all the way through, soft, loose, and it didn't squeeze back, and she held it a second longer than she meant to and let go, and wiped her own palm on her coat without knowing why she'd done it." }
@@ -996,10 +996,10 @@
       ] },
 
       { place: 'Paulownia Mall · Fountain', time: 'Night', bg: 'paulownia-mall-night', music: 'tender', soft: true },
-      { n: "At ten the doorman sent her on her break, and they took two cans of hot corn soup from the machine down to the fountain because the peach soda had been sold out since December and Chaewon said she couldn't look at it anyway, not now, and they sat on the frozen rim on their coats with the cans held to their chins for the steam." },
+      { n: "At ten the doorman sent her on her break, and they took two cans of hot corn soup from the machine down to the fountain because the peach soda had been sold out since December and Chaewon said she couldn't look at it anyway, not now, and they sat on the frozen rim on their coats with the cans held to their chins for the steam.", sfx: 'can' },
       { ifEvent: 'eqx-new-year', then: [
         { s: 'chaewon', f: 'neutral', t: "I counted the fortunes. At the shrine. You saw. Your three mothers tying theirs on the same branch, all in a row, so careful, like they were doing up a child's coat. Three." },
-        { s: 'chaewon', f: 'serious', t: "And then I looked again and there were four. At the end. Tied on. Nobody tied it. I was watching the branch the whole time. I watch everything. It was just there, like it had always been there and I'd miscounted." },
+        { s: 'chaewon', f: 'serious', t: "And then I looked again and there were four. At the end. Tied on. {_Nobody tied it._} I was watching the branch the whole time. I watch everything. It was just there, like it had always been there and I'd miscounted." },
         { s: 'chaewon', f: 'neutral', t: "I didn't say anything. Your mother was so happy, Solar. The Seoul one. Mrs. Kim. She held my hand on the steps and said *happy new year, sweetheart* like she'd known me my whole life. I didn't want to tell her there was one over." }
       ], else: [
         { s: 'chaewon', f: 'neutral', t: "We went to the shrine at New Year. All of us, and your parents, all six. I counted the whole hill. I counted the bells. Everybody pulled the rope." }
@@ -1010,10 +1010,10 @@
       ], else: [
         { n: "Her thumb moved against the side of the can. *One*. She didn't know she'd done it. She never had." }
       ] },
-      { n: "Then she put the can down on the frozen rim and felt in the pocket of the big jacket and took something out and held it in her closed fist for a while before she opened it." },
+      { n: "Then she put the can down on the frozen rim and felt in the pocket of the big jacket and took something out and held it in her closed fist for a while before she opened it.", sfx: 'set-down' },
       { n: "The spare counter. Not the plastic one that lived on the bar. The doorman's other one, the old chrome one, the one she'd forgotten to give back the first night, that had gone *click* in her pocket all on its own at the gate of the boarding house in the summer while Mrs. Oka called her *child* from the kitchen." }, // Dec 12 2026 (review) (rank 1 can fall in July) // Dec 13 2026 (Kat's answers) (the counter on the bar is a different one)
       { s: 'chaewon', f: 'neutral', t: "I've had it since summer. I never gave it back. He never asked. I think he knew." },
-      { s: 'chaewon', f: 'neutral', t: "It clicked by itself that night. I never told you. At the gate. I stood in the hall with it in my pocket and it went *click* and I took it out and it said one. And I never reset it. It's said one since that night." }, // Dec 12 2026 (review) (rank 1 can fall in July)
+      { s: 'chaewon', f: 'neutral', t: "It clicked by itself that night. I never told you. At the gate. I stood in the hall with it in my pocket and it went {!*click*!} and I took it out and it said one. And I never reset it. It's said one since that night." }, // Dec 12 2026 (review) (rank 1 can fall in July)
       { n: "She held it out on her flat palm. The little window. 0001." },
       { s: 'chaewon', f: 'neutral', t: "I want you to have it. Not to keep. To use." },
       { s: 'chaewon', f: 'serious', t: "If I'm ever not where I should be. If you come and I'm not at the rope, or I'm not at roll call, or I'm somewhere I don't belong. Come and count me. Come and find me and press it. You're one I always get right. I think I'm one you'd get right." },
@@ -1030,7 +1030,7 @@
           { n: "But she put it in Solar's hand and closed Solar's fingers over it with her own, one by one, the way you'd close a child's hand over a coin for the bus." }
         ] },
         { t: "(Take it. Press it once, now, looking at her.)", notes: 3, flag: ['eqx-chaewon-spare', 'eqx-chaewon-come-quiet'], then: [
-          { n: "Solar took it and pressed it, looking straight at her. *Click.* The window rolled. 0002. One for whatever had pressed it at the gate in the summer, and one for Chaewon, here, on the fountain, now, counted by somebody who could see her." }, // Dec 12 2026 (review) (rank 1 can fall in July)
+          { n: "Solar took it and pressed it, looking straight at her. *Click.* The window rolled. 0002. One for whatever had pressed it at the gate in the summer, and one for Chaewon, here, on the fountain, now, counted by somebody who could see her.", sfx: 'click' }, // Dec 12 2026 (review) (rank 1 can fall in July)
           { s: 'chaewon', f: 'flustered', t: "...You can't just— that's two now. You've ruined it. It said one for seven months." },
           { s: 'solar', f: 'happy', t: "It's right now." },
           { s: 'chaewon', f: 'happy', t: "...Yeah. Yeah, it is." }
@@ -1039,7 +1039,7 @@
       { n: "They sat until her break was over. Chaewon told her about New Year in all three lives, very fast, the way you tell someone something before a train: rice-cake soup at her grandmother's in one, a convenience store shift in another with the radio on, and in Songdo the studio's New Year, Yunjin making everyone do the bow to the mirror and the mirror bowing back. Solar told her about the dorm's, the mothers burning the first batch of everything, Mr. Kim's camcorder, Koromaru asleep on Taejoon's feet." },
       { n: "It was nothing. It was an evening. The kind of evening you'd forget. Solar would think about it later more than almost any other night of that winter: that it had been nothing, and that she'd been there for it, and that she so nearly hadn't come, because it was cold, and late in the week, and she'd been tired." }, // Dec 13 2026 (Kat's answers) (rank 8 has no fixed weekday)
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
-        { n: "When the doorman whistled for her she stood and stretched and yawned, a big warm yawn like a cat, and went back up to the rope smiling, and didn't take the counter off him. Solar watched her let in thirty people with her hands in her pockets. Then she went home, and up the hill, and in the dark of her room took the spare counter out of her coat and put it on the desk beside the phone, where she'd see it first thing, and lay awake looking at it." }
+        { n: "When the doorman whistled for her she stood and stretched and yawned, a big warm yawn like a cat, and went back up to the rope smiling, and didn't take the counter off him. Solar watched her let in thirty people with her hands in her pockets. Then she went home, and up the hill, and in the dark of her room took the spare counter out of her coat and put it on the desk beside the phone, where she'd see it first thing, and lay awake looking at it.", sfx: 'set-down' }
       ], else: [
         { n: "When the doorman whistled for her she stood and took the counter off him and went back to the rope, and Solar heard it start again from halfway up the escalator, the click under the bass, steady, like a pulse." }
       ] },
@@ -1066,7 +1066,7 @@
         // Played after The Kept (a slow year): true whether she was kept and reached or never kept. Sets nothing (rank 9 reads
         // eqx-chaewon-spare as "given before the field").
         { n: "The club had opened again after New Year into a mall that had taken its Christmas down and had nothing to put in its place, and then the twentieth had come, and gone, and the mall didn't know. The fountain was frozen at the edges. The cleaner went by with his floor machine in a scarf." },
-        { n: "Chaewon was at the rope with the counter in her fist, counting the way she had counted since the field: every one, all the way into the purple, white at the knuckle. She saw Solar and her thumb went *click* before Solar reached the top of the escalator." },
+        { n: "Chaewon was at the rope with the counter in her fist, counting the way she had counted since the field: every one, all the way into the purple, white at the knuckle. She saw Solar and her thumb went *click* before Solar reached the top of the escalator.", sfx: 'click' },
         { s: 'chaewon', f: 'neutral', t: "Hi. Stand there. In the corner of my eye. Don't move for a bit." },
         { s: 'chaewon', f: 'sad', t: "I keep counting the town. Since the twentieth. The station, the street, the queue at the bakery. It comes out right now. It comes out right and I don't trust it. A whole town of people who went somewhere and came back, or didn't, and the numbers just close over it like water." },
         { n: "At her break they sat on the frozen rim of the fountain with two cans of hot corn soup held to their chins for the steam. She told Solar about New Year in all three lives, very fast, the way you tell someone something before a train: rice-cake soup at her grandmother's in one, a convenience store shift in another, and in Songdo the studio's New Year, Yunjin making everyone bow to the mirror and the mirror bowing back." },
@@ -1074,7 +1074,7 @@
         { s: 'chaewon', f: 'neutral', t: "You came. On a cold night. That's going in." }, // Dec 13 2026 (Kat's answers) (rank 8 has no fixed weekday)
         { choose: [
           { t: "Put down that I was glad to.", notes: 3, then: [
-            { n: "She wrote it, in the round hand, under the date. *Solar came. She was glad.* And looked at it as if it were a number that had come out right." }
+            { n: "She wrote it, in the round hand, under the date. *Solar came. She was glad.* And looked at it as if it were a number that had come out right.", sfx: 'scratch' }
           ] },
           { t: "(Sit with her until the doorman whistles.)", notes: 3, then: [
             { n: "They sat. The steam went up. When the doorman whistled she stood and took the counter back and went up to the rope, and Solar heard it start again from halfway down the escalator, the click under the bass, steady, like a pulse." }
@@ -1123,7 +1123,7 @@
             { s: 'chaewon', f: 'happy', t: "It said three, after. When I could hold it. Three. I made you show me in the ward. One for the thing at the gate. One for the fountain. One for the row." }
           ] }
         ], else: [
-          { s: 'chaewon', f: 'neutral', t: "And then somebody had my arm. Two somebodies. And it hurt like— it hurt so much, Solar, and the bus was gone, and I was on *eight*, and I opened my eyes and it was you and Yunjin, and the first thing I knew was that I'd been one short the whole time and nobody had noticed except the thing that wanted me." }
+          { s: 'chaewon', f: 'neutral', t: "And then somebody had my arm. Two somebodies. And it hurt like— {~it hurt so much, Solar~}, and the bus was gone, and I was on *eight*, and I opened my eyes and it was you and Yunjin, and the first thing I knew was that I'd been one short the whole time and nobody had noticed except the thing that wanted me." }
         ] },
         { ifFlag: 'eqx-asked-chaewon', then: [
           { s: 'chaewon', f: 'sad', t: "You needed to know where I was. You said it on the stage. And I was right where you could find me. In a row. Saying the count. It took you at your word, didn't it. It takes everybody at their word." },
@@ -1139,7 +1139,7 @@
         { s: 'chaewon', f: 'neutral', t: "I was at the guesthouse at four. On the twentieth. At the window on the landing. I didn't know why I was standing there. I'd just gone and stood." },
         { s: 'chaewon', f: 'serious', t: "And they came out. People. Out of the doors on the street, out of the station, out of the shops. One here, one there. In their good coats. Smiling. Walking, not fast, all the same way, toward the school, the way you'd walk to a bus you know is waiting. I counted them. I couldn't stop. Forty-one, from that window, before the street lamps came on." },
         { ifCount: { of: ['eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae'], min: 1 }, then: [
-          { s: 'chaewon', f: 'sad', t: "Some of them came out of our door. Out of the room behind me. Right past me on the landing. I *counted* them. I counted them going down the stairs. My thumb did it. I said their names in my head and I didn't— I didn't put my arm out. I didn't think to. They were smiling. You don't stop somebody who's smiling." },
+          { s: 'chaewon', f: 'sad', t: "Some of them came out of our door. Out of the room behind me. Right past me on the landing. I *counted* them. {_I counted them going down the stairs._} My thumb did it. I said their names in my head and I didn't— I didn't put my arm out. I didn't think to. They were smiling. You don't stop somebody who's smiling." },
           { s: 'chaewon', f: 'sad', t: "Their shoes were in a row by the door after. Toes out. The way you'd leave them if you were coming back." }
         ] },
         { s: 'chaewon', f: 'neutral', t: "I've counted people out of rooms my whole life. That's the first time I knew where they were going." }
@@ -1171,7 +1171,7 @@
         { n: "She knelt down at the gap at the end of the row, the place kept open for Yunjin, and pressed the grass flat with her palm, where it had started to come back in, and pulled out three green blades, one by one, very carefully, the way you'd take threads out of a wound." }
       ], else: [
         { place: 'Kirijo Guesthouse · Roof', time: 'Late Night', bg: 'eqx-guesthouse-roof-winter', music: 'tender' },
-        { n: "She wanted to go up on the guesthouse roof. They went, after her shift, in coats and scarves, with a blanket off somebody's bed, and sat against the water tank with the town spread out below them, the bridge lit, the dorm on its hill, the black square where the boarding house's garden was and nobody went now." },
+        { n: "She wanted to go up on the guesthouse roof. They went, after her shift, in coats and scarves, with a blanket off somebody's bed, and sat against the water tank with the town spread out below them, the bridge lit, the dorm on its hill, the black square where the boarding house's garden was and nobody went now.", sfx: 'cloth' },
         { ifCount: { of: ['dead.mark', 'dead.cherry'], min: 1 }, then: [
           { s: 'chaewon', f: 'sad', t: "I went to the stones. On Sunday. I counted them. I didn't know them well. I counted them anyway. You have to. If somebody's in the number, you have to." },
           { ifFlag: 'dead.mark', then: [
@@ -1186,7 +1186,7 @@
       ] },
 
       { n: "The wind came up off the bay. Chaewon's breath went white and away." },
-      { s: 'chaewon', f: 'serious', t: "Tell me what number to stop at." },
+      { s: 'chaewon', f: 'serious', t: "{.Tell me what number to stop at..}" },
       { s: 'chaewon', f: 'neutral', t: "I'm not asking you to tell me where I go. I learned that. You won't, and I'm glad. I'm asking something else. Every room I'm in, I count it, and I don't know when it's done. When's it done? When can I stop counting and just be in it?" },
       { choose: [
         { t: "When everybody's home. In their own beds, at the other end. That's when it's done.", notes: 3, flag: 'eqx-chaewon-number-home', then: [
@@ -1205,7 +1205,7 @@
           { s: 'chaewon', f: 'neutral', t: "I don't hate it now. I think it's the only reason I'm sitting here." }
         ] }
       ] },
-      { n: "She put the notebook on her knees and opened it to the back. RULES. Three pages now. She turned past all of them to a clean one and didn't write anything on it, just smoothed it flat with the side of her hand, the bad one, slowly, and left it open to the wind." },
+      { n: "She put the notebook on her knees and opened it to the back. RULES. Three pages now. She turned past all of them to a clean one and didn't write anything on it, just smoothed it flat with the side of her hand, the bad one, slowly, and left it open to the wind.", sfx: 'book-open' },
       { s: 'chaewon', f: 'neutral', t: "I'll write it in February. The last one. I want to be sure. I've never written a rule I wasn't sure of. I'm not starting with that one." },
       { place: 'Iwatodai Dorm · Solar\'s Room', time: 'Late Night', bg: 'solar-dormroom-night', music: 'tender', soft: true },
       { phone: [
@@ -1234,14 +1234,14 @@
       { bg: 'clubescapade' },
       { n: "Two in the morning, the last week of February, and the club was letting out." }, // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
       { n: "Solar had never stayed to the end on a cloakroom night, and tonight was one. But Chaewon had asked the doorman for the door one more time, for the count-out, and the doorman had given it to her with a face like a man signing over a car, and she'd texted Solar at eleven: *come at 2. bring nothing. just come.*" }, // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
-      { n: "The lights were up. The floor was sticky. The last of the crowd came out past them under the sign in ones and twos, coats over their arms, shoes in their hands, blinking, and Chaewon counted them out backward, from the number in the window down, *click, click*, her lips moving, the way she'd counted them out every night since June." },
+      { n: "The lights were up. The floor was sticky. The last of the crowd came out past them under the sign in ones and twos, coats over their arms, shoes in their hands, blinking, and Chaewon counted them out backward, from the number in the window down, *click, click*, her lips moving, the way she'd counted them out every night since June.", sfx: 'click' },
       { ifFlag: 'eqx-kept-chaewon', then: [
         { n: "Her right hand worked now. Not well. The thumb pressed slow and had to be told. The bandages were gone and in their place were the marks, a lattice of fine pale lines from the heel of her hand up under her cuff, like frost on a window, and she'd stopped pulling her sleeve down over them some time in February without seeming to decide to." }
       ] },
       { n: "Eleven. Ten. A couple holding each other up. Eight. Seven. The DJ with his record bag, who saluted her. Five, four, three, the bar staff, and the cleaner with his floor machine coming in as they went out. Two. One. The doorman, last, with his stool under his arm." },
       { n: "*Click.*" },
       { n: "She held the counter up and looked at the window." },
-      { s: 'chaewon', f: 'neutral', t: "...One." },
+      { s: 'chaewon', f: 'neutral', t: "...{_One._}" },
       { n: "Solar's stomach went cold out of pure habit. Eight months of one. The coat on hook one, the wet patch, the gray hood on the step of a coach in the red, *everybody's here*. She looked past Chaewon into the lit, empty club, and Chaewon, watching her look, did something Solar had never seen her do." },
       { n: "She smiled. Not the bright one, the brave face over the heavy thing. A real one, small and crooked and tired." },
       { s: 'chaewon', f: 'happy', t: "It's me, Solar. It's just me. I'm still in the room." },
@@ -1253,7 +1253,7 @@
       { s: 'chaewon', f: 'happy', t: "True. It's true. Everybody's out. Me too." },
       // CG: eqx-count-out — Chaewon alone just outside the brass-posted entrance of a nightclub inside a shopping mall at two in the morning, the club's work lights up on an empty sticky floor behind her, holding up a chrome hand counter that reads 0000 toward the empty room, smiling; Solar a little apart on the mall tiles, watching.
       { cg: 'eqx-count-out' },
-      { n: "The doorman, who had been standing by the shutter pole with his stool under his arm waiting to pull it down, looked at the window of her counter over her shoulder, and then at her, and said a whole sentence in Japanese that Solar caught only the end of, *good work, kid*, and pulled the shutter down on the empty room, slow, all the way to the floor, and locked it." },
+      { n: "The doorman, who had been standing by the shutter pole with his stool under his arm waiting to pull it down, looked at the window of her counter over her shoulder, and then at her, and said a whole sentence in Japanese that Solar caught only the end of, *good work, kid*, and pulled the shutter down on the empty room, slow, all the way to the floor, and locked it.", sfx: 'latch' },
       { n: "He held out his hand for the counter. She looked at it. Then she gave it to him." },
       { n: "He put it back in her palm and closed her fingers on it with his big hand, the way you'd close a child's hand over a coin for the bus, and went off down the dead escalator without a word, his tinsel from December still, absurdly, wound once round the handle of his stool." },
       { s: 'chaewon', f: 'flustered', t: "...He's giving me his counter. He's had it eleven years. He told me. It's a *Kanto Precision*. He's *the worst doorman in Japan*." },
@@ -1266,13 +1266,13 @@
         { n: "Solar turned her phone over. The yellow edge. *41.* Behind the plastic, where it had been since November, through the ward, through the rows." },
         { s: 'solar', f: 'happy', t: "You said March. You said especially if you asked." },
         { s: 'chaewon', f: 'happy', t: "...I did. I did say that. Good. Good, that was a test. You passed. I'd have been so angry if you'd given it to me." },
-        { s: 'chaewon', f: 'neutral', t: "The last door. Give it to me there. Whichever door it is. I'll know I've got everything, then." }
+        { s: 'chaewon', f: 'neutral', t: "{!The last door.!} Give it to me there. Whichever door it is. I'll know I've got everything, then." }
       ] },
       { ifFlag: 'dead.junpei', then: [
         { s: 'chaewon', f: 'sad', t: "Your dorm's one fewer. I counted the windows from the gate on Saturday. Somebody's left his cap on a chair. You can see it from the wall." },
         { n: "Solar didn't answer. Chaewon didn't need her to. She put her shoulder against Solar's and kept it there." }
       ] },
-      { n: "She took the notebook out. RULES. Four pages now. She went past all of them to the clean page she'd smoothed flat and left open to the wind and hadn't touched since." }, // Dec 12 2026 (review) (rank 9 ends at the cemetery on some routes)
+      { n: "She took the notebook out. RULES. Four pages now. She went past all of them to the clean page she'd smoothed flat and left open to the wind and hadn't touched since.", sfx: 'book-open' }, // Dec 12 2026 (review) (rank 9 ends at the cemetery on some routes)
       { ifChoice: { 'asks.chaewon': 'yes' }, then: [
         { n: "On the first page, at the top, rule one was still there under its crossing-out, the pencil gone through the paper in places. She looked at it for a while. She didn't rub it out. She said you didn't rub out a rule you'd been wrong about; you left it where you could see it." } // Dec 12 2026 (review) (rule one reads differently on the asked route)
       ], else: [
@@ -1299,12 +1299,12 @@
           { ifFlag: 'eqx-chaewon-spare', then: [
             { n: "Solar took the spare out of her coat. She'd carried it every day since January. She pressed it, looking at Chaewon. *Click.* Chaewon heard it and her face did the thing it did at the end of every count that came out right." }
           ], else: [
-            { n: "Solar didn't have one. She held out her hand, palm up, and Chaewon put the doorman's gift in it, and Solar pressed it, looking at her. *Click.* Chaewon heard it and her face did the thing it did at the end of every count that came out right." }
+            { n: "Solar didn't have one. She held out her hand, palm up, and Chaewon put the doorman's gift in it, and Solar pressed it, looking at her. *Click.* Chaewon heard it and her face did the thing it did at the end of every count that came out right.", sfx: 'click' }
           ] }
         ] }
       ] },
       { n: "She shut the notebook. She held it on her knee with both hands over it, the counter on top." },
-      { s: 'chaewon', f: 'neutral', t: "You're one I always got right. Every time. Since June. I want you to know I knew that. Not a lot of people get to be one somebody always gets right." },
+      { s: 'chaewon', f: 'neutral', t: "{.You're one I always got right..} Every time. Since June. I want you to know I knew that. Not a lot of people get to be one somebody always gets right." },
       { s: 'chaewon', f: 'happy', t: "And I'm one you got right. In the field. In the club. On the bus. You never once asked me to be somewhere. You just came and counted me where I was." },
 
       { ifFlag: 'eqx-lsf-together', else: [
@@ -1312,14 +1312,14 @@
           { place: 'Kirijo Guesthouse · The Girls\' Room', time: 'Late Night', bg: 'eqx-guesthouse-room-winter', music: 'tender' },
           // CG: eqx-on-purpose — the girls' room at the Kirijo guesthouse at three in the morning, futons pushed edge to edge, a heater glowing; Chaewon kneeling at the head of them with a small notebook open and a chrome hand counter, Yunjin, Sakura, Kazuha and Eunchae sitting up in blankets round her, all five holding up a hand; Solar in the doorway. (If a girl is dead, her futon is there and made up, and empty.)
           { ifCount: { of: ['dead.sakura', 'dead.kazuha', 'dead.eunchae'], max: 0 }, then: [{ cg: 'eqx-on-purpose' }] }, // Dec 13 2026 (Kat's answers) (G: the CG shows Sakura, Kazuha and Eunchae, so only when all three are alive)
-          { n: "She didn't go to bed. She went to the girls' room at the guesthouse at three in the morning with Solar behind her and turned the light on." },
+          { n: "She didn't go to bed. She went to the girls' room at the guesthouse at three in the morning with Solar behind her and turned the light on.", sfx: 'switch' },
           { n: "Nobody complained. That was how Solar knew they'd been waiting. They were all awake, sitting up in the dark, in blankets, the futons edge to edge the way they'd been since the summer, and Yunjin, who'd come down from the dorm, was sitting across the door with her back against it as she always did, and moved her legs to let them in." },
           { s: 'chaewon', f: 'neutral', t: "Roll call." },
           { n: "She knelt at the head of the futons with the doorman's counter. Reset it. And this time, first, before anyone, she pressed it for herself, looking at nobody, eyes on her own knees." },
           { cg: null },
           { s: 'chaewon', f: 'neutral', t: "Chaewon. Here." },
           { ifFlag: 'dead.sakura', then: [
-            { n: "Sakura's futon was made up. The sheet tucked in hard at the corners, the way Sakura had tucked it, the pillow with a dent in it nobody had smoothed. Chaewon looked at it. Her thumb pressed. *Click.*" },
+            { n: "Sakura's futon was made up. The sheet tucked in hard at the corners, the way Sakura had tucked it, the pillow with a dent in it nobody had smoothed. Chaewon looked at it. Her thumb pressed. *Click.*", sfx: 'click' },
             { s: 'chaewon', f: 'sad', t: "Sakura. Here. On the record." }
           ], else: [
             { s: 'sakura', f: 'neutral', t: "Here. On the record." },
@@ -1337,7 +1337,7 @@
             { s: 'chaewon', f: 'sad', t: "Eunchae. Here. First, in my head. Always first." }
           ], else: [
             { s: 'eunchae', f: 'happy', t: "Here! Here, here. Do me again, I want to hear the click." },
-            { n: "*Click.*" }
+            { n: "*Click.*", sfx: 'click' }
           ] },
           { s: 'yunjin', f: 'neutral', t: "Here. Across the door. Like always." },
           { n: "*Click.*" },
@@ -1378,7 +1378,7 @@
       ] },
 
       { place: 'Iwatodai Dorm · Solar\'s Room', time: 'Late Night', bg: 'solar-dormroom-night', music: 'tender', soft: true },
-      { n: "She got in at a quarter to four and lay down in her coat. The phone buzzed before she'd taken her shoes off." },
+      { n: "She got in at a quarter to four and lay down in her coat. The phone buzzed before she'd taken her shoes off.", sfx: 'beep' },
       { phone: [
         { from: 'chaewon', t: "here?" }
       ], contact: 'chaewon' },
@@ -1403,7 +1403,7 @@
           { n: "Solar held up one finger. Chaewon looked at it and laughed so suddenly the man at the front of the line jumped." }
         ] },
         { t: "How many tonight?", notes: 2, then: [
-          { s: 'chaewon', f: 'neutral', t: "Three hundred and sixty-one, and nobody over. Every night now. Nobody over." },
+          { s: 'chaewon', f: 'neutral', t: "Three hundred and sixty-one, and nobody over. Every night now. {_Nobody over._}" },
           { s: 'chaewon', f: 'neutral', t: "I still check. I'll always check. But it's nice when it's right." }
         ] }
       ] }
@@ -1411,13 +1411,13 @@
     { title: 'the heater', place: 'Kirijo Guesthouse · Lobby', time: 'Late Night', music: 'tender', scene: [
       { bg: 'kirijo-guesthouse-lobby' },
       { n: "She walked Chaewon home, twos after dark, and they sat on the bottom stair in the guesthouse lobby because neither of them wanted to go up yet, and waited for the hour." },
-      { n: "The heater in the hall clanked. Once. Twice. Three times." },
-      { s: 'chaewon', f: 'happy', t: "Three. Every hour. It's never been wrong. I'm going to miss it more than some people." },
+      { n: "The heater in the hall clanked. Once. Twice. Three times.", sfx: 'clang' },
+      { s: 'chaewon', f: 'happy', t: "Three.{|} Every hour. It's never been wrong. I'm going to miss it more than some people." },
       { s: 'chaewon', f: 'neutral', t: "In one of my lives there's a radiator that does four. I never noticed. I'm going to go home and count it and think it's wrong." }
     ] },
     { title: 'roll call', place: 'Iwatodai Dorm · Solar\'s Room', time: 'Late Night', music: 'tender', scene: [
       { bg: 'solar-dormroom-night' },
-      { n: "A quarter past one, the light back, the dorm ticking round her." },
+      { n: "A quarter past one, the light back, the dorm ticking round her.", sfx: 'tick' },
       { phone: [
         { from: 'chaewon', t: "here?" }
       ], contact: 'chaewon' },

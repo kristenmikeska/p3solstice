@@ -136,11 +136,11 @@
           { s: 'danielle', f: 'neutral', t: "Everywhere's your habitat. You're like a pigeon. You adapt. I say that with love. I say most things with love. It's how I get away with them." }
         ] },
         { t: "(Sit on the rail next to her.)", notes: 3, then: [
-          { n: "She sat on the rail. The steel was hot through her skirt. Danielle glanced at her, sideways, over the top of the sunglasses, a quick look that took in the whole of her the way a scanner takes a page, and went back to the crowd." },
+          { n: "She sat on the rail. The steel was hot through her skirt. Danielle glanced at her, sideways, over the top of the sunglasses, a quick look that took in the whole of her the way a scanner takes a page, and went back to the crowd.", sfx: 'metal' },
           { s: 'danielle', f: 'neutral', t: "Good posture. Bad shoes. Fine. You'll do." }
         ] }
       ] },
-      { n: "Below them the gates went *pon, pon*. A train came in. Doors. People. A train went out. Danielle's thumb moved on the screen without her looking at it, *click*, *click*, a girl in a straw hat, a man with a fishing rod, a boy carrying a cake box with enormous care." },
+      { n: "Below them the gates went *pon, pon*. A train came in. Doors. People. A train went out. Danielle's thumb moved on the screen without her looking at it, *click*, *click*, a girl in a straw hat, a man with a fishing rod, a boy carrying a cake box with enormous care.", sfx: 'chime' },
       { s: 'danielle', f: 'neutral', t: "Here's what I've learned since I got here. Iwatodai has three trains people actually use. The seven-fourteen to the island, the one-ten everybody's grandma takes, and the five-fifty home. You could set your life by them. I have." },
       { s: 'danielle', f: 'neutral', t: "And the shrine steps get a runner at four-forty, every day except Tuesday. Not that I'm counting. I'm not counting. I just happen to be up here at four-forty and the steps happen to be visible from the east end." },
       { n: "She didn't say the runner's name. She didn't have to. She'd come through a hole in the world, and she'd found out which of the hundred and twelve steps Jaehyun stopped on to breathe within about a day and a half, and she wasn't going to say that either." },
@@ -149,7 +149,7 @@
           { s: 'danielle', f: 'neutral', t: "What? I said I'm not counting. I'm a girl on an overpass. Girls sit on overpasses. It's very European." }
         ] },
         { t: "Does he know you watch?", notes: 3, then: [
-          { s: 'danielle', f: 'neutral', t: "Everybody knows I watch. That's the trick. If everybody knows, nobody notices." },
+          { s: 'danielle', f: 'neutral', t: "Everybody knows I watch. {|}That's the trick. If everybody knows, nobody notices." },
           { n: "But she lowered the phone, for the first time, a little, and her mouth did something at one corner that wasn't a smile, and she looked at the east end of the overpass and not at Solar for a while." }
         ] },
         { t: "(Say nothing. Steal a sip of her coffee.)", notes: 3, then: [
@@ -170,7 +170,7 @@
           { s: 'danielle', f: 'neutral', t: "...It's also the reason I keep it. If you ever tried to buy it I'd have to sell it. Professional ethics." }
         ] },
         { t: "One day you'll forget you have it.", notes: 2, then: [
-          { s: 'danielle', f: 'neutral', t: "I don't forget anything, babe. That's the whole problem with me." }
+          { s: 'danielle', f: 'neutral', t: "I don't forget anything, babe. {|}That's the whole problem with me." }
         ] },
         { t: "(Don't react at all.)", notes: 3, then: [
           { n: "Solar didn't react. Didn't look, didn't ask, didn't shift on the rail. She watched the gates. And Danielle, beside her, after a while, made a small sound that might have been a laugh, very quiet, and something in the set of her shoulders said *fine. fine. respect*, which was as close as she came." }
@@ -198,7 +198,7 @@
       { choose: [
         { t: "Show me the list.", notes: 3, flag: 'eqx-danielle-list', then: [
           { n: "Danielle looked at her for a long moment. Then she opened her notes app and turned the screen. Dates down the side, from the night she came. Times. Names where she had them, descriptions where she didn't: *pier guy, hat. pier guy, cane. the girls. CW + KZ + SK + EC. mark (coat). tin (junpei + hyein). round boy.* Every row. Every night. A ledger." }, // Dec 13 2026 (review) (initials: the four at the boarding house are Chaewon, Kazuha, Sakura, Eunchae)
-          { s: 'danielle', f: 'neutral', t: "You can look. You can't have it. Nobody gets my lists." },
+          { s: 'danielle', f: 'neutral', t: "You can look. {|}You can't have it. Nobody gets my lists." },
           { n: "Solar read down the column of *round boy*, *round boy*, *round boy*, and the ink of the screen was cold and blue and very neat, and she couldn't have said why it made the back of her neck go tight, a long column of the same two words like a row of the same stitch." }
         ] },
         { t: "Why are you telling me this?", notes: 2, then: [
@@ -208,7 +208,7 @@
         { t: "Maybe you could stop watching. Just here.", notes: 2, then: [
           { s: 'danielle', f: 'neutral', t: "Maybe. Maybe I could. Here." },
           { s: 'danielle', f: 'neutral', t: "...You know what, I've thought about it. Stopping. I think about it up here a lot. It'd be so easy. I'd just be a girl on an overpass with a coffee." },
-          { n: "She lifted the phone. *Click.* A woman going through the gates below with a bag of groceries. She didn't seem to know she'd done it." }
+          { n: "She lifted the phone. *Click.* A woman going through the gates below with a bag of groceries. She didn't seem to know she'd done it.", sfx: 'click' }
         ] }
       ] },
       { n: "The five-fifty home came in under them, and went out. The gates went *pon, pon, pon*. The lamp at the boarding house gate came on all by itself, the way it did every evening, a small yellow point at the end of the river street, and Danielle looked at it without lifting her phone, and Solar watched her not lift it, for a long time." },
@@ -255,11 +255,11 @@
       { s: 'danielle', f: 'neutral', t: "I told you six. Six pier guys. That's what I said. I lied, a bit. Not lied. I simplified. There were seven." }, // Dec 13 2026 (review) (rank 1 can play in August)
       { s: 'danielle', f: 'neutral', t: "Six of them went in for supper at four. Every day. Same six. And there was one more who didn't. Skinny old guy with a red cap. He just stayed out on the very end of the pier with his rod while the others went, and when they came back up the street at nine all heavy and slow he'd still be out there. In the dark. I could see the end of his cigarette from the east end. Like a little light at the end of a very long table." },
       { s: 'danielle', f: 'neutral', t: "I didn't put an arrow by him. Not once. Every single night, no arrow." },
-      { s: 'danielle', f: 'serious', t: "You saw the pier. When we got off the boat. On the twelfth." },
+      { s: 'danielle', f: 'serious', t: "You saw the pier. {|}When we got off the boat. On the twelfth." },
       { n: "Solar had. Two in the afternoon, the heat coming off the concrete like something alive, and the pier empty all the way to the end. No rods, no stools. A saucer on the last bollard, upside down." },
       { s: 'danielle', f: 'serious', t: "I keep doing the maths. I'm good at maths. It's not even hard maths. Everyone with an arrow's accounted for. They're all fine. They're getting *fat*, Solar. They're getting fat and happy and slow." },
-      { s: 'danielle', f: 'serious', t: "And the one without an arrow is the one who's gone." },
-      { n: "She put the phone face down on the rail. Her hand stayed on it." },
+      { s: 'danielle', f: 'serious', t: "And the one without an arrow is the one who's {!gone!}." },
+      { n: "She put the phone face down on the rail. Her hand stayed on it.", sfx: 'metal' },
       { s: 'danielle', f: 'neutral', t: "So either my list is backwards. Or I don't understand what it's a list of." },
       { s: 'danielle', f: 'neutral', t: "...I always understand what my lists are of. That's the whole point of me." },
       { choose: [
@@ -275,7 +275,7 @@
           { s: 'danielle', f: 'neutral', t: "Obviously. Why do you think I bought two coffees. Nobody buys two coffees to sit still." }
         ] }
       ] },
-      { n: "She slid off the rail, and picked up her cup, and her little white bag, and the goldfish fan, and pushed her sunglasses up into her hair and down again, the way some people crack their knuckles." },
+      { n: "She slid off the rail, and picked up her cup, and her little white bag, and the goldfish fan, and pushed her sunglasses up into her hair and down again, the way some people crack their knuckles.", sfx: 'bag' },
       { s: 'danielle', f: 'neutral', t: "Come on, then. But I'm not going on the end. You can go on the end. I'm going to stand somewhere with good light and judge you." },
 
       { place: 'Port Island · Fishing Pier', time: 'Afternoon', bg: 'eqx-fishing-pier', music: 'badfeeling', soft: true },
@@ -283,14 +283,14 @@
       { n: "The pier was hotter than the overpass. There was nothing on it to make shade. The concrete went out a long way into the bay, white with glare and streaked with old fish scales gone to glitter, and the bollards stood along it at their even intervals, iron, crusted with rust like brown sugar, and the water on either side was flat and bright and slapping softly at the pilings with a sound like someone patting a baby's back." },
       { n: "Nobody was fishing. Nobody had been fishing for a week. A plastic bucket had blown against the railing halfway out and stayed there. The gulls were standing in a row along the rail facing out to sea, all of them, the same way, not making a sound." },
       { n: "Danielle stopped at the land end, as she'd said, in the one patch of shade under the harbor office's awning, and lifted her phone, and didn't photograph anything. She pointed with her chin." },
-      { n: "Solar walked out. It was a long way. Her footsteps went out over the water and came back off it, flat. At the end of the pier the last bollard was taller than the others, older, and on its flat iron top, in the full sun, sat a small white saucer, upside down, the kind you'd put under a teacup." },
+      { n: "Solar walked out. It was a long way. Her footsteps went out over the water and came back off it, flat. At the end of the pier the last bollard was taller than the others, older, and on its flat iron top, in the full sun, sat a small white saucer, upside down, the kind you'd put under a teacup.", sfx: 'steps-concrete' },
       { n: "It hadn't moved. In a week of sea wind and gulls it hadn't moved one centimeter. There wasn't a bird dropping on it. There wasn't a speck of salt on it. It was perfectly, domestically clean, like something just set down from a drying rack." },
       { choose: [
         { t: "(Lift the saucer.)", notes: 2, flag: 'eqx-danielle-saucer', then: [
           { n: "She lifted it. It came up easily, light, ordinary china, warm from the sun. Underneath it, on the iron, was a ring of white powder, perfectly round, the exact size of the saucer's foot, dry and fine and undisturbed, in a wind that was lifting the hair off her neck." },
           { n: "Not salt. Salt glittered. This didn't glitter. It just lay there, matte, soft, like the dust you'd find on the inside of a bread bin." },
           { n: "From the land end, Danielle's voice came out along the pier, not loud, very clear." },
-          { s: 'danielle', f: 'serious', t: "Put it back. Put it back exactly. Exactly how it was." },
+          { s: 'danielle', f: 'serious', t: "Put it back. {|}Put it back exactly. Exactly how it was." },
           { n: "She put it back. Exactly. The ring disappeared under the rim as if it had never been there, and she found her hand was shaking, a little, and she put it in her pocket so Danielle wouldn't see, and Danielle, who saw everything, saw." }
         ] },
         { t: "(Leave it exactly as it is.)", notes: 3, then: [
@@ -321,7 +321,7 @@
         ] },
         { t: "Then stop counting. For one afternoon.", notes: 2, then: [
           { s: 'danielle', f: 'neutral', t: "Okay. Fine. Starting now." },
-          { n: "She lasted about forty seconds. Then a man came along the harbor road with a fishing rod over his shoulder, and her phone came up, and she photographed him, *click*, and lowered it, and looked at the picture, and Solar saw her look at the rod for a long time, and not say anything, and not delete it." }
+          { n: "She lasted about forty seconds. Then a man came along the harbor road with a fishing rod over his shoulder, and her phone came up, and she photographed him, *click*, and lowered it, and looked at the picture, and Solar saw her look at the rod for a long time, and not say anything, and not delete it.", sfx: 'click' }
         ] }
       ] },
       { n: "They went back on the five-fifty, which was very Danielle, and in the carriage she sat by the window and Solar sat on the aisle and neither of them said much. At Iwatodai, going up the stairs to the overpass, Danielle took her arm, lightly, the way she had the first time, the party grip, and on the overpass she stopped at the east end, where you could see the river street, and the lamp at the boarding house gate already on in the daylight, a small yellow point." }, // Dec 13 2026 (review) (rank 1 can play in August)
@@ -342,7 +342,7 @@
       { s: 'danielle', f: 'neutral', t: "Hi. Don't. I know. I look like a found-footage movie. Sit down, you're blocking my wall." },
       { choose: [
         { t: "(Sit down next to her on the floor.)", notes: 3, then: [
-          { n: "She sat down on the matting beside her, back to the glass, knees up, the same shape. The cold came through the glass into her shoulder blades. Danielle didn't say anything. After a while she shifted, about a centimeter, so their arms touched." }
+          { n: "She sat down on the matting beside her, back to the glass, knees up, the same shape. The cold came through the glass into her shoulder blades. Danielle didn't say anything. After a while she shifted, about a centimeter, so their arms touched.", sfx: 'soft' }
         ] },
         { t: "I'll get coffees. Two.", notes: 2, then: [
           { s: 'danielle', f: 'neutral', t: "No. Stay. I mean. Sit. I don't want one. I don't want to drink anything anybody in this town made." },
@@ -377,26 +377,26 @@
       { n: "Danielle picked up the phone off the floor. She turned it over. She didn't unlock it. She held it in both hands like a hot dish." },
       { s: 'danielle', f: 'neutral', t: "I didn't go. On the twenty-third. To the moon thing. She made a hundred dango, I heard. A hundred. Everybody kept saying it like it was charming." },
       { s: 'danielle', f: 'neutral', t: "So I came up here. To the east end. Because you can see the bridge from here if you know where to look. Way down the river, past the bend, a little string of lamps. And I thought, I'll watch them walk home. I'll count them over. Like I count everybody. That's what I do." },
-      { s: 'danielle', f: 'serious', t: "I filmed it." },
+      { s: 'danielle', f: 'serious', t: "{_I filmed it_}." },
       { n: "She let that sit." },
       { s: 'danielle', f: 'serious', t: "Twelve minutes and forty seconds. From just before the red. It's all zoomed in, you can't see people, you can't see anything really, it's just lamps and the moon and a lot of shaking because my hands were." }, // Dec 13 2026 (review) (the 9/23 red outlasts a 12:40 video)
       { s: 'danielle', f: 'neutral', t: "I haven't watched it. I've watched every single thing I've ever filmed. I've watched things I filmed at parties a hundred times to see who was standing next to who. I haven't watched this." },
       { s: 'danielle', f: 'neutral', t: "...I tried once. Last night. I got to two minutes ten and I turned it off and put it under my pillow and lay on it like it was going to get out." },
       { choose: [
         { t: "(Watch it with her.)", notes: 3, flag: 'eqx-danielle-video', then: [
-          { n: "Danielle looked at her for a long time. Then she unlocked the phone, and found it, and held it between them, one earbud for each of them, the wire hanging in a loop between their heads like a skipping rope." },
+          { n: "Danielle looked at her for a long time. Then she unlocked the phone, and found it, and held it between them, one earbud for each of them, the wire hanging in a loop between their heads like a skipping rope.", sfx: 'click' },
           // CG: eqx-danielle-video — two girls sitting on the floor of a glass station overpass on a cold October afternoon, shoulder to shoulder, sharing one pair of earbuds over a single phone whose screen glows red, the low sun behind them on the glass.
           { cg: 'eqx-danielle-video' },
           { n: "The east end at dusk on the twenty-third. Her own breathing, close. The river street at the bottom of the frame, blurred. Then the camera swung and zoomed and the picture went soft and grainy and settled on it: the bridge, far down the river, a thin dark line with its lamps coming on, one by one, a string of small gold beads." },
           { n: "Danielle's voice on the video, under her breath, counting. *Thirty-eight. Thirty-nine. Forty. Forty-one.* Forty-one lamps. Then the moon came up out of the sea beyond the bridge, enormous, and red. Not orange. Red, the red of the inside of a mouth. And the light went." },
-          { n: "Two minutes ten. On the video the whole picture flushed red at once, as if someone had laid a hand over the lens, and the gates below stopped going *pon*, and the overpass went silent around the phone, the silence of a hall full of coffins. Danielle beside her on the floor went rigid. She didn't stop it. Her hand was on Solar's knee and it was squeezing." },
+          { n: "Two minutes ten. On the video the whole picture flushed red at once, as if someone had laid a hand over the lens, and the gates below stopped going *pon*, and the overpass went silent around the phone, the silence of a hall full of coffins. Danielle beside her on the floor went rigid. She didn't stop it. Her hand was on Solar's knee and it was squeezing.", sfx: 'glitch' },
           { n: "On the screen the lamps on the bridge kept coming. Danielle's voice, on the video, still counting, faster and thinner. *Forty-four. Forty-six. Fifty. That's not. Fifty-three.* The bridge was getting longer. It was laying itself out across the water, lamp after lamp after lamp, a long thin table being set for more and more people." },
           { n: "And then, at four minutes and some seconds, under Danielle's counting, closer than her counting, close to the microphone, as close as someone standing right at her shoulder on the overpass with their mouth by her ear, somebody started to hum." },
           { cg: null },
           { n: "Three notes up. Two down. A lullaby. Slow, warm, perfectly in tune, the way a mother hums over a cot when the child's nearly gone." },
           { n: "On the video Danielle hadn't heard it. You could tell. Her counting didn't change. *Sixty-one. Sixty-two.* She'd been alone on the overpass in the red with her phone up and something leaning in at her shoulder humming her to sleep, and she'd been counting lamps." },
           { n: "The real Danielle, on the floor, took the earbud out. Very carefully. She wound the wire round her finger. Her face was white to the lips and perfectly calm." },
-          { s: 'danielle', f: 'serious', t: "...Okay. So that's what was at two-ten." },
+          { s: 'danielle', f: 'serious', t: "...Okay. So that's what {_was at two-ten_}." },
           { s: 'danielle', f: 'neutral', t: "That's fine. That's fine. Now I know. I always feel better when I know." },
           { n: "She didn't look better. She looked like somebody who'd turned round in an empty house and found a chair pulled out that she hadn't pulled out." }
         ] },
@@ -409,7 +409,7 @@
         { t: "Send it to Mitsuru. She should have it.", notes: 3, flag: 'eqx-danielle-sent', then: [
           { s: 'danielle', f: 'neutral', t: "Mitsuru." },
           { s: 'danielle', f: 'neutral', t: "...Yeah. Okay. She's the only one in this town who'd watch it all the way through and then write it on a whiteboard in red and not cry until she was alone." },
-          { n: "She sent it. The little bar went across, slow, on the one weak bar of signal, and filled, and the phone made its small sent sound, and Danielle looked at the screen until it went dark." },
+          { n: "She sent it. The little bar went across, slow, on the one weak bar of signal, and filled, and the phone made its small sent sound, and Danielle looked at the screen until it went dark.", sfx: 'beep' },
           { s: 'danielle', f: 'neutral', t: "First time I've ever given anybody anything for free. Third, technically. You've had two. Don't let it go to your heads." }
         ] }
       ] },
@@ -431,7 +431,7 @@
         { s: 'danielle', f: 'neutral', t: "I've written them down every night since the twenty-fourth. With arrows. I didn't want to. I'm sorry. That's not information. That's just me being sorry. I've never been sorry on a list before." }
       ] }
       ] },
-      { n: "Danielle unfolded her arms. She put one hand flat on the glass, the way you'd put a hand on the side of an aquarium, and looked at her own fingers against the dark." },
+      { n: "Danielle unfolded her arms. She put one hand flat on the glass, the way you'd put a hand on the side of an aquarium, and looked at her own fingers against the dark.", sfx: 'glass' },
       { s: 'danielle', f: 'neutral', t: "Here's my thing. My little thing. You want my little thing?" },
       { s: 'danielle', f: 'neutral', t: "I've been the girl who knows things since I was twelve. It's the only thing I'm good at. And it works, at home. It's *currency*. You know a thing, you've got a thing. People are nice to you because of what's in your pocket. I've had a pocket full my whole life." },
       { s: 'danielle', f: 'serious', t: "And here I knew. I knew before anyone. I had it on a list in July. And it bought nothing. It bought nobody anything. It just sat there being true." },
@@ -528,7 +528,7 @@
         ] }
       ] },
 
-      { s: 'danielle', f: 'neutral', t: "One left. On the roll. I've been saving it." },
+      { s: 'danielle', f: 'neutral', t: "One left. {|}On the roll. I've been saving it." },
       { s: 'danielle', f: 'neutral', t: "Take one of me. There isn't one of me on it. There isn't one of me anywhere. Do you know I've got eleven thousand pictures on my phone at home and I'm in maybe forty? I always forget to be in them. It's a professional hazard. The person with the camera doesn't exist." },
       { choose: [
         { t: "(Take it. Just as she is.)", notes: 2, flag: 'eqx-danielle-photo', then: [
@@ -545,7 +545,7 @@
           { s: 'danielle', f: 'neutral', t: "We're going to be half out of it. You can't aim those. Our foreheads are going to be in it and nothing else. It's going to be two foreheads." }
         ] }
       ] },
-      { n: "The wheel went *zzt zzt* and stopped. That was the roll. Danielle took the camera back and held it in both hands, the way she'd held her phone on the floor of the overpass, like a hot dish." }, // Dec 13 2026 (review) (the rank 3/4 gap isn't fixed)
+      { n: "The wheel went *zzt zzt* and stopped. That was the roll. Danielle took the camera back and held it in both hands, the way she'd held her phone on the floor of the overpass, like a hot dish.", sfx: 'click' }, // Dec 13 2026 (review) (the rank 3/4 gap isn't fixed)
       { s: 'danielle', f: 'neutral', t: "There's a place in the mall. One-hour photo. Come with me. I'm not looking at them by myself. I'll buy you a coffee. On your tab, obviously. I'm not made of money. I'm made of tab." },
 
       { place: 'Paulownia Mall · Ground Floor', time: 'After School', bg: 'paulownia-mall', music: 'tender', soft: true },
@@ -609,7 +609,7 @@
       { n: "Except her hand. Her gloved hand, round his, was perfectly in focus. White cotton, the stitching on the back of it clear as print. And the fingers of the glove were too long. Not much. A joint. The cotton drawn out past where the ends of fingers ought to be, smooth, the way the fingers of a glove go when there's something inside that fills it to the tips and then goes on." },
       { s: 'danielle', f: 'neutral', t: "*Some are not good. The machine.*" },
       { s: 'danielle', f: 'neutral', t: "I always understand what my lists are of. I said that to you once. That's the whole point of me." }, // Dec 13 2026 (review) (rank 2 can play in September)
-      { s: 'danielle', f: 'serious', t: "It isn't a list of who goes in. I had it wrong. It's a list of who's been marked. Like at a cloakroom. Like laundry. Somebody goes down the line and chalks the ones they're going to—" },
+      { s: 'danielle', f: 'serious', t: "It isn't a list of who goes in. I had it {!wrong!}. It's a list of who's been marked. Like at a cloakroom. Like laundry. Somebody goes down the line and chalks the ones they're going to—" },
       { n: "She stopped. She didn't say the end of it. That was the thing about Danielle; she never said the second thing. She looked at the print of the gate with the glove on it and the white smear with no face, and her own hand on the matting beside it, five fingers, the right length, and she closed it." },
       { choose: [
         { t: "(Tear that one in half.)", notes: 2, flag: 'eqx-danielle-print-torn', then: [
@@ -617,13 +617,13 @@
           { s: 'danielle', f: 'neutral', t: "...Thanks. I couldn't. My hands wouldn't. It's a picture. I don't tear up pictures. It's against my religion. I don't have a religion. I have that." }
         ] },
         { t: "(Keep it. Put it in your blazer pocket.)", notes: 3, flag: 'eqx-danielle-print-kept', then: [
-          { n: "She put it in the inside pocket of her blazer, against her ribs, face in. It was cold through the lining. Danielle watched her do it, and after a moment nodded, once." },
+          { n: "She put it in the inside pocket of her blazer, against her ribs, face in. It was cold through the lining. Danielle watched her do it, and after a moment nodded, once.", sfx: 'cloth' },
           { s: 'danielle', f: 'neutral', t: "Okay. You keep that one. You're better at carrying things than me. I just collect them. It's different. Collecting's easy. It's the carrying." }
         ] },
         { t: "Mitsuru should see these. All of them.", notes: 3, flag: 'eqx-danielle-print-mitsuru', then: [
           { s: 'danielle', f: 'neutral', t: "...Yeah. Yeah, she should. She'll put them on the whiteboard with magnets. In a grid. With the dates under. She'll make them into a fact." },
           { s: 'danielle', f: 'neutral', t: "Fine. Okay. Let her make it a fact. I'm tired of being the only one who knows what it's a list of." },
-          { n: "She squared the stack, and put it in the envelope, and gave the envelope to Solar, and took her hands off it, and put them in her lap, and Solar saw that they were shaking, and Danielle let her see." }
+          { n: "She squared the stack, and put it in the envelope, and gave the envelope to Solar, and took her hands off it, and put them in her lap, and Solar saw that they were shaking, and Danielle let her see.", sfx: 'page' }
         ] }
       ] },
       { n: "There was one more print. The last one. She'd kept it back under her hand." },
@@ -669,7 +669,7 @@
       ] },
       { choose: [
         { t: "(Get under the umbrella with her.)", notes: 3, then: [
-          { n: "She climbed up on the rail and sat under it, shoulder to shoulder, and the red light came down over both of them through the nylon, so that Danielle's face went pink and soft and young and rose-tinted like an old photograph, and she didn't seem to know it." },
+          { n: "She climbed up on the rail and sat under it, shoulder to shoulder, and the red light came down over both of them through the nylon, so that Danielle's face went pink and soft and young and rose-tinted like an old photograph, and she didn't seem to know it.", sfx: 'metal' },
           { s: 'danielle', f: 'neutral', t: "Cozy. Don't get used to it. I'm going to close it in a minute and then we'll know if anything happens." },
           { n: "She didn't close it." }
         ] },
@@ -716,13 +716,13 @@
       ] },
       { choose: [
         { t: "Okay. Let's go.", notes: 3, then: [
-          { n: "Danielle closed the umbrella. Nothing happened. She looked faintly disappointed about that, and shook the closed umbrella once, hard, as if something might fall out of it, and slid off the rail." }
+          { n: "Danielle closed the umbrella. Nothing happened. She looked faintly disappointed about that, and shook the closed umbrella once, hard, as if something might fall out of it, and slid off the rail.", sfx: 'cloth' }
         ] },
         { t: "What are you going to say to her?", notes: 2, then: [
           { s: 'danielle', f: 'neutral', t: "No idea. I've never said anything to anybody that wasn't a trade. I'm going to open my mouth and find out. You'll translate. Make me sound nice. Make me sound like a girl who'd have a grandma." }
         ] },
         { t: "You know she'll probably go in anyway.", notes: 3, then: [
-          { s: 'danielle', f: 'neutral', t: "I know. Obviously I know. I know everything, that's the whole problem with me." },
+          { s: 'danielle', f: 'neutral', t: "I know. {|}Obviously I know. I know everything, that's the whole problem with me." },
           { s: 'danielle', f: 'neutral', t: "...I'm still going to say it. I want to see what it's like. Saying a thing to somebody when you know it won't buy anything. I've never done it. I want to know what it costs." }
         ] }
       ] },
@@ -736,7 +736,7 @@
       { n: "The grandmother came at ten to six." },
       { n: "Not in the visor; it was too cold for the visor. In a knitted hat, plum-colored, and a padded coat that was too big for her, and she was carrying a furoshiki bundle in both hands in front of her, a square of green cloth knotted at the top, the way you'd carry a gift to somebody's house. She was walking slowly. Very slowly. Each step set down carefully on the wet stones, as if the street were further away than it looked." },
       { n: "She was smiling. Danielle had been right about that too. A small private smile, as if she were remembering a joke someone had told her a long time ago that was still funny." },
-      { n: "Danielle stepped out from under the lamppost into her path. One step. Off her square. Solar felt her do it, beside her, like a held breath let go." },
+      { n: "Danielle stepped out from under the lamppost into her path. One step. Off her square. Solar felt her do it, beside her, like a held breath let go.", sfx: 'steps-concrete' },
       { s: 'danielle', f: 'neutral', t: "Excuse me. Sumimasen. Hi." },
       { n: "The grandmother stopped. She looked up at the tall foreign girl with the red umbrella with the patient interest of somebody who has been stopped on many streets by many young people asking for directions, and had always been happy to help." },
       { n: "Solar did the talking. That was the arrangement. Danielle said things in English, low and fast, and Solar said them again in Japanese, smoothed, softened, made into the kind of thing a girl with a grandmother would say. That they'd seen her at the station with the boy. That they'd noticed she'd been tired. That the lady at the boarding house was very kind, but— and there Solar's Japanese ran out, not the words, the reason, because there was no way to finish the sentence that a sweet old woman in a plum hat on a wet street at ten to six would hear as anything but two strange girls being rude about a widow who fed people." },
@@ -763,7 +763,7 @@
           { n: "The grandmother's face did something soft. She reached up again and touched Danielle's cheek, the same place, as if to put something back there. *Daijōbu*, she said. *It's all right. She's so kind. I'll be all right.*" }
         ] }
       ] },
-      { n: "Then she went. Down the river street, slowly, with her furoshiki held in front of her in both hands, setting each step down carefully on the wet black stones, toward the lamp at the gate, which was the first lamp lit and always would be. They watched her the whole way. She didn't look back. At the gate a small figure in a gray kimono was waiting with the door already open and the warm light of the hall behind it, and took the grandmother's free hand in two white gloves, and drew her in, and the gate shut behind them by itself." },
+      { n: "Then she went. Down the river street, slowly, with her furoshiki held in front of her in both hands, setting each step down carefully on the wet black stones, toward the lamp at the gate, which was the first lamp lit and always would be. They watched her the whole way. She didn't look back. At the gate a small figure in a gray kimono was waiting with the door already open and the warm light of the hall behind it, and took the grandmother's free hand in two white gloves, and drew her in, and the gate shut behind them by itself.", sfx: 'door-close' },
       { n: "Danielle stood in the street. In the rain. She'd let the umbrella tip back off her head and hadn't noticed, and the rain was on her hair and her face and the shoulders of the cardigan, and she was looking at the shut gate at the end of the street with no expression at all." },
       { s: 'danielle', f: 'neutral', t: "...So that's what it costs." },
       { s: 'danielle', f: 'neutral', t: "Nothing. It costs nothing. That's the horrible part. I thought it'd cost something and I'd feel it go. It just went into the air." },
@@ -780,7 +780,7 @@
       { n: "She said it quite calmly. Then she said it again, to herself, more quietly, as if checking the sum." },
       { s: 'danielle', f: 'neutral', t: "I didn't write that. I'd remember. I remember everything. I'd remember writing my own name." },
       { s: 'danielle', f: 'neutral', t: "...It's true, though. That's the thing. Look at it. It's not wrong. *Went down the river street tonight.* I did. I went down it. I went one step past my lamppost. It's the most accurate line on the whole list." },
-      { n: "On the overpass, the very first afternoon, a woman going through the gates below with a bag of groceries, *click*, and Danielle hadn't seemed to know she'd done it. Solar thought of that. She didn't say it. She watched Danielle's thumb over the screen, not moving." }, // Dec 13 2026 (review) (rank 1 can play in August)
+      { n: "On the overpass, the very first afternoon, a woman going through the gates below with a bag of groceries, *click*, and Danielle hadn't seemed to know she'd done it. Solar thought of that. She didn't say it. She watched Danielle's thumb over the screen, not moving.", sfx: 'click' }, // Dec 13 2026 (review) (rank 1 can play in August)
       { choose: [
         { t: "(Take the phone. Delete the line for her.)", notes: 3, flag: 'eqx-danielle-arrow-deleted', then: [
           { n: "She took the phone out of Danielle's hand. Danielle let her. She held her thumb on the line until it went blue, and deleted it, and the list ended where it had ended yesterday, with somebody else's name, and she gave the phone back." },
@@ -796,7 +796,7 @@
           { n: "Danielle read it over her shoulder. She didn't say anything. After a while she reached past Solar's hand and, in the long list, the arrows, very carefully, she deleted the line with her own name on it, as if one cancelled the other out, as if that were how the math worked." }
         ] }
       ] },
-      { n: "They walked the long way home round by the shrine. Danielle didn't take her arm this time. She walked with both hands in her cardigan pockets and the red umbrella hooked over her wrist, closed, though it was raining, and she didn't seem to notice the rain, and at the gate of the dorm she stopped under the light and looked up at it with her wet face as if she were reading something written very small on the bulb." },
+      { n: "They walked the long way home round by the shrine. Danielle didn't take her arm this time. She walked with both hands in her cardigan pockets and the red umbrella hooked over her wrist, closed, though it was raining, and she didn't seem to notice the rain, and at the gate of the dorm she stopped under the light and looked up at it with her wet face as if she were reading something written very small on the bulb.", sfx: 'steps-concrete' },
       { s: 'danielle', f: 'neutral', t: "Nine-forty. Your tab. I'm adding the umbrella. You stood under it. That's rent." },
       { s: 'danielle', f: 'neutral', t: "...Come up Thursday. I'll be there. I'm always there. That's the one thing about me you can count on, so count on it." },
       { n: "She went off down the hill under the streetlamps toward the guesthouse with the umbrella still closed, and Solar stood at the gate and watched her not open it, the whole way, until the bend took her; and could not stop thinking, after, in bed, in the dark, of a small cold hand patting a girl's cheek twice, as if to remember the place." }
@@ -821,7 +821,7 @@
         ] }
       ] },
 
-      { n: "She didn't say anything for a while after that. The lights blinked. The gates went *pon, pon*. A train came in under them with its windows steamed and went out again." },
+      { n: "She didn't say anything for a while after that. The lights blinked. The gates went *pon, pon*. A train came in under them with its windows steamed and went out again.", sfx: 'chime' },
       { ifBefore: '1/20', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after 1/20, when the girls can be dead or kept)
         { s: 'danielle', f: 'neutral', t: "The girls are at the guesthouse now. Your four. Since the ninth. They're on the second floor at the end, next to Jaemin, so Jaemin's become a morning person out of fear. Chaewon does a headcount at the breakfast table. She includes me. I've never been counted at a breakfast table in my life." }, // Dec 13 2026 (Kat's answers) (no fixed weekday)
         { s: 'danielle', f: 'neutral', t: "Kazuha doesn't sleep. I hear her. My room's across from theirs. She gets up at four and walks up and down the corridor in socks. Very quiet. Like she's trying not to wake a building." },
@@ -834,7 +834,7 @@
       { s: 'danielle', f: 'neutral', t: "That's why I've got the duvet. No heater. It's very simple. It's cause and effect." },
 
       { n: "Then she turned the phone over on her knee. She didn't unlock it. She just turned it over so the black screen faced up, and looked at it, the way you'd look at the back of a card." },
-      { s: 'danielle', f: 'neutral', t: "Wednesday night. The eighth. Seven-ten." },
+      { s: 'danielle', f: 'neutral', t: "Wednesday night. {|}The eighth. Seven-ten." },
       { s: 'danielle', f: 'neutral', t: "Your teacher. The one with the glasses and the lab coat. The weird one, the ghost one, everybody does an impression of him. I had him on the list. He came along the river street at seven-ten with a book under his arm. A big brown one. He was walking so fast. He was so happy. He looked like a man on his way to a library that was going to let him read everything." },
       { s: 'danielle', f: 'serious', t: "He went in. I wrote him down. Arrow. First new name on the arrow list in weeks, and I wrote it, and I stood under my lamppost, and I thought, he's a teacher. He's a grown man. He reads those books. He knows more about that house than I do. He'll be fine." },
       { s: 'danielle', f: 'serious', t: "I didn't do the thing. The thing we did with the grandma. I didn't even think about doing it. It's three minutes from the bottom of those stairs to that gate. I've timed it. Of course I've timed it." },
@@ -842,7 +842,7 @@
       { n: "The lights blinked along the top of the glass, on, off, on, too slow. Danielle sat in her duvet with her face perfectly still under the sunglasses. Her thumb wasn't pressing anything. That was how Solar knew how bad it was. Her thumb lay flat and quiet on the back of the phone, like something that had been put down and forgotten." },
       { choose: [
         { t: "The grandma went in too. Saying it didn't help.", notes: 2, then: [
-          { s: 'danielle', f: 'neutral', t: "I know. I know it didn't. I know it wouldn't have." },
+          { s: 'danielle', f: 'neutral', t: "I know. {|}I know it didn't. I know it wouldn't have." },
           { s: 'danielle', f: 'serious', t: "That's not the point. The point's I didn't spend it. I had it in my pocket and I watched him walk past me with it. That's the old me. That's the girl. Standing under a light holding a thing, watching." }
         ] },
         { t: "It wasn't yours to stop, Danielle.", notes: 2, then: [
@@ -912,7 +912,7 @@
         { n: "The lamp at the gate was lit. Of course it was. It was always the first lamp lit. Below it the persimmon tree over the wall was bare and black, the lowest bough a little lower than the rest; and down the river street, in ones and twos, slowly, with their collars up, people were going in. Fewer than in summer. Not none." },
         { n: "Danielle watched them. She didn't take her phone out. She counted them under her breath, Solar could see her lips, and then she stopped counting, halfway, on purpose, the way you'd stop a song." }
       ] },
-      { s: 'danielle', f: 'neutral', t: "I want to give you something. Not a coffee. Not a secret. A thing." },
+      { s: 'danielle', f: 'neutral', t: "{.I want to give you something.}. Not a coffee. Not a secret. A thing." },
       { n: "She took the phone out from inside the duvet and unlocked it and held it out between them. The long list. The arrows. July to tonight. Five months of evenings in neat lowercase, scrolling away under her thumb, longer than either of them could have read in an hour." },
       { s: 'danielle', f: 'neutral', t: "All of it. Every night since I came. Every name. You can have it. Take the phone. I'll get another one. I want to be broke for real. Not pretend broke. Not broke with a pocket. Broke." },
       { s: 'danielle', f: 'neutral', t: "...Not the one. The one's not in there. The one's never been written down anywhere. That's why it's worth anything. That one stays in my pocket. Don't ask." },
@@ -937,7 +937,7 @@
       { n: "The lamp burned at the end of the street, or didn't. The cold came off the glass into their faces. Danielle pulled the duvet tighter round both of them and stood with her chin on her chest, inside it, looking down." },
       { s: 'danielle', f: 'neutral', t: "One thousand and sixty. Or whatever it is. I've stopped rounding. You've gone past the point where rounding helps." },
       { s: 'danielle', f: 'neutral', t: "Keep coming up here. Every day you come up here's a day I know where one person is. That's all I want now. One person I don't have to write down." },
-      { n: "They went down the stairs in the duvet, which was a mistake, and very nearly fell, and Danielle laughed, the real one, the one with her head back, for almost two whole seconds, in the stairwell, where nobody could see; and then she stopped, and put the sunglasses back on in the dark, and took Solar's arm through the cornflowers, and walked them the long way round by the shrine, away from the river, without saying that was what she was doing, the way she always did, the way she was going to keep doing, Solar thought, if anyone let her, for a long time." }
+      { n: "They went down the stairs in the duvet, which was a mistake, and very nearly fell, and Danielle laughed, the real one, the one with her head back, for almost two whole seconds, in the stairwell, where nobody could see; and then she stopped, and put the sunglasses back on in the dark, and took Solar's arm through the cornflowers, and walked them the long way round by the shrine, away from the river, without saying that was what she was doing, the way she always did, the way she was going to keep doing, Solar thought, if anyone let her, for a long time.", sfx: 'steps-concrete' }
     ] },
     // Rank 7 (Nov 20, round 5): the best seat, visited. 12/16 is a Thursday, before the forget-the-year party (12/18) and the
     // Red Moon (12/21); rank 7 by 12/21 makes her a Runners anchor (act4 anyRank … 7, eqx-red-anchor-R).
@@ -958,7 +958,7 @@
           { s: 'danielle', f: 'neutral', t: "...What time." }
         ] },
         { t: "(Sit under the dead bulb with her and drink the coffee.)", notes: 2, then: [
-          { n: "She climbed up and sat. The rail was cold through her skirt. The dead bulb hung over both of them, a small dark eye in the string, and the gates went *pon, pon* underneath, and after a minute Danielle said, to the bulb, *you're going down there tonight, aren't you*, and Solar said yes, and Danielle said *okay*, the way you say it when you've already put your shoes by the door." }
+          { n: "She climbed up and sat. The rail was cold through her skirt. The dead bulb hung over both of them, a small dark eye in the string, and the gates went *pon, pon* underneath, and after a minute Danielle said, to the bulb, *you're going down there tonight, aren't you*, and Solar said yes, and Danielle said *okay*, the way you say it when you've already put your shoes by the door.", sfx: 'metal' }
         ] }
       ] },
       { s: 'danielle', f: 'neutral', t: "Mitsuru's rule. Nobody goes alone. I know the rule. I've heard it through three walls. So who's your nobody-alone. Not Akihiko. He'll want to punch my chair." },
@@ -969,7 +969,7 @@
 
       { place: 'The Well · The First Hill', time: 'The Red Hour', bg: 'eq-well-2', music: 'eerie' },
       { dark: true },
-      { n: "The red came up at twelve like water filling a glass, and the Well took them in the courtyard and gave them back fifty floors down, on stone that was cold through Danielle's borrowed shoes, in a corridor that smelled of radiator dust and snow." },
+      { n: "The red came up at twelve like water filling a glass, and the Well took them in the courtyard and gave them back fifty floors down, on stone that was cold through Danielle's borrowed shoes, in a corridor that smelled of radiator dust and snow.", sfx: 'glitch' },
       { n: "Syracuse snow. Solar knew it at once, the way you know the smell of your own pillow. It came in under a door that wasn't there and lay along the edge of the stone in a thin gray line that didn't melt." },
       { s: 'hanni', f: 'neutral', t: "Okay. Okay. That's the quad smell. That's the exact quad smell. I hate that I know that." },
       { s: 'haechan', f: 'serious', t: "Stay between us. Danielle. I mean it. Not behind. Between." },
@@ -985,7 +985,7 @@
       { n: "Nobody said anything. That was the floor's whole trick. It didn't need to." },
       // CG: eqx-danielle-the-faces — Danielle Marsh in a borrowed black wool coat standing very still on an endless red-lit glass overpass, Solar Lee at her left shoulder and Haechan and Hanni Pham a step behind them, while below the glass, in the front row of the crowd, Danielle's mother, Mr. Hata, Mr. Edogawa holding his brown book and Ishida Fumi in her visor look up at the rail in silence, every face behind them a featureless pale blur receding into the red; every Christmas bulb along the glass is dark.
       { cg: 'eqx-danielle-the-faces' },
-      { s: 'danielle', f: 'neutral', t: "...Oh. It's a crowd." },
+      { s: 'danielle', f: 'neutral', t: "...Oh. {~It's a crowd~}." },
       { s: 'danielle', f: 'neutral', t: "I always thought of it as me looking at them. I never once thought about what it looks like from down there. Somebody on a rail. Watching." },
       { n: "The phone was on the rail where Chenle had said it would be, face up, lit. Lines were writing themselves on it in her lowercase, in a column, too fast to read, with a little sound like a fingernail on paper; and there were no arrows on this list. Just names. Every face below, one by one, as fast as the eye could go, and against every one, the same small word." },
       { n: "*known.*" },
@@ -1014,7 +1014,7 @@
           { n: "Danielle took her by the sleeve. Not gently. And pulled, and Solar came, and the warm place stayed where it was, empty, and Danielle didn't let go of the sleeve for the whole walk back to the stairs." }
         ] },
         { t: "(Take the phone off the rail.)", notes: 2, flag: 'eqx-danielle-seat-phone', then: [
-          { n: "She picked it up. It was hot, like a phone that's been running something for a very long time, and the lines kept writing on it in her hand, *known, known, known*, and she turned it face down on her palm, and the writing went on, she could feel it, a tiny scratching against her skin." },
+          { n: "She picked it up. It was hot, like a phone that's been running something for a very long time, and the lines kept writing on it in her hand, *known, known, known*, and she turned it face down on her palm, and the writing went on, she could feel it, a tiny scratching against her skin.", sfx: 'scratch' },
           { s: 'danielle', f: 'neutral', t: "Give it here." },
           { n: "Danielle took it from her and looked at the back of it. Then she leaned over the rail, not far, and dropped it. It fell through the glass as if the glass wasn't there, and turned over twice, lit, and landed in the crowd, and the crowd didn't look at it. Not one face moved. They were still looking up at the rail. At her." },
           { s: 'danielle', f: 'neutral', t: "Huh. They don't want the list. They want the girl." }
@@ -1028,7 +1028,7 @@
       { place: 'Gekkoukan High · Courtyard', time: 'Late Night', bg: 'eqx-courtyard-well-night', music: 'tender', soft: true },
       { n: "The courtyard, after. Frost on the stone lip of the well, the school dark, the moon most of the way to full and very white. Haechan and Hanni went on ahead to the gate, arguing about whether the snow had been real, giving them twenty meters without saying that was what they were doing." },
       { n: "Danielle sat down on the edge of a frozen flowerbed in Mr. Kim's coat and took her sunglasses out of the breast pocket and didn't put them on. She held them." },
-      { s: 'danielle', f: 'neutral', t: "My mother was in the front row." },
+      { s: 'danielle', f: 'neutral', t: "{_My mother was in the front row_}." },
       { s: 'danielle', f: 'neutral', t: "That's not a secret. Don't put it anywhere. I'm just saying it out loud so it's said." },
       { s: 'danielle', f: 'sad', t: "She's always in the front row. In my head. Every room I've ever walked into, there's a front row and she's in it, and I'm on the rail, and everybody's looking up to see what I'll do. I thought that's what a room was. I thought every girl had one." },
       { choose: [
@@ -1046,7 +1046,7 @@
         ] }
       ] },
       { s: 'danielle', f: 'neutral', t: "Tab's one-one-eight-oh. Tonight's free. Tonight was a gift. I don't give gifts, so it was a very bad gift, and you're not allowed to say thank you." },
-      { n: "She put the sunglasses on, at one in the morning, in the dark, and stood up, and walked to the gate where the other two were waiting with their breath going up, and for once didn't take the long way round. She went straight down the hill to the guesthouse with the three of them, the short way, past the end of the river street, and didn't look down it, and Solar saw her not look." }
+      { n: "She put the sunglasses on, at one in the morning, in the dark, and stood up, and walked to the gate where the other two were waiting with their breath going up, and for once didn't take the long way round. She went straight down the hill to the guesthouse with the three of them, the short way, past the end of the river street, and didn't look down it, and Solar saw her not look.", sfx: 'steps-grass' }
     ] },
     // Rank 8 (round 5): the empty house. 1/13 is a Thursday, after New Year and before The Kept (1/20). Act V: Mrs. Oka's house
     // empty since 12/22 (gate off the catch, slippers facing the door, the gloves gone); the sign-in book is Mr. Hata's clue (§16).
@@ -1056,7 +1056,7 @@
       { n: "Danielle was under it. She'd been under it, Solar knew from the guesthouse, every afternoon since the new year, in Mr. Kim's coat, which she'd stopped pretending she was going to give back. She had no phone in her hand. Her hands were in the coat pockets. That was new, and it was the thing Solar looked at first." },
       { s: 'danielle', f: 'neutral', t: "I know. Don't. I haven't got anything to write down. Nobody goes down the river street now. There's nothing down there to go to. I sit here and watch people go home. Just home. It's the most boring thing I've ever watched and I can't stop." },
       { s: 'danielle', f: 'neutral', t: "Hundred and twenty." },
-      { n: "She took her right hand out of the pocket with a can in it, hot, and held it out, and put the hand back." },
+      { n: "She took her right hand out of the pocket with a can in it, hot, and held it out, and put the hand back.", sfx: 'can' },
       { s: 'danielle', f: 'neutral', t: "One-three-oh-oh. That's a round number. I hate it. It looks like an agreement." },
       { n: "Below them the gates went *pon, pon*. A man in a suit. A girl with a cello case. Two grandmothers holding each other's elbows on the step. Nobody looked up. Nobody had looked up since December. Solar caught herself checking." },
       { s: 'danielle', f: 'neutral', t: "I want to go in." },
@@ -1092,7 +1092,7 @@
       { cg: 'eqx-danielle-guestbook' },
       { n: "It went the way a guest book goes. Names and dates. Mr. Hata in April, his last line, the line under his in the heavy pressed hand Solar had learned to know this year: *Oka.* The fathers, every night from August into October, Jaesang's tiny architect's capitals, Taejoon's characters, Mr. Kim's signature that was only a loop. Townspeople. The grandmother's, shaky, *Ishida Fumi*, and then pages and pages of it, *Ishida Fumi, Ishida Fumi*, every night from October. Mr. Edogawa, the eighth of December, a very elaborate flourish." }, // Dec 13 2026 (review) (the fathers ate there 8/25 to 10/26)
       { n: "Then December stopped." },
-      { n: "And there was a page after it. Danielle turned it. A whole page, clean, cream, with a date at the top in the heavy hand, pressed so hard into the paper that it had come through as a ridge on the back." },
+      { n: "And there was a page after it. Danielle turned it. A whole page, clean, cream, with a date at the top in the heavy hand, pressed so hard into the paper that it had come through as a ridge on the back.", sfx: 'page' },
       { n: "*The twentieth.*" },
       { n: "No month. No year. And under it, names. Not in the heavy hand. Each one in its own. The way people sign their own names. Somebody had come to this table, one by one, and signed in for a supper nobody had had yet." },
       { cg: null },
@@ -1131,7 +1131,7 @@
         { s: 'danielle', f: 'neutral', t: "...Somebody's line. Somebody who didn't come." }
       ] },
       { n: "The house was very quiet. Somewhere at the back of it, in the kitchen, something settled, the way an old house settles, a board giving a little in the cold. It sounded exactly like a step." },
-      { s: 'danielle', f: 'serious', t: "I'm not afraid. I want that on the record. I'm not afraid of a book." },
+      { s: 'danielle', f: 'serious', t: "I'm not afraid. {|}I want that on the record. I'm not afraid of a book." },
       { s: 'danielle', f: 'serious', t: "...I'm so afraid, Solar. I've never been on a list I didn't write." },
       { choose: [
         { t: "(Tear the page out.)", notes: 2, flag: 'eqx-danielle-book-torn', then: [
@@ -1141,13 +1141,13 @@
           { n: "Solar closed the book. The page in her blazer stayed folded, and stayed there, and she didn't take it out again that day or the next.", sfx: 'book-close' }
         ] },
         { t: "(Take the pencil and cross out every name, the way someone crossed out the cook's.)", notes: 3, when: { ifFlag: 'eqx-trio-wednesdays' }, flag: 'eqx-danielle-book-crossed', then: [
-          { n: "The pencil on its string was cold. She drew a line through the first name she reached, and it went through the paper easily, and the name stayed, under the line, perfectly legible, in its own hand. She drew another. And another. They all stayed." },
+          { n: "The pencil on its string was cold. She drew a line through the first name she reached, and it went through the paper easily, and the name stayed, under the line, perfectly legible, in its own hand. She drew another. And another. They all stayed.", sfx: 'scratch' },
           { n: "The cook's line was crossed out. The cook's line had been crossed out by someone else, in a different pencil, once, and it had worked. She looked at it. She understood that it hadn't worked because of the pencil." },
           { s: 'danielle', f: 'neutral', t: "...It's not your line to cross. It's theirs. Somebody got the cook to cross his own." },
           { s: 'danielle', f: 'neutral', t: "God. I hate that I understood that so fast." }
         ] },
         { t: "(Close the book. Take Danielle's hand. Walk out.)", notes: 3, flag: 'eqx-danielle-book-closed', then: [
-          { n: "She closed it. The cloth cover was soft and cold and gave a little under her palm, like skin. She took Danielle's hand out of the coat pocket, the left one, with whatever was in it, and Danielle's fingers came out empty and closed round hers, and they walked out down the hall between the slippers without looking at them and out through the gate, and Solar pulled the gate shut behind them, and the catch, for the first time since December, caught." }
+          { n: "She closed it. The cloth cover was soft and cold and gave a little under her palm, like skin. She took Danielle's hand out of the coat pocket, the left one, with whatever was in it, and Danielle's fingers came out empty and closed round hers, and they walked out down the hall between the slippers without looking at them and out through the gate, and Solar pulled the gate shut behind them, and the catch, for the first time since December, caught.", sfx: 'book-close' }
         ] }
       ] },
 
@@ -1174,7 +1174,7 @@
         { s: 'danielle', f: 'neutral', t: "I'm going to go and listen to him play tonight. On the stairs outside his room. He won't know. Don't tell him I was relieved. He'd never let me forget it." }
       ] }] },
       { ifChoice: { 'asks.danielle': 'yes' }, then: [
-        { s: 'danielle', f: 'neutral', t: "And my line. The dot." },
+        { s: 'danielle', f: 'neutral', t: "And my line. {|}The dot." },
         { s: 'danielle', f: 'neutral', t: "You said I could stay broke. You said it on the overpass, and it was the nicest thing anyone's ever said to me, and I think, Solar, I think that's what the dot is. I think somebody heard you." }, // Dec 13 2026 (review) (rank 3 can play in November)
         { n: "She lifted her face out of her hands and looked at Solar, with no sunglasses, in the cold, and there was nothing in her face asking for anything. That was the worst of it. She'd stopped asking. She'd been given what she asked for." },
         { s: 'danielle', f: 'neutral', t: "I'm not going to sign it. I want you to know that. I'm not signing anything. I just wanted you to know that I could feel the pencil. Like it was in my hand already." }
@@ -1183,7 +1183,7 @@
         { s: 'danielle', f: 'neutral', t: "Nobody's sitting in it. I'm going to say that every night instead of *lamp, off*. Nobody's sitting in it." }
       ] },
       { s: 'danielle', f: 'neutral', t: "Thirteen hundred. I'm not adding today. Today was a house call. I don't charge for house calls. I don't do house calls." },
-      { n: "She got up off the step. She went up the stairs to the overpass, not down the street to the guesthouse, and Solar went with her, and they sat on the rail under the dead bulb until the last of the light went off the river, and Danielle watched the gates with her hands in her pockets and said, every now and then, out loud, for no reason Solar could see, a name. Somebody going home. Just the name. Not writing it. Saying it, so it was said." }
+      { n: "She got up off the step. She went up the stairs to the overpass, not down the street to the guesthouse, and Solar went with her, and they sat on the rail under the dead bulb until the last of the light went off the river, and Danielle watched the gates with her hands in her pockets and said, every now and then, out loud, for no reason Solar could see, a name. Somebody going home. Just the name. Not writing it. Saying it, so it was said.", sfx: 'steps-concrete' }
     ] },
     // Rank 9 (round 5): four o'clock. 1/31 is a Monday, after The Kept (1/20) and the ward (1/21). She watched the kept walk out
     // at four from the overpass (act5: they went out at four, smiling, in their good coats). Branches eqx-kept-mark /
@@ -1196,7 +1196,7 @@
       { s: 'danielle', f: 'neutral', t: "I didn't get coffee. I'm sorry. I stood at the machine and I couldn't remember which button. I've pressed that button two hundred times." },
       { choose: [
         { t: "(Go back down to the machine. Bring up two.)", notes: 3, then: [
-          { n: "She went down. Hundred and twenty, twice; the cans thudded into the tray one after the other, hot. When she came back up Danielle was still against the wall, and she took the can, and held it in both hands without opening it, and looked at the hand Solar had paid with as if she wanted to say something about the tab and couldn't find the number." }
+          { n: "She went down. Hundred and twenty, twice; the cans thudded into the tray one after the other, hot. When she came back up Danielle was still against the wall, and she took the can, and held it in both hands without opening it, and looked at the hand Solar had paid with as if she wanted to say something about the tab and couldn't find the number.", sfx: 'can' }
         ] },
         { t: "You don't have to sit on it ever again.", notes: 2, then: [
           { s: 'danielle', f: 'neutral', t: "I know. I know I don't. That's the thing. I don't have to do anything. Nobody needs a lookout anymore." }
@@ -1221,8 +1221,8 @@
         { s: 'danielle', f: 'neutral', t: "Coat buttoned to the top. Hands at his sides like this. Like he was playing something. On nothing. He came through the gates and he looked up. He's the only one who looked up. He saw me on the stairs and he smiled, the real one, the one where his eyes go, and he lifted his hand. Like *hey, Dani*. Like we'd see each other at breakfast." },
         { s: 'danielle', f: 'neutral', t: "And I shouted his name. I've never shouted in my life. I'm not a shouter. I shouted *Mark* across a whole station and fifty people turned round and he didn't. He just went on. Toward the river. With his hand still up." },
         { ifFlag: 'dead.mark', then: [
-          { n: "She stopped. The gates went *pon, pon*. Somebody's ticket was rejected and the little alarm went, and stopped." },
-          { s: 'danielle', f: 'sad', t: "That's my last picture of him. That's the last one. I didn't even take it. I was shouting. It's just in my head, with all the others, and I can't delete it, and I can't print it, and I can't give it to anybody." },
+          { n: "She stopped. The gates went *pon, pon*. Somebody's ticket was rejected and the little alarm went, and stopped.", sfx: 'error' },
+          { s: 'danielle', f: 'sad', t: "That's my {!last!} picture of him. That's the last one. I didn't even take it. I was shouting. It's just in my head, with all the others, and I can't delete it, and I can't print it, and I can't give it to anybody." },
           { s: 'danielle', f: 'sad', t: "I've got pictures of Mark Lee going back three years. I've got him asleep in a lecture. I've got him crying at a party, which I never used, I want that known too, I never used it. I've got a whole folder. I've been a girl with a folder on Mark Lee since I was eighteen, and now that's all there is. A folder. And a stone with nothing under it." },
           { n: "Solar thought about the stone in the temple cemetery. Haechan in front of it with his hands in his pockets. The field, which didn't give things back. A boy in a row with his hands over keys, his coat buttoned, and the corner of an envelope at the inside pocket. She didn't say any of it. Danielle knew. Danielle always knew first." },
           { s: 'danielle', f: 'neutral', t: "The envelope. Don't. I know about the envelope. Everybody at the guesthouse knew he had an envelope. Jaehyun saw it on his desk in August." },
@@ -1273,7 +1273,7 @@
       { ifCount: { of: ['dead.cherry', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 1 }, then: [
         { ifFlag: 'dead.kazuha', then: [
           { s: 'danielle', f: 'sad', t: "They brought my heater back. From the girls' room. Yunjin carried it across the corridor and put it down outside my door and didn't knock. The timer was still set to four. She got up at four. Every morning. To walk the corridor in her socks." },
-          { s: 'danielle', f: 'sad', t: "I haven't changed it. It goes on at four. I wake up. I listen to the corridor. Nobody walks." }
+          { s: 'danielle', f: 'sad', t: "I haven't changed it. It goes on at four. I wake up. I listen to the corridor. {!Nobody!} walks." }
         ], else: [
           { s: 'danielle', f: 'neutral', t: "The girls' room is across from mine. I know who's not in it. I hear the beds. I hear which ones don't creak." }
         ] },
@@ -1302,7 +1302,7 @@
           { s: 'danielle', f: 'neutral', t: "...I'm trying. I'm standing against a wall trying. It's the hardest thing I've ever done. Watch me do it." }
         ] },
         { t: "(Say nothing. Pay her tab: put a thousand-yen note on the rail.)", notes: 3, flag: 'eqx-danielle-tab-note', then: [
-          { n: "She took a thousand-yen note out of her purse and walked the three steps to the rail and put it there, flat, on the cold steel, and put the coffee can on it so the draught off the stairs wouldn't take it, and came back to the wall." },
+          { n: "She took a thousand-yen note out of her purse and walked the three steps to the rail and put it there, flat, on the cold steel, and put the coffee can on it so the draught off the stairs wouldn't take it, and came back to the wall.", sfx: 'metal' },
           { n: "Danielle looked at the note on the rail for a long time." },
           { s: 'danielle', f: 'neutral', t: "...That's not the whole tab." },
           { s: 'solar', f: 'neutral', t: "I know." },
@@ -1327,7 +1327,7 @@
           { s: 'danielle', f: 'neutral', t: "It's just a rail. That's what I found out. It's not the seat. There's no seat. There's a rail in a station, and it's cold, and it's mine." }
         ] },
         { t: "(Climb up beside her. Take the iced coffee and drink some.)", notes: 3, then: [
-          { n: "She climbed up. She took the iced coffee off the rail and drank, and it was so cold in the gray February air it hurt her teeth, and Danielle watched her do it with an expression of deep scientific interest." },
+          { n: "She climbed up. She took the iced coffee off the rail and drank, and it was so cold in the gray February air it hurt her teeth, and Danielle watched her do it with an expression of deep scientific interest.", sfx: 'metal' },
           { s: 'danielle', f: 'neutral', t: "That's my coffee. That's mine. You've just drunk a girl's coffee in front of a whole station. I'm adding it." },
           { s: 'solar', f: 'neutral', t: "To the tab." },
           { s: 'danielle', f: 'happy', t: "To the tab. What else." }
@@ -1338,11 +1338,11 @@
         ] }
       ] },
       { ifFlag: 'dead.junpei', then: [
-        { n: "Below them the gates went *pon, pon*, and a boy in a baseball cap went through them, the wrong boy, a middle-schooler with a bag of shoes, and Danielle's eyes followed him all the way to the stairs and came back." },
+        { n: "Below them the gates went *pon, pon*, and a boy in a baseball cap went through them, the wrong boy, a middle-schooler with a bag of shoes, and Danielle's eyes followed him all the way to the stairs and came back.", sfx: 'chime' },
         { s: 'danielle', f: 'neutral', t: "...I keep doing that. Caps. Every cap. I didn't even like him. He called me *Miss Dani* in a voice. He bet on everything. He bet I'd cry before graduation." },
         { s: 'danielle', f: 'sad', t: "Yukari showed me the book. His book. There's a line in it with my name on it. *Danielle cries: 3 to 1.* He'd have won. I want that recorded somewhere. He'd have won." }
       ] },
-      { s: 'danielle', f: 'neutral', t: "Okay. Business." },
+      { s: 'danielle', f: 'neutral', t: "Okay. {|}Business." },
       { n: "She reached into the cardigan, the right pocket, and took out her phone and unlocked it and held it up for Solar to read. Not the arrow list. A different note. Titled, for once. In capitals. *SOLAR LEE. TAB.*" },
       { n: "It went back to July. Every coffee. Every hundred and twenty. *¥140*, at the top, from before the machine had changed its prices. A running total down the right side, in a column, the way her whole life seemed to be in columns. And then, here and there, not numbers. *the umbrella (rent).* *house call (free).* *the floor (gift, bad).* *the twentieth (no charge).*" },
       { s: 'danielle', f: 'neutral', t: "Fourteen hundred and forty. Plus today's. Fifteen-sixty. Plus interest, which I'm waiving, because I'm a philanthropist now." }, // Dec 13 2026 (review) (stealing the coffee is one choice)
@@ -1356,7 +1356,7 @@
           { n: "She counted them out in a line along the steel. Danielle watched every one. When she got to the end Danielle counted them again, under her breath, with her lips moving, the way she'd once counted people going down the river street; and when she got to the end, she nodded." },
           // CG: eqx-danielle-paid — Danielle Marsh and Solar Lee sitting on the rail of Iwatodai Station's glass overpass on a gray late-February afternoon, a long careful line of yen coins laid out on the steel between them, an empty sock, an iced coffee sweating, Danielle looking at the coins with her sunglasses pushed up into her hair and the start of a real smile.
           { cg: 'eqx-danielle-paid' },
-          { s: 'danielle', f: 'neutral', t: "...That's correct. That's exactly correct. You're the first person who's ever paid me exactly what they owed." },
+          { s: 'danielle', f: 'neutral', t: "...{.That's correct.}. That's exactly correct. You're the first person who's ever paid me exactly what they owed." },
           { s: 'danielle', f: 'happy', t: "God. That's so boring. That's the most boring thing that's ever happened to me. Look at it. A row of coins. I could cry." },
           { cg: null }
         ] },
@@ -1367,14 +1367,14 @@
           { s: 'danielle', f: 'neutral', t: "...That's a terrible financial decision. That's the worst deal I've ever been offered. I accept." }
         ] },
         { t: "(Take the phone. Type PAID at the bottom. Hand it back.)", notes: 3, flag: 'eqx-danielle-paid-typed', then: [
-          { n: "Danielle let her take it. That was the thing. A year ago she'd have closed her hand on it so hard the case creaked. Now she let it go, and Solar typed, with her thumb, under the last number, four capitals, and handed it back." },
+          { n: "Danielle let her take it. That was the thing. A year ago she'd have closed her hand on it so hard the case creaked. Now she let it go, and Solar typed, with her thumb, under the last number, four capitals, and handed it back.", sfx: 'creak' },
           { n: "*PAID.*" },
           { s: 'danielle', f: 'neutral', t: "You can't just write *paid*. That's not how it works. That's fraud. I'm calling somebody." },
           { n: "But she looked at the word for a long time. Then she typed something underneath it herself, two words, with the phone tilted away so Solar couldn't see, and saved it, and locked it." },
           { s: 'danielle', f: 'neutral', t: "Don't ask. It's an annotation. It's for my records." }
         ] }
       ] },
-      { n: "The gates went *pon, pon*. The light was going down the long way, the February way, slowly, gray to grayer, the glass starting to give their reflections back. Danielle sat with her hands in her lap. Then, without any change in her face, she took her left hand and put it in the cardigan's left pocket. The kept one. Solar watched the hand go in. She'd watched it go in all year." },
+      { n: "The gates went *pon, pon*. The light was going down the long way, the February way, slowly, gray to grayer, the glass starting to give their reflections back. Danielle sat with her hands in her lap. Then, without any change in her face, she took her left hand and put it in the cardigan's left pocket. The kept one. Solar watched the hand go in. She'd watched it go in all year.", sfx: 'chime' },
       { s: 'danielle', f: 'neutral', t: "You want to know. You've wanted to know since July. Everybody wants to know. It's the only thing anybody's ever wanted from me." },
       { s: 'danielle', f: 'neutral', t: "I'm not telling you. I want to be very clear. Not now. Not on the last day. Not ever. Not even here, where nothing I know is worth anything." },
       { s: 'danielle', f: 'neutral', t: "I asked you once, up here, if I could stay broke. Here. Where it's worth nothing. Where I don't have to decide." }, // Dec 13 2026 (review) (rank 3 can play in November)
@@ -1427,7 +1427,7 @@
           { s: 'danielle', f: 'neutral', t: "No. Not in the folder. I'll put it in my wallet. The photo slot. Where the thousand-yen note was. I'll move the note. It's a good slot. It's never had a picture in it." }
         ] },
         { t: "(Take it. Turn it over. Write on the back: DANIELLE. PAID IN FULL.)", notes: 3, flag: 'eqx-danielle-photo-signed', then: [
-          { n: "She took the pen from her blazer and wrote it on the back, small, in the corner, and gave it back, and Danielle read it, and read it again, and her face did the thing it almost never did, all of it at once, for longer than a second. Two seconds. Three." },
+          { n: "She took the pen from her blazer and wrote it on the back, small, in the corner, and gave it back, and Danielle read it, and read it again, and her face did the thing it almost never did, all of it at once, for longer than a second. Two seconds. Three.", sfx: 'scratch' },
           { s: 'danielle', f: 'happy', t: "...You're not allowed to make me feel things on a school day. That's in the terms." } // Dec 13 2026 (Kat's answers) (rank 10 has no fixed weekday)
         ] },
         { t: "Take one of me and you. Now. On the phone.", notes: 2, flag: 'eqx-danielle-photo-both', then: [
@@ -1442,7 +1442,7 @@
       { s: 'danielle', f: 'neutral', t: "Last time. That's the last time I'm saying it. Write it down. No. Don't write it down. Nobody write anything down." },
       { n: "She stood with her hands on the rail, bare, and looked down at the house for a long moment. Then she turned round. Back to the glass. Back to the river street, to the empty house, to every list. Facing the overpass, the long gray length of it, and the gates, and the town end, and the stairs." },
       { s: 'danielle', f: 'neutral', t: "In Syracuse there's a staircase in the student center where you can see the whole lobby. I sat there for a year and a half. I'm not going to sit there anymore. I'm going to stand in the lobby. With everybody. Where anybody can see me." },
-      { s: 'danielle', f: 'neutral', t: "I'll hate it. I'll hate every second. I'll last a week." },
+      { s: 'danielle', f: 'neutral', t: "I'll hate it. {|}I'll hate every second. I'll last a week." },
       { s: 'danielle', f: 'neutral', t: "...Come and find me in the lobby. In whichever. If you're there. If it's that one. Come and stand in it with me. I'll buy the coffee. First time in history. I'll even pay." },
       { s: 'solar', f: 'neutral', t: "Hundred and twenty." },
       { s: 'danielle', f: 'happy', t: "It's two dollars fifty at home. You're going to be appalled. You've been spoiled." },
@@ -1461,7 +1461,7 @@
         ] },
         { t: "(Point at Danielle.)", notes: 3, then: [
           { s: 'danielle', f: 'neutral', t: "...Cheat." },
-          { s: 'danielle', f: 'neutral', t: "Home. Obviously. Look at her shoulders." }
+          { s: 'danielle', f: 'neutral', t: "Home. {|}Obviously. Look at her shoulders." }
         ] },
         { t: "(Point at the empty place on the rail where the wire used to be.)", notes: 2, then: [
           { s: 'danielle', f: 'neutral', t: "Gone. Somebody cut it down. That's a different thing from going home. I'm learning the difference. Slowly. Badly. Write that down. No, don't." }
@@ -1476,7 +1476,7 @@
     ] },
     { title: 'the stairs', place: 'Kirijo Guesthouse', time: 'Late Night', music: 'tender', flags: ['eqx-reached-mark'], scene: [
       { bg: 'kirijo-guesthouse-night' },
-      { n: "A text at eleven: *come to the guesthouse stairs. bring nothing. be quiet.* On the stairs outside Mark's room Danielle sat with her knees up and a finger to her lips. Through the door, the upright. Four notes. Stopping. Starting again, with fingers that still didn't close all the way." },
+      { n: "A text at eleven: *come to the guesthouse stairs. bring nothing. be quiet.* On the stairs outside Mark's room Danielle sat with her knees up and a finger to her lips. Through the door, the upright. Four notes. Stopping. Starting again, with fingers that still didn't close all the way.", sfx: 'beep' },
       { s: 'danielle', f: 'neutral', t: "Shh. He's on the fifth. He keeps not getting to the fifth. I've been here three nights for the fifth." },
       { n: "They sat. The four notes came, and the pause, and then, careful, a little wrong, the fifth; and Danielle closed her eyes on the stairs and didn't say anything at all, and didn't write it down, and Solar saw her lips move, once, on a word that might have been *there*." }
     ] }

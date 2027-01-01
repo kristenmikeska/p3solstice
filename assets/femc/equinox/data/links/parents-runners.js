@@ -137,7 +137,7 @@
         { s: 'jaesang-runners', f: 'sad', t: "She'd have asked. That was the difference between us. She'd have asked you, and meant it as a question." },
         { choose: [
           { t: "When there's a door, I'll come home with you. I promise.", notes: 3, tally: { cakes: 1, 'asks.parents-runners': 'yes' }, then: [
-            { n: "He stopped walking. He looked at her for a long moment, at her face, as if checking it for a clause he'd missed, and then wrote something beside the first line in small square letters, and she didn't have to read it to know it was *Agreed*." },
+            { n: "He stopped walking. He looked at her for a long moment, at her face, as if checking it for a clause he'd missed, and then wrote something beside the first line in small square letters, and she didn't have to read it to know it was *Agreed*.", sfx: 'scratch' },
             { n: "Something small and warm went out of her as he wrote it. She didn't know where. Into the water, maybe. The fountain kept falling." }
           ] },
           { t: "Add an item, Dad. When you find her, you both stay. Here. With me.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-runners': 'yes' }, flag: 'eqx-asked-parents-runners', then: [
@@ -152,7 +152,7 @@
           ] },
           { t: "I'm not going back to that house, Dad. Not to the plan.", notes: 2, tally: { 'asks.parents-runners': 'no' }, then: [
             { s: 'jaesang-runners', f: 'neutral', t: "...Noted." },
-            { n: "It was Jaehyun's word. She'd never known it was his first. He closed the notebook and put it in his inside pocket and finished the lap with his arm still crooked for nobody, and didn't look at her again until the end of it." }
+            { n: "It was Jaehyun's word. She'd never known it was his first. He closed the notebook and put it in his inside pocket and finished the lap with his arm still crooked for nobody, and didn't look at her again until the end of it.", sfx: 'book-close' }
           ] }
         ] },
         { n: "At the end of the third lap he took a coin out of his trouser pocket, a hundred yen, and looked at it, and threw it into the basin underhand, badly, the way a man throws something he's only ever watched someone else throw.", sfx: 'coins' },
@@ -165,7 +165,7 @@
         { n: "Solar stopped at the top of the escalator and watched them go round once before they saw her. She couldn't help it. She'd seen this from a stroller. Every night, when she was small, round the block on the Upper East Side after dinner, *to settle the stomach*: her mother's arm through her father's, her mother stopping at every lit window on the avenue to look at shoes she would never buy, her father on the phone the whole way round, saying *mm* into it, letting himself be steered." },
         { n: "He wasn't on the phone. He had it in his hand. It didn't work here, it hadn't worked since the long table, and he carried it anyway, the way you'd carry a watch that had stopped, and every few steps his thumb moved over the dark screen, and her mother steered him round the fountain past the shoe shop and the stationer and the flower stall, and stopped at the shoe shop, and looked." },
         { n: "Ten steps behind them, by the flower stall, a man in a dark suit was examining a bucket of chrysanthemums with total seriousness. Ishida. He saw Solar on the escalator and inclined his head, a quarter of an inch, and went back to the chrysanthemums." },
-        { s: 'solji-runners', f: 'happy', t: "There she is! Jaesang. There she is. Sweetheart. Come and walk with us. Your father's being impossible." },
+        { s: 'solji-runners', f: 'happy', t: "{^There she is^}! Jaesang. There she is. Sweetheart. Come and walk with us. Your father's being impossible." },
         { choose: [
           { t: "What's he done?", notes: 2, then: [
             { s: 'solji-runners', f: 'happy', t: "He's been writing since six. He wrote through dinner. The landlady put a bowl of rice on his notebook to make him stop, and he ate round it." },
@@ -173,7 +173,7 @@
             { s: 'solji-runners', f: 'happy', t: "You ate *round* the rice. There's a difference. She noticed. She notices everything, that woman." }
           ] },
           { t: "(Take Mom's other arm.)", notes: 3, then: [
-            { n: "She came down off the escalator and took her mother's free arm without a word, and her mother looked down at the hand on her sleeve and then up at her, and her whole face did what it did on the first day of every holiday, when the car pulled up at the curb and the door opened." },
+            { n: "She came down off the escalator and took her mother's free arm without a word, and her mother looked down at the hand on her sleeve and then up at her, and her whole face did what it did on the first day of every holiday, when the car pulled up at the curb and the door opened.", sfx: 'door-open' },
             { s: 'solji-runners', f: 'happy', t: "...Well. Look at us. We're a chain." }
           ] },
           { t: "Dad. Your phone doesn't work here.", notes: 2, then: [
@@ -197,7 +197,7 @@
           { s: 'jaesang-runners', f: 'neutral', t: "I was handed my card back yesterday. By a boy with orange hair at a shop that never closes. I've had that card since before you were born. It doesn't exist here." },
           { s: 'jaesang-runners', f: 'neutral', t: "I don't exist here, as far as I can tell. The only things of mine that exist in this town are your mother and you and your brother. So I'd like to keep track of all three." }
         ] },
-        { n: "Her mother had stopped at the fountain's rim. She had a little white envelope from her handbag, the kind the Group had given each of the parents on the first morning with a stack of yen in it and Mitsuru's handwriting on the front, and she was picking a coin out of it with her nails." },
+        { n: "Her mother had stopped at the fountain's rim. She had a little white envelope from her handbag, the kind the Group had given each of the parents on the first morning with a stack of yen in it and Mitsuru's handwriting on the front, and she was picking a coin out of it with her nails.", sfx: 'coins' },
         { s: 'solji-runners', f: 'happy', t: "Hold this." },
         { n: "She gave Jaesang the envelope. She held the coin up between two fingers, in the light from the shoe shop, and closed her eyes, and threw it, overhand, too hard, so that it went all the way across the basin and hit the far tier and dropped in with a sound like a tooth in a glass." },
         { s: 'jaesang-runners', f: 'neutral', t: "You don't believe in that." },
@@ -231,7 +231,7 @@
           ] },
           { t: "When I go anywhere, it'll be because I chose to. Whether you go is yours.", notes: 2, tally: { choose: 1, 'asks.parents-runners': 'choose' }, flag: 'eqx-choose-parents-runners', then: [
             { n: "Her mother looked at her. It took her a long moment. Then her mouth did something small and rueful at the corner, the face she made when a waiter told her the dish she wanted was off." },
-            { s: 'solji-runners', f: 'sad', t: "...That's not yes." },
+            { s: 'solji-runners', f: 'sad', t: "{_...That's not yes_}." },
             { s: 'solar', f: 'neutral', t: "It's not no either, Mom." },
             { s: 'jaesang-runners', f: 'neutral', t: "It isn't an answer." },
             { s: 'solar', f: 'neutral', t: "It's mine." },
@@ -242,7 +242,7 @@
           { t: "I'm not going back to that house. Not to the plan. Not to the table.", notes: 2, tally: { 'asks.parents-runners': 'no' }, then: [
             { n: "She felt her mother's hand go out of the crook of her arm. Not snatched away. Just gone, as if it had forgotten it was there." },
             { s: 'jaesang-runners', f: 'neutral', t: "...Noted." },
-            { n: "Jaehyun's word. She'd never known it was his first. Her father capped the pen and closed the notebook and put it in his inside pocket, and stood there with nothing left in his hands, and looked at the fountain." },
+            { n: "Jaehyun's word. She'd never known it was his first. Her father capped the pen and closed the notebook and put it in his inside pocket, and stood there with nothing left in his hands, and looked at the fountain.", sfx: 'book-close' },
             { s: 'solji-runners', f: 'sad', t: "...The table's just a table, sweetheart. It doesn't have to be the table. It could just be dinner." },
             { n: "She said it so gently. It was worse than anything her father could have said. Solar didn't answer, and her mother didn't make her, and after a while they walked on, the three of them, not arm in arm, round the fountain once more in silence, her mother stopping at the shoe shop, looking at nothing." }
           ] }
@@ -255,12 +255,12 @@
         { place: 'Iwatodai · River Street', time: 'Night', bg: 'iwatodai-riverside-night', music: 'night', soft: true },
         { n: "They walked her mother home. Or her mother walked them; she had the route, along the river street under the lamps, past the third house at the bottom of the hill where an old woman sat in the window every night with a saucer of milk on the sill for a cat that never came. Ishida behind them, ten steps, his hands clasped behind his back." },
         { n: "Mrs. Oka was at the gate of the boarding house with a paper lantern. In her gray kimono and her white gloves, as if she'd been standing there since dinner for exactly this." },
-        { s: 'mrsoka', f: 'happy', t: "There you are! I kept your plates warm. Solar-chan brought you home. Isn't that nice. Everyone home." },
+        { s: 'mrsoka', f: 'happy', t: "{^There you are^}! I kept your plates warm. Solar-chan brought you home. Isn't that nice. Everyone home." },
         { n: "She put her gloved hand on Solji's shoulder as Solji went past her through the gate, and Solar watched her mother lean into it, just slightly, the way you'd lean into the hand of somebody you'd known all your life." },
         { s: 'solji-runners', f: 'happy', t: "Mrs. Oka's teaching me to do the rice tomorrow. Properly. In the pot. I've only ever done it in the machine." },
         { s: 'mrsoka', f: 'happy', t: "She's a natural. She has the hands for it." },
         { n: "Her father stopped at the gate. He looked at Mrs. Oka's gloves in the lantern light, at the flour on the cuffs at half past nine at night, and Solar saw him do it: the file face, the one he wore across a table from a man whose numbers came out too clean. It lasted a second. Then he inclined his head, politely, and went in after his wife." },
-        { n: "Ishida walked Solar up the hill to the dorm. Twos; that was the rule, and the Group's men counted. He didn't say anything for most of the way. At the corner by the post office, where the dorm's light came into view, he stopped, the way the household all stopped there now." },
+        { n: "Ishida walked Solar up the hill to the dorm. Twos; that was the rule, and the Group's men counted. He didn't say anything for most of the way. At the corner by the post office, where the dorm's light came into view, he stopped, the way the household all stopped there now.", sfx: 'steps-concrete' },
         { n: "*Your mother asked me if I had children,* he said. In careful English. *I said two daughters. Fourteen and nine. She said, then you know.*" },
         { n: "He bowed. Lower than a guard bowed to a girl he was paid to walk home. Then he went back down the hill toward the river and the lantern at the gate, and she stood at the corner and watched him go, a man in a dark suit in the heat with his hands behind his back, until the dark took him." }
       ] }
@@ -270,7 +270,7 @@
       { bg: 'paulownia-mall-night' },
       { ifEvent: 'eqx-equinox', then: [
         // Played late: the dress Solji bought for the 23rd, brought by Jaesang.
-        { n: "Her father was sitting on the rim of the fountain with a shopping bag between his feet. Stiff paper, a boutique's name on the side in silver, ribbon handles. He was sitting the way he'd never sat on anything in public, elbows on his knees, his good trousers on the wet stone, and he didn't get up when she came." },
+        { n: "Her father was sitting on the rim of the fountain with a shopping bag between his feet. Stiff paper, a boutique's name on the side in silver, ribbon handles. He was sitting the way he'd never sat on anything in public, elbows on his knees, his good trousers on the wet stone, and he didn't get up when she came.", sfx: 'bag' },
         { s: 'jaesang-runners', f: 'neutral', t: "It was in the wardrobe. At the back. Behind my shirts. I didn't know it was there till this morning." },
         { n: "He lifted the bag onto his knee. Inside, folded in tissue the way only one woman Solar knew folded tissue, a dress. Green. Not velvet; it was September. A soft deep green with a narrow belt, the kind of thing that would stand out on a lawn. And on top of the tissue a receipt, dated the fifteenth, a Wednesday, and a card from the shop with a line on the back in pencil, small and slanted, a little crooked, as if written standing at a counter." },
         { n: "*For S. For the 23rd. It photographs.*" },
@@ -290,21 +290,21 @@
             { s: 'jaesang-runners', f: 'sad', t: "It photographs. She was right. She's always right about that. I never once told her." }
           ] },
           { t: "(Hold the bag. Don't open it any further.)", notes: 2, then: [
-            { n: "She took the bag onto her own knee and held it, closed, the tissue folded back the way her mother had folded it, and sat beside him on the rim of the fountain without opening it any further. He nodded, as if that were an answer. Maybe it was." }
+            { n: "She took the bag onto her own knee and held it, closed, the tissue folded back the way her mother had folded it, and sat beside him on the rim of the fountain without opening it any further. He nodded, as if that were an answer. Maybe it was.", sfx: 'bag' }
           ] },
           { t: "Keep it, Dad. Give it to me when she can.", notes: 2, then: [
-            { n: "He looked at her. Then he folded the tissue back over the dress, exactly, the way it had been, and put the card on top, and closed the bag, and held it on his knee with both hands." },
+            { n: "He looked at her. Then he folded the tissue back over the dress, exactly, the way it had been, and put the card on top, and closed the bag, and held it on his knee with both hands.", sfx: 'cloth' },
             { s: 'jaesang-runners', f: 'neutral', t: "...When she can. All right. I'll put that in the plan." }
           ] }
         ] },
         { n: "He called her mother's number at seven fifteen. In the evening. He did it without looking at his watch, the phone already in his hand, and held it to his ear while the fountain fell, and it didn't connect, and he put it away." },
-        { s: 'jaesang-runners', f: 'neutral', t: "Go home. Twos. Eat something." },
+        { s: 'jaesang-runners', f: 'neutral', t: "Go home. {|}Twos. Eat something." },
         { n: "It was her mother's sign-off. He'd never once in her life used it. He heard himself use it, and she watched him hear it, and neither of them said anything about that." }
       ], else: [
         { n: "Her mother called at ten." },
         { n: "Sunday morning, ten o'clock exactly, on the phone Mitsuru had given each of the parents, to the phone Solar had woken up holding in April. From the boarding house to the dorm. Eight hundred meters, Solar had worked out once, walking it; you could see the persimmon tree in the garden from the dorm roof." },
         { s: 'solji-runners', f: 'happy', t: "There you are, dear." },
-        { s: 'solar', f: 'neutral', t: "Mom. You're down the road." },
+        { s: 'solar', f: 'neutral', t: "Mom. {|}You're down the road." },
         { s: 'solji-runners', f: 'neutral', t: "It's Sunday at ten. I'm not stopping just because you're down the road. I've done this every week since August of last year. I'm not breaking a streak for geography." },
         { s: 'solji-runners', f: 'happy', t: "Six o'clock. The fountain. Wear something you don't mind taking off. That came out wrong. You know what I mean. We're shopping." },
         { n: "She hung up the way she always did, quickly, before anyone could say anything that would need answering, and Solar lay in bed with the phone on her chest and the window open and the cicadas going, and smiled at the ceiling for a long time without deciding to." },
@@ -325,7 +325,7 @@
         { s: 'solji-runners', f: 'happy', t: "Green. You always look well in green. Christmas, the velvet one, I had it taken in. You never got to—" },
         { n: "She stopped. Something went over her face and was folded away, neatly, the way she folded tissue. She held the dress out." },
         { s: 'solji-runners', f: 'neutral', t: "Go on." },
-        { n: "So Solar went into the cubicle and changed, and came out in it, and stood in front of the three-way mirror with her mother behind her doing up the belt." },
+        { n: "So Solar went into the cubicle and changed, and came out in it, and stood in front of the three-way mirror with her mother behind her doing up the belt.", sfx: 'cloth' },
         { n: "Three of her. That was the thing about a three-way mirror; she'd always hated them. Three girls in a green dress, the middle one facing her and the other two turned a little away, toward the walls, showing the side of her face she never saw, the back of her neck, the place where her hair parted. Three of her, from three angles, and her mother's hands at the waist of every one." },
         { n: "Her mother stopped doing up the belt. She was looking in the mirror too. Not at the dress. At the three of them." },
         { s: 'solji-runners', f: 'neutral', t: "...Which one's mine?" },
@@ -344,7 +344,7 @@
           ] },
           { t: "(Tell her about the apartment with the steel door. The ketchup. The dog.)", notes: 3, then: [
             { n: "She told her. A steel apartment door with a lit doorbell. A dog the size of a sofa who slept on her legs. A woman who opened her bedroom door at eleven o'clock exactly to make sure she was behind it, and who didn't believe a single thing she said, ever, and was right not to." },
-            { s: 'solji-runners', f: 'happy', t: "A dog! We never had a dog. Your father said a dog in the city was cruelty. He meant to the furniture." },
+            { s: 'solji-runners', f: 'happy', t: "{^A dog^}! We never had a dog. Your father said a dog in the city was cruelty. He meant to the furniture." },
             { s: 'solji-runners', f: 'neutral', t: "...She doesn't believe you. Mrs. Kim. I can see that. She looks at you like a woman doing a crossword." },
             { s: 'solji-runners', f: 'sad', t: "I always believed you. Every time. Even when I knew. I thought that was what you wanted. I'm not sure now it was the kinder thing." }
           ] },
@@ -407,16 +407,16 @@
           ] },
           { t: "You could say no to her, Mom. Once. Just to see what it's like.", notes: 3, then: [
             { s: 'solji-runners', f: 'happy', t: "To what? To dinner? To a hundred dango?" },
-            { s: 'solar', f: 'serious', t: "To anything. One thing." },
+            { s: 'solar', f: 'serious', t: "To anything. {|}One thing." },
             { n: "Her mother looked at her, amused, and then, slowly, less amused, the piece of rice cake still in her fingers. She looked at it. She put it back on the napkin." },
             { s: 'solji-runners', f: 'neutral', t: "...I'll practice. On your father. He could stand to hear it." },
-            { n: "She folded the napkin back up round it and put it in her handbag, and closed the bag, and kept her hand on the clasp. Solar watched her hand stay there. It stayed there a long time." }
+            { n: "She folded the napkin back up round it and put it in her handbag, and closed the bag, and kept her hand on the clasp. Solar watched her hand stay there. It stayed there a long time.", sfx: 'bag' }
           ] },
           { t: "(Let her eat it. Say nothing.)", notes: 1, then: [
             { n: "She let her. Her mother ate the rice cake in three small bites on the rim of the fountain with her eyes closed, and made the sound she made over a good dessert at a restaurant she'd book again, and licked the white dust off her fingers, absently, the way you would." }
           ] }
         ] },
-        { n: "Her father came at half past seven to carry the bags. Ishida had called him, apparently; or he'd simply come, the way he came to the end of things to collect them. He took all five bags off Ishida without asking, which was the closest he could get to thanking a man, and Ishida let him, which was the closest he could get to being thanked." },
+        { n: "Her father came at half past seven to carry the bags. Ishida had called him, apparently; or he'd simply come, the way he came to the end of things to collect them. He took all five bags off Ishida without asking, which was the closest he could get to thanking a man, and Ishida let him, which was the closest he could get to being thanked.", sfx: 'bag' },
         { s: 'jaesang-runners', f: 'neutral', t: "How much of your mother's money did she spend." },
         { s: 'solji-runners', f: 'happy', t: "Miss Kirijo's money. All of it. Every yen. It was a very good evening." },
         { n: "Her mother took Solar's arm on the way to the escalator. The bags went on ahead with her father. On the escalator going down, standing one step below, her mother turned round and looked up at her and did the thing with the hair, tucking it behind her ear on one side, the way she'd done it in the front hall before every party." },
@@ -435,13 +435,13 @@
         { n: "Her mother was at the dorm. Upstairs, in a room with the light on all night, sitting up. Nobody could touch her back. She flinched at the sound of a kettle. She had looked at Solar on the first morning, in the ward in Tatsumi, for a long time, with the expression of someone trying to remember the name of a song." },
         { s: 'jaesang-runners', f: 'neutral', t: "She asked me to do the walk. She said, somebody should. So I do it. Three laps. Shoe shop, stationer, flowers. Her order." },
         { s: 'jaesang-runners', f: 'sad', t: "She doesn't remember the story. The one about the sun and the moon. She told it to you every night for a year, she told the other two mothers so at Chuseok. She doesn't remember telling it to anyone. She asked me if she ever did." },
-        { s: 'jaesang-runners', f: 'sad', t: "I wasn't home at bedtime. Not once. I couldn't tell her." },
+        { s: 'jaesang-runners', f: 'sad', t: "I wasn't home at bedtime. {|}Not once. I couldn't tell her." },
         { s: 'jaesang-runners', f: 'neutral', t: "...You were there. Tell it to me. The way she did it. Then I'll go up and tell it to her. Somebody in that house should know it in her voice." },
         { choose: [
           { t: "(Tell it the way she did. Skip the tiger.)", notes: 3, flag: 'eqx-jaesang-tale-skipped', then: [
             { n: "She told it walking. The mother going home over the hills with a basket of rice cakes, and then, the way her mother had always done it, a little breath, and *then the children climbed up and up and up*, and the golden rope, and the sun and the moon. No tiger. No door. Her father walked beside her and listened with his head on one side, the way he listened to a pitch, and at the end he didn't say anything for most of a lap." },
             { s: 'jaesang-runners', f: 'neutral', t: "...That's very short." },
-            { s: 'solar', f: 'sad', t: "She made it short. She made it short on purpose." },
+            { s: 'solar', f: 'sad', t: "She made it short. {|}She made it short on purpose." },
             { s: 'jaesang-runners', f: 'sad', t: "Yes. That sounds like her. She always cut the part that would keep you up." }
           ] },
           { t: "(Tell all of it. The tiger and the door too.)", notes: 2, flag: 'eqx-jaesang-tale-whole', then: [
@@ -451,7 +451,7 @@
           ] },
           { t: "I can't, Dad. Not tonight.", notes: 2, then: [
             { s: 'jaesang-runners', f: 'neutral', t: "No. All right. Another night." },
-            { n: "He said it the way he'd say it about a meeting. Then he walked on, and she walked with him, and on the third lap at the flower stall he said, to the flowers, *I'll learn it somewhere*, and she believed him." }
+            { n: "He said it the way he'd say it about a meeting. Then he walked on, and she walked with him, and on the third lap at the flower stall he said, to the flowers, *I'll learn it somewhere*, and she believed him.", sfx: 'steps-concrete' }
           ] }
         ] },
         { n: "He finished the third lap. He didn't throw a coin. He looked at the fountain for a while, and then at his daughter, and then at the crook of his own arm, as if surprised to find it still bent." },
@@ -498,7 +498,7 @@
           { ifFlag: 'dead.shinjiro', then: [
             { s: 'jaesang-runners', f: 'sad', t: "And that boy. With the coat. He stepped in front of me. I was behind. I'd stopped on the step because it said my name in her voice. He stepped in front of me and it— and he—" },
             { n: "He didn't finish. He looked at the flowers. White chrysanthemums, in a bucket, the last one not yet taken in." },
-            { s: 'jaesang-runners', f: 'sad', t: "He asked me if I'd eaten. At the end. On the steps. That was the last thing he said to me. I'd like someone to tell me what I'm supposed to do with that." }
+            { s: 'jaesang-runners', f: 'sad', t: "He asked me if I'd eaten. At the end. On the steps. That was the {!last!} thing he said to me. I'd like someone to tell me what I'm supposed to do with that." }
           ], else: [
             { s: 'jaesang-runners', f: 'neutral', t: "That boy. With the coat. He took me by the collar on the steps when I'd stopped. When it said my name. He took me by the collar and pulled, and something went past where I'd been standing, and his coat came apart in three pieces." },
             { s: 'jaesang-runners', f: 'neutral', t: "He hasn't said a word about it since. He put a bowl in front of me the next morning and sat where he could see me. I've tried to thank him four times. He walks out of the room." }
@@ -513,7 +513,7 @@
         { s: 'jaesang-runners', f: 'neutral', t: "...Mornings and evenings now. Twice. Your brother doesn't know about the evenings. Don't tell him. He sets an alarm for the mornings so he's awake when it doesn't connect. I don't want him setting another." },
         { n: "It didn't connect. She could hear that from where she stood: not ringing, not a voice, not anything, the dead flat silence of a number that went nowhere. He held it to his ear anyway. The fountain fell." },
         { n: "And across the concourse, from the far end, where the stationer had its shutter half down for the night and the lights were off and the floor went dark under the paper maple leaves, a phone began to ring." },
-        { n: "Faint. One phone. A ringtone. Strings, a few bars of something old and swooping, the kind of thing that played on a kitchen radio on a Sunday morning, a piece her mother had loved her whole life and never once known the name of, and had set as her ringtone the year Solar was born, and never changed." },
+        { n: "Faint. One phone. A ringtone. Strings, a few bars of something old and swooping, the kind of thing that played on a kitchen radio on a Sunday morning, a piece her mother had loved her whole life and never once known the name of, and had set as her ringtone the year Solar was born, and never changed.", sfx: 'beep' },
         { n: "It rang four times." },
         { n: "Solar couldn't move. The skin on her arms had gone tight from the wrist up. She looked at her father. He was standing with the phone at his ear, facing the water, his eyes on the falling fountain, and his face didn't change. He hadn't heard it. The fountain was between him and the dark end, and the fountain was loud, and he was listening so hard to the silence in his own phone that there was no room in him to hear anything else." },
         { n: "He lowered the phone. Across the concourse the ringing stopped, mid-bar, in the dark, as if a hand had closed on it." },
@@ -525,15 +525,15 @@
           ] },
           { t: "Dad. Call again.", notes: 2, then: [
             { s: 'jaesang-runners', f: 'surprised', t: "...What?" },
-            { s: 'solar', f: 'serious', t: "Just once more. Humor me." },
+            { s: 'solar', f: 'serious', t: "Just once more. {|}Humor me." },
             { n: "He looked at her strangely. Then he did it. He held the phone to his ear again, and the dead flat silence came out of it, and Solar stood with her whole body turned toward the dark end of the concourse, and listened, and listened, and nothing rang. Nothing at all. The fountain fell." },
             { s: 'jaesang-runners', f: 'neutral', t: "...Nothing. What did you think it would do?" },
-            { s: 'solar', f: 'neutral', t: "Nothing. I don't know. Sorry." }
+            { s: 'solar', f: 'neutral', t: "Nothing. {|}I don't know. Sorry." }
           ] },
           { t: "(Walk to the dark end. Look.)", notes: 2, then: [
             { n: "She said *one second* and walked across the concourse before she could think, past the fountain, past the chestnut cart, into the dark end under the paper leaves where the stationer's shutter was half down and the floor was the color of the river at night." },
             { n: "There was nothing there. A bench. A bin. The shutter. Under the shutter's lip, on the floor, where you'd set your handbag down if you'd been sitting on the bench to wait for someone, a faint pale dust, very fine, in a neat oblong, the shape of something that had been there and wasn't." },
-            { n: "And the bench was warm. The way a chair is warm when somebody's just got up out of it." },
+            { n: "And the bench was warm. The way a chair is warm when somebody's just got up out of it.", sfx: 'glitch' },
             { n: "She went back. She didn't run. Her father was where she'd left him, by the fountain, with his phone in his hand, and he looked at her face when she came back into the light and didn't ask, which was the most frightening thing he'd done all evening." }
           ] }
         ] },
@@ -549,24 +549,24 @@
             { n: "No tiger. No hills eaten one by one. No door." },
             { n: "Her father listened the way he listened to a pitch, his head a little on one side, his eyes on the floor ahead of him, and at the end he didn't say anything for most of a lap." },
             { s: 'jaesang-runners', f: 'neutral', t: "...That's very short." },
-            { s: 'solar', f: 'sad', t: "She made it short. On purpose. She always stopped before the bad part." },
+            { s: 'solar', f: 'sad', t: "She made it short. {|}On purpose. She always stopped before the bad part." },
             { s: 'jaesang-runners', f: 'sad', t: "Yes. That sounds like her. She always cut the part that would keep you up." },
             { s: 'jaesang-runners', f: 'neutral', t: "I used to think that was a weakness. In a negotiation. Leaving the bad part out." }
           ] },
           { t: "(Tell all of it. The tiger and the door too.)", notes: 2, flag: 'eqx-jaesang-tale-whole', then: [
-            { n: "She told all of it. She didn't know why. In English, with the Korean names left in, walking. The mother on the hills with the basket. The tiger on the first hill, asking for one rice cake, and getting it. On the second. On every hill, one more, until there were none left and it ate her too. And put on her clothes. And went down to the little house where the children were waiting, and knocked, twice." },
+            { n: "She told all of it. She didn't know why. In English, with the Korean names left in, walking. The mother on the hills with the basket. The tiger on the first hill, asking for one rice cake, and getting it. On the second. On every hill, one more, until there were none left and it ate her too. And put on her clothes. And went down to the little house where the children were waiting, and knocked, twice.", sfx: 'knock-2' },
             { n: "*Open the door. It's only me.*" },
             { n: "She didn't do the voice. Her own voice did something on the line and she let it." },
             { n: "Her father had stopped walking. He was standing by the shoe shop window with his arm still crooked for nobody, and his face had gone very still, the way it went still when somebody at the other end of a table said a number he hadn't modeled." },
             { s: 'jaesang-runners', f: 'neutral', t: "...She left that out. All year. Every night." },
             { s: 'solar', f: 'sad', t: "Every night." },
-            { s: 'jaesang-runners', f: 'neutral', t: "And you knew it anyway. You knew the whole time what she was leaving out." },
+            { s: 'jaesang-runners', f: 'neutral', t: "And you knew it anyway. {|}You knew the whole time what she was leaving out." },
             { n: "He looked at the shoe shop window for a long time. At his own reflection in it, and hers beside him, and the space on his left where nobody stood." },
             { s: 'jaesang-runners', f: 'neutral', t: "...I'd have told you the whole thing. At four. I'd have thought you should know how it ends. That's the difference between us. She was right and I'd have been right and you'd have been frightened either way." }
           ] },
           { t: "I can't, Dad. Not tonight.", notes: 2, then: [
             { s: 'jaesang-runners', f: 'neutral', t: "No. All right. Another night. When she can tell it herself. That's better. That's the better plan." },
-            { n: "He wrote it in the notebook. She saw him do it, at the flower stall, in small square capitals under *1. Find your mother*: *2. The story. Ask her.*" }
+            { n: "He wrote it in the notebook. She saw him do it, at the flower stall, in small square capitals under *1. Find your mother*: *2. The story. Ask her.*", sfx: 'scratch' }
           ] }
         ] },
         { n: "At the flower stall the woman was taking the last bucket in. White chrysanthemums. Her father stopped her with one raised hand, the way he'd stop a waiter, and bought one. A single white chrysanthemum on a long stem, with Mitsuru's yen, counted out exactly." },
@@ -589,7 +589,7 @@
           { s: 'jaesang-runners', f: 'neutral', t: "...Go up. Somebody's waiting for you; somebody's always waiting for you in this building. I've noticed that. I've been taking notes. Eat something." },
           { n: "She went up. On the landing she looked back down the stairs, and he was still in the hall, in his coat, standing beside the flower in its glass by the front door with his left arm a little away from his side, looking at the door, the way you'd stand at the door of a house waiting for the last person to come home, so you could lock it." }
         ], else: [
-          { n: "He walked her to the corner by the post office. Nobody was paid to anymore. At the corner he stopped, where the whole household stopped now, and looked up at the dorm's lit windows, and then back down the hill toward the river and the persimmon tree black against the last light and the long table under its lamp, where Mrs. Oka would have kept his supper warm." },
+          { n: "He walked her to the corner by the post office. Nobody was paid to anymore. At the corner he stopped, where the whole household stopped now, and looked up at the dorm's lit windows, and then back down the hill toward the river and the persimmon tree black against the last light and the long table under its lamp, where Mrs. Oka would have kept his supper warm.", sfx: 'steps-concrete' },
           { s: 'jaesang-runners', f: 'neutral', t: "Go up. Twos. Somebody's waiting for you; somebody's always waiting for you in that building. I've noticed that. I've been taking notes." },
           { s: 'jaesang-runners', f: 'neutral', t: "...Eat something." },
           { n: "He went back down the hill with the flower held up in front of him. He walked at his own pace now, she saw, the fast one, toward something, already late for the next thing. Then halfway down he slowed. And stopped. And stood on the hill a moment with his left arm a little away from his side." },
@@ -606,7 +606,7 @@
           { n: "It was the last day of October and the wind off the sea had teeth in it. At the far end of the roof Yukari's sheets were cracking on the line, pale yellow, like somebody shaking out a rug, and below the rail the whole town lay out in the hard clean light all the way down to the river: the post office roof, the long street, the gate with its lamp unlit in the daytime, and over the wall the persimmon tree, which had gone orange in a week, every branch hung with fruit like a tree in a picture book." },
           { n: "Eight hundred meters. She'd walked it once in August, to know. You could see the tree from here; she'd worked that out on the first Sunday, lying in bed with the phone on her chest and the window open and her mother's voice saying *I'm not breaking a streak for geography*." },
           { n: "Every Sunday since the bridge she'd been somewhere at four minutes to ten with the phone in her hand. She hadn't planned a single one of them. She'd just looked down, each time, and found it open." },
-          { n: "Nine fifty-nine. The little clock on the little screen. Her thumb on the hinge." },
+          { n: "Nine fifty-nine. The little clock on the little screen. Her thumb on the hinge.", sfx: 'click' },
           { n: "Ten." },
           { n: "The sheets cracked. Down by the river, at the boarding house, an upstairs window opened and somebody shook a white cloth out of it, twice, hard, and pulled it back in, and the window shut." },
           { n: "Nothing rang." },
@@ -682,7 +682,7 @@
       { n: "*She's doing your voice. She's going door to door on the eleventh floor telling Mrs. Abrams she'll have to call her back. Mrs. Abrams nearly died. She's nine years old, Jaesang, and she's doing your voice, and she's* very *good.*" },
       { n: "A breath. The wind on the phone." },
       { n: "*...Come home and see it. You won't. I know. But come home and see it.*" },
-      { n: "A click. A recorded woman reading out a date in October, nine years ago. Nothing." },
+      { n: "A click. A recorded woman reading out a date in October, nine years ago. Nothing.", sfx: 'click' },
       { n: "Solar took her hand off his. She didn't remember it. She did. She remembered the tie, dark blue and heavy, with a small pattern she'd thought were fish, so long she'd had to tuck the end into the waistband of her tights. She remembered Mrs. Abrams's door, and a bowl of Mounds bars, and saying *I'll have to call you back* in a voice that came out of her chest instead of her throat, and the whole hallway laughing. She tried to find her mother in it. There was a hallway, and a door, and a bowl, and the laugh. And somewhere behind her, just out of the frame, holding the coats, someone she'd never once turned round to look at." },
       { s: 'jaesang-runners', f: 'neutral', t: "I was in Hong Kong. I listened to it in a car on the way to a dinner. Eleven times, in the car. I didn't call back. I thought I'd see the pictures when I got home." },
       { s: 'jaesang-runners', f: 'sad', t: "She didn't take any. I asked. She said, *you had to be there, Jaesang*. She wasn't being cruel. She'd been holding the coats." },
@@ -738,7 +738,7 @@
           { n: "Word for word. September. The first Sunday, the phone on Solar's chest in bed, the window open, the cicadas. Her mother had said it once, to her, down a line from eight hundred meters away, and somebody had kept it." },
           { n: "Then nothing for a long time. Only the water. Twenty seconds of it. Thirty. And then, so close to the phone that it was inside her ear, inside the shell of it, somebody humming. Three notes up. Two down. A long one." },
           { n: "*Six o'clock. The fountain. Wear something warm.*" },
-          { n: "Click. A recorded woman, in Japanese, saying there were no new messages." },
+          { n: "Click. A recorded woman, in Japanese, saying there were no new messages.", sfx: 'click' },
           { n: "Solar stood in front of the shoe shop with the phone against her ear and looked at her own face in the glass, and the paper bats over it, and behind her reflection the concourse, the small witches, her father on the rim of the fountain with his hands open on his knees. Behind him, the far end, where the stationer's shutter was half down. She didn't look at it. She'd learned that. She looked at the shoes." },
           { n: "It was twenty past six. She had her coat on." },
           { choose: [
@@ -746,7 +746,7 @@
               { n: "She said it standing in front of him with the phone held out. He looked up at her for a long time." },
               { s: 'jaesang-runners', f: 'neutral', t: "...Yes. I thought so. I wanted somebody else to say it." },
               { n: "He took the phone. He looked at the bold line at the top of the list. Then he pressed it, and pressed the word that came up under it, and the line went, and there were eleven." },
-              { s: 'jaesang-runners', f: 'sad', t: "I've never deleted her voice. Not once in twenty-six years. I deleted that in under a minute. I'm not sure what that makes it. I'm not sure what it makes me." }
+              { s: 'jaesang-runners', f: 'sad', t: "I've {!never!} deleted her voice. Not once in twenty-six years. I deleted that in under a minute. I'm not sure what that makes it. I'm not sure what it makes me." }
             ] },
             { t: "It's nothing. The fountain. A pocket call from before. It's nothing, Dad.", notes: 2, flag: 'eqx-solji-vm-hid', then: [
               { n: "She gave him the smile with it, the Foundation-dinner one. He looked at the smile the way he looked at a number that came out too clean." },
@@ -777,7 +777,7 @@
           { n: "Solar had a packet of the strawberry candies Hanni bought in bulk at the konbini and left in everybody's coats. She held it out. The witch took it gravely and looked at Jaesang, who bowed to her, very slightly, from the rim of the fountain, as if she were a client; and the witch bowed back exactly as slightly and went." }
         ] },
         { t: "(Wait. Let him find something.)", notes: 3, then: [
-          { n: "She waited. He found a hundred-yen coin in the envelope and held it out, and the witch looked at it, and back at her mother behind her, who made a small embarrassed noise; and her father, very seriously, put the coin into the paper bag and said, in English, *for the fountain*, and pointed at it. The witch understood him perfectly. She went to the rim and threw it in, overhand, too hard, so that it hit the far tier and dropped with a sound like a tooth in a glass, and Solar heard her father laugh." }
+          { n: "She waited. He found a hundred-yen coin in the envelope and held it out, and the witch looked at it, and back at her mother behind her, who made a small embarrassed noise; and her father, very seriously, put the coin into the paper bag and said, in English, *for the fountain*, and pointed at it. The witch understood him perfectly. She went to the rim and threw it in, overhand, too hard, so that it hit the far tier and dropped with a sound like a tooth in a glass, and Solar heard her father laugh.", sfx: 'coins' }
         ] }
       ] },
       { s: 'jaesang-runners', f: 'neutral', t: "Full-size. Your mother bought the full-size bars. Every year. The night doorman told her nobody else in the building did the full-size. She said, *that's why*." },
@@ -809,12 +809,12 @@
       { s: 'jaesang-runners', f: 'neutral', t: "I didn't find her. You did. You and the girl who listens and the boy with the silver hair. Your brother held me round the waist at the top. I held a rope at the top of a hole and pulled when I was told to pull." },
       { s: 'jaesang-runners', f: 'neutral', t: "I've never in my life crossed out an item I didn't do myself. I did it on Tuesday. In the corridor. With my back to the wall." },
       { n: "The corridor in Tatsumi. Solar had stood in it too, on the second morning, with the three fathers in a row against the wall, while behind the door the doctors took the stitches out. You could hear it through the door. Not a sound like anything; a long dry whisper, and then another, and her father's lips moving, and she'd understood after a while that he was counting them." },
-      { s: 'jaesang-runners', f: 'neutral', t: "Forty-one. Down her back. They come out with a sound. You'd think they wouldn't." },
+      { s: 'jaesang-runners', f: 'neutral', t: "{.Forty-one.}. Down her back. They come out with a sound. You'd think they wouldn't." },
       { s: 'jaesang-runners', f: 'neutral', t: "She asked me what day it was. The first morning, when she could talk. I told her. She lay there on her front and worked it out on the sheet with one finger, and then she said, *Jaesang, I've missed your birthday*." },
       { s: 'jaesang-runners', f: 'sad', t: "My birthday's the ninth of October. She's never once missed it. Twenty-six years. She didn't ask where she'd been. She asked if anybody had got me a cake. I said your brother had. He hadn't. I'm going to have to tell him to have done it." },
       { s: 'jaesang-runners', f: 'neutral', t: "They said the seams will ache in the cold. They said probably always." },
       { s: 'jaesang-runners', f: 'serious', t: "I don't accept *always*. I never have, from anyone. Not in a contract. Not from a doctor. Not from her father, when he said I'd always be a disappointment to her. Always is an opening position." },
-      { n: "He said it to the new notebook. He uncapped his pen and opened the new one to the first page and wrote, at the top, her name, and her brother's, and her mother's, and his own; and under them, *2.*, and stopped, with the pen over the paper." },
+      { n: "He said it to the new notebook. He uncapped his pen and opened the new one to the first page and wrote, at the top, her name, and her brother's, and her mother's, and his own; and under them, *2.*, and stopped, with the pen over the paper.", sfx: 'book-open' },
       { s: 'jaesang-runners', f: 'neutral', t: "Everybody went home last year. Through doors. Miss Kirijo says so and I believe her. I want to know what went with them." },
       { s: 'jaesang-runners', f: 'serious', t: "A scar. A bruise. Anything. They went up that tower every night for a year; I have the boy with the silver hair's word for it, and he doesn't lie, he hasn't the face for it. You've talked to every one of them. When they woke up at home, did any of it come?" },
       { n: "She didn't have to think long. Hanni had told her, in April, on the dorm steps at two in the morning, with her chin on her knees: she'd gone home last March with a cut across her left palm from the tower stairs, still pink, still pulling when she made a fist; and she'd woken up in her own bed in Syracuse with the palm smooth. Not healed. Gone. As if the year had happened to somebody else's hand. She'd looked for it every morning for a week, she said. She'd been almost sad." },
@@ -824,7 +824,7 @@
           { s: 'jaesang-runners', f: 'neutral', t: "...Not one." }
         ] },
         { t: "I don't know. I never asked anyone.", notes: 1, then: [
-          { s: 'jaesang-runners', f: 'neutral', t: "You know. You've got the face you had at nine when you'd read my mail." },
+          { s: 'jaesang-runners', f: 'neutral', t: "You know. {|}You've got the face you had at nine when you'd read my mail." },
           { n: "She didn't say anything. He didn't make her. He'd heard the answer in the not saying; he'd built a career on hearing it there." }
         ] },
         { t: "Why? What are you going to do with it?", notes: 2, then: [
@@ -833,7 +833,7 @@
         ] }
       ] },
       { s: 'jaesang-runners', f: 'neutral', t: "Then it's a door that gives you back the way you came. That's a term. That's a very good term. I'd have signed it in a minute." },
-      { n: "He wrote, beside the *2*, in small square capitals." },
+      { n: "He wrote, beside the *2*, in small square capitals.", sfx: 'scratch' },
       { n: "*Take her home. Before it sets.*" },
       { s: 'jaesang-runners', f: 'neutral', t: "The doctor said a year. For a scar to set. After that it's what it is, and before that there's movement. I asked him three times in three different ways. He said a year three times." },
       { s: 'jaesang-runners', f: 'neutral', t: "March is three and a half months." },
@@ -854,7 +854,7 @@
           { s: 'jaesang-runners', f: 'neutral', t: "...That's a terrible answer." },
           { s: 'solar', f: 'neutral', t: "It's the true one." },
           { s: 'jaesang-runners', f: 'neutral', t: "It's the one she'd give. She'd say it more nicely." },
-          { n: "He looked at the page. Then, under the *2*, in the same small capitals, he wrote *3. Decide.*, and underlined it, and sat looking at it: a man who had decided things for a living for thirty years, looking at the one word he'd never once had to write down." }
+          { n: "He looked at the page. Then, under the *2*, in the same small capitals, he wrote *3. Decide.*, and underlined it, and sat looking at it: a man who had decided things for a living for thirty years, looking at the one word he'd never once had to write down.", sfx: 'scratch' }
         ] },
         { t: "Then don't pick. Write that you both stay. Here, with me.", notes: 2, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-parents-runners', then: [
           { n: "It came out of her before she'd looked at it. He went completely still with the pen over the page." },
@@ -880,7 +880,7 @@
       { ifFlag: 'eqx-solji-vm-told', then: [
         { s: 'jaesang-runners', f: 'neutral', t: "Your mother asked me if she'd ever left me a message. I said eleven. I didn't say twelve. You'd told me what the twelfth was." }
       ] },
-      { n: "At the end he took a coin out of Mitsuru's envelope, a hundred yen, and stood up, and looked at it in his palm." },
+      { n: "At the end he took a coin out of Mitsuru's envelope, a hundred yen, and stood up, and looked at it in his palm.", sfx: 'coins' },
       { n: "Then he threw it. Overhand. Too hard. It went all the way across the basin and hit the far tier and dropped in with a sound like a tooth in a glass." },
       { s: 'jaesang-runners', f: 'neutral', t: "...She'd say I did that right." },
       { ifBefore: '12/1', then: [
@@ -888,7 +888,7 @@
       ], else: [
         { s: 'jaesang-runners', f: 'neutral', t: "Go up. Twos. I'll be behind you. Your brother has the first half. I take the second. Eat something." }
       ] },
-      { n: "He put both notebooks into his breast pocket, the new one in front and the old one behind it, the way you'd keep an old photograph behind a new one in a wallet, and didn't throw anything away." }
+      { n: "He put both notebooks into his breast pocket, the new one in front and the old one behind it, the way you'd keep an old photograph behind a new one in a wallet, and didn't throw anything away.", sfx: 'cloth' }
     ] },
 
     { after: '12/16', title: '6: the other way round', place: 'Paulownia Mall · Fountain', time: 'Evening', music: 'tender', scene: [
@@ -942,7 +942,7 @@
       { s: 'solji-runners', f: 'sad', t: "I don't remember it. But I believe him. It sounds exactly like me. I said yes to everything here. I told you so. On this rim. *It's like being on holiday from myself.* I remember saying that. I remember thinking it was charming." },
       { n: "Solar's hands had gone cold in her lap. She put them under her thighs, on the stone, the way she had at ten years old in a pew at a funeral, and kept them there." },
       { s: 'solji-runners', f: 'neutral', t: "And I asked you. Here. On this rim. *Come home with us. When there's a door. Please.* I was so proud of myself for asking. I'd never asked you for anything in eighteen years. I said please." }, // Dec 13 2026 (Kat's answers) (rank 1 can be played in September or later)
-      { s: 'solji-runners', f: 'serious', t: "Sweetheart. Was that the same thing? Is that what I did to you?" },
+      { s: 'solji-runners', f: 'serious', t: "Sweetheart. {|}Was that the same thing? Is that what I did to you?" },
       { choose: [
         { t: "No, Mom. It wasn't the same.", notes: 2, flag: 'eqx-solji-not-same', then: [
           { n: "Her mother looked at her. Not the crossword look, Mrs. Kim's, the one that took you apart for the missing letters. Her mother had never had that look. She'd only ever had this one: the one that took whatever you said, and believed it, and held it carefully, like something handed to her at a party to mind." },
@@ -952,7 +952,7 @@
           { n: "Her mother went white. Not all at once; from the mouth outward, the way color goes out of a cloth in the wash. Then, slowly, it came back." },
           { s: 'solji-runners', f: 'neutral', t: "...Thank you." },
           { ifFlag: 'dead.junpei', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after 2/18; Junpei can be gone)
-            { s: 'solji-runners', f: 'sad', t: "Nobody's told me anything true since the ward. Everybody's so careful. Your brother cuts up my food. Your father walks an inch away from me. Thank you. That's the first true thing anyone's handed me in a month." }
+            { s: 'solji-runners', f: 'sad', t: "{!Nobody!}'s told me anything true since the ward. Everybody's so careful. Your brother cuts up my food. Your father walks an inch away from me. Thank you. That's the first true thing anyone's handed me in a month." }
           ], else: [
             { s: 'solji-runners', f: 'sad', t: "Nobody's told me anything true since the ward. Everybody's so careful. Your brother cuts up my food. Your father walks an inch away from me. That boy with the hat tells me jokes like he's paid by the hour. Thank you. That's the first true thing anyone's handed me in a month." }
           ] }
@@ -988,7 +988,7 @@
           { s: 'solji-runners', f: 'sad', t: "...There. There it is. It's you. It's just you." },
           // CG: eqx-hand-on-seam (in, art batch 224, Dec 4) — a young woman's hand laid flat on the back of her mother's bright yellow wool coat on the rim of a gold-lit mall fountain at Christmas, the mother's eyes shut, poinsettias along the rim, a man in a gray coat out of focus at a shop window behind them.
           { cg: 'eqx-hand-on-seam' },
-          { n: "Solar kept it there until her mother said she could take it away. It was a long time. Over at the shoe shop, her father had his forehead against the glass." },
+          { n: "Solar kept it there until her mother said she could take it away. It was a long time. Over at the shoe shop, her father had his forehead against the glass.", sfx: 'glass' },
           { cg: null }
         ] },
         { t: "(Take her hand instead. Hold that.)", notes: 2, flag: 'eqx-solji-back-hand', then: [
@@ -1019,24 +1019,24 @@
     { after: '12/26', title: '7: the light', place: 'Paulownia Mall · Fountain', time: 'Evening', music: 'tender', scene: [
       // Jaesang's turn. Winter break, after the tin (12/22), the funeral (12/23) and Christmas Eve. Mitsuru's rule is six now.
       { bg: 'paulownia-mall-night' },
-      { n: "The mall had taken Christmas down in a single night, the way this town took down everything it had finished with. On the twenty-fifth there had been a tree in the atrium three floors tall; on the twenty-sixth there was a bare round patch on the floor where it had stood, paler than the tiles around it, and two workmen on ladders pulling paper snowflakes off the lamps and dropping them into a bin bag, and at every door, already, a pair of New Year pines in bamboo, tied with straw, standing guard on either side like men waiting to be let in." },
+      { n: "The mall had taken Christmas down in a single night, the way this town took down everything it had finished with. On the twenty-fifth there had been a tree in the atrium three floors tall; on the twenty-sixth there was a bare round patch on the floor where it had stood, paler than the tiles around it, and two workmen on ladders pulling paper snowflakes off the lamps and dropping them into a bin bag, and at every door, already, a pair of New Year pines in bamboo, tied with straw, standing guard on either side like men waiting to be let in.", sfx: 'bag' },
       { n: "They'd come down six. That was Mitsuru's number now. Since the tin it had gone from two to six in one evening, and nobody had argued; she'd said it at dinner on the twenty-second in a voice with no give in it at all, to a table of people who'd been sick until three in the morning, and they'd all just nodded. So the other four were at the bench by the canal doors, Jaehyun and Akihiko and Yukari and Ken, sitting in a row with their coats buttoned, close enough to see, far enough not to hear, the way you'd wait outside a confessional." },
       { n: "Her father was on the rim of the fountain with a cardboard box on his knees." },
       { n: "Not wrapped. A plain brown box from the hardware store on Port Island, the kind of store he would once have sent somebody into for him, with a picture printed on the side: a camping lantern, squat and green, with a handle on top and a little crowd of happy Japanese people round it in the dark." },
       { s: 'jaesang-runners', f: 'neutral', t: "It's not a present. Christmas is over. After Christmas, it's a purchase." },
       { s: 'jaesang-runners', f: 'neutral', t: "I asked her what she wanted. On the twenty-fourth. In the hall, with everybody singing. I've asked her that every year for twenty-six years and every year she's said *surprise me*, and every year my assistant has." },
       { s: 'jaesang-runners', f: 'sad', t: "This year she said *nothing, thank you*. Very nicely. She's practicing. She told me she was practicing. And then she went upstairs and turned the light up." },
-      { n: "He set the box down on the stone beside him, between them, the way he'd set down the phone in October. He didn't take his hand off it." },
+      { n: "He set the box down on the stone beside him, between them, the way he'd set down the phone in October. He didn't take his hand off it.", sfx: 'set-down' },
       { s: 'jaesang-runners', f: 'neutral', t: "Batteries. Forty hours, it says. I bought eight sets. I counted the hours in the shop, on my fingers, and the man watched me do it and didn't say anything, which was kind of him." },
       { s: 'jaesang-runners', f: 'serious', t: "I want to know something, Solar, and you're the one I can ask. The silver-haired boy won't tell me. He looks at the floor. Miss Kirijo tells me things in a way that's very complete and leaves something out." },
-      { s: 'jaesang-runners', f: 'serious', t: "At midnight. In your hour. Is the light on in her room?" },
+      { s: 'jaesang-runners', f: 'serious', t: "At midnight. {|}In your hour. Is the light on in her room?" },
       { n: "Solar didn't answer straight away. She looked at the box on the stone. The happy people round their green lantern. A child among them in a red hat, laughing at something off the edge of the picture." },
       { n: "She knew the answer. She'd stood in that hall at midnight in December with the whole building gone the color of a cut, and every lamp in it dead. Every one. The light under her mother's door had gone out like a pinched wick, and behind the door, she knew without looking, two coffins standing side by side, facing it." },
       { choose: [
         { t: "No. Every light in the town goes out. Even that one.", notes: 3, then: [
           { n: "He took it the way he took a number he'd modeled: with a small nod, at once, as if he'd already priced it in. Then he sat with it. That was the part that wasn't like him. He sat with his hand on the box and let it be true for a long time." },
           { s: 'jaesang-runners', f: 'neutral', t: "...Every night. For an hour. In the dark. And she doesn't know." },
-          { s: 'solar', f: 'sad', t: "She doesn't know, Dad. She isn't there for it. Nobody is. It's just... a shape, standing. It doesn't feel the dark." },
+          { s: 'solar', f: 'sad', t: "She doesn't know, Dad. She isn't there for it. {!Nobody!} is. It's just... a shape, standing. It doesn't feel the dark." },
           { s: 'jaesang-runners', f: 'neutral', t: "That's what Miss Kirijo said. In more words. I was hoping you'd say it in fewer, and I could stop reading between them." }
         ] },
         { t: "I don't know. I've never looked.", notes: 1, then: [
@@ -1106,13 +1106,13 @@
           { n: "She opened the phone. The little screen came on, the only light in the building, the only light in the town: a small square of ordinary white with the date in the corner and the time not moving." },
           { n: "She held it up. Not at the coffins. At the room. The way you'd hold a candle in a room where someone was sleeping, so that if they woke they'd see where they were." },
           { n: "She stood there the whole hour with her arm up, until her shoulder burned and then stopped burning, and then she changed arms. Nothing came to the door. Nothing walked in the hall. Down at the bottom of the town, in a garden with nobody in it, a well with its cap off breathed, and was patient, and she didn't think about it." },
-          { n: "At one the lantern came back on by itself, white, pointing at the door. She shut the phone. Behind her, the bedsprings creaked as somebody sat down on the front edge of a bed in the middle of a sentence." },
+          { n: "At one the lantern came back on by itself, white, pointing at the door. She shut the phone. Behind her, the bedsprings creaked as somebody sat down on the front edge of a bed in the middle of a sentence.", sfx: 'creak' },
           { s: 'solji-runners', f: 'surprised', t: "...Sweetheart? What are you doing in the door? Is it morning?" },
-          { s: 'solar', f: 'sad', t: "No. Go back to sleep. The light's on." },
+          { s: 'solar', f: 'sad', t: "No. {|}Go back to sleep. The light's on." },
           { s: 'solji-runners', f: 'happy', t: "It is, isn't it. It's a very good light. It's from the hardware store." }
         ] },
         { t: "(Shut the door. Go back down. He said she'd never know.)", notes: 1, then: [
-          { n: "She shut it. Gently, so it wouldn't click. She went back down the red stairs with her hand on the cold rail and sat on the bottom step with Koromaru, who lifted his head and looked at her and put it down on her foot, and kept the hour there instead, and told herself the thing her father had said, that her mother would never know." },
+          { n: "She shut it. Gently, so it wouldn't click. She went back down the red stairs with her hand on the cold rail and sat on the bottom step with Koromaru, who lifted his head and looked at her and put it down on her foot, and kept the hour there instead, and told herself the thing her father had said, that her mother would never know.", sfx: 'soft' },
           { n: "It was true. She'd never know. Solar would." }
         ] }
       ] }
@@ -1126,7 +1126,7 @@
       { n: "Her father was on the rim with his coat open, watching her go round the way he'd once watched the ticker in the corner of a television." },
       { s: 'jaesang-runners', f: 'neutral', t: "She found it on Tuesday. The way round. She didn't tell me she'd found it. She just went. I've been counting. That's the fourth evening." },
       { s: 'jaesang-runners', f: 'neutral', t: "I'm going for a coffee. Over there. In sight of the fountain. She's asked for you, not me, and I've been told very clearly which of those I am." },
-      { n: "He went. He went as far as the café by the canal doors and stood at the counter with his back to the glass, and Solar watched him put the cup down untouched and turn round and lean on the counter and watch, and the other four of Mitsuru's six, at their bench, watch him watching." },
+      { n: "He went. He went as far as the café by the canal doors and stood at the counter with his back to the glass, and Solar watched him put the cup down untouched and turn round and lean on the counter and watch, and the other four of Mitsuru's six, at their bench, watch him watching.", sfx: 'clink' },
       { n: "Her mother came round the last side and saw her, and her whole face did the thing it had always done, the lift, as if a curtain had gone up. She came at Solar from the front. Then she sat down on the rim at the very edge of the stone, nothing behind her, and held the notebook out." },
       { s: 'solji-runners', f: 'neutral', t: "It's homework. Don't laugh. We're very serious about it. Soyeon's made a timetable." },
       { n: "A plain school notebook. The kind Fuuka bought by the dozen at the stationer's, blue, with a label on the front for a name and a subject. In the name space, in three hands, one under another: *Solji*. *미선*. *소연*. And in the subject space, in Mrs. Kim's blunt print, in English, as if she'd asked how to spell it: *THE STORY*." },
@@ -1134,18 +1134,18 @@
       { s: 'solji-runners', f: 'neutral', t: "We're writing it down. The story. The one we all told you. Since New Year. It's the most ridiculous thing three grown women have ever done at a kitchen table, and Miseon won't let us stop." },
       { s: 'solji-runners', f: 'neutral', t: "We split it in three. Soyeon has the end. The tiger and the voice. Miseon has the middle, the children and the tree. I've got the beginning. Because I always started it. That's the one thing I know for sure: I always started it, and you always made me start it again." },
       { ifFlag: 'eqx-ny-told-tiger', then: [
-        { n: "She opened it. Her third was the first nine pages: her handwriting, round and quick and leaning, the handwriting of a thousand birthday cards. It was all there. The mother. The hills. The tiger at every hill. Solar's own telling, from the shrine steps at New Year, almost word for word; her mother had written it down that same night, she said, before she could lose it." },
+        { n: "She opened it. Her third was the first nine pages: her handwriting, round and quick and leaning, the handwriting of a thousand birthday cards. It was all there. The mother. The hills. The tiger at every hill. Solar's own telling, from the shrine steps at New Year, almost word for word; her mother had written it down that same night, she said, before she could lose it.", sfx: 'book-open' },
         { s: 'solji-runners', f: 'neutral', t: "It's yours. It's very good. You do the voice so well Soyeon cried." },
         { s: 'solji-runners', f: 'sad', t: "But it's yours. I read it back and it's my handwriting saying your words. I want mine. I don't know where mine went. Isn't that a terrible thing to want, when you've got a perfectly good one in front of you." }
       ], else: [ { ifFlag: 'eqx-ny-skipped-tiger', then: [
-        { n: "She opened it. Her third was the first nine pages, her round quick leaning hand, the hand of a thousand birthday cards; and it was Solar's telling from the shrine steps, almost word for word, the mother, the hills, the basket. Then, on page six, in the middle of a sentence, it stopped. Pages six, seven, eight: blank. Ruled lines and nothing on them." },
+        { n: "She opened it. Her third was the first nine pages, her round quick leaning hand, the hand of a thousand birthday cards; and it was Solar's telling from the shrine steps, almost word for word, the mother, the hills, the basket. Then, on page six, in the middle of a sentence, it stopped. Pages six, seven, eight: blank. Ruled lines and nothing on them.", sfx: 'book-open' },
         { s: 'solji-runners', f: 'neutral', t: "That's where he comes in. Isn't it. At the first hill. You left him out at New Year and I wrote down exactly what you said, and then I got to the first hill and there's a hole." },
         { s: 'solji-runners', f: 'neutral', t: "We argued about it. All three of us. Soyeon said we should ask you. Miseon said we shouldn't ask you anything ever again, and then she didn't speak for an hour, which for Miseon is a whole speech." },
         { s: 'solji-runners', f: 'sad', t: "And I said I'd ask. Because I'm the one who asks. I don't know any other way to be, sweetheart. I've tried. I said no to rice for a month." }
       ], else: [
-        { n: "She opened it. The first nine pages were for her, ruled and blank. On the first one, in her round quick leaning hand, she'd written one line and crossed it out four times. *Once upon a time there was a mother who.* That was all." },
+        { n: "She opened it. The first nine pages were for her, ruled and blank. On the first one, in her round quick leaning hand, she'd written one line and crossed it out four times. *Once upon a time there was a mother who.* That was all.", sfx: 'book-open' },
         { s: 'solji-runners', f: 'sad', t: "That's as far as I get. Every night. A mother who. Who what? Soyeon sits there with a pen in her mouth. Miseon sits there with her hands folded. We're three women who told the same story every night for years and we can't get to the end of the first line." }, // Dec 13 2026 (Kat's answers) (she told it every night for a year; the three together, for years)
-        { s: 'solji-runners', f: 'neutral', t: "You know it. You were in bed for it. You were the one listening." }
+        { s: 'solji-runners', f: 'neutral', t: "You know it. {|}You were in bed for it. You were the one listening." }
       ] } ] },
       { n: "She held the notebook out a little further. Her hands were in gloves, Solar noticed; then saw they weren't. They were bare. They only looked gloved, because they'd gone white with cold to the knuckle, holding it." },
       { s: 'solji-runners', f: 'serious', t: "So I'm asking. Tell me how I told it. Not how you'd tell it. How I did." },
@@ -1172,8 +1172,8 @@
         ] },
         { t: "(Tell it to her plain. The mother and the hills and the basket. Leave the city out.)", notes: 2, flag: 'eqx-solji-tale-plain', then: [
           { n: "She told it plain. The way it was in the book with the picture on the front. A mother, some hills, a basket of rice cakes. No avenues. No moon on the ceiling." },
-          { n: "Her mother wrote it down in her round leaning hand, every word, carefully, the way she'd copy out a recipe from a friend; and at the end she looked at it for a long time." },
-          { s: 'solji-runners', f: 'neutral', t: "That's a very good story. It's somebody's. I'm going to keep it." },
+          { n: "Her mother wrote it down in her round leaning hand, every word, carefully, the way she'd copy out a recipe from a friend; and at the end she looked at it for a long time.", sfx: 'scratch' },
+          { s: 'solji-runners', f: 'neutral', t: "That's a very good story. {|}It's somebody's. I'm going to keep it." },
           { s: 'solji-runners', f: 'neutral', t: "...There was something about streets. Wasn't there. I can feel there was something about streets. Don't tell me. I want to find it myself one night. That's a thing I want." }
         ] }
       ] },
@@ -1196,7 +1196,7 @@
       { n: "When her father came back from the café with the coffee he hadn't drunk, her mother stood up, and gave him the notebook to carry, which she had never once let anyone do in a week; and he took it in both hands, the way he'd taken the cabbage box from Taejoon once, and didn't open it, and walked an inch from her back all the way to the escalator." }, // Dec 13 2026 (Kat's answers) (month pin)
       { place: 'Iwatodai Dorm · Dining Room', time: 'Late Night', bg: 'iwatodaidorm-diningroom-night', music: 'night', soft: true },
       { n: "At one in the morning the dining room lamp was pulled low over the end of the table, and every other light in the room was on as well, and the three of them were there. Mrs. Kim upright with the cushion behind her neck. Miseon with her hands folded over her own pages so nobody could see. Her mother with the notebook open at *and the hills were*." },
-      { n: "Solar brought the water. Three glasses. She sat at the end. Nobody told her to; Mrs. Kim pushed the fourth chair out with her foot without looking up." },
+      { n: "Solar brought the water. Three glasses. She sat at the end. Nobody told her to; Mrs. Kim pushed the fourth chair out with her foot without looking up.", sfx: 'glass' },
       { n: "She spelled Madison. She spelled Lexington, twice, because her mother wanted to see if it came out the same. It did." }
     ] },
 
@@ -1218,7 +1218,7 @@
       { ifFlag: 'eqx-solji-back-later', then: [
         { s: 'solji-runners', f: 'neutral', t: "And four. Mine. *Ask her again.* He wrote it in. In capitals. I watched him." }
       ] },
-      { s: 'jaesang-runners', f: 'neutral', t: "And then three items I didn't number, at the bottom of the page, from August, from the first night, when I still thought it was a schedule. Item three was MARCH. In capitals. Twice. I went over it twice because I wanted to be sure I'd see it." },
+      { s: 'jaesang-runners', f: 'neutral', t: "And then three items I didn't number, at the bottom of the page, from August, from the first night, when I still thought it was a schedule. Item three was {^MARCH^}. In capitals. Twice. I went over it twice because I wanted to be sure I'd see it." },
       { n: "He closed it. He held it for a moment in both hands on his knee, the way her mother had held the tale book on hers." },
       { s: 'jaesang-runners', f: 'neutral', t: "I've said it every night. In the hall. Since August. *You're coming home.* Not a question. You've never answered it, not once, and I've said it again the next night, because that's what you do with an offer that's been ignored; you restate it." },
       { s: 'jaesang-runners', f: 'neutral', t: "I'm not going to say it tonight." },
@@ -1228,7 +1228,7 @@
       { n: "She took it. It weighed nothing. It was warm from his breast pocket, where it had lived since August, and it smelled of him, of the expensive soap he'd run out of in September and the cheap dorm soap since. She held it a moment." },
       { choose: [
         { t: "(Put it down on the stone between you.)", notes: 3, then: [
-          { n: "She put it down. On the rim, between them, exactly where he'd laid it, in the wet ring the phone had left in October and the lantern in December. She took her hand off it." },
+          { n: "She put it down. On the rim, between them, exactly where he'd laid it, in the wet ring the phone had left in October and the lantern in December. She took her hand off it.", sfx: 'set-down' },
           { n: "He looked at it lying there." }
         ] },
         { t: "(Hold it out to him again.)", notes: 2, then: [
@@ -1237,7 +1237,7 @@
         ] },
         { t: "(Open it first. Read the last page.)", notes: 3, then: [
           { n: "She opened it at the back. The last page with anything on it was from October. The fountain, the date, and under it, in his small square capitals, a column of times: *7:15. 7:15. 7:15. 7:15.* One a night. Every night he'd called a phone that didn't work, he'd written it down. The column went to the bottom of the page and stopped on the twenty-second of November." },
-          { n: "She closed it. She put it down on the stone between them." }
+          { n: "She closed it. She put it down on the stone between them.", sfx: 'book-close' }
         ] }
       ] },
       { n: "He didn't pick it up. His hand stayed on his knee. She watched it want to; watched the fingers move, once, the way her mother's had moved toward the shoe shop window in December and then not. It stayed on his knee." },
@@ -1269,7 +1269,7 @@
           { n: "She put her hand on her mother's, on the notebook, on the stone. Then, after a moment, a larger hand came down on top of both, cold from the stone and dry, and stayed there; and the three of them sat like that on the rim of the fountain under the pink paper hearts with their hands in a stack, like children at the start of a game, and nobody said what game." }
         ] }
       ] },
-      { n: "When they stood up to go, her father stood up first, and buttoned his coat, and looked down at the notebook on the stone, and then at Solar, and then went round to her mother's front so she could see him come." },
+      { n: "When they stood up to go, her father stood up first, and buttoned his coat, and looked down at the notebook on the stone, and then at Solar, and then went round to her mother's front so she could see him come.", sfx: 'cloth' },
       // CG: eqx-the-plan — a worn graph-paper notebook with its spine taped lying alone on the wet stone rim of a mall fountain under strings of pink paper hearts; beyond it, walking away toward an escalator, Jaesang Lee in a gray coat with his hand an inch from the back of Solji Lee in a yellow coat, neither looking back.
       { cg: 'eqx-the-plan' },
       { n: "He left it there. On the rim. He walked away from it with his hand an inch from his wife's back, and didn't look round once, all the way to the escalator." },
@@ -1312,7 +1312,7 @@
       ] },
       { s: 'solji-runners', f: 'neutral', t: "I asked her what I'll be like. Afterwards. At home. She didn't make it nicer, which I liked; she's like you, she doesn't put sugar on things. She said the door gives you back the way you came." },
       { s: 'solji-runners', f: 'neutral', t: "No seams. Not one. My back the way it was before the bridge. She said I'll wake up in my own bed and it'll all be a bad dream I can't place, the field, the coffins, the table. She said it'll fade by lunchtime." },
-      { s: 'solji-runners', f: 'sad', t: "I'm going to forget it. That's the thing. I'm going to forget you came down a hole in the ground and got me. I'm going to wake up and make coffee and look out the window at the snow and not know my daughter carried me." },
+      { s: 'solji-runners', f: 'sad', t: "I'm going to {!forget!} it. That's the thing. I'm going to forget you came down a hole in the ground and got me. I'm going to wake up and make coffee and look out the window at the snow and not know my daughter carried me." },
       { s: 'solji-runners', f: 'serious', t: "I told her I'd like to keep it. The seams. If that's the price of keeping the rest. She said it isn't a price. She said that's just what doors do." },
       { s: 'jaesang-runners', f: 'neutral', t: "I'm going to hold her hand. That's what I'm taking. I've decided. She let go of it on a bridge in September and said yes to a voice. I'm going to be holding it when we go through, and I'm not letting go if the whole door says please." },
       { s: 'solji-runners', f: 'happy', t: "He's been practicing. On the stairs. He holds my hand on every step and Hanni counts them." }, // Dec 13 2026 (review) (Junpei can be gone by 2/20)
@@ -1341,7 +1341,7 @@
           { n: "So they went the old way. Shoe shop, stationer, flowers. Her mother stopped at the shoe shop and looked in the window for exactly as long as she always had, at shoes she'd never buy; and her father didn't get out his phone; and Solar, on her mother's other side, from the front, looked in the window too, and for once didn't think about anything else." } // Dec 13 2026 (review) (her order is shoe shop, stationer, flowers, :466)
         ] },
         { t: "The other way. The way you found in December.", notes: 2, flag: 'eqx-solji-way-new', then: [
-          { n: "So they went the other way. Flowers, stationer, shoe shop. Past the window, and this time her mother turned her head and looked, on purpose, and laughed at herself for it, and walked on; and her father said *it's a fountain, it hasn't got another way round*, and she said *it has now*." }
+          { n: "So they went the other way. Flowers, stationer, shoe shop. Past the window, and this time her mother turned her head and looked, on purpose, and laughed at herself for it, and walked on; and her father said *it's a fountain, it hasn't got another way round*, and she said *it has now*.", sfx: 'steps-concrete' }
         ] },
         { t: "(Let Dad pick.)", notes: 3, flag: 'eqx-solji-way-his', then: [
           { n: "They both looked at him. He looked at the fountain for a long moment, the way he'd look at a board." },

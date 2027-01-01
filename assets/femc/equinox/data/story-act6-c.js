@@ -131,7 +131,7 @@
     scene: [
     { place: 'Iwatodai Dorm · Solar’s Room', time: "The Moon's Hour", bg: 'eqx-solar-dormroom-night', music: 'night' },
     N("The dark had come at eighteen minutes to eight and it was still there at midnight. That was new. She lay on top of the covers with the window black and the street lamp on, and counted the hours of it on her fingers the way Haechan did when he thought she wasn't looking. Four and a bit. He was getting better at it."),
-    N("The door at the foot of her bed was open."),
+    N("The door at the foot of her bed was {!open!}."),
     N("It had been there every night since the eighth of March, shut, with a line of blue under it, and every night she had got up and gone through and drunk a cup of tea that tasted of smoke and oranges. It had never once been open before she touched it. Somebody was standing in it. Straight-backed, in a gray school cardigan too short in the sleeve, with one hand on the frame."),
     T('elizabeth', 'neutral', "I knocked. You didn't hear. I'm told that's permitted, between people who've stood at a well together for a month."),
     T('elizabeth', 'neutral', "Twenty-four nights. You've come back down that hall every one of them smelling of bergamot, and looked at me in the courtyard the next day as if you'd broken a window. I let you. I thought, if she tells me, I shall have to go and look."),
@@ -143,7 +143,7 @@
         N("Her hand tightened on the frame, and let go.")
       ])),
     T('elizabeth', 'serious', "I'd like to go and look now. I find I can't do it by myself. I've stood outside that door for a quarter of an hour with my hand up. Will you come in ahead of me? You're the guest. It's your Room. I'm only somebody who used to work here."),
-    N("Solar got up. The boards were cold. She went through first, in her sleep shirt and her socks, and heard the step behind her stop at the sill, and start again."),
+    { n: "Solar got up. The boards were cold. She went through first, in her sleep shirt and her socks, and heard the step behind her stop at the sill, and start again.", sfx: 'creak' },
     { place: 'The Velvet Room', time: "The Moon's Hour", bg: 'eqx-velvetroom', music: 'mystery', soft: true },
     N("The Room was as it had been. The velvet, the long table, the high-backed chair. The tall clock at the end with its bare white face."),
     N("He was at the side table with his back to them, doing something careful with a spoon. There were three cups set out."),
@@ -181,26 +181,26 @@
     T('theodore', 'neutral', "You were very good about the tea. Twenty-four cups, and you never once told me it was the same cup."),
     T('solar', 'neutral', "It was good tea."),
     T('theodore', 'happy', "It was the same tea. But you finished every one. I looked."),
-    N("He put the pot down. He went to the high-backed chair, and from the seat of it, where it had been lying all these weeks under the edge of the cloth, he lifted a book. Blue boards. The corners square, unbumped. He had never been allowed to carry it far."),
+    { n: "He put the pot down. He went to the high-backed chair, and from the seat of it, where it had been lying all these weeks under the edge of the cloth, he lifted a book. Blue boards. The corners square, unbumped. He had never been allowed to carry it far.", sfx: 'set-down' },
     T('theodore', 'neutral', "Mine. You'll say you have one. You have. But yours is full, and you've been holding it against your chest since the winter as if somebody might ask for it back. Mine has room in it. I was never brought anybody interesting."),
     N("He held it out across the table in both hands. The white had come past his cuffs. It showed at his collar now, a clean line under the jaw."),
-    T('theodore', 'happy', "Your turn to keep the door."),
+    T('theodore', 'happy', "{_Your turn_} to keep the door."),
     N("Elizabeth looked at the book. She looked at him."),
     T('elizabeth', 'serious', "You know what you're asking. If I take that, I've stopped. I shall have to stop wanting you in this room. Out loud, where it can hear. There's nothing else that lets go of you."),
     T('theodore', 'happy', "I know. I did say I arrive."),
     T('theodore', 'neutral', "May I sit? I never have, with you here. I've wanted to for years."),
-    T('elizabeth', 'sad', "...Sit down, Theo."),
+    T('elizabeth', 'sad', "...{.Sit down, Theo.}."),
     N("He sat. Not in the high-backed chair; in the small one by the side table, with his knees together and his coat tails tucked, a tall young man folding himself up like a ruler. He let out a breath. It was the first one Solar had heard him take."),
     T('theodore', 'happy', "It's lower than I'd supposed. One sees the underside of the lamp."),
     T('elizabeth', 'sad', "You may put your feet up as well, if you like. I shan't tell anyone."),
     N("He considered it, with real interest, and didn't. He crossed his ankles."),
-    N("Elizabeth crossed the Room. It took her nine steps and she counted them; Solar saw her lips move. She took the book out of his hands without touching his fingers. She was very careful about that. Then she put it under her arm, and stood up straight, and spoke to the ceiling, clearly, as one speaks to a clerk."),
+    { n: "Elizabeth crossed the Room. It took her nine steps and she counted them; Solar saw her lips move. She took the book out of his hands without touching his fingers. She was very careful about that. Then she put it under her arm, and stood up straight, and spoke to the ceiling, clearly, as one speaks to a clerk.", sfx: 'steps-carpet' },
     T('elizabeth', 'serious', "I don't ask for him. I did, once, and I take it back. He held a door on the twenty-first of December and he did it well and that was the end of his shift. I'd like the record to show I said so."),
     N("Nothing happened. The velvet didn't stir. Theodore reached for the pot."),
     T('theodore', 'happy', "There. That's done. You'll have a cup first, though. Both of you. I warmed it twice."),
     // CG: eqx-s6-theodore-chair — the Velvet Room, deep blue: a tall silver-haired young man in a bellhop's coat seated on a small chair at a side table, bone-white from hair to shoes, smiling, a teapot tilted in his hand over the third of three cups, the stream of tea standing unbroken between spout and cup like a twist of amber glass; a young woman in a gray school cardigan over blue beside him with a blue book under one arm and her other hand raised, not touching; a girl at her shoulder; a tall clock behind with no hands. Equinox style.
     { cg: 'eqx-s6-theodore-chair' }, // art wired Dec 18
-    N("He poured the first. He poured the second. He tilted the pot over the third, the one nearest his sister, and the tea came out of the spout in a thin brown rope and reached for the cup."),
+    { n: "He poured the first. He poured the second. He tilted the pot over the third, the one nearest his sister, and the tea came out of the spout in a thin brown rope and reached for the cup.", sfx: 'clink' },
     N("It didn't arrive."),
     N("It stood. A twist of amber between the spout and the china, as still as glass, with the lamp shining through it. His wrist held the angle. His head was bent a little, attending, and he was smiling at the cup, pleased, as if it were about to be exactly full."),
     N("The white went up his face like milk into tea. His hair had always been that color. It reached it and there was no line."),
@@ -213,7 +213,7 @@
     T('elizabeth', 'neutral', "He was a dreadful attendant. He told the guests everything. He once apologized to a door."),
     T('elizabeth', 'sad', "I should like it known that I'd have had no other."),
     C(O("(Drink the second cup.)", [
-        N("It was perfect. It had been perfect twenty-four times. She drank it anyway, to the leaves, because he'd poured it, and set the cup back in the ring it had left on the cloth."),
+        { n: "It was perfect. It had been perfect twenty-four times. She drank it anyway, to the leaves, because he'd poured it, and set the cup back in the ring it had left on the cloth.", sfx: 'clink' },
         T('elizabeth', 'neutral', "Thank you. He'd have looked to see if you finished.")
       ]),
       O("(Leave it where he poured it.)", [
@@ -223,7 +223,7 @@
     { cg: null },
     N("At the door Elizabeth stopped and turned and took the whole Room in, once, the way you look round a house before you lock it for the season. The chair at the head of the table. The clock with no hands. The young man at the side table, pouring."),
     T('elizabeth', 'neutral', "I shan't be back. I want you to hear me say that as well. There are two of you and I'd like a witness for each."),
-    N("She drew the door to. She did it with one hand, the book under the other arm, and it went the whole way, and at the end of its travel there was a small sound, a tongue finding a groove."),
+    { n: "She drew the door to. She did it with one hand, the book under the other arm, and it went the whole way, and at the end of its travel there was a small sound, a tongue finding a groove.", sfx: 'door-close' },
     N("It stayed shut. She stood and waited for it to come back at her. It didn't."),
     { place: 'Iwatodai Dorm · Solar’s Room', time: "The Moon's Hour", bg: 'eqx-solar-dormroom-night', music: 'night', soft: true },
     N("There was a wall at the foot of the bed. Wallpaper, a skirting board, the mark where a poster had been. Elizabeth put her palm flat on it and took it away again and looked at her palm."),
@@ -256,7 +256,7 @@
     T('elizabeth', 'neutral', "If there should be a door up there, I'd be obliged if somebody would describe it to me. Not the color. The hinges."),
     T('yunjin', 'neutral', "If there's a door up there I'm going to be so annoyed."),
     { place: 'The Sky · The Answering Hall', time: 'The Still Hour', bg: 'eqx-sky-hall', music: 'darkhour', soft: true }, // art: eqx-sky-hall (Act VI art, wired Dec 18)
-    N("The light went up at six and they went up with it. Past the stage, a plywood rectangle with six blue crosses on it and dust. Past the water. Past the garden, where the beds had been dug over and one stem stood in the middle with six heads on it, and a dark stalk leaning in beside. Then the Hall, and the paper."),
+    { n: "The light went up at six and they went up with it. Past the stage, a plywood rectangle with six blue crosses on it and dust. Past the water. Past the garden, where the beds had been dug over and one stem stood in the middle with six heads on it, and a dark stalk leaning in beside. Then the Hall, and the paper.", sfx: 'steps-concrete' },
     N("It fell all the time there. Slips the size of a hand, white, stamped, coming down past the rope in a slow steady drift from somewhere above, so that climbing through the Hall was like climbing through the inside of a snow globe that somebody was holding still. One stuck to Solar's sleeve. *Let him not hurt in the mornings.* A woman's hand, in pencil. Across it, in a vermilion block: GRANTED. She peeled it off and let it go on down."),
     N("At sixty-one the rope passed the wall of drawers. Green stone, a brass pull on each, and a name. Haechan put two fingers out as he went by and tapped one, in passing, as you'd knock on the door of a friend who was never in."),
     T('haechan', 'neutral', "Still empty. I check."),
@@ -268,7 +268,7 @@
     N("They stopped at seventy-five, on one of the old landings, because Kazuha's calves had started to jump. There was room for four to sit. The other three stood on the rope with an arm through it. A bottle of water went along the line and came back with a mouthful in it. That was Chaewon's; she had counted the swallows."),
     T('kazuha', 'neutral', "Two minutes. I'm fine. They only do it when I stop."),
     T('chaewon', 'neutral', "Then you get two minutes. I'm timing them. Sit down properly."),
-    N("Under all of it, steady, there was the other thing. It came down the stone into the soles of their feet. Thump. Solar found she had been climbing to it for ten floors, a hand to every stroke, and she made herself go off the beat."),
+    { n: "Under all of it, steady, there was the other thing. It came down the stone into the soles of their feet. Thump. Solar found she had been climbing to it for ten floors, a hand to every stroke, and she made herself go off the beat.", sfx: 'thud' },
     N("Above the paper, a long way above, where the Hall's ceiling ought to have been, something hung in the white. Solar had seen it on Monday and taken it for a cloud. It wasn't a cloud. It was a shaft. Pale, upright, as thick as the clock tower, narrowing at both ends, with the sky wound on it in a few loose turns like the last of the thread on a bobbin. It wasn't moving. She had the idea, looking at it, that it was supposed to be."),
     // BG: eqx-sky-registry — The Sky ↑80: a vast bone-white registry hall under open sky, pigeonhole shelves to the vanishing point stuffed with paper slips, a high clerk's desk at its center under a brass chute mouth, stamped slips drifting down like snow; behind the desk a tall open arch with nothing beyond it but white, and standing in the arch the top end of a golden rope, frayed like a brush, tied to nothing. Equinox style, white, never gold in the architecture.
     { place: 'The Sky · ↑80', time: 'The Still Hour', bg: 'eqx-s6-hall-court', music: 'eerie', soft: true }, // art: eqx-s6-hall-court (Act VI art, wired Dec 18)
@@ -283,14 +283,14 @@
     T('fuuka', 'sad', "I'm losing you. There's so much paper in the way. Every one of them is somebody talking. Please keep saying things."),
     N("Chaewon had gone a step forward. Her eyes were on the block. Solar knew that look; she'd worn it in a nightclub doorway for a year. Chaewon was counting the stamps, and losing, and her lips had gone white with it."),
     T('chaewon', 'serious', "Forty a minute. No. It did two while I said forty. It's stamping them before they come out. Look at the mouth. It's stamping them before anybody's finished asking."),
-    N("It was true. The arm with the block came down on bare wood, thump, and lifted, and the slip arrived under where it had been, already red."),
+    { n: "It was true. The arm with the block came down on bare wood, thump, and lifted, and the slip arrived under where it had been, already red.", sfx: 'thud' },
     N("A slip came out of the brass mouth and didn't fall. It slid across the slant of the desk, slowly, the way a note is pushed across a counter, and stopped at the edge nearest Solar."),
     N("It was her handwriting. The round careless one, the one she'd had in a narrow room with pink curtains. *I'd like to stop now.*"),
     N("She hadn't thought it. She stood there and looked for it in herself, honestly, the way you check a pocket, and it wasn't there. It would have been. Tomorrow, or on the stairs tonight with her calves burning. It had been answered before she'd got round to wanting it."),
-    N("GRANTED."),
+    N("{!GRANTED!}."),
     N("Her legs went warm. That was how it took you. Not sleep; a hand on the back of each knee, kind, saying *sit*. The rope was a long way behind her and didn't matter. She could see her own fingers on the edge of the desk and the nails had no color in them."),
     C(O("(Tear it in half.)", [
-        N("It tore like any paper. She put the halves together and tore them again. The warmth went out of her knees so fast that she staggered, and Yunjin's hand was already under her elbow, on her right, where it always was."),
+        { n: "It tore like any paper. She put the halves together and tore them again. The warmth went out of her knees so fast that she staggered, and Yunjin's hand was already under her elbow, on her right, where it always was.", sfx: 'page' },
         T('yunjin', 'serious', "There she is. Don't read your own either.")
       ]),
       O("No, thank you.", [
@@ -309,11 +309,11 @@
     N("Yunjin hadn't picked hers up. She had put her foot on it. She stood on it with her whole weight, like a man standing on a bill in the street until nobody's looking."),
     T('yunjin', 'serious', "Mine can stay on the floor."),
     N("Eunchae sat down. She did it neatly, cross-legged, in the aisle, with the slip in her lap and her thumb moving over the digits. The color was going out of her fingernails as Solar watched."),
-    T('kazuha', 'serious', "Up. Eunchae. Up, now. I'm not asking."),
+    T('kazuha', 'serious', "{^Up. Eunchae. Up, now.^} I'm not asking."),
     N("She got her under both arms and lifted, as you lift a child out of a bath. The slip fell. Eunchae looked at her own hand for a moment as if it were somebody else's, and then she put it in her mouth and bit it."),
     T('eunchae', 'sad', "I'm here. I'm here. I wanted to ring her so badly, and I've never wanted it less."),
     N("The thing at the desk had stopped. All its arms, at once, with a slip half lifted in one and the block raised in another. Slowly, like a man who has been told there's somebody at the counter, it turned the pinned paper of its face toward the six of them."),
-    N("One arm came up. It stamped its own face."),
+    { n: "One arm came up. It stamped its own face.", sfx: 'thud' },
     N("GRANTED. In red, across the blank, a little crooked. Whatever they had come up here for, it had just given them."),
     N("The arm with the block was rising over them. Not one block now. The sleeves had opened, all of them, and in every hand there was a stamp, wood and brass, the size of a fist, the size of a head, the size of the desk. On the face of each, back to front, the same seven letters."),
     T('chaewon', 'serious', "Six. Count off. It can stamp as fast as it likes. It can't stamp what we haven't asked for."),
@@ -327,7 +327,7 @@
     T('sakura', 'neutral', "And that's the Clerk. Final score, I make it six and a bit to nil. I'd like it on the record that I called that whole fight and nobody finished a sentence for me."),
     N("Chaewon went along the line of them and looked at their hands. Palms up, and then the backs. Eunchae's nails had their pink again. Sakura had a red word across the toe of her left shoe, back to front, and she was turning her foot to admire it."),
     T('sakura', 'neutral', "I'm keeping the shoe. I've been granted. It doesn't say what."),
-    N("Haechan had picked up one of the blocks, a small one, and was reading its face in the palm of his hand. He smelled it. He put it down on the desk, on the slant, and it slid off, and he let it."),
+    { n: "Haechan had picked up one of the blocks, a small one, and was reading its face in the palm of his hand. He smelled it. He put it down on the desk, on the slant, and it slid off, and he let it.", sfx: 'set-down' },
     T('haechan', 'neutral', "Smells like the post office."),
     N("Kazuha crouched at the edge of the drift. She didn't look at Sakura. She took one slip off the top, with two fingers, and held it out behind her without turning round."),
     T('kazuha', 'neutral', "One. Since it's finished. Read it out, so somebody has."),
@@ -337,7 +337,7 @@
     N("Eunchae had her camera up. She wasn't pointing it at the desk. She was pointing it past the desk, at the back wall, where the shelves parted round a tall arch with no door in it."),
     T('eunchae', 'neutral', "Unnie. There's the rope."),
     N("They'd climbed it for three weeks. They had come up through the floor of this room on it not an hour ago, and it had gone on, behind the desk, through the arch. Solar walked round the heap of the robe and under the brass mouth and stood in the archway."),
-    N("There wasn't an eighty-one."),
+    N("There wasn't an {_eighty-one_}."),
     N("There was white. The same white as everywhere, with no shelves in it and no floor, and the golden rope going up into it from the threshold at her feet, as thick as her wrist, taut, warm. It went up about the height of a house."),
     N("And stopped."),
     N("It didn't go into anything. It wasn't tied to a beam, or a hook, or a hand. It ended, in the open air, in a fray. The strands came apart at the top and stood out in a bright stiff brush, each one separate, like the head of a paintbrush held upright; and above the brush there was a length of nothing, and above the nothing, far up, the pale shaft with the sky wound loosely on it, not turning."),
@@ -349,7 +349,7 @@
     T('yunjin', 'neutral', "Yeah. I think this is the bottom."),
     N("She'd come up beside her, on the right, with her hood back. She looked at the fray for a while. Then she laughed, once, without much in it."),
     T('yunjin', 'neutral', "All year. Everybody in that town looking up at this thing like it was let down from somewhere. It wasn't hanging off anything. Somebody paid it out and let go of the end."),
-    T('kazuha', 'sad', "Then what's holding it up?"),
+    T('kazuha', 'sad', "Then {!what's holding it up!}?"),
     T('chaewon', 'neutral', "Us. We've been climbing it. I think it stays up because people do."),
     N("Kazuha put her palm flat on the gold, level with her face, the way you feel a wall for a pipe. She kept it there."),
     T('kazuha', 'neutral', "It's warm all the way to the end. I thought it would go cold where it stopped."),
@@ -391,8 +391,8 @@
     T('sakura', 'neutral', "For the tape: we've been summoned. By card. I've never been summoned by card. I'd like it noted that I came willingly and that I'm frightened."),
     T('elizabeth', 'neutral', "Do keep that running. I'd prefer it. I've been wrong in a book for eight months, and I should like to be right somewhere it can't be rubbed out."),
     T('elizabeth', 'neutral', "In August I told this young lady that something was making rope out of people. I'd seen three lives laid alongside one another in her, and in each of you, twisted, and I said: there, that's what the bridge has done. I was rather pleased with it. I wrote it down."),
-    T('elizabeth', 'serious', "I had it the wrong way round."),
-    N("She turned a page of the book on the chair with one finger, without looking."),
+    T('elizabeth', 'serious', "I had it the {_wrong way round_}."),
+    { n: "She turned a page of the book on the chair with one finger, without looking.", sfx: 'page' },
     T('elizabeth', 'neutral', "I've been up your rope. Not far; I'm a poor climber and I was asked to mind the bottom. But I went to the first landing on Thursday while the dog watched the door for me, and I looked at the six of you coming down. From below. One isn't often below people."),
     T('elizabeth', 'neutral', "A thing that has been braided has an end where it starts. You can find it. You can put your nail in and say, here, this is where somebody took three and made one. I looked for that in you all summer. I assumed the night on the bridge was it."),
     T('elizabeth', 'serious', "It isn't there. There's no beginning in any of you. The bridge didn't braid you. It pulled, on the twenty-sixth of June, hard, to see what it had hold of; and what it had hold of didn't come apart. That was all that happened. It found you were tied already."),
@@ -405,10 +405,10 @@
     N("Chaewon looked at her hands. Sakura looked at Chaewon. Nobody had it. Solar watched it go round the half ring, that small blank, like a plate nobody would take the last thing from."),
     T('elizabeth', 'neutral', "I can tell you what it wasn't. I've a book for that. Everything that's ever been asked for in this town is in it somewhere, and since March a great deal that's been answered. Your mothers' backs. A boy's hands. A monk's family at a corner table."),
     T('elizabeth', 'serious', "You're not in it. I've looked under every letter. Nobody prayed for you. Nobody wished for six girls, or lit anything, or left a coin. Nobody asked. You weren't sent for and you weren't sent."),
-    T('elizabeth', 'neutral', "I think you were here before there was anyone to ask."),
+    T('elizabeth', 'neutral', "I think you were here {!before there was anyone to ask!}."),
     T('sakura', 'neutral', "Not even once? Somebody must have. I was a very wanted baby. There are photographs."),
     T('elizabeth', 'neutral', "You, singly, yes. Pages of you. Your mother is in here eleven times and nine of them are your name. It's the six I can't find. Nobody ever asked for you to be together."),
-    T('sakura', 'neutral', "Oh."),
+    T('sakura', 'neutral', "{.Oh.}."),
     N("She looked down the half ring. She looked for longer than she usually let herself look at anything without talking over it."),
     T('sakura', 'sad', "Then how come it's the only thing I ever got right."),
     N("It was very quiet. The persimmon had no wind in it. Under the tree, in the straight-down shade, Eunchae had drawn her knees up and put her arms round them."),
@@ -443,7 +443,7 @@
     T('yunjin', 'neutral', "People in a line. That's not a door."),
     N("They'd said it fast, one on top of another, like a register. Then all five looked at Solar. She had her mouth open. She had what she'd had on a plywood stage, and no more: a place to stand, and warmth on every side, and the back of her neck going cool."),
     T('solar', 'neutral', "I never saw a door. I think I was what was on the other side of it."),
-    N("Elizabeth looked at the page. The pencil was an inch off the paper. It stayed there while the clock tower counted five, late, to an empty school."),
+    { n: "Elizabeth looked at the page. The pencil was an inch off the paper. It stayed there while the clock tower counted five, late, to an empty school.", sfx: 'bong' },
     N("She put it back behind her ear."),
     T('elizabeth', 'neutral', "No. I'd have six doors, and not one of them it. And I'd look at them every evening and be quite sure I knew."),
     T('elizabeth', 'happy', "I'm keeping a door that won't open or close. I find I can also keep a page with nothing on it. It's the same skill. My brother would have been dreadful at it."),
@@ -452,11 +452,11 @@
     T('elizabeth', 'neutral', "It is. It has room in it. I haven't written a word. I keep opening it and finding I'd rather he had written the next line himself."),
     T('eunchae', 'sad', "You could just carry it for a while."),
     T('elizabeth', 'neutral', "That is what I'm doing. Thank you. I hadn't known there was a name for it."),
-    N("She shut the book. The clap of it sent the dog's ears back. He looked round at her, and then at the six of them on the stones, one at a time, left to right, the way Chaewon did; and put his chin down again across the rope."),
+    { n: "She shut the book. The clap of it sent the dog's ears back. He looked round at her, and then at the six of them on the stones, one at a time, left to right, the way Chaewon did; and put his chin down again across the rope.", sfx: 'book-close' },
     N("Nobody got up. It wasn't decided. The cans were finished, and the seventh still stood on the well's lip, and somebody would have had to be the first to stand; none of them wanted to be the one who made it five."),
     T('kazuha', 'neutral', "My knees have gone."),
     T('yunjin', 'neutral', "Sit on your jacket. We're not in a hurry. Nothing in this town is in a hurry."),
-    N("So they were still there at eighteen minutes to eight, when the dark came. It came all at once, as it did now, a shutter, and the street lamps along the school wall woke one after another. Solar looked up without meaning to."),
+    { n: "So they were still there at eighteen minutes to eight, when the dark came. It came all at once, as it did now, a shutter, and the street lamps along the school wall woke one after another. Solar looked up without meaning to.", sfx: 'switch' },
     N("There was nothing in it. No disc, no edge of light, no paring. A sky as black as a held breath, and somewhere in the middle of it, by all accounts, the two of them, side by side."),
     N("The seventh can was gone from the well's lip. None of them had heard anybody come for it."),
     T('yunjin', 'neutral', "Well. That's as private as it gets."),
@@ -527,7 +527,7 @@
     T('sakura', 'neutral', "For the tape, that's five knots and no rope. The crowd is being very kind."),
     N("They were. Forty people watched six girls fail to tie a knot, and nobody coughed."),
     T('chaewon', 'neutral', "It knows it's us. It won't start from us. Miss Elizabeth said there's no beginning in any of us. I think that's this."),
-    N("In the second row somebody stood up."),
+    { n: "In the second row{|} somebody stood up.", sfx: 'creak' },
     T('hanni', 'serious', "Hyein-ah. Sit. That's theirs."),
     T('hyein', 'neutral', "It's string, unnie."),
     T('hyein', 'neutral', "Give it here."),
@@ -535,13 +535,13 @@
     T('hyein', 'neutral', "You're all doing a knot for two things. That's not two things. My gran did six-end tassels for the church bazaar. You don't tie it round, you tie it through. Hold that. No. Sol, hold that, your hands are smaller."),
     N("Her fingers went in and out. She had a pin between her lips that she didn't use. She was humming, low, through her nose, three notes up and two down and a long one, round and round, and didn't know it."),
     N("She pulled it down. It was the size of a walnut, and ugly, and it sat."),
-    T('hyein', 'happy', "There. Weaver's knot. It's just a knot. You go over twice."),
+    T('hyein', 'happy', "There.{|} Weaver's knot. It's just a knot. You go over twice."),
     T('hanni', 'neutral', "She's going to be unbearable for a week."),
     N("Hyein stayed where she was, kneeling on the middle cross with the knot in both fists, and Solar understood that nobody was going to ask her to move, and that it wasn't a thing you could have asked."),
     N("On the well's lip, behind the dog, somebody set a bow to a string."),
     N("Hanne had been there the whole time. In the blue coat, buttoned to the throat, on the stone with her legs crossed at the ankle and the case open beside her. She'd said she would play. She'd said it to Yunjin on the station steps, as she said most things, to the air a little to one side: *I can play anything now. I've got all of them back. I'm going to play the way I learned to with four.*"),
     N("It wasn't a song. It was one line, low, with long bows. It didn't go anywhere wide. It took the three notes up and the two down out of Hyein's nose, without asking her, and put a floor under them."),
-    T('yunjin', 'serious', "Five, six, seven, eight."),
+    T('yunjin', 'serious', "{^Five, six, seven, eight^}."),
     N("They moved."),
     // CG: eqx-s6-third-rope — a school courtyard under a white noon: six girls in rehearsal clothes mid-step in a ring round an old stone well, each holding one strand (blue tape, black cord, gray cable, shell-pink ribbon, cream camera strap, red thread) that rise and twist together above the head of a seventh girl kneeling at the center with a knot in her fists; the braid climbs straight up beside a golden rope and past the roofs; Solar nearest the well, brighter than the day; on the well's lip a woman in a blue coat playing a viola, a white dog at her feet; a ring of people on folding chairs; at the four corners of the yard, small, four young men standing apart. Equinox style.
     { cg: 'eqx-s6-third-rope' }, // art wired Dec 18
@@ -571,7 +571,7 @@
     T('yunjin', 'neutral', "Yeah. He does that. Eyes front."),
     T('junpei', 'surprised', "Dude. You walked through the—"),
     T('haechan', 'neutral', "I got the salmon ones. They were going warm."),
-    N("He held the bag open along the bench. Junpei, after a moment, took one."),
+    { n: "He held the bag open along the bench. Junpei, after a moment, took one.", sfx: 'bag' },
     N("Hanne brought the line down. One long bow, and off."),
     N("They stopped on their marks. The rope stood in Hyein's hands, taut, humming a little, as rope does when its other end is a long way off; and it was pulling. Solar saw her arms take it."),
     T('hyein', 'surprised', "It's going up. Unnie. It's pulling up, it wants to— do I let go?"),
@@ -592,7 +592,7 @@
     N("He had lain across the foot of the gold for twenty-nine days. He stood, and stretched, front and then back, and walked the three steps to where the knot hung, and smelled it. All six strands, in order. He sneezed at the tape. Then he turned round twice and lay down under it, with his chin on his paws and his back to the golden rope."),
     T('ken', 'sad', "He's picked."),
     T('akihiko', 'neutral', "Yeah. He was waiting for one that smelled like somebody."),
-    N("People were getting up, slowly, the way an audience does when it isn't sure the thing is over. Shinjiro took the lid off the pot. Sakura had the microphone to her mouth and for once only breathed into it. On the well's lip Hanne was loosening her bow, and looking at the six-colored rope going up past her into the white, with an expression Solar couldn't read and didn't try to."),
+    { n: "People were getting up, slowly, the way an audience does when it isn't sure the thing is over. Shinjiro took the lid off the pot. Sakura had the microphone to her mouth and for once only breathed into it. On the well's lip Hanne was loosening her bow, and looking at the six-colored rope going up past her into the white, with an expression Solar couldn't read and didn't try to.", sfx: 'pot' },
     T('shinjiro', 'neutral', "It's only oden. Sit down, the lot of you. You've been on your feet an hour."),
     N("Hyein's hands had begun to shake, now that there was nothing in them. Hanni took both and put them in the pocket of her own sweatshirt, and kept them there, and looked at nobody."),
     N("The spool in Solar's skirt was bare wood. She turned it over with her thumb. On the end of it, under where the label had been, a number was burned in at some factory, and she had never once unwound far enough to see it."),
@@ -612,7 +612,7 @@
     N("So they did it again. It had gone round at breakfast, nobody's idea in particular. There was a rope in the courtyard now that went to the top, and on Saturday six people were going up it, and after Saturday there would be either doors or nothing. Bags came out. And because of what had happened to the first lot, there was a rule, which Junpei had written on the lounge whiteboard under ODDS ON SUNSET and nobody had rubbed out."),
     N("*SAY IT OUT LOUD. WHERE YOU'RE GOING. OR IF YOU'RE NOT. SO NOBODY CAN PACK IT FOR YOU.*"),
     N("Her own three bags were at the bottom of her wardrobe, folded flat, one inside another. She took them out. A hair tie, a photograph, a soybean; they were in the drawer of the desk, side by side on a tissue, where something tidy had put them."),
-    N("She looked at the three bags for a while. Then she put all three things in one, and pulled the string, and hung it on the door handle, and went to see how everybody else was getting on."),
+    { n: "She looked at the three bags for a while. Then she put all three things in one, and pulled the string, and hung it on the door handle, and went to see how everybody else was getting on.", sfx: 'handle' },
     ...(() => {
       const ROWS = [
         { t: "(The third floor. The seniors.)", flag: 'eqx-s6-pack-seniors', then: [
@@ -621,7 +621,7 @@
           T('akihiko', 'neutral', "I opened this in January. I know I did. I read it out to Shinji in the kitchen and he said *so you can read*."),
           N("He turned it to show her. A long envelope, a university crest in the corner. It was sealed. The flap lay as flat as the day it had been gummed."),
           T('akihiko', 'serious', "Something licked it shut again. So I wouldn't have to have decided."),
-          N("He put his thumb under the flap and tore it. He did it badly, all down one side. He took the sheet out and read it standing, right through, as though it might have changed, and then he pinned it to the corkboard over the desk with a tack he pushed in with the heel of his hand. His hands opened and shut afterward. They did that by themselves again now."),
+          { n: "He put his thumb under the flap and tore it. He did it badly, all down one side. He took the sheet out and read it standing, right through, as though it might have changed, and then he pinned it to the corkboard over the desk with a tack he pushed in with the heel of his hand. His hands opened and shut afterward. They did that by themselves again now.", sfx: 'page' },
           T('akihiko', 'neutral', "The city. Their boxing club's bad and their sports science is good. I leave on the eighteenth. I'm saying it. That's me, going, on the eighteenth, because I filled in a form."),
           T('shinjiro', 'neutral', "Nobody asked you to shout."),
           N("Shinjiro was in the doorway with a dish towel over his shoulder. He hadn't got a bag. He had never had more than would go in his coat pockets, and it was all in them."),
@@ -670,7 +670,7 @@
             ]),
             O("Four stops isn't small.", [
               T('junpei', 'flustered', "...Don't. Don't do the thing where you mean it. I've got a bag to pack."),
-              N("He put the book in the bag. He took it out and put it in the side pocket instead, where he could get at it.")
+              { n: "He put the book in the bag. He took it out and put it in the side pocket instead, where he could get at it.", sfx: 'bag' }
             ]))
         ] },
         { t: "(The girls' hall. One bag between them, again.)", flag: 'eqx-s6-pack-girls', then: [
@@ -694,13 +694,13 @@
           ] },
           T('hanni', 'sad', "This is the bit where I ask Sol where she's going. And I'm not going to. I had a whole year of wanting to ask that and one week of not needing to, and the week was worse."),
           C(O("(Fold the cardigan. Put it in on Hanni's side.)", [
-              N("Solar took it out of both their hands, and folded it in three, and put it in the left half of the bag."),
+              { n: "Solar took it out of both their hands, and folded it in three, and put it in the left half of the bag.", sfx: 'bag' },
               T('hyein', 'surprised', "That's mine."),
               T('hanni', 'happy', "Spiritually it's been decided.")
             ]),
             O("(Fold the cardigan. Put it in on Hyein's side.)", [
               N("Solar took it out of both their hands, and folded it in three, and put it in the right half of the bag."),
-              T('hanni', 'surprised', "Traitor."),
+              T('hanni', 'surprised', "{^Traitor^}."),
               T('hyein', 'happy', "It's technically mine. She respects the law.")
             ])),
           N("Minji had the camera on her. She lowered it."),
@@ -747,7 +747,7 @@
             N("At the desk the gray man turned the crossword round and looked at it from the other side. Every square was full. He went on holding the pencil.")
           ]),
           C(O("(Carry one of Mark's.)", [
-              N("She lifted the top bag off his shoulder before he could turn. It was somebody's amplifier. Her arm went straight down."),
+              { n: "She lifted the top bag off his shoulder before he could turn. It was somebody's amplifier. Her arm went straight down.", sfx: 'bag' },
               T('mark', 'flustered', "Oh— that one's, yeah. That one's Chenle's. He said it was clothes.")
             ]),
             O("Jungwon. Read me the list.", [
@@ -767,7 +767,7 @@
             T('jaehyuk', 'neutral', "The chair stays. In his good coat. Four to none. Carried, again, and the chair notes for the minutes that it's a great deal harder the second time, which he takes to mean it's ours.")
           ], else: [
             T('hyunsuk', 'neutral', "Home. Seoul. I'll be tired there. I've decided I like being tired somewhere I picked."),
-            T('junkyu', 'happy', "Home! Nana! Six-thirty! I've done the list to forty-four. Forty-four is *smells the same lamppost every day like it's new*."),
+            T('junkyu', 'happy', "{^Home! Nana! Six-thirty!^} I've done the list to forty-four. Forty-four is *smells the same lamppost every day like it's new*."),
             T('asahi', 'neutral', "Home."),
             T('jaehyuk', 'neutral', "And the chair. Home, in his good coat, into a room where they're talking about us. Four to none. Carried, again. The chair notes it was harder the second time, which he takes to mean it's ours.")
           ] },
@@ -775,14 +775,14 @@
           T('jaehyuk', 'neutral', "The guest may abstain."),
           T('rio', 'neutral', "No. Staying. Iwatodai. I've got the girls' team from April and half of them can't serve. I'm not abstaining from that."),
           T('saori', 'neutral', "Staying. I've been the girl who's leaving at four schools. I'd like to find out what it's like to be somebody people get sick of."),
-          N("She poured. The steam went straight up; there was no wind in the held noon and there hadn't been for thirty days. Asahi had something in his hands. Paper, half folded, white on one side. He was working at it with his thumbs, slowly, and Solar saw that the tips of two of his fingers were paler than the rest, and that he was folding with those two on purpose."),
+          { n: "She poured. The steam went straight up; there was no wind in the held noon and there hadn't been for thirty days. Asahi had something in his hands. Paper, half folded, white on one side. He was working at it with his thumbs, slowly, and Solar saw that the tips of two of his fingers were paler than the rest, and that he was folding with those two on purpose.", sfx: 'clink' },
           C(O("(Take a cup. Sit down on the end of the row.)", [
               N("She sat down by the last bag with her back against the fence. Junkyu moved up to make room, though there was room. The tea was too hot and much too sweet."),
               T('jaehyuk', 'neutral', "The guest is seated. Let the minutes show she didn't have to be asked.")
             ]),
             O("Read it back. So it's in the minutes.", [
               T('jaehyuk', 'neutral', "*The club's luggage is repacked by its members. Destinations as stated. Nobody was moved.*"),
-              N("He wrote it down as he said it, on the back of the folded sheet from his inside pocket, pressing hard. Then he put the date. He looked at the sun to do it, out of habit, and laughed, and looked at his watch instead.")
+              { n: "He wrote it down as he said it, on the back of the folded sheet from his inside pocket, pressing hard. Then he put the date. He looked at the sun to do it, out of habit, and laughed, and looked at his watch instead.", sfx: 'scratch' }
             ]))
         ] }
       ];
@@ -815,12 +815,12 @@
     cast: { solar: 'Solar', yunjin: 'Yunjin', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', eunchae: 'Eunchae' },
     scene: [
     { place: 'The Oka Boarding House · Gate', time: "The Moon's Hour", bg: 'eqx-oka-gate-night-winter', music: 'night' }, // NEEDS: BG the Oka gate on a spring night (stand-in: the winter night gate)
-    N("The house on the river street was dark."),
+    N("The house on the river street was {_dark_}."),
     N("It was lit by day; it had been lit every day since the twelfth of March, the paper windows amber, the lamp on over the gate at noon. In the dark it went out. Yunjin had found that coming back along the river from the first of her walks, with her right hand in her pocket. The lights went off when the dark came, and so did the gas."),
     T('yunjin', 'neutral', "It can't do it at night. Whatever does the asking and the answering. It needs the light on to see what people want. In the dark she's only what's left."),
     T('yunjin', 'neutral', "I can't do this one. Not how I do the others. There's nobody there to walk. So I thought: we lived there. We carry her."),
-    N("The gate was on the latch. In the stone entry they took their shoes off, all six, in the dark, and stood them in a row with the toes to the door. Nobody had said to. You did, in that house."),
-    T('sakura', 'neutral', "Why am I whispering?"),
+    { n: "The gate was on the latch. In the stone entry they took their shoes off, all six, in the dark, and stood them in a row with the toes to the door. Nobody had said to. You did, in that house.", sfx: 'latch' },
+    T('sakura', 'neutral', "{.Why am I whispering.}?"),
     T('yunjin', 'neutral', "Because it's her house. And there are six people asleep over our heads."),
     N("There wasn't a flower tonight. She had looked for one, up in the garden, in the bed where the dead grew, and there hadn't been a stem with that name on its tag. There hadn't been a tag."),
     { place: 'The Oka Boarding House · Kitchen', time: "The Moon's Hour", bg: 'eqx-oka-kitchen', music: 'night', soft: true },
@@ -830,7 +830,7 @@
     N("It hung flat. The strings dangled. On the counter under it lay a pair of white cotton gloves, one on top of the other, floured to the wrist, the fingers a little curled."),
     N("Nobody said anything. Kazuha went forward. She took it down off the hook with both hands, by the neck loop, as you lift something that might be asleep, and held it against her front to fold. Bib down. Sides to the middle. She had done that apron's ironing from July to December."),
     T('kazuha', 'sad', "There's a burn on the pocket. I did that. In August. She said it didn't matter, and then she wore it with the burn showing every day for a week so I'd stop looking at it."),
-    T('sakura', 'neutral', "She can't have. That wasn't— she was already—"),
+    T('sakura', 'neutral', "{~She can't have.~} That wasn't— she was already—"),
     N("Sakura stopped. For the second time in that kitchen she shut her mouth on the rest of a sentence, and this time she kept it shut on purpose, and Solar saw what it cost her."),
     T('chaewon', 'neutral', "We don't know when. That's the thing nobody could ever tell us. There was a landlady on this street for thirty years. She bought that calendar. Somebody taught the neighbors to like her. And at some point it wasn't her in the apron, and we ate at her table, and we can't say which suppers were which."),
     T('chaewon', 'sad', "So I've stopped trying to count them. Some of them were her. I'm carrying those."),
@@ -843,7 +843,7 @@
         N("She unhooked it, turned it, hung it back with its face to the plaster. A small thing. You did it in a house where somebody had died. Then she picked the gloves up off the counter and laid them on the folded apron in Kazuha's arms, palm to palm.")
       ])),
     { place: 'Gekkoukan High · Courtyard', time: "The Moon's Hour", bg: 'eqx-courtyard-well-night', music: 'night', soft: true },
-    N("They went by the river and the bridge and up the hill, six in a line, in the dark that was his. The street lamps were on. Every so often, a block behind, there was one more set of footsteps, unhurried, that stopped when they stopped."),
+    { n: "They went by the river and the bridge and up the hill, six in a line, in the dark that was his. The street lamps were on. Every so often, a block behind, there was one more set of footsteps, unhurried, that stopped when they stopped.", sfx: 'steps-concrete' },
     N("In the courtyard the well was a well at night. No water at the brim, no sky in it; a throat of stone, and the old landings going down, and the two ropes hanging into it side by side, the gold and the other."),
     T('yunjin', 'neutral', "We'll take turns. A landing each. Zuha first, she folded it."),
     // BG: eqx-rows-spring-night — the field at the bottom of the Well on a spring night under real stars: long straight rows of last year's sorghum stubble running to the dark, new green coming up between the dead stalks, the earth at the head of each row bare and raked; two ropes hanging down out of the sky at the field's edge, one gold, one of six colors. No people. Equinox style.
@@ -859,7 +859,7 @@
     ] },
     T('eunchae', 'neutral', "Which one's hers?"),
     T('yunjin', 'neutral', "None of them. Pick one."),
-    N("So Solar walked on past the first row with the apron in her arms and five behind her, past a patch of stalks near the middle that were still stained dark to the height of a man's chest, and came to a row at the far edge that had nobody's mark in it."),
+    { n: "So Solar walked on past the first row with the apron in her arms and five behind her, past a patch of stalks near the middle that were still stained dark to the height of a man's chest, and came to a row at the far edge that had nobody's mark in it.", sfx: 'steps-grass' },
     N("She knelt. She set it down on the earth, folded, bib up, with the burn on the pocket showing and the gloves laid on top."),
     T('eunchae', 'sad', "Do we say something?"),
     T('kazuha', 'neutral', "She used to ask if we were eating enough. Every night. Whichever of them it was."),
@@ -887,14 +887,14 @@
     N("She had put the phone face down on the desk at ten. At eleven she had turned it face up. She didn't know what she was waiting for. It had three threads, and none of them had anything new in it."),
     N("Outside, the street lamp was on, and a moth was at it. There had been moths since the twentieth of March. She had never thanked him for the moths."),
     N("There were three sheets of paper on the desk. She had sat down at eleven to write three notes, one for each house, in case. Each sheet had one word on it, at the top. *Mom.* *엄마.* *Mom.* She'd got that far three times, and then the pen had stood off the paper."),
-    N("She was sitting on the edge of the bed with her hair half tied when the flip phone rang."),
+    { n: "She was sitting on the edge of the bed with her hair half tied when the flip phone rang.", sfx: 'beep' },
     N("It took her a moment to know what the noise was. It had never rung. A year on the desk, three threads that weren't the dorm's, and it had buzzed, a few times, in March; it had never once made a sound like a telephone. It was making one now. An old one, two tones, the ring of a phone on a hall table in a house."),
     N("She picked it up. The little outside window was lit red."),
     N("It didn't say *Mom*. It didn't say anything in Korean. It said SOLAR."),
     C(O("(Answer it.)", [
         N("She opened it with her thumb and put it to her ear."),
         N("Breathing. Somebody settling a receiver against a shoulder. Then a voice, close, warm, a little amused, the voice of a girl who has just come in from somewhere nice."),
-        N("*Hi. It's me.*"),
+        N("{%*Hi. It's me.*%}"),
     T('solar', 'neutral', "Who gave you this number?"),
     N("*You did. You've had it all year. You just never rang.*"),
         N("It was. She had heard it on a tape of Sakura's and through a paper door in a house by the river, and out of three white mouths in three rooms last week. Never this near. It was the voice she used. Not the one she heard in her own skull; the one other people got. Each word set down exactly where the listener would want it."),
@@ -902,7 +902,7 @@
         { cg: 'eqx-s6-offer' }, // art wired Dec 18
         N("*I know what you've got on the chair. I know about the bag on the door. One bag. I thought that was sweet.*"),
         N("*You've been trying to work out which. Haven't you. All week, in the bath, on the stairs. Which house. Which two you say not yet to. Who has the room made up and nobody in it till autumn.*"),
-        N("*You don't have to choose.*"),
+        N("{_*You don't have to choose.*_}"),
         N("She had known it was coming. It was the only sentence the thing had. She had heard it out of a barman and a nurse and a monk's dead wife, always half a tone off, a record played a shade slow. It wasn't off now. It was right in the middle of the note. It was the first time anyone had said it to her in a voice that knew how."),
         N("*I've done it already. It's no trouble. I was you in all three for a month and nobody minded. Your dad laughed. Your mother slept. You can have the snow and the stairs and the dog. Every morning. All of them at once, the way it was on the sixth, only it stays.*"),
         N("*Nobody waits. Nobody leaves a light on for a girl who's somewhere else. You don't go up a rope tomorrow. Nobody goes back down into a field on Sunday. He can stop holding the dark up; he's tired, you know he is, you can hear it in his door.*"),
@@ -918,7 +918,7 @@
             N("*There,* said her own voice, pleased, and very near. *There. That's done.*"),
             N("The line didn't click. It went quiet, like a room after someone has got into bed. She shut the phone. In the window her reflection shut its own, and smiled at her, and for the first time since March the smile was hers to the last corner."),
     N("On the chair, tomorrow had been put away. The sweats, the shirt, the shoes. She hadn't seen it happen. The hair tie was round her own wrist. On the desk the three sheets each had a letter on them, a whole one, in her hand, signed. She didn't need to read them. They said what each of them wanted."),
-    N("Down the hall a door that had stood open a hand's width swung to, gently, by itself, and latched. Nobody needed it open."),
+    { n: "Down the hall a door that had stood open a hand's width swung to, gently, by itself, and latched. Nobody needed it open.", sfx: 'latch' },
             N("Outside, the dark lifted. All at once, as it always did. It was noon."),
             { cg: null },
             { flag: 'eqx-end-held' },
@@ -928,7 +928,7 @@
             N("Her voice cracked on it. One syllable, and it went in the middle, like a boy's. She hadn't said it nicely. She hadn't set it down where anyone would want it."),
             N("The breathing on the line went on. It wasn't offended. It couldn't be."),
             N("*You don't have to,* it said, gently. It meant: decide tonight. Go up. Mind."),
-            T('solar', 'serious', "I know I don't."),
+            T('solar', 'serious', "I know I {_don't_}."),
             N("She said it in the other voice. The one inside her skull. It sounded thin in the room, and a little hoarse, and nobody had ever needed it for anything."),
             T('solar', 'neutral', "I'd like to. Choose. I've never done it on purpose. I want to see what I pick."),
     N("*It'll hurt,* said her voice. It wasn't a threat. It was telling her, as you'd tell somebody it had come on to rain."),
@@ -936,21 +936,21 @@
             N("Nothing on the line. Then, very quietly, the sound of a receiver being set down in its cradle in the hall of a house. She couldn't have said which house. All three had a hall."),
             { cg: null },
             N("She shut the phone. In the window her reflection was a girl with her hair half tied, badly lit, with her mouth open a little. It looked tired. It looked like someone you would have to ask twice."),
-            N("The phone buzzed in her hand. Once, and again, and a third time, the plain buzz it had always had."),
+            { n: "The phone buzzed in her hand. Once, and again, and a third time, the plain buzz it had always had.", sfx: 'beep' },
             { phone: [{ from: 'Mom', t: "are you up? no reason. go back to sleep" }, { from: '엄마', t: "불 켜놨다." }, { from: 'Mom', t: "Rice in the cooker." }] },
             N("Three threads, red, down the little screen. None of them asked her anything. She read them in the order they'd come, top to bottom, and then put the phone under her pillow with all three open, and finished tying her hair."),
             { flag: 'eqx-s6-refused' }
           ]))
       ]),
       O("(Let it ring.)", [
-        N("She held it in her lap and watched the window flash. SOLAR. SOLAR. It rang eleven times. She counted; she'd spent a month beside a girl who counted, and it had rubbed off."),
+        { n: "She held it in her lap and watched the window flash. SOLAR. SOLAR. It rang eleven times. She counted; she'd spent a month beside a girl who counted, and it had rubbed off.", sfx: 'beep' },
     N("At the sixth she had her thumb on the hinge. She looked at the thumb. It was hers; she could move it or not. Down the hall somebody turned over in bed, and the springs spoke."),
         N("She knew what it would say. It only had the one sentence. She had heard it from a barman and a nurse and a monk's dead wife, and she found she didn't need to hear what it sounded like in her own mouth. She could guess. It would be very good."),
         N("On the twelfth ring it stopped. The little window stayed red a moment longer, as if somebody on the other end were standing with the receiver in her hand, in no hurry, looking at it. Then it went dark."),
     T('solar', 'neutral', "Not tonight."),
     N("She said it to a dark window, in the voice nobody had ever needed for anything, and felt stupid, and didn't take it back."),
         N("In the window across the room her reflection sat on the edge of a bed, badly lit, with its hair half tied. It looked tired. It looked like someone you would have to ask twice."),
-        N("The phone buzzed in her hand. Once, and again, and a third time, the plain buzz it had always had."),
+        { n: "The phone buzzed in her hand. Once, and again, and a third time, the plain buzz it had always had.", sfx: 'beep' },
         { phone: [{ from: 'Mom', t: "are you up? no reason. go back to sleep" }, { from: '엄마', t: "불 켜놨다." }, { from: 'Mom', t: "Rice in the cooker." }] },
         N("Three threads, red, down the little screen. None of them asked her anything. She read them in the order they'd come, top to bottom, and then put the phone under her pillow with all three open, and finished tying her hair."),
         { flag: 'eqx-s6-refused' }
@@ -1015,7 +1015,7 @@
     T('haechan', 'neutral', "Not on that. I've got somewhere else to be."),
     T('yunjin', 'serious', "You're not coming."),
     T('haechan', 'neutral', "I didn't say that. I said not on that."),
-    T('yunjin', 'neutral', "...Fine. No, fine. He's never once been where I put him."),
+    T('yunjin', 'neutral', "...Fine.{|} No, fine. He's never once been where I put him."),
     C(O("Where?", [
         T('haechan', 'neutral', "You'll see it. Or you won't; that's sort of the idea."),
         T('haechan', 'neutral', "There's no moon tonight where I need one. I looked it up. It's six days old and it's over the wrong half of town. So I'm going to have to walk.")
@@ -1035,8 +1035,8 @@
     ]),
     N("She put her hands on the rope. Tape, cord, cable, ribbon, strap, and under her right palm the red thread, biting a little. Behind her forty people took hold of the foot of it. She felt that. It came up through the braid like a floor."),
     N("The first body-length was the worst. The braid turned under her weight and brought her round to face the school, and then the gate, and then forty people with their heads tipped back. Hanni had her eyes shut and her forehead down on her own two fists on the rope."),
-    T('junpei', 'neutral', "Don't look down! Or, like, do. We're all here. It's a good view of us."),
-    N("On the well's lip the bow came down on the string. One line, low, steady."),
+    T('junpei', 'neutral', "{^Don't look down!^} Or, like, do. We're all here. It's a good view of us."),
+    { n: "On the well's lip the bow came down on the string. One line, low, steady.", sfx: 'pluck' },
     N("She climbed. When she looked down, from the height of the second-floor windows, the courtyard was a ring of upturned faces and a knot of hands, and four boys at four corners with their lines taut, and under the persimmon there was nobody at all.")
   ] });
 
@@ -1065,7 +1065,7 @@
     N("They ate Shinjiro's rice balls sitting on the Clerk's desk, in a row, with their feet hanging. Six and one. Nobody could taste them. Everybody finished."),
     T('kazuha', 'neutral', "It's salmon."),
     T('sakura', 'neutral', "He said salmon. I can't taste it. I'm only reporting what he said."),
-    N("Eunchae photographed the robe on the floor. Then the split stamps. Then she set the camera on a shelf at the far end of the aisle, on the timer, and ran back for the desk; she didn't make it, and in that picture five girls on a desk are looking at one in the air."),
+    { n: "Eunchae photographed the robe on the floor. Then the split stamps. Then she set the camera on a shelf at the far end of the aisle, on the timer, and ran back for the desk; she didn't make it, and in that picture five girls on a desk are looking at one in the air.", sfx: 'run-concrete' },
     T('hyein', 'neutral', "I'm staying on this floor. I'm not proud. I'll sit on the scary desk and hold the scissors, and when it's dead, somebody shout."),
     T('yunjin', 'neutral', "When it's dead I'll shout."),
     T('hyein', 'neutral', "And if it's not dead?"),
@@ -1090,7 +1090,7 @@
     T('chenle', 'neutral', "Rope's humming. I've got it on the meter. It's flat as a table. Whatever you're doing, forty people down here have got the other end, and nobody's let go to scratch."),
     N("Solar looked down once. It was a mistake and she made it thoroughly. The town was the size of a plate. The bay, a bridge like a hair. In the middle a gray square that was a school, and in the square a dot that was forty people, and she could no more have picked one out than a grain from a spoon of rice."),
     N("There wasn't any wind. There hadn't been wind in Iwatodai for thirty-four days, and there was none up here; the rope hung as still as a plumb line. That was worse. She'd have liked something to lean into."),
-    N("She looked for a boy in shirt sleeves walking away from it. Then she looked up, and climbed."),
+    { n: "She looked for a boy in shirt sleeves walking away from it. Then she looked up, and climbed.", sfx: 'steps-concrete' },
     // BG: eqx-sky-summit — The Sky ↑81: no floor; open bone-white sky in every direction; a rope braided of six colors rising from below and ending in mid-air, six crosses of blue tape set on nothing around its top; far overhead a vast pale spindle, upright, with the sky wound on it in a few loose turns, stopped; hanging at the spindle's foot a brightness too white to have an outline. Equinox style.
     { place: 'The Sky · ↑81', time: 'The Still Hour', bg: 'eqx-s6-summit', music: 'eerie', soft: true }, // art: eqx-s6-summit (Act VI art, wired Dec 18)
     N("The rope ended."),
@@ -1103,7 +1103,7 @@
     N("She'd had a roll of blue tape round her wrist since the fourteenth of March, like a bangle. She hooked one knee through the rope and leaned out, into nothing, at arm's length, and tore a strip with her teeth."),
     N("She put it down. There was nothing to put it on. She pressed it flat with her thumb, the way she pressed every strip, and took her hand away, and it stayed: a blue line on the air, level, about where a floor would be. She laid another across it."),
     T('chaewon', 'neutral', "I only ever needed the marks. I never once checked what was under them."),
-    N("She did six. It took her four minutes, hanging off a rope over a town, and she didn't measure. Then she stepped off the rope onto the first cross, in her sneakers, and stood there, with her arms a little out."),
+    { n: "She did six. It took her four minutes, hanging off a rope over a town, and she didn't measure. Then she stepped off the rope onto the first cross, in her sneakers, and stood there, with her arms a little out.", sfx: 'steps-concrete' },
     N("It held her. It would hold any of them, Solar understood, exactly there and nowhere else. One at a time they came off the rope."),
     T('sakura', 'serious', "I'm not opening them. Tell me when I'm on."),
     T('chaewon', 'neutral', "Left foot. More. There. You're on."),
@@ -1111,17 +1111,17 @@
     T('sakura', 'neutral', "What's under it?"),
     T('chaewon', 'neutral', "Tape."),
     N("Kazuha stepped across as if onto a stone in a stream, and stood, and bent her knees once to try it. Eunchae went fast, late, with a small shriek."),
-    T('eunchae', 'surprised', "It gives! It gives a bit, it's like a trampoline, I hate it—"),
+    T('eunchae', 'surprised', "{~It gives!~} It gives a bit, it's like a trampoline, I hate it—"),
     T('kazuha', 'neutral', "Bend your knees. It's only a sprung floor."),
     N("Yunjin was last but one, onto the end mark, and she looked to her left before she looked at her feet."),
     N("Solar stepped onto the middle one."),
-    N("The brightness turned to look at her. She felt it. Every face it had been wearing fell away and it gave her the whole of its attention, as a room does when the person it's been waiting for walks in."),
+    { n: "The brightness turned to look at her. She felt it. Every face it had been wearing fell away and it gave her the whole of its attention, as a room does when the person it's been waiting for walks in.", sfx: 'glitch' },
     // ── how it answers: before anything is done ──
     N("Sakura opened her mouth to call it. She had the pink microphone up, with its tail of string where the cable had been."),
     N("And the call was already made. It came out of the air in front of them in Sakura's own voice, bright, perfectly paced, every joke landing: who was on which mark, what the thing above them was, how the next four minutes would go. It was the best she'd ever sounded. She stood with her mouth open and listened to herself finish."),
     T('sakura', 'sad', "...I hadn't decided the last bit yet."),
     N("Chaewon's lips moved. *Six,* said her voice, from above, a half second before she got there."),
-    N("Eunchae's camera fired by itself. She hadn't lifted it. Kazuha, on the end mark, bent her knees to hold, and was already holding; her weight had been set for her, to the gram, and there was nothing left to do with her legs. Solar went to raise her hand, the one she called with, and found it raised."),
+    { n: "Eunchae's camera fired by itself. She hadn't lifted it. Kazuha, on the end mark, bent her knees to hold, and was already holding; her weight had been set for her, to the gram, and there was nothing left to do with her legs. Solar went to raise her hand, the one she called with, and found it raised.", sfx: 'click' },
     T('eunchae', 'surprised', "It took one. I didn't press it. It's taken one of all of us and it's, it's really good, the light's perfect—"),
     T('kazuha', 'serious', "I didn't do that. My legs. Somebody's taken the end for me."),
     T('chenle', 'surprised', "Uh. Noona. I just heard me. On the channel. I said *rope's holding*, and I hadn't said it yet."),
@@ -1135,8 +1135,8 @@
     N("And Sakura was white to the wrist. Both hands. She was looking at them with interest."),
     T('sakura', 'neutral', "Oh. I don't have to finish. That's— somebody else has it. That's such a relief."),
     N("Three of them, in one breath, before a single thing had been thrown. It hadn't hit anyone. It had only said yes to each of them a little sooner than she could say it to herself."),
-    T('yunjin', 'serious', "Hey. HEY."),
-    N("She had her right hand up, the gray one, open. There were bells in it. A shaman's cluster, brass, on a short handle; they had come down a rope for her on the fourteenth of March with everything else, and she carried them in her jacket like keys. She shook them once, hard, across the line of marks."),
+    T('yunjin', 'serious', "Hey. {^HEY^}."),
+    { n: "She had her right hand up, the gray one, open. There were bells in it. A shaman's cluster, brass, on a short handle; they had come down a rope for her on the fourteenth of March with everything else, and she carried them in her jacket like keys. She shook them once, hard, across the line of marks.", sfx: 'chime' },
     N("It wasn't a pretty sound. It was the sound of something being dropped in a kitchen. Eunchae's eyes came open. Kazuha's heel came down. Sakura swore, at length, and the white ran back out of her hands like milk off a plate."),
     T('eunchae', 'sad', "I was asleep. I was so happy. Don't let me do that."),
     T('kazuha', 'serious', "There was a house. Over there. It had my shoes by the door."),
@@ -1169,14 +1169,14 @@
     T('sakura', 'serious', "It felt that. I'm calling it. First hit of the night goes to the visitors, and I called it, me, nobody else, after it happened."),
     N("The bright place drew in. And then, for the first time since the fifth of March, it put something between itself and the people looking."),
     N("Three of them. Let down out of the glare on three strands of gold, slowly, turning a little, the way lamps are lowered in a temple hall. Bone-white. Hair, skin, the folds of a school skirt, the laces of the shoes. They had broken, each in her own room, ten days ago, and Solar had stood there each time and watched the salt run. Somebody had put them back together. You could see the joins. A line across a cheek. A line at each wrist. A shoulder set a finger's width too high. The cracks had been filled with something whiter than the rest, and shone."),
-    N("Each one had her face. The one that fit."),
+    N("Each one had {%her face%}. The one that fit."),
     N("They didn't speak to her. They hadn't anything to say to her. They turned, on their strands, toward the five on the marks, and each of them smiled at whoever she was facing, particularly, as if she'd found her in a crowd."),
     N("The one on the left had found Eunchae. It looked at her as an older sister looks at a girl who has done well. Eunchae's chin had come up. She couldn't help it."),
     N("The middle one was turned to Chaewon, with its head a little on one side, counting her, and getting it right."),
     N("The third looked at Yunjin; and then, with the most exquisite tact, a little to Yunjin's left, at a mark that had stood empty all her life, as if it knew whose that was and was sorry to be late."),
     T('yunjin', 'serious', "Oh, you can piss off."),
     N("Solar looked at the three of her. It was like being shown photographs by somebody who loved you. She was better in all of them."),
-    T('eunchae', 'sad', "Unnie. Don't look at them. They're doing your eyes."),
+    T('eunchae', 'sad', "Unnie. Don't look at them. They're doing {%your eyes%}."),
     T('kazuha', 'neutral', "They're tied on. Look. It's holding them like we were holding you."),
     T('yunjin', 'serious', "Then it learned that off us about ten seconds ago. We've been doing it a lot longer. Six. Marks. Again."),
     T('chaewon', 'serious', "Again."),
@@ -1211,7 +1211,7 @@
     { dark: true },
     // CG: eqx-s6-eclipse — total eclipse at the top of the sky: a young man in shirt sleeves seen from behind as a pure black shape, hands in his pockets, standing on nothing; all round his outline a thin fierce ring of white-gold light, flaring at one shoulder like the diamond of a ring; the ring's light is the only light there is, and it falls on five girls on crosses of blue tape with their faces lifted and their eyes open, and on the one girl he faces, whom we see only as the source of it. Stars behind. A vast stopped spindle overhead, dark. Equinox style.
     { cg: 'eqx-s6-eclipse' }, // art wired Dec 18
-    N("It went dark."),
+    N("It went {!dark!}."),
     N("Not his dark, the one that came at eighteen minutes to eight like a shutter. This went from the middle outward. One moment there was a white she couldn't open her eyes in, and the next there was a boy's head and shoulders, black, cut out of it; and then the black had spread to the edges of everything, and there were stars."),
     N("She had forgotten stars. There were a great many. They were behind him, and behind the shaft, and under her feet."),
     N("It was cold. She hadn't been cold since March. Her breath showed, and his did, and the two of them crossed in the space between."),
@@ -1219,7 +1219,7 @@
     N("She opened her eyes, and there was light after all. A ring of it. Thin, fierce, white going to gold, drawn round the outline of him: round his hair, his ear, the line of his shoulder, the bend of his elbow where his hand went into his pocket. It poured past his edges and went out across the air, and it was the only light in the sky."),
     N("It took her some time to understand that it was coming from her."),
     N("It was hers. All of it, the whole noon, the thing she'd called down a rope on a Monday in March. It had been in her for twenty-six days with its face bare and she'd never once seen it, because you don't see the lamp you're carrying. She saw it now because he was in the way. He was exactly the size of it. He always had been. And what got round him was the ring."),
-    T('haechan', 'neutral', "Hi."),
+    T('haechan', 'neutral', "{.Hi.}."),
     T('solar', 'neutral', "How did you get up here?"),
     T('haechan', 'neutral', "Walked. It's further than it looks. Don't move, I've just got it lined up."),
     N("He was squinting. Not at what was behind him. At her. He had his chin down and his eyes narrowed like a man looking into a low sun, and there was sweat at his hairline, and his mouth had the corner in it."),
@@ -1233,7 +1233,7 @@
     T('sakura', 'sad', "I've described her for a year. I got her wrong. She's got a line, there, by her mouth. I never put that in."),
     T('yunjin', 'neutral', "Hi, wifey."),
     N("That was all she said. She had the gray hand over her mouth."),
-    T('fuuka', 'surprised', "It's dark! It's gone dark down here, it's only ten to seven, there's a, everyone's in the street, there's a black sun with a ring round it over the school and they're all just looking at it. They can look at it."),
+    T('fuuka', 'surprised', "{^It's dark!^} It's gone dark down here, it's only ten to seven, there's a, everyone's in the street, there's a black sun with a ring round it over the school and they're all just looking at it. They can look at it."),
     T('chenle', 'neutral', "They've stopped. The white ones. Mid-word. The whole town went *you don't* and quit."),
     T('chenle', 'surprised', "And everybody's got their hands back on the rope. Nobody told them. Akihiko-hyung's crying and pulling at the same time."),
     N("Past his shoulder, in the dark, something hung."),
@@ -1244,10 +1244,10 @@
     N("There wasn't anything on it. She didn't know what she'd expected. Some print of her, a hollow where a nose went. A year of her breath. It was smooth. It was perfectly, carefully blank, like the back of a mirror. It had been whoever they needed in three lives and a fourth, and in all that time it had kept nothing of the one who wore it."),
     N("It would go on easily. She knew exactly how. You lifted it and bent your head."),
     C(O("(Fold it.)", [
-        N("She folded it. In half, and in half again. The bells made a small sound against each other, the first they'd made all year.")
+        { n: "She folded it. In half, and in half again. The bells made a small sound against each other, the first they'd made all year.", sfx: 'chime' }
       ]),
       O("(Hold it out at arm's length. Look at the outside.)", [
-        N("She turned it round and held it away from her, and for one breath had what everyone else had always had: the front. It was lovely. It was so glad to see her. She looked at it until she was sure she'd know it again, and then she folded it. In half, and in half again. The bells made a small sound against each other.")
+        { n: "She turned it round and held it away from her, and for one breath had what everyone else had always had: the front. It was lovely. It was so glad to see her. She looked at it until she was sure she'd know it again, and then she folded it. In half, and in half again. The bells made a small sound against each other.", sfx: 'chime' }
       ])),
     N("She didn't put it on."),
     T('eunchae', 'neutral', "Can I—"),
@@ -1283,7 +1283,7 @@
     T('chaewon', 'neutral', "And him. He stayed where I counted him. Once. For four minutes. I'm writing that down."),
     T('haechan', 'neutral', "Don't get used to it."),
     N("Yunjin had leaned back over the edge of her mark with one hand on the rope. She put two fingers in her mouth and whistled, down, past the gold, to a girl on a desk."),
-    T('yunjin', 'happy', "HYEIN-AH. IT'S DEAD. BRING THE SCISSORS."),
+    T('yunjin', 'happy', "{^HYEIN-AH. IT'S DEAD. BRING THE SCISSORS.^}"),
     N("A long way below, faint, hoarse, and extremely put out, a voice said that it had been dark, actually, that nobody had warned anybody about dark, and that it was coming."),
     { flag: ['eqx-s6-turned', 'eqx-end-turning'] }
   ] });
@@ -1307,7 +1307,7 @@
     T('hyein', 'neutral', "Oh, that's a spindle. Well, that's fine. I thought it'd be something I'd never seen."),
     T('sakura', 'neutral', "You've seen one of those."),
     T('hyein', 'neutral', "I've seen a little one. In a museum, on a school trip. You wind it and the yarn comes off the top. That one's had the yarn pulled off and nobody's put any back. It's just standing."),
-    N("She unslung the canvas bag."),
+    { n: "She unslung the canvas bag.", sfx: 'bag' },
     T('hyein', 'neutral', "So it wants a cord round it and somebody to pull. That's all a top wants. Three turns round the groove, end through the eye so it bites, and then you haul like you're starting a lawnmower. Who's got the end?"),
     N("They had tried, while she was climbing. They hadn't liked to tell her. Yunjin had untied the knot at the top of the rope, the six ends, and carried them up to the eye on the highest cross; and the eye was full. Not of anything. Of light, the old kind, the white, packed into that tall slot like wax in a keyhole. She'd put the ends to it, and then her hand."),
     N("Her hand had come back white to the wrist. It had taken the bells and the best part of a minute to get it pink."),
@@ -1326,7 +1326,7 @@
     // CG: eqx-s6-spindle — the top of the sky in soft evening light: a girl in a sweatshirt lifted on two others' linked hands, reaching a wet-pointed rope of six colors into a tall needle's-eye slot in the foot of a vast pale wooden spindle wound with a few loose turns of faint blue; behind her shoulder, faint as breath, a second girl in a robe woven with stars throwing a shining shuttle through the same eye; five girls and a young man on crosses of blue tape below, looking up; Solar the light source. Equinox style.
     { cg: 'eqx-s6-spindle' }, // art wired Dec 18
     N("She didn't push. She held the point of the rope out, quite still, at the mouth of the slot, a hand's width off the white. Her tongue was between her teeth."),
-    N("Something stood behind her. Solar saw it for as long as a blink lasts. A girl's shape, in a robe the color of a night sky with the stars woven in, with her arm drawn back; and from her hand, across Hyein's shoulder, a shuttle went. It was the size of a sparrow. It went through the eye of the spindle with a sound like a page turning, and it had the rope's end in its beak."),
+    { n: "Something stood behind her. Solar saw it for as long as a blink lasts. A girl's shape, in a robe the color of a night sky with the stars woven in, with her arm drawn back; and from her hand, across Hyein's shoulder, a shuttle went. It was the size of a sparrow. It went through the eye of the spindle with a sound like a page turning, and it had the rope's end in its beak.", sfx: 'page' },
     N("The white in the slot didn't break. It parted, like a bead curtain, and hung to either side."),
     T('hyein', 'happy', "There. See? It's only stiff. It's never had anybody normal."),
     N("She had no idea. She was picking a bit of blue tape off her lip. Whatever had thrown for her had gone back to wherever it stood when she wasn't in trouble, and Hyein was a hoarse girl from a cold town who'd threaded something fiddly on the third try and was pleased about it."),
@@ -1358,7 +1358,7 @@
       T('akihiko', 'serious', "It's a pull cord. One end tied on up there, three turns, and this end's ours. Everybody on it. All of us. I don't care who's tired.")
     ]),
     N("They took hold. It went back from the well in a long line across the courtyard and out through the gate, hand over hand over hand: the six at the front, where it came down out of the sky, and behind them the household, in no order. Akihiko with his sleeves rolled. Aigis. Ken with both fists and his whole back. Shinjiro behind Ken with his coat off for the first time anyone could remember. Yukari, Junpei, Fuuka with her headphones round her neck. The guesthouse. A film student with a camera swinging on her chest, forgotten. A boy with a toothbrush in his top pocket who'd left a car running at the foot of the hill. A club. A girl with a tennis racket through her belt. Hanne, at the back, by the gate, with the viola in its case on the ground between her feet and all ten fingers on the rope."),
-    N("Elizabeth put down both books to do it. She set them on her folding chair, one on the other, squared the corners, and took hold behind Danielle, and looked at her own hands on the braid with great interest."),
+    { n: "Elizabeth put down both books to do it. She set them on her folding chair, one on the other, squared the corners, and took hold behind Danielle, and looked at her own hands on the braid with great interest.", sfx: 'set-down' },
     N("Haechan was somewhere in the middle. Solar could hear him telling Junpei to move up."),
     N("At the gate end Hanne had set her feet as she set them to play. *I've never done anything with all of them at once that wasn't music,* she said, to Jaehyun, who was in front of her. He said that he had, once, and that it had been a piano on a staircase."),
     T('junpei', 'neutral', "On six? Like, six and then pull, or pull *on* six?"),
@@ -1366,20 +1366,20 @@
     T('yunjin', 'serious', "On Chaewon. Not on me. She's got the number."),
     T('chaewon', 'serious', "On six. Not before. One. Two. Three. Four. Five."),
     N("Solar set her feet on the middle cross. The thread was under her right palm."),
-    T('chaewon', 'serious', "Six."),
+    T('chaewon', 'serious', "{^Six^}."),
     N("They pulled."),
     N("Nothing. It was like pulling on a building. The rope came taut from her hands up into the white and was a rod. Behind her forty people grunted as one, and somebody's shoe went on the stone."),
     T('danielle', 'neutral', "Gloves. Anybody. I've nine pairs."),
     N("Nobody took them. Then Fuuka did, and after her most of the back of the line."),
     T('chaewon', 'serious', "Again. Six."),
-    N("Nothing. A long way up, so far that it was less a sound than a feeling in the fillings of her teeth, something creaked."),
+    { n: "Nothing. A long way up, so far that it was less a sound than a feeling in the fillings of her teeth, something creaked.", sfx: 'creak' },
     T('chaewon', 'serious', "Six."),
     N("It gave."),
     N("A hand's width. She felt it come through the rope, the way you feel a rusted tap give: a jerk, and then the rope ran through her fists the breadth of her palm and stopped dead. Everybody staggered. The dog was on his feet."),
     T('ken', 'happy', "It moved! He felt it, look at his ears—"),
     N("And on the flagstones in front of her the shadow of the persimmon moved."),
     N("It had lain in one place for thirty-four days. A round dark stain under the tree, straight down, that the whole school had got used to stepping round like a rug. She watched its edge slide off the root, and across a crack between two stones, and stop."),
-    T('junpei', 'surprised', "Did that— hey. Hey! The shadow moved! Did everybody see the—"),
+    T('junpei', 'surprised', "Did that— hey. {^Hey! The shadow moved!^} Did everybody see the—"),
     T('yukari', 'serious', "Pull, Junpei!"),
     T('chaewon', 'serious', "Six."),
     N("It moved. It stopped. They hauled, and it moved, a palm at a time, stiff, grudging, like a wheel that's been left out all winter. Each time, something enormous eased overhead and the light in the courtyard leaned. The shadows of the chairs stacked by the gym came out from under them like tongues. The well's shadow crept down its own side. Solar's lay behind her on the stones, across the feet of the five, and it was getting longer."),
@@ -1394,7 +1394,7 @@
     ]),
     N("Solar let go of the rope. She was the first to. She stood on the middle cross with her hands open, and they were full."),
     N("It was all still in her. The noon. It had come home to her in March and she had carried it since, and before that it had hung up there with nobody inside it, being everything to everyone. It had never in its life been allowed to go down."),
-    T('solar', 'neutral', "Go on."),
+    T('solar', 'neutral', "{.Go on.}."),
     N("She said it quietly. To her own hands."),
     T('solar', 'neutral', "Go up. And then come down. Every day. That's the job. I'm telling you to."),
     N("It went. Out of her, gently, the way a held breath goes; up the six-colored rope, past the roofs, unveiled, into the place in the sky where a sun had stood for a month. And the sun, which had been a white hole in a white sheet, had an edge. It had a west side. It was a little lower than it had been."),
@@ -1435,7 +1435,7 @@
     N("The town was in the street. All of it. They had been coming out since the morning, as the shadows got long, and they were standing on corners and steps and the roofs of parked cars with their faces to the west. Nobody was talking much. A small boy on his father's shoulders was pointing down at the road, at his own shadow, which went across the whole width of it and up the shutter of the rice shop."),
     N("The light had a color. She kept stopping to look at it on things. It was yellow on the sides of buildings. It was in people's hair."),
     N("An old woman outside the pharmacy asked Akihiko whether it was safe to look at. He said he thought so. She said she had waited her whole life for somebody to tell her that about anything, and went on looking."),
-    N("Some of the white ones were coming back. You could see it happen, if you stood. A woman at a bus stop who had been bone to the elbows since the equinox, with the shadow of the shelter reaching her feet now, and climbing; where it touched, her shoes had the brown in them again. She coughed. She looked at her watch, and then at the sky, and sat down hard on the bench."),
+    { n: "Some of the white ones were coming back. You could see it happen, if you stood. A woman at a bus stop who had been bone to the elbows since the equinox, with the shadow of the shelter reaching her feet now, and climbing; where it touched, her shoes had the brown in them again. She coughed. She looked at her watch, and then at the sky, and sat down hard on the bench.", sfx: 'thud' },
     N("Some weren't. There was a man in a delivery jacket in the arcade doorway with his hand on a glass he'd been reaching through for a month. The shadow had been over him since three. It made no difference. Somebody had put a traffic cone beside him."),
     { place: 'Tatsumi · Kirijo Ward', time: 'Evening', bg: 'eqx-hospital-outside', music: 'eerie', soft: true },
     N("Twenty to six. Akihiko stopped where the bus let you off and looked up. Fourth floor, third window from the end."),
@@ -1451,7 +1451,7 @@
       T('hata', 'happy', "The tall boy! And his friend! Look at this! Look at the color of it! I haven't seen an evening since—"),
       N("He didn't finish. He looked puzzled. Something drew back up his raised arm, from the fingers, the way a hand comes out of a glove; and the arm stayed in the air, flat, with the fingers still spread, and the sleeve hung off it like washing. Then the rest of him went. From the scalp down, quite quietly, all the roundness out of him, until what leaned on the sill was a pair of pajamas with a face lying on the collar, and the window frame held it up by the chin."),
       N("It was how he'd gone in April. In a bed, behind a curtain, with nobody to see."),
-      N("Akihiko went up. Four floors, at a walk. She watched the window. After a while two hands came into it, big ones, and lifted what was on the sill, and folded it, with the care of someone who has folded a great many towels, and the window was pulled down."),
+      { n: "Akihiko went up. Four floors, at a walk. She watched the window. After a while two hands came into it, big ones, and lifted what was on the sill, and folded it, with the care of someone who has folded a great many towels, and the window was pulled down.", sfx: 'steps-wood' },
       N("He was gone eleven minutes. When he came out he had washed to the elbows and he didn't have the oranges."),
       T('akihiko', 'sad', "I told him the Swallows took both. I don't know if they did. I don't follow it. I just said it.")
     ]),
@@ -1466,7 +1466,7 @@
       N("At ten past six the window went red. He looked down at himself."),
       N("His blazer buttons went. One, two. What came out between them wasn't blood, not at first. It was white, and wet, and risen: dough, pounds of it, pushing out of the split in him over his belt and onto the tray, over the burgers, in a slow fat fold; and then the red came through it, and the smell. He was still smiling. He put one hand flat on top of it, as if to keep it in, like a boy with too much on his plate."),
       N("It was how they'd found him in December, at a long table, in a house on the river street."),
-      N("The girl at the till dropped the fryer basket. Yukari didn't get up. She reached across the table, through it, and took his other hand, the one still folded on the edge of the tray, and held it until it was only a hand."),
+      { n: "The girl at the till dropped the fryer basket. Yukari didn't get up. She reached across the table, through it, and took his other hand, the one still folded on the edge of the tray, and held it until it was only a hand.", sfx: 'clang' },
       T('yukari', 'sad', "I'm here. Nozomi-kun. I was two rows behind your mom. I'm here."),
       N("Then she took off her cardigan and put it over the tray, and over him, and sat down again on her own side with her bare arms on the table, and waited for somebody to come who knew what you did next.")
     ]),
@@ -1489,7 +1489,7 @@
         N("Ishida was on post at the first pylon, facing the island, fifty-four, gray jacket, hands folded. He nodded to them. When the sun touched the water he went at the shoulder. The right arm, jacket and all, was taken off him by nothing; then the other; and he stood a second with his chin up before the rest of him was opened from the collar and put down on the roadway in four places.")
       ]),
       N("Sakai was farther along, facing the town. The tall one, the best of the three, with a thermos under his arm. He would have gone down last or not at all. He saw it coming along the rail toward him. He didn't speak. He set the thermos down on the walkway, square to the curb, and faced front, and was pulled apart upward, lengthways, like a wishbone."),
-      N("It was how it had been on the twenty-third of September, at night, with no one on the bridge but them. This time there were four hundred people. They'd all been looking at the sun. The screaming started at the first pylon and went along the rail in both directions like a struck match."),
+      { n: "It was how it had been on the twenty-third of September, at night, with no one on the bridge but them. This time there were four hundred people. They'd all been looking at the sun. The screaming started at the first pylon and went along the rail in both directions like a struck match.", sfx: 'glitch' },
       alive([
         N("Mitsuru had been standing between the two posts. There was blood on her to the knee. She didn't step back. She took off her coat, and knelt on the roadway in her good skirt, and began to put the coat over what was nearest, and when it wasn't big enough she looked up for the first person who wasn't running and held out her hand for theirs."),
         T('mitsuru', 'serious', "They were mine. They have been mine since September. Somebody give me a coat.")
@@ -1501,7 +1501,7 @@
     ] },
     // CG: eqx-s6-first-sunset — Moonlight Bridge from the rail: the sun a deep orange disc touching the bay, its road of light coming straight across the water to the viewer; both rails lined with townspeople in silhouette, phones raised, long shadows thrown back across the roadway; in the foreground Solar from behind, looking straight into it, her own shadow the longest. A thin pale half moon high on the left. Equinox style.
     { cg: 'eqx-s6-first-sunset' }, // art wired Dec 18
-    N("Ten past six."),
+    N("{_Ten past six_}."),
     N("It touched the water. It flattened a little where it met it, the way a drop does on a table. A road came off it straight across the bay to the rail under her hands, red, broken up by the chop, and everything on the bridge had a shadow that went back the whole width of the roadway and up the far side."),
     N("She had made that. Not the going down. She'd only said *go on*. But it was hers, the thing going under, and it went as she'd told it, without hurry, an arc and then a rim and then a place on the water that was brighter than the rest."),
     N("Somebody on the bridge was clapping. One person, slowly, who didn't seem able to stop."),
@@ -1513,7 +1513,7 @@
       N("Under the torii at Naganaki nobody stood. An earpiece hung by its wire over the edge of the offering box, where a young man had left it one night like an umbrella. Kazuha had been sent up the steps to stand there at ten past six, and she stood. At eleven minutes past she took the earpiece down, and wound the wire twice round two fingers, and put it in the box with a coin.")
     ], [
       N("Under the torii at Naganaki, Kubo was on a post nobody had given him, twenty-six, round-faced, pushing his earpiece back in. It was where a woman with a fistful of keys came on Wednesdays and Saturdays. Kazuha had been sent up the steps to stand with him. She'd brought him a can of tea from the machine. He had thanked her, and not known where to put it."),
-      N("It took him from the middle. He bent backward over nothing, the wrong way, and what held his top half to his bottom half let go with the sound of a wet sheet tearing; and then the arms, one and the other, like the legs off a roast bird. It was done before the can hit the stone. It rolled down all the steps to the street."),
+      { n: "It took him from the middle. He bent backward over nothing, the wrong way, and what held his top half to his bottom half let go with the sound of a wet sheet tearing; and then the arms, one and the other, like the legs off a roast bird. It was done before the can hit the stone. It rolled down all the steps to the street.", sfx: 'can' },
       N("Kazuha stood where she was. There was blood on her shins. She didn't move her feet. She waited until what was on the stones had stopped, and then she went down on her knees in it, in her practice skirt, and found the earpiece, and put it back in his ear."),
       T('kazuha', 'sad', "It kept falling out. He told me his mother did his tie.")
     ]),
@@ -1523,7 +1523,7 @@
     ], [
       N("At the guesthouse Mr. Tanabe was at the desk, under the brass lamp, with the crossword, and his overcoat on the hook behind him. Mark had been standing by the door for an hour, not knowing what to do with his hands. The lobby window went red."),
       N("The gray man straightened, as if somebody had called him. A line ran down the back of his neck, from the hairline into his collar. It opened. It went on opening, through the shirt, to the belt, neatly, like a coat being unbuttoned from behind by someone helping him off with it; and the two halves of his back came apart to either side, and there was nothing in him. The front of him sat on at the desk a moment, hollow, with the pencil in its hand. Then it tipped."),
-      T('mark', 'sad', "Oh. Oh, no. Sir. Sir—"),
+      T('mark', 'sad', "{~Oh. Oh, no. Sir. Sir~}—"),
       N("He caught it. That was the thing they told her afterward. He went across the lobby and caught what was falling before it hit the floor, and laid it down flat, and didn't know what he was holding, and held it. When Jaehyun came down with a sheet he was still there on his knees. He had taken the overcoat off its hook and folded it, lining out, and put it where a head would go.")
     ]),
     { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-courtyard-well-evening', music: 'eerie', soft: true },
@@ -1540,7 +1540,7 @@
     ], [
       N("At the school gate Mr. Ueda was in his hut with the paper folded to the crossword, and his lunch box on the sill in its cloth with the white cranes. Jungwon had brought him tea at half past four, as he had every school day since October, and stood in the door of the hut with the cup, saying something about nine down."),
       N("They came up through the floorboards. Four of them, dry, jointed, the thickness of a thumb. Sorghum. They went through the seat of the chair and through him, and out of the gray jacket in four places, at the shoulder and under the ribs, quick as nails; and he sat pinned, quite upright, with the pencil still in his hand and his long neck a little turned, as he'd sat in January for anyone to find."),
-      N("Jungwon didn't drop the cup. He set it down on the sill. He leaned in past the stalks and took the pencil out of the fingers and looked at the grid, and filled in nine down, in block capitals, and put the pencil back."),
+      { n: "Jungwon didn't drop the cup. He set it down on the sill. He leaned in past the stalks and took the pencil out of the fingers and looked at the grid, and filled in nine down, in block capitals, and put the pencil back.", sfx: 'clink' },
       T('jungwon', 'sad', "It was *lantern*. He had the L.")
     ]),
     { place: 'Iwatodai Dorm · Third Floor', time: 'Evening', bg: 'eqx-akihiko-bedroom', music: 'tender', soft: true },
@@ -1548,11 +1548,11 @@
       N("The shelf in Akihiko's room had a pair of gloves on it and a clean rectangle in the dust beside them. He'd carried the canvas kit bag down himself, one night, by the strap, on his shoulder, like a man going to training, and stood it between two footmarks at the end of the first row with the name facing the rope.")
     ], [
       N("On the shelf in Akihiko's room, beside his gloves, stood a canvas kit bag with KANDA on it in marker gone brown. At ten past six, with nobody in the room, what was in it settled. An inch, like sand in a sock. That was all. Kanda-san had died standing in a field in January and again against his own gym door in March, and he hadn't a third time in him."),
-      N("Akihiko carried the bag up the hill himself that night, by the strap, and down the rope with it against his back. Nobody had shown him the way. At the end of the first row there were two footmarks in the earth, a shoulder's width apart, one a little ahead of the other. He stood it between them.")
+      { n: "Akihiko carried the bag up the hill himself that night, by the strap, and down the rope with it against his back. Nobody had shown him the way. At the end of the first row there were two footmarks in the earth, a shoulder's width apart, one a little ahead of the other. He stood it between them.", sfx: 'bag' }
     ]),
     { place: 'Iwatodai Strip Mall · Bookworms', time: 'Evening', bg: 'eqx-bookworms-backroom', music: 'tender', soft: true },
     N("And Bookworms, where she had gone herself, at five, before the bridge. She had asked for it."),
-    N("The bell over the door still worked. He was in the big chair with the cushion tied to it, in his temple coat, with his glasses pushed up into what was left of his hair. On the counter the melon bread sat on its saucer with one bite out of it. Mitsuko was on the low stool beside him in the cardigan with the pearl buttons, very straight, with his cuff in her fist."),
+    { n: "The bell over the door still worked. He was in the big chair with the cushion tied to it, in his temple coat, with his glasses pushed up into what was left of his hair. On the counter the melon bread sat on its saucer with one bite out of it. Mitsuko was on the low stool beside him in the cardigan with the pearl buttons, very straight, with his cuff in her fist.", sfx: 'chime' },
     walked('bunkichi', [
       N("Beside the saucer there was a water glass with a white flower in it. It pointed straight down at the floorboards. It had pointed there since the night Solar put it in.")
     ]),
@@ -1581,10 +1581,10 @@
     N("Yunjin was waiting at the well. She went down the rope first and held it steady at the bottom, as she did for all of them. Solar watched the old man go over the lip like a boy called in from a garden, and the old woman after him, in her house shoes, with her fist on his cuff; nobody could say afterward how she had managed it. Then she'd had to run for the bridge."),
     N("At ten past six, in the eighth place in the first row, Bunkichi lay down in his temple coat. Mitsuko lay down beside him. She didn't go white, or crack, or come apart. She shut her eyes like a woman who has been on her feet since March. She still had hold of the cuff."),
     { place: 'Moonlight Bridge', time: 'Night', bg: 'eqx-moonlightbridge-night', music: 'night', soft: true },
-    N("It got dark by itself."),
+    N("It got {!dark!} by itself."),
     N("Nobody did it. It took forty minutes. The red went to rose and the rose to a green she'd forgotten the sky could be, and then a blue, and the first star came out over the island while there was still light to see it by. The lamps along the bridge came on in a row. Under them the people who were left stood at the rail and didn't go home."),
     { ifCount: { of: ['eqx-bari-hata', 'eqx-bari-tanabe', 'eqx-bari-nozomi', 'eqx-bari-ishida', 'eqx-bari-kubo', 'eqx-bari-sakai', 'eqx-bari-edogawa', 'eqx-bari-ueda', 'eqx-bari-kanda'], min: 1 }, then: [
-      N("Her phone buzzed against her hip. Yunjin, from somewhere with one bar."),
+      { n: "Her phone buzzed against her hip. Yunjin, from somewhere with one bar.", sfx: 'beep' },
       { phone: [{ from: 'Yunjin', t: "the ones we walked. they all lay down. on their own. eyes shut. like people on a train" }, { from: 'Yunjin', t: "nobody made a sound" }] }
     ] },
     N("At the arcade door a man in a delivery jacket still had his hand on the glass. In the dark he was the palest thing on the street. Somebody had put a blanket round his shoulders, and it stayed where it was put."),
@@ -1634,7 +1634,7 @@
     { place: 'Gekkoukan High · Courtyard', time: 'Night', bg: 'eqx-courtyard-well-night', music: 'night', soft: true },
     N("The well was a well. Stone, and the dark, and the smell of wet earth coming up. Two ropes hung into it. The gold had gone dull in the night, like a brass thing in a drawer. The other ran up over the lip and into the sky, slowly, a hand's width at a time, and down the far side of itself into the shaft; it had been running since one that morning and nobody could say how it had rope left."),
     N("The dog wasn't at the rope. He had gone home on Saturday night. There was a place on the flagstones where he'd lain for thirty-four days, paler than the rest, in the shape of a dog."),
-    N("Elizabeth was on her chair with a lamp. She stood when she saw who it was."),
+    { n: "Elizabeth was on her chair with a lamp. She stood when she saw who it was.", sfx: 'creak' },
     N("She didn't speak. She bowed. Low, from the waist, with both books held against her; a doorkeeper's bow, the first Solar had seen her give anyone. Hanne inclined her head, a quarter inch, like a soloist."),
     T('elizabeth', 'neutral', "I had you down as a guest who would leave by a door of mine. I see I was wrong about that as well. I'm having a week of it."),
     N("*You held it for me,* Hanne said. *I'd have used it, in another year.*"),
@@ -1650,7 +1650,7 @@
     { place: 'The Well · The Sorghum Field', time: 'Night', bg: 'eqx-s6-rows-spring', music: 'tender', soft: true }, // art: eqx-s6-rows-spring (Act VI art, wired Dec 18)
     N("They went down slowly, three on one rope. Yunjin lowest, with the flower in her teeth, holding the braid steady. Then Hanne, with the case slung across her back. Then Solar, a hand's reach above, so that whenever Hanne's left hand came up for a new hold it found Solar's wrist beside the rope, and took that as well."),
     N("The well breathed cold up at them. Sixty feet down the lamp was a coin, and then a star, and then they were climbing by the feel of six kinds of string."),
-    N("At the bottom the rope ended in a fray. Six ends, hanging a foot above the earth: tape, cord, cable, ribbon, strap. The longest was the thread. It touched the ground. Hanne took hold of that one, the last strand, and stepped down onto the field with it in one fist and Solar's wrist in the other."),
+    { n: "At the bottom the rope ended in a fray. Six ends, hanging a foot above the earth: tape, cord, cable, ribbon, strap. The longest was the thread. It touched the ground. Hanne took hold of that one, the last strand, and stepped down onto the field with it in one fist and Solar's wrist in the other.", sfx: 'steps-grass' },
     N("It was night down here too. A real one, the same as above; the same stars. The green between the rows was ankle high and wet. And the rows had people in them."),
     { ifCount: { of: ['eqx-bari-hata', 'eqx-bari-tanabe', 'eqx-bari-nozomi', 'eqx-bari-ishida', 'eqx-bari-kubo', 'eqx-bari-sakai', 'eqx-bari-edogawa', 'eqx-bari-ueda', 'eqx-bari-kanda'], min: 1 }, then: [
       N("In the first row they lay as Yunjin had said. On their backs, each in his own place, with a white flower at his head. Eyes shut. Solar didn't count. She looked at each as she passed and then didn't look again.")
@@ -1658,7 +1658,7 @@
     N("Two lay in one place. An old man in a temple coat, and a small woman beside him in a cardigan with pearl buttons, with her fist closed on his cuff."),
     N("At the far edge there was a folded apron with a pair of gloves on it. The dew had got to it."),
     N("Hanne's row was near the middle. You could tell it. The stalks at its head were broken, all one way, in the shape of something that had come down on them from a height; and they had never stood up again, and the green had come through them."),
-    N("She stopped there. She let go of Solar's hand to do it. She knelt, and opened the case on the earth, and took the viola out, and the bow, and tightened the bow, a quarter turn at a time."),
+    { n: "She stopped there. She let go of Solar's hand to do it. She knelt, and opened the case on the earth, and took the viola out, and the bow, and tightened the bow, a quarter turn at a time.", sfx: 'latch' },
     N("*Steady instead of wide,* she said. *That's what I told you. That was what four fingers were for. You make a long line and you don't go anywhere with it, and people can stand on it.*"),
     N("*I've ten tonight. I didn't want them. I've got them. It'd be a waste.*"),
     N("She tuned. It took a long time. She did it with her ear against the wood, string by string, and at the top one, the thin bright one, she stopped with her fingers on the peg."),
@@ -1667,17 +1667,17 @@
     N("*Something I was told at twelve I played like a person showing off. I was. I should like to show off.*"),
     // CG: eqx-s6-hanne-down — a field at the bottom of a well on a spring night, real stars: a young woman in a blue coat standing among green shoots and broken stalks, playing a viola with her whole body, head back, all ten fingers on it, the bow at full stretch; beside her two girls, one with a white flower in her buttonhole, one bright enough to light the scene softly; in the rows behind, small and still, figures lying with their eyes closed. Equinox style.
     { cg: 'eqx-s6-hanne-down' }, // art wired Dec 18
-    N("She played wide."),
+    N("She played {_wide_}."),
     N("Solar hadn't known what the word meant. She had only ever heard the other thing: the one note under a rope, the floor under six people's feet. This went everywhere. It went up and broke and came down in pieces and gathered itself. It did things in the top of the instrument that took all four fingers of the left hand at once and then wanted a fifth. It was fast, and it was greedy, and it was what an eleven-year-old had been able to do in a hall in a foreign country with her eyes shut, before anyone had begun to use her for anything."),
     N("It went down the rows. Nobody in them stirred."),
     N("Yunjin sat down in the wet where she was, like someone whose legs have been taken away. Solar stayed standing. She thought that somebody should."),
-    N("There was a place two thirds through where it went up and up on one string and ought to have broken, and didn't; and Hanne laughed. Out loud, with the bow still moving. Solar had never heard her laugh."),
+    { n: "There was a place two thirds through where it went up and up on one string and ought to have broken, and didn't; and Hanne laughed. Out loud, with the bow still moving. Solar had never heard her laugh.", sfx: 'pluck' },
     N("It went up the well. Solar knew afterward that it had been heard in the courtyard, and on the school steps, and as far as the dorm, where Mark had come out onto the front step in his socks and stood with his mouth open."),
     N("Then she brought it in. Not to an end. To the one long line, low, the steady one; she held that for four bows; and lifted off."),
     { cg: null },
     N("*There,* Hanne said. She was out of breath. *That's both.*"),
     N("*It goes up with you,* she said, not looking at the instrument. *I don't mind where. Somewhere it gets rained on. It's been in velvet all its life.*"),
-    N("She loosened the bow. She laid the viola in its case and didn't shut the lid. She stood, and took off her coat, and folded it, and put it down; and then she held out her hands. Both. One to each of them."),
+    { n: "She loosened the bow. She laid the viola in its case and didn't shut the lid. She stood, and took off her coat, and folded it, and put it down; and then she held out her hands. Both. One to each of them.", sfx: 'cloth' },
     N("Yunjin took the right. The flower was in that hand; it went between their two palms. Solar took the left."),
     N("Ten fingers. She felt every one."),
     N("Hanne lay down in the broken place. They went down with her, onto their knees in the wet. She settled her shoulders as someone does in a bed that isn't their own. She looked up, between their two heads, at a sky with stars in it."),
@@ -1685,15 +1685,15 @@
     N("*It's a field,* said Hanne. *It's damp. It smells like the inside of a pumpkin. I like it. Don't fuss.*"),
     N("*Nobody held me the first time,* she said. *I fell past all of you and you were looking at a tiger. I don't mind. It's only that I've had time to think what I'd change.*"),
     N("Her hands tightened. Both. Solar tightened hers. She didn't say *stay*. She hadn't said it to anyone in a year, and she didn't say it now, and it was the hardest she had ever not said it."),
-    T('solar', 'neutral', "I've got you."),
+    T('solar', 'neutral', "{.I've got you.}."),
     N("*I know you have. I can feel all ten.*"),
     N("*That's it,* said Hanne. *Like that. Don't let go till after.*"),
     N("She shut her eyes. It was a little while. The grip went out of the hand by degrees, the little finger first, then the next; Solar felt each one leave, and held on to what was left, and then held on to all five when there was nothing in them."),
     N("Yunjin was crying without any noise. The flower lay between their two palms. It had stopped pulling. It was only a white flower, a little crushed."),
-    T('yunjin', 'sad', "That's the last one. That's everybody I had."),
+    T('yunjin', 'sad', "That's the last one.{|} That's everybody I had."),
     T('yunjin', 'neutral', "She asked. Did you hear that? She actually asked somebody."),
     T('solar', 'neutral', "I heard."),
-    N("They stayed until the dew was on her hair. Then Solar shut the case, and carried it up, in her right hand, by the handle. Somebody had to. She found she knew where it was to go."),
+    { n: "They stayed until the dew was on her hair. Then Solar shut the case, and carried it up, in her right hand, by the handle. Somebody had to. She found she knew where it was to go.", sfx: 'handle' },
     N("At the top the lamp was still lit, and there was a boy on the steps, who stood up when he saw what she was carrying, and for once in his life didn't have a single thing to say."),
     N("He held out his hand for the case. She shook her head. He put the hand back in his pocket, and walked beside her down the hill on the side the case was on, a little behind."),
   ] });
@@ -1706,7 +1706,7 @@
     { place: 'Kirijo Guesthouse · Roof', time: 'Late Night', bg: 'eqx-kirijo-guesthouse-roof-night', music: 'night' },
     N("There were six blue crosses on the guesthouse roof. They'd been there since the fourteenth of March, when Chaewon had pressed each strip down with her thumb, and they'd held through a month of noon. In the dark you couldn't see the color. You could see four boys sitting among them with their knees up, not on the marks, at the edges, and a fifth lying flat on his back on the water tank with his hands under his head."),
     N("She had come up to be somewhere with no dead in it. Yunjin was already there, on the parapet, with a can of milk coffee."),
-    N("She had left the case on her bed. Her hand still had the shape of the handle in it. Yunjin held out a can without looking; it was hot, and it was the worst coffee in Iwatodai, and she drank half of it standing up."),
+    { n: "She had left the case on her bed. Her hand still had the shape of the handle in it. Yunjin held out a can without looking; it was hot, and it was the worst coffee in Iwatodai, and she drank half of it standing up.", sfx: 'can' },
     T('niki', 'neutral', "There's so many stars. Were there always that many? I feel like somebody's added some."),
     T('sunghoon', 'neutral', "Sunghoon counted two hundred and stopped. Sunghoon will finish tomorrow. There is a tomorrow, which Sunghoon finds he had not been taking for granted."),
     T('yunjin', 'neutral', "Sit down. You've missed the first twenty minutes. They've all got it and not one of them's got the same one. It's the best thing I've ever seen."),
@@ -1754,7 +1754,7 @@
     T('jungwon', 'flustered', "I remember being extremely annoyed. I remember it better than the door."),
     T('haechan', 'happy', "*I'm with her.* That's good. I'd forgotten I said that. I'm going to start saying that again."),
     T('jay', 'neutral', "Hang on. He came through mine too. Through a kitchen. He took something off the side."),
-    T('niki', 'happy', "He stepped over my wall! He didn't even get down, he just—"),
+    T('niki', 'happy', "{^He stepped over my wall!^} He didn't even get down, he just—"),
     T('sunghoon', 'neutral', "He did not come through Sunghoon's. It was too cold. Sunghoon finds he is hurt by this."),
     T('haechan', 'neutral', "I'll do yours next time. Put a heater in."),
     N("Jungwon had his knees up and his arms round them. He was letting it happen. Solar had watched him take a room apart in three sentences for less than this. He sat on a dark roof and let a boy on a water tank needle him about a thing older than both their names, and the corner of his mouth had gone in, and he didn't once reach for the notebook."),
@@ -1766,7 +1766,7 @@
     N("It was quiet on the tank."),
     T('haechan', 'neutral', "...Yeah, all right. Don't make it weird."),
     T('haechan', 'smirk', "Still wasn't on the list, though."),
-    T('jungwon', 'happy', "No. You'll never be on the list."),
+    T('jungwon', 'happy', "No.{|} You'll never be on the list."),
     C(O("Do any of you remember me?", [
         N("Four heads turned. It was Niki who answered, and he said it at once, like a boy asked whether he remembered his own street."),
         T('niki', 'neutral', "You were the bright bit, noona. We weren't allowed to look."),
@@ -1800,7 +1800,7 @@
     N("She woke because the room was getting light."),
     N("That was all. She lay and watched it happen. The window went gray, and the gray had the shapes of things in it, the desk, the chair, and then the gray was a color. A bar of it came in low under the curtain and lay on the floor by the door, and while she looked at it, it moved."),
     N("Seventeen minutes past five. Somebody downstairs was writing it on a board."),
-    N("She dressed in what was on the chair. Not Saturday's things; those were in the wash, with rosin on the cuffs. On the stairs the smell of something baking came up to meet her, and under it, faintly, something that had caught."),
+    { n: "She dressed in what was on the chair. Not Saturday's things; those were in the wash, with rosin on the cuffs. On the stairs the smell of something baking came up to meet her, and under it, faintly, something that had caught.", sfx: 'steps-wood' },
     { place: 'Iwatodai Dorm · Lounge', time: 'Morning', bg: 'eqx-iwatodaidorm-livingroom', music: 'dorm', soft: true },
     N("There were bags by the front door. Not the ones from the hall. Six of them, in three pairs, good luggage, with the handles up: they'd been carried over from the river street before breakfast by two fathers and a silent third."),
     N("And the dog was in the lounge. On the rug, in the bar of sun from the front window, flat on his side with all four legs out. He had come home at one in the morning on Sunday and been asleep, more or less, since."),
@@ -1828,7 +1828,7 @@
     T('ken', 'happy', "Can I have the burnt side?"),
     T('shinjiro', 'neutral', "There isn't a burnt side."),
     N("There was. He cut it for him."),
-    N("Chaewon went round the table with the plates, and counted the slices against the heads, and came out one over. She looked at the spare for a while. Then she put it on the sill of the open window, on a saucer, and left it there."),
+    { n: "Chaewon went round the table with the plates, and counted the slices against the heads, and came out one over. She looked at the spare for a while. Then she put it on the sill of the open window, on a saucer, and left it there.", sfx: 'clink' },
     T('danielle', 'neutral', "I'm nineteen. Somebody write that on the board as well. Under the sunrise."),
     N("The parents had the end of the table. Six of them, in a row, in their coats already, eating sponge with forks off the dorm's odd plates. They'd had a strange spring. They would all have said so. It had been bright, and they'd slept badly, and there had been a week in the middle none of them could account for; and then on Sunday evening the sun had gone down, and each of the three mothers had stood at a window to watch it with a hand pressed to her back, low down, where something that had stopped aching in March had begun to ache again."),
     N("None of them knew what the rope was. Mr. Kim thought it had been a festival."),
@@ -1837,13 +1837,13 @@
     N("Jaesang got up first. He came down the table with his plate and stood by her chair, a big man with crumbs on his coat, and he had something in his hand. Graph paper, folded. She knew it before he'd opened his fingers."),
     T('jaesang-runners', 'neutral', "It's blank. I want you to look. I got a new sheet off the boy with the clipboard. I was going to draw you one for the spring, all the squares, and I sat there last night with the ruler."),
     T('jaesang-runners', 'sad', "I couldn't think of a single thing I'd put in a square that was mine to put. So there's the paper. You do what you like with it. You could wrap something in it."),
-    N("He put it by her plate. Solji had come up behind him. She took Solar's face in both hands, as she had in a field, and looked at all of it, the forehead, the chin, as if checking it against a list."),
+    { n: "He put it by her plate. Solji had come up behind him. She took Solar's face in both hands, as she had in a field, and looked at all of it, the forehead, the chin, as if checking it against a list.", sfx: 'plate' },
     T('solji-runners', 'neutral', "Eat. Sleep. Wear the coat. I've got three more and I'm not saying them."),
     T('solji-runners', 'happy', "Look at that. I didn't say them."),
     N("Taejoon didn't get up. He looked at her down the length of the table, over the cake, for a long time. Everybody at that end stopped chewing. It was the look he'd given her on the first of March, with his chopsticks down."),
     T('taesang-strangers', 'neutral', "The light on the stairs will be on."),
     N("That was the whole of it. He picked his fork up. Beside him Miseon had her hand on his knee, under the table, and with the other she reached out and turned Solar's collar down where it had folded under, and smoothed it flat with two fingers, and took her hand away."),
-    T('miyeon-strangers', 'neutral', "There. Now you look like somebody's."),
+    T('miyeon-strangers', 'neutral', "There.{|} Now you look like somebody's."),
     T('miyeon-strangers', 'neutral', "Anybody's. I only meant it's straight."),
     N("Mr. Kim was crying. He had been since the candle. He did it openly and with no shame at all, into a paper napkin, and went on eating."),
     T('kim-dad', 'sad', "I'm fine. It's the song. I always go at the song."),
@@ -1860,7 +1860,7 @@
         N("Nobody answered. Mr. Kim blew his nose. Taejoon inclined his head perhaps an inch, which from him was a speech.")
       ])),
     N("At the far end, by the kitchen door, somebody was leaning with a plate, eating with his fingers. He had a black duffel at his feet with an airline tag on it. He caught her eye over thirty heads and lifted his chin at the window: the bar of sun on the carpet, the dog in it, the edge of it creeping."),
-    T('haechan', 'neutral', "Look at that. Does it by itself."),
+    T('haechan', 'neutral', "Look at that.{|} Does it by itself."),
     N("One bag hung from her door handle upstairs. Six months. Then the next door, and six more. She had until tonight to say which was first, and for once there wasn't one person in the room who needed her to hurry.")
   ] });
 })();

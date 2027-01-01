@@ -65,11 +65,11 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "The playground below Naganaki Shrine was small enough to cross in twenty steps: a sandpit, a climbing frame with the paint coming off it in curls, two swings, and the bench under the ginkgo where Ken had sat every afternoon of last October with his backpack on his knees, waiting to be brave. The ginkgo was in new leaf now, small and folded and absurdly green, like a tree that had been told about spring and believed every word." },
       { n: "Ken was throwing a tennis ball. Koromaru was bringing it back. It was not a contest either of them was winning, because Ken threw it as hard as a sixth-grader could, all arm, his whole body going after it, and Koromaru simply went and got it and came back before Ken had finished being pleased with the throw, and dropped it at his feet, and looked up at him with enormous patience." },
       { s: 'ken', f: 'happy', t: "Solar-san! You came. I didn't ask, so I didn't know if you would. Koromaru knew. He's been looking at the gate since four." },
-      { s: 'koromaru', f: 'happy', t: "Wuff!" },
+      { s: 'koromaru', f: 'happy', t: "{^Wuff!^}" },
       { n: "Koromaru came across the playground to her in a straight white line, not running, a brisk purposeful trot, the way he'd come to her across the shrine grounds all last winter, and stopped in front of her and leaned. His whole weight. Against her shins, his head pressed flat to her knee, his eyes shut, the way he'd leaned against her on the cold step under the ema rack in January, as if she were a wall he'd decided would hold." },
       { choose: [
         { t: "(Kneel down. Forehead against his.)", notes: 3, then: [
-          { n: "She knelt in the gravel and put her forehead against his, the warm fur and the hard skull under it, and he held still for her, which he didn't do for anyone, and breathed slowly against her face, smelling of grass and the dorm's laundry soap and dog." },
+          { n: "She knelt in the gravel and put her forehead against his, the warm fur and the hard skull under it, and he held still for her, which he didn't do for anyone, and breathed slowly against her face, smelling of grass and the dorm's laundry soap and dog.", sfx: 'cloth' },
           { s: 'ken', f: 'neutral', t: "...He doesn't do that with me. I'm not jealous. I'm just noting it." }
         ] },
         { t: "Hi, Koromaru. Hi.", notes: 2, then: [
@@ -97,7 +97,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "She ruffled his hair. He let her, which he didn't used to, and then fixed it at once with both hands, very carefully, which he did used to, and some things were exactly where she'd left them." }
         ] }
       ] },
-      { n: "They sat on the bench under the ginkgo. Ken on one end with his backpack on his knees, the way he always had. Solar in the middle. Koromaru on the ground in front of them, lying not quite at their feet but a body's length further out, facing the playground gate, his chin on his paws, his ears turning, one and then the other, at every sound from the road." },
+      { n: "They sat on the bench under the ginkgo. Ken on one end with his backpack on his knees, the way he always had. Solar in the middle. Koromaru on the ground in front of them, lying not quite at their feet but a body's length further out, facing the playground gate, his chin on his paws, his ears turning, one and then the other, at every sound from the road.", sfx: 'soft' },
       { s: 'ken', f: 'neutral', t: "He doesn't sleep in my room anymore." },
       { s: 'ken', f: 'neutral', t: "Since the night of the knocks. He sleeps across the front door. All of him, pressed against it, along the bottom, like a draft stopper. I called him and he looked at me and didn't come. He's never not come." },
       { s: 'ken', f: 'neutral', t: "So I moved my futon into the front hall. Mitsuru-san said that was a fire hazard. I said I'd be very fireproof. She let me." },
@@ -115,7 +115,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] }
       ] },
       { n: "*Shinjiro-san.* He'd said it, and then heard himself say it, and Solar watched the name go through him like a ball through a window, a small clean hole and then the crack spreading out from it." },
-      { s: 'ken', f: 'sad', t: "...I haven't been. To the hospital. Since he woke up." },
+      { s: 'ken', f: 'sad', t: "...I haven't been. To the hospital. {|}Since he woke up." },
       { s: 'ken', f: 'sad', t: "I went every day. All winter. I sat on the bench outside his room and then I went in and read him my composition and told him I was still angry and to please wake up anyway. And he did. He woke up in February. And I said thank you to him through the door, and I went home, and I haven't been back." },
       { s: 'ken', f: 'serious', t: "I got what I asked for. I don't know what you do after that. Nobody tells you that part. In Featherman when somebody wakes up from a coma it's the end of the episode." },
       { choose: [
@@ -129,7 +129,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] },
         { t: "He asks about you. Akihiko says.", notes: 2, then: [
           { s: 'ken', f: 'neutral', t: "...He does?" },
-          { n: "He looked at his backpack for a long time. Then he took a small notebook out of the front pocket and wrote something in it, one line, and put it back, and zipped the pocket shut, and didn't say what." }
+          { n: "He looked at his backpack for a long time. Then he took a small notebook out of the front pocket and wrote something in it, one line, and put it back, and zipped the pocket shut, and didn't say what.", sfx: 'scratch' }
         ] }
       ] },
       { s: 'ken', f: 'neutral', t: "The strap. The Red one. I gave it to you. For protecting people, in case you went somewhere you'd need it." },
@@ -148,11 +148,11 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] }
       ] },
       { place: 'Naganaki Shrine · Playground', time: 'Evening', bg: 'outside-shrine-day', soft: true },
-      { n: "They walked home when the light started to go. Down the shrine hill, past the little shops pulling their shutters down, Ken with the lead in his hand and the ball in his pocket, Koromaru half a body ahead on the flat, the way he always walked, and Solar a step behind, watching the two of them, the boy and the dog, the way you'd watch a road you'd driven a hundred times for a turn you knew was coming." },
+      { n: "They walked home when the light started to go. Down the shrine hill, past the little shops pulling their shutters down, Ken with the lead in his hand and the ball in his pocket, Koromaru half a body ahead on the flat, the way he always walked, and Solar a step behind, watching the two of them, the boy and the dog, the way you'd watch a road you'd driven a hundred times for a turn you knew was coming.", sfx: 'steps-concrete' },
       { n: "At the corner by the post office the road split. Left was the way they'd always gone, up the hill, the long way round to the dorm, ten minutes. Right went down along the river. It was shorter. Everybody went that way now; it went past the old wooden houses with their gardens, and the one with the persimmon tree." },
       { n: "Koromaru stopped." },
       { n: "Not the way a dog stops to smell something. He stopped square in the middle of the pavement, at the exact place where the road bent toward the river, and set his legs, all four of them, wide, and lowered his head, and didn't move. Ken tugged the lead, gently. Koromaru leaned back against it like a mule." },
-      { s: 'koromaru', f: 'serious', t: "...Grr." },
+      { s: 'koromaru', f: 'serious', t: "{....Grr..}" },
       { n: "Not loud. Barely a sound at all. A low steady note down in his chest, going on and on, under the evening and the bicycle bells and the river, the sound a refrigerator makes in another room, and his eyes were fixed down the river road on nothing at all." },
       // CG: eqx-koromaru-corner — a white Shiba-like dog planted square on a pavement at dusk, legs set wide, head low, growling down a narrow road toward a river lined with old wooden houses; a boy in a school uniform beside him holding a taut lead, looking down at him.
       { cg: 'eqx-koromaru-corner' },
@@ -175,7 +175,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "It was not a request. They went the long way." }
         ] }
       ] },
-      { n: "Halfway up the hill, Ken said the other thing. Casually. Kicking a stone. The way you'd mention the weather, if the weather had been bothering you for days." },
+      { n: "Halfway up the hill, Ken said the other thing. Casually. Kicking a stone. The way you'd mention the weather, if the weather had been bothering you for days.", sfx: 'tap' },
       { s: 'ken', f: 'neutral', t: "The lady at the river house was at her gate, the first Saturday. When he did this. She waved. She had a box of rice cakes and she held one out and said I must be hungry, growing like that." },
       { s: 'ken', f: 'neutral', t: "She was very nice. She said, Ken-kun, you're getting so tall." },
       { s: 'ken', f: 'serious', t: "I hadn't told her my name. I'd never met her, then. I thought about it the whole way home. I thought Mitsuru-san must have said, at the house, when you all went." },
@@ -193,7 +193,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "She took his hand, the burned one, and held it the rest of the way up the hill, and he let her, the whole way, a sixth-grader who would have died before letting anyone see, and didn't look round once to check if anyone could." }
         ] }
       ] },
-      { n: "At the dorm Ken took off Koromaru's lead in the hall and hung it on its hook, and Koromaru went, without being told, without stopping for water, straight to the front door, and turned round twice, and lay down along the bottom of it, pressed close, his nose to the gap where the evening air came in." },
+      { n: "At the dorm Ken took off Koromaru's lead in the hall and hung it on its hook, and Koromaru went, without being told, without stopping for water, straight to the front door, and turned round twice, and lay down along the bottom of it, pressed close, his nose to the gap where the evening air came in.", sfx: 'click' },
       { n: "In the kitchen, taped inside the cupboard door above the rice cooker, Solar saw a piece of paper she knew. Her own handwriting, from a cold night last winter, the corners curled and the tape gone yellow. *KOROMARU. Rice + egg, a little broth, in the small pan. NOT the bag. He eats it facing the door. Let him.* And under it, in a sixth-grader's careful pencil, a column of small ticks, one for every day, going down the page and onto a second sheet taped under the first." },
       { s: 'ken', f: 'neutral', t: "You wrote it down. So I did it. Every day. In case you checked." },
       { n: "He didn't wait to see what her face did. He took the small pan off the back burner, the one that was Koromaru's, and started the rice, and in the hall the dog lay across the door with his eyes open, facing it, and let them." }
@@ -201,11 +201,11 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
     { after: '4/24', title: '2: yet', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'tender', scene: [
       { bg: 'naganaki-shrine-spring' },
       { n: "Ken was already on the bench under the ginkgo when she came down the shrine path, sitting very straight with his backpack on his knees and both hands flat on top of it, the way you'd sit outside an office waiting to be called in. He wasn't throwing the ball. The ball was in Koromaru's mouth, and Koromaru was lying in front of the bench with it, not chewing it, just holding it, the way he'd hold something he'd been asked to keep." },
-      { n: "Ken stood up when he saw her. He actually stood, like a boy in a classroom when a teacher comes in, and then seemed to realize he'd done it, and didn't sit back down, out of what looked like principle." },
+      { n: "Ken stood up when he saw her. He actually stood, like a boy in a classroom when a teacher comes in, and then seemed to realize he'd done it, and didn't sit back down, out of what looked like principle.", sfx: 'cloth' },
       { ifFlag: 'eqx-ken-hospital', then: [
-        { s: 'ken', f: 'neutral', t: "Solar-san. It's yet." },
+        { s: 'ken', f: 'neutral', t: "Solar-san. {|}It's yet." },
         { s: 'ken', f: 'neutral', t: "I said I'd give you a day's notice. I wrote it yesterday. On a card. I had it in my pocket all day and I didn't give it to you because I thought, if I give it to her, then it's real, and it has to be tomorrow." },
-        { n: "He took the card out of his pocket and held it out. It was a library index card, folded once. In his careful pencil it said *NOTICE: Tomorrow after school, Tatsumi Memorial. If convenient. — Amada K.*, and under it, smaller, crossed out and then uncrossed, *please*." }, // Dec 13 2026 (review) (weekday pin; rank 2 plays on any of his days)
+        { n: "He took the card out of his pocket and held it out. It was a library index card, folded once. In his careful pencil it said *NOTICE: Tomorrow after school, Tatsumi Memorial. If convenient. — Amada K.*, and under it, smaller, crossed out and then uncrossed, *please*.", sfx: 'page' }, // Dec 13 2026 (review) (weekday pin; rank 2 plays on any of his days)
         { s: 'ken', f: 'neutral', t: "So it's late notice. It's zero days' notice. I'm sorry. That's not polite. I'd understand if you said no." }
       ], else: [
         { s: 'ken', f: 'neutral', t: "Solar-san. Would you come somewhere with me? Today? I'll explain on the way. It's not far. It's a bus." },
@@ -241,7 +241,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ], else: [
           { s: 'ken', f: 'neutral', t: "I counted. Since February. More than seventy days I haven't been. That's more than I went, in the winter. I went sixty-four times. I'm now in deficit." }
         ] },
-        { s: 'ken', f: 'serious', t: "And Koromaru sat in that parking lot for two days before Shinjiro-san woke up. Two days. He didn't eat. He knew." },
+        { s: 'ken', f: 'serious', t: "And Koromaru sat in that parking lot for two days before Shinjiro-san woke up. Two days. He didn't eat. {_He knew._}" },
         { s: 'ken', f: 'neutral', t: "Since the knocks started he's been looking at the front door like he's waiting for something again. The same way. So I thought, if he's waiting for something, I'd like to have done the things I should have done before it comes. Whatever it is. In order." }
       ] },
       { choose: [
@@ -259,7 +259,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] }
       ] },
       { place: 'Tatsumi Memorial Hospital · Front', time: 'After School', bg: 'hospital-outside', soft: true },
-      { n: "Tatsumi Memorial was white and square and too big for the street it was on, with a ramp and a row of benches and a long low concrete planter full of azaleas going pink along the front. Koromaru went straight to the planter. He didn't sniff it. He walked to one particular place at the end of it, by the drain, and sat down there, in the sun, facing the doors, as if he'd sat there before and the place had kept his shape." },
+      { n: "Tatsumi Memorial was white and square and too big for the street it was on, with a ramp and a row of benches and a long low concrete planter full of azaleas going pink along the front. Koromaru went straight to the planter. He didn't sniff it. He walked to one particular place at the end of it, by the drain, and sat down there, in the sun, facing the doors, as if he'd sat there before and the place had kept his shape.", sfx: 'steps-concrete' },
       { s: 'ken', f: 'neutral', t: "That's where he sat. Two days. The nurses brought him water in a kidney dish. One of them still says hello to him." },
       { n: "Dogs weren't allowed past the doors. Koromaru didn't try. He sat at his place by the planter and looked at the glass, and Ken stood beside him with the lead slack in his hand and looked at the glass too, and for a while neither of them moved, the boy and the dog, side by side, facing the same door." },
       { s: 'ken', f: 'neutral', t: "I'll go to the desk. Only the desk. I'll leave a note. Will you come to the desk?" },
@@ -269,7 +269,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'nurse', t: "Amada-kun! Oh, look at you. You've grown. He's on the fourth floor still, you know that. Do you want me to call up?" },
       { s: 'ken', f: 'neutral', t: "No. Thank you. Not today. I'd like to leave a note. If that's within regulations." },
       { s: 'nurse', t: "It's within regulations. Here, have a card. And take one of these. Go on. Everybody does." },
-      { n: "She pushed a tin across the counter. Round, painted, a little dented. Cranes on the lid, flying in a ring." },
+      { n: "She pushed a tin across the counter. Round, painted, a little dented. Cranes on the lid, flying in a ring.", sfx: 'metal' },
       { n: "Solar knew the tin before she knew she knew it, the way you know a voice before the words. Her body knew it. Her stomach went to stone and her hands went cold, and the lid came off in the nurse's hand, and inside, in rows, on paper, were rice cakes. White. Round. Dusted." },
       { s: 'nurse', t: "A lady brings them for the night staff. Every Saturday. Isn't that sweet? She never comes up. She leaves them at the desk at the end of the evening and she knows all our names, every one of us, I don't know how. Mr. Hata used to love them. The old man on four." },
       { n: "Outside, through the glass doors, Koromaru had stood up." },
@@ -289,7 +289,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "She said it fondly. She put the lid back on the tin and patted it, twice, with the flat of her hand, the way you'd pat a dog that had been good." }
         ] }
       ] },
-      { n: "Ken wrote his note at the end of the counter, standing, bent over the card with his tongue in the corner of his mouth the way he'd written his composition. Solar didn't read it. She saw how short it was. One line, and then a long time looking at the line, and then a second line, smaller, and he folded it twice and gave it to the nurse with both hands and a small stiff bow." },
+      { n: "Ken wrote his note at the end of the counter, standing, bent over the card with his tongue in the corner of his mouth the way he'd written his composition. Solar didn't read it. She saw how short it was. One line, and then a long time looking at the line, and then a second line, smaller, and he folded it twice and gave it to the nurse with both hands and a small stiff bow.", sfx: 'scratch' },
       { place: 'Tatsumi Memorial Hospital · Front', time: 'Evening', bg: 'hospital-outside', soft: true },
       { n: "Outside the sun had gone round behind the building and the forecourt was in shade. Koromaru came to Ken at once and leaned, his whole weight, against Ken's legs, and Ken knelt and put his face in the dog's neck for a moment and stayed there." },
       { n: "Then Solar looked up, because something made her, and on the fourth floor, in one of the long row of identical windows, there was somebody standing." },
@@ -316,7 +316,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "Solar-san. The dorm. Mitsuru-san said one more year. Last year. And then this year she said one more year again." },
       { s: 'ken', f: 'neutral', t: "I counted. If it's one more year, it's three hundred and thirty-one days from today. I'd like it to be more. I'm not asking anybody. I'm just saying the number." },
       { n: "He said it to the window, very correctly. Koromaru, on the floor between their knees, had lifted his head at the word *more*, and looked up at Ken, and kept looking." },
-      { n: "At the dorm Koromaru went to the front door without stopping for water and turned round twice and lay down along the bottom of it. Ken's futon was already there in the hall, made up, the corners square. He lay down on it in his uniform and was asleep almost at once, one arm flung out across the boards, his hand resting on the dog's back." },
+      { n: "At the dorm Koromaru went to the front door without stopping for water and turned round twice and lay down along the bottom of it. Ken's futon was already there in the hall, made up, the corners square. He lay down on it in his uniform and was asleep almost at once, one arm flung out across the boards, his hand resting on the dog's back.", sfx: 'soft' },
       { n: "Koromaru didn't sleep. He lay with his nose to the gap under the door and his eyes open, and every time a car went by on the hill outside his ears turned, and every time it didn't stop they turned back, and under Ken's hand, slow, steady, he breathed, and waited, and kept the door." }
     ] },
     { after: '6/5', title: '3: request', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'tender', scene: [
@@ -328,7 +328,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "Koromaru ran to the fence. Stopped at it. Sat down, exactly at the line of it, his tail flat on the wet ground, and looked at the ball lying in the road, and looked back at Ken, and didn't move.", sfx: 'run-grass' },
       { s: 'ken', f: 'neutral', t: "...He does that now. Every time. Any ball that goes that way, he won't go. I have to go and get it myself." },
       { s: 'koromaru', f: 'neutral', t: "Wuff." },
-      { s: 'ken', f: 'serious', t: "I'm not angry with you. I'm stating a fact. It's a very consistent fact. I've tested it nineteen times." },
+      { s: 'ken', f: 'serious', t: "I'm not angry with you. I'm stating a fact. It's a very consistent fact. {|}I've tested it nineteen times." },
       { choose: [
         { t: "(Go and get the ball for him.)", notes: 2, then: [
           { n: "She went over the fence and picked it up out of the road. It was wet and gritty and cold, much colder than a ball should be on a warm afternoon, cold the way the road was cold, and she looked down the hill toward the river and the old houses with their gardens, and then didn't, and came back." },
@@ -341,7 +341,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "She crouched down beside him. He leaned his whole side against her shoulder, warm and heavy and damp, and pressed, as if he were trying to move her back from the fence an inch at a time, and she let him." }
         ] }
       ] },
-      { n: "They sat on the bench under the ginkgo, Ken at one end with his backpack on his knees, Solar at the other, Koromaru in the middle on the wet ground with his chin on Ken's shoe. The ginkgo dripped. Ken flinched every time, a small exact flinch, and pretended he hadn't." },
+      { n: "They sat on the bench under the ginkgo, Ken at one end with his backpack on his knees, Solar at the other, Koromaru in the middle on the wet ground with his chin on Ken's shoe. The ginkgo dripped. Ken flinched every time, a small exact flinch, and pretended he hadn't.", sfx: 'drip' },
       { ifEvent: 'eqx-last-grain', then: [
         { ifBefore: '9/1', then: [
           { n: "He had a napkin in his lap with something wrapped in it. He unfolded it. It was toast, two slices, burnt black at the edges and dark brown all over, and he broke off a corner and ate it, and the crack of it was loud in the wet quiet." },
@@ -358,7 +358,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         { n: "He had a napkin in his lap with a rice ball in it, from the dorm kitchen, Shinjiro's, a little lopsided where the bad hand had shaped one side. He ate it in small, organized bites, rotating it, the way he did everything." },
         { s: 'ken', f: 'happy', t: "Shinjiro-san made this. With both hands. The left side's better. Don't tell him I said that. Actually, you can tell him. He'd like that I noticed." }
       ] },
-      { n: "He wiped his fingers on the napkin, one at a time, and folded it in four, and put it in his backpack, and took out his pencil case, and from the pencil case, from under the pencils, a small square of folded card. An index card. Library stock." }, // Dec 13 2026 (review) (the notice card is only on the eqx-ken-hospital path)
+      { n: "He wiped his fingers on the napkin, one at a time, and folded it in four, and put it in his backpack, and took out his pencil case, and from the pencil case, from under the pencils, a small square of folded card. An index card. Library stock.", sfx: 'bag' }, // Dec 13 2026 (review) (the notice card is only on the eqx-ken-hospital path)
       { n: "He didn't give it to her. He held it in both hands on top of the backpack and looked at it." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Do you remember, coming back from the hospital. I said three hundred and thirty-one days. I said I'd like it to be more, and that I wasn't asking anybody." }, // Dec 13 2026 (review) (month pin; rank 2 can play in May)
       { s: 'ken', f: 'neutral', t: "I've been counting down. In the back of my math book. It's not good for my math book." }, // Dec 13 2026 (Kat's answers) (American spelling)
@@ -366,7 +366,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'serious', t: "Mitsuru-san hasn't written anything on the renewal. I know because I asked Aigis-san and Aigis-san doesn't lie. She said the box was blank. She said Mitsuru-san wrote one year and then crossed it out and hasn't written anything since." },
       { s: 'ken', f: 'neutral', t: "So I thought, if the box is blank. Then it's not decided. And if it's not decided, then I'm allowed to have an opinion. Formally." },
       { n: "He held out the card." },
-      { n: "She took it. It was folded once. Inside, in his careful pencil, with the edges of the letters gone over twice so they were darker than the rest, it said: *REQUEST. That Solar-san stay. Not one more year. All of them. — Amada K.* And under that, small, not crossed out this time, not crossed out and restored, just written, plainly, and left: *please.*" },
+      { n: "She took it. It was folded once. Inside, in his careful pencil, with the edges of the letters gone over twice so they were darker than the rest, it said: *REQUEST. That Solar-san stay. Not one more year. All of them. — Amada K.* And under that, small, not crossed out this time, not crossed out and restored, just written, plainly, and left: *please.*", sfx: 'page' },
       // CG: eqx-request-card — a wet playground under a ginkgo; a boy on a bench holding out a folded index card with both hands, very formally; a white dog sitting upright on the ground between him and a girl, watching the card.
       { cg: 'eqx-request-card' },
       { s: 'ken', f: 'serious', t: "I know what I said. I said I wasn't asking anybody. I've changed my mind. I'm allowed to change my mind. I'm twelve." },
@@ -379,7 +379,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { cg: null },
       { s: 'ken', f: 'neutral', t: "If you say yes, I'll stop counting. I'll rub the whole thing out. My math book will be very grateful." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "He didn't look at her. He looked at the dog. Koromaru sat between them with his ears up and his eyes going from the card in Solar's hand to Ken's face and back, steady, alert, the way he watched a door; he didn't growl, and he didn't wag, and he didn't lie down. He waited, the way he waited for everything, to see what the people would do." },
-      { n: "The ginkgo dripped. A drop landed on the card in her hand and spread, one soft gray circle, across the word *stay*." },
+      { n: "The ginkgo dripped. A drop landed on the card in her hand and spread, one soft gray circle, across the word *stay*.", sfx: 'drip' },
       { choose: [
         { t: "Where I go is mine, Ken. What you hope is yours. I'm not going to answer it for either of us.", notes: 2, tally: { choose: 1, 'asks.ken-koromaru': 'choose' }, then: [
           { n: "He went very still. For a second she thought he was going to cry, and then she saw that he wasn't, that he was doing the other thing, the thing he did instead, which was think, hard, with his whole face." },
@@ -400,7 +400,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] },
         { t: "I can't sign that one, Ken. I don't know where I'll be.", notes: 2, tally: { 'asks.ken-koromaru': 'no' }, then: [
           { s: 'ken', f: 'sad', t: "...Yes. That's very honest. I appreciate honesty." },
-          { n: "He took the card back. He didn't fold it. He held it open on his knee and looked at the wet circle on it, and then he took out his pencil and wrote something small under *please*, and she didn't see what, and he put it back in his pencil case, under the pencils, where it had been." },
+          { n: "He took the card back. He didn't fold it. He held it open on his knee and looked at the wet circle on it, and then he took out his pencil and wrote something small under *please*, and she didn't see what, and he put it back in his pencil case, under the pencils, where it had been.", sfx: 'scratch' },
           { s: 'ken', f: 'neutral', t: "Then I'll keep counting. My math book's used to it." }, // Dec 13 2026 (Kat's answers) (American spelling)
           { n: "Koromaru put his head on Ken's knee. Ken put his hand on the dog's head and left it there, and opened the math book to the back, and crossed out today, very neatly, with one diagonal line." } // Dec 13 2026 (Kat's answers) (American spelling)
         ] }
@@ -420,7 +420,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
     { after: '6/29', title: '4: stay', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'joy', scene: [
       { bg: 'eqx-shrine-playground-summer' },
       // BG: naganaki-shrine-playground-summer (as rank 3) — the same small playground on a muggy break in the rainy season, puddles drying in the sand, the swings still wet, steam coming off the stone path.
-      { n: "The rain had stopped for an afternoon, the way it did sometimes at the tail of the rainy season, not because it was finished but because it needed to catch its breath, and the whole of the shrine hill was steaming. The stone path smoked. The sand under the swings was drying in pale patches round the puddles like a map of somewhere, and the ginkgo over the bench had stopped dripping and started to smell green, the heavy wet green of something growing too fast to be polite about it." }, // Dec 13 2026 (review) (month pin; rank 4 can play in July)
+      { n: "The rain had stopped for an afternoon, the way it did sometimes at the tail of the rainy season, not because it was finished but because it needed to catch its breath, and the whole of the shrine hill was steaming. The stone path smoked. The sand under the swings was drying in pale patches round the puddles like a map of somewhere, and the ginkgo over the bench had stopped dripping and started to smell green, the heavy wet green of something growing too fast to be polite about it.", sfx: 'drip' }, // Dec 13 2026 (review) (month pin; rank 4 can play in July)
       { n: "Ken had a book. A library book, in a plastic cover, open on the bench beside him with a stone on each page to keep it flat: *Your Dog and You: A Complete Course in Obedience*, with a photograph on the cover of a golden retriever looking at its owner with the expression of a creature that had never once had an independent thought." },
       { n: "Koromaru was sitting in the sand in front of him. Very upright. Ears forward. Tail still. He looked, Solar thought, coming down the path, like a dog who'd been given an exam he'd already read the answers to and was being patient about it." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Good. You can be a witness. Sit." },
@@ -448,8 +448,8 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "Wait." },
       { n: "Ken took the ball out of his pocket and put it on the sand, a meter in front of the dog's nose, and walked away from it, backward, four steps. Koromaru looked at the ball. He looked at Ken. He didn't move. Not a whisker. He waited the way he waited for everything, entirely, with his whole body, until Ken said *okay*, and then he was up and the ball was in his mouth and he'd dropped it on Ken's shoe before Ken had finished saying the word." },
       { s: 'ken', f: 'happy', t: "Perfect. He's perfect. He's always perfect at *wait*. Now. Chapter four." },
-      { s: 'ken', f: 'serious', t: "*Stay.* The book says it's the most important one. It says a dog who'll stay will never run into a road." },
-      { n: "He put Koromaru back in a sit, and held up his flat hand, palm out, the way the book's photograph showed, and said *stay* very firmly, the way you'd say it to a much bigger dog, and walked away. Backward. One step. Two." },
+      { s: 'ken', f: 'serious', t: "*Stay.* The book says it's the most important one. It says a dog who'll stay will {_never_} run into a road." },
+      { n: "He put Koromaru back in a sit, and held up his flat hand, palm out, the way the book's photograph showed, and said *stay* very firmly, the way you'd say it to a much bigger dog, and walked away. Backward. One step. Two.", sfx: 'steps-grass' },
       { n: "Koromaru got up and walked after him." },
       { n: "Not fast. Not like a dog who'd misunderstood. He got up deliberately, the way you'd get up from a table, and followed Ken across the sand at exactly the speed Ken was going, and when Ken stopped, he stopped, a body's length off, and sat down again, and looked up at him." },
       { s: 'ken', f: 'neutral', t: "...Every time. Sixty-one times. He does *wait*. He does *down*. He doesn't do *stay*. If I say *stay* and walk away, he comes with me. If I say it and stand still, he stays, but that's not staying, that's just being where I am." },
@@ -478,7 +478,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "Ken looked at her. Then down at the dog on his shoes. Then he opened the book again, to the contents page, and ran his finger down it, and stopped, and read, and looked up." },
           { s: 'ken', f: 'neutral', t: "...Chapter three. *The recall.* I skipped it. I thought he already knew it." },
           { s: 'ken', f: 'happy', t: "He does already know it. He's the best at it of anybody. But I'd like to practice it anyway. I'd like to have a word for it." }, // Dec 13 2026 (Kat's answers) (American spelling)
-          { n: "He stood up, and walked to the far side of the playground, past the swings, right to the fence, and turned round, and crouched, and held his arms out, and said *Koromaru, come* in a voice that wasn't firm at all, that was just a boy calling his dog, and Koromaru was off his shoes and across the sand like something fired, and hit him in the chest, and knocked him flat on his back in the wet sand, and stood on him, and Ken lay there laughing so hard he couldn't get up." }
+          { n: "He stood up, and walked to the far side of the playground, past the swings, right to the fence, and turned round, and crouched, and held his arms out, and said *Koromaru, come* in a voice that wasn't firm at all, that was just a boy calling his dog, and Koromaru was off his shoes and across the sand like something fired, and hit him in the chest, and knocked him flat on his back in the wet sand, and stood on him, and Ken lay there laughing so hard he couldn't get up.", sfx: 'steps-grass' }
         ] },
         { t: "It's not a bad thing to want. It's just not a thing you can make.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "...No. I've noticed. Sixty-one times." },
@@ -491,9 +491,9 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
 
       { place: 'Naganaki Shrine · Steps', time: 'Evening', bg: 'naganaki-shrine-summer', soft: true },
       { n: "They stayed till the light started to go. Ken threw the ball. Koromaru brought it back. Solar sat on the bench and watched the steam come off the path and the sky over the bay go from white to yellow to a long low pink, and listened to the frogs start up in the shrine's little pond behind the trees, and for an hour nothing in the world was wrong at all." },
-      { n: "Then Koromaru dropped the ball at Ken's feet, and didn't wait for it to be thrown. He turned and trotted off, across the playground, up the stone path toward the shrine, steady, purposeful, not looking back, and Ken stood up." },
+      { n: "Then Koromaru dropped the ball at Ken's feet, and didn't wait for it to be thrown. He turned and trotted off, across the playground, up the stone path toward the shrine, steady, purposeful, not looking back, and Ken stood up.", sfx: 'thud' },
       { s: 'ken', f: 'neutral', t: "...He does this. Since May. Every evening, when the light goes. Come on." },
-      { n: "They followed him up. The stone steps, wet and green at the edges, the torii at the top black against the pink sky, the shrine's little hall shut up for the night with its paper lanterns unlit. Koromaru went past all of it. He went to the top of the far steps, the old ones on the river side of the hill that nobody used, that went down steep through the trees toward the town below, and sat down at the very top of them, square, his front paws together, and looked down." },
+      { n: "They followed him up. The stone steps, wet and green at the edges, the torii at the top black against the pink sky, the shrine's little hall shut up for the night with its paper lanterns unlit. Koromaru went past all of it. He went to the top of the far steps, the old ones on the river side of the hill that nobody used, that went down steep through the trees toward the town below, and sat down at the very top of them, square, his front paws together, and looked down.", sfx: 'steps-concrete' },
       { n: "Not at anything. Down the steps, and through the trees, and down the hill, toward the river and the old tiled roofs along it, very still, the way he lay at the door. His ears forward. His tail flat on the stone. Waiting." },
       // CG: eqx-koromaru-steps — a white dog sitting alone at the top of steep old stone steps at a hilltop shrine at dusk, his back to the viewer, looking down through dark trees toward the roofs of a riverside town and a river catching the last pink light; a torii gate behind him.
       { cg: 'eqx-koromaru-steps' },
@@ -522,7 +522,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] }
       ] },
       { place: 'Iwatodai Dorm · Front Hall', time: 'Night', bg: 'iwatodaidorm-livingroom-night-spring', soft: true },
-      { n: "At the dorm Koromaru went to the front door and turned round twice and lay down along the bottom of it, nose to the gap. Ken's futon was there in the hall, made, square. Ken put the library book on the shoe shelf, face down, where the golden retriever couldn't see anything." },
+      { n: "At the dorm Koromaru went to the front door and turned round twice and lay down along the bottom of it, nose to the gap. Ken's futon was there in the hall, made, square. Ken put the library book on the shoe shelf, face down, where the golden retriever couldn't see anything.", sfx: 'soft' },
       { n: "Then he crouched down by the dog, and put his hand flat on the white back, and said something very low that Solar, on the stairs, almost didn't catch." },
       { n: "Not *stay*. She'd thought it would be *stay*." },
       { s: 'ken', f: 'neutral', t: "...Good boy. You can go when you want. I'm just saying." },
@@ -555,7 +555,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "It's a story for children. So they don't drown. I know that. I'm not swimming anyway. I'm going to make a structure." },
       { n: "He made a structure. He knelt in the wet sand at the edge of the tide with the symbolic bucket and built something that wasn't a castle, he said, it was a fortification, with a moat and three walls and a gate he made very carefully out of a flat shell, and Solar dug the moat, as instructed, and Koromaru ran." },
       { n: "He ran the length of the beach and back, flat out, white against the yellow sand, ears inside out, for the pure joy of it, and stopped to bark at a gull, and ran again. He dug up a crab, a tiny gray one, and stood over it with enormous seriousness while it walked sideways away from him, and let it go, and looked at Ken as if to ask whether that had been correct. He waded in up to his knees at the edge and bit the small flat waves as they came in, one after another, and came out shaking himself all over the fortification.", sfx: 'run-grass' },
-      { s: 'ken', f: 'surprised', t: "Koromaru! The *east wall*." },
+      { s: 'ken', f: 'surprised', t: "{^Koromaru!^} The *east wall*." },
       { n: "But every time a wave came in further than the last one, every single time, he stopped whatever he was doing and came back. Not to Ken. To the water's edge, in front of Ken. He stood with his paws in the wash between the boy and the sea, facing out, and waited till it went back, and then went off again." },
       { n: "Solar watched him do it twelve times before she was sure. He was standing between them and the water. Every wave. Like a door." },
       { ifFlag: 'eqx-ken-come', then: [
@@ -574,7 +574,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       ] },
       { n: "At noon they ate on the seawall in the shade of the one tree. Ken unwrapped his lunch from a napkin. Toast. Four slices, cut into triangles, burnt black at every edge and dark brown all over, cold, and stacked very neatly." },
       { s: 'ken', f: 'neutral', t: "Shinjiro-san. He gets up at six and makes it before he goes to physio. He does the edges on purpose. He says you can't get soft toast wrong." },
-      { n: "There was something else in the napkin. A rice ball, wrapped separately in plastic, white, soft, lopsided where the bad hand had shaped one side. Ken looked at it, and didn't unwrap it, and put it on the wall between them." },
+      { n: "There was something else in the napkin. A rice ball, wrapped separately in plastic, white, soft, lopsided where the bad hand had shaped one side. Ken looked at it, and didn't unwrap it, and put it on the wall between them.", sfx: 'set-down' },
       { s: 'ken', f: 'neutral', t: "He puts one in every day. In case. He doesn't say anything. I don't eat it. Every night it's still in my bag and every morning there's a new one and the old one's gone and nobody says anything about where." },
       { s: 'ken', f: 'neutral', t: "It's been three weeks. I'm going to eat one. I can tell. Not today. But the toast's getting easier to look at things past." },
       { choose: [
@@ -590,10 +590,10 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { s: 'ken', f: 'neutral', t: "...He won't eat them either. Since. He knows they're mine." }
         ] }
       ] },
-      { n: "He ate the toast. All four triangles, slowly, the crack of each one loud in the hot still air. Then he folded the napkin in four and sat with it on his knee, looking out at the flat sea where nobody was swimming, and said, without turning his head:" },
+      { n: "He ate the toast. All four triangles, slowly, the crack of each one loud in the hot still air. Then he folded the napkin in four and sat with it on his knee, looking out at the flat sea where nobody was swimming, and said, without turning his head:", sfx: 'crack' },
       { s: 'ken', f: 'neutral', t: "I found the middle part. Of the story. The sun and the moon. The one the lady at the river house told me on Children's Day, and skipped." },
       { s: 'ken', f: 'neutral', t: "It's in the library. In a book of Korean folk tales for children. It has pictures. I read it at the table by the window in July, on my own, and then I read it again." },
-      { s: 'ken', f: 'serious', t: "There's a tiger. It meets the mother on the hills, on the way home. It asks her for a rice cake. Just one. And she gives it one. And then on the next hill it asks again, and she gives it another one. And on every hill." },
+      { s: 'ken', f: 'serious', t: "There's a tiger. It meets the mother on the hills, on the way home. It asks her for a rice cake. Just one. And she gives it one. And then on the next hill it asks again, and she gives it another one. {_And on every hill._}" },
       { s: 'ken', f: 'serious', t: "And when she hasn't got any left, it eats her. And it puts on her clothes. And it goes to the children's house, and knocks, and says, *open the door, it's only me*." },
       { n: "He said it in the voice for reports. Very correctly. Every word in its place, the way he'd have read it out in class. Only his hands moved, folding the napkin smaller, eighths, sixteenths, until it wouldn't fold any more." },
       { s: 'ken', f: 'neutral', t: "You knew that part. On the veranda. Your face did a thing. I saw." },
@@ -653,10 +653,10 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       ] },
 
       { place: 'Iwatodai Dorm · Stairs', time: 'Night', bg: 'iwatodaidorm-hallway', soft: true },
-      { n: "They walked home over the bridge in the late afternoon, sunburnt, sandy, Ken with the bucket full of shells he'd decided at the last minute were evidence, Koromaru salt-stiff and enormously pleased with himself. The bridge was long and hot and ordinary and full of trucks, and Koromaru trotted the whole length of it at heel without once looking at the water, and nobody on it was anything but tired." },
+      { n: "They walked home over the bridge in the late afternoon, sunburnt, sandy, Ken with the bucket full of shells he'd decided at the last minute were evidence, Koromaru salt-stiff and enormously pleased with himself. The bridge was long and hot and ordinary and full of trucks, and Koromaru trotted the whole length of it at heel without once looking at the water, and nobody on it was anything but tired.", sfx: 'steps-concrete' },
       { n: "That night Solar came out of her room at eleven for water and found Ken on the stairs. On the landing between the second floor and the third, sitting in his pajamas with his knees up and the notebook open on them and a pencil in his hand, looking along the corridor at the doors." },
       { n: "He didn't look up. He was moving his lips. She stood still on the step below and let him finish. At the top of the next flight, on the fourth-floor landing, through the banisters, she saw a pair of slippers, and the hem of a red dressing gown, and a pen moving in a small black notebook, and then the slippers went away down the fourth-floor hall without a word." },
-      { s: 'ken', f: 'neutral', t: "...Thirteen. Nobody from the guesthouse stayed. Fourteen with Koromaru." },
+      { s: 'ken', f: 'neutral', t: "...Thirteen. Nobody from the guesthouse stayed. {|}Fourteen with Koromaru." },
       { ifFlag: 'eqx-ken-asks-shinji', then: [
         { s: 'ken', f: 'happy', t: "He said yes. He was washing the big pot. He didn't turn round. He said *Tuesdays and Fridays, six o'clock, don't be late, and you're doing the onions*. I'm doing the onions. I cried. He said that's the onions, and that's allowed." }
       ] },
@@ -691,7 +691,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { choose: [
         { t: "Of course. Let's go.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "Thank you. Thank you very much." },
-          { n: "He stood up. Koromaru got off his feet and stood too, at once, without being told, and looked up at Ken's face, and then at the flowers, and then fell in at his left side, close, his shoulder against Ken's knee, the way he walked when the town was crowded." }
+          { n: "He stood up. Koromaru got off his feet and stood too, at once, without being told, and looked up at Ken's face, and then at the flowers, and then fell in at his left side, close, his shoulder against Ken's knee, the way he walked when the town was crowded.", sfx: 'cloth' }
         ] },
         { t: "(Stand up. Hold out your hand for the flowers. He can carry them later.)", notes: 2, then: [
           { n: "She held out her hand. He looked at it. Then he shook his head, very slightly, and held the flowers closer, against his chest, and stood." },
@@ -716,8 +716,8 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         { n: "On the fence, tied with string and rubber bands and wire, there were flowers. Not many. Three bunches, gone brown, from other years, other people. And two bunches of white chrysanthemums tied very neatly with bows, one faded to pink, a year old, Solar thought, and one still white, a few days old, side by side, as if the second had been measured against the first." }
       ] },
       { n: "Ken stood at the fence and looked at the car park. Koromaru sat down beside him on the pavement, not facing the car park. Facing Ken." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into the cold months)
-      { n: "Nana lay down. He did it where he stood, along the bottom of the fence, the way he lay along the bottom of a door, and put his chin on the pavement and breathed out. He didn't know what the place was. He'd only ever known the one thing to do at the edge of somewhere, and he did it." }, // Dec 29 2026 (Kat): bring nana
-      { s: 'ken', f: 'neutral', t: "It was a building. Four floors. We lived on the second. She was coming home from the shops. It was the Dark Hour, but nobody knew that. Nobody knows about it, when it happens to them. You just go on walking." },
+      { n: "Nana lay down. He did it where he stood, along the bottom of the fence, the way he lay along the bottom of a door, and put his chin on the pavement and breathed out. He didn't know what the place was. He'd only ever known the one thing to do at the edge of somewhere, and he did it.", sfx: 'soft' }, // Dec 29 2026 (Kat): bring nana
+      { s: 'ken', f: 'neutral', t: "It was a building. Four floors. We lived on the second. She was coming home from the shops. It was the {!Dark Hour!}, but nobody knew that. Nobody knows about it, when it happens to them. You just go on walking." },
       { s: 'ken', f: 'neutral', t: "I know whose Persona it was. You know I know. I've known since the year before last. I wrote it in my composition. I wrote that I'm allowed both." },
       { s: 'ken', f: 'neutral', t: "Last year I came on my own. I stood here for an hour and I said everything I'd been saving. To the car park. Out loud. A lady with a stroller crossed the road." },
       { choose: [
@@ -728,7 +728,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "She stood beside him at the fence. The vending machine hummed. A woman on a balcony across the street shook out a futon, three hard slaps, and went in. Ken didn't look at Solar. After a long time his free hand came up and took hold of the chain-link, his fingers through it, and held on." }
         ] },
         { t: "(Help him tie the flowers on.)", notes: 2, then: [
-          { n: "She held the cellophane while he tied them on, beside the others, with a piece of string from his blazer pocket that he'd brought for exactly this and measured, she was sure, at home, on the kitchen table. He tied a bow. He undid it and tied it again, tighter. He stood back." } // Dec 13 2026 (Kat's answers) (a late play has two of his bunches there)
+          { n: "She held the cellophane while he tied them on, beside the others, with a piece of string from his blazer pocket that he'd brought for exactly this and measured, she was sure, at home, on the kitchen table. He tied a bow. He undid it and tied it again, tighter. He stood back.", sfx: 'page' } // Dec 13 2026 (Kat's answers) (a late play has two of his bunches there)
         ] }
       ] },
       { ifBefore: '10/4', then: [ // Dec 13 2026 (Kat's answers) (played after 10/3 he has already stood here with Shinjiro; after 10/23 Shinjiro can be gone)
@@ -771,7 +771,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { s: 'ken', f: 'neutral', t: "...Yes. He keeps things. He kept my composition. I found it in his coat. It's all soft at the folds. He's read it a lot." }
         ] },
         { t: "(Look at Koromaru.)", notes: 2, then: [
-          { n: "She looked down at the dog. Koromaru was still sitting, still facing Ken, and as she looked he got up, and walked once round the boy's legs, slowly, all the way round, the way he'd walked round Solar's legs on the corner by the river road, and sat down again on the other side, against the other knee, as if he'd been closing a circle." }, // Dec 13 2026 (review) (month pin)
+          { n: "She looked down at the dog. Koromaru was still sitting, still facing Ken, and as she looked he got up, and walked once round the boy's legs, slowly, all the way round, the way he'd walked round Solar's legs on the corner by the river road, and sat down again on the other side, against the other knee, as if he'd been closing a circle.", sfx: 'steps-concrete' }, // Dec 13 2026 (review) (month pin)
           { s: 'ken', f: 'neutral', t: "...He does that. When people are going to be sad. I think it's a kind of counting." }
         ] }
       ] },
@@ -801,7 +801,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       ] },
       { choose: [
         { t: "(Take the pencil. Under the three names, write: *for now.*)", notes: 3, flag: 'eqx-ken-for-now', then: [
-          { n: "She held out her hand for the pencil. He gave it to her. She wrote, under her mothers' names, small, in her own hand, which was nothing like his, *for now*. And gave it back." },
+          { n: "She held out her hand for the pencil. He gave it to her. She wrote, under her mothers' names, small, in her own hand, which was nothing like his, *for now*. And gave it back.", sfx: 'scratch' },
           { n: "Ken looked at the two words for a long time. Then he took the pencil and went over them, once, carefully, his letters on top of hers, so they were darker than everything else on the page." },
           { s: 'ken', f: 'neutral', t: "...For now. Yes. That's correct. That's the correct heading. I should have put that." }
         ] },
@@ -816,11 +816,11 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "On the bridge. Shinjiro-san held my head. Into his coat. The whole time. I didn't see anything. I heard all of it. I heard Mitsuru-san say their names." },
       { s: 'ken', f: 'neutral', t: "And I thought, I'm not going to make one more list. Not one. I don't want any more people on any list. I want everybody to stay where they are. In the dorm. On the stairs, in a row, with their shoes by the door. Nobody going out of any door, ever again, unless I've seen them come back in." },
       { s: 'ken', f: 'serious', t: "I know that's what the card said. I know I said I'd changed my mind about asking. It's not the same as the card. The card was about you. This is about everybody. I want everybody. I want all of them, all the time, behind the door, with Koromaru on it." }, // Dec 13 2026 (review) (month pin)
-      { s: 'ken', f: 'sad', t: "That's a very big thing to want. I know. I'm twelve. I'm allowed to want very big things. I've checked." },
+      { s: 'ken', f: 'sad', t: "That's a very big thing to want. I know. I'm twelve. I'm allowed to want very big things. {|}I've checked." },
       { n: "And Solar understood it, the way you understand a word you've been reading for a year without looking up. The card with *please* on it, and the math book counting down, and the boy on the stairs at eleven at night with a pencil. Not one more year. Not even her. Everyone, kept, behind one door, with a dog across it, so that the lists would stop. A boy who'd lost his mother at a corner on her way home from the shops, asking the whole world to stop walking home." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "And the dog across the door, who'd waited at the top of the shrine steps for a man who never came up them, keeping it, every night, because it was his idea." },
       { flag: 'eqx-floor-ken-koromaru' },
-      { s: 'ken', f: 'neutral', t: "Fuuka-san found a floor. In the Well. She told me because I asked her directly, and she doesn't lie to people who ask directly. It's a hallway. A very long one. All front doors, on both sides, all shut. And in front of every door there's a futon." },
+      { s: 'ken', f: 'neutral', t: "Fuuka-san found a floor. In {!the Well!}. She told me because I asked her directly, and she doesn't lie to people who ask directly. It's a hallway. A very long one. All front doors, on both sides, all shut. And in front of every door there's a futon." },
       { s: 'ken', f: 'neutral', t: "And somebody's counting. In my voice. She said it's my voice. She played it for me. It counts to fourteen and starts again." },
       { s: 'ken', f: 'neutral', t: "I'd like to go down there. With Koromaru. When I'm ready. I'd like to see what happens if I stop counting." },
       // CG: eqx-ken-ginkgo — a small playground carpeted in bright yellow ginkgo leaves, a boy in a school blazer on a bench with a small worn notebook open on his knee, a girl beside him, a white dog resting his chin on their stacked hands, a bunch of white chrysanthemums' empty cellophane folded on the bench.
@@ -842,13 +842,13 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { cg: null },
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Night', bg: 'iwatodaidorm-livingroom-night-spring', soft: true },
-      { n: "At the dorm Koromaru went to the door and turned twice and lay down along the bottom of it. Ken's futon was there. Ken took his blazer off and hung it up and put the notebook in the inside pocket and lay down on the futon in his good shirt, on top of the covers, with his hand on the dog's back." },
+      { n: "At the dorm Koromaru went to the door and turned twice and lay down along the bottom of it. Ken's futon was there. Ken took his blazer off and hung it up and put the notebook in the inside pocket and lay down on the futon in his good shirt, on top of the covers, with his hand on the dog's back.", sfx: 'cloth' },
       { n: "Nana went up. He took the stairs the way he took everything, one at a time, with a pause on each, and on the second floor he turned round once outside Solar's door and let himself down across it with a sound like a sofa being sat on. Two doors, then, and a dog on each. Nobody had arranged it. They'd arranged it themselves, the first night, in August." }, // Dec 29 2026 (Kat): bring nana
       { n: "At eleven Solar heard him on the stairs, the landing between the second and third floors, counting under his breath. She heard him get to thirteen. Then stop. Then, after a long pause, go on." },
       { n: "*Fourteen.*" },
       { n: "And then, so quietly that she wasn't sure, afterward, that she'd heard it at all, three more. Not numbers. Three names, said slowly and carefully, the way you'd say the names of people whose own letters you didn't have, and then, after them, very firmly, the way you'd write a thing in pen:" },
       { n: "*For now.*" },
-      { n: "Then the creak of the stairs going down, and the futon, and at midnight the red came up through the glass of the front door and lay across the boy asleep on the floor and the white dog awake beside him, and the dog didn't move, and didn't sleep, and in the morning, whoever came down first at six found the two of them like that, and stood in the hall a long time, and didn't wake either of them." } // Dec 13 2026 (Kat's answers) (Shinjiro can be gone on a late play)
+      { n: "Then the creak of the stairs going down, and the futon, and at midnight the red came up through the glass of the front door and lay across the boy asleep on the floor and the white dog awake beside him, and the dog didn't move, and didn't sleep, and in the morning, whoever came down first at six found the two of them like that, and stood in the hall a long time, and didn't wake either of them.", sfx: 'creak' } // Dec 13 2026 (Kat's answers) (Shinjiro can be gone on a late play)
     ] },
     // Rank 7 (Nov 16, round 3): after 11/4 (Thursday). The playground in November with Taejoon (the fathers have lived in the
     // dorm since 10/26), the shrine's river-side steps at dusk, the dorm kitchen at six (Ken's cooking lesson night). Branches
@@ -872,7 +872,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "He threw it for Nana once. Nana watched it land. Then he looked at Lee-san. Lee-san nodded, and went and got it himself. I think they understood each other straight away." }, // Dec 29 2026 (Kat): bring nana
       { choose: [
         { t: "It means *well done*. He doesn't say it to many people.", notes: 3, then: [
-          { n: "Ken looked at the man in the gray coat for a long time. Then he took out his notebook and found the page and corrected something, very small, with his pencil." },
+          { n: "Ken looked at the man in the gray coat for a long time. Then he took out his notebook and found the page and corrected something, very small, with his pencil.", sfx: 'scratch' },
           { s: 'ken', f: 'neutral', t: "...Well done. Not good. Well done. That's different. That's past tense. That means you did a thing." }
         ] },
         { t: "(Go and stand next to him. Don't say anything.)", notes: 2, then: [
@@ -884,7 +884,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] }
       ] },
       { n: "Koromaru brought the ball back, and dropped it, and Taejoon looked down at it, and then, for the first time, at Ken on the bench. He didn't say anything. He bent down, and picked the ball up, and held it out, sideways, without moving his feet. To Ken." },
-      { n: "Ken stood up. He put his backpack down very carefully on the bench and walked across the leaves and took the ball out of the big hand and went back to the middle of the playground and threw it, all arm, his whole body going after it, the way he'd thrown in April, and it went about half as far as Taejoon's, over the swings and into the sand, and Koromaru went and got it anyway with exactly the same joy, and brought it back to Ken." },
+      { n: "Ken stood up. He put his backpack down very carefully on the bench and walked across the leaves and took the ball out of the big hand and went back to the middle of the playground and threw it, all arm, his whole body going after it, the way he'd thrown in April, and it went about half as far as Taejoon's, over the swings and into the sand, and Koromaru went and got it anyway with exactly the same joy, and brought it back to Ken.", sfx: 'set-down' },
       { n: "Taejoon watched the whole thing. Then he nodded, once, the way men nodded in a house Solar had lived in once, at the bottom of the seventh stair. *잘했다.*" },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "Ken's face did something. Solar saw it go across him and saw him catch it and put it somewhere, fast, with both hands, the way you'd catch a glass going over. He went back to the bench and sat down and picked up his backpack and held it on his knees very tight." },
@@ -900,7 +900,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         { s: 'ken', f: 'neutral', t: "I still do them. Tuesdays and Fridays. Six o'clock. I go into the kitchen and I put on the apron, the black one, his, Junpei-san moved it to the back of the door so nobody would have to look at it on the hook, but I take it off the back of the door, and I do the onions." },
         { s: 'ken', f: 'neutral', t: "I've made curry three times. It was all right the first time. It was worse the second time. The third time Akihiko-senpai ate two bowls standing up in the doorway and didn't say anything and went running." },
         { s: 'ken', f: 'sad', t: "I don't know the thing with the pot. Where he didn't measure. I watched him do it twenty times and I didn't write it down, because I thought I'd have it, I thought I'd just *have* it, by doing it. I only did the onions. I was only on the onions." },
-        { n: "He took the notebook out. The small one from April, gone soft. He opened it to the page with the lists. *PEOPLE WHO WENT.* *Mom.* *Shinjiro-san*, a line through it, and next to the line, small, in the old pencil, *came back*." },
+        { n: "He took the notebook out. The small one from April, gone soft. He opened it to the page with the lists. *PEOPLE WHO WENT.* *Mom.* *Shinjiro-san*, a line through it, and next to the line, small, in the old pencil, *came back*.", sfx: 'page' },
         { n: "Nothing after it. The line, and *came back*, and then the white of the page." },
         { s: 'ken', f: 'neutral', t: "I can't write it. I've tried every night since the twenty-fourth. I get the pencil on the paper and I can't write it under *came back*. It looks like a lie either way. It looks like a lie with it and without it." },
         { s: 'ken', f: 'neutral', t: "He didn't *go*. Going's when you walk somewhere. He stepped in front of your father. That's not going. I don't have a heading for it. I've tried six headings. They're all on the next page, crossed out." },
@@ -918,7 +918,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { choose: [
         { t: "(Take the pencil. Write it for him.)", notes: 3, flag: 'eqx-ken-list-solar', then: [
           { ifFlag: 'dead.shinjiro', then: [
-            { n: "She took the pencil. She looked at the page for a long time, at the line through his name and the two small words beside it, *came back*, in a twelve-year-old's April hand. She didn't rub them out. She wrote under them, in her own writing, which was nothing like Ken's, small: *stayed. 10/23. In front of my father.*" },
+            { n: "She took the pencil. She looked at the page for a long time, at the line through his name and the two small words beside it, *came back*, in a twelve-year-old's April hand. She didn't rub them out. She wrote under them, in her own writing, which was nothing like Ken's, small: *stayed. 10/23. In front of my father.*", sfx: 'scratch' },
             { n: "Ken read it. He read it again. He didn't go over it in his own pencil. He left it in hers." }, // Dec 13 2026 (review) (*for now* was one rank-6 choice)
             { s: 'ken', f: 'sad', t: "...Stayed. That's the heading. That's the one I couldn't find. He didn't go. He stayed. Exactly where he was. He didn't move." },
             { s: 'ken', f: 'sad', t: "That's the opposite of the list. That's— I'll have to make a new list for that. With one person on it." },
@@ -935,7 +935,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { s: 'ken', f: 'neutral', t: "...You're doing the thing. Where you give it back." },
           { s: 'solar', f: 'neutral', t: "I'm holding it still. You write." },
           { ifFlag: 'dead.shinjiro', then: [
-            { n: "He took the pencil. His hand shook, once, and he waited until it stopped, the way he'd waited for Koromaru to stop at the curb in April, and then he wrote, very slowly, every stroke finished, under *came back*, one word. Not a heading. A name, again. *Shinjiro-san.* And next to it, after a long time, small: *10/23. Here.*" },
+            { n: "He took the pencil. His hand shook, once, and he waited until it stopped, the way he'd waited for Koromaru to stop at the curb in April, and then he wrote, very slowly, every stroke finished, under *came back*, one word. Not a heading. A name, again. *Shinjiro-san.* And next to it, after a long time, small: *10/23. Here.*", sfx: 'scratch' },
             { s: 'ken', f: 'sad', t: "Here. That's where. It's not a heading. It's a place. He's here. They said. He stays here. In this town." },
             { n: "He gave Solar the pencil back, and she put it in his pencil case for him, and he didn't move for a long time, and neither did the dog." }
           ], else: [
@@ -952,18 +952,18 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { place: 'Naganaki Shrine · River Steps', time: 'Evening', bg: 'naganaki-shrine-night', soft: true },
       { n: "At dusk Koromaru got up off Ken's shoes and went. The way he'd gone every evening since May: across the playground, up the stone path, past the torii and the shut hall and its unlit lanterns, to the top of the old steps on the river side of the hill, steep and green-edged, going down through the trees toward the town. He sat at the very top, square, front paws together, and looked down." },
       { n: "Nana came as far as the torii. That was where he came to, every evening: the red gate, and then he sat down in the middle of the path, all of him, and wouldn't be argued with. Ken had stopped arguing in September. He looped the blue lead over the post of the notice board, which was a formality; Nana had never in his life gone anywhere he hadn't been taken. He'd be there when they came down. He was the one thing in the town you could put down and find again." }, // Dec 29 2026 (Kat): bring nana
-      { n: "They followed him up, the way they always did. The sky over the bay was the color of a bruise healing, yellow at the bottom and dark at the top, and the lamps were coming on along the river below, one by one, and the old tiled roofs had gone black, and over one wall the persimmon tree you could always find from here was heavy now, the fruit gone orange, dozens of them, small lit lanterns hanging in the bare branches, with not one bird in it." },
+      { n: "They followed him up, the way they always did. The sky over the bay was the color of a bruise healing, yellow at the bottom and dark at the top, and the lamps were coming on along the river below, one by one, and the old tiled roofs had gone black, and over one wall the persimmon tree you could always find from here was heavy now, the fruit gone orange, dozens of them, small lit lanterns hanging in the bare branches, with not one bird in it.", sfx: 'steps-concrete' },
       { n: "Koromaru looked down at it. And then, which he'd never done, he turned his head and looked back. Over his shoulder. At Ken. For a long second. Then down at the river again. Then back at Ken." },
       { s: 'ken', f: 'neutral', t: "...He does that now. Since the twenty-sixth. Since the vans. Every minute or so. Down there, and then me. Down there, and then me." },
       { s: 'ken', f: 'neutral', t: "I was at the gate when the vans went. Mitsuru-san's. With the dads' suitcases. And the lady came out and stood at her gate and watched them go, and when the van pulled away she knocked on her own gatepost. Twice. With one knuckle. Like it was a door." },
-      { s: 'ken', f: 'serious', t: "Who knocks on their own gate? From the inside? When they're already home?" },
+      { s: 'ken', f: 'serious', t: "Who knocks on their own gate? From the inside? {%When they're already home?%}" },
       { choose: [
         { t: "Somebody who wants you to know she's still there.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "...Yes. That's what it sounded like. Like a doorbell. The other way round." },
           { n: "Koromaru looked back at Ken again. Ken put his hand on the dog's back, flat, and kept it there, and Koromaru didn't look back again after that; he didn't need to. He could feel where Ken was." }
         ] },
         { t: "(Sit down on the step beside Koromaru. Put your arm round him.)", notes: 3, then: [
-          { n: "She sat down on the cold stone beside him and put her arm round his warm neck, and he leaned, the whole weight, the way he'd leaned in April, and kept looking down at the persimmons, and every minute he still turned his head and looked back at Ken, and Ken said, every time, very quietly, *I'm here*, and the dog turned back." }
+          { n: "She sat down on the cold stone beside him and put her arm round his warm neck, and he leaned, the whole weight, the way he'd leaned in April, and kept looking down at the persimmons, and every minute he still turned his head and looked back at Ken, and Ken said, every time, very quietly, *I'm here*, and the dog turned back.", sfx: 'soft' }
         ] },
         { t: "Ken. Do you want to go home?", notes: 2, then: [
           { s: 'ken', f: 'neutral', t: "Not yet. He hasn't finished. You don't make him come in the middle of a shift." },
@@ -978,26 +978,26 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         { n: "At six Ken went into the kitchen and took the black apron off the back of the door. It came down to his shins. He tied it twice round his waist, the way you'd tie it on a child, and stood at the counter with the onions in front of him, three, and the knife, and Solar stood in the doorway because she didn't know what else to do." },
         { n: "Nana had come down for it. He lay across the kitchen doorway at her feet, exactly across it, the way he lay across a door upstairs, and breathed in the onions with his eyes shut." }, // Dec 29 2026 (Kat): bring nana
         { n: "Taejoon came in at five past six. He didn't say anything. He stood beside Ken at the counter, too big for it, his coat off and his sleeves rolled to the elbow, and took the second onion, and the second knife, and began to cut it, without asking, very fast, very evenly, the way somebody cuts who has cut ten thousand onions in a kitchen a long way from here with the window over the garden." },
-        { n: "Ken stopped. He looked at the man's hands. Then he looked up at him. Taejoon didn't look down. He went on cutting." },
+        { n: "Ken stopped. He looked at the man's hands. Then he looked up at him. Taejoon didn't look down. He went on cutting.", sfx: 'chop' },
         { n: "Ken picked up his own knife again, and went on with his onion, slower, his eyes going sideways every few seconds to watch the big hands, how they held it, how they curled the fingers under; and his own hands, after a while, changed, and curled their fingers under too, and went faster." },
         { n: "Neither of them said anything for the whole three onions. The kitchen filled up with the smell, sharp and sweet, and both of them were crying, steadily, without any expression at all, the boy and the man side by side at the counter with their eyes streaming, and Solar in the doorway, and Koromaru on the folded blanket by the chair at the kitchen door, on the floor, where he slept half the night now, watching all three of them." },
         { n: "At the end Taejoon put his knife down, and wiped his face with the back of his wrist, once, and said, to the onions, in Korean, quietly, *양파 때문이야*. It's the onions." },
-        { s: 'ken', f: 'sad', t: "...What did he say?" },
+        { s: 'ken', f: 'sad', t: "{....What did he say?.}" },
         { s: 'solar', f: 'neutral', t: "He said it's the onions." },
-        { n: "Ken looked at the onions for a long time. Then he wiped his own face with the back of his wrist, once, exactly the same, and said *I know*, to the man, in Japanese, and the man nodded once, down and up, and went to wash his hands." }
+        { n: "Ken looked at the onions for a long time. Then he wiped his own face with the back of his wrist, once, exactly the same, and said *I know*, to the man, in Japanese, and the man nodded once, down and up, and went to wash his hands.", sfx: 'cloth' }
       ], else: [
         { n: "Shinjiro was lying on the kitchen floor." },
         { n: "On a folded futon, flat on his back, in front of the stove, with his head on a rolled-up dish towel and his arms crossed on his chest, the way Yukari had ordered, and his eyes on the ceiling, giving instructions to it." },
         { s: 'shinjiro', f: 'neutral', t: "Fingers under. Under, Ken. You want to keep them. I'm not explaining to Takeba why you've got eight." },
         { s: 'ken', f: 'neutral', t: "They're under." },
-        { s: 'shinjiro', f: 'neutral', t: "I can hear they're not." },
+        { s: 'shinjiro', f: 'neutral', t: "{~I can hear they're not.~}" },
         { n: "Ken was at the counter in the black apron, which came down to his shins, tied twice. He had three onions. He was crying steadily, with no expression at all. Taejoon was standing beside him at the counter, too big for it, sleeves rolled, cutting the second onion very fast and very evenly without having been asked, and Shinjiro, from the floor, had apparently decided not to have a problem with that." },
         { n: "Nana was lying across the kitchen doorway, exactly across it. Solar was standing more or less in him." }, // Dec 29 2026 (Kat): bring nana
         { s: 'shinjiro', f: 'neutral', t: "The big one stays in the door. That's the deal. He's not a kitchen dog. He's a doormat with opinions." }, // Dec 29 2026 (Kat): bring nana
         { s: 'shinjiro', f: 'neutral', t: "You. In the door. If you're standing there you're holding something. Get the pot. The big one. Second shelf. Don't hand it to me, I'm not allowed to lift it, I've been told. Put it on the stove and stand back." },
-        { n: "She got the pot. Shinjiro watched her put it on the stove from the floor, upside down, with a look of great suffering." },
+        { n: "She got the pot. Shinjiro watched her put it on the stove from the floor, upside down, with a look of great suffering.", sfx: 'pot' },
         { s: 'shinjiro', f: 'neutral', t: "...Upside down. Two years in this kitchen. Ken, write that down. Evidence." },
-        { s: 'ken', f: 'happy', t: "I'm writing it down." },
+        { s: 'ken', f: 'happy', t: "{~I'm writing it down.~}" },
         { n: "He didn't write it down. He was crying too hard at the onions to see the page, and laughing, both at once, which you're allowed, and Taejoon beside him finished the second onion and took the third without a word, and Shinjiro, on the floor, closed his eyes and said *don't let it catch*, to nobody, and smiled at the ceiling, very slightly, the way you'd smile at a thing you'd decided to keep." },
         { n: "Later, when the curry was on and Ken was stirring it, standing on a stool to see in, Shinjiro said, still on his back, without opening his eyes:" },
         { s: 'shinjiro', f: 'neutral', t: "The thing with the pot. Where I don't measure. You've been asking with your face for a month." },
@@ -1022,7 +1022,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { s: 'ken', f: 'neutral', t: "...Whatever number. Yes. That might be the point. I'll think about that. I'm going to be annoyed while I'm thinking." }
         ] },
         { t: "(Sit down on the step. Count with him. Out loud.)", notes: 2, then: [
-          { n: "She sat down on the step below him and counted with him, out loud, quietly, door by door, the way you'd say a times table, and their voices went along the corridor together and came to the end of it, and Ken wrote the number down, and it was a different number from last night, and he looked at it, and for once didn't seem to mind." }
+          { n: "She sat down on the step below him and counted with him, out loud, quietly, door by door, the way you'd say a times table, and their voices went along the corridor together and came to the end of it, and Ken wrote the number down, and it was a different number from last night, and he looked at it, and for once didn't seem to mind.", sfx: 'soft' }
         ] }
       ] },
       { n: "He went down to the front hall. Solar heard him take his shoes off and line them up, toes to the wall, and get onto the futon. She heard the soft thump of the dog, wherever the dog was tonight, by the door or by the kitchen chair, thumping its tail twice on the boards when the boy lay down. And then, very quietly, the boy's voice, not counting." },
@@ -1045,7 +1045,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "Nana had found the one stretch of frost in the playground that nobody had walked on, along the edge of the sandpit, and was lying in the middle of it like a sphinx, licking it, with great thoroughness, a strip at a time. The blue lead ran from his collar across the white to the leg of the bench. It was the first weather all year he'd had no complaints about." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Solar-san. Good morning. Sit on the newspaper, there's a second section. The business section. It's very dry." },
       { s: 'ken', f: 'happy', t: "I've got something to tell you. I've been waiting. I wanted to tell you here, not on the stairs. The stairs are for counting. This is for telling." }, // Dec 13 2026 (Kat's answers) (rank 8 can play after 12/5; the notebook's 12/3 and 12/4 stay)
-      { n: "He turned the notebook round. The page with the lists. The old headings, *PEOPLE WHO WENT*, *PEOPLE WHO WERE TAKEN (NOT WENT)*, the three names in careful katakana and under them, gone over twice, in two hands, *for now*." },
+      { n: "He turned the notebook round. The page with the lists. The old headings, *PEOPLE WHO WENT*, *PEOPLE WHO WERE TAKEN (NOT WENT)*, the three names in careful katakana and under them, gone over twice, in two hands, *for now*.", sfx: 'page' },
       { n: "There was a line through the three names. One neat line each, with a ruler. And a new heading beside them, to the right, in fresh pencil, the letters pressed hard and very straight." },
       { n: "*CAME BACK (FOR NOW).*" },
       { n: "And the three names again, under it, in the same careful katakana, the way you'd copy a name you'd learned to spell." },
@@ -1060,7 +1060,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { choose: [
         { t: "Ken. Thank you. For keeping the ruler ready.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "You're welcome. It's a good ruler. It's metal. I bought it specially." },
-          { n: "He said it very correctly. Then his chin did the thing, the difficult thing, and he let it, for a second, in the frost, and then he got hold of it and put the notebook down on his knee and looked very hard at the swings." }
+          { n: "He said it very correctly. Then his chin did the thing, the difficult thing, and he let it, for a second, in the frost, and then he got hold of it and put the notebook down on his knee and looked very hard at the swings.", sfx: 'set-down' }
         ] },
         { t: "(Run your finger along the new heading.)", notes: 2, then: [
           { n: "She ran her fingertip along the new heading, across the pressed letters, and felt them under her skin like braille, *CAME BACK*, and Ken watched her finger go along it and didn't say anything, and Koromaru lifted his head off Ken's shoes and put his nose against her hand, cold, on the page, and breathed on it, and the warm breath fogged the paper for a second." }
@@ -1070,7 +1070,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "Mrs. Kim sleeps sitting up. In the lounge chair, by the window. She won't lie down. Mr. Kim sleeps on the floor at her feet on a cushion. I bring her tea at six. She says *thank you, Ken-ah* in Korean and something in English I don't understand and holds the cup in both hands until it's cold." },
       { s: 'ken', f: 'neutral', t: "Nana does half the night on her feet now, and half across your door. He changes over at two. I've heard him on the stairs, one at a time. I've written that down as well. On the good side of the page." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Your Korean mother flinches at gloves. Your American mother can't have anyone behind her. I've written them down. Not to count. So I don't make a mistake. So I never walk up behind anyone wearing gloves." },
-      { s: 'ken', f: 'sad', t: "They don't remember the story. Did you know? The sun and the moon. Mrs. Kim asked me what it was about. I told her it was about a girl who was scared of being looked at. I didn't tell her the rest. I didn't tell her the tiger." },
+      { s: 'ken', f: 'sad', t: "They don't remember the story. Did you know? The sun and the moon. Mrs. Kim asked me what it was about. I told her it was about a girl who was scared of being looked at. I didn't tell her the rest. {!I didn't tell her the tiger.!}" },
       { ifFlag: 'dead.aigis', then: [
         { n: "There was one more name on the facing page. At the bottom. Alone, with a lot of white round it, as if he'd left room for a heading and hadn't found one." },
         { n: "*Aigis-san.*" },
@@ -1087,7 +1087,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         { s: 'ken', f: 'neutral', t: "Koromaru won't go past the end of the river road at all now. Not even to the corner. He sits down at the post office and that's the end of the walk." }
       ] },
       { s: 'ken', f: 'neutral', t: "That wasn't the thing. That was the lists. The thing is this." },
-      { n: "He turned to the back of the notebook. The counting pages. Columns of numbers in pencil, one a night, from August, down page after page, every one different from the one above it: thirteen, nineteen, twenty-two, fourteen, thirteen, sixteen, seventeen, eighteen, twenty, all the way down, not one the same twice. And then, at the bottom of the last page, two numbers, one under the other." },
+      { n: "He turned to the back of the notebook. The counting pages. Columns of numbers in pencil, one a night, from August, down page after page, every one different from the one above it: thirteen, nineteen, twenty-two, fourteen, thirteen, sixteen, seventeen, eighteen, twenty, all the way down, not one the same twice. And then, at the bottom of the last page, two numbers, one under the other.", sfx: 'page' },
       { n: "The same number. Written twice. One under the other, in the same careful hand, as if he'd been afraid the second one would come out different if he didn't hold the pencil exactly the same way." },
       { n: "And next to them, very small, in the most careful pencil in the whole notebook, two dates. *12/3. 12/4.*" },
       { s: 'ken', f: 'happy', t: "The same one. Twice. Friday and Saturday. Nobody from the guesthouse stayed over and nobody went to the guesthouse and nobody was in the ward and nobody— and it was the same." },
@@ -1096,7 +1096,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "At the beach I said I didn't mind what the number was. I'd just like it to be the same one twice. I wanted you to know it happened. I wanted to tell you in a place that wasn't for counting." }, // Dec 13 2026 (review) (month pin; rank 5 can play in September)
       { choose: [
         { t: "(Hold up your hand. High five.)", notes: 3, then: [
-          { n: "She held up her hand. Ken looked at it, as if it were a form he hadn't been told he'd have to fill in; and then hit it, hard, with his bare cold palm, a real slap that rang off the frozen playground, and Koromaru sat up on his feet and barked, once, at the noise, delighted." },
+          { n: "She held up her hand. Ken looked at it, as if it were a form he hadn't been told he'd have to fill in; and then hit it, hard, with his bare cold palm, a real slap that rang off the frozen playground, and Koromaru sat up on his feet and barked, once, at the noise, delighted.", sfx: 'hit' },
           { s: 'ken', f: 'happy', t: "...That was undignified. I'd like to do it again." }
         ] },
         { t: "Twice. Well done, Ken. Jal-haet-da.", notes: 3, then: [
@@ -1118,7 +1118,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] }
       ] },
       // Dec 29 2026 (Kat): bring nana (he never goes down, and he is never out in the red: he keeps her door)
-      { n: "They took Nana home first. Ken walked him up to the second floor himself, and stood there until the big dog had turned round once and let himself down across Solar's door, and then he crouched and said something into the white ruff that Solar didn't hear, and came down again with the blue lead coiled in his pocket." },
+      { n: "They took Nana home first. Ken walked him up to the second floor himself, and stood there until the big dog had turned round once and let himself down across Solar's door, and then he crouched and said something into the white ruff that Solar didn't hear, and came down again with the blue lead coiled in his pocket.", sfx: 'steps-wood' },
       { s: 'ken', f: 'neutral', t: "I've told him where we're going. He isn't coming. He doesn't go out at night; it isn't his job. Somebody ought to be keeping something up here while we're down there. He's very good at it. He doesn't even have to try." },
 
       { place: 'The Well · A Hallway of Doors', time: 'The Red Hour', bg: 'eqx-well-hallway-futons', music: 'eerie' },
@@ -1131,22 +1131,22 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "Junpei's. Asleep. Smiling." },
       { n: "Not his real smile, the big stupid one with his whole face in it. Smaller. Pleased. The smile of somebody who's been told there's nothing to get up for." },
       { n: "The next door: Fuuka, with her headphones on, on the pillow, asleep, smiling. The next: Hanni, curled on her side for once, both hands under her cheek, smiling. Then Akihiko, flat on his back with his arms at his sides, his knuckles taped, his face slack and pleased. Mitsuru. Yukari. Haechan. Aigis, her eyes shut, which they never were. Hyein. Yunjin." }, // Dec 13 2026 (review) (part 11: Aigis put back as eight; the count needs ten before Ken's mother, Hyein is nine, and the dead.aigis line says she's on eight: the floor keeps the dead, like Shinjiro)
-      { n: "And Ken's voice, from everywhere, from nowhere, from the ceiling lights that gave no light, in the tone he used for reports. Very correct. Counting." },
-      { n: "*One. Two. Three. Four.*" },
+      { n: "And Ken's voice, from everywhere, from nowhere, from the ceiling lights that gave no light, in the tone he used for reports. Very correct. Counting.", sfx: 'glitch' },
+      { n: "{%*One. Two. Three. Four.*%}" },
       { n: "It counted as they walked. A number for each door, as they passed it, as if it were walking with them. *Eight. Nine. Ten.* Solar heard the real Ken beside her stop breathing on *nine*, on Hyein, and start again." },
       { ifFlag: 'dead.aigis', then: [
         { s: 'ken', f: 'sad', t: "...Aigis-san's here. On eight. Asleep. She never sleeps. She's smiling like she's been told she can stop." }
       ] },
-      { n: "*Eleven.*" },
+      { n: "{_*Eleven.*_}" },
       { n: "A woman Solar had never seen. Thirty, maybe, with a tired kind face and her hair in a clip, asleep on her side with one hand under her cheek and a shopping bag folded neatly on the floor beside the pillow. Smiling." },
       { n: "Ken's knees went. Not all the way. Solar caught his arm, and he stood, and looked, and didn't say anything for a long time, and when he did it was in the report voice, every word in its place." },
       { s: 'ken', f: 'neutral', t: "...That's my mom. That's the clip. She had it on. She was coming home from the shops." },
       { s: 'ken', f: 'sad', t: "It's got her as well. It's kept her. Behind a door. With a futon on it. She looks so— she looks like it never happened." },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "*Twelve.* Shinjiro. On his back, in his coat, the long one, whole, not a mark on it, his right hand open on the quilt. Smiling. Ken stopped dead in front of the door. Koromaru went very still against his leg and didn't make a sound." },
-        { s: 'ken', f: 'sad', t: "...It doesn't know. It's the old number. It's the summer number. It doesn't know anything's happened." },
+        { s: 'ken', f: 'sad', t: "...It doesn't know. It's the old number. It's the summer number. {.It doesn't know anything's happened..}" },
         { s: 'ken', f: 'serious', t: "Or it knows. And it doesn't care. It's got him anyway. It's kept him. Down here. Asleep. He looks so—" },
-        { n: "He didn't finish. He looked at the face on the pillow for a long time, the smile on it that Shinjiro had never once worn in his life, and his own face went very hard, and very old, and he walked on." }
+        { n: "He didn't finish. He looked at the face on the pillow for a long time, the smile on it that Shinjiro had never once worn in his life, and his own face went very hard, and very old, and he walked on.", sfx: 'steps-concrete' }
       ], else: [
         { n: "*Twelve.* Shinjiro. On his back, his arms crossed on his chest, the way Yukari made him lie in the kitchen. Smiling. Ken looked at the face and his mouth went tight." },
         { s: 'ken', f: 'neutral', t: "...He doesn't smile like that. Ever. He smiles like he's annoyed about it. This one's not annoyed about anything." }
@@ -1159,7 +1159,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "He'd gone ahead. Solar hadn't seen him go. One moment he'd been against Ken's leg, and now he was there, at the end, across the fourteenth futon, the way he lay across the dorm door every night, keeping it. He didn't growl. He didn't move. He looked at Ken, and his tail moved once on the quilt, slowly, and stopped." },
       // CG: eqx-fourteen — a long red-lit underground apartment corridor lined with shut front doors, a made futon across each threshold with a sleeping smiling figure in it, and at the far end a small empty futon with its quilt turned down, a white dog lying across it sideways with his chin on the pillow, watching a boy in a school coat who stands a few steps away with a small notebook in his hand.
       { cg: 'eqx-fourteen' },
-      { n: "*Fourteen,* said the voice again, Ken's voice, gently, the way you'd say it to somebody who'd lost their place. And then, as if it had always been part of the count: *Fourteen. Lie down, Ken. Then it'll be the same every night. Forever. Isn't that what you wanted? Everybody, all the time, behind the door. You'd never have to count again.*" },
+      { n: "*Fourteen,* said the voice again, Ken's voice, gently, the way you'd say it to somebody who'd lost their place. And then, as if it had always been part of the count: *Fourteen. Lie down, Ken. Then it'll be the same every night. Forever. Isn't that what you wanted? Everybody, all the time, behind the door. You'd never have to count again.*", sfx: 'glitch' },
       { n: "Ken stood there with the notebook in his hand. Solar saw his shoulders. She saw them want it. She saw the whole small body lean, a centimeter, toward the empty futon with the turned-down quilt, the way you lean toward a warm room when you've been out in the cold all day, and she saw the dog across it, not moving, not looking away, keeping it." },
       { s: 'ken', f: 'sad', t: "...It's right. That's the worst part. It's what I said. On the bench. I said it out loud. *Everybody, all the time, behind the door, with Koromaru on it.*" },
       { s: 'ken', f: 'sad', t: "And here it is. Everybody. Asleep. Smiling. Nobody going out. Nobody on any list. And Koromaru on the door." },
@@ -1171,13 +1171,13 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "Ken's head came round. He looked at her. Then, after a beat, his voice came in with hers, small and then less small, the report voice, very correct, and the two of them counted the dorm out loud in a corridor at the bottom of a well, the real one, the full one, the fathers on the third floor and the Kims in Mitsuru's room and Solji and Jaesang in Yukari's and Mitsuru on the couch under the terminal; every one; and the voice from the ceiling went on counting the old way under them, *five, six*, and they went on over it, *fourteen, fifteen, sixteen*, past where it stopped, past where it knew how to go, to the last door at home and the last name." },
           { n: "They said the number together, the real one, the one that was higher than fourteen. And the voice from the ceiling said *fourteen*, and then nothing, as if it had come to the end of a page and found the next one blank." },
           { s: 'ken', f: 'neutral', t: "...And one more. With Koromaru." },
-          { n: "And he didn't look at the futons. He looked at the dog. And the dog got up, unhurried, off the fourteenth futon, and shook himself, ears flapping, the way you'd fix your hair if you didn't have hands, and came, and sat on Ken's foot." }
+          { n: "And he didn't look at the futons. He looked at the dog. And the dog got up, unhurried, off the fourteenth futon, and shook himself, ears flapping, the way you'd fix your hair if you didn't have hands, and came, and sat on Ken's foot.", sfx: 'cloth' }
         ] },
         { t: "You can stop, Ken. You don't have to count anyone. Whichever you choose.", notes: 3, flag: 'eqx-ken-stopped-count', tally: { choose: 1 }, then: [
           { n: "He looked at her. Then at the corridor. All the doors, all the futons, all the smiling faces of everyone he'd ever counted, kept, asleep." },
           { n: "He closed the notebook. He put it in his inside pocket, and buttoned the pocket, and stood for a moment with his hand flat on the outside of his coat over it." },
           { n: "And then he said it. Not to her. To the corridor. To the doors, and the futons, and the voice in the ceiling that was his own. Quietly, the way he'd said it to the dog in the front hall, on his knees, with his hand on the white back." }, // Dec 13 2026 (review) (month pin; rank 4 can play in July)
-          { s: 'ken', f: 'neutral', t: "...You can go when you want. I'm just saying." },
+          { s: 'ken', f: 'neutral', t: "...You can go when you want. {.I'm just saying..}" },
           { n: "The voice stopped counting." },
           { n: "Solar didn't see what happened to the futons. She was looking at Ken. When she looked back down the corridor they were empty, all of them, the quilts thrown back, the pillows dented, the way beds look in the morning when people have got up and gone to school; and the doors were still shut; and nobody was asleep in front of any of them." },
           { n: "Koromaru got up off the fourteenth futon on his own, when he was ready, and shook himself, and came, and leaned on Ken's legs, the whole weight." }
@@ -1187,9 +1187,9 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
           { n: "He crouched down. In the middle of the corridor, on the worn linoleum, in his school coat, the way he'd crouched at the far fence of the playground. He put the notebook down beside him on the floor. He held his arms out." }, // Dec 13 2026 (review) (month pin)
           { s: 'ken', f: 'neutral', t: "...Koromaru. Come." },
           { n: "Not firm. Not a command at all. Just a boy calling his dog, in a corridor full of everyone he loved asleep, the one word he'd been saving for something that mattered." },
-          { n: "And Koromaru came. Up off the fourteenth futon all at once and down the corridor like something fired, white against the red, past every door, past every sleeping face without a glance, and hit Ken in the chest and knocked him flat on his back on the linoleum, and stood on him, and Ken lay there with his arms round the dog's neck laughing so hard he couldn't get up." },
+          { n: "And Koromaru came. Up off the fourteenth futon all at once and down the corridor like something fired, white against the red, past every door, past every sleeping face without a glance, and hit Ken in the chest and knocked him flat on his back on the linoleum, and stood on him, and Ken lay there with his arms round the dog's neck laughing so hard he couldn't get up.", sfx: 'run-concrete' },
           { n: "The voice in the ceiling had stopped. Nobody had heard it stop. When Solar looked down the corridor, the futons were empty, every one, quilts thrown back, pillows dented, the way beds look when everybody's got up and gone out; and at the end, the fourteenth, small, was still made, still turned down, still waiting, and nobody was going to lie in it." },
-          { s: 'ken', f: 'happy', t: "...Chapter three. I knew it. I knew I was saving it for something." }
+          { s: 'ken', f: 'happy', t: "...Chapter three. I knew it. {.I knew I was saving it for something..}" }
         ] }
       ] },
       { flag: 'eqx-floor-ken-koromaru-seen' },
@@ -1197,9 +1197,9 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', soft: true },
       { n: "At the dorm Koromaru went to the front door and turned round twice and lay down along the bottom of it, nose to the gap, the way he did every night. Ken's futon was there, square, the quilt turned down at the corner. He looked at it for a long time." },
-      { n: "Then he took the quilt and turned the corner back up. Flat. Unturned. And then he turned it down again himself, the other corner, the left one, which nobody had ever done for him, and got in, in his coat, and put his hand on the dog's back." },
+      { n: "Then he took the quilt and turned the corner back up. Flat. Unturned. And then he turned it down again himself, the other corner, the left one, which nobody had ever done for him, and got in, in his coat, and put his hand on the dog's back.", sfx: 'cloth' },
       { ifChoice: { 'asks.ken-koromaru': 'yes' }, then: [
-        { s: 'ken', f: 'neutral', t: "...Solar-san. The card. You said you'd stay. I rubbed the numbers out." }, // Dec 13 2026 (review) (month pin)
+        { s: 'ken', f: 'neutral', t: "...Solar-san. The card. You said you'd stay. {|}I rubbed the numbers out." }, // Dec 13 2026 (review) (month pin)
         { s: 'ken', f: 'neutral', t: "I'm not taking it back. I'd like to say that. I'm not asking for it back. I'm just saying I've been thinking that you should be able to change your mind as well. If you want. Like I did. You're allowed both. I'd like you to have that. I'm saying it now so it's on record." }
       ], else: [ { ifChoice: { 'asks.ken-koromaru': 'choose' }, then: [
         { s: 'ken', f: 'neutral', t: "...The card's still in my pocket. I took it out tonight, down there, before the corridor, and I didn't read it. I just held it." }, // Dec 13 2026 (review) (month pin)
@@ -1211,7 +1211,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "At eleven Solar came out for water, and stopped on the stairs out of habit, on the step below the landing. Nobody was on it. The notebook wasn't on it. The landing between the second floor and the third was empty, a square of worn boards in the dark with the line of light under three doors along the corridor and the radio on the third floor playing something soft in English." },
       { n: "Then, from above, slippers. Mitsuru, on the fourth-floor landing, in her red dressing gown, looking down through the banisters at the empty step where a boy usually sat. She stood there a long time. Solar, below, in the dark, saw her open her mouth to give the number down the stairwell, and stop, and look at the empty landing." },
       { n: "And close her mouth, and not give it. And stand there anyway, a little while longer, the way you'd stand on a platform after a train has gone that you were only there to see off." },
-      { n: "Then she went back to the command room. And downstairs, in the front hall, Solar heard the boy turn over in his sleep, and the dog's tail thump twice on the boards, and nobody counting anything at all, for the first time since August, in the whole full house." }
+      { n: "Then she went back to the command room. And downstairs, in the front hall, Solar heard the boy turn over in his sleep, and the dog's tail thump twice on the boards, and nobody counting anything at all, for the first time since August, in the whole full house.", sfx: 'thud' }
     ] },
     // Rank 9 (after 1/4, Tuesday, winter break: the playground in winter, then the dorm's front step at dusk). Ken's new list
     // (Act V 12/23: he stopped writing names and started THINGS WE DID); 12/21, when he caught Koromaru in midair at the
@@ -1233,7 +1233,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { cg: null },
       { n: "Koromaru got up off Ken's shoes and came and sat on hers instead, the whole warm weight of him, and looked up at her with his ears soft. He'd done that every time since the twenty-first. Checked. As if she might have come back from somewhere different." },
       { s: 'ken', f: 'neutral', t: "He's been doing that to everybody. Sitting on their feet. Mitsuru-san says it's surveillance. Yukari-san says it's love. I think it's both. I don't think he knows there's a difference." },
-      { n: "He opened the rocket notebook on his knee. The pages were full already. Two weeks, and half the book. Numbered lines, one thing each, in his careful hand, and some in other hands: she saw Fuuka's tidy one, and Hyein's round one, and somebody's in Korean, and one in pencil that she was fairly sure was Akihiko's because it was all capitals and had been gone over twice." },
+      { n: "He opened the rocket notebook on his knee. The pages were full already. Two weeks, and half the book. Numbered lines, one thing each, in his careful hand, and some in other hands: she saw Fuuka's tidy one, and Hyein's round one, and somebody's in Korean, and one in pencil that she was fairly sure was Akihiko's because it was all capitals and had been gone over twice.", sfx: 'page' },
       { n: "*1. Junpei-san brought a banner to the station in April that said WELCOME BACK and spelled it wrong.*" },
       { n: "*2. Mitsuru-san let Koromaru on the couch. Once. She said it was a mistake. It was not a mistake.*" },
       { n: "*3. Fuuka-san heard everybody for a whole year and never once said she was tired.*" },
@@ -1259,7 +1259,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { choose: [
         { t: "Can I write one?", notes: 3, flag: 'eqx-ken-did-solar', then: [
           { s: 'ken', f: 'happy', t: "Yes. Yes. I was going to ask. I wasn't going to ask. I was going to leave it open and see if you did." },
-          { n: "He gave her the pen and turned to the next empty line, and she held it over the paper for a while, the way you'd hold your hand over a stove to see if it was on, and then wrote." },
+          { n: "He gave her the pen and turned to the next empty line, and she held it over the paper for a while, the way you'd hold your hand over a stove to see if it was on, and then wrote.", sfx: 'scratch' },
           { n: "*41. Ken caught him.*" },
           { n: "Ken read it upside down. His face didn't move. Then it did, all at once, the chin, the difficult thing, and he looked away very hard at the swings." }
         ] },
@@ -1275,10 +1275,10 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       ] },
       { s: 'ken', f: 'serious', t: "Can I tell you about the door. The twenty-first. I haven't told anybody. Not properly. Mitsuru-san asked me to write a report and I wrote one and it was all true and it didn't say anything." },
       { n: "Koromaru, on her feet, went very still. Not frightened. Listening. The way he listened at the gap under the front door." },
-      { s: 'ken', f: 'neutral', t: "He went past you. On the step. I saw him go. He's never gone for anybody. Not once since he came to us. Not the men in the bridge. Not the things in the Well. He growls. He stands in front. He doesn't *go*." }, // Dec 13 2026 (review) (Solstice is last year; Koromaru joined the dorm in it)
+      { s: 'ken', f: 'neutral', t: "He went past you. On the step. I saw him go. He's never gone for anybody. Not once since he came to us. Not the men in the bridge. Not the things in {!the Well!}. He growls. He stands in front. He doesn't *go*." }, // Dec 13 2026 (review) (Solstice is last year; Koromaru joined the dorm in it)
       { s: 'ken', f: 'neutral', t: "And I didn't call him. That's what I keep thinking. Every time it ever mattered, I called him. And it mattered. And I didn't say it. I didn't say anything." }, // Dec 13 2026 (review) (saving *come* is only on eqx-ken-come, and it is spent on eqx-ken-come-used)
       { s: 'ken', f: 'serious', t: "I just jumped. Off the stairs. Three steps. I don't remember the stairs. I remember the air. And then I had him. Round the middle. And we went in the snow. And her hand went past over us and hit the door. I heard it hit. Like an axe." },
-      { s: 'ken', f: 'sad', t: "If I'd called him he'd have stopped. He always stops when I call. He'd have stopped on the step and turned round and looked at me. Right under it. Right where it was going." },
+      { s: 'ken', f: 'sad', t: "If I'd called him he'd have stopped. He always stops when I call. He'd have stopped on the step and turned round and looked at me. Right under it. {~Right where it was going.~}" },
       { s: 'ken', f: 'sad', t: "So I'm glad I didn't call. And I'm— I don't know what the word is. The one time it mattered most, the right thing was not to call him." }, // Dec 13 2026 (review) (same)
       { choose: [
         { t: "You didn't need a word. You needed your arms. You had them.", notes: 3, then: [
@@ -1301,7 +1301,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "Nana was upstairs. That night. On your door. He didn't come down. I used to think that was him not knowing. I don't now. I think he was keeping his. Koromaru had the front and he had yours. They shared it out in August and nobody told us." }, // Dec 29 2026 (Kat): bring nana
 
       { place: 'Iwatodai Dorm · Front Step', time: 'Evening', bg: 'iwatodaidorm-front-winter', music: 'tender', soft: true },
-      { n: "They walked home the long way, past the station, because Koromaru still wouldn't go past the post office on the river road, and nobody had asked him to since December. The town had lit up early. Rice-straw New Year decorations on the doors, going brown at the edges now, and the konbini's windows full of light, and somebody's radio playing the same New Year song it had played for a week." },
+      { n: "They walked home the long way, past the station, because Koromaru still wouldn't go past the post office on the river road, and nobody had asked him to since December. The town had lit up early. Rice-straw New Year decorations on the doors, going brown at the edges now, and the konbini's windows full of light, and somebody's radio playing the same New Year song it had played for a week.", sfx: 'steps-snow' },
       { n: "Nana had never gone as far as the post office in the first place. He walked on Ken's right, on the blue lead, at his own speed, and the other two walked at it with him, and at every lit window they passed he stopped and looked in, politely, in case it was his." }, // Dec 29 2026 (Kat): bring nana
       { n: "On the dorm's front step Ken stopped and looked at the doorframe. Everyone looked at the doorframe now; you couldn't not. Four long pale gouges across the wood at the height of a small dog's head, deep, splintered at the edges, where something that wasn't a hand had hit it on the twenty-first. Mitsuru had had a carpenter come. Ken had asked the carpenter not to fill it in. Mitsuru had, after a very long pause, agreed." },
       { s: 'ken', f: 'neutral', t: "I measure it. Every day. With the ruler. In case it changes." },
@@ -1329,16 +1329,16 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
     // pencil) or eqx-ken-fourth-his (she leaves the date to him). Cosmetic. Koromaru is never hurt or in danger.
     { after: '2/20', title: '10: allowed both', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
       { bg: 'eqx-shrine-playground' },
-      { n: "It was the first day all year that smelled of anything but cold. Not warm. Wet; the frost going out of the ground at last, and the gravel in the playground dark with it, and the bare ginkgo dripping, and somewhere up behind the shrine hall a plum tree the priests had planted forty years ago had come out overnight in a white so sudden it looked like a mistake." }, // Dec 13 2026 (Kat's answers) (rank 10 can play on any of his days after 2/20)
+      { n: "It was the first day all year that smelled of anything but cold. Not warm. Wet; the frost going out of the ground at last, and the gravel in the playground dark with it, and the bare ginkgo dripping, and somewhere up behind the shrine hall a plum tree the priests had planted forty years ago had come out overnight in a white so sudden it looked like a mistake.", sfx: 'drip' }, // Dec 13 2026 (Kat's answers) (rank 10 can play on any of his days after 2/20)
       { n: "Ken was on the swing. He was too big for it and knew he was and was swinging anyway, not high, his school shoes scraping a groove in the wet gravel at the bottom of every arc, and Koromaru was sitting in front of him exactly out of range, watching him go back and forth with the patient expression of a dog who has seen a great many foolish things and loves all of them." },
       { n: "Nana had the bench. He'd got up on it by himself in January and nobody had had the heart, and he lay along the whole of it now with his chin on the armrest and the blue lead hanging down, watching the swing go, his eyes moving and nothing else." }, // Dec 29 2026 (Kat): bring nana
       { s: 'ken', f: 'neutral', t: "Solar-san. I'm on a swing. I'm aware. I'm twelve. Twelve's allowed swings. I checked." },
       { n: "His hands, on the chains, were bandaged. Both palms. Rope burn, from the eighteenth; she'd seen them in the courtyard at dawn, raw, and Yukari had done them on the paving with her hands lit up and they hadn't fully taken, because Yukari had been doing everybody's and had run out." },
       { s: 'ken', f: 'neutral', t: "They don't hurt anymore. Much. Mitsuru-san made me show her twice a day. She says rope burn is the most common injury in mountaineering. I said we weren't mountaineering. She said *close enough, Amada*, and wrote it down." },
       { ifFlag: 'dead.junpei', then: [
-        { n: "He stopped swinging. He let the swing slow by itself, scrape, scrape, until he was just sitting on it, with his bandaged hands on the chains, looking at the gravel." },
+        { n: "He stopped swinging. He let the swing slow by itself, scrape, scrape, until he was just sitting on it, with his bandaged hands on the chains, looking at the gravel.", sfx: 'creak' },
         { s: 'ken', f: 'neutral', t: "I was holding the people under him. On the next strand. Junpei-san said *Ken's got them*. He said it to Akihiko-san. He said it loud so Akihiko-san would hear." },
-        { s: 'ken', f: 'sad', t: "I did have them. I had Hyein-san and Mrs. Kim and Mr. Kim and the bottom of the rope. I had them for two minutes. I couldn't feel my hands. I didn't let go." },
+        { s: 'ken', f: 'sad', t: "I did have them. I had Hyein-san and Mrs. Kim and Mr. Kim and the bottom of the rope. I had them for two minutes. I couldn't feel my hands. {|}I didn't let go." },
         { s: 'ken', f: 'sad', t: "He said my name. That's the last thing he said to anybody up there. *Ken's got them.* So that's what I did. That's the last thing I did that he saw." },
         { n: "He took the rocket notebook out of his coat. It was a different notebook now. Thicker. He'd glued a second one into the back of the first, carefully, with craft glue, so it would go on. He opened it near the end, to a page with a heading she'd heard about and hadn't seen." },
         { n: "*JUNPEI-SAN.* And under it, numbered, in Ken's small careful pencil, page after page." },
@@ -1352,7 +1352,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
             { n: "He did it. It was terrible. Koromaru barked at it, once, outraged, and Ken laughed, and the laugh went over into the other thing halfway, and he let it, on the swing, with the notebook open on his knee, and the dog came and put his head in his lap and stayed." }
           ] },
           { t: "(Sit on the next swing. Don't say anything.)", notes: 3, then: [
-            { n: "She sat on the next swing. It creaked. She was too big for it too. They sat side by side on two swings in a wet playground with their feet in the gravel and didn't swing, and he turned the pages of Junpei slowly with his bandaged fingers, and she didn't read over his shoulder, and every now and then he made a small sound through his nose that was nearly a laugh, at a line, and once he turned the book round and pointed at one, without a word, and it said *87. He wore the tiger mask to breakfast*, and she laughed out loud, and so did he." }
+            { n: "She sat on the next swing. It creaked. She was too big for it too. They sat side by side on two swings in a wet playground with their feet in the gravel and didn't swing, and he turned the pages of Junpei slowly with his bandaged fingers, and she didn't read over his shoulder, and every now and then he made a small sound through his nose that was nearly a laugh, at a line, and once he turned the book round and pointed at one, without a word, and it said *87. He wore the tiger mask to breakfast*, and she laughed out loud, and so did he.", sfx: 'creak' }
           ] }
         ] }
       ], else: [
@@ -1372,13 +1372,13 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "At dusk Koromaru got up and went. The way he'd gone every evening since May; across the playground, up the stone path, past the torii and the shut hall with its unlit lanterns and the new white plum blossom gone gray in the failing light, to the top of the old steps on the river side of the hill. And sat, square, front paws together, and looked down." },
       { n: "Nana came as far as the torii and sat down in the path, as he did every evening, and Ken looped the blue lead over the post of the notice board, as he did every evening, and went on up without it." }, // Dec 29 2026 (Kat): bring nana
       { n: "Ken had a lead in his coat pocket. New, red, still stiff from the shop, the clasp shiny. He'd bought it on the nineteenth, the morning after the rope, because Mitsuru had said nobody, nobody at all, would go down on the fifth of March without someone holding on to them, and Ken had taken that to include the dog. Koromaru had never worn one in his life. He'd looked at it in the shop with an expression of deep personal betrayal, and Ken hadn't clipped it on since. He carried it everywhere. Practice, he said. For his hands." },
-      { n: "Ken knelt beside him on the cold stone at the top of the steps. Below them the town was coming on, light by light, the river going from silver to black, and over the far wall the persimmon tree in a garden nobody lived in any more, bare, black, a shape against the last of the sky." },
+      { n: "Ken knelt beside him on the cold stone at the top of the steps. Below them the town was coming on, light by light, the river going from silver to black, and over the far wall the persimmon tree in a garden nobody lived in any more, bare, black, a shape against the last of the sky.", sfx: 'cloth' },
       { s: 'ken', f: 'neutral', t: "He was the priest's. You know. He waited here for him. Every day. On his own. For a whole year before I came. Mitsuru-san says he stopped because he understood that the priest wasn't coming." },
       { s: 'ken', f: 'serious', t: "I don't think he stopped. I think he just started bringing me. So he'd have someone to wait with." },
       { n: "He took the lead out of his pocket and held it in both bandaged hands. He didn't clip it on. He looked at the clasp, and at the collar, a hand's width apart, and then he opened the clasp and shut it again in the air, on nothing, and it made a small click in the quiet, and Koromaru's ears went up at the sound and he looked round at Ken; and Ken didn't look back at him. Ken looked down the steps." },
       { s: 'ken', f: 'neutral', t: "...You can go when you want. I'm just saying. I'm not saying go. I'm not saying stay. I'm not saying come." },
       { s: 'ken', f: 'neutral', t: "I'm going to sit here. That's all. You do what you like. I'll be here either way. I'm allowed both. So are you." },
-      { n: "And he sat down on the top step, with the lead coiled in his lap, and put his hands between his knees, and didn't touch the dog." },
+      { n: "And he sat down on the top step, with the lead coiled in his lap, and put his hands between his knees, and didn't touch the dog.", sfx: 'soft' },
       { n: "Koromaru looked at him for a long moment. Then he looked down the steps." },
       { n: "Then he went." },
       { n: "Down. Not running. Walking, the way he walked in the town when it was crowded, steady, his white back going down step by step into the dusk under the trees, twenty steps, thirty, until he was a pale shape at the bottom where the steps met the road, and he stopped there, and sat, and looked along the road toward the river, the way you'd look along a platform for a train." },
@@ -1395,11 +1395,11 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
         ] },
         { t: "(Hold out your hand for the lead. Hold it for him, so his hands are free.)", notes: 3, then: [
           { n: "She held out her hand. He looked at it, and at the lead in his lap, and then, after a second, put the lead in her hand, coiled, and opened his own hands on his knees, bandaged palms up, empty." },
-          { s: 'ken', f: 'neutral', t: "...Thank you. That's better. I couldn't stop holding it. You're holding it now, so it doesn't count as holding him." }
+          { s: 'ken', f: 'neutral', t: "...Thank you. That's better. {.I couldn't stop holding it..} You're holding it now, so it doesn't count as holding him." }
         ] }
       ] },
       { n: "It took eleven minutes. Ken said so afterwards; he'd counted, under his breath, he couldn't help it, he said, it was the stairs rule, minutes were stairs. The lamps came on along the river road one by one. A bicycle went past the foot of the steps with its dynamo whining and the dog didn't turn his head. A crow said something rude from the ginkgo and went." },
-      { n: "Then Koromaru got up. Not because anything had happened. Nothing had happened on the road. He got up the way you'd get up from a bench where you'd sat for long enough, and shook himself, ears flapping, and turned round, and looked up the steps." },
+      { n: "Then Koromaru got up. Not because anything had happened. Nothing had happened on the road. He got up the way you'd get up from a bench where you'd sat for long enough, and shook himself, ears flapping, and turned round, and looked up the steps.", sfx: 'cloth' },
       { n: "At Ken. Thirty steps up, in the dusk, sitting very still with his hands open on his knees." },
       { n: "And came. Not fast. Not called. Step by step, the white back coming up out of the dark under the trees, steady, the way he'd gone down, until he was at the top, and he walked once all the way round Ken where he sat, slowly, the way he walked round people who were going to be sad; and then lay down across Ken's feet, the whole weight of him, with his chin on Ken's shoe, and sighed." },
       { cg: null },
@@ -1413,7 +1413,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "...He's never done that. He's telling him something. I think it's that he went down the steps, and he came back up them." },
 
       { place: 'Iwatodai · Behind the Strip', time: 'Night', bg: 'eqx-iwatodai-corner-lot', music: 'tender', soft: true },
-      { n: "On the way home Ken took them past the corner lot. He didn't say he was going to. He just turned down the street behind the Strip, two streets back, where the shops gave out, and stopped at the chain-link fence by the vending machine, and Koromaru sat down facing him, not the car park, the way he always did." },
+      { n: "On the way home Ken took them past the corner lot. He didn't say he was going to. He just turned down the street behind the Strip, two streets back, where the shops gave out, and stopped at the chain-link fence by the vending machine, and Koromaru sat down facing him, not the car park, the way he always did.", sfx: 'steps-concrete' },
       { n: "There were flowers on the fence. Not the October ones; those had gone brown and been taken down. New ones. A small bunch of white plum, from the shrine, tied with string, very neatly, with a bow." },
       { s: 'ken', f: 'neutral', t: "I came this morning. Before the swings. I don't come in February usually. It isn't her day. I just wanted to tell her about the steps before I did it, in case I didn't." },
       { ifFlag: 'dead.shinjiro', then: [
@@ -1428,7 +1428,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { s: 'ken', f: 'neutral', t: "I'd just like your name to be on the day. In case. So if you are, it's already there. And if you aren't, it's there anyway, and I'll know you would have." },
       { choose: [
         { t: "Write it in pencil. Then it's there, and it's mine to rub out.", notes: 3, flag: 'eqx-ken-next-fourth', then: [
-          { n: "He looked at her. Then he smiled, the real one, the one that opened his whole face, and took a pencil out of his top pocket and the little next-year diary out of his coat, already, he'd brought it, of course he'd brought it, and turned to October, and wrote her name in the box beside the fourth, in pencil, very small, under his own and the other name in pen." },
+          { n: "He looked at her. Then he smiled, the real one, the one that opened his whole face, and took a pencil out of his top pocket and the little next-year diary out of his coat, already, he'd brought it, of course he'd brought it, and turned to October, and wrote her name in the box beside the fourth, in pencil, very small, under his own and the other name in pen.", sfx: 'scratch' },
           { s: 'ken', f: 'happy', t: "Pencil. That's correct. That's exactly correct. That's allowed both." }
         ] },
         { t: "That's yours to write, Ken. I'd be glad to be on it.", notes: 3, flag: 'eqx-ken-fourth-his', then: [
@@ -1446,8 +1446,8 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "And the other dog on the other side, on the blue lead, at the end of Ken's right arm. One on a lead and one not. Ken looked from one to the other for most of a street, and then said that it was the same thing, really, if you thought about it, and Solar didn't ask him which thing." }, // Dec 29 2026 (Kat): bring nana
       { n: "At the dorm Koromaru went up the step past the four pale gouges in the doorframe, and turned round twice, and lay down across the inside of the door, nose to the gap; and Ken stood in the hall and looked at him lying there for a while, and then didn't lay out his own futon in the hall, for the first time since April." },
       { s: 'ken', f: 'neutral', t: "...He's got the door. He's always had it. I'm going to sleep in my room. In my bed. Upstairs. He knows where I am." },
-      { s: 'ken', f: 'neutral', t: "And Nana's got yours. I've checked. Twice. That's both doors." }, // Dec 29 2026 (Kat): bring nana
-      { n: "He went up. Solar heard him counting on the stairs, under his breath, the steps, *eleven, twelve, thirteen*, and on the landing, very firmly, the way you'd write a thing in pen: *that's the stairs, that's all*. And then a door, and quiet, and the dog's tail thumping twice on the boards in the dark hall, to nobody in particular, the way you'd say goodnight to a whole house." }
+      { s: 'ken', f: 'neutral', t: "And Nana's got yours. I've checked. Twice. {.That's both doors..}" }, // Dec 29 2026 (Kat): bring nana
+      { n: "He went up. Solar heard him counting on the stairs, under his breath, the steps, *eleven, twelve, thirteen*, and on the landing, very firmly, the way you'd write a thing in pen: *that's the stairs, that's all*. And then a door, and quiet, and the dog's tail thumping twice on the boards in the dark hall, to nobody in particular, the way you'd say goodnight to a whole house.", sfx: 'steps-wood' }
     ] }
   ],
   // After MAX. Shown in order, then rotated, at the playground. Koromaru is never hurt or in danger in any of them.
@@ -1456,7 +1456,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { bg: 'eqx-shrine-playground', music: 'joy' },
       { n: "Ken was teaching Koromaru a new trick. He'd been teaching him for nine days. The trick was *sit with someone who's sad*, and he'd decided, Ken said, that it was the most important trick a dog could know, and that Koromaru already knew it better than any dog in Japan, and that he was teaching it to him anyway, formally, so it would be on record." },
       { n: "Nana was lying across the bottom of the slide, so that nobody could have used it. He wasn't in the study. Ken had ruled him out on the first day, as a professional." }, // Dec 29 2026 (Kat): bring nana
-      { s: 'ken', f: 'neutral', t: "Solar-san. You're here. Good. I need a sad person. Can you be sad. Just for a minute. It's for science." },
+      { s: 'ken', f: 'neutral', t: "Solar-san. You're here. Good. I need a sad person. Can you be sad. Just for a minute. {|}It's for science." },
       { choose: [
         { t: "(Sit on the bench and look tragic.)", notes: 3, then: [
           { n: "She sat on the bench and looked tragic. It wasn't hard; she just thought about the rocket notebook. Koromaru looked at her, and at Ken, and at her again, and then came and sat on her feet, the whole weight, and put his chin on her knee and looked up at her with enormous patient eyes, and Ken wrote something down." },
@@ -1478,7 +1478,7 @@ window.EqxNanaHere = window.EqxNanaHere || (() => { try { const g = window.FemcG
       { n: "Ken had the kitchen. He was making onigiri for the whole house, for the morning, for no reason he'd explain; one for everybody and a few over, in rows on the counter on wax paper, salted, every one wrapped in a strip of nori cut to exactly the same width with a ruler. The metal one." }, // Dec 13 2026 (Kat's answers) (head count loosened)
       { s: 'ken', f: 'neutral', t: "I'm practicing. For when it's just us. However many us is. Forty's too many. I know it's too many. I'd like to practice too many while I can." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "She washed her hands and stood beside him and made them badly, lopsided, too much rice, and he didn't correct her, and put hers in their own row at the end, and labeled the row in pencil on the wax paper: *SOLAR-SAN'S (STRUCTURAL)*." }, // Dec 13 2026 (Kat's answers) (American spelling)
-      { n: "Koromaru sat in the kitchen doorway with his nose working, the whole time, perfectly still, a model of restraint; and when they'd finished, Ken gave him the end of the rice off the paddle, which was against Mitsuru's rules, and looked at Solar while he did it, and she didn't say anything, and he wrote it down in the rocket book as a thing they did." },
+      { n: "Koromaru sat in the kitchen doorway with his nose working, the whole time, perfectly still, a model of restraint; and when they'd finished, Ken gave him the end of the rice off the paddle, which was against Mitsuru's rules, and looked at Solar while he did it, and she didn't say anything, and he wrote it down in the rocket book as a thing they did.", sfx: 'scratch' },
       { n: "Nana lay across the doorway behind him and wasn't a model of anything. Ken gave him the last of the rice too, off the flat of his hand, and Nana took it the way a bishop takes something he's been handed at a door, and Ken wrote that down as well, on the next line, as a separate thing." }, // Dec 29 2026 (Kat): bring nana
     ] }
   ]

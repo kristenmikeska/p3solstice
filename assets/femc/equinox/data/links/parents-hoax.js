@@ -130,7 +130,7 @@
         { n: "Her father had never read a sign in his life. That was her mother's job. On every holiday in every life, her mother read every sign in every museum and temple and rest stop out loud, and her father stood behind her eating something, reading none." },
         { ifEvent: 'eqx-1122', then: [
           { s: 'kim-dad', f: 'neutral', t: "She can't come out after dark. Not yet. She sits up all night with the lamp on and I sit on the floor. She asked me to come and read them for her. She said, *if nobody reads the signs, Jaeseok, we'll do it all wrong*." },
-          { s: 'kim-dad', f: 'sad', t: "So I'm reading them. I'm very slow. I keep stopping to look at the trees." }
+          { s: 'kim-dad', f: 'sad', t: "So I'm reading them. {|}I'm very slow. I keep stopping to look at the trees." }
         ], else: [
           { s: 'kim-dad', f: 'neutral', t: "Solar-ya. Look. I'm reading the signs. Every one. She'd be amazed. She'd say, *who are you and what have you done with my husband*." },
           { s: 'kim-dad', f: 'neutral', t: "I'm writing them down. For when she's back. She'll want to know what they said. She hates missing a sign." }
@@ -158,7 +158,7 @@
             { n: "That was all. He didn't argue. He'd never argued with anyone in his life; that was her mother's department too. He put his hand on her head, once, heavily, the way he'd pat a dog he'd been told not to feed, and went back to the signs, and stood in front of the next one for a long time without reading it." }
           ] }
         ] },
-        { n: "He tied his fortune to the rack at the end, the way the sign said to, though it was a good one. He said she'd want it tied properly. Then he walked her down the steps, all of them, one at a time, slowly, and at the bottom he stopped and looked back up at the torii." },
+        { n: "He tied his fortune to the rack at the end, the way the sign said to, though it was a good one. He said she'd want it tied properly. Then he walked her down the steps, all of them, one at a time, slowly, and at the bottom he stopped and looked back up at the torii.", sfx: 'steps-concrete' },
         { s: 'kim-dad', f: 'neutral', t: "She'd have gone ahead. She'd be at the bottom already. *What took you so long.*" },
         { n: "There was nobody at the bottom of the steps. He knew. He said it anyway, cheerfully, to the empty gravel, and took Solar's arm, and walked her home." }
       ], else: [
@@ -166,12 +166,12 @@
         { n: "Naganaki Shrine on a Saturday evening in September, the heat finally coming off the stones, the trees full of the last cicadas grinding away like something left on, the lanterns along the path just lit. And Mrs. Kim going up the path from sign to sign with her planner open in one hand and a pen in the other, reading. The board at the bottom of the steps with the shrine's history on it. The little placard by the water basin that told you which hand to wash first. The rules for the fortunes. The rules for the wooden plaques. A laminated notice about not feeding the crows." },
         { n: "She read each one all the way through, frowning, and then wrote something in the planner, and moved on to the next, the way she'd moved through every museum and temple and rest stop on every holiday of Solar's life in the other one, reading every word on every wall out loud whether anyone was listening or not." },
         { n: "Her father was sitting on the shrine steps with a can of coffee from the vending machine at the bottom, reading none of them." },
-        { s: 'kim-dad', f: 'happy', t: "Solar-ya! Come and sit. This is my favorite sign. Look. It says *vending machine*." },
+        { s: 'kim-dad', f: 'happy', t: "{^Solar-ya^}! Come and sit. This is my favorite sign. Look. It says *vending machine*." },
         { n: "There was a man at the torii in a dark suit in the heat, with an earpiece he kept pushing back in. Kubo. He had a can of the same coffee in his hand, unopened, held at his side like a thing he'd been ordered not to drink and hadn't been able to refuse. Her father waved at him. Kubo bowed." },
         { s: 'kim-mom', f: 'neutral', t: "You're late." },
         { s: 'solar', f: 'neutral', t: "You didn't say a time." },
         { s: 'kim-mom', f: 'neutral', t: "I didn't need to say a time. You know what time I mean. I've meant the same time for eighteen years." },
-        { n: "She closed the planner on her pen. She looked at her daughter the way she'd looked at her across the kitchen table on the first morning back after the retreat, in another December, in a steel-doored apartment on a hill, with her coat still on and the school's phone call still in her face. The crossword look. A woman who already had most of the letters and was waiting for you to give her the rest." },
+        { n: "She closed the planner on her pen. She looked at her daughter the way she'd looked at her across the kitchen table on the first morning back after the retreat, in another December, in a steel-doored apartment on a hill, with her coat still on and the school's phone call still in her face. The crossword look. A woman who already had most of the letters and was waiting for you to give her the rest.", sfx: 'book-close' },
         { s: 'kim-mom', f: 'serious', t: "Sit down. Not there. There, in the lantern. I want to read you." },
         { n: "Solar sat on the step. Her mother didn't. She stood over her on the gravel with the planner against her chest." },
         { s: 'kim-mom', f: 'serious', t: "Nine days. In exam week. A *council retreat*. Nobody signed a form. Your phone went to voicemail for nine days and then you walked in the front door on a Thursday morning thinner than when you left and told me it was a retreat." },
@@ -184,7 +184,7 @@
             { s: 'kim-mom', f: 'neutral', t: "You've been lying to me since you could talk, Solar. I've never once minded. I mind when you do it badly." }
           ] },
           { t: "Yes. This is where I was.", notes: 3, then: [
-            { n: "Her mother's face didn't change. That was the thing about her mother's face. But her hand on the planner tightened, and the pen inside it creaked." },
+            { n: "Her mother's face didn't change. That was the thing about her mother's face. But her hand on the planner tightened, and the pen inside it creaked.", sfx: 'creak' },
             { s: 'kim-mom', f: 'neutral', t: "...Thank you." },
             { s: 'kim-mom', f: 'serious', t: "That's the first true thing you've told me since the retreat. Don't think I'm not counting." }
           ] },
@@ -196,11 +196,11 @@
         { s: 'kim-dad', f: 'neutral', t: "Soyeon. She's here. We're here. Sit down. Have a coffee. It's a very good coffee. It's from a machine." },
         { s: 'kim-mom', f: 'neutral', t: "I'll sit down when I've read the fortunes." },
         { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-amulet-stall', music: 'tender', soft: true },
-        { n: "The fortunes were a hundred yen each, from a wooden box by the amulet stall, folded slips of paper you drew out by shaking a numbered stick through a hole and asking the old woman for the matching drawer. Her mother read the rules for doing it twice and then did it exactly as written. Her father shook the box like a can of paint." },
+        { n: "The fortunes were a hundred yen each, from a wooden box by the amulet stall, folded slips of paper you drew out by shaking a numbered stick through a hole and asking the old woman for the matching drawer. Her mother read the rules for doing it twice and then did it exactly as written. Her father shook the box like a can of paint.", sfx: 'rattle' },
         { s: 'kim-dad', f: 'happy', t: "Read mine. Read mine first. I can't read it. It's all little boxes." },
         { n: "Solar unfolded it. She could read it. Here, everybody could read everything; nobody had ever explained why, and after April nobody asked." },
         { s: 'solar', f: 'happy', t: "Great blessing. Health, good. Lost things, will be found. The person you're waiting for, will come." },
-        { s: 'kim-dad', f: 'happy', t: "Great blessing! Soyeon. Great blessing. I've never had a great blessing in my life. *Lost things will be found*. That's the car keys. That's the time I lost the car keys at the reservoir." },
+        { s: 'kim-dad', f: 'happy', t: "{^Great blessing^}! Soyeon. Great blessing. I've never had a great blessing in my life. *Lost things will be found*. That's the car keys. That's the time I lost the car keys at the reservoir." },
         { s: 'kim-mom', f: 'neutral', t: "You've still lost them. I've got them." },
         { s: 'kim-dad', f: 'happy', t: "And they've been found! By you. It's very accurate." },
         { n: "Her mother didn't hand hers over. She unfolded it herself and read it, all of it, the small print too, frowning, her lips moving, and then held it out to Solar without a word, the way she'd hold out a form for a signature she already knew she wasn't going to like." },
@@ -208,16 +208,16 @@
         { n: "She stopped. She read it again. It said what it said." },
         { s: 'solar', f: 'serious', t: "The person you're waiting for, don't turn back for them." },
         { s: 'kim-mom', f: 'neutral', t: "Rubbish." },
-        { n: "Her mother took it back. She folded it once, sharply, along its crease. And then, because the sign said you did this with a bad one, she tied it to the rack of strings by the stall where the bad fortunes went, among hundreds of others, white paper knots like moths, in a hard double knot, the way you tie something you never want to have to untie." },
+        { n: "Her mother took it back. She folded it once, sharply, along its crease. And then, because the sign said you did this with a bad one, she tied it to the rack of strings by the stall where the bad fortunes went, among hundreds of others, white paper knots like moths, in a hard double knot, the way you tie something you never want to have to untie.", sfx: 'page' },
         { flag: 'eqx-kim-r1-fortune' }, // Dec 13 2026 (Kat's answers) (records that Solar saw the September fortune tied)
         { s: 'kim-mom', f: 'neutral', t: "I always go ahead. Twenty years. Your father's still parking. And I've never turned back for anyone in my life. I don't need a piece of paper to tell me." },
         { s: 'kim-dad', f: 'happy', t: "It's true. She doesn't. I have to catch her up. That's my whole marriage. Catching up." },
         { n: "Solar looked at the knot on the rack. It moved a little among the others in the warm air off the sea. She didn't know why she was looking at it. She made herself look at her mother instead." },
         { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-shrine-night', music: 'night', soft: true },
         { n: "The lanterns had come up properly by the time her mother sat down. On the step, beside Solar, at last, with the planner on her knee and her father on the other side, so that Solar was in the middle the way she'd been in the middle of the back seat on every drive in that life, a parent in front of her on either side." },
-        { n: "Her mother took the car keys out of her jacket pocket. She held them on her open palm. A plain ring, three keys, a little plastic tag from a car wash, a tiny enamel Samoyed with one ear chipped." },
+        { n: "Her mother took the car keys out of her jacket pocket. She held them on her open palm. A plain ring, three keys, a little plastic tag from a car wash, a tiny enamel Samoyed with one ear chipped.", sfx: 'metal' },
         { s: 'kim-mom', f: 'neutral', t: "I had these in my hand. When I came through. I was going out. It was the middle of the night and I'd got my coat on and my bag and these, and I was going out to drive. I didn't know where. Your father was looking for his other shoe." },
-        { s: 'kim-dad', f: 'sad', t: "It was under the bed." },
+        { s: 'kim-dad', f: 'sad', t: "It was {_under the bed_}." },
         { s: 'kim-mom', f: 'neutral', t: "I was going to drive until I found you. That was the whole plan. I didn't have a better one. I've never needed a better one." },
         { s: 'kim-mom', f: 'serious', t: "So here's what's going to happen. When there's a road out of this town, I'm driving you home. I don't care if it's a door, or a bridge, or a hole in the ground under that school. You get in the car. You sit in the back, left side, in my mirror. You don't touch the radio." },
         { s: 'kim-dad', f: 'neutral', t: "She'll move the seat back first." },
@@ -228,7 +228,7 @@
         { n: "It was a question. They both knew it was a question. Her mother had never once in her life asked her for anything she thought Solar might say no to; she'd just told her, so that the no would have to be a fight. This was her asking." },
         { choose: [
           { t: "I heard it. I'll get in the car, Mom.", notes: 3, tally: { cakes: 1, 'asks.parents-hoax': 'yes' }, then: [
-            { n: "Her mother didn't smile. She didn't need to. She put the keys back in her jacket pocket and zipped the pocket and patted it, once, flat, the way you'd pat a thing to make sure it was still there." },
+            { n: "Her mother didn't smile. She didn't need to. She put the keys back in her jacket pocket and zipped the pocket and patted it, once, flat, the way you'd pat a thing to make sure it was still there.", sfx: 'cloth' },
             { s: 'kim-mom', f: 'neutral', t: "Good. In the back. In my mirror." },
             { n: "Her father put his arm round Solar's shoulders and squeezed, hard, and said nothing at all, because her mother had said it." },
             { n: "And something small and warm went out of her. From under her ribs, out into the lantern light, up the steps, she couldn't have said where. Gone. She sat between her parents and felt lighter, and didn't know why lighter felt like that." }
@@ -237,12 +237,12 @@
             { n: "Her mother turned her head and looked at her. Properly. The whole crossword at once." },
             { s: 'kim-mom', f: 'surprised', t: "...You've never asked me to stay anywhere. You've asked me to leave a hundred times. You've shut a hundred doors on me." },
             { s: 'solar', f: 'serious', t: "I'm asking." },
-            { n: "Her mother looked at the keys in her fist. Then she did something Solar had never seen her do, in any life: she put them down. On the step, between them, on the stone, and left her hand flat on top of them." },
+            { n: "Her mother looked at the keys in her fist. Then she did something Solar had never seen her do, in any life: she put them down. On the step, between them, on the stone, and left her hand flat on top of them.", sfx: 'metal' },
             { s: 'kim-mom', f: 'neutral', t: "...Fine. Yes. Fine. If you're asking. Since you're asking." },
             { n: "And something small and warm went out of Solar as she said it, from under her ribs, out into the lantern light, gone. Her father, on the other side, had his hand over his mouth." }
           ] },
           { t: "When I get in a car, it'll be because I picked it. Not because anyone's driving.", notes: 2, tally: { choose: 1, 'asks.parents-hoax': 'choose' }, flag: 'eqx-choose-parents-hoax', then: [
-            { s: 'kim-mom', f: 'serious', t: "...That's not an answer." },
+            { s: 'kim-mom', f: 'serious', t: "...That's {_not an answer_}." },
             { s: 'solar', f: 'neutral', t: "It's mine." },
             { n: "Her mother looked at her for a long time. Then she let out a breath through her nose, short, the one that meant someone had beaten her at cards fairly." },
             { s: 'kim-dad', f: 'happy', t: "She said that to me. Soyeon. In the parking lot at the lake. In 1991. You said, *when I get in a car with you it'll be because I picked it*." },
@@ -272,13 +272,13 @@
         { s: 'kim-mom', f: 'neutral', t: "What took you so long." },
         { s: 'kim-dad', f: 'happy', t: "I was reading the signs." },
         { s: 'kim-mom', f: 'neutral', t: "You've never read a sign in your life." },
-        { n: "Kubo walked behind them along the road to the river. Her father offered him a Kit Kat from his fleece pocket, a purple one, and Kubo, who had been told very firmly not to accept anything from the families, took it, and ate it walking, and said *thank you, sir* with his mouth full." },
+        { n: "Kubo walked behind them along the road to the river. Her father offered him a Kit Kat from his fleece pocket, a purple one, and Kubo, who had been told very firmly not to accept anything from the families, took it, and ate it walking, and said *thank you, sir* with his mouth full.", sfx: 'steps-concrete' },
         { n: "Her mother dropped back. Solar saw her do it: the woman who always went ahead, falling back three steps to walk beside the young man in the dark suit. She looked up at him, at his round face and his slipping earpiece and the purple wrapper in his hand." },
         { s: 'kim-mom', f: 'neutral', t: "Does your mother know where you are?" },
         { n: "Kubo looked down at her, startled. Then he smiled, embarrassed, the way a boy smiles at a teacher. *She thinks I'm in insurance, ma'am. In Okayama. She thinks I sell insurance.*" },
         { s: 'kim-mom', f: 'serious', t: "Mm. Call her." },
         { n: "*Yes, ma'am.*" },
-        { n: "He said it so readily, so exactly in the voice of a boy who would not call his mother, that Solar's father laughed out loud on the dark road, and her mother hit him on the arm without looking, and went ahead again, as she always did, toward the boarding house and its lamp and the persimmon tree over the wall. Kubo pushed his earpiece back in. Solar walked between her father and him the rest of the way and didn't say anything, and kept them both in the corner of her eye, the way you'd keep a candle in the corner of your eye in a room with the window open." }
+        { n: "He said it so readily, so exactly in the voice of a boy who would not call his mother, that Solar's father laughed out loud on the dark road, and her mother hit him on the arm without looking, and went ahead again, as she always did, toward the boarding house and its lamp and the persimmon tree over the wall. Kubo pushed his earpiece back in. Solar walked between her father and him the rest of the way and didn't say anything, and kept them both in the corner of her eye, the way you'd keep a candle in the corner of your eye in a room with the window open.", sfx: 'soft' }
       ] }
     ] },
 
@@ -310,7 +310,7 @@
           ] }
         ] },
         { s: 'kim-dad', f: 'neutral', t: "Home by nine, Solar-ya. She wrote it. I'm only the messenger." },
-        { n: "It was ten past seven. He walked her down anyway, slowly, and at the bottom of the steps looked back up the empty path for a moment, at the lanterns, the way you'd look back for someone who always went ahead." }
+        { n: "It was ten past seven. He walked her down anyway, slowly, and at the bottom of the steps looked back up the empty path for a moment, at the lanterns, the way you'd look back for someone who always went ahead.", sfx: 'steps-concrete' }
       ], else: [
         { n: "Her mother had bought her a planner." },
         { n: "She was holding it out at the top of the shrine steps when Solar came up them that evening: a small Japanese planner, from the stationer at Paulownia Mall, with a cartoon cat on the cover, round-eyed, holding a pencil. The kind sold to middle school girls. The cicadas were almost gone now; there were only a few left in the trees over the path, slow and hoarse, like the end of a record." }, // Dec 13 2026 (review) (their days are Wed/Sat)
@@ -324,11 +324,11 @@
         { s: 'kim-mom', f: 'neutral', t: "Write it down. And after school." },
         { s: 'solar', f: 'neutral', t: "The dorm. Probably. Or—" },
         { s: 'kim-mom', f: 'serious', t: "*Or.* Write down the *or*." },
-        { n: "So she wrote it down. Day by day. Her mother read over her shoulder, every word, the way she read the signs. And on the last school day, when Solar's pen stopped at the evening and hovered, her mother put one finger on the page below it, on the bottom of the day, on the empty space after the last line." }, // Dec 13 2026 (Kat's answers) (weekday pin)
-        { s: 'kim-mom', f: 'serious', t: "And at one in the morning. Where are you at one in the morning, Solar." },
+        { n: "So she wrote it down. Day by day. Her mother read over her shoulder, every word, the way she read the signs. And on the last school day, when Solar's pen stopped at the evening and hovered, her mother put one finger on the page below it, on the bottom of the day, on the empty space after the last line.", sfx: 'scratch' }, // Dec 13 2026 (Kat's answers) (weekday pin)
+        { s: 'kim-mom', f: 'serious', t: "And at one in the morning. {|}Where are you at one in the morning, Solar." },
         { n: "The pen stopped." },
         { s: 'kim-mom', f: 'serious', t: "I walked up to that dormitory the other night. At half past twelve. I couldn't sleep. Your father was asleep. I put my coat on and I walked up the hill because I wanted to see your window, I wanted to see the light in it, that's all, I wasn't going to knock." }, // Dec 13 2026 (Kat's answers) (weekday pin)
-        { s: 'kim-mom', f: 'serious', t: "And the town went red." },
+        { s: 'kim-mom', f: 'serious', t: "And the {_town went red_}." },
         { s: 'kim-mom', f: 'neutral', t: "Everything. The streetlights went off and the sky went the color of the inside of your eyelids, and there were boxes standing in the road where people had been, tall black boxes, and the door of that dormitory was locked, and every light in it was off, and you weren't in it. None of you were in it. I stood on the step in the red and knocked and nobody came." },
         { s: 'kim-mom', f: 'neutral', t: "So I'm asking you. Once. Where are you at one in the morning." },
         { n: "Solar sat on the top step of the shrine with the cat planner on her knee. Her mother's finger was still on the page. It wasn't shaking. Her mother's hands never shook; they went white instead, at the knuckles, and this one was white." },
@@ -349,10 +349,10 @@
             { s: 'kim-mom', f: 'neutral', t: "...Write down *roof*, then. If that's what you want in the book. I'll know what it means. I'll know every time I read it." }
           ] },
           { t: "(Don't say it. Write it. 12:00 — the Well. 2:00 — home.)", notes: 3, flag: 'eqx-kimmom-told', then: [
-            { n: "She didn't say it. She put the pen to the bottom of Friday, under her mother's finger, and wrote it, small and neat, in the format of every line above it: the time, the place, the time home. *12:00. The Well (under school). 2:00, home.*" },
+            { n: "She didn't say it. She put the pen to the bottom of Friday, under her mother's finger, and wrote it, small and neat, in the format of every line above it: the time, the place, the time home. *12:00. The Well (under school). 2:00, home.*", sfx: 'scratch' },
             { n: "Her mother read it. Twice. Her lips moved on the second time." },
             { s: 'kim-mom', f: 'neutral', t: "...The well." },
-            { s: 'kim-mom', f: 'serious', t: "The one I told you not to lean on." },
+            { s: 'kim-mom', f: 'serious', t: "The one I told you not {_to lean on_}." },
             { s: 'solar', f: 'happy', t: "It's not leaning, Mom. It's more like climbing." },
             { s: 'kim-mom', f: 'neutral', t: "...Don't be funny. Not now. Write it for every night. Every one. What time you go down and what time you come up." }
           ] }
@@ -373,7 +373,7 @@
             { s: 'kim-mom', f: 'neutral', t: "Fine. Wednesdays. Tell the girl I'll want it in writing. And tell her I'll be checking the other doors too. Somebody should." }
           ] },
           { t: "(Write her number in the planner. The first page. In case.)", notes: 2, then: [
-            { n: "She turned to the very front of the cat planner, the page for *In case of emergency* with a cartoon cat holding a little first-aid box, and wrote her mother's number in it, the number of the phone Mitsuru had given her, carefully, every digit." },
+            { n: "She turned to the very front of the cat planner, the page for *In case of emergency* with a cartoon cat holding a little first-aid box, and wrote her mother's number in it, the number of the phone Mitsuru had given her, carefully, every digit.", sfx: 'scratch' },
             { n: "Her mother watched her do it. She didn't say anything. She reached over and took the pen and wrote, under it, in her blunt square hand, her own home number. The one in the other life. The landline in the steel-doored apartment on the hill, which rang in a hallway on the other side of every world, which nobody here could ring." },
             { s: 'kim-mom', f: 'neutral', t: "...In case." }
           ] },
@@ -388,19 +388,19 @@
         { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-shrine-night', music: 'eerie', soft: true },
         { n: "The lanterns came on. Her mother watched them, one by one, all the way down the path." },
         { s: 'kim-mom', f: 'neutral', t: "I waited for you today. Outside the school. At the gate. I wanted to walk you home. You'd gone out the back with the girl with the headband." },
-        { s: 'kim-mom', f: 'neutral', t: "Twenty minutes. I stood at that gate for twenty minutes." },
+        { s: 'kim-mom', f: 'neutral', t: "Twenty minutes. {|}I stood at that gate for twenty minutes." },
         { s: 'kim-mom', f: 'neutral', t: "I've never waited twenty minutes for anyone in my life. Not your father. Not the bank. Not a doctor. I'd have left at five and called you from the car to say I'd left." },
         { n: "She laughed. Short. At herself." },
         { s: 'kim-mom', f: 'neutral', t: "Mrs. Oka says it's good for me. Waiting. She says I should practice. She says a mother who never waits misses half of everything. She's probably right. She's annoyingly right about most things, that woman. She knew how I take my tea." },
         { n: "The back of Solar's neck went cold. All of it, at once, from the hairline down, the way it went cold on the dorm stairs when the hour came." },
         { n: "She didn't know why. It was a nice thing. A landlady telling a mother to slow down. It was the nicest thing in the world, and every hair on her arms had stood up, and she sat very still on the step so her mother wouldn't see them." },
-        { s: 'kim-dad', f: 'happy', t: "There you are! Both of you! I've been up and down twice. Soyeon, you said the top. This isn't the top. There's a top above the top." },
-        { n: "Her father came up the last steps out of breath, in his fleece, with two cans of vending-machine coffee and Solar's school bag, which she'd left at the dorm, which he'd fetched, for reasons he didn't explain. He gave everyone a coffee. He sat down on Solar's other side with a groan." },
+        { s: 'kim-dad', f: 'happy', t: "{^There you are^}! Both of you! I've been up and down twice. Soyeon, you said the top. This isn't the top. There's a top above the top." },
+        { n: "Her father came up the last steps out of breath, in his fleece, with two cans of vending-machine coffee and Solar's school bag, which she'd left at the dorm, which he'd fetched, for reasons he didn't explain. He gave everyone a coffee. He sat down on Solar's other side with a groan.", sfx: 'can' },
         { s: 'kim-dad', f: 'happy', t: "Give me your phone, Solar-ya. The red one. The funny one. I want a picture. The two of you. On the step. With the lanterns." },
         { s: 'kim-mom', f: 'neutral', t: "No." },
         { s: 'kim-dad', f: 'happy', t: "Yes. One. I don't have the camcorder. I always have the camcorder. Every New Year. I've got eighteen New Years of the two of you on tape and you hate every one." },
         { n: "So Solar gave him the phone. The dark red flip phone she'd woken up holding in April, that nobody else in the household had, that took pictures through a lens the size of a lentil. Her father held it out at arm's length and squinted at the little screen and backed down two steps to get them both in, and her mother sat bolt upright beside her with the planner on her knee and refused, absolutely, to smile." },
-        { s: 'kim-dad', f: 'neutral', t: "Soyeon. Smile." },
+        { s: 'kim-dad', f: 'neutral', t: "Soyeon. {|}Smile." },
         { s: 'kim-mom', f: 'neutral', t: "I am smiling." },
         { s: 'kim-dad', f: 'neutral', t: "That's your bank face." },
         { n: "And at the very last second, as his thumb went down, her mother leaned in. Sideways. Her shoulder into Solar's shoulder, her head tipping an inch toward her daughter's, and her mouth went, despite everything, despite herself, at one corner." },
@@ -411,7 +411,7 @@
         { s: 'kim-dad', f: 'happy', t: "*Look* at that. Look at that. Great blessing." },
         { s: 'kim-mom', f: 'neutral', t: "Delete it." },
         { s: 'kim-dad', f: 'happy', t: "I will never delete it. I'll get it printed. I'll put it on the fridge at the boarding house." },
-        { n: "Her mother took the cat planner off Solar's knee. She opened it to the twenty-third, the Thursday, and took the pen, and wrote in it herself, in her own blunt square hand, pressing hard, in the format of every line above it." }, // Dec 13 2026 (Kat's answers) (on 9/22 the twenty-third is tomorrow)
+        { n: "Her mother took the cat planner off Solar's knee. She opened it to the twenty-third, the Thursday, and took the pen, and wrote in it herself, in her own blunt square hand, pressing hard, in the format of every line above it.", sfx: 'scratch' }, // Dec 13 2026 (Kat's answers) (on 9/22 the twenty-third is tomorrow)
         { cg: null },
         { n: "*Thurs. 23. Moon. Park. Home by 9. I'll check.*" },
         { n: "She gave the planner back. She closed Solar's fingers round it." },
@@ -419,7 +419,7 @@
         { n: "Solar held it. She looked at the date. She didn't know what she was looking for in it." },
         { s: 'solar', f: 'neutral', t: "...Nine. Okay, Mom." },
         { s: 'kim-mom', f: 'neutral', t: "Mm. Don't lose it. It was the only one with any pages left that wasn't a rabbit." },
-        { n: "She stood up and went ahead down the steps, as she always did, into the lantern light, and at the bottom, under the torii, turned round, and folded her arms, and waited." }
+        { n: "She stood up and went ahead down the steps, as she always did, into the lantern light, and at the bottom, under the torii, turned round, and folded her arms, and waited.", sfx: 'steps-concrete' }
       ] }
     ] },
 
@@ -437,7 +437,7 @@
         { s: 'kim-dad', f: 'neutral', t: "And she doesn't remember the story. The tiger one. The one she did the voice for. She asked me if she ever told it to you. I said every night. She didn't believe me." },
         { choose: [
           { t: "(Hang it for her. Facing out.)", notes: 3, then: [
-            { n: "She took it from him and hung it on the rack herself, on a hook at the front, facing out, the way her mother would have wanted it, where anybody walking past could read it and wonder." },
+            { n: "She took it from him and hung it on the rack herself, on a hook at the front, facing out, the way her mother would have wanted it, where anybody walking past could read it and wonder.", sfx: 'tap' },
             { s: 'kim-dad', f: 'neutral', t: "...She'll ask me if it's facing out. I'll say yes. Good." }
           ] },
           { t: "(Write an answer on the back. The truth. Then hang it.)", notes: 3, then: [
@@ -457,7 +457,7 @@
         { n: "And her father, in his gray fleece with the collar up, with his reading glasses on the end of his nose, was standing in front of the board at the bottom of the steps with the shrine's history on it, reading it. Out loud. Under his breath, in Korean, every word, his finger moving along under the lines." },
         { n: "He had never read a sign in his life. In every museum and temple and rest stop of every holiday in that life, her mother had read every sign, and her father had stood behind her eating something and reading none." },
         { n: "He finished the board. He moved to the water basin and read the placard about which hand to wash first. He washed them in the order it said. Then he saw Solar on the path, and his whole face went up at once, the way it did." },
-        { s: 'kim-dad', f: 'happy', t: "Solar-ya! I'm doing the signs. Look at me. Every one. Your mother would faint." },
+        { s: 'kim-dad', f: 'happy', t: "{^Solar-ya^}! I'm doing the signs. Look at me. Every one. Your mother would faint." },
         { s: 'kim-dad', f: 'neutral', t: "I come Wednesdays and Saturdays. Her days. I do them all, top to bottom. I'm writing them down for her. So she doesn't have to do them again when she's back. She hates to miss a sign." },
         { n: "He had a notebook in his fleece pocket, a cheap one, the corners gone soft. Pages of it. The shrine's history, the rules for the fortunes, the laminated notice about the crows, copied out slowly in his round careful Korean, with notes in the margins. *She'd disagree with this.* *Ask her.*" },
         { n: "He had her car keys in his other hand. He hadn't put them down, Jungwon had told Solar, since the twenty-fourth. He turned them over and over without looking at them, the little enamel Samoyed with its chipped ear going round and round between his fingers." },
@@ -473,7 +473,7 @@
         ] },
         { choose: [
           { t: "Read me one, Appa. Your favorite.", notes: 3, then: [
-            { s: 'kim-dad', f: 'happy', t: "My favorite!" },
+            { s: 'kim-dad', f: 'happy', t: "{^My favorite^}!" },
             { n: "He flipped through the notebook. He found it. He cleared his throat, and read to her, in the lantern light, with enormous seriousness, the entire rule for the wooden prayer plaques: where to buy one, how much, which side to write on, not to write anything rude, to hang it with the string facing in.", sfx: 'page' },
             { s: 'kim-dad', f: 'neutral', t: "...That's the one. *Nothing rude.* She'd like that. She thinks most things are rude." }
           ] },
@@ -492,7 +492,7 @@
         { choose: [
           { t: "Write: come home.", notes: 2, then: [
             { s: 'kim-dad', f: 'neutral', t: "Come home. Yes. Plain. She likes plain." },
-            { n: "He wrote it. Slowly. In big round letters that took up the whole board. *Come home, Soyeon.* Then, after a second, smaller, in the corner, so she'd know who it was from: *(J.)*" }
+            { n: "He wrote it. Slowly. In big round letters that took up the whole board. *Come home, Soyeon.* Then, after a second, smaller, in the corner, so she'd know who it was from: *(J.)*", sfx: 'scratch' }
           ] },
           { t: "Write what she'd say. What took you so long.", notes: 3, then: [
             { n: "He laughed. It came out of him so suddenly that the old woman at the stall dropped a gingko nut." },
@@ -508,7 +508,7 @@
         ] },
         { place: 'Naganaki Shrine · The Plaque Rack', time: 'Evening', bg: 'eqx-ema-rack-night', music: 'eerie', soft: true },
         // BG: naganaki-ema-rack-night — a wooden rack crowded with hundreds of small house-shaped prayer plaques at a shrine at night, red maple leaves caught among them, one paper lantern lighting them from below, the strings knocking softly in the wind.
-        { n: "The rack was by the stall: a long wooden frame with hooks, and on the hooks hundreds of plaques, layered three and four deep, all the little wooden houses with their horses, knocking together softly in the wind off the sea with a sound like someone tapping a pencil on a desk. Wishes in every hand. Exams, babies, a job in Osaka, a cat that had got out. Red leaves caught between them." },
+        { n: "The rack was by the stall: a long wooden frame with hooks, and on the hooks hundreds of plaques, layered three and four deep, all the little wooden houses with their horses, knocking together softly in the wind off the sea with a sound like someone tapping a pencil on a desk. Wishes in every hand. Exams, babies, a job in Osaka, a cat that had got out. Red leaves caught between them.", sfx: 'tap' },
         { n: "Her father went along it looking for a hook. Solar went the other way, to help, holding the lantern the old woman had lent them, low, so its light came up from under the plaques." },
         { n: "That was how she saw it." },
         { n: "Halfway along. At the front, at eye height, on its own hook. New; the wood was pale, the string still white, not yet gone gray in the weather like the others. Facing out." },
@@ -524,13 +524,13 @@
           { t: "(Turn it to face the wall before he looks.)", notes: 2, flag: 'eqx-kim-ema-turned', then: [
             { n: "She reached out and turned it. Just turned it, on its string, so the blank side faced out and the words faced the rack, among the hundreds, where nobody would read them." },
             { n: "The wood was warm. Not lantern-warm. Warm the way a chair is warm. She took her hand away and wiped it on her skirt without meaning to, twice, and then once more." },
-            { s: 'kim-dad', f: 'neutral', t: "Solar-ya? Is this facing the right way?" },
+            { s: 'kim-dad', f: 'neutral', t: "Solar-ya? {|}Is this facing the right way?" },
             { s: 'solar', f: 'happy', t: "It's right, Appa. It's perfect." }
           ] },
           { t: "(Take it down. Put it in your pocket. Keep it.)", notes: 3, flag: 'eqx-kim-ema-kept', then: [
             { n: "She lifted it off the hook. It came off too easily, as if the string had only been waiting to be lifted. She put it in her coat pocket, against her hip, where she'd know if anything went near it." },
             { n: "It was warm through the lining. Not lantern-warm. It stayed warm all the way home. When she took it out that night in her room with the light on, it was cold, and the marker had gone gray, and the wood was weathered as if it had hung out there for years." },
-            { s: 'kim-dad', f: 'neutral', t: "Solar-ya? Is this facing the right way?" },
+            { s: 'kim-dad', f: 'neutral', t: "Solar-ya? {|}Is this facing the right way?" },
             { s: 'solar', f: 'happy', t: "It's right, Appa. It's perfect." }
           ] },
           { t: "Appa. Come and look.", notes: 2, flag: 'eqx-kim-ema-shown', then: [
@@ -542,7 +542,7 @@
               { n: "He stopped. He looked at it for a long time. He didn't touch it." },
               { s: 'kim-dad', f: 'neutral', t: "...Leave it. Leave it there. Facing out. She'd want it facing out. Whoever wrote it." }
             ], else: [
-              { s: 'kim-dad', f: 'happy', t: "She's been here. She's been *here*, Solar-ya, she came this way, she's— she's ahead. I told you. She always goes ahead. And she leaves a note. *Don't wait up.* She always says don't wait up. I always wait up." },
+              { s: 'kim-dad', f: 'happy', t: "{~She's been here~}. She's been *here*, Solar-ya, she came this way, she's— she's ahead. I told you. She always goes ahead. And she leaves a note. *Don't wait up.* She always says don't wait up. I always wait up." },
               { n: "He put his hand on it, flat, on the words, the way you'd put your hand on a door to feel if anyone was behind it. Solar watched his hand. The wood was warm under it, she could see that it was, from the way his fingers curled; warm the way a chair is warm. He didn't notice. He was smiling with his whole face." },
               { s: 'kim-dad', f: 'neutral', t: "I'm going to wait up. She'll be so annoyed." }
             ] }
@@ -552,7 +552,7 @@
           { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-shrine-night', music: 'night', soft: true },
           { n: "On the top step, afterward, with his plaque hung and the lanterns all lit, her father held out his hand." },
           { s: 'kim-dad', f: 'neutral', t: "Show me the picture. The one on the step. I want to see her face. I've been trying to remember it exactly and I keep getting the nose wrong." },
-          { n: "Solar opened the phone. The dark red one, warm from her pocket. She went to the pictures. She knew it before she got there; her thumb knew, it didn't want to press." },
+          { n: "Solar opened the phone. The dark red one, warm from her pocket. She went to the pictures. She knew it before she got there; her thumb knew, it didn't want to press.", sfx: 'click' },
           { n: "The two of them on the top step in the lantern light. Grainy, blurred at the edge from his hand. Solar, looking at the camera." },
           { n: "And beside her, her mother. Turned round. Not leaning in; turned away, all the way, her back to the lens, as if at the last second she'd heard her name called from the trees behind them and twisted round on the step to look. Her face was gone. There was only the back of her: the blunt black hair, the navy vest she hadn't been wearing that night, and at the small of her back, tied over the vest, the strings of a white apron in a hard double knot." },
           { cg: 'eqx-turned-round' },
@@ -566,15 +566,15 @@
           { cg: null },
         ] },
         { place: 'Naganaki Shrine · Steps', time: 'Night', bg: 'naganaki-shrine-night', music: 'night', soft: true },
-        { n: "He walked her down. Slowly. One step at a time, his hand on the rail and her arm through his, the leaves coming down past them through the lantern light." },
-        { s: 'kim-dad', f: 'neutral', t: "I've still got it, you know. The paper. From when I met her." },
+        { n: "He walked her down. Slowly. One step at a time, his hand on the rail and her arm through his, the leaves coming down past them through the lantern light.", sfx: 'steps-concrete' },
+        { s: 'kim-dad', f: 'neutral', t: "I've still got it, you know. {|}The paper. From when I met her." },
         { n: "He took his wallet out on the step, halfway down, and out of the wallet, from behind his ID card, a slip of paper so old it had gone soft as cloth. A receipt, from a coffee shop that had closed before Solar was born. On the back, in pencil, in a young man's round hand: *Han Soyeon.*" },
         { s: 'kim-dad', f: 'neutral', t: "She told me her name like a warning label. Like I should write it down. So I did. Right there at the table, on the receipt. She watched me do it. She said, *you're actually writing it down*. I said, you told me to." },
         { s: 'kim-dad', f: 'happy', t: "She said nobody had ever done what she told them before. I think that's why she married me. I'm very good at being told." },
         { n: "He put it back behind the ID card, carefully, the way you'd put a pressed flower back in a book." },
         { s: 'kim-dad', f: 'neutral', t: "...I'd like to be told something. Anything. I'd like her to tell me I parked wrong." },
         { n: "At the bottom of the steps he stopped, as he always stopped now, and turned, and looked back up the path at the lanterns and the falling leaves and the rack of plaques at the top knocking softly in the wind, the way you'd look back for someone who always went ahead and was always waiting at the bottom." },
-        { n: "There was nobody at the bottom. He knew. He put his hands in his fleece pockets, the keys in one, and looked at the empty gravel under the torii where she'd have been standing with her arms folded." },
+        { n: "There was nobody at the bottom. He knew. He put his hands in his fleece pockets, the keys in one, and looked at the empty gravel under the torii where she'd have been standing with her arms folded.", sfx: 'metal' },
         { s: 'kim-dad', f: 'neutral', t: "Tell the dog I'm coming. That's what I always say. When I'm away. *Tell the dog I'm coming, he likes to know.*" },
         { s: 'kim-dad', f: 'sad', t: "I say it to him every morning now. At your door. *She's coming, she's only late.* He looks at me exactly the way she does. He's counted the days. He knows it's too many." }, // Dec 29 2026 (Kat): bring nana
         { n: "He said it to the gravel. Then he took Solar's arm again, cheerfully, and walked her home along the river street, past the boarding house gate with its lamp and the persimmon tree heavy and orange over the wall, where someone in the kitchen was humming, and he didn't look at the gate, and she didn't either, all the way up the hill." }
@@ -609,7 +609,7 @@
       { choose: [
         { t: "Dear Mrs. Kubo.", notes: 2, then: [
           { s: 'kim-dad', f: 'neutral', t: "Dear Mrs. Kubo. Yes. Plain. She likes plain." },
-          { n: "She wrote it. The pen skipped on the first stroke in the cold and she went over it." }
+          { n: "She wrote it. The pen skipped on the first stroke in the cold and she went over it.", sfx: 'scratch' }
         ] },
         { t: "Start with the Kit Kat.", notes: 3, then: [
           { n: "Her father laughed. Short, surprised, through his nose, and then not laughing." },
@@ -626,10 +626,10 @@
       { choose: [
         { t: "(Write where he was. The town. The bridge. The three women he walked home. As gently as it goes.)", notes: 3, flag: 'eqx-kim-letter-where', then: [
           { n: "So she wrote where he was. Not what took him; nobody could have written that, and her father didn't ask her to. Where. A town by the sea with a monorail and a shrine on a hill. A wooden boarding house with a persimmon tree. Three mothers who weren't from here, whose families had asked the Group to keep them safe. A bridge over the water on the night of the harvest moon." },
-          { n: "*He was walking my wife home,* she wrote, in her father's words, a beat behind him. *When it happened, he stood in front of her. He held his hand up. He said, behind me, please. He said ma'am. He had very good manners. Somebody taught him those.*" },
+          { n: "*He was walking my wife home,* she wrote, in her father's words, a beat behind him. *When it happened, he stood in front of her. He held his hand up. He said, behind me, please. He said ma'am. He had very good manners. Somebody taught him those.*", sfx: 'scratch' },
           { n: "*He told my wife you thought he sold insurance. My wife told him to call you. I don't think he did. I am sorry. She would want me to tell you where he was, because she thinks the worst thing for a mother is not knowing where. So: he was here. He was on the door. He was good at it.*" },
           { s: 'kim-dad', f: 'sad', t: "...Is that too much? For a stranger? She doesn't know me. I'm a man from nowhere telling her the Group lied." },
-          { s: 'solar', f: 'serious', t: "It's where he was, Appa." },
+          { s: 'solar', f: 'serious', t: "It's where {_he was, Appa_}." },
           { s: 'kim-dad', f: 'neutral', t: "Yes. It's where he was. Soyeon would say you can't take where back." }
         ] },
         { t: "(Keep the Group's story. Write what he was like instead.)", notes: 2, flag: 'eqx-kim-letter-kept', then: [
@@ -645,7 +645,7 @@
           { s: 'kim-dad', f: 'neutral', t: "...I've never decided what anybody knows. She does that. I just know things and then she tells me what I know." },
           { n: "He stood there a long time. A leaf came down onto the paper and he didn't move it." },
           { s: 'kim-dad', f: 'serious', t: "Both. Write both. Write: *Your son told you he sold insurance. He didn't. He walked my wife home every night for a month. He stood in front of her. I don't know what to call what happened after, so I won't call it anything. I gave him a Kit Kat once and he said thank you, sir, with his mouth full. Somebody taught him those manners. I wanted you to know where he was.*" },
-          { n: "She wrote it, all of it, a beat behind him. He watched every stroke. At the end he took the pen from her and signed it himself, in Korean, slowly, in his round careful hand, under her neat Japanese, and then, after a second, smaller, the way he signed the bottom of anything: *(J.)*" },
+          { n: "She wrote it, all of it, a beat behind him. He watched every stroke. At the end he took the pen from her and signed it himself, in Korean, slowly, in his round careful hand, under her neat Japanese, and then, after a second, smaller, the way he signed the bottom of anything: *(J.)*", sfx: 'scratch' },
           { s: 'kim-dad', f: 'neutral', t: "I decided that. Did you see? I decided that one by myself. She'll be so annoyed she missed it." }
         ] }
       ] },
@@ -663,7 +663,7 @@
         ] }
       ] },
       { place: 'Naganaki Shrine · The Plaque Rack', time: 'Evening', bg: 'naganaki-shrine-night', music: 'eerie', soft: true },
-      { n: "He folded the letter in three, the way the woman at the stationer had shown him with her hands, and put it in its envelope, and Solar wrote the address from the card in her best characters while he held the lantern. The rack of plaques knocked in the wind behind them, softly, all those little wooden houses on their strings, like somebody tapping a pencil." },
+      { n: "He folded the letter in three, the way the woman at the stationer had shown him with her hands, and put it in its envelope, and Solar wrote the address from the card in her best characters while he held the lantern. The rack of plaques knocked in the wind behind them, softly, all those little wooden houses on their strings, like somebody tapping a pencil.", sfx: 'tap' },
       { ifFlag: 'eqx-kim-ema-kept', then: [
         { n: "She didn't look along the rack. She knew there was nothing there to see. The plaque in her mother's hand was in Solar's desk drawer at the dorm, under her socks, gone gray. She checked it every morning. It was always where she'd left it, and always cold, and she'd started to understand that checking was the point: that it was waiting for her to stop." }
       ], else: [
@@ -688,7 +688,7 @@
             { n: "She looked along the rack because the lantern was there, and her eyes went where its light went. Halfway, at eye height, on its own hook, facing out, one plaque newer than all the others, the wood still pale and the string still white when every plaque round it had gone a shade grayer in the rain." },
             { n: "Korean. Black marker. A blunt square hand, pressed so hard into the soft wood that the letters had sunk." },
             { n: "*Rice in the cooker. Don't wait up. — Mom*" },
-            { n: "She knew the hand. She knew the words; she'd read them on a yellow square of paper on a steel door in the red, and on a kitchen table on the other side of the world, under a salt cellar, every night of a whole year. Her father was writing the stamp amount on the back of his hand so he'd remember. He didn't look up. Solar stood between him and the rack until he'd finished, and then walked him to the steps, on that side of him, all the way." }
+            { n: "She knew the hand. She knew the words; she'd read them on a yellow square of paper on a steel door in the red, and on a kitchen table on the other side of the world, under a salt cellar, every night of a whole year. Her father was writing the stamp amount on the back of his hand so he'd remember. He didn't look up. Solar stood between him and the rack until he'd finished, and then walked him to the steps, on that side of him, all the way.", sfx: 'steps-concrete' }
           ] }
         ] }
       ] },
@@ -702,11 +702,11 @@
         { n: "He posted it. He held the flap open after it had gone, and looked into the dark slot, and let the flap close, gently, the way you'd close a door on somebody sleeping." }
       ] },
       { s: 'kim-dad', f: 'neutral', t: "Solar-ya." },
-      { s: 'kim-dad', f: 'neutral', t: "Does your mother know where you are? Tonight?" },
+      { s: 'kim-dad', f: 'neutral', t: "Does your mother know where you are? {|}Tonight?" },
       { n: "He said it lightly. He was looking up the steps. He didn't mean the woman at home, or the woman in the field; she didn't know which he meant, and neither, she thought, did he." },
       { choose: [
         { t: "(Get out the cat planner. Write tonight in. Shrine with Appa. Home by nine.)", notes: 3, then: [
-          { n: "She had it in her coat. The cat one, from September, soft at the corners now. She opened it on her knee on the bottom step and wrote tonight in, in her mother's format, because there wasn't any other: the day, the place, the time she'd be home." },
+          { n: "She had it in her coat. The cat one, from September, soft at the corners now. She opened it on her knee on the bottom step and wrote tonight in, in her mother's format, because there wasn't any other: the day, the place, the time she'd be home.", sfx: 'scratch' },
           { n: "Her father watched her do it. He didn't read it. He looked at her hand." },
           { s: 'kim-dad', f: 'neutral', t: "...Good. She'll check." }
         ] },
@@ -714,7 +714,7 @@
           { s: 'kim-dad', f: 'neutral', t: "Yes. Even when she doesn't. That's her. That's the most frightening thing about her and I married it on purpose." }
         ] }
       ] },
-      { n: "He walked her home. At the corner by the post office, where the dorm's lights came into view, he stopped the way the whole household stopped there now, and looked back down the hill toward the river, where the lamp at the boarding house gate was lit, as it always was, as if someone were expected." },
+      { n: "He walked her home. At the corner by the post office, where the dorm's lights came into view, he stopped the way the whole household stopped there now, and looked back down the hill toward the river, where the lamp at the boarding house gate was lit, as it always was, as if someone were expected.", sfx: 'steps-concrete' },
       { n: "He didn't say anything about it. He took her arm and walked her up the hill on the side away from it." }
     ] },
 
@@ -725,7 +725,7 @@
       { ifEvent: 'eqx-1122', then: [
         { n: "Her father was on the shrine steps in the cold with his reading glasses on, reading the signs for her. Not the boards; the notebook, his own copies, out loud under his breath, so he'd have them right when he told her. Frost had come in the night and gone again in the day and was coming back now, on the lip of the water basin, on the rail, on the gravel at the edges where nobody walked." },
         { ifBefore: '12/1', then: [
-          { s: 'kim-dad', f: 'happy', t: "Solar-ya! I've just come from Tatsumi. She threw a pudding at me. A little one. The cup kind. She missed. She's getting her arm back." }
+          { s: 'kim-dad', f: 'happy', t: "{^Solar-ya^}! I've just come from Tatsumi. She threw a pudding at me. A little one. The cup kind. She missed. She's getting her arm back." }
         ], else: [
           { s: 'kim-dad', f: 'happy', t: "Solar-ya! She sent me out. She said I was breathing too loudly in the chair. Four times she called me an idiot today. Four! Yesterday it was twice. She's getting better." }
         ] },
@@ -753,7 +753,7 @@
           { s: 'kim-dad', f: 'neutral', t: "She sleeps sitting up. In the armchair in the lounge, with the television on low and a blanket on her knees. She won't come to bed. So I've brought the bed to her; I sleep on the floor at her feet. She puts her feet on me. Still cold. I still make a noise." }
         ] },
         { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-amulet-stall', music: 'eerie', soft: true },
-        { n: "On the way down he stopped at the fortune box. He always stopped now. He shook it like a can of paint and asked the old woman at the stall for the drawer, and she gave him the slip without looking, as if she already knew which one." },
+        { n: "On the way down he stopped at the fortune box. He always stopped now. He shook it like a can of paint and asked the old woman at the stall for the drawer, and she gave him the slip without looking, as if she already knew which one.", sfx: 'rattle' },
         { n: "*Great blessing. Health: good. Lost things: will be found. The person you're waiting for: will come.*" },
         { n: "Number twenty-seven. He'd had twenty-seven the first time he ever drew one. He'd had it, he told her now, every week since. She looked at the old woman wrapped in her rags by the gingko pan, and the old woman looked back at her with no expression at all, and went on stirring." }, // Dec 13 2026 (review) (the rank-1 fortune on the step is on the live branch only) // Dec 13 2026 (Kat's answers) (rank 1 can be October)
         { s: 'kim-dad', f: 'happy', t: "*Lost things: will be found.* You see? It was right. It was right every time. It's very accurate, this shrine." },
@@ -771,7 +771,7 @@
         { choose: [
           { t: "(Thread it for him.)", notes: 3, then: [
             { n: "She took it out of his fingers. She bit the frayed end off clean and licked it and put it through the eye first time, the way her mother in that life had taught her at the kitchen table, *bite it, don't cut it, scissors fray it*, and held it out to him with the tail pulled long." },
-            { s: 'kim-dad', f: 'happy', t: "First time! She does that. She bites it. I always use the scissors and she always takes them off me." }
+            { s: 'kim-dad', f: 'happy', t: "{^First time^}! She does that. She bites it. I always use the scissors and she always takes them off me." }
           ] },
           { t: "(Hold the slipper still while he tries again.)", notes: 3, then: [
             { n: "She held the slipper, so he had both hands for it. He tried four more times. On the fifth it went through, and he made a sound of such complete triumph that the old woman at the gingko pan looked up and clapped, twice, with her rag-wrapped hands." }
@@ -784,13 +784,13 @@
         { s: 'kim-dad', f: 'neutral', t: "...She'll say I've bled on her slipper. She'll be right. She'll wear it anyway." },
         { n: "He tied it off. He bit the thread, the way she would have. He held the slipper up to the lantern and looked at the seam across the toe, the stitches standing up from the felt like the teeth of a comb, and Solar looked at it with him, and something under her ribs went cold and stayed, and she didn't know why, and didn't look at it any longer than she had to." },
         { s: 'kim-dad', f: 'neutral', t: "She has cold feet. Always. In bed she puts them on the backs of my legs like two fish from the freezer and says *don't make a noise*. Twenty years. I've never once not made a noise." },
-        { n: "He laughed at that, on the step, at himself. Then he stopped, and put the slipper down on his knee, and smoothed it with his thumb." },
+        { n: "He laughed at that, on the step, at himself. Then he stopped, and put the slipper down on his knee, and smoothed it with his thumb.", sfx: 'soft' },
         { s: 'kim-dad', f: 'neutral', t: "I went past the boarding house on Tuesday. In the daytime. Miss Kirijo's letter says not after dark; it doesn't say anything about the daytime. I'm very good at reading a letter for what it doesn't say. I learned that from her." },
         { s: 'kim-dad', f: 'neutral', t: "Mrs. Oka was in the garden. Taking in the washing. Under the tree. And on the line, between a sheet and a tea towel, there was a vest. Navy. Quilted. With the pocket on the left that the zip never closed right." },
         { s: 'kim-dad', f: 'sad', t: "She saw me at the gate. She waved. With her glove. And I waved back, Solar-ya. I stood at the gate and waved back like a man at a station. I'm a man who waves back. I've always been." },
         { n: "Solar didn't say anything. Her hands had gone into her coat pockets by themselves and closed there. Below them, at the bottom of the hill, along the river, the lamp at the boarding house gate came on, as it did every evening at this time; she could see it from the top step, small and steady and yellow, like a porch light left on for someone." },
         { s: 'kim-dad', f: 'serious', t: "On the steps. The other one. In the cream cardigan. That was Mrs. Lee's face. Jaesang says it was exactly her face. Exactly." },
-        { s: 'kim-dad', f: 'serious', t: "When they bring her up. How will I know it's her?" },
+        { s: 'kim-dad', f: 'serious', t: "When they bring her up. {|}How will I know it's her?" },
         { s: 'kim-dad', f: 'neutral', t: "I know her lines. I know every line. *What took you so long.* It knows them too. It said Jaesang's name exactly the way his wife says it, the little lift on the end. If it can do that, it can do *what took you so long*." },
         { s: 'kim-dad', f: 'neutral', t: "I want a question. Something only she'd know. I'll ask it before I— before I touch her. Help me pick one. You're good at questions. You're the vice— sorry. Sorry." },
         { choose: [
@@ -814,13 +814,13 @@
           { s: 'kim-dad', f: 'neutral', t: "Park Jihoon brought me cough drops. A whole bag, from the pharmacy. He said they were for the cold. I haven't got a cough. I think he has. I think he doesn't know who else to give them to." }
         ]),
         { place: 'Naganaki Shrine · Grounds', time: 'Evening', bg: 'naganaki-amulet-stall', music: 'eerie', soft: true },
-        { n: "On the way down he stopped at the fortune box. He always stopped at the fortune box now. He shook it like a can of paint and asked the old woman for the drawer, and she gave him the slip without looking, as if she already knew which one." },
+        { n: "On the way down he stopped at the fortune box. He always stopped at the fortune box now. He shook it like a can of paint and asked the old woman for the drawer, and she gave him the slip without looking, as if she already knew which one.", sfx: 'rattle' },
         { s: 'kim-dad', f: 'happy', t: "Read it. Read it to me." },
         { n: "She unfolded it. *Great blessing. Health: good. Lost things: will be found. The person you're waiting for: will come.*" },
         { n: "Number twenty-seven." },
         { n: "He'd had twenty-seven the first time he ever drew one; he said so again now, delighted, *great blessing, I've never had a great blessing in my life*. He'd had it again in October, he'd told her; and again last week, and the week before. Five times. She looked at the old woman at the drawers, wrapped in her rags by the gingko pan, and the old woman looked back at her with no expression at all, and went on stirring." }, // Dec 13 2026 (review) (the rank-1 fortune on the step is on the live branch only) // Dec 13 2026 (Kat's answers) (rank 1 can be October)
-        { s: 'kim-dad', f: 'happy', t: "Twenty-seven again! It's very accurate, this shrine. It knows what I'm waiting for." },
-        { n: "He tied it to the rack anyway, though the sign said you only tied the bad ones. He said she'd want it tied properly. Then he put both slippers inside his fleece, against his chest, one on each side, and zipped the fleece up over them, and walked Solar down the steps with his arms folded over the two soft shapes the way you'd carry something asleep." },
+        { s: 'kim-dad', f: 'happy', t: "{^Twenty-seven again^}! It's very accurate, this shrine. It knows what I'm waiting for." },
+        { n: "He tied it to the rack anyway, though the sign said you only tied the bad ones. He said she'd want it tied properly. Then he put both slippers inside his fleece, against his chest, one on each side, and zipped the fleece up over them, and walked Solar down the steps with his arms folded over the two soft shapes the way you'd carry something asleep.", sfx: 'cloth' },
         { s: 'kim-dad', f: 'neutral', t: "Monday. She'll be cold. She hates being cold more than anything. More than me being late." }
       ] }
     ] },
@@ -828,13 +828,13 @@
     { after: '12/8', title: '6: where was I', place: 'Naganaki Shrine · Grounds', time: 'Evening', music: 'tender', scene: [
       // Mrs. Kim's turn: the first time she goes out after dark since the field (always after 11/22 and 12/1).
       { bg: 'naganaki-shrine-winter' },
-      { n: "Her mother went out after dark." },
+      { n: "Her mother went out after dark.", sfx: 'door-close' },
       { n: "It took them forty minutes to walk what took fifteen. Down the hill from the dorm with Solar on her left and her hand through Solar's arm, holding on, not the way she'd ever held on to anything, lightly, as a formality, but with all four fingers and the thumb, white at the knuckle through the coat. Past the post office, where she stopped, and stood, and looked at the dark street ahead for a long time, and then went on. Along the river street on the side away from the water. Up the shrine steps one at a time, with her free hand on the rail and her back, whenever they stopped, to the rail, to a pillar, to a tree, to anything." },
       { n: "And ten steps behind them, all the way, in his fleece with the collar up, her father, with a new little camcorder from the electronics floor at the mall held against his chest. Not filming. Walking where Kubo used to walk." },
       { ifFlag: 'eqx-bd-kim-sang', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "He was humming. Under his breath, ten steps back, flat and cracked, the birthday song from the ward, the one the three of them had sung over the hospital-shop cake with the old woman in the next bed clapping her thin hands. He'd hummed it since. On Solar's arm her mother heard it, and her fingers tightened, and she didn't tell him to stop." }
       ] },
-      { s: 'kim-mom', f: 'neutral', t: "He's being a bodyguard. Don't look at him. If you look at him he'll wave." },
+      { s: 'kim-mom', f: 'neutral', t: "{.He's being a bodyguard.}. Don't look at him. If you look at him he'll wave." },
       { n: "Solar looked. He waved." },
       { s: 'kim-mom', f: 'neutral', t: "Mm." },
       { n: "At the top she stood with her back flat against the great red pillar of the torii and got her breath. Winter had come in still and very cold, the kind of cold that made the lanterns look further away than they were. The trees were bare. The gravel was white at the edges. The town lay below them, the river, the roofs, the dorm's lit windows on its hill, the dark bulk of the school with its courtyard nobody looked at." }, // Dec 13 2026 (review) (rank 6 can play after December)
@@ -843,7 +843,7 @@
       { n: "She took her husband's notebook out of her coat pocket. The cheap one, soft at the corners, full of his round careful copies of every sign on the hill. She opened it at the first page, and held it up beside the board at the bottom of the steps, and read them both, the board and his copy, one against the other, her lips moving." },
       { s: 'kim-mom', f: 'neutral', t: "He's left out a line. Third paragraph. He always leaves out a line. Twenty years of birthday cards, every one with a line missing." },
       { s: 'kim-mom', f: 'neutral', t: "...He copied all of these. For me. Every one. On Wednesdays and Saturdays, in the cold, with his glasses on." },
-      { n: "She said it flat, the way she'd say the price of something. She took the pen out of the spine and wrote the missing line in, in the margin, small, in her blunt square hand. Then she went on to the next sign, and the next, with Solar beside her and her back, whenever she stopped, to something solid." },
+      { n: "She said it flat, the way she'd say the price of something. She took the pen out of the spine and wrote the missing line in, in the margin, small, in her blunt square hand. Then she went on to the next sign, and the next, with Solar beside her and her back, whenever she stopped, to something solid.", sfx: 'scratch' },
       { place: 'Naganaki Shrine · The Plaque Rack', time: 'Evening', bg: 'naganaki-shrine-night', music: 'eerie', soft: true },
       { n: "She found the rack because the signs led her to it. The rules for the wooden plaques; and then the plaques themselves, hundreds of them, the little wooden houses on their strings, knocking together in the faint wind off the sea, gone gray in the weather, frost in the grain." },
       { ifFlag: 'eqx-kim-ema-kept', then: [
@@ -859,7 +859,7 @@
         { n: "She stood in front of it in the lantern light with her husband's notebook in one hand and the pen in the other, and read it. Twice. Her lips moved on the second time. Solar watched her face do nothing, the way it did nothing, and her hand on the notebook go white instead." },
         { s: 'kim-mom', f: 'neutral', t: "...That's my hand." },
         { s: 'kim-mom', f: 'neutral', t: "That's my hand. That's what I write. I've never been to this rack. I've never been up these steps after dark in my life, I was in a chair with my back to a wall." },
-        { s: 'kim-mom', f: 'serious', t: "I didn't write that." },
+        { s: 'kim-mom', f: 'serious', t: "I {_didn't write that_}." },
         { n: "Ten steps back, by the stall, her father had lowered the camcorder." }
       ] },
       { ifFlag: 'eqx-kim-q-name', then: [
@@ -871,8 +871,8 @@
       { s: 'kim-mom', f: 'neutral', t: "Jaeseok says on the bridge a voice asked me to wait. And I waited." },
       { s: 'kim-mom', f: 'serious', t: "Me. I've never waited for anything in my life. I stood at that school gate for twenty minutes once, in September, and thought I'd climbed a mountain. That woman told me to practice. She said a mother who never waits misses half of everything." }, // Dec 13 2026 (review) (she told Solar only on rank 2's live branch)
       { s: 'kim-mom', f: 'neutral', t: "I practiced. And something got a whole October out of me, and used my hand, and I can't remember any of it. Not one day. There's a long table and then there's a nurse with cold hands, and in between there's nothing, and I hate it, Solar. I hate it more than whatever was in it. I hate not having it written down." },
-      { n: "She turned round. Her back went to the rack, flat against the plaques, so that they knocked behind her, and she looked at her daughter." },
-      { s: 'kim-mom', f: 'serious', t: "Where was I." },
+      { n: "She turned round. Her back went to the rack, flat against the plaques, so that they knocked behind her, and she looked at her daughter.", sfx: 'tap' },
+      { s: 'kim-mom', f: 'serious', t: "{_Where was I_}." },
       { s: 'kim-mom', f: 'neutral', t: "I'm asking you. I don't ask you questions; you lie to questions, you've lied to them since you could talk. I know what asking is now, too. Jaeseok told me what it does. I'm asking anyway. Don't make me ask twice; I've never asked anything twice." },
       { ifChoice: { 'asks.parents-hoax': 'yes' }, then: [
         { s: 'kim-mom', f: 'neutral', t: "I asked you to get in the car. I'm not taking it back. But I want you to know I know what it was now. To be asked. It's a hand on your arm in the dark." } // Dec 13 2026 (review) (rank 1's late version is Mr. Kim alone, and can be after September)
@@ -899,7 +899,7 @@
         ] },
         { t: "(Take her planner. Write it in, on the empty pages. Let her read it when she's ready.)", notes: 3, flag: 'eqx-kimmom-where-written', then: [
           { n: "She held out her hand, and her mother looked at it, and then took her own planner out of her handbag, the fat black one, full of receipts, and gave it to her." },
-          { n: "The pages from the twenty-fourth of September were empty. Week after week, ruled and dated and blank, all through October, all through November to the twenty-second. Solar wrote across the first of them, small, in her mother's format, because there wasn't any other: the place, the time. *Underneath. 9/24 – 11/22. We came and got you. Home 11/23, 5:40 a.m.* And under it, smaller, the rest, as true as it would go in a planner." },
+          { n: "The pages from the twenty-fourth of September were empty. Week after week, ruled and dated and blank, all through October, all through November to the twenty-second. Solar wrote across the first of them, small, in her mother's format, because there wasn't any other: the place, the time. *Underneath. 9/24 – 11/22. We came and got you. Home 11/23, 5:40 a.m.* And under it, smaller, the rest, as true as it would go in a planner.", sfx: 'scratch' },
           { n: "Her mother didn't read it. She took the planner back and closed it on the pen, and put both hands flat on top of it, and held it against her coat." },
           { s: 'kim-mom', f: 'neutral', t: "...Later. At two. When I'm not tired. Thank you. It's in the book. That's where things go." }
         ] }
@@ -924,7 +924,7 @@
         ] }
       ] },
       { place: 'Naganaki Shrine · Grounds', time: 'Night', bg: 'naganaki-shrine-night', music: 'night', soft: true },
-      { n: "Her father came up from the stall with the camcorder held up in front of him, the little red light on, at last. He'd been holding it against his chest all evening like something that might go off." },
+      { n: "Her father came up from the stall with the camcorder held up in front of him, the little red light on, at last. He'd been holding it against his chest all evening like something that might go off.", sfx: 'beep' },
       { s: 'kim-dad', f: 'neutral', t: "One. Just one. The two of you. I want the nineteenth." },
       { s: 'kim-mom', f: 'neutral', t: "It isn't New Year." },
       { s: 'kim-dad', f: 'neutral', t: "It's close enough. I'm not waiting. I've stopped waiting for things." },
@@ -937,11 +937,11 @@
       // CG: eqx-nineteenth (in, art batch 206, Nov 29) — a small camcorder's flip-out screen in a man's hands on frozen shrine steps at night, on it a middle-aged woman seated very upright against a stone balustrade under lanterns, looking straight into the lens with her chin up, her daughter beside her.
       { cg: 'eqx-nineteenth' },
       { n: "Her father lowered the camera. He looked at the little screen. He played it back, there, on the step, the whole minute, with his glasses pushed up on his forehead and his face very close to it." },
-      { s: 'kim-dad', f: 'sad', t: "...I got your face. Nineteen years. I got it." },
+      { s: 'kim-dad', f: 'sad', t: "...I got your face. Nineteen years. {_I got it_}." },
       { s: 'kim-mom', f: 'neutral', t: "Mm. Don't make a thing of it." },
       { cg: null },
-      { n: "He made a thing of it. He sat down on the step below them and watched it twice more with the sound off. Then he reached into his fleece and took out the car keys: the plain ring, three keys, the car-wash tag, the little enamel Samoyed with its chipped ear. He'd carried them since September. He held them out to her on his open palm." },
-      { s: 'kim-dad', f: 'neutral', t: "These are yours. I was only holding them." },
+      { n: "He made a thing of it. He sat down on the step below them and watched it twice more with the sound off. Then he reached into his fleece and took out the car keys: the plain ring, three keys, the car-wash tag, the little enamel Samoyed with its chipped ear. He'd carried them since September. He held them out to her on his open palm.", sfx: 'metal' },
+      { s: 'kim-dad', f: 'neutral', t: "These are yours. {|}I was only holding them." },
       { n: "Her mother looked at them. Then she took them, and closed her hand on them, so that the teeth came out between her knuckles the way they had at the long table in August; and kept her hand closed on her knee, and didn't put them away." },
       { ifEvent: 'eqx-1221', then: [
         { n: "Down by the river the lamp at the boarding house gate was out. It had been out since the night of the eclipse. None of them looked at it." }
@@ -970,10 +970,10 @@
       { n: "Mitsuru's rule was six now. Six, since the tin; nobody anywhere in fewer. So Ken and Koromaru and Yukari were at the bottom of the steps by the torii, Yukari with her bow case over her shoulder and her hands in her sleeves, Ken counting the paper zigzags out loud for something to do, and Koromaru sitting very upright at the foot of the ladder, watching the men work. Mitsuru had ruled that he counted. He seemed to know." },
       { n: "Her father was carrying crates." },
       { n: "Up and down the stone steps from a little white van at the bottom to the amulet stall at the top, in his gray fleece, his breath going up in front of him: wooden crates of new charms in their cellophane, new fortune slips in their drawers, new arrows with white feathers for the year. The old woman at the stall stood with her hands wrapped in her rags and pointed, and he put each crate where she pointed, and went down for the next." },
-      { s: 'kim-dad', f: 'happy', t: "Solar-ya! I'm employed. I asked. She pays me in gingko nuts. Eleven so far. I'm a very cheap man, it turns out; nobody at the bank ever found out how cheap." },
-      { n: "He set the crate down on the counter and sat down on the top step beside it, heavily, the way he never sat, and took his glasses off and wiped them on the fleece. In the lantern light his lips were split. Dry, gray at the cracks, the way lips go in a fever, or on the third day of something." },
+      { s: 'kim-dad', f: 'happy', t: "{^Solar-ya^}! I'm employed. I asked. She pays me in gingko nuts. Eleven so far. I'm a very cheap man, it turns out; nobody at the bank ever found out how cheap." },
+      { n: "He set the crate down on the counter and sat down on the top step beside it, heavily, the way he never sat, and took his glasses off and wiped them on the fleece. In the lantern light his lips were split. Dry, gray at the cracks, the way lips go in a fever, or on the third day of something.", sfx: 'set-down' },
       { n: "She remembered him on the stairs on the twenty-second. At two, at three in the morning, with the basin and the towel, bringing water up glass after glass to whoever was being sick, and sitting on the landing between trips with his hands hanging between his knees. She'd been one of the people he brought it to. She hadn't seen him drink any." },
-      { s: 'solar', f: 'serious', t: "Appa. Have you had anything to drink today?" },
+      { s: 'solar', f: 'serious', t: "Appa. {|}Have you had anything to drink today?" },
       { s: 'kim-dad', f: 'neutral', t: "Tea. A sip of tea. At breakfast. Your mother watched me do it." },
       { s: 'solar', f: 'serious', t: "And yesterday?" },
       { n: "He put his glasses back on. He looked down the steps at the men on the ladders for a long time." },
@@ -984,11 +984,11 @@
       { n: "Solar looked at the water basin. The stone trough under its little roof by the gate, the bamboo ladles laid across it in a row, the water black and perfectly still under a skin of cold. The sign beside it that told you which hand to wash first. He'd copied it in September. Page four." },
       { choose: [
         { t: "(Go to the basin. Fill a ladle. Drink first, then hold it out to him.)", notes: 3, flag: 'eqx-kim-dad-drank', then: [
-          { n: "She went to the basin and broke the skin of cold with the ladle's cup and filled it, and drank. It was so cold it hurt her teeth. It tasted of stone and bamboo and nothing else at all. It tasted of water." },
+          { n: "She went to the basin and broke the skin of cold with the ladle's cup and filled it, and drank. It was so cold it hurt her teeth. It tasted of stone and bamboo and nothing else at all. It tasted of water.", sfx: 'drip' },
           { n: "She filled it again and carried it back to him in both hands, carefully, not spilling, the way you'd carry something to a person in bed, and held it out." },
           { n: "He looked at it for a long time. She watched him look into it for the cloud. Then he took the ladle from her, and drank, all of it, his throat going, his eyes shut." },
           { s: 'kim-dad', f: 'neutral', t: "...Water." },
-          { s: 'solar', f: 'serious', t: "It's just water." },
+          { s: 'solar', f: 'serious', t: "{_It's just water_}." },
           { s: 'kim-dad', f: 'neutral', t: "It's just water. Yes." },
           { n: "He went and got another himself. Then a third. Then he stood at the basin with the empty ladle and read the sign beside it, and looked at the ladle, and looked at her." },
           { s: 'kim-dad', f: 'neutral', t: "The sign says you never put your mouth on the ladle. You pour it in your hand. I copied that. Page four. Third line." },
@@ -1000,7 +1000,7 @@
           { n: "But he held his hand out, and she gave him the bottle out of her coat pocket, and he unscrewed it and took one swallow, and held it in his mouth a long time before it went down, like a boy taking medicine. Then another. He didn't give it back." }
         ] },
         { t: "(Sit down beside him. Don't push.)", notes: 2, then: [
-          { n: "She sat down on the step beside him, close, and didn't say anything else about it. They watched the men on the ladders. The new rope went up, and was tied, and swung, and was still." },
+          { n: "She sat down on the step beside him, close, and didn't say anything else about it. They watched the men on the ladders. The new rope went up, and was tied, and swung, and was still.", sfx: 'soft' },
           { n: "After a while he reached over without looking and took the bottle out of her coat pocket himself, and unscrewed it, and drank half of it in one go, steadily, the way you'd swallow a pill, and put it back in her pocket, and patted the pocket flat." }
         ] }
       ] },
@@ -1036,9 +1036,9 @@
         { s: 'kim-dad', f: 'neutral', t: "I've had water, Soyeon. Three ladles. From the basin." },
         { s: 'kim-mom', f: 'neutral', t: "From the ladle? With your mouth? Did you read the sign?" },
         { s: 'kim-dad', f: 'happy', t: "I copied the sign." },
-        { s: 'kim-mom', f: 'neutral', t: "Mm. Drink the tea anyway." }
+        { s: 'kim-mom', f: 'neutral', t: "Mm. {|}Drink the tea anyway." }
       ] },
-      { n: "He drank it. All of it, in front of her, while she watched his throat. Then she sat down on the step on Solar's other side, with her back to the stone balustrade, and the three of them sat in a row looking out at the town." },
+      { n: "He drank it. All of it, in front of her, while she watched his throat. Then she sat down on the step on Solar's other side, with her back to the stone balustrade, and the three of them sat in a row looking out at the town.", sfx: 'soft' },
       { n: "She didn't say anything about home. Solar waited for it. In the car, in the back, in my mirror: she'd said one or the other every day she'd been here, and Solar had stopped hearing it the way you stop hearing a clock, and now that it wasn't there she could hear the place where it went." }, // Dec 13 2026 (review) (she was gone 9/23-11/22)
       { n: "Instead her mother talked about windows. The end of December, at home, was windows. Every year. The whole house, inside and out, with newspaper and vinegar, her husband holding the ladder and complaining, Nana barking at the squeegee as if it had insulted him personally. She said who'd be holding the ladder this year, she didn't know. She said the squeegee was in the cupboard under the stairs and Nana would find it the minute they were through the door. She said it all in her flat bank voice, looking straight ahead, and none of it was a question." },
       { n: "And her hand came across in the dark between them and took hold of Solar's coat sleeve. At the wrist. A pinch of the cloth between finger and thumb, the way you'd hold a child's sleeve crossing a road. She didn't look at it. She went on talking about vinegar." },
@@ -1054,7 +1054,7 @@
         ] },
         { t: "Mom. You can ask. Out loud. I don't mind.", notes: 2, flag: 'eqx-kimmom-may-ask', then: [
           { n: "Her mother stopped talking. She turned her head and looked at her, the whole crossword at once." },
-          { s: 'kim-mom', f: 'neutral', t: "I know you don't. That's why I'm stopping." },
+          { s: 'kim-mom', f: 'neutral', t: "I know you don't. {|}That's why I'm stopping." },
           { s: 'kim-mom', f: 'serious', t: "You don't mind. Something does. Something minded very much, all year, and kept every one. I heard them in the tin. I'm not giving it any more of mine." },
           { n: "She looked away again. Her fingers stayed on the sleeve." }
         ] }
@@ -1067,7 +1067,7 @@
       ] },
       { s: 'kim-mom', f: 'neutral', t: "Mm." },
       { s: 'kim-dad', f: 'neutral', t: "And I'll drink something first. I promise. She'll watch me." },
-      { n: "They went down together, all six of them in the end, Ken leading with Koromaru and Yukari at the back with her bow. Her mother went down the steps beside Solar, slowly, one at a time, with her free hand on the rail and the other one on Solar's sleeve, at the wrist, between finger and thumb." },
+      { n: "They went down together, all six of them in the end, Ken leading with Koromaru and Yukari at the back with her bow. Her mother went down the steps beside Solar, slowly, one at a time, with her free hand on the rail and the other one on Solar's sleeve, at the wrist, between finger and thumb.", sfx: 'steps-concrete' },
       { n: "She didn't say *home*. Not once, the whole way down. Her hand said it on every step." }
     ] },
 
@@ -1083,7 +1083,7 @@
       { s: 'kim-mom', f: 'neutral', t: "Four. Still four." },
       { s: 'kim-mom', f: 'neutral', t: "I come up and check. Wednesdays and Saturdays. Your father thinks I come for the air." },
       { n: "She didn't touch the fourth one. Her hand went up toward it, once, the bare hand with the red line round the wrist where the seam was, and stopped a hand's width short, and came down again." },
-      { s: 'kim-mom', f: 'serious', t: "Don't read it." },
+      { s: 'kim-mom', f: 'serious', t: "{_Don't read it_}." },
       { s: 'solar', f: 'neutral', t: "I wasn't going to." },
       { s: 'kim-mom', f: 'neutral', t: "Good. I'm not either. I've had enough of my hand on things I didn't write. I'm not reading something nobody wrote." },
       { n: "She turned away from it and put her back to the lantern again, and looked at her daughter properly for the first time, top to bottom, shoes, coat, hands, face, the way she'd looked at her on the step of every house they'd ever lived in." },
@@ -1102,7 +1102,7 @@
       { ifFlag: 'dead.cherry', then: [
         { n: "The bakery by the station had its shutter down. Her mother walked past it every morning on the way to nowhere, Solar knew, and put her bare hand flat on the cold metal as she went by, and didn't stop, and didn't say why." }
       ] },
-      { n: "Her mother opened her handbag, the big black one, and took out a notebook." },
+      { n: "Her mother opened her handbag, the big black one, and took out a notebook.", sfx: 'bag' },
       { n: "A plain school notebook. Blue cardboard cover, thirty-six pages, the kind they sold in packs of five at the stationer's by the station. Somebody had written on the cover in English, in a looping hand, *the story*, and under it somebody else, in Korean, small and square and very neat, *이야기*, and under that, in her mother's blunt marker, pressing hard, the Japanese, *おはなし*, as if three people had each needed to be sure." },
       { s: 'kim-mom', f: 'neutral', t: "We're writing it down. The three of us. Before it goes anywhere else." },
       { n: "Solar knew. Everybody in the dorm knew. Since the second of January, every night, the three of them at the dining table: Solji at one end with the lamp turned toward her, because she couldn't be in a room without the light on now; Miseon at the other with her back to the wall, because she barely slept; and her mother in the middle, in the chair dragged in from the lounge with three cushions behind her, because she slept sitting up and might as well sit up somewhere useful. The fathers went to bed. The mothers stayed at the table. Nobody went into the dining room after eleven without knocking on the frame first." },
@@ -1124,13 +1124,13 @@
           { n: "She opened it at her pages. There was nothing on them. A heading, in her square hand, *끝*, the end, and under it the first line begun and crossed out, and begun again, and crossed out, five times, down the page, like somebody trying a key in a lock." },
           { s: 'kim-mom', f: 'neutral', t: "We sat with the pens. On the second. All night. Nobody could find the first line. Mrs. Lee from New York cried. Mrs. Lee from Incheon didn't, which was worse." },
           { s: 'kim-mom', f: 'neutral', t: "You know it. You've got it from all three of us. Tell me the end." },
-          { n: "So Solar told her. On the frozen step, with her mother writing it down as she said it, fast, in Korean, her pen going, not looking up. The rope. The rotten one. The field gone red. Her mother wrote every word and then stopped, at the bottom of the page, with the pen lifted." }
+          { n: "So Solar told her. On the frozen step, with her mother writing it down as she said it, fast, in Korean, her pen going, not looking up. The rope. The rotten one. The field gone red. Her mother wrote every word and then stopped, at the bottom of the page, with the pen lifted.", sfx: 'scratch' }
         ] }
       ] },
       { s: 'kim-mom', f: 'neutral', t: "I did the voice. Every night. You'd pull the blanket up to here and I'd stand in the door and do it. *Open the door, it's only me.* Low. And you'd scream into the pillow, and your father would shout from downstairs that I'd ruined you, and I'd do it again." },
       { n: "She stopped. Her hand had gone to her throat, flat, the way you'd check a scarf was there." },
       { s: 'kim-mom', f: 'sad', t: "And it did it too. On the steps, in October. Jaeseok told me. It stood on those steps in my vest and did my voice doing the voice. To my husband. Better than me." },
-      { s: 'kim-mom', f: 'serious', t: "So now. If I do it. Which one of us is it?" },
+      { s: 'kim-mom', f: 'serious', t: "So now. {|}If I do it. Which one of us is it?" },
       { n: "She held the notebook open on her knee at the blank half page. Her pen was in her hand. Her hand was white at the knuckles and the pen didn't move. Behind her the bare branch moved in the wind and the four knots knocked together, very softly, paper on paper." },
       { choose: [
         { t: "(Do it together. Her line, your mouth beside hers, until she can do it alone.)", notes: 3, flag: 'eqx-kimmom-voice-together', then: [
@@ -1151,7 +1151,7 @@
         { t: "Leave the voice out, Mom. The end doesn't need it. Just the rope.", notes: 2, flag: 'eqx-kimmom-voice-none', then: [
           { n: "Her mother looked at the blank half page for a long time." },
           { s: 'kim-mom', f: 'neutral', t: "...Rubbish." },
-          { n: "But she didn't argue. She wrote two words in the middle of the empty half page, in brackets, small, in pencil, and closed the book on the pen. Solar read them upside down. *(the voice here)*." },
+          { n: "But she didn't argue. She wrote two words in the middle of the empty half page, in brackets, small, in pencil, and closed the book on the pen. Solar read them upside down. *(the voice here)*.", sfx: 'book-close' },
           { s: 'kim-mom', f: 'neutral', t: "I'll leave it a space. Somebody can do it at home. In a house with a door that only opens one way." }
         ] }
       ] },
@@ -1169,10 +1169,10 @@
       { n: "Solar didn't. Her mother looked at her a moment longer and then went back to the page." },
       { cg: null },
       { n: "At midnight the room went red." },
-      { n: "It went the way it always went, everything at once: the lamp, the clock over the door, the hum of the fridge through the wall; and the color of everything gone over to the color of the inside of an eyelid. And at the dining table, where three women had been sitting, there were three coffins. Upright, in their chairs, side by side, facing the door. The notebook lay open on the table between them where the hands had been. Three pens on the page." },
+      { n: "It went the way it always went, everything at once: the lamp, the clock over the door, the hum of the fridge through the wall; and the color of everything gone over to the color of the inside of an eyelid. And at the dining table, where three women had been sitting, there were three coffins. Upright, in their chairs, side by side, facing the door. The notebook lay open on the table between them where the hands had been. Three pens on the page.", sfx: 'tick' },
       { n: "Solar went in. She hadn't decided to. She stood at the end of the table and looked down at the book." },
       { n: "Her mother's half page. In the red it looked different. The ink looked darker, the letters heavier, pressed further into the paper than her mother's pen could have pressed them, as if somebody had gone over every word again, slowly, in a heavier hand; and for a moment, standing there in the red with her pulse in her ears, Solar couldn't tell where her mother had written and where she hadn't." },
-      { n: "She didn't touch it. She pulled out the fourth chair, the one at the corner nobody used, and sat in it, facing the door with them, with her hands flat on the table, and kept the hour like that." },
+      { n: "She didn't touch it. She pulled out the fourth chair, the one at the corner nobody used, and sat in it, facing the door with them, with her hands flat on the table, and kept the hour like that.", sfx: 'creak' },
       { n: "At one the color drained out of the room the way it came in. Her mother was in her chair with the pen in her hand. She looked at Solar in the corner chair without any surprise at all." },
       { s: 'kim-mom', f: 'neutral', t: "...You're in Mrs. Lee's chair. The other Mrs. Lee. She sits there when her back's bad." },
       { n: "Solar looked down at the notebook. Her mother's page. It was her mother's ink, blue and ordinary, and her mother's square blunt hand, and nothing on it was heavier than anything else." },
@@ -1200,7 +1200,7 @@
       { s: 'solar', f: 'neutral', t: "In a parking lot. At the lake. In 1991." },
       { s: 'kim-dad', f: 'happy', t: "In a parking lot at the lake in 1991. I asked her would she get in my car. That's all. Would she get in. I'd been practicing for a week; I had a speech. I said the first line and she was already opening the door." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'kim-dad', f: 'neutral', t: "Twenty years she's let me think I asked her and she said yes. She didn't say anything. She picked it. Before I'd finished. I asked one question in my whole life, Solar-ya, and it was the wrong way round, and it didn't matter." },
-      { n: "He looked at the list on the phone for a long time. Then he pressed something, and a little box came up asking if he was sure, and he pressed something else, and the list was gone." },
+      { n: "He looked at the list on the phone for a long time. Then he pressed something, and a little box came up asking if he was sure, and he pressed something else, and the list was gone.", sfx: 'beep' },
       { s: 'kim-dad', f: 'neutral', t: "I'll plan it when somebody's in the car. I'm very fast at planning. I'll do it at the first red light." },
       { s: 'kim-dad', f: 'neutral', t: "I'm not going to ask you anything. I've decided. I'm going to be the man at the back of the photo. It's where I'm best. Your mother says so, and she's never wrong about where to put me." },
       { n: "He put the phone away. His hands, empty, didn't know what to do; they went into the fleece pockets, and one of them found the chocolate box, and stayed there." },
@@ -1223,11 +1223,11 @@
           { n: "She kept her hands in her pockets. Her mother didn't ask. She worked at the knot with her nails and her teeth set, and swore once, quietly, in Korean, at the paper, and the old woman at the stall looked up and looked away; and at last it gave, all at once, the way old knots do." }
         ] },
         { t: "Mom. You tied it so you'd never have to.", notes: 2, then: [
-          { s: 'kim-mom', f: 'neutral', t: "I know what I tied it for. I was there." },
+          { s: 'kim-mom', f: 'neutral', t: "I know what I tied it for. {|}I was there." },
           { n: "She didn't stop. After a long time it gave, all at once, the way old knots do." }
         ] }
       ] },
-      { n: "She unfolded it. The paper cracked along its creases. The print had run a little in the wet and dried, but it was all there." },
+      { n: "She unfolded it. The paper cracked along its creases. The print had run a little in the wet and dried, but it was all there.", sfx: 'page' },
       { s: 'kim-mom', f: 'neutral', t: "*The person you're waiting for: don't turn back for them.*" },
       { ifFlag: 'eqx-kim-r1-fortune', then: [ // Dec 13 2026 (Kat's answers) (Solar heard it on the step only in rank 1's live version)
   { s: 'kim-mom', f: 'neutral', t: "I said rubbish. In September. On that step. I said I always go ahead and I've never turned back for anyone in my life." },
@@ -1235,13 +1235,13 @@
         { s: 'kim-mom', f: 'neutral', t: "I said rubbish. In September. Out loud, to that old woman, and she didn't even look up. I said I always go ahead and I've never turned back for anyone in my life." }
       ] },
       { s: 'kim-mom', f: 'neutral', t: "And then I waited on a bridge because a voice asked me nicely. And I've been turning back for you on every step of this hill since November. Every step. I can feel my neck doing it." },
-      { s: 'kim-mom', f: 'serious', t: "It isn't rubbish. It's the only thing anybody's told me straight all year." },
+      { s: 'kim-mom', f: 'serious', t: "It isn't rubbish. {|}It's the only thing anybody's told me straight all year." },
       { n: "She folded it once along its old crease and put it in her planner, the fat black one, between two pages in March she hadn't written anything on. *That's where things go.* Solar didn't need her to say it." },
       { n: "Then she looked down at her own left hand, which had found Solar's sleeve while she was reading. At the wrist. Between finger and thumb. It had done it by itself; Solar could see her mother see that." },
       { ifFlag: 'eqx-kimmom-sleeve-held', then: [
         { s: 'kim-mom', f: 'neutral', t: "You put your hand over it. On the step, that night in the cold. It's gone there every day since. I never once told it to." }
       ] },
-      { s: 'kim-mom', f: 'neutral', t: "I stopped asking out loud. In January. You heard me stop." },
+      { s: 'kim-mom', f: 'neutral', t: "I stopped asking out loud. {|}In January. You heard me stop." },
       { s: 'kim-mom', f: 'neutral', t: "This hasn't stopped. This is still asking. Every day it's asking. In the car, in the back, in my mirror." },
       { n: "She opened her fingers. One at a time, the way you'd take your fingers off a rail you'd been holding in a high wind. The cloth of Solar's sleeve came free. Her mother's hand stayed in the air between them for a moment, open, empty, and the knuckles were white and stayed white, as if it was still holding something." },
       { n: "Then she put it in her coat pocket. Solar heard keys." },
@@ -1269,7 +1269,7 @@
           { n: "Solar turned back to the road. When her mother came down at last, in her own time, she went past her without a word and out ahead, and her neck didn't turn once." }
         ] },
         { t: "I'll wait for you at the bottom, Mom.", notes: 2, then: [
-          { s: 'kim-mom', f: 'serious', t: "Don't. Waiting's what got me." },
+          { s: 'kim-mom', f: 'serious', t: "Don't. {|}Waiting's what got me." },
           { s: 'kim-mom', f: 'neutral', t: "Go down. Be annoyed with me at the bottom. That isn't waiting. That's you." },
           { n: "Solar went down. Her mother came in her own time, and went past her at the torii without stopping, and out ahead, a step in front, as if there were a car to get to." }
         ] }
@@ -1310,7 +1310,7 @@
       { ifChoice: { red: 'H' }, then: [
         { s: 'kim-dad', f: 'neutral', t: "...I've let myself plan one thing. Just one. I'm allowed one, she says." },
         { s: 'kim-dad', f: 'happy', t: "The rest stop. With the walnut cakes. Only that. The rest I'll do at the first red light. I'm very fast." },
-        { n: "Her mother didn't say anything. Her hand went to her coat pocket and patted it, once, flat, and Solar heard keys." }
+        { n: "Her mother didn't say anything. Her hand went to her coat pocket and patted it, once, flat, and Solar heard keys.", sfx: 'metal' }
       ], else: [
         { ifChoice: { red: 'stay' }, then: [
           { s: 'kim-mom', f: 'neutral', t: "Miss Kirijo told us. In January. What you said in the field. She sat us down in a row, the six of us, like a bank does when it's going to say no." },
@@ -1320,10 +1320,10 @@
         ] }
       ] },
       { n: "Her mother went to the stall. She bought a plaque from the old woman, a little wooden house with a horse on it, five hundred yen, and borrowed the marker on its string, and took it to the writing shelf, and stood there with her back to the stall's wall and the plaque flat on the shelf under her bare hand." },
-      { n: "She wrote. Slowly. Solar watched the marker go, square and blunt, pressing hard, so hard the soft wood took the letters in." },
+      { n: "She wrote. Slowly. Solar watched the marker go, square and blunt, pressing hard, so hard the soft wood took the letters in.", sfx: 'scratch' },
       { n: "*Rice in the cooker. Don't wait up. — Mom*" },
       { n: "Her own hand. Her own words, the ones she'd left on the kitchen table on a sticky note every night of Solar's last year of school in that life, under the salt cellar, where she knew Solar would put down her keys. The ones something had written on a plaque on this rack in the autumn, in her hand, when she was underneath." }, // Dec 13 2026 (Kat's answers) (rank 3 can be November)
-      { s: 'kim-mom', f: 'neutral', t: "There. That's the one I wrote." },
+      { s: 'kim-mom', f: 'neutral', t: "There. {|}That's the one I wrote." },
       { ifFlag: 'eqx-kim-ema-kept', then: [
         { s: 'kim-mom', f: 'neutral', t: "You've got the other one. In your drawer. Under your socks. You look at it every morning; I hear the drawer. I'm your mother." },
         { s: 'kim-mom', f: 'neutral', t: "Keep it. That's the one it wrote. This is the one I wrote. Keep them both. You'll always know which is which. That's the only thing I want you to be sure of." }
@@ -1343,11 +1343,11 @@
       { n: "And then, at the last second, she turned round." },
       { n: "On purpose. Solar saw her decide it. She turned her back to the camera and to her husband and to the whole open dark at the top of the hill, the trees and the steps and the lanterns and the night, for one second, two, and looked away into the trees as if somebody had called her name from them; the way she'd done in eighteen New Years out of nineteen, and hadn't been able to do since November." },
       { n: "Then she turned back. Her face had done nothing at all. Her hands, at her sides, weren't white." },
-      { s: 'kim-dad', f: 'sad', t: "...She turned round." },
+      { s: 'kim-dad', f: 'sad', t: "{_...She turned round_}." },
       { s: 'kim-mom', f: 'neutral', t: "Mm. Habit." },
       { n: "Her father lowered the camera and didn't play it back. He stood there with it hanging from his hand by its strap, and took his glasses off, and put them on again, and took them off." },
       { n: "Her mother came and stood in front of Solar. Close. In her eyeline, from the front, the way the whole house had learned to come up to each other. She looked at her daughter the way she always had, shoes, coat, hands, face, has she eaten, is she lying." },
-      { s: 'kim-mom', f: 'neutral', t: "Rice in the cooker. Don't wait up." },
+      { s: 'kim-mom', f: 'neutral', t: "Rice in the cooker. {|}Don't wait up." },
       { n: "It wasn't a question. It had never been one. It was the thing she said instead of every question she didn't ask, every night, under the salt cellar; and Solar had read it ten thousand times and never once thought it was anything but a note about rice." },
       { choose: [
         { t: "I'll eat it cold. At two in the morning. Standing at the counter.", notes: 3, then: [
@@ -1356,7 +1356,7 @@
           { s: 'kim-mom', f: 'neutral', t: "Mm. Like always. I'll hear you. I always hear you. I just don't come down." }
         ] },
         { t: "(Get out the cat planner. Write it on today's page, in her format.)", notes: 3, flag: 'eqx-kim-planner-last', then: [
-          { n: "She took out the cat planner, the one from September, soft now at every corner, and found today, and wrote it in, in her mother's format because there wasn't any other: *Shrine. Mom, Appa. Rice in the cooker. Don't wait up.*" },
+          { n: "She took out the cat planner, the one from September, soft now at every corner, and found today, and wrote it in, in her mother's format because there wasn't any other: *Shrine. Mom, Appa. Rice in the cooker. Don't wait up.*", sfx: 'scratch' },
           { n: "Her mother read it over her shoulder. All of it, to the end, the way she read everything." },
           { s: 'kim-mom', f: 'neutral', t: "You've left out a line. Third line. Your father always leaves out a line." },
           { s: 'solar', f: 'neutral', t: "Which line?" },
@@ -1382,12 +1382,12 @@
       { s: 'kim-mom', f: 'neutral', t: "Third paragraph. You've left out a line." },
       { s: 'kim-dad', f: 'happy', t: "I left it out on purpose. So you'd have something to do." },
       { s: 'kim-mom', f: 'neutral', t: "Mm. Twenty years you've been leaving it out on purpose." },
-      { n: "The barley tea went round in its thermos lid, three ways, her father drinking first while her mother watched his throat. At the stall the old woman counted gingko nuts into a twist of newspaper and held it out to him without a word, as if he were still on the payroll, and he bowed for it, twice." }
+      { n: "The barley tea went round in its thermos lid, three ways, her father drinking first while her mother watched his throat. At the stall the old woman counted gingko nuts into a twist of newspaper and held it out to him without a word, as if he were still on the payroll, and he bowed for it, twice.", sfx: 'clink' }
     ] },
     { place: 'Naganaki Shrine · The Branch', time: 'Evening', music: 'eerie', scene: [
       { bg: 'naganaki-shrine-night' },
       { n: "Her mother checked the branch. She always did. Four knots: three gray, so close they touched, and the fourth at the end, still white." },
-      { s: 'kim-mom', f: 'neutral', t: "Still four. Don't read it." },
+      { s: 'kim-mom', f: 'neutral', t: "Still four. {|}Don't read it." },
       { s: 'solar', f: 'neutral', t: "I wasn't going to." },
       { n: "Her father filmed the branch, for the tapes, because he filmed everything now. Afterwards, on the step, he played it back with his glasses pushed up and his face close to the little screen, and went quiet, and played it again." },
       { n: "Three knots. In a row, gray, touching. On the little screen the twig went on past them, bare, to its end, and there was nothing tied there at all." },

@@ -35,7 +35,7 @@
   ];
   // Elizabeth, on every route but the true one.
   const elizabethRoom = [
-    { n: "Elizabeth closed the doors behind them, one by one, as each of them went through. When the last of them was through, she went back to the Velvet Room, and stood in front of the last door, the one with the red line under it, and held it for exactly as long as it took to shut. Not a second longer. She'd decided that, she said, in February. She'd been practicing." } // Dec 13 2026 (Kat's answers) (American spelling)
+    { n: "Elizabeth closed the doors behind them, one by one, as each of them went through. When the last of them was through, she went back to the Velvet Room, and stood in front of the last door, the one with the red line under it, and held it for exactly as long as it took to shut. Not a second longer. She'd decided that, she said, in February. She'd been practicing.", sfx: 'door-close' } // Dec 13 2026 (Kat's answers) (American spelling)
   ];
   // The bottom of the Well at the end of the hour (every ending but the bad one).
   const lastHour = [
@@ -66,13 +66,13 @@
     { cg: 'eqx-runners-sill' },
     { n: "Snow on the sill." },
     { n: "That was the first thing. Snow on the sill of a narrow window, and pink curtains, and a radiator banging, and through the wall a hairdryer going and Hyein swearing at it in a voice that cracked on the second word, and Hanni's laugh. A bell tower out the window, white with frost. Syracuse. Or Manhattan, a room on the Upper East Side with the same snow on its sill; she was never afterward sure which she'd woken in first, and it didn't matter, because the snow was the same." },
-    { n: "Her phone on the desk, lit. The girls' chat. Nobody had asked where she'd been. Her mother's thread, at the top: *call me when you wake up. love you*." },
+    { n: "Her phone on the desk, lit. The girls' chat. Nobody had asked where she'd been. Her mother's thread, at the top: *call me when you wake up. love you*.", sfx: 'beep' },
     { n: "She called." },
     { cg: null },
     { ifFlag: 'xmas-haechan', then: [
       { n: "In the afternoon, when the snow had stopped, she walked across the quad without deciding to, and he was there on the steps of the music building, of course he was, with his hands in his jacket pockets and his headphones round his neck, not looking at the door, looking at the street.", sfx: 'steps-snow' },
       { n: "He looked at her. Flat. Then not. He'd come the long way round, too; she didn't ask how. He had two lives and he'd brought both of them, and he held out one earbud to her, and the song in it was hers, and it had an ending now." },
-      { s: 'haechan', f: 'neutral', t: "...Every world. Told you. This one counts." }
+      { s: 'haechan', f: 'neutral', t: "...Every world. Told you.{|} This one counts." }
     ] },
     { ifFlag: 'xmas-minji', then: [
       { n: "Under the lamppost outside the honors dorm, the flickering one, Minji with her camera, the lens cap on. She took it off when she saw Solar coming. She didn't lift the camera. She just stood there under the lamp with it hanging from her wrist, looking, with nothing between them; and the lamp held steady, for once, the whole time." }
@@ -101,7 +101,7 @@
     // CG: eqx-before-light — a staircase in a quiet Korean house before dawn, one lamp left on at the top, a girl's bare feet on the seventh stair, blue light at the window.
     { cg: 'eqx-before-light' },
     { n: "Before light. The house in Incheon, quiet, cold, the floor heating not yet on. A lamp left on at the top of the stairs. She was sitting on the seventh one." },
-    { n: "She didn't remember sitting down. She sat there with her hands in her lap and listened to the house: the sea, far off; the clock in the hall; a door, somewhere below, very softly, and her father's step on the stair under her, stopping." },
+    { n: "She didn't remember sitting down. She sat there with her hands in her lap and listened to the house: the sea, far off; the clock in the hall; a door, somewhere below, very softly, and her father's step on the stair under her, stopping.", sfx: 'tick' },
     { n: "He didn't ask. He sat down on the stair below hers, a big silent man in a cardigan, and looked at the lamp." },
     { n: "Her mother's voice from the kitchen, low. *Your father hasn't slept.*" },
     { n: "Nobody said what was coming, or when, or what the date on the kitchen calendar meant. There was a date. There was a tide. The house was waiting for both, the way it always had. She'd come home before either." },
@@ -132,7 +132,7 @@
       { n: "Then the others went. The Syracuse people through the radiator door. The Incheon people through the salt door, Yunjin last, turning on the threshold with her hand held out flat to the space on her left." }
     ] },
     { n: "Haechan stood at the salt door with his hands in his pockets. He'd said, in the spring, that he wouldn't come looking. That had been the deal. He'd broken it once, coming down a rope in April. He looked at her now across the line of doors, and she saw him decide to keep it again; and this time she knew, absolutely, that he could have broken it, that he could come through any door he liked, now, two lives and all, and wasn't going to. Not because he couldn't. Because it was hers." },
-    { s: 'haechan', f: 'neutral', t: "...Go on. Go be vice president of something." },
+    { s: 'haechan', f: 'neutral', t: "...Go on.{|} Go be vice president of something." },
     { n: "He went through. He didn't look back. He'd never once looked back; it was the most him thing in any world." },
     ...hanneHome,
     { n: "S.E.E.S. went back up the rope. Akihiko looked back once from halfway, and lifted one hand off the rope, open." },
@@ -170,7 +170,7 @@
     { ifFlag: 'eqx-yunjin-staying', then: [
       { n: "Not Yunjin. Yunjin stood beside her at the salt door and watched it close, with her hand held out flat to the space on her left, and Solar put hers in it." }
     ], else: [
-      { n: "Yunjin." }
+      { n: "{_Yunjin_}." }
     ] },
     { n: "The door with gym lights. Mrs. Kim, who gave her a car key. Mr. Kim, crying. The council. The crew." },
     { n: "Her parents. Three pairs of them. At three doors. She said goodbye to every one of them, at the door, with her own mouth, which she had never once in any life done before." },
@@ -191,7 +191,7 @@
       { n: "Akihiko came down at six from his run with his hair wet and stood in the lounge doorway, looking at her at the window. He didn't say anything. He'd learned not to. He came and stood beside her, not touching, his hands open at his sides; and she took one, and closed it round hers herself, and he let her." }
     ] },
     { ifFlag: 'xmas-shinjiro', then: [
-      { n: "Shinjiro was already in the kitchen. He'd made breakfast for two. He'd never made breakfast for two in his life. He put the bowl down in front of her and stood there with his arms folded, braced, and said *...so you're staying*, and she said *I'm staying*, and he turned round to the sink for a while." }
+      { n: "Shinjiro was already in the kitchen. He'd made breakfast for two. He'd never made breakfast for two in his life. He put the bowl down in front of her and stood there with his arms folded, braced, and said *...so you're staying*, and she said *I'm staying*, and he turned round to the sink for a while.", sfx: 'set-down' }
     ] },
     { ifFlag: 'xmas-haechan', then: [
       { n: "Haechan was asleep on the lounge sofa with his headphones on. He'd stayed. Two lives, two worlds, and he'd let the doors to both of them close and stayed in a third, because he wanted to, and he'd told her so in the field in so many words: *I'm not staying for you. I'm staying because I want to be where you are. That's different. Write it down.* She'd written it down." }
@@ -248,7 +248,7 @@
     // (the run is no longer ending), so the game sleeps on instead of the end screen. Every other save: the card ends it.
     { ifFlag: 'eqx-spring-open', then: [
       { n: "The card stayed up a long time. Long enough to notice the light on it hadn't changed." },
-      { n: "She woke a fourth time." },
+      { n: "She woke {!a fourth time!}." },
       { n: "In a room at the end of a second-floor hall, with the curtains open, and the sun exactly where it had been." },
       { flag: 'eqx-s6-begun' },
       { end: null }
@@ -263,7 +263,7 @@
     { cg: 'eqx-every-place' },
     { n: "It was always dusk at the boarding house. That was the first thing she stopped noticing. The light lay long and gold through the shoji, an equinox light, day and night exactly the same length and neither of them ever ending, and the table was always set." },
     { n: "Everyone was there. Everyone who'd come through the door on Christmas Eve behind her. They sat down the long table in the gold, eating, laughing, passing the pickles. Nobody ever had to go home. Nobody was ever the one nobody stopped for. Mrs. Oka went up and down behind the chairs with the teapot, and remembered everyone's tea." },
-    { n: "And every evening, after supper, she touched someone on the shoulder, gently, and said *come and help me in the kitchen, child*, and they got up, smiling, and went." },
+    { n: "And every evening, after supper, she touched someone on the shoulder, gently, and said *come and help me in the kitchen, child*, and they got up, smiling, and went.", sfx: 'creak' },
     { cg: null },
     { n: "From the next room, after, a sound. Humming. A lullaby. Something wet, and patient, and slow. Everyone at the table heard it. Everyone went on smiling. They'd said yes." },
     { n: "In the morning, which was dusk, there was one chair fewer. Nobody moved the table. It simply fit." },
@@ -274,11 +274,11 @@
     { n: "Haechan in the chair beside her. Asleep. Smiling. His hand on the table near hers, not touching, open, the way he'd held it out in a field once." },
     { n: "Then there was a knock at the door.", sfx: 'knock' },
     { n: "Two knocks. Soft. Polite." },
-    { n: "*Sol. Open the door. It's only me.*" },
+    { n: "{%*Sol. Open the door. It's only me.*%}" },
     { n: "Haechan's voice. Through the door. Exactly. The way he said her name in the laundry room on the first night of another life, flat, and then not." },
     { n: "She looked at him. Beside her. Asleep, smiling, his hand open on the table." },
     { n: "She got up. She went to the door." },
-    { n: "She opened it." },
+    { n: "She {_opened it_}." },
     { dark: true },
     { n: "The latch.", sfx: 'latch' },
     card("it's only me")

@@ -75,7 +75,7 @@
           { s: 'aigis', f: 'neutral', t: "...Thank you. That is the correct distance." }
         ] }
       ] },
-      { n: "They watched the sun go a little further down. Below them the town was doing its evening things: a bus, the monorail crossing the bay in its slow silver line, a woman on a balcony taking in her washing, the shrine bell somewhere up the hill. Aigis watched all of it. Not the way people watch a view. The way you'd watch a room you'd been asked to guard." },
+      { n: "They watched the sun go a little further down. Below them the town was doing its evening things: a bus, the monorail crossing the bay in its slow silver line, a woman on a balcony taking in her washing, the shrine bell somewhere up the hill. Aigis watched all of it. Not the way people watch a view. The way you'd watch a room you'd been asked to guard.", sfx: 'bell' },
       { s: 'aigis', f: 'neutral', t: "I conduct a census. Every night. Mitsuru-san did not order it. I ordered it." },
       { s: 'aigis', f: 'neutral', t: "At twenty-three fifty-nine I count heartbeats in this building. When the hour ends I count them again. I compare the figures." },
       { s: 'solar', f: 'serious', t: "How many?" },
@@ -125,13 +125,13 @@
           { n: "She didn't name it. She stayed where she was, sleeve against sleeve, and let the lamps finish coming on down the hill, and after a while Aigis's hand moved on the rail, very slightly, until the side of it rested against the side of Solar's, the seam at her wrist cool and exact." }
         ] }
       ] },
-      { n: "It was nearly dark. The laundry line creaked behind them. The yellow puffer turned slowly on its peg, and back, like somebody looking round to see who'd come in." },
+      { n: "It was nearly dark. The laundry line creaked behind them. The yellow puffer turned slowly on its peg, and back, like somebody looking round to see who'd come in.", sfx: 'creak' },
       { s: 'aigis', f: 'serious', t: "There is one more figure. I have not entered it in the census, because I do not know which census it belongs to." },
-      { s: 'aigis', f: 'serious', t: "On the night of the twelfth, at midnight, I was in the front hall with Koromaru-san. The knock came from the river side first. I could not reach it. Then it came from the bottom of this street." },
-      { s: 'aigis', f: 'serious', t: "Every person on this street was in a coffin. I counted them. Then, at the bottom of the street, at the door of the third house, for eleven seconds, there was a heartbeat that was not in a coffin." },
+      { s: 'aigis', f: 'serious', t: "On the night of the twelfth, at midnight, I was in the front hall with Koromaru-san. The knock came from the river side first. I could not reach it.{|} Then it came from the bottom of this street." },
+      { s: 'aigis', f: 'serious', t: "Every person on this street was in a coffin. I counted them. Then, at the bottom of the street, at the door of the third house, for eleven seconds, there was {!a heartbeat that was not in a coffin!}." },
       { s: 'solar', f: 'serious', t: "Someone else awake." },
       { s: 'aigis', f: 'serious', t: "Something. Large. Warm-blooded. Standing still at a door, knocking, twice, politely." },
-      { s: 'aigis', f: 'serious', t: "Resting heart rate, forty." },
+      { s: 'aigis', f: 'serious', t: "{_Resting heart rate, forty._}" },
       // CG: eqx-aigis-reading — Aigis on the dorm roof at dusk seen from behind, the lit hillside street below her running down toward the river, her eyes reflected faintly in the glass of a window, one small readout of numbers ghosted in the air beside her head.
       { cg: 'eqx-aigis-reading' },
       { n: "She let that sit. She didn't explain it. She didn't have to. Solar had been in the red hour enough nights, last year and this, to know what it was like to stand at a door and knock and wait, and what her own heart did, and nobody's did that. Nobody's sat at forty, knocking. Not a person who wanted in. Something that was in no hurry at all." },
@@ -172,7 +172,7 @@
       { place: 'Iwatodai Dorm · Rooftop', time: 'Night', bg: 'iwatodaidorm-roof-night', soft: true },
       { n: "When Solar went in, Aigis stayed. At the roof door Solar looked back, and she was at the rail in the dark with her back very straight, facing not the bay and not the stars but down the hill, toward the bottom of the street, toward the river, the way a dog faces a door." },
       { n: "Later, lying in bed, Solar heard her come down. Precisely at twenty-three fifty-eight, by the clock on her phone. Light steps on the stairs, even, exactly the same distance apart, down past the second floor, all the way to the front hall, where Koromaru thumped his tail once on the floorboards for her and didn't get up." },
-      { n: "Then the red came up through the window like something rising through water. And somewhere below her, in the dark, in the stopped house with its eleven beating hearts, a level voice began, very softly, to count." }
+      { n: "Then the red came up through the window like something rising through water. And somewhere below her, in the dark, in the stopped house with its eleven beating hearts, a level voice began, very softly, to count.", sfx: 'glitch' }
     ] },
     { after: '4/22', title: '2: the third house', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-evening' },
@@ -183,12 +183,12 @@
       { ifFlag: 'eqx-aigis-log', then: [
         { s: 'aigis', f: 'neutral', t: "This is yours. The file. I have kept it as you asked. Every reading I cannot place." },
         { n: "She opened it and held it so Solar could see. Aigis's handwriting was perfectly even, every letter the same height, as if typed. Four entries. Four dates, four times to the second, and a line each." },
-        { s: 'aigis', f: 'neutral', t: "The twelfth, midnight. The third house. Forty. You know this one." },
+        { s: 'aigis', f: 'neutral', t: "The twelfth, midnight. The third house. {!Forty.!} You know this one." },
         { s: 'aigis', f: 'neutral', t: "The courtyard well at school. Every evening I pass it, it is three point one degrees warmer than the air around it. At the gap in the boards. Always three point one. Stone does not do that. Stone takes the temperature of the evening." },
-        { s: 'aigis', f: 'serious', t: "The nineteenth, twenty-three fifty-nine. My census of this building was eleven, and Koromaru-san. Then, for zero point four seconds, it was twelve, and Koromaru-san. The twelfth was on the front step. On the other side of the door from him." },
+        { s: 'aigis', f: 'serious', t: "The nineteenth, twenty-three fifty-nine. My census of this building was eleven, and Koromaru-san. Then, for zero point four seconds, {%it was twelve%}, and Koromaru-san. The twelfth was on the front step. On the other side of the door from him." },
         { s: 'solar', f: 'serious', t: "Inside?" },
         { s: 'aigis', f: 'serious', t: "Outside. Directly outside. Where you would stand if you were about to knock." },
-        { s: 'aigis', f: 'neutral', t: "It did not knock. Koromaru-san lifted his head. Then it was eleven again. I have not told anyone but you. It is your file." }
+        { s: 'aigis', f: 'neutral', t: "{_It did not knock._} Koromaru-san lifted his head. Then it was eleven again. I have not told anyone but you. It is your file." }
       ], else: [
         { s: 'aigis', f: 'neutral', t: "I told Mitsuru-san about the twelfth, as you advised. She wrote it down. Then she asked me to keep a list of anything else I cannot place. I have one more." },
         { s: 'aigis', f: 'neutral', t: "The courtyard well at school. Every evening I pass it, it is three point one degrees warmer than the air around it, at the gap in the boards. Always three point one. Stone does not do that. Stone takes the temperature of the evening." },
@@ -218,13 +218,13 @@
       { place: 'Iwatodai · The Dorm Street', time: 'Evening', bg: 'eqx-iwatodai-dorm-street-dusk', soft: true },
       // BG: iwatodai-dorm-street-dusk — the steep residential street below the dorm at dusk under a flat white sky, old two-story houses with small gardens and potted plants on the steps, lamps not yet on, the street running downhill toward the river. // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "The street ran down from the dorm toward the river, steep enough that the houses on it sat at a slant to each other, each one a step lower than the last, old two-story places with sliding doors and little front gardens that were mostly pots: geraniums, a dwarf maple, herbs in polystyrene boxes. The lamps weren't on yet. The light was the white nothing of the sky, coming down evenly on everything, so that there were no shadows at all, which Solar noticed, and didn't like noticing." }, // Dec 13 2026 (Kat's answers) (American spelling)
-      { n: "Aigis walked a half step ahead and slightly to the left, the side the river was on. She counted the houses under her breath. One. Two." },
+      { n: "Aigis walked a half step ahead and slightly to the left, the side the river was on. She counted the houses under her breath. One. Two.", sfx: 'steps-concrete' },
       { n: "The third house had a blue tiled roof and a nameplate by the gate, *ARAI*, in old-fashioned characters, and a woman in the front garden, small and very old, in a cardigan and an apron, with a watering can held in both hands. She was watering the pots on the step, slowly, one at a time, and in the middle of the step, between a pot of chives and a pot of something purple, there was a saucer." },
       { n: "On the saucer was a rice cake." },
       { n: "Not the one from the napkin. A fresh one, white, round, dusted. Somebody had set it squarely in the middle, the way you'd set a place." },
       { s: 'arai', t: "Oh. Good evening. Are you girls from the big house at the top? With all the young people?" },
       { s: 'aigis', f: 'neutral', t: "Good evening. Yes. We are from the big house. I am Aigis. This is Solar. We are walking. That is all we are doing." },
-      { n: "Mrs. Arai smiled at that, a soft, puzzled, delighted smile, the way old women smiled at polite children, and put the watering can down on the step beside the saucer, carefully, so as not to knock it." },
+      { n: "Mrs. Arai smiled at that, a soft, puzzled, delighted smile, the way old women smiled at polite children, and put the watering can down on the step beside the saucer, carefully, so as not to knock it.", sfx: 'set-down' },
       { s: 'arai', t: "It's nice, having young people on the street again. My son used to run up that hill to school. Up and down, up and down. The noise of him." },
       { n: "Aigis's eyes refocused with their small soft click. She was looking at Mrs. Arai. Not at her face. At the middle of her, the cardigan, the way a doctor looks at a chest through a stethoscope." },
       { s: 'aigis', f: 'neutral', t: "Seventy-four. At rest. A little fast." },
@@ -250,7 +250,7 @@
       { n: "The saucer sat on the step. The rice cake sat on the saucer. The white sky went a shade grayer over all of it, and still there were no shadows, anywhere, not under the pots and not under the gate and not under the two of them standing in the street." },
       { choose: [
         { t: "(Knock. Tell her: never open the door in the night.)", notes: 3, flag: 'eqx-aigis-arai', then: [
-          { n: "She went up the step and knocked, three times, the way Jaehyun knocked, and Mrs. Arai slid the door open a crack and peered out, surprised, and Solar said it as gently as she could. Whatever you hear. Whoever it sounds like. Don't open the door at night." },
+          { n: "She went up the step and knocked, three times, the way Jaehyun knocked, and Mrs. Arai slid the door open a crack and peered out, surprised, and Solar said it as gently as she could. Whatever you hear. Whoever it sounds like. Don't open the door at night.", sfx: 'knock' },
           { s: 'arai', t: "Oh, I'd never. I'm old, dear, I'm not a fool. I'd only like him to know he's expected." },
           { n: "She patted Solar's hand through the gap and slid the door shut again. Aigis wrote something in the notebook. It was a short line. Solar saw the word *warned*, and the time, to the second.", sfx: 'door-close' }
         ] },
@@ -299,12 +299,12 @@
       { n: "At eleven fifty-eight Solar heard her go down the stairs, light, even, exactly the same distance apart, and stop in the front hall, and Koromaru's tail thump once on the boards. Then the house was quiet." },
       { n: "She went to the window instead of to bed. She didn't know why. From her room you could just see the bottom of the street, if you leaned, the lamp at the third house and the dark step under it." },
       { n: "The saucer was still there. She could see it, a small pale circle. And on it, a small pale shape." },
-      { n: "Then the red came up, through the glass, over the street, the lamps going out all the way down the hill in a single breath, and she lost it, and she stood at the window in the red with her hand flat on the sill and couldn't see the bottom of the street at all, and somewhere below her, level and soft, a voice began to count, and got to eleven, and stopped, and started again." }
+      { n: "Then the red came up, through the glass, over the street, the lamps going out all the way down the hill in a single breath, and she lost it, and she stood at the window in the red with her hand flat on the sill and couldn't see the bottom of the street at all, and somewhere below her, level and soft, a voice began to count, and got to eleven, and stopped, and started again.", sfx: 'glitch' }
     ] },
     { after: '6/5', title: '3: standing orders', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-evening' },
       { n: "June evenings on the roof smelled of wet concrete drying, and of Fuuka's planters, which had finally decided what they were and turned out to be tomatoes, a whole row of them staked up on chopsticks and string, small and green and furred, and the laundry line was full of things that would never be dry before the next rain and had been left out anyway, out of a kind of collective optimism." },
-      { n: "Aigis was at the rail. She turned when the door opened, the way she'd started turning now instead of letting you arrive, and Solar saw the notebook in her hand, Junpei's, *for her FILES*, held against her chest in both hands." },
+      { n: "Aigis was at the rail. She turned when the door opened, the way she'd started turning now instead of letting you arrive, and Solar saw the notebook in her hand, Junpei's, *for her FILES*, held against her chest in both hands.", sfx: 'door-open' },
       { ifRank: { hyein: 3 }, then: [
         { n: "The white ribbon. Hyein's. Tied at the back of her hair in a bow so exact it might have been pinned, plain cotton, the edges hemmed so fine you couldn't see the stitches, lifting a little in the wind off the bay. Aigis touched it when she saw Solar look, with two fingers, very lightly, the way you'd check that something was still where you'd put it." },
         { s: 'aigis', f: 'happy', t: "Hyein-san says it is so she can find me in a crowd. I have told her that I will always be the one standing still. She says that is not the point." }
@@ -314,14 +314,14 @@
       { n: "She opened it to the first page. The twelfth of April, midnight, the third house: *Large. Warm-blooded. Standing still at a door, knocking. Resting heart rate, forty.* The line under it was still empty. She'd ruled it, very faintly, in pencil, so that whatever went there would go in straight." },
       { ifFlag: 'eqx-aigis-exception', then: [
         { s: 'aigis', f: 'neutral', t: "Mitsuru-san gave me my exception. Outside the funeral hall. Any reading of anyone, anywhere. I said I would be careful." },
-        { s: 'aigis', f: 'sad', t: "I have been to the boarding house four times since, with my exception in my pocket. It is always full. The girls, the old men from the pier, the long table, the kettle. A houseful of hearts and a kettle. I stand in the door and I cannot find hers among them. It is like listening for one violin in an orchestra that is all violins." } // Dec 13 2026 (Kat's answers) (looser head count)
+        { s: 'aigis', f: 'sad', t: "I have been to the boarding house four times since, with my exception in my pocket. It is always full. The girls, the old men from the pier, {!the long table!}, the kettle. A houseful of hearts and a kettle. I stand in the door and I cannot find hers among them. It is like listening for one violin in an orchestra that is all violins." } // Dec 13 2026 (Kat's answers) (looser head count)
       ], else: [ { ifEvent: 'eqx-last-grain', then: [
         { s: 'aigis', f: 'neutral', t: "I was interrupted. You were there. I had a cup put in my hands and I held it, because that is what you do with a cup somebody puts in your hands, and I lost my count." },
         { s: 'aigis', f: 'serious', t: "I have not yet asked Mitsuru-san for my exception. I am waiting until my cause sounds like a reason. It is beginning to. I can hear it beginning to." }
       ], else: [
         { s: 'aigis', f: 'neutral', t: "Pending. I have still not found the words for my cause. I have drafted them nine times. Every draft sounds like a girl who does not like somebody's tea." }
       ] } ] },
-      { n: "She turned the page. On the next one there was a column, long, in her typed-looking hand, small, running all the way down and onto the back and onto the page after that: numbers. Just numbers. Seventy-one. Sixty-eight. Eighty-four. Ninety, with a note, *running*. Fifty-five, with a note, *asleep, Ken-san*." },
+      { n: "She turned the page. On the next one there was a column, long, in her typed-looking hand, small, running all the way down and onto the back and onto the page after that: numbers. Just numbers. Seventy-one. Sixty-eight. Eighty-four. Ninety, with a note, *running*. Fifty-five, with a note, *asleep, Ken-san*.", sfx: 'page' },
       { s: 'aigis', f: 'neutral', t: "Every person in this town I have stood near since April. At rest, where I could. Two thousand and eleven." },
       { s: 'aigis', f: 'serious', t: "Not one of them is forty. Not one of them is large. I have been looking for a second forty for two months the way you look for a second shoe. I would like it to be an athlete. I would like it to be an old man who swims." },
       { choose: [
@@ -360,13 +360,13 @@
       { s: 'aigis', f: 'neutral', t: "Fourth. Fifth, three, a family, the baby is very fast. The shrine. Nobody. The post office. The man who sleeps behind the counter, sixty." },
       { n: "She stopped." },
       { n: "Solar waited. The red lay over everything, the hum went on, the town stood in its coffins. Aigis's head had tipped a little to one side, the way it did, listening, and stayed there, and her eyes didn't move." },
-      { s: 'aigis', f: 'neutral', t: "…I cannot hear past the corner." },
+      { s: 'aigis', f: 'neutral', t: "…{.I cannot hear past the corner..}" },
       { s: 'aigis', f: 'serious', t: "The river side. From the post office to the water. I can hear the post office and I can hear the other side of the river, the warehouses, the men asleep in the guard hut. In between there is nothing. Not quiet. Nothing." },
       { s: 'aigis', f: 'neutral', t: "It is not distance. The warehouses are further. It is the way Fuuka-san says the bridge is. A room where somebody has put a hand over your mouth." },
       { n: "She said it in the voice for sunset times. Then she went back to the top of the street and began again, from one, from the dorm, Mitsuru-san sixty, Akihiko-san fifty-two, and Solar sat beside her on the wall in the red with the blanket round her and listened to her count the whole hill down to the corner, and stop, and go back up to the top, and begin again, all hour, the way you'd walk a perimeter, the way you'd check a latch three times, and didn't ask her to stop." },
       // CG: eqx-census — a dormitory rooftop in the red Dark Hour, the town below drained of light, a straight-backed blonde girl with a ribbon in her hair sitting on the low wall with her head tilted, listening, another girl beside her wrapped in a blanket, the laundry on the line hanging lifted and motionless.
       { cg: 'eqx-census' },
-      { n: "At the end of the hour the lights came back, street by street, from the river outward, and the wind finished its gust, and the laundry fell, and Aigis stopped counting in the middle of a number and turned to Solar on the wall as if she'd only just noticed she was there." },
+      { n: "At the end of the hour the lights came back, street by street, from the river outward, and the wind finished its gust, and the laundry fell, and Aigis stopped counting in the middle of a number and turned to Solar on the wall as if she'd only just noticed she was there.", sfx: 'cloth' },
       { s: 'aigis', f: 'neutral', t: "May I ask you something that is not for the file." },
       { s: 'aigis', f: 'neutral', t: "Last year I had a purpose. It was given to me. I was made for a thing and then I was given a thing to do and the two were the same, and that was very restful, Solar. I did not know until it was gone how restful it was." },
       { s: 'aigis', f: 'sad', t: "This year nobody has given me anything. I keep a census. I check a latch. I stand in doorways. I have given myself small purposes, like Junpei-san gives himself small jobs in the kitchen so that no one will ask him how he is." },
@@ -382,7 +382,7 @@
           { n: "She moved, a step, so that she was standing at Solar's left shoulder instead of in front of her, and stayed there, looking out at the town, at exactly the distance Solar would have stood from someone she was guarding, and Solar felt the order settle on both of them like a coat, warm, heavy, a little too big, and wished, without knowing why, that she could take it back off one of them." }
         ] },
         { t: "I'm not giving you orders, Aigis. Not this year. Not ever again.", notes: 2, tally: { 'asks.aigis': 'no' }, then: [
-          { s: 'aigis', f: 'sad', t: "...I see." },
+          { s: 'aigis', f: 'sad', t: "...{_I see._}" },
           { s: 'aigis', f: 'neutral', t: "That is kind. I can tell it is meant kindly. I find it is very difficult to hold, kindness with no instructions in it. It has no handle." },
           { n: "She went back to looking at the town. She didn't move closer and she didn't move away. After a while Solar heard her start the census again, quietly, under her breath, though the red was over and there was nothing to count for: the whole dorm, eleven and the dog, and then again from one, as if she'd lost her place." }
         ] },
@@ -398,7 +398,7 @@
       ] },
       { n: "They went down at half past one. On the landing Aigis stopped at the window, the one that looked down the hill, and Solar stopped behind her." },
       { n: "You couldn't see the river from there. Only the street going down in its row of lamps to the post office, and the corner, and past the corner the dark, where the lamps were on and lit nothing, as if the light stopped at the edge of something and wouldn't go in." },
-      { n: "Aigis looked at it for a long moment, the way you'd look at a door you'd just heard something behind. Then she put her hand up, with two fingers, very lightly, to the back of her head, the way you'd check that something was still where you'd put it, and left it there, and went on down the stairs to the front hall, where she checked the latch, once, after everybody, and Koromaru thumped his tail on the boards, and she nodded to him as if he'd signed something." }
+      { n: "Aigis looked at it for a long moment, the way you'd look at a door you'd just heard something behind. Then she put her hand up, with two fingers, very lightly, to the back of her head, the way you'd check that something was still where you'd put it, and left it there, and went on down the stairs to the front hall, where she checked the latch, once, after everybody, and Koromaru thumped his tail on the boards, and she nodded to him as if he'd signed something.", sfx: 'latch' }
     ] },
     { after: '6/29', title: '4: wear', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-evening' },
@@ -435,7 +435,7 @@
             { s: 'aigis', f: 'neutral', t: "...Blank. Yes. That is what the other side is for, until it is not." }
           ] },
           { t: "Add one. Talk to me on the roof.", notes: 3, then: [
-            { n: "Aigis took a pen out of her blazer and wrote it, carefully, on the shiny back, and the ink beaded on the plastic and wouldn't take; and she pressed harder, and the letters came out pale and skating and already smearing under her thumb." },
+            { n: "Aigis took a pen out of her blazer and wrote it, carefully, on the shiny back, and the ink beaded on the plastic and wouldn't take; and she pressed harder, and the letters came out pale and skating and already smearing under her thumb.", sfx: 'scratch' },
             { s: 'aigis', f: 'happy', t: "It will not stay on. I will remember it instead. I am very good at remembering. It is the thing I am best at, after lists." }
           ] },
           { t: "It's a good list.", notes: 2, then: [
@@ -443,8 +443,8 @@
           ] }
         ] }
       ], else: [
-        { n: "Aigis was at the rail. She turned when the door opened, and Solar watched her do the thing she'd done every evening for three weeks: stop, with one foot lifted, and look at the rail and at Solar and at the space between them, and decide, and put the foot down at Solar's left shoulder." },
-        { s: 'aigis', f: 'neutral', t: "Here. I choose here." },
+        { n: "Aigis was at the rail. She turned when the door opened, and Solar watched her do the thing she'd done every evening for three weeks: stop, with one foot lifted, and look at the rail and at Solar and at the space between them, and decide, and put the foot down at Solar's left shoulder.", sfx: 'door-open' },
+        { s: 'aigis', f: 'neutral', t: "Here.{|} I choose here." },
         { s: 'aigis', f: 'neutral', t: "Good evening, Solar. Sunset is at nineteen oh two. That was the twenty-fourth time I have chosen it. I keep a tally. It is the back page of your file." },
         { s: 'aigis', f: 'neutral', t: "I expected it to become easier. It has not become easier. It has become mine, which I am told is a different thing." },
         { choose: [
@@ -497,7 +497,7 @@
         ] },
         { t: "(Take her hand. Hold it up to your ear.)", notes: 3, flag: 'eqx-aigis-wrist', then: [
           { n: "She took Aigis's left hand in both of hers. It was cool and heavy and absolutely still, and she lifted it to her ear the way you'd lift a shell at the beach, and held it there, and Aigis let her, and then, very slowly, closed her fingers." },
-          { n: "The page turned. And turned. And turned again, a book being read by somebody in no hurry at all, in a room down a long hall." },
+          { n: "The page turned. And turned. And turned again, a book being read by somebody in no hurry at all, in a room down a long hall.", sfx: 'page' },
           { s: 'aigis', f: 'flustered', t: "...That is the closest anyone has been to it. I can hear your pulse through it. Sixty-four." },
           { s: 'aigis', f: 'neutral', t: "I find I do not want it repaired. Everything else in me was made to last a very long time. I would like one thing that is wearing out the way a person's things do. So that I know what it is like." }
         ] }
@@ -522,7 +522,7 @@
           { s: 'aigis', f: 'neutral', t: "In August. When the sea is warm. You will have to be there. I cannot float alone. That is part of how it is impossible." }
         ] },
         { t: "Something useless. Just for you.", notes: 3, flag: 'eqx-aigis-useless', then: [
-          { n: "Aigis thought about it for so long that the light changed. Then she turned her head, with the small soft click, and looked at the planters." },
+          { n: "Aigis thought about it for so long that the light changed. Then she turned her head, with the small soft click, and looked at the planters.", sfx: 'click' },
           { s: 'aigis', f: 'neutral', t: "...Then I would like to watch one of Fuuka-san's tomatoes go red. From green. All of the way. I have never watched a thing change that slowly on purpose." },
           { n: "She pointed. Not at the red one. At the next one along, which was green with the faintest wash of orange coming up from the bottom, like a blush somebody was trying not to have." },
           { s: 'aigis', f: 'happy', t: "That one. I have named it. I will not tell you its name. That is also useless." }
@@ -541,7 +541,7 @@
           { s: 'aigis', f: 'happy', t: "Thank you. She likes the long way round the shrine. She will not say so. I am saying it for her, which I believe is cheating." }
         ] },
         { t: "Hanni's there for her.", notes: 2, then: [
-          { s: 'aigis', f: 'neutral', t: "Yes. Hanni-san sleeps across her door. A door has two sides. I would like someone on the inside of it also." }
+          { s: 'aigis', f: 'neutral', t: "Yes. Hanni-san sleeps across her door. {_A door has two sides._} I would like someone on the inside of it also." }
         ] },
         { t: "You could tell her you check it.", notes: 2, then: [
           { s: 'aigis', f: 'neutral', t: "...I could. I have drafted it. It sounds like one girl telling another girl that she is being watched." },
@@ -551,7 +551,7 @@
       { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-hallway', soft: true },
       { n: "The rain came back after eleven, the way Aigis had said it would without saying it, soft at first and then all at once, loud on the roof and in the gutters and in the planters, where the red tomato was still on its stake because nobody had wanted to be the one to pick it." },
       { n: "Solar was awake for it. She was awake at eleven fifty-eight, too, when the steps came down the stairs, light, even, exactly the same distance apart, and stopped in the front hall. Koromaru's tail thumped once on the boards." },
-      { n: "Then, through the floor, through the rain, so faint she'd never have heard it if she hadn't been listening for it, a page turned. Once, at the latch. Once more, as the hand let go." }
+      { n: "Then, through the floor, through the rain, so faint she'd never have heard it if she hadn't been listening for it, a page turned. Once, at the latch. Once more, as the hand let go.", sfx: 'page' }
     ] },
     { after: '8/19', title: '5: density', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-evening' },
@@ -579,7 +579,7 @@
         { n: "Solar put it in her pocket and kept her hand in the pocket on top of it, and Aigis watched her do that, and seemed satisfied." }
       ] },
       { ifFlag: 'eqx-aigis-float', then: [
-        { n: "She had come in a navy swimsuit Mitsuru had ordered from a catalog in July, under the blazer, which she now took off and folded into a square on the sand with such precision that a family passing with a cooler stopped to watch. Then she walked into the sea in a straight line, the way she walked down a corridor, until it was at her waist, and turned round, and waited." }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { n: "She had come in a navy swimsuit Mitsuru had ordered from a catalog in July, under the blazer, which she now took off and folded into a square on the sand with such precision that a family passing with a cooler stopped to watch. Then she walked into the sea in a straight line, the way she walked down a corridor, until it was at her waist, and turned round, and waited.", sfx: 'steps-grass' }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "Solar went in after her. The water was warm as a bath at the edges and cooler in the middle, and soft, and it smelled of salt and sunscreen and something green; and when she reached Aigis it was up to her own ribs." },
         { s: 'aigis', f: 'neutral', t: "I will lie back. I will sink. Please do not be alarmed. I have done it before." },
         { n: "She lay back. She went under the way a stone goes under, without any fuss at all, straight down, and Solar had her hands under Aigis's shoulders before she'd decided to, and it was like trying to hold up a sleeping person made of wet stone; it was a weight with no give in it anywhere. For one second Aigis's face was under the surface, a hand's width down, calm, eyes open, looking up at her through the pink water with complete interest, and her hair drifting out round her head like weed." },
@@ -590,8 +590,8 @@
         { cg: 'eqx-aigis-float' },
         { s: 'aigis', f: 'happy', t: "...This. This is floating." },
         { s: 'aigis', f: 'neutral', t: "I have decided that if somebody is holding you up, it counts. I have decided it just now. I am entering it on the list as done." },
-        { n: "She looked at the sky. Solar looked at her looking at it. The first star came out over the island, and Aigis's eyes refocused on it with their small soft click, under the water's edge, the sound coming up through Solar's hands." },
-        { s: 'aigis', f: 'neutral', t: "I could walk out from here. Along the bottom. I do not need air. I could walk to the island and back and nobody would have to come with me. Nobody else here could." },
+        { n: "She looked at the sky. Solar looked at her looking at it. The first star came out over the island, and Aigis's eyes refocused on it with their small soft click, under the water's edge, the sound coming up through Solar's hands.", sfx: 'click' },
+        { s: 'aigis', f: 'neutral', t: "I could walk out from here. Along the bottom. {!I do not need air.!} I could walk to the island and back and nobody would have to come with me. Nobody else here could." },
         { s: 'aigis', f: 'neutral', t: "It is the one place I am certain what I am for. Anywhere without air. I said so in April. I have been thinking about it more than I said I would." },
         { cg: null },
         { choose: [
@@ -620,7 +620,7 @@
             { s: 'aigis', f: 'happy', t: "...Then we will both be asking. I will write it in the margin. The margin is getting very full." }
           ] },
           { t: "(Bury her feet in the sand.)", notes: 3, then: [
-            { n: "She scooped warm sand over Aigis's feet, and then over her ankles, and patted it flat, and Aigis looked down at it, and then at her, and then kept very still, as if the sand might mind if she moved." },
+            { n: "She scooped warm sand over Aigis's feet, and then over her ankles, and patted it flat, and Aigis looked down at it, and then at her, and then kept very still, as if the sand might mind if she moved.", sfx: 'soft' },
             { s: 'aigis', f: 'happy', t: "There. Now I am anchored. That is the opposite of floating. I think it is also on the list." }
           ] },
           { t: "The sea's not going anywhere.", notes: 2, then: [
@@ -631,7 +631,7 @@
       { n: "The sun went down behind the mainland. The lamps on the bridge came on, one after another, from the near end to the far, and stopped, the way they'd stopped in the lantern rows on the river, at a line. Aigis looked at the bridge for a while. Then she looked at her own left hand, open on her knee." },
       { s: 'aigis', f: 'neutral', t: "A year ago, on the twenty-seventh of July, I lost my hand on a rail. You were there." },
       { s: 'aigis', f: 'sad', t: "This year, on the twenty-seventh of July, Nozomi-san." },
-      { s: 'aigis', f: 'sad', t: "I did not hear it. He was on the river side. He died in the only room in Iwatodai I cannot hear, and I counted the dorm that night, and the guesthouse, and the street down to the corner, twice, and it was a very good number, and I said it out loud to myself, and he was already sitting at the table." },
+      { s: 'aigis', f: 'sad', t: "I did not hear it. He was on the river side. He died in {_the only room in Iwatodai I cannot hear_}, and I counted the dorm that night, and the guesthouse, and the street down to the corner, twice, and it was a very good number, and I said it out loud to myself, and he was already sitting at the table." },
       { s: 'aigis', f: 'serious', t: "I was made to protect. That is the second thing on the list. It is the oldest thing on the list. I cannot protect a room I cannot hear." },
       { ifEvent: 'eqx-wake', then: [
         { s: 'aigis', f: 'neutral', t: "Mitsuru-san gave me my exception, at his wake. I have it in my pocket. I keep checking that it is there, the way Hyein-san checks a latch." },
@@ -667,7 +667,7 @@
         { s: 'aigis', f: 'neutral', t: "Hyein-san's knot is better. Do not tell her I said so." },
         { s: 'aigis', f: 'happy', t: "Do tell her that you tied it. She will like that you were trusted with it. She will pretend not to." }
       ] },
-      { n: "Solar didn't go to bed. She went up to the roof at half past eleven with a can of something cold, and Aigis was already at the rail, dry now, salt drying white in the seams of her blazer, facing down the hill." },
+      { n: "Solar didn't go to bed. She went up to the roof at half past eleven with a can of something cold, and Aigis was already at the rail, dry now, salt drying white in the seams of her blazer, facing down the hill.", sfx: 'can' },
       { ifFlag: 'dead.shinjiro', then: [ // Dec 13 2026 (Kat's answers) (census: Shinjiro sleeps at the dorm from 5/30, so it is twelve unless he is dead)
         { n: "At eleven fifty-nine she began. The dorm by name and rate, the way she had the first time. Mitsuru-san. Akihiko-san. Junpei-san, the radio on. Hanni-san on the floor in the hall. Hyein-san. Koromaru-san, ninety, always ninety. Eleven, and the dog." }, // Dec 13 2026 (review) (rank 3's census can play in July or August)
       ], else: [
@@ -679,11 +679,11 @@
       ], else: [
         { s: 'aigis', f: 'neutral', t: "...Thirteen." } // Dec 13 2026 (Kat's answers) (Shinjiro alive: thirteen)
       ] },
-      { n: "A pause. The red came up through the town, from the river, all at once, and the cicadas stopped mid-scream, and the hum came up through the soles of their feet." },
+      { n: "A pause. The red came up through the town, from the river, all at once, and the cicadas stopped mid-scream, and the hum came up through the soles of their feet.", sfx: 'glitch' },
       { ifFlag: 'dead.shinjiro', then: [ // Dec 13 2026 (Kat's answers) (census: Shinjiro sleeps at the dorm from 5/30, so it is twelve unless he is dead)
-        { s: 'aigis', f: 'neutral', t: "No. Eleven. I am sorry. I counted myself." }
+        { s: 'aigis', f: 'neutral', t: "No. Eleven. I am sorry. {%I counted myself.%}" }
       ], else: [
-        { s: 'aigis', f: 'neutral', t: "No. Twelve. I am sorry. I counted myself." } // Dec 13 2026 (Kat's answers) (Shinjiro alive: twelve)
+        { s: 'aigis', f: 'neutral', t: "No. Twelve. I am sorry. {%I counted myself.%}" } // Dec 13 2026 (Kat's answers) (Shinjiro alive: twelve)
       ] },
       { n: "She didn't explain. Solar didn't ask her to. She stood beside her at the rail in the red, at whatever distance it was now, and thought about it anyway, the whole hour: that there was nothing in Aigis to count, no heartbeat, no number; and that she'd counted it anyway, for one second, by mistake, the way you'd put out one more cup than there are people at a table because you'd like there to be one more." }
     ] },
@@ -717,7 +717,7 @@
         { n: "Behind the paper screens of the front room the long table was lit, and at the end of it three shapes sat close together, not moving, the way men sit in a hospital corridor; and the radio was on, low, the news in a language none of them spoke." }
       ] },
       { n: "Aigis stopped at the gate. She didn't lift the latch. She stood with her hands folded in front of her and her head tipped, and Solar stood at her shoulder, and the door of the house opened before either of them had made a sound." },
-      { n: "Mrs. Oka on the threshold. Not past it. A dish towel over her shoulder and a persimmon in one gloved hand and a small knife in the other, and a long curl of orange peel hanging from the blade, unbroken." },
+      { n: "Mrs. Oka on the threshold. Not past it. A dish towel over her shoulder and a persimmon in one gloved hand and a small knife in the other, and a long curl of orange peel hanging from the blade, unbroken.", sfx: 'slice' },
       { s: 'mrsoka', f: 'happy', t: "Well, look at that. Two of my favorite girls at my gate, and neither of them hungry, I can see it on you. Come in, come in. I've done a hundred of these today and there's a hundred more." },
       { s: 'aigis', f: 'neutral', t: "Good evening, Mrs. Oka. Thank you. I will stand here." },
       { n: "Mrs. Oka looked at her. Not long. Kindly, with her head a little on one side, the same angle as Aigis's, so that for a second they were two women at either end of a garden path with their heads tipped the same way, listening to each other." },
@@ -725,8 +725,8 @@
       { s: 'mrsoka', f: 'happy', t: "Well, go on, then, dear. Count me. I don't mind. I've nothing to hide but my age." },
       // CG: eqx-aigis-gate — dusk at a low wooden gate, a persimmon tree heavy with orange fruit bending over the wall, rows of peeled persimmons hanging on strings under the eaves of an old house, a small woman in white gloves on the lit threshold with a paring knife and a curl of peel, a straight-backed blonde girl outside the gate with her head tipped, listening.
       { cg: 'eqx-aigis-gate' },
-      { n: "Aigis's eyes refocused with their small soft click. Solar heard it from where she stood. She heard, too, the other sound, under it, from Aigis's left wrist, as her folded hands tightened on each other: a page turning, once." },
-      { s: 'aigis', f: 'neutral', t: "...Seventy-two." },
+      { n: "Aigis's eyes refocused with their small soft click. Solar heard it from where she stood. She heard, too, the other sound, under it, from Aigis's left wrist, as her folded hands tightened on each other: a page turning, once.", sfx: 'page' },
+      { s: 'aigis', f: 'neutral', t: "...{.Seventy-two..}" },
       { s: 'mrsoka', f: 'neutral', t: "Is that good?" },
       { s: 'aigis', f: 'neutral', t: "It is exactly right." },
       { s: 'mrsoka', f: 'happy', t: "Well. That's all any of us can hope for, isn't it." },
@@ -734,7 +734,7 @@
       { n: "She laughed, the short warm embarrassed laugh, and drew the knife round the persimmon the last time, and the peel came away whole and fell coiled onto the step like a sleeping thing." },
       { s: 'mrsoka', f: 'neutral', t: "You're a good girl. Standing guard. Somebody has to, in a town like this." },
       { s: 'mrsoka', f: 'neutral', t: "Only mind you're standing in the right doorway, dear, when it matters. They're so easy to mix up, doorways. They all look the same from the outside." },
-      { n: "She said it fondly, the way you'd tell a child to mind the step. Then she lifted the peeled fruit to the light to look at it, and tied it by its stem to the end of a string with two quick turns of her gloved fingers, and hung it with the others under the eaves; and knocked twice, softly, with one knuckle, on her own doorframe, and went in, and the door slid shut." },
+      { n: "She said it fondly, the way you'd tell a child to mind the step. Then she lifted the peeled fruit to the light to look at it, and tied it by its stem to the end of a string with two quick turns of her gloved fingers, and hung it with the others under the eaves; and knocked twice, softly, with one knuckle, on her own doorframe, and went in, and the door slid shut.", sfx: 'knock-2' },
       { choose: [
         { t: "(Take Aigis's arm. Walk her away from the gate.)", notes: 3, then: [
           { n: "She took Aigis's arm, the way you'd take a friend's arm leaving a party, and turned her, and walked; and Aigis let herself be turned, which she'd never done, not once, since they'd met." } // Dec 13 2026 (review) (Solstice began a year and a half ago)
@@ -768,7 +768,7 @@
       { n: "Aigis stood at the rail. Then, after a while, she didn't; she sat down on the low wall, which she never did, with her hands in her lap, and looked at them." },
       { s: 'aigis', f: 'neutral', t: "On this roof I asked you for an order. I told you it was because orders are restful. That was true. It was not the reason." }, // Dec 13 2026 (review) (rank 3 can play in July)
       { s: 'aigis', f: 'neutral', t: "On the twenty-ninth of April I stood in a doorway for one hour and four minutes. When I was asked, I said it was because nobody had been standing in it when it happened. I did not say the rest." }, // Dec 13 2026 (review) (rank 2 tells it only when played after 4/29)
-      { s: 'aigis', f: 'serious', t: "The rest is that on the twenty-eighth I was in the guesthouse, by order, in the right building, and it happened in that building anyway, at a door I was not standing at. And on the twenty-third I was where I had chosen to be, and it was the wrong place, and it happened anyway, somewhere else." },
+      { s: 'aigis', f: 'serious', t: "The rest is that on the twenty-eighth I was in the guesthouse, by order, in the right building, and it happened in that building anyway, {_at a door I was not standing at_}. And on the twenty-third I was where I had chosen to be, and it was the wrong place, and it happened anyway, somewhere else." },
       { s: 'aigis', f: 'sad', t: "I would like to already be standing in the doorway. Before. That is the whole of it. An order puts me somewhere. If I choose, I can choose the wrong one. She said so tonight. She said it very kindly. I think she meant me to hear it." },
       { n: "There it was. Under the order and the census and the latch and the third check and the space at the end of every file; the thing Aigis had been carrying since April, folded small, the way she folded everything. She didn't want to be told where to stand. She wanted to be sure. And there was nobody in the world who could make her sure, and she knew it, and she'd asked anyway." },
       { flag: 'eqx-floor-aigis' },
@@ -819,11 +819,11 @@
         ] }
       ] },
       { place: 'Iwatodai Dorm · Rooftop', time: 'Late Night', bg: 'iwatodaidorm-roof-night', soft: true },
-      { n: "At eleven fifty-nine she counted. She didn't go down to the front hall first, the way she always had. She counted from the roof, out loud, with Solar beside her, and her left hand closed and opened on the rail between the names, and the page turned in her wrist every time, plainly, audibly, and she didn't hide it any more." },
+      { n: "At eleven fifty-nine she counted. She didn't go down to the front hall first, the way she always had. She counted from the roof, out loud, with Solar beside her, and her left hand closed and opened on the rail between the names, and the page turned in her wrist every time, plainly, audibly, and she didn't hide it any more.", sfx: 'page' },
       { ifEvent: 'eqx-empty-chair', then: [
         { s: 'aigis', f: 'neutral', t: "Mitsuru-san. Akihiko-san. Junpei-san. Hanni-san, in the hall. Hyein-san, seventy, awake. Three fathers on the third floor, very fast, all three, all night. Koromaru-san, ninety." } // Dec 13 2026 (review) (eqx-empty-chair puts them in the third-floor rooms (story-act4))
       ], else: [
-        { s: 'aigis', f: 'neutral', t: "Mitsuru-san. Akihiko-san. Junpei-san. Hanni-san, in the hall. Hyein-san, seventy, awake. Koromaru-san, ninety. He is always ninety. I am so glad that he is always ninety." }
+        { s: 'aigis', f: 'neutral', t: "Mitsuru-san. Akihiko-san. Junpei-san. Hanni-san, in the hall. Hyein-san, seventy, awake. Koromaru-san, ninety. He is always ninety. {.I am so glad that he is always ninety..}" }
       ] },
       { n: "Then the town went red, from the river up, the whole hill going out in one long breath; and the hum came up through the wall and the soles of their feet; and somewhere below them on the second floor, behind a door with a girl lying awake on either side of it, nothing happened at all." },
       { n: "Aigis counted it anyway. Every minute of the hour. Solar stood at her shoulder and listened to her say the same names over and over in the red, level, patient, as if the saying were the thing holding them there; and at the end, when the lights came back and the river came back and the cold came back into the air, Aigis turned to her and said, very quietly, that the figures had matched, and that it was the most important thing she had to report, and that she would like to report it again tomorrow." }
@@ -835,7 +835,7 @@
     { after: '10/19', title: '7: four hundred and nine', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-evening' },
       { n: "October had stopped pretending. The wind came off the bay in the evenings now with nothing soft left in it, straight across the roof and through Solar's blazer and her shirt and whatever she thought she had on under them, and the town below had gone the clean hard colors of the cold, every roof and wire distinct, the bridge a black line ruled across water the color of a knife. The gray sock was still on the laundry line. It had frozen stiff overnight on Sunday, Junpei said, and thawed, and frozen, and nobody had taken it in, because by now taking it in would have meant something." },
-      { n: "Aigis was at the rail. She turned before the door had finished opening." },
+      { n: "Aigis was at the rail. She turned before the door had finished opening.", sfx: 'door-open' },
       { s: 'aigis', f: 'neutral', t: "Good evening, Solar. I said I would find a better thing to start with than the sunset. I have found one." },
       { s: 'aigis', f: 'neutral', t: "Today, nothing stopped." },
       { n: "She said it the way she'd said the sunset times all spring, flatly, a report, and then she waited, and Solar understood that it was the best news she had, and that she'd been holding it since the morning so it would still be fresh." },
@@ -843,7 +843,7 @@
         { ifFlag: 'dead.shinjiro', then: [
           { n: "Except that it wasn't the whole truth, and they both knew it, and the wind went across the roof between them for a while without either of them saying so." },
           { s: 'aigis', f: 'sad', t: "...Today. I meant today. I have been starting with today because the other column is very short and I do not want to read it out loud." },
-          { s: 'aigis', f: 'sad', t: "On the twenty-third I counted the road home. Every step. I counted the fathers and the party, and the thing wearing her, which had no heart, and which I counted anyway, as a space. I counted Shinjiro-san. Fifty-eight, going down. He was always slow. He did not like to hurry for anybody." },
+          { s: 'aigis', f: 'sad', t: "On the twenty-third I counted the road home. Every step. I counted the fathers and the party, and {!the thing wearing her!}, which had no heart, and which I counted anyway, as a space. I counted Shinjiro-san. Fifty-eight, going down. He was always slow. He did not like to hurry for anybody." },
           { s: 'aigis', f: 'sad', t: "Then he was a hundred and eighty, and then he was in Akihiko-san's arms, and then I was counting a space where he had been, and I went on counting it for some time before I understood that I was doing it. I counted it all the way up the rope." },
           { n: "She lifted her left hand off the rail and looked at it. Then she put it back." },
           { s: 'aigis', f: 'neutral', t: "Akihiko-san's hands do not close any more. I have checked them. He lets me. He sits on the stairs and holds them out, and I hold them, and they stay open. It is the opposite of what was wrong with them. It is worse." },
@@ -885,7 +885,7 @@
       { ifFlag: 'eqx-aigis-space', then: [
         { n: "A space. An actual space, between the notebook and the list, a hand's width of bare sill with nothing on it, which she had clearly measured, and which she had clearly dusted." }
       ] },
-      { n: "The heater glowed on the floor by the bed, ticking as it warmed, and the room smelled of hot dust and of the cold coming in round the window frame, and Aigis stood in the middle of it with her hands folded and watched Solar look, and didn't say anything, and Solar had the feeling, very strongly, of having been let in somewhere." },
+      { n: "The heater glowed on the floor by the bed, ticking as it warmed, and the room smelled of hot dust and of the cold coming in round the window frame, and Aigis stood in the middle of it with her hands folded and watched Solar look, and didn't say anything, and Solar had the feeling, very strongly, of having been let in somewhere.", sfx: 'tick' },
       { s: 'aigis', f: 'neutral', t: "Sit at the desk, please. I will need you to hold the light." },
       { n: "She sat on the edge of the bed, facing the desk, and laid her left arm out along it, palm up, under the lamp; and took out of her blazer pocket a small jeweller's screwdriver with a yellow handle, the kind that comes six to a plastic case at the hardware shop by the station." },
       { s: 'aigis', f: 'neutral', t: "The kind man gave it to me. In July. He said, if you ever change your mind, you'll know where it goes better than I would. He was right. I have taken it out every night since and put it back without using it." },
@@ -894,14 +894,14 @@
       ], else: [
         { s: 'aigis', f: 'neutral', t: "You heard it on the roof. You did not ask to hear it closer. I noticed that. I have decided it means you will not mind seeing it." } // Dec 13 2026 (review) (rank 4 plays from 6/29, mostly July)
       ] },
-      { n: "There were four screws, so small Solar could barely see the heads, in a plate on the inside of the wrist, where on anybody else the veins would be. Aigis took them out one at a time, without hurrying, and laid them on the desk in a row a finger's width apart; and lifted the plate off with her thumbnail; and turned her arm a little, toward the lamp, toward Solar, the way you'd turn a book round so somebody else could read the page." },
+      { n: "There were four screws, so small Solar could barely see the heads, in a plate on the inside of the wrist, where on anybody else the veins would be. Aigis took them out one at a time, without hurrying, and laid them on the desk in a row a finger's width apart; and lifted the plate off with her thumbnail; and turned her arm a little, toward the lamp, toward Solar, the way you'd turn a book round so somebody else could read the page.", sfx: 'metal' },
       // CG: eqx-aigis-wrist-open — a girl holding a desk lamp low over the open inner wrist of a straight-backed blonde girl sitting on a neat dorm bed, a tiny yellow-handled screwdriver and four screws in a row on the desk, an orange heater glowing on the floor, deep red-black shadows round the lamplight.
       { cg: 'eqx-aigis-wrist-open' },
       { n: "Solar didn't know what she'd expected. Wires. Something like the inside of a watch. It was more like the inside of a watch than anything, and less: small and close and absolutely clean, layer under layer of fine pale metal fitted so exactly she couldn't see where one part ended, and somewhere in the middle of it, where the hand met the arm, a thin bright leaf of something like brass, no wider than a fingernail, lying against the curve of a joint." },
       { s: 'aigis', f: 'neutral', t: "Watch." },
       { n: "She closed her fingers. The joint turned under the leaf, and the leaf bent, and lifted, and dragged across its edge, and there it was. The page. Turned, in a room down a long hall. She opened her hand, and it turned back." },
       { n: "And Solar could see now what it had done. Where the brass leaf lay, the edge of the joint was bright. A fine bright line, newer than anything round it, the way the edge of a stair goes bright where everybody puts their foot." },
-      { s: 'aigis', f: 'neutral', t: "It is wearing. I measure it with the kind man's gauge on the first of every month. I took the average. At that rate it wears through the leaf in four hundred and nine days. Then it will stop making the sound. Some time after that, the hand will stop." },
+      { s: 'aigis', f: 'neutral', t: "It is wearing. I measure it with the kind man's gauge on the first of every month. I took the average. At that rate it wears through the leaf in {_four hundred and nine_} days. Then it will stop making the sound. Some time after that, the hand will stop." },
       { cg: null },
       { s: 'aigis', f: 'neutral', t: "Four hundred and nine. I checked whether that is a good number. It is longer than the year." },
       { n: "She said it quite calmly, looking at her own open wrist under the lamp with the same interest she gave the waves and the tomatoes and the sunsets, and Solar held the lamp very still, and the heater ticked, and something went cold and fixed under her ribs without telling her what it was for." },
@@ -911,12 +911,12 @@
       { s: 'aigis', f: 'neutral', t: "If it were repaired I would only be after again." },
       { choose: [
         { t: "(Hold the lamp still. Let her close it herself.)", notes: 3, flag: 'eqx-aigis-wear', then: [
-          { n: "She didn't say anything. She held the lamp. Aigis looked at her for a moment over the open wrist, and then fitted the plate back with her thumb and put the four screws in, one by one, in the order she'd taken them out, and turned each of them the same small amount and no further." },
+          { n: "She didn't say anything. She held the lamp. Aigis looked at her for a moment over the open wrist, and then fitted the plate back with her thumb and put the four screws in, one by one, in the order she'd taken them out, and turned each of them the same small amount and no further.", sfx: 'click' },
           { s: 'aigis', f: 'neutral', t: "...Thank you. Everyone else who has seen inside me wanted to do something to it." }
         ] },
         { t: "Let them mend it. I'd rather you were after.", notes: 2, flag: 'eqx-aigis-mend', then: [
           { n: "Aigis went still. Not the good stillness. The other one, from the bottom of the hill under the lamp, when she'd heard herself say *can't*." },
-          { s: 'aigis', f: 'neutral', t: "...You would rather I was after." },
+          { s: 'aigis', f: 'neutral', t: "...{.You would rather I was after..}" },
           { s: 'aigis', f: 'neutral', t: "That is the first time anyone has said it to me as if it were a kindness. I believe it was one. I will think about it. I will think about it for at least four hundred and nine days." },
           { n: "She put the plate back. She didn't use the screwdriver for the last screw; she turned it with her thumbnail, very carefully, and then sat looking at the closed wrist, and closed her hand, and the page turned, and she listened to it all the way to the end." }
         ] },
@@ -926,7 +926,7 @@
           { n: "She closed the plate and put the screws back in, and Solar watched her do it, and didn't ask the first sign of what." }
         ] }
       ] },
-      { n: "She put the screwdriver away. Then she opened the frog notebook on the desk under the lamp, to a page near the back, and turned it round for Solar." },
+      { n: "She put the screwdriver away. Then she opened the frog notebook on the desk under the lamp, to a page near the back, and turned it round for Solar.", sfx: 'book-open' },
       { n: "Two columns. She'd ruled them with the edge of something straight. On the left, in her square hand, under STARTED: *Tomatoes, 6/9. Cicadas, 7/9. The wrist, 6/9. The lanterns, 8/16. The cold, 10/3.* On the right, under STOPPED, a shorter list. *The rain, 7/18. Cicadas, 8/31. Nozomi-san, 7/27.*" },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "*Shinjiro-san, 10/23.* The letters were the same size as all the others. Exactly the same. Solar could see how hard she'd worked at that." }
@@ -947,7 +947,7 @@
         ] }
       ] },
       { ifRank: { hyein: 3 }, then: [
-        { n: "The ribbon was in her hair. Hyein's, the white one, pressed. Solar looked at the bow, and Aigis saw her look, and put her left hand up to it without thinking, the gesture she'd taken from Hyein in May, and the page turned in her wrist as her fingers closed on it, quietly, once." }
+        { n: "The ribbon was in her hair. Hyein's, the white one, pressed. Solar looked at the bow, and Aigis saw her look, and put her left hand up to it without thinking, the gesture she'd taken from Hyein in May, and the page turned in her wrist as her fingers closed on it, quietly, once.", sfx: 'page' }
       ] },
       { ifFlag: 'eqx-fathers-moved', then: [
         { s: 'aigis', f: 'neutral', t: "The fathers are on the third floor now. I can count them. I am very glad that I can count them. Mr. Kim's heart is the slowest of the three and he is the one who does not sleep. I have not told anyone that. I have decided some numbers belong to the person." }
@@ -959,7 +959,7 @@
       { n: "At eleven fifty-eight the notebook was on the landing windowsill, where she'd said it would be, squared to the edge, under the cold glass. Solar picked it up and opened it, as Aigis had asked her to, and read the night's page by the light from the stairwell: the names, the numbers, the house going round its numbers like a clock." }, // Dec 13 2026 (review) (the promise was one rank-6 choice)
       { n: "At the bottom, under the last name, in the square hand, there was a line she hadn't seen there before. Small. Not a reading." },
       { n: "*Solar read this. 23:59.*" },
-      { n: "Written already. Ahead of time, the way the blank line for the wrist had been ruled ahead of time, by somebody who'd been very sure she would come. Solar stood on the landing with the notebook open in her hands and the red coming up the stairwell from the river, the hum starting in the soles of her feet, and couldn't think why it should make her want to sit down on the stairs and not get up; and on the roof above her, through the ceiling, faint and level, she heard Aigis begin to count." }
+      { n: "Written already. Ahead of time, the way the blank line for the wrist had been ruled ahead of time, by somebody who'd been very sure she would come. Solar stood on the landing with the notebook open in her hands and the red coming up the stairwell from the river, the hum starting in the soles of her feet, and couldn't think why it should make her want to sit down on the stairs and not get up; and on the roof above her, through the ceiling, faint and level, she heard Aigis begin to count.", sfx: 'glitch' }
     ] },
     // Rank 8 (Nov 16): in two places. Plays from 11/9 (always after 10/23 and 11/6; before 11/22 on a save where she can die,
     // after it only if she lived: eqx-1122 / eqx-aigis-lived branches). Solar keeps the census with her, in her own hand.
@@ -969,7 +969,7 @@
     { after: '11/9', title: '8: in two places', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-night' },
       { n: "The first frost had come on a Sunday, and come again on the Monday, and again, and by the second week of November it had stopped being news. The roof in the evenings was white at the edges where the low wall kept the sun off, a fine dry fur of white along the foot of the concrete that crunched when you stepped in it and didn't melt. It was dark by five. By six the town below was all lights, and the cold had a smell, iron and smoke and the sea, and Solar's breath went out in front of her and hung there like something she'd said and couldn't take back." },
-      { n: "Aigis was by the water tank, out of the wind, with a folded blanket over one arm and a thermos in her other hand." },
+      { n: "Aigis was by the water tank, out of the wind, with a folded blanket over one arm and a thermos in her other hand.", sfx: 'cloth' },
       { s: 'aigis', f: 'neutral', t: "Good evening, Solar. I am told you feel the cold. I do not. I have been told that is not a reason not to bring a blanket. I have brought a blanket." },
       { n: "It was the yellow one off the lounge couch, the one that smelled of everybody. Solar put it round her shoulders and sat on the low wall, and Aigis sat beside her, which she did now, and unscrewed the thermos with great care, and poured, the steam going up off the cup into the dark." },
       { ifFlag: 'dead.shinjiro', then: [
@@ -981,7 +981,7 @@
         { s: 'aigis', f: 'neutral', t: "Shinjiro-san made it. I am telling you because it is yours. He stood at the stove with his chest taped and stirred it for nine minutes. His heart was sixty the whole time. That is the slowest I have heard it all year." }
       ] },
       { s: 'aigis', f: 'neutral', t: "I have a list for tonight. It is short. Two things. I wrote it on the back of the laminated one, in pencil, which comes off. I have learned that pencil comes off. I like that about it." },
-      { s: 'aigis', f: 'neutral', t: "The first thing is the fifth thing." },
+      { s: 'aigis', f: 'neutral', t: "{!The first thing is the fifth thing.!}" },
       { ifFlag: 'eqx-aigis-float', then: [
         { s: 'aigis', f: 'neutral', t: "I would like to float again. I measured the sea on Sunday with Akihiko-san's thermometer. Fourteen degrees. You would be cold. I would not be, but you would, and I cannot float alone. That is part of how it is impossible." },
         { s: 'aigis', f: 'happy', t: "So I have put it in the spring. When the sea is warm. I have written it on the list. *Float. In the spring.* I have never written anything on the list that was so far away. It feels like holding something out at arm's length to look at it." }
@@ -1028,7 +1028,7 @@
       ] },
 
       { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', bg: 'iwatodaidorm-stairs-night', soft: true },
-      { n: "At eleven fifty-seven they went down. Aigis first, the way she always went first, and Solar behind her with the notebook open on her forearm and the yellow pencil, and the dorm asleep round them, or pretending, the radiators ticking and somebody's alarm clock glowing green through the gap under a door and the smell of the cocoa still on the landing." },
+      { n: "At eleven fifty-seven they went down. Aigis first, the way she always went first, and Solar behind her with the notebook open on her forearm and the yellow pencil, and the dorm asleep round them, or pretending, the radiators ticking and somebody's alarm clock glowing green through the gap under a door and the smell of the cocoa still on the landing.", sfx: 'tick' },
       { n: "They started at the top. They stopped at every door. Aigis tipped her head, the small soft click, and said a number under her breath, and Solar wrote it beside the name in her own round hand, and it took a long time, much longer than it ever took Aigis alone, and Aigis didn't once try to hurry it." },
       { ifEvent: 'eqx-1122', then: [
         { n: "Six parents on the third floor now. Three doors. Aigis stopped longest outside the mothers' rooms, and the numbers she gave there were uneven, fast and then slow and then fast again, and she gave them very gently, as though the numbers might hear." }
@@ -1044,7 +1044,7 @@
       { n: "And Hyein's door." },
       { n: "Aigis stopped there. Hanni was asleep across the outside of it, in the hall, on her side in a nest of two blankets with one arm over her eyes. There was a strip of light under the door." },
       { s: 'aigis', f: 'neutral', t: "Hanni-san, fifty-four, asleep. Hyein-san, sixty-eight. Awake." },
-      { n: "She said it under her breath. Solar wrote it down. Then Aigis didn't move on. She stood looking at the strip of light, hands folded, head tipped, and Solar could see the bow at the back of her hair, lit from under the door." },
+      { n: "She said it under her breath. Solar wrote it down. Then Aigis didn't move on. She stood looking at the strip of light, hands folded, head tipped, and Solar could see the bow at the back of her hair, lit from under the door.", sfx: 'scratch' },
       { ifRank: { hyein: 3 }, then: [
         { n: "Hyein's ribbon. White. Retied that morning, Solar could tell; the loops were even and exact the way only Hyein made them. She'd taken to retying it every morning at breakfast, Aigis standing perfectly still by the table while she did it, both of them pretending it was nothing." }
       ] },
@@ -1057,7 +1057,7 @@
           { s: 'aigis', f: 'neutral', t: "I will ask first. If there is time to ask. I would like you to know that I would like there to be time." }
         ] },
         { t: "If it's yours to go into, it's yours. I'll let you.", notes: 3, flag: 'eqx-aigis-let-her', then: [
-          { n: "Aigis turned her head. Away from the door, to Solar. The click, very soft." },
+          { n: "Aigis turned her head. Away from the door, to Solar. The click, very soft.", sfx: 'click' },
           { s: 'aigis', f: 'neutral', t: "...Thank you. Everyone else who has ever let me go somewhere was sending me." },
           { s: 'aigis', f: 'happy', t: "I would still come back up. I would like that on file. I am very heavy and very patient." }
         ] },
@@ -1069,7 +1069,7 @@
       { ifFlag: 'eqx-aigis-lived', then: [
         { s: 'aigis', f: 'happy', t: "...I have been asked once already. At the Tree, after. Whether I would like to be there. I said yes. It is on the inside cover. I read it most nights, after the census." }
       ] },
-      { n: "They went down. The front hall. The latch. Hyein had checked it twice before bed, and Aigis checked it a third time, and this time, for the first time, Solar watched her do it: the bare left hand on the cold brass, the page turning once as it closed, once as it let go." },
+      { n: "They went down. The front hall. The latch. Hyein had checked it twice before bed, and Aigis checked it a third time, and this time, for the first time, Solar watched her do it: the bare left hand on the cold brass, the page turning once as it closed, once as it let go.", sfx: 'latch' },
 
       { place: 'Iwatodai Dorm · Stairs', time: 'The Red Hour', bg: 'iwatodaidorm-stairs-night', soft: true },
       { n: "At midnight the town went red." },
@@ -1077,7 +1077,7 @@
       { n: "They sat on the top step, the two of them, with the notebook between them, and counted it again. Every name. In the red. Aigis said the numbers and Solar said the names and wrote them, and the pencil scratched in the silence, the only sound in the house besides the hum; and at the end she had a page in her own round hand, the dorm door by door, the whole house written down, and her fingers were stiff with the cold and the red." },
       { n: "She looked at it. Then, at the bottom, under *Koromaru, 90*, she wrote one more line. Without asking. Without deciding to." },
       { n: "*Aigis.*" },
-      { s: 'aigis', f: 'surprised', t: "...I have no number." },
+      { s: 'aigis', f: 'surprised', t: "...{%I have no number.%}" },
       { s: 'solar', f: 'happy', t: "You're on the list." },
       // CG: eqx-aigis-count — two girls sitting close on the top step of a dormitory staircase in deep red light, one writing in a small soft-covered notebook with a short yellow pencil, the other, blonde and straight-backed with a white ribbon in her hair, looking down at the page.
       { cg: 'eqx-aigis-count' },
@@ -1091,14 +1091,14 @@
           { n: "Beside the name, where the number would go, she wrote *here*." },
           { s: 'aigis', f: 'neutral', t: "That is not a reading." },
           { s: 'solar', f: 'happy', t: "It's mine." },
-          { s: 'aigis', f: 'happy', t: "...Then it is in two places." }
+          { s: 'aigis', f: 'happy', t: "...{_Then it is in two places._}" }
         ] }
       ] },
       { cg: null },
       { ifBefore: '11/22', then: [
         { s: 'aigis', f: 'neutral', t: "The moon is full on the twenty-second. I will be in Hyein-san's building that night. I am always in Hyein-san's building. I am telling you so that it is in two places as well." }
       ] },
-      { n: "The red went out of the house at the end of the hour the way it always went, all at once, the clocks starting mid-tick, the radiators knocking, Junpei's radio coming back halfway through a song, the cold back in the stairwell, someone turning over behind Hyein's door. Aigis stood. She held out her hand for the notebook, and Solar gave it to her, and she closed it on the pencil and put it in her blazer pocket, on the left side, where on anyone else the heart would be, and pressed it flat there, once." },
+      { n: "The red went out of the house at the end of the hour the way it always went, all at once, the clocks starting mid-tick, the radiators knocking, Junpei's radio coming back halfway through a song, the cold back in the stairwell, someone turning over behind Hyein's door. Aigis stood. She held out her hand for the notebook, and Solar gave it to her, and she closed it on the pencil and put it in her blazer pocket, on the left side, where on anyone else the heart would be, and pressed it flat there, once.", sfx: 'tick' },
       { s: 'aigis', f: 'neutral', t: "The figures matched. All of them, and the dog. And one that is not a figure." },
       { s: 'aigis', f: 'neutral', t: "I would like to report it again tomorrow. I would like to report it again for a very long time. I am told that is a thing people say to each other on stairs. I have never had anyone to say it to." },
       { n: "She went up. Solar sat on the step a while longer in the ticking dark with her cold fingers in the yellow blanket and the shape of the pencil still pressed into them, and listened to the footsteps go up to the corner room at the end of the third floor, light, even, exactly the same distance apart; and stop; and, faint through the ceiling, the page turn, once, as a hand closed on a door handle, and once more as it let go." }
@@ -1118,18 +1118,18 @@
         { t: "You're doing it correctly.", notes: 2, then: [
           { s: 'aigis', f: 'neutral', t: "How do you know?" },
           { s: 'solar', f: 'serious', t: "Because it isn't helping." },
-          { s: 'aigis', f: 'sad', t: "...Then I am doing it very well." }
+          { s: 'aigis', f: 'sad', t: "...{.Then I am doing it very well..}" }
         ] },
         { t: "(Stand next to her. Don't say anything. Four hours is a long time to stand alone.)", notes: 3, then: [
           { n: "She stood next to her. The snow came on again a little, the small dry kind, and settled on Aigis's shoulders and in the white bow at the back of her hair and didn't melt, because she was the temperature of the roof; and it settled on Solar's shoulders and melted, and after a while Aigis noticed the difference, and turned her head, and watched it melting on Solar's coat with great attention, the way she'd watched tomatoes ripen in the summer." }
         ] }
       ] },
       { s: 'aigis', f: 'neutral', t: "I have not done the census since the twenty-second. You will have noticed. Hanni-san noticed on the first night. She came up the stairs at midnight and stood outside my door and did not knock, for eleven minutes, and then went down." },
-      { s: 'aigis', f: 'neutral', t: "I said, in the kitchen, that I was going to stop counting. I meant the tin. I meant I would stop counting what was in the tin." },
+      { s: 'aigis', f: 'neutral', t: "I said, in the kitchen, that I was going to stop counting. {.I meant the tin..} I meant I would stop counting what was in the tin." },
       { s: 'aigis', f: 'sad', t: "I could not. I had already counted it. It was done before I said I would stop. The number was in me by the time I had the lid back on." },
-      { n: "She lifted her left hand from her side, and looked at it, and closed it. The page turned in the wrist, soft, the sound of a book in a quiet room." },
+      { n: "She lifted her left hand from her side, and looked at it, and closed it. The page turned in the wrist, soft, the sound of a book in a quiet room.", sfx: 'page' },
       { s: 'aigis', f: 'neutral', t: "My memory does not lose things. I told you that on the station platform last winter, as a comfort. *I do not lose things.* I said it as if it were a good thing to be." },
-      { s: 'aigis', f: 'sad', t: "I cannot lose that number, Solar. It is filed. It is next to the dog's heart rate and the sunset times and the forty readings and your sevens. It will be there in four hundred years. It will be there when there is nobody left in the world who knew that there was a tin." },
+      { s: 'aigis', f: 'sad', t: "{_I cannot lose that number_}, Solar. It is filed. It is next to the dog's heart rate and the sunset times and the forty readings and your sevens. It will be there in four hundred years. It will be there when there is nobody left in the world who knew that there was a tin." },
       { s: 'aigis', f: 'neutral', t: "I do not want to tell you what it is. I would like you to know that I am not telling you. That I have decided not to. It is the first thing I have ever decided to keep from you, and I am keeping it from you as a kindness, and I wanted you to know that it is there, so that you would not think the not-telling was nothing." },
       { choose: [
         { t: "Give it to me. Then you won't be the only one carrying it.", notes: 2, flag: 'eqx-aigis-number-given', then: [
@@ -1151,7 +1151,7 @@
           { s: 'aigis', f: 'sad', t: "This is for nothing. It is only mine. I did not want it, and it is mine, and you are allowing me to have it. That is a very strange gift. I am going to keep it next to the yellow pencil." }
         ] }
       ] },
-      { n: "They stood for a while. Down in the street the lights came on along the strip, one at a time, and somebody's radio played a New Year's song through an open window, very far off, the bright kind with bells on it." },
+      { n: "They stood for a while. Down in the street the lights came on along the strip, one at a time, and somebody's radio played a New Year's song through an open window, very far off, the bright kind with bells on it.", sfx: 'bell' },
       { ifFlag: 'eqx-aigis-wear', then: [
         { s: 'aigis', f: 'neutral', t: "It has been seventy days since I opened the wrist. Three hundred and thirty-nine left. I check it every morning. I did not check it on the twenty-second. That is the only morning I have missed. I checked it twice on the twenty-third to make up the time." }
       ] },
@@ -1166,7 +1166,7 @@
       { s: 'aigis', f: 'sad', t: "If I listen at their doors, I will be counting the people the tin did not have yet. I do not know how to listen to that." },
       { choose: [
         { t: "Then I'll count. You tell me the numbers. I'll say the names.", notes: 3, flag: 'eqx-aigis-census-back', then: [
-          { n: "Aigis turned her head. The click, very soft." },
+          { n: "Aigis turned her head. The click, very soft.", sfx: 'click' },
           { s: 'aigis', f: 'neutral', t: "...The way we did it on the stairs. Your hand, my numbers." }, // Dec 13 2026 (review) (rank 8 can play in December)
           { s: 'aigis', f: 'happy', t: "Yes. Then the names will be the part I listen to. I can listen to names. Names are not about the tin. Names are about who people's mothers thought they would be." }
         ] },
@@ -1177,7 +1177,7 @@
       ] },
       { ifFlag: 'eqx-aigis-census-back', then: [
         { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', bg: 'iwatodaidorm-stairs-night', soft: true },
-        { n: "At eleven fifty-seven they went down. Aigis first. The notebook on Solar's forearm, the dust blown off it on the landing in one breath, and the yellow pencil, which needed sharpening and which Aigis sharpened with her thumbnail on the stairs, in four exact strokes, without stopping." },
+        { n: "At eleven fifty-seven they went down. Aigis first. The notebook on Solar's forearm, the dust blown off it on the landing in one breath, and the yellow pencil, which needed sharpening and which Aigis sharpened with her thumbnail on the stairs, in four exact strokes, without stopping.", sfx: 'steps-wood' },
         { n: "It was a different census. Solar could hear it in how Aigis did it. She didn't stop as long at the doors. She tipped her head and gave the number quietly and moved on, and Solar wrote it down; and then, at each door, before they went to the next, Aigis said the name. Not Solar. Aigis. Out loud, under her breath, the way you'd say a name to a sleeping person to see if they'd stir. *Yukari-san. Fuuka-san. Mr. Kim. Mrs. Kim. Taejoon-san. Miseon-san.* As if she were introducing herself to every door, again, for the first time." }, // Dec 13 2026 (Kat's answers) (rank 9 can play after 2/18; Junpei can be dead)
         { n: "At the foot of the stairs, Koromaru lifted his head from the mat across the front door. *Ninety*, Aigis said, and then, after a second, *Koromaru*, and he put his head down again, satisfied." },
         { n: "At the bottom of the page, under the dog, Solar wrote *Aigis*. The way she had on the stairs before. And this time Aigis took the pencil off her, gently, and wrote something beside it herself, small, in her square careful hand, and gave the pencil back, and didn't say what it was. Solar didn't look until she was in bed." }, // Dec 13 2026 (review) (rank 8 can play in December)
@@ -1189,7 +1189,7 @@
     { after: '2/19', title: '10: be waited for', place: 'Port Island · Seaside Park', time: 'Evening', music: 'tender', scene: [
       { bg: 'iwatodaidorm-roof-evening' },
       { n: "The day after the rope, Aigis wasn't on the roof." },
-      { n: "There was a note on the rail where she usually stood, under a stone from the planters, in her square hand on a page torn from the frog notebook, very neat along the tear." },
+      { n: "There was a note on the rail where she usually stood, under a stone from the planters, in her square hand on a page torn from the frog notebook, very neat along the tear.", sfx: 'page' },
       { n: "*Solar. I have gone to the sea. The beach at the park, where we were in the summer. I would like you to come, if you choose to. If you do not choose to, I will come back anyway. I am only telling you where I will be, so it is in two places. — Aigis. 17:02.*" }, // Dec 13 2026 (review) (rank 5 can play in September)
       { place: 'Port Island · Seaside Park', time: 'Evening', bg: 'eqx-seaside-beach-winter', soft: true },
       { n: "The beach in February was a strip of wet gray sand between a gray sea and a gray sky, and the wind came along it the whole length of the bay with nothing to stop it, and there was nobody on it but a man with a dog a long way off, going the other way, and Aigis." },
@@ -1239,7 +1239,7 @@
         { t: "(Take off your shoes. Walk in with her to the knees.)", notes: 3, flag: 'eqx-aigis-knees', then: [
           { n: "She took her shoes off and put them beside Aigis's on the dry sand, side by side, two pairs, and rolled her tights down and put them in the shoes, and walked into the sea." },
           { n: "It was so cold it wasn't cold. It was a noise. It went up through the soles of her feet and into her teeth and she made a sound she'd never made, and Aigis turned round in the water at once with her hands out, and Solar said *keep going, keep going*, and stopped where the water was at her knees, with her skirt held up in both fists, shaking so hard her teeth knocked." },
-          { s: 'aigis', f: 'surprised', t: "...Your heart rate is a hundred and forty." },
+          { s: 'aigis', f: 'surprised', t: "...Your heart rate is {!a hundred and forty!}." },
           { s: 'solar', f: 'flustered', t: "G-go. I'll be here. This is the edge. This is where it starts." },
           { n: "Aigis looked at her standing in the sea, and her face did the slightly-too-wide thing it did sometimes, the smile she'd learned by watching, late and too big; and then it settled, and was only hers." } // Dec 13 2026 (review) (no photo booth with Aigis anywhere in Equinox)
         ] }
@@ -1262,7 +1262,7 @@
           { n: "*Aigis.* She said it to the sea, not loud. Not calling. The way Aigis said the names at the doors, to see if anyone stirred. The wind took it straight off her mouth and carried it nowhere." }
         ] },
         { t: "(Sit down on the sand by the shoes. Wait properly.)", notes: 2, then: [
-          { n: "She sat down by the two pairs of shoes on the cold sand and pulled her knees up and her coat round them, and waited properly, the way Koromaru waited at the shrine steps: not looking, he'd said once, through Aigis; waiting. There's a difference. Not much of one." }
+          { n: "She sat down by the two pairs of shoes on the cold sand and pulled her knees up and her coat round them, and waited properly, the way Koromaru waited at the shrine steps: not looking, he'd said once, through Aigis; waiting. There's a difference. Not much of one.", sfx: 'soft' }
         ] }
       ] },
       { n: "Forty minutes." },
@@ -1270,7 +1270,7 @@
       { n: "There was a white bow on the water." },
       { n: "A long way out. Small. On the gray, in the last of the light, like a gull. Then a head, under it, blonde, dark with water, and shoulders, and then Aigis was walking back up out of the sea at exactly the pace she'd walked into it, straight, even, the waves breaking on her back now, the water going down her: chest, waist, the skirt clinging, knees, shins; and her face, as it came up out of the sea, was turned toward the beach the whole way, toward the place she'd left, looking for one thing on the sand." },
       { n: "She found it. Solar saw her find it. Fifty meters out, up to her waist in the gray, she stopped walking, and stood, and looked." },
-      { s: 'aigis', f: 'happy', t: "...You are still there." },
+      { s: 'aigis', f: 'happy', t: "...{.You are still there..}" },
       { n: "She said it across fifty meters of sea, not loud, and the wind should have taken it, and somehow didn't." },
       { s: 'aigis', f: 'happy', t: "I knew you would be. I knew it on the bottom. I checked it every minute and it was true every minute. I have never been anywhere where I knew that, before. That somebody was at the edge. Not sending me. Not waiting to see if I was operational. Only waiting." },
       // CG: eqx-aigis-shore — at dusk, a blonde girl in a soaked school uniform walking up out of a gray winter sea toward the beach, water streaming off her, a white bow in her wet hair, her face lifted and smiling at someone on the sand; the lamps of a seaside promenade coming on behind the beach.
@@ -1283,11 +1283,11 @@
       ] },
       { cg: null },
       { s: 'aigis', f: 'neutral', t: "How long?" },
-      { s: 'solar', f: 'surprised', t: "...You didn't count?" },
+      { s: 'solar', f: 'surprised', t: "...{~You didn't count?~}" },
       { s: 'aigis', f: 'happy', t: "No. For the first time. I left it to you. I wanted to be the one who did not know." },
       { s: 'solar', f: 'neutral', t: "Forty-one minutes." },
       { s: 'aigis', f: 'neutral', t: "Forty-one." },
-      { n: "She let go of Solar's hand. She took the frog notebook out of the inside pocket of her blazer, soaked through, the cover dark and soft as cloth, the pages stuck; and peeled them apart, carefully, to the last census, the page from the night before, where at the bottom, under the dog, in Solar's round hand, was *Aigis*, with no number beside it. There had never been one." }, // Dec 13 2026 (review) ('here' / 'started again' may sit beside it; rank 8 can play in December)
+      { n: "She let go of Solar's hand. She took the frog notebook out of the inside pocket of her blazer, soaked through, the cover dark and soft as cloth, the pages stuck; and peeled them apart, carefully, to the last census, the page from the night before, where at the bottom, under the dog, in Solar's round hand, was *Aigis*, with no number beside it. There had never been one.", sfx: 'book-open' }, // Dec 13 2026 (review) ('here' / 'started again' may sit beside it; rank 8 can play in December)
       { n: "The yellow pencil still worked. Pencil does, wet. She'd said once, on the roof, that she liked pencil; she liked this about it too." }, // Dec 13 2026 (review) (on the roof she said she liked that pencil comes off)
       { n: "She wrote beside her own name, for the first time, a number." },
       { n: "*41.* And after it, very small: *waited for.*" },
@@ -1296,10 +1296,10 @@
       { choose: [
         { t: "Next time, I'm counting.", notes: 2, then: [
           { s: 'aigis', f: 'happy', t: "Next time. You said next time. I am writing that down too." },
-          { n: "She did. Under the number, *next time*, and underlined it twice, and the pencil went through the wet paper on the second line, and she looked at the hole with great satisfaction." }
+          { n: "She did. Under the number, *next time*, and underlined it twice, and the pencil went through the wet paper on the second line, and she looked at the hole with great satisfaction.", sfx: 'scratch' }
         ] },
         { t: "You came back.", notes: 3, then: [
-          { s: 'aigis', f: 'neutral', t: "I came back because I wanted to. Nobody called me up. Nobody needed me up. I stood on the bottom of the bay in the dark for a long time, Solar, and it was very quiet, and nobody's heart was in range at all, and I could have stayed. I thought about it. I want you to know that I thought about it properly." },
+          { s: 'aigis', f: 'neutral', t: "I came back because I wanted to.{|} Nobody called me up. Nobody needed me up. I stood on the bottom of the bay in the dark for a long time, Solar, and it was very quiet, and nobody's heart was in range at all, and I could have stayed. I thought about it. I want you to know that I thought about it properly." },
           { s: 'aigis', f: 'happy', t: "And then I thought about the edge. And I wanted to know if you were still on it. And that was a reason. It was mine. It was the best one I have had." }
         ] },
         { t: "(Put your coat round her. Don't say anything.)", notes: 3, then: [
@@ -1320,7 +1320,7 @@
       { s: 'aigis', f: 'neutral', t: "Fourth of May. Koromaru ate an entire grilled squid on the beach in Golden Week, including the stick. Ken-san went the color of the squid. Nobody was hurt. The stick came out on the sixth." },
       { s: 'ken', f: 'flustered', t: "We don't have to put in where the stick came out." },
       { s: 'aigis', f: 'neutral', t: "It is a thing we did. Koromaru did it. It is on the list." },
-      { n: "Ken wrote it down. *Koromaru ate a squid (stick included). Everyone was fine.* He wrote *everyone was fine* at the end of a lot of lines, Solar saw, reading upside down. Not all of them. A lot." },
+      { n: "Ken wrote it down. *Koromaru ate a squid (stick included). Everyone was fine.* He wrote *everyone was fine* at the end of a lot of lines, Solar saw, reading upside down. Not all of them. A lot.", sfx: 'scratch' },
       { choose: [
         { t: "Put in the beach. In February. Forty-one minutes.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "What happened in forty-one minutes?" },
@@ -1333,14 +1333,14 @@
       ] },
       { s: 'aigis', f: 'neutral', t: "We are at one hundred and twelve things. Ken-san would like to reach a hundred and fifty by the fifth. I have told him it is a reasonable goal if we include the weather." },
       { s: 'ken', f: 'neutral', t: "We're not including the weather." },
-      { s: 'aigis', f: 'happy', t: "...We are including some of the weather." }
+      { s: 'aigis', f: 'happy', t: "...We are including {_some_} of the weather." }
     ] },
     { place: 'Iwatodai Dorm · Rooftop', time: 'Evening', flags: ['eqx-aigis-useless'], scene: [
       { bg: 'iwatodaidorm-roof-planters' },
       { n: "The pot was on the planter wall in the last of the sun, where Aigis had moved it on the first of February, because she'd read that bulbs liked to know the light was coming even before they could see it." },
       { n: "Something green had come up out of the soil. Two fingers high. Folded tight on itself, a blade, pale at the base, darker at the tip, as if it had been rolled up very carefully by somebody who meant to open it later." },
       { s: 'aigis', f: 'neutral', t: "It came up on Thursday. I was not watching. I had promised Fuuka-san I would not watch. I looked at it on Thursday morning and it had come up in the night while I was doing the census." },
-      { s: 'aigis', f: 'happy', t: "It did it on its own. Without anyone checking. I did not know things could do that. I knew it in theory. I did not know it in a pot." },
+      { s: 'aigis', f: 'happy', t: "{.It did it on its own..} Without anyone checking. I did not know things could do that. I knew it in theory. I did not know it in a pot." },
       { choose: [
         { t: "It's early. It's meant to be March.", notes: 2, then: [
           { s: 'aigis', f: 'neutral', t: "Yes. It moved its date. I have been told that is allowed." }

@@ -53,11 +53,11 @@
       { n: "Hyein was at the shop windows on the second floor, which was where Hyein always was, in front of the same mannequin she'd fought with all last autumn, and the mannequin was wearing something new, and Hyein wasn't saying anything about it." },
       { n: "That was how Solar knew something was wrong before she'd got to the top of the escalator. The mannequin had on a belted trench in a beige so committed it was almost a political position, over a pleated skirt, over tights with a seam up the back, and a year ago Hyein would have been halfway through a speech about it to anyone within thirty feet. Today she was just standing there in her borrowed Gekkoukan blouse and a cardigan Fuuka had lent her, holding a paper bag against her chest in both arms the way you'd hold a cat that didn't want to be held." },
       { n: "She saw Solar in the glass. Her whole face turned on, all at once, like a sign." },
-      { s: 'hyein', f: 'happy', t: "SOL. Oh my God. Perfect. Okay. Don't say anything about the trench, I already know, I've been standing here with it for forty minutes, we've come to an understanding." },
+      { s: 'hyein', f: 'happy', t: "{^SOL.^} Oh my God. Perfect. Okay. Don't say anything about the trench, I already know, I've been standing here with it for forty minutes, we've come to an understanding." },
       { s: 'hyein', f: 'serious', t: "I need you for something. It's a fashion thing. It's also not a fashion thing. Come here. Stand here. No. Here, where the light is." },
-      { n: "She opened the bag. Inside, folded very carefully, with tissue paper between the folds the way a shop would do it, was a black dress. Thin black silk, a party dress, the kind you'd wear under a coat across a city at eleven at night on the last night of the year, and under it a pair of black tights, folded small, with a ladder running up one leg from the ankle like a crack in ice." },
+      { n: "She opened the bag. Inside, folded very carefully, with tissue paper between the folds the way a shop would do it, was a black dress. Thin black silk, a party dress, the kind you'd wear under a coat across a city at eleven at night on the last night of the year, and under it a pair of black tights, folded small, with a ladder running up one leg from the ankle like a crack in ice.", sfx: 'bag' },
       { n: "Solar knew the dress. She'd last seen it on the other side of an ocean, across a room full of people counting down, with Hyein inside it, laughing at something, her hair up, and then she'd seen it a minute after midnight from much closer, because Hyein's hand had been on her wrist, and then Hyein's other hand, and then both of them, and Hyein's voice, saying one word, over and over, very loud, the way she said everything." },
-      { n: "*No.*" },
+      { n: "{!*No.*!}" },
       { s: 'hyein', f: 'neutral', t: "This is what I came in. You know. On the steps. With the snow." },
       // Nov 27 2026 (Kat): the imported ending keeps surfacing (import-echoes.js)
       { ifFlag: 'eqx-from-runners-cover', then: [
@@ -83,7 +83,7 @@
           { s: 'hyein', f: 'serious', t: "I keep everything. You know I keep everything. I have a receipt from your first lunch at the dining hall. Don't ask me where. It's safe." }
         ] }
       ] },
-      { n: "She folded the tissue back over the silk. Carefully, corner to corner. Her hands were the steadiest thing about her, they always had been; she could pin a hem on a moving person in a moving car. They were steady now. It was the rest of her that wasn't." },
+      { n: "She folded the tissue back over the silk. Carefully, corner to corner. Her hands were the steadiest thing about her, they always had been; she could pin a hem on a moving person in a moving car. They were steady now. It was the rest of her that wasn't.", sfx: 'cloth' },
       { s: 'hyein', f: 'serious', t: "So here's the fashion thing. I could take it apart. The silk's really good, there's enough of it for a top, a nice one, something you could actually wear here, in April, in daylight, instead of a party dress in a bag. I've been drawing it. I've got three sketches. One of them's genius." },
       { s: 'hyein', f: 'neutral', t: "Or I don't. I leave it. I keep it in the bag, exactly how it is, with the snow-water stain on the hem and the ladder and everything, and I wear it home." },
       { n: "She said *home* the way you'd step on a stair in the dark, not sure it was going to be there." },
@@ -97,7 +97,7 @@
         ] },
         { t: "Make it into something. Something you can wear here.", notes: 3, flag: 'eqx-hyein-dress-make', then: [
           { s: 'hyein', f: 'surprised', t: "...Really? Okay. Okay. You're right. It's just fabric. It's just really, really good fabric." },
-          { n: "She pulled the sketchbook out of her bag one-handed and flipped to the page, and it was the genius one, obviously, a cropped black top with a sharp square neck, and she held it up against the shop glass next to the mannequin's trench like evidence for the prosecution." },
+          { n: "She pulled the sketchbook out of her bag one-handed and flipped to the page, and it was the genius one, obviously, a cropped black top with a sharp square neck, and she held it up against the shop glass next to the mannequin's trench like evidence for the prosecution.", sfx: 'page' },
           { s: 'hyein', f: 'happy', t: "I'm going to make it so good. I'm going to make it so good that when I'm wearing it nobody's going to know it used to be anything." },
           { n: "She said it brightly. She said it at a volume meant for the whole second floor. Solar watched her in the glass and thought she might, a little, be talking to the dress." }
         ] },
@@ -122,7 +122,7 @@
           { s: 'hyein', f: 'serious', t: "Then I've failed. Then the whole year failed. Everything I've ever taught you. Gone. Washed away like a party dress you're not allowed to wash." }
         ] }
       ] },
-      { n: "They walked the length of the second floor afterwards, slowly, window to window, Hyein narrating every mannequin like a sports commentator and Solar putting in a word every third window, and it was so much like last autumn that for a minute it wasn't like anything, it was just an afternoon. Hyein's phone was in her cardigan pocket. Not the pink folding one Mitsuru had handed out this week. The other one. The one from home, with its clock stuck on a minute past midnight on the first of January, which still lit up when you touched it and would not, under any circumstances, call anyone." },
+      { n: "They walked the length of the second floor afterwards, slowly, window to window, Hyein narrating every mannequin like a sports commentator and Solar putting in a word every third window, and it was so much like last autumn that for a minute it wasn't like anything, it was just an afternoon. Hyein's phone was in her cardigan pocket. Not the pink folding one Mitsuru had handed out this week. The other one. The one from home, with its clock stuck on a minute past midnight on the first of January, which still lit up when you touched it and would not, under any circumstances, call anyone.", sfx: 'steps-concrete' },
       { n: "She kept touching it. Through the cardigan, every few windows, with two fingers, the way you'd touch a pocket to check your keys were there." },
       { n: "At the end of the floor, by the rail over the atrium, where the fountain went up and fell down three floors below them, she stopped, and took it out, and looked at the lock screen, and didn't open it." },
       { s: 'hyein', f: 'neutral', t: "Can I tell you a weird thing? You can't make it weird. You have to be normal about it." },
@@ -131,7 +131,7 @@
       { choose: [
         { t: "Can I hear it?", notes: 3, flag: 'eqx-hyein-voicemail', then: [
           { n: "Hyein looked at her for a second, surprised, and then held the phone out between them on the flat of her hand, and pressed play, and they both leaned in over it by the rail with the fountain going under them." },
-          { n: "A woman's voice. Warm and quick and a little put out, a voice in the middle of doing three other things, saying Hyein's name the way only one person in the world says your name, with a little lift at the end of it that meant *you, specifically, I'm talking to you*, and then *it's Mom, call me back, why do you never pick up*, and then a pause, and a breath, and something softer, too quick to catch, and then the click." },
+          { n: "A woman's voice. Warm and quick and a little put out, a voice in the middle of doing three other things, saying Hyein's name the way only one person in the world says your name, with a little lift at the end of it that meant *you, specifically, I'm talking to you*, and then *it's Mom, call me back, why do you never pick up*, and then a pause, and a breath, and something softer, too quick to catch, and then the click.", sfx: 'click' },
           { n: "Eleven seconds. Hyein's lips moved along with all of it, every word, without a sound. Including the soft part at the end. Especially that." },
           { s: 'hyein', f: 'neutral', t: "See? Annoyed." }
         ] },
@@ -146,13 +146,13 @@
       { s: 'hyein', f: 'neutral', t: "Here's the weird part. You promised to be normal." },
       { s: 'hyein', f: 'neutral', t: "At the house, at home, I'm the door girl. You know that. Someone knocks, I'm up. Pizza, Hanni's Ubers, the girl from downstairs who locks herself out twice a week. I'm up before they've finished knocking. I can't stand it. A knock and nobody going. It makes my whole skin itch." },
       { s: 'hyein', f: 'serious', t: "And on the roof. On Monday. When it knocked." },
-      { s: 'hyein', f: 'sad', t: "I wanted to get up, Sol. I wanted to so badly. It was so polite. It sounded like somebody who'd come a really long way and was trying not to be a bother." },
+      { s: 'hyein', f: 'sad', t: "I wanted to get up, Sol. I wanted to so badly. {%It was so polite.%} It sounded like somebody who'd come a really long way and was trying not to be a bother." },
       { n: "She laughed after she said it, short, embarrassed, and put the phone back in her pocket, and kept her hand on it." },
       { s: 'hyein', f: 'flustered', t: "Which is insane. Obviously. It's, like, an instinct. It's a door-girl instinct. I'm not going to *open* anything. Hanni's literally sleeping across my doorway. She thinks I don't know why. I know why." },
       { choose: [
         { t: "Promise me you won't. Not in the red.", notes: 2, then: [
           { s: 'hyein', f: 'serious', t: "I promise. Obviously. God. Pinky." },
-          { n: "She held out her little finger. Solar hooked it. Hyein squeezed, hard, harder than a pinky promise needed, and held on a second too long, and let go, and looked away at the fountain, and said *okay* to nobody, quite quietly." }
+          { n: "She held out her little finger. Solar hooked it. Hyein squeezed, hard, harder than a pinky promise needed, and held on a second too long, and let go, and looked away at the fountain, and said *okay* to nobody, quite quietly.", sfx: 'soft' }
         ] },
         { t: "If it knocks again, wake me. I'll go with you to not open it.", notes: 3, then: [
           { s: 'hyein', f: 'surprised', t: "...To *not* open it. Together." },
@@ -161,7 +161,7 @@
         ] },
         { t: "It's not a door-girl instinct. It's because it sounded like somebody.", notes: 1, then: [
           { n: "Hyein went still. Not the way she went still for a hem. The other way." },
-          { s: 'hyein', f: 'neutral', t: "...It didn't sound like anybody. It was a knock. Knocks don't sound like people." },
+          { s: 'hyein', f: 'neutral', t: "...It didn't sound like anybody. It was a knock. {_Knocks don't sound like people._}" },
           { s: 'hyein', f: 'serious', t: "Don't do that. You promised to be normal." },
           { n: "And then she was off again, louder than before, about a shoe in the next window, and Solar let her, and walked beside her, and watched her hand stay on the pocket the whole way to the escalator." }
         ] }
@@ -176,7 +176,7 @@
       { n: "The trench was gone from the window. Someone had put the mannequin in a sundress, yellow, with a straw bag over one wrist and a pair of sunglasses pushed up on its blank head, and Hyein was standing in front of it with her arms folded and her weight on one hip, and she was talking about it. Out loud. To nobody. At volume." },
       { n: "Solar heard her from the escalator, and something in her chest that had been held tight since the knock let go a notch." }, // Dec 13 2026 (review) (rank can play weeks later)
       { s: 'hyein', f: 'serious', t: "—like, who is she *for*. Who is the yellow sundress for. Is she going to a picnic? Is the picnic in 1994? Is she meeting a man called Gary?" },
-      { s: 'hyein', f: 'happy', t: "SOL. Thank God. Come and look at Gary's girlfriend. I've been alone with her for twenty minutes and I'm starting to respect her." },
+      { s: 'hyein', f: 'happy', t: "{^SOL.^} Thank God. Come and look at Gary's girlfriend. I've been alone with her for twenty minutes and I'm starting to respect her." },
       { choose: [
         { t: "She's going to leave Gary. Look at the bag.", notes: 3, then: [
           { s: 'hyein', f: 'happy', t: "She IS. Oh my God, she is. That's a getaway bag. That's a bag with a passport in it. Gary has no idea." },
@@ -192,7 +192,7 @@
       ] },
       { n: "She looked all right. That was the trick of it, with Hyein. Her hair was done, really done, pinned up off her neck in a way that had taken half an hour and two of Yunjin's clips; her lip was done; she'd taken one of Fuuka's plain blouses and done something to the collar with a needle and a ribbon so it looked like it cost money. She'd made herself into a girl who was fine. It was beautifully done. Solar had seen her do it to other people a hundred times. She'd never seen her need it this badly herself." },
       { s: 'hyein', f: 'neutral', t: "Hanni's wearing cardigans. It's warm out. She's wearing cardigans buttoned up to here and holding her coffee with her sleeve." }, // Dec 13 2026 (review) (rank can play in May)
-      { s: 'hyein', f: 'serious', t: "I'm not stupid. I know what's under it. I know I did it. I don't remember doing it, but I know." },
+      { s: 'hyein', f: 'serious', t: "I'm not stupid. I know what's under it. {.I know I did it..} I don't remember doing it, but I know." },
       { s: 'hyein', f: 'sad', t: "...She thinks I think she fell. So I'm letting her think that. That's what we're doing. That's the system now. Everybody pretending for everybody so nobody has to say it." },
       { choose: [
         { t: "She'd do it again. She'd do it every night.", notes: 3, then: [
@@ -208,7 +208,7 @@
         ] }
       ] },
       { ifFlag: 'eqx-hyein-dress-keep', then: [
-        { n: "She had a garment bag over her arm. Charcoal gray, long, with a zip, the expensive kind from the department store on the third floor. Solar knew without asking what was in it." },
+        { n: "She had a garment bag over her arm. Charcoal gray, long, with a zip, the expensive kind from the department store on the third floor. Solar knew without asking what was in it.", sfx: 'bag' },
         { s: 'hyein', f: 'neutral', t: "I got it a zip. Like I said. It deserves a zip." },
         { s: 'hyein', f: 'neutral', t: "I carry it everywhere now. I know. Don't. It's not that I think someone'll take it. It's that I think if I leave it in my room I'll come back and it'll smell like here." }
       ] },
@@ -240,7 +240,7 @@
           { n: "She put her arm round Hyein's shoulders on the rail and didn't say anything. Hyein stood in the arm for a while. Then she reached into her pocket and took out the phone, the one from home, with the clock stuck at a minute past midnight." }
         ] }
       ] },
-      { n: "She held it flat on her palm between them over the rail, the way she had before, and pressed play." },
+      { n: "She held it flat on her palm between them over the rail, the way she had before, and pressed play.", sfx: 'click' },
       { n: "The voice. Warm and quick and a little put out, a woman in the middle of three other things, saying Hyein's name with that lift at the end that meant *you, specifically*. *It's Mom, call me back, why do you never pick up.* The pause. The breath. The soft part at the end." },
       { ifFlag: 'eqx-hyein-voicemail', then: [
         { n: "Solar had heard it once, at this rail, and she'd remembered it the way you remember a song: by its length. She knew where the click came. She was waiting for it." },
@@ -249,11 +249,11 @@
         { n: "Hyein's lips moved with all of it, without a sound, every word, the way they must have moved four hundred times. And then, at the end, they stopped moving, and her face changed, because the voicemail hadn't." }, // Dec 13 2026 (review) (only ~4 months of nights since New Year)
         { n: "The soft part went on a little longer than her lips did. And then, after it, before the click, something else." }
       ] },
-      { n: "Very faint. Two small sounds, close together, like a knuckle on wood. Or a phone being put down on a kitchen table. Or nothing; the kind of noise a line makes." },
+      { n: "Very faint. Two small sounds, close together, like a knuckle on wood. Or a phone being put down on a kitchen table. Or nothing; the kind of noise a line makes.", sfx: 'knock-2' },
       { n: "Then the click." },
-      { s: 'hyein', f: 'serious', t: "...Twelve." },
+      { s: 'hyein', f: 'serious', t: "...{!Twelve.!}" },
       { s: 'hyein', f: 'serious', t: "It was eleven. It's always been eleven. I've listened to it four hundred times, Sol, I know it the way I know my own name, it is *eleven seconds*." },
-      { s: 'hyein', f: 'sad', t: "And that. At the end. That wasn't there. That was never there." },
+      { s: 'hyein', f: 'sad', t: "And that. At the end. That wasn't there. {~That was never there.~}" },
       // CG: eqx-twelve-seconds — two girls leaning on a mall balcony rail over a fountain, one holding an old phone flat on her palm between them, the other's arm round her shoulders, both looking down at the lit screen.
       { cg: 'eqx-twelve-seconds' },
       { choose: [
@@ -271,13 +271,13 @@
         ] },
         { t: "Did you hear the end? The soft part? Is it still the same?", notes: 2, then: [
           { s: 'hyein', f: 'neutral', t: "I'm not telling you." },
-          { s: 'hyein', f: 'sad', t: "...It's the same. It's the same words. It's just slower. Like she's taking her time over them. Like she's got all the time in the world now." }
+          { s: 'hyein', f: 'sad', t: "...It's the same. It's the same words. {%It's just slower.%} Like she's taking her time over them. Like she's got all the time in the world now." }
         ] }
       ] },
       { cg: null },
 
       { place: 'Iwatodai Dorm · Lounge', time: 'Night', bg: 'iwatodaidorm-livingroom-night-spring', soft: true },
-      { n: "That night Hyein sewed. She'd got Mitsuru's old machine set up on the lounge table on a towel, the heavy black one with the gold lettering that Mitsuru had used for exactly one costume in her entire life, and she sat at it in her pajamas with her hair down and a mouthful of pins and fed something through it under the lamp, fast, the needle chattering, her foot on the pedal, not talking." },
+      { n: "That night Hyein sewed. She'd got Mitsuru's old machine set up on the lounge table on a towel, the heavy black one with the gold lettering that Mitsuru had used for exactly one costume in her entire life, and she sat at it in her pajamas with her hair down and a mouthful of pins and fed something through it under the lamp, fast, the needle chattering, her foot on the pedal, not talking.", sfx: 'rattle' },
       { n: "It wasn't anything. Solar sat on the couch with her knees up and watched and couldn't work out what it was going to be. A long strip of plain cotton, a sheet Mitsuru had found in a cupboard, hemmed on both edges, then turned and hemmed again, then turned. Rows and rows of straight stitching, perfectly even, going nowhere." },
       { s: 'hyein', f: 'neutral', t: "It's not anything. Don't ask what it is. I just need my hands to go." },
       { s: 'hyein', f: 'neutral', t: "When I was little and I couldn't sleep my mom gave me her button tin and I'd sort it. By color. Then size. Then sort it again. My hands would go and my head would stop." },
@@ -292,7 +292,7 @@
           { s: 'hyein', f: 'serious', t: "You're a genius. Don't tell anyone, it'll go to your head. Get me a pencil." }
         ] },
         { t: "(Watch. Don't talk.)", notes: 2, then: [
-          { n: "She watched. She didn't talk. The machine chattered and stopped and chattered, and the lamp hummed, and at some point Yunjin came down for water and stood in the doorway and watched too, and didn't talk either, and went back up." }
+          { n: "She watched. She didn't talk. The machine chattered and stopped and chattered, and the lamp hummed, and at some point Yunjin came down for water and stood in the doorway and watched too, and didn't talk either, and went back up.", sfx: 'rattle' }
         ] }
       ] },
       { ifRank: { hanni: 2 }, then: [
@@ -302,7 +302,7 @@
       ] },
       { s: 'hyein', f: 'neutral', t: "Sol. Can I tell you one thing about the end. Not the words. Just one thing." },
       { s: 'hyein', f: 'sad', t: "When she said it. Through the door. It wasn't to the me I am now. It was how she'd say it if I was really little. Like when I had a fever and she'd sit by the bed. Like she'd come a long way to say it to the little one." },
-      { s: 'hyein', f: 'serious', t: "And I wanted to be the little one so badly. Just for a second. Just to be the one somebody came a long way for." },
+      { s: 'hyein', f: 'serious', t: "And {.I wanted to be the little one so badly..} Just for a second. Just to be the one somebody came a long way for." },
       { choose: [
         { t: "Somebody did come a long way for you. Hanni. Me. All of us.", notes: 3, then: [
           { s: 'hyein', f: 'sad', t: "...I know." },
@@ -317,7 +317,7 @@
       ] },
       { ifFlag: 'eqx-hyein-phone-kept', then: [
         { n: "She slept with Hyein's phone under her pillow, the one with the clock stuck at a minute past midnight. She didn't play it. She'd promised. She lay in the dark with her hand on it." },
-        { n: "At some point in the red, for one second, it was warm. Warm like a hand had been holding it. Then it wasn't. In the morning at breakfast she gave it back, and Hyein took it without a word and pressed it to her chest and then put it in her pocket, and neither of them asked the other how they'd slept." }
+        { n: "At some point in the red, for one second, {!it was warm.!} Warm like a hand had been holding it. Then it wasn't. In the morning at breakfast she gave it back, and Hyein took it without a word and pressed it to her chest and then put it in her pocket, and neither of them asked the other how they'd slept." }
       ], else: [
         { n: "When Solar went up at eleven, Hyein was still at the machine. She came down at one, after the red, for water, and Hyein was still there, at the table, with the lamp on and the long strip of cotton finished and folded in a perfect square beside her, and the phone face down on top of it, and her hand on the phone, asleep sitting up." }
       ] }
@@ -340,7 +340,7 @@
         ] }
       ] },
       { ifFlag: 'eqx-hyein-hanni-cardigan', then: [
-        { n: "She was carrying a paper bag again. Not the old one. A new one, from the fabric shop on the first floor, and when Solar looked at it Hyein opened it without being asked and tipped it toward her: linen, oatmeal-colored, folded, with a long row of tiny shell buttons down the front and the sleeves cut short, to the elbow, so you could push them up and still be covered." },
+        { n: "She was carrying a paper bag again. Not the old one. A new one, from the fabric shop on the first floor, and when Solar looked at it Hyein opened it without being asked and tipped it toward her: linen, oatmeal-colored, folded, with a long row of tiny shell buttons down the front and the sleeves cut short, to the elbow, so you could push them up and still be covered.", sfx: 'bag' },
         { s: 'hyein', f: 'happy', t: "It's done. It's *done*. Pockets. Look at the pockets. She's going to put her hands in them and lose her mind." },
         { s: 'hyein', f: 'neutral', t: "...I'm going to leave it on her futon. Folded. Not say anything. If I hand it to her she'll cry and then I'll cry and then we'll have to talk about why there's a cardigan." }
       ], else: [
@@ -349,21 +349,21 @@
       ] },
 
       { place: 'Paulownia Mall · Atrium', time: 'After School', bg: 'paulownia-atrium', soft: true },
-      { n: "They ended up at the rail again. They always ended up at the rail. The fountain went up and fell three floors down, and somebody's toddler was throwing coins in one at a time with enormous ceremony, and Hyein leaned on her elbows and watched the coins go and didn't say anything for long enough that Solar knew." },
+      { n: "They ended up at the rail again. They always ended up at the rail. The fountain went up and fell three floors down, and somebody's toddler was throwing coins in one at a time with enormous ceremony, and Hyein leaned on her elbows and watched the coins go and didn't say anything for long enough that Solar knew.", sfx: 'coins' },
       { n: "She took the phone out of her pocket. The one from home, the one with the clock stuck at a minute past midnight on the first of January. She didn't play anything. She held it flat on her palm between them and turned it so Solar could see the screen." },
       { n: "The little voicemail icon in the corner had a number on it. A red dot with a *1* in it." },
       { s: 'hyein', f: 'neutral', t: "It's been there since the full moon. The last one. I woke up and it was there." },
       { s: 'hyein', f: 'neutral', t: "It doesn't have signal. It's never had signal, not once since we got here, it doesn't even do the one-bar thing at seven like Hanni's does. It can't *get* a voicemail. And it's got one." },
       { n: "She thumbed into the list. Two entries. The old one, *Mom*, *12/29*, *0:11*, which was the number it had always said even when it played twelve. And above it, new, bold, unplayed." },
-      { n: "*Mom.* *12:01 AM.* *0:02.*" },
+      { n: "{!*Mom.*!} *12:01 AM.* *0:02.*" },
       { n: "Two seconds. Timed at the minute the clock had stopped. Solar looked at it and something cold and small went down the back of her neck and sat at the base of her spine, and she didn't let it reach her face." },
       { s: 'hyein', f: 'serious', t: "I haven't played it. I'm not going to play it. Don't ask me to and don't ask me not to." },
-      { s: 'hyein', f: 'sad', t: "Two seconds, Sol. What do you say in two seconds. *Hyein-ah.* That's two seconds. That's exactly two seconds. I've timed it. I've said it to myself in the mirror with a stopwatch like a crazy person." },
+      { s: 'hyein', f: 'sad', t: "Two seconds, Sol. What do you say in two seconds. {.*Hyein-ah.*.} That's two seconds. That's exactly two seconds. I've timed it. I've said it to myself in the mirror with a stopwatch like a crazy person." },
       // CG: eqx-one-new — a girl's hand holding an old smartphone flat on her palm over a mall balcony rail, the screen showing a voicemail list with one unplayed message, a fountain blurred far below.
       { cg: 'eqx-one-new' },
       { ifFlag: 'eqx-hyein-phone-kept', then: [
         { s: 'hyein', f: 'neutral', t: "You said it was warm. That night you kept it. You thought I didn't hear you say it at breakfast, under your breath, to Hanni. *It was warm for a second.*" },
-        { s: 'hyein', f: 'sad', t: "...It's warm every full moon now. I sleep with it on my chest and at twelve it gets warm, like a hand, for a second. That's when it came. The second time it got warm, it came." }
+        { s: 'hyein', f: 'sad', t: "...It's warm every full moon now. I sleep with it on my chest and {_at twelve it gets warm_}, like a hand, for a second. That's when it came. The second time it got warm, it came." }
       ] },
       { cg: null },
       { choose: [
@@ -381,7 +381,7 @@
       ] },
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-front-night', soft: true },
-      { n: "The dorm at a quarter past eleven, the lounge emptying, somebody's music going upstairs. Hyein did the latch the way she did it every night: down the hall in her slippers, hand on the brass, turn, check, turn back, check. Twice. Then she stood with her forehead nearly on the door for a second, listening, the way you'd listen at a door for someone you'd been told wasn't coming." },
+      { n: "The dorm at a quarter past eleven, the lounge emptying, somebody's music going upstairs. Hyein did the latch the way she did it every night: down the hall in her slippers, hand on the brass, turn, check, turn back, check. Twice. Then she stood with her forehead nearly on the door for a second, listening, the way you'd listen at a door for someone you'd been told wasn't coming.", sfx: 'latch' },
       { n: "Solar was on the stairs. She'd come down for water and stopped, because she'd seen it before and never this close." },
       { n: "Then Aigis came out of the kitchen. Light, even, every step the same length. She went past Hyein without a word, put her hand on the latch, turned it, checked it, turned it back. Once. Then she looked down at Koromaru, who was lying across the mat with his chin on his paws, and Koromaru thumped his tail once on the boards, and Aigis nodded to him as if he'd signed something." },
       { s: 'hyein', f: 'surprised', t: "...Are you checking my latch?" },
@@ -391,7 +391,7 @@
       { n: "Hyein looked at her. In the low hall light her face went through four things very fast, the way it did, offended and embarrassed and touched and then, last, something softer that she covered by folding her arms." },
       { s: 'hyein', f: 'neutral', t: "Wait there. Don't move. Don't check anything." },
       { cg: 'eqx-ribbon' },
-      { n: "She went upstairs and came back with something in her fist, and stood in front of Aigis and held it up: a ribbon. Plain white cotton, the edges hemmed so fine and even you couldn't see the stitches, a long strip cut from the plain sheet she'd sat up hemming at the lounge table one night in the spring and wouldn't say what it was for." },
+      { n: "She went upstairs and came back with something in her fist, and stood in front of Aigis and held it up: a ribbon. Plain white cotton, the edges hemmed so fine and even you couldn't see the stitches, a long strip cut from the plain sheet she'd sat up hemming at the lounge table one night in the spring and wouldn't say what it was for.", sfx: 'steps-wood' },
       { s: 'hyein', f: 'neutral', t: "Turn around. I'm doing your hair. You've had the same headband since the dawn of time and you deserve a moment." },
       { n: "Aigis turned around. She stood perfectly still in the front hall while Hyein tied the white ribbon into her hair at the back, in a bow, and retied it, and retied it, three times, the way Hanni did knots, until it sat exactly right." },
       { s: 'hyein', f: 'happy', t: "There. Now if I'm ever looking for you in a crowd I'll know which one's you. You're the one with my ribbon. That's how this works." },
@@ -412,7 +412,7 @@
       { choose: [
         { t: "If it's really her, pick up. She's your mom.", notes: 3, tally: { cakes: 1, 'asks.hyein': 'yes' }, then: [
           { n: "Hyein's whole face opened. She didn't cry. She put both arms round her knees and her forehead on them and made a sound like laughing, muffled, and when she lifted her head again she looked lighter than Solar had seen her since New Year's, as if someone had untied something heavy from her ankle." },
-          { s: 'hyein', f: 'happy', t: "...Okay. Okay. Thank you. *Pick up.* Got it. Keeping it. I'm going to be so careful, I promise. I'll know. I'll know if it's her." },
+          { s: 'hyein', f: 'happy', t: "...Okay. Okay. Thank you. {.*Pick up.*.} Got it. Keeping it. I'm going to be so careful, I promise. I'll know. I'll know if it's her." },
           { n: "She went up to bed with the phone held against her chest in both hands. Solar sat on the fourth step from the top for a long time after, looking at the front door, the brass latch checked three times, the dog across the mat, and she couldn't work out why she'd said the kindest thing she could think of and felt, the moment it was out, like she'd left a window open in a house she couldn't get back to." }
         ] },
         { t: "Don't. Not that phone. Not any voice, not any door. Promise me.", notes: 2, tally: { 'asks.hyein': 'no' }, then: [
@@ -420,7 +420,7 @@
           { n: "She stopped. She looked at Solar's face. Whatever she saw on it made her close her mouth, and look down at the phone, and nod, once, the way you'd nod at a nurse." },
           { s: 'hyein', f: 'neutral', t: "...Okay. Fine. I promise. Not that phone." },
           { s: 'hyein', f: 'sad', t: "That's the system, right? Everybody promising everybody. I'll be so good. I'll be so, so good." },
-          { n: "She went up without saying goodnight, and Solar heard her door, carefully, the way she shut it now." } // Dec 13 2026 (review) (the bell is Hanni's rank 2 (gated at :298))
+          { n: "She went up without saying goodnight, and Solar heard her door, carefully, the way she shut it now.", sfx: 'door-close' } // Dec 13 2026 (review) (the bell is Hanni's rank 2 (gated at :298))
         ] },
         { t: "I can't answer that for you. It's yours. Whatever you do with her voice, I'll be right there either way.", notes: 2, tally: { choose: 1, 'asks.hyein': 'choose' }, then: [
           { n: "Hyein looked at her for a long time. Solar watched it not be what she'd wanted. Watched her want to be angry about it and not quite manage, the anger going round and round in her like a paper boat in a canal, not sinking, not getting anywhere." }, // Dec 13 2026 (review) (the canal boat is Yukari's link scene)
@@ -431,8 +431,8 @@
           { s: 'solar', f: 'neutral', t: "That can be yours too." }
         ] }
       ] },
-      { n: "At twelve the hall went red, and the hum came up through the floor, and down at the bottom of the stairs Koromaru lifted his head off his paws and looked at the front door, and didn't growl, and didn't put his head back down for the whole of the hour." },
-      { n: "Nothing knocked. In the morning, at breakfast, Aigis came down with Hyein's white ribbon in her hair, tied in a perfect bow, and sat down in her usual place, and Junpei looked at it, and opened his mouth, and Hyein said *don't* from across the table so fast and so loud that he shut it again, and nobody mentioned the ribbon after that, and Aigis didn't take it off." }
+      { n: "At twelve the hall went red, and the hum came up through the floor, and down at the bottom of the stairs Koromaru lifted his head off his paws and looked at the front door, and didn't growl, and didn't put his head back down for the whole of the hour.", sfx: 'glitch' },
+      { n: "{_Nothing knocked._} In the morning, at breakfast, Aigis came down with Hyein's white ribbon in her hair, tied in a perfect bow, and sat down in her usual place, and Junpei looked at it, and opened his mouth, and Hyein said *don't* from across the table so fast and so loud that he shut it again, and nobody mentioned the ribbon after that, and Aigis didn't take it off." }
     ] },
     { after: '7/8', title: '4: fitting', place: 'Paulownia Mall · Shop Windows', time: 'After School', music: 'city', scene: [
       { bg: 'paulownia-mall' },
@@ -478,13 +478,13 @@
       ] },
       { ifEvent: 'eqx-tanabata', then: [
         { n: "On the way down the escalator she said it, not looking at Solar, looking at the goldfish on the posters going past." },
-        { s: 'hyein', f: 'neutral', t: "I know what mine said. On the back. At the shrine. Everybody's said it. Stay." },
+        { s: 'hyein', f: 'neutral', t: "I know what mine said. On the back. At the shrine. Everybody's said it. {%Stay.%}" },
         { s: 'hyein', f: 'sad', t: "I wished for Hanni to sleep in her own bed. That's all. That's what I put on the front, in my nicest writing. And in the morning I went up the steps before school and found mine on the bamboo, and on the back someone had answered it." },
-        { s: 'hyein', f: 'serious', t: "That's what it felt like, Sol. Not a word. An answer. Like I'd asked for something and someone said, sure, sweetheart. If you stay." }
+        { s: 'hyein', f: 'serious', t: "That's what it felt like, Sol. Not a word. {!An answer.!} Like I'd asked for something and someone said, sure, sweetheart. If you stay." }
       ] },
 
       { place: 'Iwatodai Dorm · Lounge', time: 'Night', bg: 'iwatodaidorm-livingroom-night-summer', music: 'tender', soft: true },
-      { n: "The fitting was at nine, in the lounge, with the sewing machine on its towel on the low table and the lamp pulled over and every window open because it was high summer and the air in the dorm sat in the rooms like warm water. Hyein had the half-made thing pinned together on a hanger on the curtain rail. Unhemmed, the sleeves only tacked on, a ghost of a yukata in the lamplight." }, // Dec 13 2026 (review) (rank can play in August)
+      { n: "The fitting was at nine, in the lounge, with the sewing machine on its towel on the low table and the lamp pulled over and every window open because it was high summer and the air in the dorm sat in the rooms like warm water. Hyein had the half-made thing pinned together on a hanger on the curtain rail. Unhemmed, the sleeves only tacked on, a ghost of a yukata in the lamplight.", sfx: 'rattle' }, // Dec 13 2026 (review) (rank can play in August)
       { n: "She put it on Solar over her T-shirt and shorts and stood back and looked, and then came in close and started pinning, and didn't talk, because her mouth was full of pins." },
       { n: "Solar stood very still. Hyein's hands went over her the way they'd gone over the black silk in April, quick and certain, pinch, fold, pin, the cool head of a pin against her collarbone and then gone. Her hands were the steadiest thing about her. They always had been. Up close Solar could smell her shampoo and the chalk off the tailor's chalk and, under it, the faint sour edge of somebody who hadn't been sleeping." },
       { ifChoice: { 'asks.hyein': 'yes' }, then: [
@@ -528,12 +528,12 @@
       ] },
       { ifEvent: 'eqx-hunted', then: [
         { n: "Then Hyein's face changed. All at once, like a light going out in a window. She sat down on the arm of the couch with the pincushion in her lap and her hand flat on her stomach." },
-        { s: 'hyein', f: 'sad', t: "...That's the tape. Isn't it. That's what was on Haechan's tape. Under the hum. That's the bit I couldn't— that's why I was sick." },
-        { s: 'hyein', f: 'serious', t: "How is it in my mouth, Sol? How is it in my *mouth*?" }
+        { s: 'hyein', f: 'sad', t: "...{~That's the tape.~} Isn't it. That's what was on Haechan's tape. Under the hum. That's the bit I couldn't— that's why I was sick." },
+        { s: 'hyein', f: 'serious', t: "How is it in my mouth, Sol? {~How is it in my *mouth*?~}" }
       ] },
       { n: "When it was pinned all over she turned Solar round to the black window so she could see herself, a girl in a half-made yukata in a dark pane of glass with the lamp behind her, and stood beside her in the reflection with the tape measure round her neck." },
       { s: 'hyein', f: 'happy', t: "There. See? There you are. You're going to be so pretty I'll have to stand next to you in something ugly so nobody gets hurt." },
-      { n: "In the glass, Hyein's reflection smiled a second after Hyein did. Or Solar thought it did. She looked again, and they were together, both of them smiling, and she put it down to the lamp, and the late hour, and the pins, and didn't say anything." },
+      { n: "In the glass, Hyein's reflection smiled {%a second after Hyein did%}. Or Solar thought it did. She looked again, and they were together, both of them smiling, and she put it down to the lamp, and the late hour, and the pins, and didn't say anything.", sfx: 'glitch' },
       { choose: [
         { t: "Thank you. I mean it.", notes: 2, then: [
           { s: 'hyein', f: 'flustered', t: "Ew. Don't mean it at me. Say it like a normal person, with a joke on top." }
@@ -551,7 +551,7 @@
     ] },
     { after: '8/18', title: '5: twelve-oh-one', place: 'Paulownia Mall · Atrium', time: 'Daytime', music: 'city', scene: [
       { bg: 'paulownia-atrium' },
-      { n: "The mall in the middle of August had given up on air. The air conditioning ran so hard it made the glass roof drip on the inside, and the atrium smelled of chlorine from the fountain and sugar from the crêpe stand, and every bench round the water had a grandmother on it fanning a grandchild, and the grandchildren, in a line, had their feet in the fountain, and nobody was stopping them." },
+      { n: "The mall in the middle of August had given up on air. The air conditioning ran so hard it made the glass roof drip on the inside, and the atrium smelled of chlorine from the fountain and sugar from the crêpe stand, and every bench round the water had a grandmother on it fanning a grandchild, and the grandchildren, in a line, had their feet in the fountain, and nobody was stopping them.", sfx: 'drip' },
       { n: "Hyein was at the rail on the second floor. Their rail. Elbows on it, chin on her fists, watching the grandchildren's feet. She had her hair up in a clip shaped like a shark and she was wearing a top Solar had never seen, white, square-necked, with tiny goldfish embroidered along the hem in orange thread, one of them upside down." },
       { s: 'hyein', f: 'neutral', t: "Don't look at the upside-down one. That's on purpose. That's my signature now. Every piece I make has one thing wrong in it on purpose so I know it's mine." },
       { ifEvent: 'eqx-festival', then: [
@@ -575,31 +575,31 @@
           { s: 'hyein', f: 'happy', t: "Right? Right? Forty years from now there's going to be a museum of my work and every single piece has one wrong thing and the curators are going to fight about it." }
         ] },
         { t: "(Lean on the rail next to her. Watch the kids.)", notes: 2, then: [
-          { n: "She leaned on the rail beside her and they watched the grandchildren, the row of small feet going up and down in the water, a little boy in a bucket hat solemnly trying to catch a coin as it sank." }
+          { n: "She leaned on the rail beside her and they watched the grandchildren, the row of small feet going up and down in the water, a little boy in a bucket hat solemnly trying to catch a coin as it sank.", sfx: 'coins' }
         ] }
       ] },
       { n: "The clock over the atrium was a big round one, white, with black hands, hung from the roof on chains above the fountain so the whole mall could see it, and it said two minutes to twelve. Noon. The middle of the day." },
       { n: "Hyein had the phone out. She'd got it out without Solar seeing her do it; it was in her hand on the rail between them, face up, the way it used to be, the screen lit, the frozen clock in the corner of it saying what it always said. *12:01.*" },
       { s: 'hyein', f: 'neutral', t: "Watch this. This is a thing I found. Watch the big clock." },
       { n: "They watched. The big black minute hand went over. Twelve. And then over again." },
-      { n: "*12:01.*" },
+      { n: "{!*12:01.*!}" },
       { n: "For one minute, the clock over the fountain in Paulownia Mall and the clock on Hyein's dead phone said the same thing. The only minute in the whole day they could." },
       { s: 'hyein', f: 'happy', t: "See? Twice a day it's right. Well, once. At midnight I'm not looking. But every day at lunch for one minute my phone's on time. I come and watch it. It's so stupid. It makes me so happy." },
-      { n: "The phone rang." },
+      { n: "The phone rang.", sfx: 'beep' },
       // CG: eqx-twelve-oh-one — a crowded summer mall atrium at noon, a big white clock on chains over a fountain, a girl at a balcony rail staring at an old phone ringing in her open hand while the girl beside her reaches toward her wrist.
       { cg: 'eqx-twelve-oh-one' },
       { n: "In her hand. On the rail. Loud. A ringtone neither of them had heard in eight months, the default one, the marimba, bright and silly and enormous in the atrium, so loud a grandmother on the bench below looked up. The screen had gone white. Across the top, in plain letters, the word Hyein had seen on that screen ten thousand times in her life and not once since New Year's." },
-      { n: "*Mom*" },
+      { n: "{!*Mom*!}" },
       { n: "Hyein didn't move. Solar watched her not move. Her hand open on the rail with the phone ringing in it like something alive, and her face completely empty, the way faces go in the second before they decide what they're going to be." },
       { cg: null },
       { ifChoice: { 'asks.hyein': 'yes' }, then: [
         { n: "And then she remembered. Solar saw her remember. Daytime. Her voice. *If it's really her, pick up. She's your mom.* Solar had said it. On the stairs. It was the kindest thing Solar could think of, and she'd said it, and Hyein had gone up to bed holding the phone against her chest." },
         { n: "Hyein's thumb went across the screen." },
-        { s: 'hyein', f: 'neutral', t: "...Mom?" },
+        { s: 'hyein', f: 'neutral', t: "...{.Mom?.}" },
         { n: "Solar heard it. She was close enough. She'd leaned in the way you lean in without deciding to." },
-        { n: "Nobody spoke. But the line was open, and it was full. A tap running, a long way off, into a steel sink. A radio, low, a man reading something, in English, in the voice of morning radio anywhere. The clatter of a spoon put down on a counter. A chair scraping on a tiled floor. Somebody in a kitchen in the morning, doing three other things, the way somebody always is." },
+        { n: "Nobody spoke. But the line was open, and it was full. A tap running, a long way off, into a steel sink. A radio, low, a man reading something, in English, in the voice of morning radio anywhere. The clatter of a spoon put down on a counter. A chair scraping on a tiled floor. Somebody in a kitchen in the morning, doing three other things, the way somebody always is.", sfx: 'drip' },
         { n: "Two seconds. Exactly two. And then the line went dead, and the screen went dark, and the clock in its corner said *12:01* again, and nothing in the list had changed at all." },
-        { s: 'hyein', f: 'surprised', t: "...That's our kitchen." },
+        { s: 'hyein', f: 'surprised', t: "...{~That's our kitchen.~}" },
         { s: 'hyein', f: 'sad', t: "That's our kitchen, Sol. That's our tap. It does that, it knocks when you turn it off, Dad's been going to fix it for six years. That's the radio. That's her spoon. I'd know that spoon." },
         { n: "She was smiling. That was the worst part. She was smiling with her whole face, wet, shaking, holding the dead phone against her chest in both hands as if she'd just been handed a baby, and Solar stood next to her with the atrium going on below them, the grandmothers, the feet in the fountain, and felt the cold come up through the soles of her shoes from somewhere very far down." },
         { flag: 'eqx-hyein-picked-up' },
@@ -617,8 +617,8 @@
           { n: "And then she looked at Solar. Not at the phone. At Solar. One look, fast, the way you look at somebody across a room for an answer." },
           { n: "Solar didn't give her one. She'd said on the stairs that it was Hyein's, and it was. She stood at the rail and kept her hands where they were and let Hyein see her face, which was frightened, and wasn't going to say anything, and was going to be right there either way." },
           { n: "Hyein looked back at the phone. It rang. The marimba, bright and stupid. She looked at the word on the screen for a long time, for five rings, six, with her thumb over it." },
-          { s: 'hyein', f: 'serious', t: "...No. Not like this." },
-          { n: "She turned it face down on the rail. Under her palm. It went on ringing into the metal, muffled, a buzzing like something trapped under a cup, and she held it down." },
+          { s: 'hyein', f: 'serious', t: "...No. {!Not like this.!}" },
+          { n: "She turned it face down on the rail. Under her palm. It went on ringing into the metal, muffled, a buzzing like something trapped under a cup, and she held it down.", sfx: 'beep' },
           { s: 'hyein', f: 'serious', t: "If she wants me, she can call when it's not a trick. When it's not twelve-oh-one and a stopped clock and a fountain. She can call like a person. She can leave a voicemail and be annoyed in it." },
           { n: "It stopped. She didn't lift her hand for a long time after." },
           { flag: 'eqx-hyein-let-ring' },
@@ -626,7 +626,7 @@
           { s: 'solar', f: 'sad', t: "That was you." }
         ] }
       ] },
-      { n: "Below them, the grandmother who'd looked up had gone back to her fanning. Nobody else had noticed anything. The little boy in the bucket hat had caught his coin. He held it up, dripping, to show somebody, and nobody was looking, and he held it up anyway." },
+      { n: "Below them, the grandmother who'd looked up had gone back to her fanning. Nobody else had noticed anything. The little boy in the bucket hat had caught his coin. He held it up, dripping, to show somebody, and nobody was looking, and he held it up anyway.", sfx: 'coins' },
 
       { place: 'Iwatodai Dorm · Solar’s Room', time: 'Night', bg: 'iwatodaidorm-hallway', music: 'night', soft: true },
       { n: "Hyein knocked on her door at eleven. Not a knock. A scratch, the way Koromaru asked to be let in, and then her voice through the wood, small for Hyein, which meant almost normal for anyone else.", sfx: 'knock' },
@@ -659,7 +659,7 @@
       { ifFlag: 'eqx-bday-gift-sisters', then: [ // Nov 28 2026 (sweep 2): remembered
         { n: "The yellow sundress had been out of Solar's wardrobe every warm weekend since June, and Hyein checked it each time like a doctor, the hem first, then the buttons. She'd asked that morning at breakfast, very casually, whether the buttons were holding, which was how Hyein asked whether you were all right." }
       ] },
-      { s: 'hyein', f: 'happy', t: "*SOL.* Come in! Round the side! I'm allowed! I'm *allowed*, they *let* me!" },
+      { s: 'hyein', f: 'happy', t: "{^*SOL.*^} Come in! Round the side! I'm allowed! I'm *allowed*, they *let* me!" },
       { n: "The shop's manager, a thin woman in a black smock, had given her the window for the month after Hyein had come in every day for three weeks and stood in front of it saying things about the obi in two languages until the woman had said, in English, very tiredly, *you do it, then*. Hyein had taken it as a contract. She'd been in the window since ten." }, // Dec 13 2026 (Kat's answers) (rank 6 can play into October or later)
       { ifEvent: 'eqx-equinox', then: [
         { n: "That was the story she told, anyway. She told it fast and loud and twice. Solar let her. Since the bridge the whole household had gone loud or gone quiet, there was no middle; Junpei had gone quiet, Mitsuru had gone quiet, Hyein had gone into a shop window and wouldn't come out." },
@@ -676,7 +676,7 @@
         ] },
         { t: "Who's behind the door?", notes: 3, then: [
           { s: 'hyein', f: 'neutral', t: "Nobody. It's plywood. There's the wall behind it." },
-          { s: 'hyein', f: 'serious', t: "...That's the point. She doesn't know that. She's about to knock, and nobody's there, and she's going to stand there with her hand up forever. I'm going to light it so her face is hopeful." }
+          { s: 'hyein', f: 'serious', t: "...That's the point. She doesn't know that. She's about to knock, and {.nobody's there.}, and she's going to stand there with her hand up forever. I'm going to light it so her face is hopeful." }
         ] },
         { t: "It's beautiful. It's horrible. It's both.", notes: 2, then: [
           { s: 'hyein', f: 'happy', t: "Thank you. That's the review I wanted. Can I put that on a card in the corner? *It's both. — a critic.*" }
@@ -685,7 +685,7 @@
       { n: "She'd made the coat. Of course she had. It had one thing wrong in it, on purpose: the last button on the left cuff was sewn on with red thread instead of oatmeal, a small bright stitch like a cut. You'd only see it if you were the girl wearing it." },
       { ifEvent: 'eqx-equinox', then: [
         { n: "Solar looked at the coat for a long time. It was cream, nearly; it was nearly the color of a cardigan she'd last seen on a picnic blanket on the night of the moon, on a woman who'd said *stay, stay, after all this*, and laughed, and nodded at something Mrs. Oka bent down to say." },
-        { n: "Hyein saw her looking. She put the staple gun down." },
+        { n: "Hyein saw her looking. She put the staple gun down.", sfx: 'set-down' },
         { s: 'hyein', f: 'sad', t: "...I didn't mean it to be. I didn't. I bought the wool in August. I'd already cut it. I'm so sorry. Do you want me to take it off her? I'll take it off her right now." },
         { choose: [
           { t: "Leave it on her.", notes: 3, then: [
@@ -703,7 +703,7 @@
       { ifEvent: 'eqx-equinox', then: [
         { s: 'hyein', f: 'serious', t: "I've been thinking about the bridge. About how it did it. You heard what they were each asked. Everybody heard." },
         { s: 'hyein', f: 'sad', t: "*Hold my hand across.* *Carry this for me.* *Wait for me.* Tiny things. Tiny, nice things. The smallest things you can ask a person. And every one of them just. Did it. Because why wouldn't you? Who says no to *wait for me*?" },
-        { s: 'hyein', f: 'serious', t: "That's how it does it, Sol. It doesn't break down doors. It asks you something tiny in a voice you'd do anything for. And you do it. And you're gone, and your shoes are in a row." },
+        { s: 'hyein', f: 'serious', t: "That's how it does it, Sol. It doesn't break down doors. It asks you something tiny {_in a voice you'd do anything for_}. And you do it. And you're gone, and your shoes are in a row." },
         { s: 'hyein', f: 'sad', t: "And it already asked me. In April. Through the door. In her voice. And I turned the latch a quarter. For nothing. For *a voice*." }
       ], else: [
         { s: 'hyein', f: 'serious', t: "Mrs. Oka asked me something last week. At the gate. When I walked the girls back." },
@@ -717,7 +717,7 @@
       { s: 'hyein', f: 'neutral', t: "Every time she calls, every single time, she asks when I'm coming home. That's it. That's the whole call. *How are you, are you eating, when are you coming home.* Thanksgiving, Christmas, spring break, a random weekend in October. *When are you coming home, Hyein-ah.*" },
       { s: 'hyein', f: 'sad', t: "And I never know what to say. I left first. Out of everybody in my family, I went the furthest, and I went the fastest, and I never once said why, because I don't know why. I just wanted to be somewhere where I was the one who got to decide." },
       { s: 'hyein', f: 'sad', t: "So I let it go to voicemail. And she leaves *call me back, why do you never pick up*, and I listen to it fifty times, and I love her so much, and I don't call. Because if I call she'll ask. And one day I'm going to say *now*. I'm going to say *I'm coming home now, Mom.* Just to make her happy. Just because she asked." },
-      { s: 'hyein', f: 'serious', t: "That's what it knows, Sol. That thing at the door. That's the end of the voicemail. That's the soft part I could never catch. It's her asking. And I'm the door girl. I can't stand a knock with nobody going." },
+      { s: 'hyein', f: 'serious', t: "That's what it knows, Sol. That thing at the door. {!That's the end of the voicemail.!} That's the soft part I could never catch. It's her asking. And I'm the door girl. I can't stand a knock with nobody going." },
       // CG: eqx-door-girl — two girls sitting on the stone edge of a mall fountain in amber evening light, one tall girl turning an old phone over and over in her lap, behind them through the glass a lit shop window with a mannequin in a cream coat about to knock on a white door.
       { cg: null },
       { ifChoice: { 'asks.hyein': 'yes' }, then: [
@@ -746,7 +746,7 @@
           { n: "She did. With the tailor's chalk from her pocket, on the inside of her wrist, in small white letters, *NOT TO THAT*, and looked at it for a while, and pulled her sleeve down over it." }
         ] },
         { t: "(Put your arm round her. Don't say anything.)", notes: 3, then: [
-          { n: "She put her arm round her on the edge of the fountain, and Hyein leaned into it, all the long length of her folding down until her head was on Solar's shoulder, and the phone went still in her lap, and they sat like that until the clock on its chains said half past and the man from the crêpe stand pulled his shutter down with a long metal rattle, and neither of them said anything at all, which for Hyein was a kind of shouting." }
+          { n: "She put her arm round her on the edge of the fountain, and Hyein leaned into it, all the long length of her folding down until her head was on Solar's shoulder, and the phone went still in her lap, and they sat like that until the clock on its chains said half past and the man from the crêpe stand pulled his shutter down with a long metal rattle, and neither of them said anything at all, which for Hyein was a kind of shouting.", sfx: 'rattle' }
         ] }
       ] },
       { ifFlag: 'dead.shinjiro', then: [
@@ -757,16 +757,16 @@
       { n: "That night Hyein did the latch. Twice. Then she stood with her forehead nearly on the door, the way she always did, listening; and then, for the first time Solar had ever seen, she turned round and put her back against it instead. Flat. Like a girl holding a door shut in a film.", sfx: 'latch' },
       { ifFlag: 'dead.aigis', then: [ // Dec 13 2026 (Kat's answers) (rank 6 can play after Aigis is gone)
         { n: "Nobody came out of the kitchen to do the third check. Hyein turned and did it herself, a third time, slowly, and then put her back to the door again, flat, and stayed there, with a white ribbon round her own wrist now, beside the chalk." },
-        { s: 'hyein', f: 'neutral', t: "...New procedure. It's called *not tonight*." }
+        { s: 'hyein', f: 'neutral', t: "...New procedure. It's called {!*not tonight*!}." }
       ], else: [
         { n: "Aigis came out of the kitchen and did the third check, and looked at Hyein leaning there, and at the white ribbon in her own hair in the hall mirror, and stood beside her at the door, shoulder to shoulder, and leaned on it too." },
         { s: 'aigis', f: 'neutral', t: "Is this a new procedure?" },
-        { s: 'hyein', f: 'neutral', t: "Yeah. It's called *not tonight*." },
+        { s: 'hyein', f: 'neutral', t: "Yeah. It's called {!*not tonight*!}." },
         { s: 'aigis', f: 'happy', t: "I would like to be on it." }
       ] },
       { dark: true },
       { music: 'mystery' },
-      { n: "At twelve the red came, and the hum, and at twelve-oh-one Solar's phone buzzed on the stairs where she'd been sitting watching them. Chenle, from the command room." },
+      { n: "At twelve the red came, and the hum, and at twelve-oh-one Solar's phone buzzed on the stairs where she'd been sitting watching them. Chenle, from the command room.", sfx: 'beep' },
       { phone: [
         { from: 'chenle', t: "hey. third hill. theres a corridor off the lockers we never saw before" },
         { from: 'chenle', t: "its flooded. like an inch. still water. black" },
@@ -809,7 +809,7 @@
           { s: 'hyein', f: 'flustered', t: "I've got *six* pins in my mouth. I'm a professional. Don't make me laugh, I'll swallow one and Hanni will have to do the thing." }
         ] },
         { t: "(Go round the side. Get in the window with her.)", notes: 3, then: [
-          { n: "She went round the side and in through the little door at the back of the display, and knelt on the white floor beside Hyein among the shrine leaves, and Hyein spat the pins into her palm and grinned, and they sat there in the window together like two more mannequins, and a little boy outside stopped and stared at them with his mouth open until his father pulled him on." }
+          { n: "She went round the side and in through the little door at the back of the display, and knelt on the white floor beside Hyein among the shrine leaves, and Hyein spat the pins into her palm and grinned, and they sat there in the window together like two more mannequins, and a little boy outside stopped and stared at them with his mouth open until his father pulled him on.", sfx: 'door-open' }
         ] }
       ] },
       { n: "She'd made herself a coat. That was the other thing. It was over the back of the shop's stool, waiting, and she showed it to Solar the way she showed everything she made, holding it up by the shoulders and turning it slowly, back and front, as if it were a person she was introducing." },
@@ -828,7 +828,7 @@
         { s: 'hyein', f: 'sad', t: "So I've done everything else. I can't do the back. It's the part that's hers." },
         { n: "The coat was across her knees, the red silk pinned in everywhere but one place: a square at the back, between the shoulder blades, where the wool showed through bare. She didn't put a pin in it. She wouldn't let anybody." }
       ], else: [
-        { n: "Aigis came in at ten past. From the kitchen, with a cup of tea she'd made for Hyein without being asked, which she set down on the far side of the machine where it couldn't be knocked, exactly, as if she'd measured. Then she didn't leave. She stood beside the couch with her hands folded in front of her and the white ribbon in her hair and watched Hyein's hands." },
+        { n: "Aigis came in at ten past. From the kitchen, with a cup of tea she'd made for Hyein without being asked, which she set down on the far side of the machine where it couldn't be knocked, exactly, as if she'd measured. Then she didn't leave. She stood beside the couch with her hands folded in front of her and the white ribbon in her hair and watched Hyein's hands.", sfx: 'clink' },
         { s: 'aigis', f: 'neutral', t: "Hyein. May I ask you something?" },
         { s: 'hyein', f: 'neutral', t: "You're going to anyway. You've got the asking face. You've had it on since the kitchen." },
         { s: 'aigis', f: 'neutral', t: "May I help? With the inside. I have watched you make eleven things since April. I have never made anything. I would like to make one thing that goes on the inside of something else. Where it's warm." },
@@ -852,18 +852,18 @@
         { n: "At the end Aigis turned the needle round and did something Solar didn't see. One stitch, small, in the silk, between where the shoulder blades would be, and tied it off, and bit the thread, which made Hyein make the kettle noise." },
         { s: 'hyein', f: 'serious', t: "What was that. What did you do. Show me." },
         { s: 'aigis', f: 'neutral', t: "Your one wrong thing. You said everything you make has one. This is mine. It is on the inside. You will not see it unless you look." },
-        { s: 'aigis', f: 'neutral', t: "...It is an A. Very small. So that if I am ever looking for you in a crowd, I will know which one is you. You are the one with my letter. That is how this works." },
+        { s: 'aigis', f: 'neutral', t: "...{.It is an A..} Very small. So that if I am ever looking for you in a crowd, I will know which one is you. You are the one with my letter. That is how this works." },
         { n: "Hyein didn't say anything. She sat with the coat across her knees and looked at Aigis, at the ribbon she'd tied in her hair in the front hall, at her own words handed back to her in Aigis's level voice; and Solar watched her eyes go bright and her mouth go flat to stop them, which didn't work." }, // Dec 13 2026 (review) (rank 3 can play in July)
         { s: 'hyein', f: 'flustered', t: "...I'm not looking at it. I'm never looking at it. That's how you know it's there." },
         { flag: 'eqx-hyein-aigis-stitch' }
       ] },
-      { n: "She ran the machine down the long side seams after that, loud, the needle chattering, the lamp shaking a little on the table, and turned the coat right side out, and stood up and put it on." },
+      { n: "She ran the machine down the long side seams after that, loud, the needle chattering, the lamp shaking a little on the table, and turned the coat right side out, and stood up and put it on.", sfx: 'rattle' },
       { n: "It fit. Of course it fit. It came down to below her knees and the collar came up round her jaw and she turned it up and put her hands in the pockets and stood in the middle of the lounge in it, tall, dark, with the red just showing at the open front when she moved, like the lit inside of a house glimpsed through a door." },
       { s: 'hyein', f: 'neutral', t: "...Okay. That's mine. That's the first thing I've had since New Year's that I didn't borrow." },
       { choose: [
         { t: "You look like somebody walking home.", notes: 3, flag: 'eqx-hyein-coat-home', then: [
           { s: 'hyein', f: 'neutral', t: "...Yeah. I do, don't I. That's what I was going for. I didn't know that's what I was going for till you said it." },
-          { s: 'hyein', f: 'sad', t: "Which home, though. That's the thing with a coat. It doesn't tell you." }
+          { s: 'hyein', f: 'sad', t: "{_Which home, though._} That's the thing with a coat. It doesn't tell you." }
         ] },
         { t: "You look like the girl in your window. The one at the door.", notes: 2, then: [
           { s: 'hyein', f: 'serious', t: "Don't. Don't, Sol." },
@@ -880,9 +880,9 @@
       { choose: [
         { t: "Hyein. There's a door. In the Well. Lying in water. A white one, latch up. Fuuka thinks it's yours.", notes: 3, flag: 'eqx-hyein-door-told', then: [
           { n: "Hyein didn't move. Inside the coat Solar heard her stop breathing, and start again, slower, on purpose, the way you breathe through something at the dentist." },
-          { s: 'hyein', f: 'neutral', t: "...Latch up. Of course it's latch up. It's always latch up. That's how it gets you. It makes it so easy to reach." },
+          { s: 'hyein', f: 'neutral', t: "...{!Latch up.!} Of course it's latch up. It's always latch up. That's how it gets you. It makes it so easy to reach." },
           { s: 'hyein', f: 'serious', t: "Thank you for telling me. I mean that. I'd rather know there's a door than walk into a room with one in it." },
-          { s: 'hyein', f: 'sad', t: "I'm never going near it. Never. You hear me? If I'm ever standing over it, if I'm ever kneeling down, you get me off it. You don't ask. You take me to the floor like Hanni did." }
+          { s: 'hyein', f: 'sad', t: "{~I'm never going near it.~} Never. You hear me? If I'm ever standing over it, if I'm ever kneeling down, you get me off it. You don't ask. You take me to the floor like Hanni did." }
         ] },
         { t: "(Don't tell her. Not tonight. Sit closer.)", notes: 2, flag: 'eqx-hyein-door-kept', then: [
           { n: "She didn't tell her. She moved up a step and sat beside her instead, close, the new coat rough against her arm, and Hyein put her head down on her shoulder through the collar and said *what*, and Solar said *nothing*, and Hyein said *liar*, very fondly, and didn't push." }
@@ -912,8 +912,8 @@
       ] },
       { dark: true },
       { music: 'mystery' },
-      { n: "At twelve the red came up the stairwell from the hall, and the hum. Hyein didn't move. She sat in her coat on the fourth step with her knees up and her hands in the pockets and watched the front door, and it was only after a while, after the hum had settled into the boards, that Solar heard it." },
-      { n: "Not from the door. From Hyein. Inside the collar, very low, through her nose, the way people hum when their hands are busy, except her hands weren't doing anything at all. Three notes up. Two down. And the long one. Held past where breath should have run out." },
+      { n: "At twelve the red came up the stairwell from the hall, and the hum. Hyein didn't move. She sat in her coat on the fourth step with her knees up and her hands in the pockets and watched the front door, and it was only after a while, after the hum had settled into the boards, that Solar heard it.", sfx: 'glitch' },
+      { n: "Not from the door. {!From Hyein.!} Inside the collar, very low, through her nose, the way people hum when their hands are busy, except her hands weren't doing anything at all. Three notes up. Two down. And the long one. Held past where breath should have run out." },
       { choose: [
         { t: "(Say her name. Stop it.)", notes: 3, then: [
           { n: "*Hyein.* She stopped. All at once, the way the sewing machine stopped when you took your foot off it. She looked at Solar inside the collar with her eyes very wide." },
@@ -925,7 +925,7 @@
           { n: "Hyein stopped. Listened. And then, after a second, under her breath, she picked up Solar's song instead, the second line of it, wrong, and they sat on the stairs in the red humming a song from a frat-house kitchen at each other, out of tune, until the other one was gone." }
         ] }
       ] },
-      { n: "Nothing knocked. At forty past, somewhere very far off down the river, two small polite knocks, the way you'd knock on a neighbor's door, and then nothing. Hyein heard them. She took her hands out of her pockets and put them flat on the stair on either side of her, as if the stair might move." },
+      { n: "Nothing knocked. At forty past, somewhere very far off down the river, {%two small polite knocks%}, the way you'd knock on a neighbor's door, and then nothing. Hyein heard them. She took her hands out of her pockets and put them flat on the stair on either side of her, as if the stair might move." },
       { n: "When the lights came back she stood up in the new coat and went down to the front door and did the latch, twice, in the ordinary light, and stood with her back against the door, and waited, and Solar waited with her on the stairs, and nobody came to do a third, and Hyein did it herself, a third time, and looked at her own hand.", sfx: 'latch' },
       { ifFlag: 'dead.aigis', then: [], else: [
         { n: "Then Aigis came out of the kitchen, though it was past one and she had no reason to be in the kitchen, and did a fourth, and Hyein laughed out loud in the hall, once, and put her face in her new collar." }
@@ -945,7 +945,7 @@
       ], else: [
         { n: "The coat was buttoned to the throat. Under the collar, at the back, between the shoulder blades, Solar knew, there was a red silk lining and somewhere in the red a letter you couldn't see unless you looked, and Hyein had never once looked, and she wore the coat every day now, everywhere, even indoors." },
         { s: 'hyein', f: 'neutral', t: "Aigis asked to be asked. At the tree. Did you hear her? *May I be asked now.* With her hand on my shoulder. And I said stay right there." },
-        { s: 'hyein', f: 'sad', t: "...I said stay. Sol. I said *stay right there*. Out loud. Down there. I've been thinking about it every night. Was that a— is that one of the things? Is that how it gets in?" },
+        { s: 'hyein', f: 'sad', t: "...I said stay. Sol. I said {%*stay right there*%}. Out loud. Down there. I've been thinking about it every night. Was that a— is that one of the things? Is that how it gets in?" },
         { choose: [
           { t: "You didn't ask her to stay. You asked her to be next to you. That's different.", notes: 3, then: [
             { s: 'hyein', f: 'neutral', t: "...Is it?" },
@@ -958,7 +958,7 @@
           ] }
         ] }
       ] },
-      { n: "She turned the sketchbook round. Pages of it, all the same shape, drawn over and over: a blouse. Soft, loose, long sleeves, a wide neck that closed at the front with a row of tiny buttons from collar to hem. And the back of it, drawn alone on its own page, from behind, with notes in her small sloping hand." },
+      { n: "She turned the sketchbook round. Pages of it, all the same shape, drawn over and over: a blouse. Soft, loose, long sleeves, a wide neck that closed at the front with a row of tiny buttons from collar to hem. And the back of it, drawn alone on its own page, from behind, with notes in her small sloping hand.", sfx: 'page' },
       { n: "One piece. The whole back of it, from the collar to the hem, cut in one piece of cloth, with nothing down the middle. No seam. Nothing to sit on the spine. Lined in silk, the note said. *Silk against skin. Nothing that rubs. Nothing that pulls when she lifts her arm. Buttons at the FRONT. She never has to reach behind.*" },
       { s: 'hyein', f: 'neutral', t: "It's for your mom. Mrs. Lee. Solji. She can't wear anything with a seam at the back. Did you know? Every top she owns has one. Every top anybody owns has one. That's how you make the back of a thing, you join two halves in the middle." },
       { s: 'hyein', f: 'serious', t: "So I'm making the back of a thing with no middle. It's harder. You have to cut it on the bias and it wants to twist. It took me nine tries on paper. But I've got it. I've got it, Sol." },
@@ -984,9 +984,9 @@
       { s: 'hyein', f: 'neutral', t: "Mrs. Lee. Can I measure you? For something. I won't go behind you. I'll do it all from here. You can watch my hands the whole time. If you want me to stop I'll stop." },
       { n: "Solji looked at her. At the tape, and at her hands, the long steady fingers with a gold hair coming off the end of one and drifting. Something moved in her face. Then she held her arms out a little from her sides, the way you'd hold them out for a child to put a coat on you, and nodded." },
       { s: 'solji-runners', f: 'neutral', t: "...From the front. Okay. Yes. From the front, sweetheart." },
-      { n: "Hyein measured her. From the front. Shoulder point to shoulder point with the tape laid along the top of her collarbones, gently, the way you'd lay a ribbon on a cake. Across the bust. The waist. The arm from the shoulder to the wrist, turning Solji's hand over palm up to read the number, and holding the hand a moment longer than she needed to. She said the numbers out loud. Solar wrote them down in the sketchbook, kneeling beside her." },
+      { n: "Hyein measured her. From the front. Shoulder point to shoulder point with the tape laid along the top of her collarbones, gently, the way you'd lay a ribbon on a cake. Across the bust. The waist. The arm from the shoulder to the wrist, turning Solji's hand over palm up to read the number, and holding the hand a moment longer than she needed to. She said the numbers out loud. Solar wrote them down in the sketchbook, kneeling beside her.", sfx: 'scratch' },
       { n: "For the back, the width across the shoulder blades, she didn't reach round. She held one end of the tape out to Solar and said *other side*, and Solar took it and walked it round behind the couch, behind her mother, and held it out level in the air a hand's width from Solji's back, not touching, and Hyein read the number off the gap. Off the air. Off the shape of something she couldn't touch." },
-      { n: "And then she started humming." },
+      { n: "And then {.she started humming..}" },
       { n: "Low. Through her nose. Her hands busy with the tape. Three notes up, two down, and the long one, held, round and round like a shuttle, the way she had at the yukata fitting with pins in her mouth and not known." }, // Dec 13 2026 (review) (rank 4 can play in August)
       { n: "Solar, behind the couch, with the end of the tape in her hand, went cold to the scalp." },
       { n: "Her mother turned her head. Not away. Toward it. Toward Hyein, kneeling in front of her, humming; and her face was soft and interested and puzzled, the way it was when a song came on in a shop that she half knew." },
@@ -1004,7 +1004,7 @@
           { n: "Her mother turned round on the couch. Carefully, all of her at once, keeping her back away from the cushion. She looked at Solar for a long time with her soft puzzled face." },
           { s: 'solji-runners', f: 'sad', t: "...Did I? Oh, honey. Did I really?" },
           { s: 'solji-runners', f: 'sad', t: "I always meant to. I always meant to have a song. I'm so glad I did. I'm so glad one of us remembers it." },
-          { n: "She smiled. She meant it. She put her hand out over the back of the couch and took Solar's hand, the one holding the end of the tape, and held it, and the tape fell to the floor between them, and Hyein picked it up and wound it, very slowly, round her fingers, with gold coming off them, and didn't look up." }
+          { n: "She smiled. She meant it. She put her hand out over the back of the couch and took Solar's hand, the one holding the end of the tape, and held it, and the tape fell to the floor between them, and Hyein picked it up and wound it, very slowly, round her fingers, with gold coming off them, and didn't look up.", sfx: 'soft' }
         ] },
         { t: "(Hum the next line. Then stop it there. Don't finish it.)", notes: 2, then: [
           { n: "She hummed the next line. Two notes. And stopped, before the long one, before it could go round again; and her mother waited for the rest, with her head tilted, the way you wait at the end of a lullaby for the last line, and it didn't come, and after a while she laughed, a little, uncertain." },
@@ -1029,14 +1029,14 @@
           { s: 'hyein', f: 'neutral', t: "...But okay. The right one. I'll check it in the morning. Like a hem." }
         ] },
         { t: "When you go home, you can call her yourself. With your own voice. And say whatever you want.", notes: 3, flag: 'eqx-hyein-own-voice', then: [
-          { s: 'hyein', f: 'neutral', t: "*When.* You said when." },
+          { s: 'hyein', f: 'neutral', t: "{!*When.*!} You said when." },
           { n: "She heard it. She held it, the word, the way she'd held the dress in the spring, out in front of her in both hands, and didn't decide anything about it." }, // Dec 13 2026 (review) (rank 1 can play in May)
           { s: 'hyein', f: 'neutral', t: "...She'd ask. When I'm coming home. She'll always ask." },
           { s: 'hyein', f: 'serious', t: "And maybe I'll answer. In my own voice. Maybe that's allowed. Saying it because it's true, not because she asked." }
         ] },
         { t: "(Take the phone. Put it in your own pocket for tonight.)", notes: 2, flag: 'eqx-hyein-phone-solar', then: [
           { n: "She held out her hand. Hyein looked at it, and at the phone, and for a long time Solar thought she'd say no." }, // Dec 13 2026 (review) (the no at the rail was one rank-3 choice)
-          { n: "Then she put it in Solar's palm. Glass. Cold. Nothing." },
+          { n: "Then she put it in Solar's palm. Glass. Cold. {_Nothing._}" },
           { s: 'hyein', f: 'neutral', t: "...One night. You hold her. I'm going to try sleeping without a phone on my chest. Like a person. Give her back at breakfast." }
         ] }
       ] },
@@ -1048,7 +1048,7 @@
         { s: 'hyein', f: 'neutral', t: "...Yeah. I'd like that. Thanks for asking." },
         { n: "Aigis did a fourth. Hyein watched her do it with her hands in the pockets of her coat, and went up the stairs past Solar, and touched the top of Solar's head once in passing, lightly, the way you'd touch a newel post for luck." }
       ] },
-      { n: "Solar sat on the fourth step from the top after they'd gone. Through the floor she could hear the sewing machine start, on the second floor, the needle chattering; Hyein at the low table in her room at midnight, cutting the back of something with no middle, on the bias, where it wanted to twist." },
+      { n: "Solar sat on the fourth step from the top after they'd gone. Through the floor she could hear the sewing machine start, on the second floor, the needle chattering; Hyein at the low table in her room at midnight, cutting the back of something with no middle, on the bias, where it wanted to twist.", sfx: 'rattle' },
       { n: "She'd make three. She'd leave them folded on three beds. She'd go out for the whole day and come back when it was over. And none of the women who wore them would know the song she'd hummed while she measured them, and all three of them would ask her, one day, what it was." }
     ] },
     { after: '12/26', title: '9: three beds', place: 'Iwatodai Dorm · 2F Hallway', time: 'Early Morning', music: 'tender', scene: [
@@ -1066,7 +1066,7 @@
           { n: "She'd already fixed the cuff. Solar could tell. She'd fixed every cuff on all three of them about nine times." }
         ] }
       ] },
-      { n: "They went up to the third floor in their socks, carrying their shoes. The dorm was asleep. The radiators ticked. At the top of the stairs Koromaru lifted his head off his paws on the landing, looked at the parcels, decided they were all right, and put it down again." },
+      { n: "They went up to the third floor in their socks, carrying their shoes. The dorm was asleep. The radiators ticked. At the top of the stairs Koromaru lifted his head off his paws on the landing, looked at the parcels, decided they were all right, and put it down again.", sfx: 'tick' },
       { n: "The mothers' rooms. Three doors. Fuuka had put the census numbers on a strip of tape beside each frame, in pencil, for the night shift, so whoever was up would know: the numbers were low and even, all three. Asleep. Properly asleep. For once." }, // Dec 13 2026 (review) (Aigis can be gone before the mothers come home)
       { ifFlag: 'dead.aigis', then: [
         { n: "There were no numbers. There hadn't been since November. Somebody had peeled the tape off and left the pale strips where it had been, and Hyein looked at the three bare strips beside the three doors and stood a moment longer than she needed to before she touched the first handle." }
@@ -1115,15 +1115,15 @@
         ] },
         { t: "Then they're gray things on chairs. And you made them anyway.", notes: 2, then: [
           { s: 'hyein', f: 'neutral', t: "...Yeah. Yeah. I made them anyway." },
-          { n: "She pushed the door herself." }
+          { n: "She pushed the door herself.", sfx: 'door-open' }
         ] }
       ] },
-      { n: "They were wearing them." },
+      { n: "{_They were wearing them._}" },
       { n: "All three. At the long table, in a row, the way the mothers sat everywhere now, shoulder to shoulder. Solji in the pale gray with the wide neck, sitting back. Sitting *back*. In the chair. Her back against the slats, all the way, for the first time since November; with her eyes closed and a cup of tea in both hands and an expression on her face like someone in the first warm bath after a very long walk. Mrs. Kim in the rust, with the little collar turned up, upright, pink in the face, talking. Miseon in the charcoal, saying nothing, with her hand flat on the table by her cup, and on her other hand the ring, turned so the stone was on the inside, against her palm." },
       // CG: eqx-three-blouses — three middle-aged women sitting close in a row at a long dorm dining table on a winter evening, wearing three new soft hand-made blouses, pale gray, charcoal, and rust with a little stand-up collar; the one in gray leaning back in her chair with her eyes closed and a teacup in both hands; Solar and Hyein in their coats in the doorway.
       { cg: 'eqx-three-blouses' },
       { n: "Nobody said anything about it. That was the thing Hyein would talk about afterwards, for weeks, lying awake. Nobody made a fuss. Nobody stood up. Solji opened her eyes and saw them in the doorway and smiled, and said *there you are, girls, sit, sit, it's getting cold*, and moved her chair to make room, and leaned back in it again." },
-      { n: "Only when Hyein was sitting down, with a bowl in front of her that somebody had saved, Mrs. Kim leaned across the table and took her wrist, not her hand, her wrist, and turned it over, and looked at the gold drifting off her fingertips, and held it." },
+      { n: "Only when Hyein was sitting down, with a bowl in front of her that somebody had saved, Mrs. Kim leaned across the table and took her wrist, not her hand, her wrist, and turned it over, and looked at the gold drifting off her fingertips, and held it.", sfx: 'plate' },
       { s: 'kim-mom', f: 'neutral', t: "It's warm at the back. Without touching. You wrote that. How did you know that's what I wanted? I didn't know that's what I wanted." },
       { s: 'hyein', f: 'flustered', t: "...I just— I measured. I watched how you sat. That's all. It's just measuring." },
       { s: 'kim-mom', f: 'happy', t: "Nobody's watched how I sit since I was a girl. Eat. You're thin. You're all thin. Eat." },
@@ -1137,7 +1137,7 @@
       { choose: [
         { t: "Make it anyway. Let her ask.", notes: 3, flag: 'eqx-hyein-mom-blouse', then: [
           { s: 'hyein', f: 'neutral', t: "...Let her ask. Yeah. She's allowed to ask. I'm allowed to answer whatever I want." },
-          { n: "She put the phone away. She did the latch a third time, quickly, almost carelessly, the way you'd touch a door for luck, and went up." }
+          { n: "She put the phone away. She did the latch a third time, quickly, almost carelessly, the way you'd touch a door for luck, and went up.", sfx: 'latch' }
         ] },
         { t: "What would you make her?", notes: 2, flag: 'eqx-hyein-mom-blouse', then: [
           { s: 'hyein', f: 'neutral', t: "Blue. She never wears blue, she says it makes her look sad. It doesn't. It makes her look like her. Long sleeves. Pockets, she always wants pockets, she puts her hands in her pockets when she's annoyed and she's always annoyed." },
@@ -1175,11 +1175,11 @@
         ] },
         { t: "Do you want to hear it first? Just once. So you know.", notes: 1, then: [
           { s: 'hyein', f: 'serious', t: "No. I know what it says. It says my name in her voice. That's all it ever was. My name in a voice that isn't hers." },
-          { s: 'hyein', f: 'neutral', t: "I don't need to hear my name. I know my name." },
-          { n: "She pressed *delete*." }
+          { s: 'hyein', f: 'neutral', t: "I don't need to hear my name. {!I know my name.!}" },
+          { n: "She pressed *delete*.", sfx: 'beep' }
         ] },
         { t: "(Say nothing. It's hers to do.)", notes: 2, then: [
-          { n: "She said nothing. Hyein looked at her not saying it, and nodded once, and pressed *delete*." }
+          { n: "She said nothing. Hyein looked at her not saying it, and nodded once, and pressed *delete*.", sfx: 'beep' }
         ] }
       ] },
       { n: "The phone asked her if she was sure. She was sure. The line went. Just one entry in the list now. *Mom. 12/29. 0:11.* Plain type. Old. The way it had been when they came." },
@@ -1189,11 +1189,11 @@
       { s: 'hyein', f: 'sad', t: "...I can't call her. Nothing calls from here. But I can record it. And when I get home, before I do anything, before I take my coat off, I'm going to call her, and if I get her voicemail, which I will, because she never picks up, I'm going to play her this. So she has one. From me. In my voice. Not asking." },
       { choose: [
         { t: "(Hold the phone up. Steady. By her mouth.)", notes: 3, then: [
-          { n: "She held it up. Steady. The wind went across the roof and she turned her body into it so it wouldn't get in the microphone. Hyein looked at the phone, and then past it, at the town, at the bay going silver, and pressed the button." }
+          { n: "She held it up. Steady. The wind went across the roof and she turned her body into it so it wouldn't get in the microphone. Hyein looked at the phone, and then past it, at the town, at the bay going silver, and pressed the button.", sfx: 'click' }
         ] },
         { t: "Want me to go round the corner? So it's just yours?", notes: 2, then: [
           { s: 'hyein', f: 'neutral', t: "No. Stay. I want somebody to hear me say it. Once. Somebody who isn't a phone." },
-          { n: "So Solar held it up, and stayed, and Hyein pressed the button." }
+          { n: "So Solar held it up, and stayed, and Hyein pressed the button.", sfx: 'click' }
         ] }
       ] },
       { ifFlag: 'eqx-kept-hyein', then: [
@@ -1203,11 +1203,11 @@
       ] },
       { s: 'hyein', f: 'sad', t: "Mom. It's me. It's Hyein." },
       { s: 'hyein', f: 'neutral', t: "I'm sorry I didn't pick up. I was in the shower. For a really long time. I'll tell you about it. You won't believe me. That's okay." },
-      { s: 'hyein', f: 'neutral', t: "I'm coming home." },
+      { s: 'hyein', f: 'neutral', t: "{_I'm coming home._}" },
       { n: "She stopped there. Solar watched her stop, and saw what it cost: the thing her mother always asked, at the end of every call, every voicemail, eleven seconds, a week later, *when are you coming home*, the question that made her never pick up. And here she was, answering it before it was asked. On a roof. To nobody." },
       { s: 'hyein', f: 'neutral', t: "Not because you asked. You didn't ask. I'm telling you. I'm coming home because I want to, and I made you a blouse, and it's blue, and you're going to hate it, and you're going to wear it." },
-      { s: 'hyein', f: 'sad', t: "...Okay. That's it. Bye. I love you. Bye." },
-      { n: "She pressed the button. Then she sat on the wall with her hands in her lap and her face perfectly still, the way it went still when something was too big for it, and the gold came off her fingertips in the wind and went away over the edge of the roof toward the town in long fine threads, more than Solar had ever seen, a whole skein of it, unwinding." },
+      { s: 'hyein', f: 'sad', t: "...Okay. That's it. Bye. {.I love you..} Bye." },
+      { n: "She pressed the button. Then she sat on the wall with her hands in her lap and her face perfectly still, the way it went still when something was too big for it, and the gold came off her fingertips in the wind and went away over the edge of the roof toward the town in long fine threads, more than Solar had ever seen, a whole skein of it, unwinding.", sfx: 'click' },
       // CG: eqx-own-voice — Hyein sitting on a low wall on a winter mall rooftop with the town and a silver bay behind her, eyes closed, while Solar holds an old phone up near her mouth; fine gold threads streaming off Hyein's fingertips into the wind.
       { cg: 'eqx-own-voice' },
       { n: "The phone in Solar's hand said *0:21*. Twenty-one seconds. Saved." },
@@ -1232,15 +1232,15 @@
         { n: "She took the ribbon off her wrist. The white one, gone gray, knotted to her watch strap since November. She held it in her fingers for a while in the wind. Then she tied it to the phone. Round the case, in a bow, three times, the loops even and exact, the way only she made them." },
         { s: 'hyein', f: 'sad', t: "She'd have wanted it in two places. She told me that once, about her notebook. So. Me, and the thing I'm taking home." }
       ], else: [
-        { n: "Her phone buzzed in her other pocket. Her Iwatodai phone, the cheap one from the station. A message. She read it and laughed, hoarse or not, and turned it so Solar could see." },
+        { n: "Her phone buzzed in her other pocket. Her Iwatodai phone, the cheap one from the station. A message. She read it and laughed, hoarse or not, and turned it so Solar could see.", sfx: 'beep' },
         { n: "*Aigis: Hyein. Your heart rate went up by thirty and then down by forty between 16:12 and 16:14. I am not asking what happened. I am telling you I noticed. That is all. You may tell me or not.*" },
         { s: 'hyein', f: 'happy', t: "...She can hear me from the dorm. Of course she can. I'm going to tell her. Tonight. At the latch. I'm going to make her do a fourth." }
       ] },
       { n: "Something settled in Solar as Hyein said it, under the breastbone; a card that had been all threads all year, gold, tangled, coming off at the ends, pulled tight in one long movement and knotted, and finished. The Lovers. It didn't feel like anything Solar had chosen. It felt like watching somebody cut a thread clean, the right one, first try." },
-      { n: "They went down at five, when the lights came on along the car-park ramp. On the stairs Hyein stopped, and took the dead phone out once more, and pressed play on the eleven seconds, the old one, and held it up so they could both hear it in the stairwell, which echoed." },
+      { n: "They went down at five, when the lights came on along the car-park ramp. On the stairs Hyein stopped, and took the dead phone out once more, and pressed play on the eleven seconds, the old one, and held it up so they could both hear it in the stairwell, which echoed.", sfx: 'click' },
       { n: "*It's Mom, call me back, why do you never pick up.* A pause. A breath. And then the soft part at the end, too quick to catch, that Hyein had lip-read four hundred times." }, // Dec 13 2026 (review) (about ten months of nights)
       { n: "This time Solar caught it." },
-      { n: "*Come home soon, okay?*" },
+      { n: "{.*Come home soon, okay?*.}" },
       { n: "Hyein turned the phone off. She put it in her coat. On the landing she stood very straight, tall in the long dark coat she'd made herself, with the persimmon-red lining showing at the cuff where she'd turned it back; and said, in the voice she had, to the stairwell, to nobody, *I will*, and went on down." }
     ] }
   ],
@@ -1248,7 +1248,7 @@
   afterMax: [
     { place: 'Paulownia Mall · Shop Windows', time: 'After School', scene: [
       { bg: 'paulownia-mall' },
-      { n: "Hyein had a bag from the fabric shop behind the station against her chest in both arms, and in it, Solar could see through the paper, something blue. A whole bolt end of it. Soft, a little heavy, the color of the bay at about five in the afternoon." },
+      { n: "Hyein had a bag from the fabric shop behind the station against her chest in both arms, and in it, Solar could see through the paper, something blue. A whole bolt end of it. Soft, a little heavy, the color of the bay at about five in the afternoon.", sfx: 'bag' },
       { s: 'hyein', f: 'neutral', t: "Don't. It's not for here. I'm not making it here. I'm making it there. At home. On my own machine. On the kitchen table, so she has to walk past it." },
       { s: 'hyein', f: 'neutral', t: "But I wanted to buy the cloth here. So it's from here. So when she asks where I got it, and she will, she always asks where I got things, I can say *a little shop behind a station in a town you've never heard of*, and it'll be true." },
       { choose: [
@@ -1261,7 +1261,7 @@
           { s: 'hyein', f: 'happy', t: "...Right? *Right?* I nearly cried in the shop. The old man gave me a discount for crying. That's a real discount. He wrote it on the receipt." }
         ] }
       ] },
-      { n: "They walked the length of the second floor past every window, the way they did, and Hyein judged every mannequin out loud, the way she used to, mercilessly, in a voice that was coming back a little more every week; and at her own window, the old one, with the paper cherry tree, she stopped and looked at it for a long moment and said, quite kindly, *it's not that bad*, and went on." }
+      { n: "They walked the length of the second floor past every window, the way they did, and Hyein judged every mannequin out loud, the way she used to, mercilessly, in a voice that was coming back a little more every week; and at her own window, the old one, with the paper cherry tree, she stopped and looked at it for a long moment and said, quite kindly, *it's not that bad*, and went on.", sfx: 'steps-concrete' }
     ] },
     // Nov 28 2026 (sweep 2): a second afterMax (MAX 2/5 → the end had one entry); reads her birthday meter (birthdays.js 4/21).
     // [INVENTED — confirm] the spring window; the two scarves from the meter.

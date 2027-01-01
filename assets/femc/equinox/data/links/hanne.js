@@ -45,7 +45,7 @@
       { bg: 'iwatodaidorm-livingroom-night-summer', music: 'night' },
       { n: "The lounge was loud in the ordinary way. Junpei losing at something on the television and blaming the controller. Koromaru asleep across the bottom stair so that everybody who went up had to step over him and apologize. Somebody's rice cooker clicking over to warm in the kitchen. Solar sat on the arm of the couch with a magazine open on her knee that she hadn't read a word of, and under all of it, so far down she'd have said it was the pipes, she heard it." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { n: "Up toward the top of a tune. And turning away." },
-      { n: "Nobody else looked up. She put the magazine down and went to the door and put her shoes on." },
+      { n: "Nobody else looked up. She put the magazine down and went to the door and put her shoes on.", sfx: 'set-down' },
       { s: 'yukari', f: 'neutral', t: "Where are you going?" },
       { n: "She didn't take her eyes off the screen." },
       { s: 'solar', f: 'neutral', t: "Konbini." },
@@ -62,7 +62,7 @@
       { n: "She went back down to the steps. The case was still there. She didn't look at it. She sat down on the step below the top one, with her back to it, and her bag on her knees, and the whole street in front of her going blue." },
       { choose: [
         { t: "I won't look. I promise. I just want to sit here.", notes: 3, then: [
-          { n: "She said it to the street. To the vending machine on the corner and the man feeding it coins. Not loud. The way you'd say something to a cat under a car." },
+          { n: "She said it to the street. To the vending machine on the corner and the man feeding it coins. Not loud. The way you'd say something to a cat under a car.", sfx: 'coins' },
           { n: "For a long moment there was nothing. The lamp. The last of the rush. Her own heart, which was going much too fast for somebody sitting on a step." },
           { n: "Then, right behind her, at the top of the steps, close enough that she felt the first note in her back before she heard it, the viola." }
         ] },
@@ -81,11 +81,11 @@
       { n: "She didn't turn round. It was the hardest thing she'd done in weeks, and she'd been down a well." },
       { n: "It wasn't a song. It was the long way round one, the way it had been on the bridge, going up and turning back before the top, going up again. But it wasn't the bridge. There was no red and nothing getting longer. It was an ordinary July evening at an ordinary station, and the air smelled of exhaust and someone's dinner, and the music was just music, played by a person, on the step behind her, for nobody." },
       { n: "For her. She knew it the way you know someone's looking at the back of your neck." },
-      { n: "It stopped. And a piece of paper came down over her shoulder. Folded once. Held between two long fingers, pale, the nails cut very short, a callus on the side of the first one, there just long enough for her to take it, and gone." },
+      { n: "It stopped. And a piece of paper came down over her shoulder. Folded once. Held between two long fingers, pale, the nails cut very short, a callus on the side of the first one, there just long enough for her to take it, and gone.", sfx: 'page' },
       { n: "Music paper. The five lines, ruled across in faded gray, and a few bars of something in pencil at the top, and under them, in a hand she'd never seen, small and slanting, a hand that had written in the corners of a great many sheets of music:" },
       { n: "*Please don't turn round.*" },
       { cg: null },
-      { n: "She held it on her knee and read it twice. Behind her, the case latches went: one, two. Footsteps, light, going up the steps, into the station. She didn't turn round." },
+      { n: "She held it on her knee and read it twice. Behind her, the case latches went: one, two. Footsteps, light, going up the steps, into the station. She didn't turn round.", sfx: 'latch' },
       { n: "When the lamp stopped buzzing at nine, she looked. There was nobody on the top step, and nothing on it but a dry patch the shape of a case, and caught on the metal edge of the step, one long blue thread." },
       { n: "She took the thread home in the music paper, and put both in the drawer of her desk, and didn't tell anybody. She didn't decide not to. She just didn't." }
     ]
@@ -101,7 +101,7 @@
       ] },
       { choose: [
         { t: "(Just listen.)", notes: 2, then: [
-          { n: "She listened. The trains came and went under them, and each one came up through the stone into the backs of her legs. Along the strip a shutter rattled down. Nobody asked anybody anything." }
+          { n: "She listened. The trains came and went under them, and each one came up through the stone into the backs of her legs. Along the strip a shutter rattled down. Nobody asked anybody anything.", sfx: 'rattle' }
         ] },
         { t: "(Tell her about your day.)", notes: 3, then: [ // Dec 13 2026 (review) (repeatable all year; Junpei can be gone)
           { s: 'solar', f: 'neutral', t: "Nothing happened today. I had a bad lunch. And somebody at the dorm has a new theory about the vending machine on the second floor." },
@@ -118,7 +118,7 @@
           { ifRank: { unknown: 6 }, then: [
             { s: 'hanne', f: 'neutral', t: "You're under it." },
             { s: 'solar', f: 'flustered', t: "I know I'm under it." },
-            { s: 'hanne', f: 'neutral', t: "No. Stay there. I'll come to you." }
+            { s: 'hanne', f: 'neutral', t: "No. {_Stay there._} I'll come to you." }
           ] },
           { n: "The viola stopped, and started again a semitone down, to meet her." }
         ] }
@@ -129,11 +129,11 @@
       { ifRank: { unknown: 6 }, then: [
         { n: "Hanne talked a little, between notes. Never much." },
         { s: 'hanne', f: 'neutral', t: "The damp gets into my hands. In the places they've set wrong." },
-        { s: 'hanne', f: 'neutral', t: "I don't mind. The ache is where I can find them." },
+        { s: 'hanne', f: 'neutral', t: "I don't mind. {.The ache is where I can find them..}" },
         { n: "Another note, held to the end of the bow." },
         { s: 'hanne', f: 'neutral', t: "What did you eat today." }
       ], else: [
-        { n: "A paper came over her shoulder. *What did you eat today.* No question mark. Hanne's notes never had them; Solar thought she couldn't make herself write one." }
+        { n: "A paper came over her shoulder. *What did you eat today.* No question mark. Hanne's notes never had them; Solar thought she couldn't make herself write one.", sfx: 'page' }
       ] },
       { choose: [
         { t: "(Answer honestly.)", notes: 2, then: [
@@ -144,7 +144,7 @@
             { s: 'solar', f: 'smirk', t: "It's a busy kitchen." },
             { s: 'hanne', f: 'neutral', t: "Sit down for the next one. Then come and tell me what that was like." }
           ], else: [
-            { n: "The pencil, after a while. *Standing up.* And under it: *Sit down for the next one.*" }
+            { n: "The pencil, after a while. *Standing up.* And under it: *Sit down for the next one.*", sfx: 'scratch' }
           ] }
         ] },
         { t: "(Ask what she ate.)", notes: 3, then: [
@@ -155,7 +155,7 @@
       ] }
     ],
     [
-      { n: "The last trains. The platform announcement coming down the stairwell, tinny and polite, the same three tones before every one. Solar sat on the step below and counted trains instead of minutes." },
+      { n: "The last trains. The platform announcement coming down the stairwell, tinny and polite, the same three tones before every one. Solar sat on the step below and counted trains instead of minutes.", sfx: 'chime' },
       { ifRank: { unknown: 6 }, then: [
         { n: "Hanne stopped playing at the third set of tones and sat with the viola in her lap, and leaned, very slightly, until her knee was against Solar's shoulder. They stayed like that through two more trains." }
       ], else: [
@@ -167,7 +167,7 @@
           { ifRank: { unknown: 6 }, then: [
             { s: 'hanne', f: 'neutral', t: "That's the last one." },
             { s: 'solar', f: 'neutral', t: "I know." },
-            { s: 'hanne', f: 'neutral', t: "You stayed for all of them. I counted." }
+            { s: 'hanne', f: 'neutral', t: "You stayed for all of them.{|} I counted." }
           ] },
           { n: "The station lights went off in rows behind them, and it was very dark, and she wasn't afraid of it." }
         ] },
@@ -185,7 +185,7 @@
         { n: "She said it without stopping." },
         { s: 'hanne', f: 'neutral', t: "I've been trying to bring it up to pitch since six. It won't come. It's a very stubborn lamp." }
       ], else: [
-        { n: "A paper over her shoulder. *It's a B flat. A little under. I've been arguing with it since six. It doesn't listen. I like that about it.*" }
+        { n: "A paper over her shoulder. *It's a B flat. A little under. I've been arguing with it since six. It doesn't listen. I like that about it.*", sfx: 'page' }
       ] },
       { choose: [
         { t: "(Hum the lamp's note. Take its side.)", notes: 3, then: [
@@ -209,7 +209,7 @@
     [
       { n: "She'd stopped at the bakery by the ramp on the way. One melon bread, still warm in its paper. She sat on her step and held it up over her shoulder, as she did with the cans, and waited." },
       { ifRank: { unknown: 6 }, then: [
-        { n: "Hanne took it, and then for a while there was only the paper crackling. It went on too long. A thumb and one finger on each hand, and a fold of waxed paper that wanted three." },
+        { n: "Hanne took it, and then for a while there was only the paper crackling. It went on too long. A thumb and one finger on each hand, and a fold of waxed paper that wanted three.", sfx: 'page' },
         { s: 'hanne', f: 'neutral', t: "Don't." },
         { n: "Solar hadn't moved yet. Another minute of paper." },
         { s: 'hanne', f: 'neutral', t: "...All right. Do." },
@@ -229,7 +229,7 @@
           ], else: [
             { n: "A pause. Then a paper, two words on it: *Bring that one.*" }
           ] },
-          { n: "It was the first time Hanne had ever told her what she liked. Solar wrote it on her hand so she wouldn't forget." }
+          { n: "It was the first time Hanne had ever told her what she liked. Solar wrote it on her hand so she wouldn't forget.", sfx: 'scratch' }
         ] }
       ] }
     ],
@@ -239,7 +239,7 @@
         { n: "They sat under the overhang at the side, the case between them standing on its end. Hanne had her bad hands tucked up inside her opposite sleeves." },
         { s: 'hanne', f: 'neutral', t: "It can't get wet. The glue lets go." },
         { s: 'solar', f: 'neutral', t: "And you?" },
-        { s: 'hanne', f: 'neutral', t: "I've been wet. I dried." },
+        { s: 'hanne', f: 'neutral', t: "I've been wet. {_I dried._}" },
         { n: "After a while she leaned, and the case leaned with her, and Solar had a shoulder and a viola case against her arm, and didn't move it." }
       ], else: [
         { n: "She had her umbrella. She opened it, and then, instead of holding it over herself, she tilted it back: over her own shoulder, over the top step, without turning her head. Her knees got wet. Behind her the rain stopped falling on something, and a bow that had been silent started up." }
@@ -255,7 +255,7 @@
       ] }
     ],
     [
-      { n: "She had homework. She did it on the step, with the book on her knees and the lamp for light, because the dorm was loud and the step wasn't, and the music went on above her and kept to itself." },
+      { n: "She had homework. She did it on the step, with the book on her knees and the lamp for light, because the dorm was loud and the step wasn't, and the music went on above her and kept to itself.", sfx: 'book-open' },
       { ifRank: { unknown: 6 }, then: [
         { n: "Hanne read over her shoulder. Openly now, bent forward, her hair coming out of its pins." },
         { s: 'hanne', f: 'neutral', t: "That's wrong." },
@@ -269,7 +269,7 @@
             { s: 'hanne', f: 'neutral', t: "I was good at one thing. They let me off the rest." },
             { s: 'hanne', f: 'neutral', t: "It's a bad way to bring a person up. Do your line." }
           ], else: [
-            { n: "The pencil. *I was good at one thing. They let me off the rest. It's a bad way to bring a person up. Do your line.*" }
+            { n: "The pencil. *I was good at one thing. They let me off the rest. It's a bad way to bring a person up. Do your line.*", sfx: 'scratch' }
           ] }
         ] },
         { t: "(Fix it. Hold the page up so she can see.)", notes: 2, then: [{ n: "She fixed it and held the book up over her head, open, like a girl showing a teacher at the back of a room. A long pause. Then two notes, one up and one down. She was getting to know that one. It meant *yes, good.*" }] }
@@ -283,7 +283,7 @@
         { n: "She let Solar touch the lowest one. It was as thick as a bootlace and it hummed against her fingertip long after she'd taken her hand away." },
         { s: 'hanne', f: 'neutral', t: "That's the one I'd keep. If I could only keep one." }
       ], else: [
-        { n: "Four notes, one after another, low to high, each one left to ring. Then a paper: four letters down the margin, C, G, D, A, and beside the lowest one, small, *this is the one I'd keep, if I could only keep one.*" }
+        { n: "Four notes, one after another, low to high, each one left to ring. Then a paper: four letters down the margin, C, G, D, A, and beside the lowest one, small, *this is the one I'd keep, if I could only keep one.*", sfx: 'pluck' }
       ] },
       { choose: [
         { t: "Why that one?", notes: 3, then: [
@@ -291,7 +291,7 @@
             { s: 'hanne', f: 'neutral', t: "Because nobody writes the tune for it. The tune's always up at the top, on somebody else's instrument." },
             { s: 'hanne', f: 'neutral', t: "The low one just holds the floor, so the tune has something to stand on." },
             { n: "A breath." },
-            { s: 'hanne', f: 'neutral', t: "You can hear when it's missing. Nobody can ever say what's missing. But they hear it." }
+            { s: 'hanne', f: 'neutral', t: "You can hear when it's {!missing!}. Nobody can ever say what's missing. But they hear it." }
           ], else: [
             { n: "The pencil went on for a long time. *Because nobody writes the tune for it. The tune's always up at the top, on somebody else's instrument. The low one just holds the floor so the tune has something to stand on.*" },
             { n: "And under it, after a gap: *You can hear when it's missing. Nobody can ever say what's missing. But they hear it.*" }
@@ -316,7 +316,7 @@
       ], else: [
         { n: "Sixty-one, off one train. One of them looked: a boy of about six, walking backward so he could go on looking, until his mother turned him round by the hood." },
         { s: 'solar', f: 'neutral', t: "Sixty-one. One of them looked at you." },
-        { n: "The music stopped dead. A paper, the pencil pressed hard: *What did he look like. Tell me everything.*" }
+        { n: "The music stopped dead. A paper, the pencil pressed hard: *What did he look like. Tell me everything.*", sfx: 'scratch' }
       ] },
       { choose: [
         { t: "(Tell her everything. The hood, the shoes, the backward walk.)", notes: 3, then: [
@@ -340,9 +340,9 @@
         { n: "She turned round on the second step from the top, with her back to all of it, and sat." }
       ] },
       { n: "Her mouth said it before she'd decided to." },
-      { s: 'solar', f: 'surprised', t: "Hanne." },
+      { s: 'solar', f: 'surprised', t: "{.Hanne..}" },
       { n: "The note that was going went up instead of down. Just that. A note that had been about to fall, lifting, at the last moment, the way a face lifts when somebody calls it from across a room." },
-      { n: "Then a paper over her shoulder. The same music paper, a fresh sheet. The same small slanting hand, pressed hard enough this time that she could feel the letters through the back with her thumb." },
+      { n: "Then a paper over her shoulder. The same music paper, a fresh sheet. The same small slanting hand, pressed hard enough this time that she could feel the letters through the back with her thumb.", sfx: 'page' },
       { ifFlag: 'eqx-bridge-name', then: [
         { n: "*You said it on the bridge too. In June. In the red. I heard it through my back.*" },
         { n: "*Nobody's said it since March. Last March. Yours. On the platform.*" }
@@ -357,9 +357,9 @@
           { n: "Then the note. One, held, a long time. It didn't go anywhere. It didn't need to." }
         ] },
         { t: "How are you here?", notes: 2, then: [
-          { n: "A long pause. Pencil. A scratching-out. More pencil. The paper came over her shoulder." },
+          { n: "A long pause. Pencil. A scratching-out. More pencil. The paper came over her shoulder.", sfx: 'scratch' },
           { n: "*I don't know how to say that yet.*" },
-          { n: "And under it, smaller: *I will. I'll learn how.*" }
+          { n: "And under it, smaller: {.*I will. I'll learn how.*.}" }
         ] },
         { t: "Why can't I turn round?", notes: 2, then: [
           { n: "The pencil, for a long time. The paper." },
@@ -367,7 +367,7 @@
         ] }
       ] },
       { n: "She sat. The street went from blue to dark." },
-      { n: "A man in a suit came up the steps two at a time with his phone to his ear and stopped dead three steps below her, looking up past her at the top step, and his mouth opened, and then he went round them both, very wide, on the far side of the rail, and up into the station, and didn't look back." },
+      { n: "A man in a suit came up the steps two at a time with his phone to his ear and stopped dead three steps below her, looking up past her at the top step, and his mouth opened, and then he went round them both, very wide, on the far side of the rail, and up into the station, and didn't look back.", sfx: 'run-concrete' },
       { n: "Solar thought: Junpei's cousin's friend's sister. The lady at the konbini by the ramp. Ken's sixth grade. *If you look at her face you have to go with her.* That was how a story got started. Somebody looked." },
       { ifEvent: 'eqx-glove', then: [
         { n: "Another paper. The writing was different now. Big and careful and uneven, the letters made one at a time, by somebody holding the pencil the wrong way, in the wrong hand." },
@@ -380,7 +380,7 @@
         { t: "I remember. I'm sorry.", notes: 3, then: [
           { n: "Pencil. Fast. Then slower." },
           { n: "*Don't be. Everyone did. You had somewhere to be. Everyone always has somewhere to be.*" },
-          { n: "*Nobody else ever came back.*" }
+          { n: "{_*Nobody else ever came back.*_}" }
         ] },
         { t: "Last June. Twice. You had your case on that step.", notes: 3, then: [ // Dec 13 2026 (Kat's answers) (the sightings were last June)
           { n: "A sound behind her. Not the viola. A laugh, she thought, almost. A breath with a crack down the middle." },
@@ -391,7 +391,7 @@
           { n: "She nodded. She didn't know if it could be seen from behind. After a moment the viola played two notes, one up and one down, very soft, like somebody nodding back." }
         ] }
       ] },
-      { n: "At nine the lamp stopped buzzing, the way it did; and in the quiet she heard the case latches go, one, two, and the light feet going up into the station." },
+      { n: "At nine the lamp stopped buzzing, the way it did; and in the quiet she heard the case latches go, one, two, and the light feet going up into the station.", sfx: 'latch' },
       { n: "The last sheet was on the step beside her. No words on it. Only music: four bars in pencil, very neat, with a little arc over the last note that meant hold it as long as you like." },
       { n: "She couldn't read music. She kept it anyway, flat, inside the cover of her math book, where it would be safe." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { flag: 'eqx-hanne-bars' }
@@ -406,14 +406,14 @@
       ] },
       { n: "She bought two. Cold barley tea. She came up the steps with her eyes on her shoes, past the music, turned, sat; and then, without looking, she reached back over her own shoulder and set the second can on the top step, beside where the sound was coming from, the way you'd put a saucer of milk out for something that didn't like to be watched eating." },
       { s: 'solar', f: 'happy', t: "Hanne. That one's yours." },
-      { n: "The music went on to the end of the phrase. Then it stopped. A pause. And then, behind her, small and ordinary and so surprising that she nearly turned round after all, the crack and hiss of a ring-pull." },
+      { n: "The music went on to the end of the phrase. Then it stopped. A pause. And then, behind her, small and ordinary and so surprising that she nearly turned round after all, the crack and hiss of a ring-pull.", sfx: 'can' },
       { flag: 'eqx-hanne-tea' },
       { ifEvent: 'eqx-glove', then: [
         { n: "It took a long time. She heard the can scrape on the stone, put down, picked up again; heard a breath let out through the teeth. Somebody doing a two-handed thing with one hand. She didn't offer to help. She thought that if she offered, Hanne would stop coming." }
       ], else: [
         { n: "She heard her drink. Two long swallows and then a third, small, the way you'd drink something you were trying to make last. Solar thought, suddenly and with no reason, that nobody had bought this woman a drink in a very long time." }
       ] },
-      { n: "A paper over her shoulder. *Thank you. I didn't have money for the machine. I don't have money for anything. Isn't that funny.*" },
+      { n: "A paper over her shoulder. *Thank you. I didn't have money for the machine. I don't have money for anything. Isn't that funny.*", sfx: 'page' },
       { choose: [
         { t: "Where are you staying? Have you eaten?", notes: 3, then: [
           { ifEvent: 'eqx-glove', then: [
@@ -431,18 +431,18 @@
           { n: "She didn't say anything. She'd just do it. That was the kind of thing you didn't announce; you just turned up with it, every time, until it was the way things were." }
         ] }
       ] },
-      { n: "The street went blue. Down at the bottom a salaryman stopped at the vending machine, looked up the steps at Solar, past her, and put his coins back in his pocket and walked on without buying anything." },
+      { n: "The street went blue. Down at the bottom a salaryman stopped at the vending machine, looked up the steps at Solar, past her, and put his coins back in his pocket and walked on without buying anything.", sfx: 'coins' },
       { n: "She asked about home. She didn't plan to. It came out of her the way it would have come out to anyone she'd sat next to on a train for long enough." },
-      { s: 'solar', f: 'neutral', t: "What was it like? When you went back. Through the door." },
+      { s: 'solar', f: 'neutral', t: "What was it like? When you went back. {!Through the door.!}" },
       { n: "For a long time the paper didn't come. The bow touched the string once, very lightly, a sound like somebody about to speak, and lifted away again. Then the pencil, slow. A whole sheet. It came over her shoulder written to the very edge." },
       { n: "*The season ended. They let me go, like they said they would. There was a little party for the people who were leaving, with a cake, and they read the names out, and they read mine last, and somebody had spelled it wrong on the card. I took the card home.*" },
       { n: "*My flat was the same. It was always the same. One cup. One chair by the window. My mother died when I was small, so there was nobody to ring. I sat in the chair with the card and the case and I waited to feel like I'd come home, and I didn't, and I didn't, and I didn't.*" },
       { n: "*I'd been so sure it would be different, because somebody had said my name. As if that were a thing you could take home in your coat.*" },
       { choose: [
         { t: "It is. It's a thing you can take home.", notes: 3, then: [
-          { n: "A long pause. The pencil, once, a single word, pressed hard." },
+          { n: "A long pause. The pencil, once, a single word, pressed hard.", sfx: 'scratch' },
           { n: "*Show me.*" },
-          { s: 'solar', f: 'tender', t: "Hanne." },
+          { s: 'solar', f: 'tender', t: "{.Hanne..}" },
           { n: "To the street, again. And the note behind her went up instead of down, and held, and held, until she thought the string would give." }
         ] },
         { t: "I know that chair. I've sat in it. In three different houses.", notes: 3, then: [
@@ -455,7 +455,7 @@
           { n: "She leaned back until her shoulders were against the edge of the top step, and the stone was warm from the day, and something behind her moved, a coat settling, and was still. Close. Not touching. Close." }
         ] }
       ] },
-      { n: "At nine the lamp stopped buzzing. Latches, one, two. Footsteps going up into the station." },
+      { n: "At nine the lamp stopped buzzing. Latches, one, two. Footsteps going up into the station.", sfx: 'latch' },
       { n: "The can was on the top step, empty, rinsed out at the station tap and stood upright with the ring-pull bent carefully back into place, the way a child gives you back something it's borrowed." }
     ] },
 
@@ -465,7 +465,7 @@
       { n: "Then she saw the shape at the top of the stairwell, inside, on the landing where the steps turned up to the overpass. A blue coat, sitting against the wall. Head down. Facing away." },
       { n: "She went up as far as the step below the landing and sat, and the coat didn't move." },
       { s: 'solar', f: 'neutral', t: "Hanne." },
-      { n: "No note. No music. A paper, after a long time, pushed along the landing until its corner touched her hand." },
+      { n: "No note. No music. A paper, after a long time, pushed along the landing until its corner touched her hand.", sfx: 'page' },
       { n: "*Do you know what happened in August. Last year. Not here. There.*" }, // Dec 13 2026 (review) (rank 3 can play in September or later)
       { n: "She knew. Everyone in the dorm who'd been there knew. The Last Train. The night of the sixth, her first summer here, when the trains had kept running in the green and taken the people nobody held, one carriage at a time." }, // Dec 12 2026 (review) (the Last Train was 8/6 of the Solstice year: last year) // Dec 13 2026 (Kat's answers) (rank 3 can play in the new year, when 'last summer' would point at this one)
       { n: "*I was on the platform for the eight-fourteen. It came at midnight instead. I got on because it was the train I always got on. Nobody said wait. There wasn't anybody there to say it.*" },
@@ -474,21 +474,21 @@
         { t: "I'm sorry nobody held you.", notes: 3, then: [
           { n: "Nothing. Then, very quietly, from the landing, not on paper: a sound. A breath going in with a catch in it, the start of something, a word maybe, that didn't come." },
           { n: "The paper instead: *You did. In the end. On the last night. You said it and I woke up. That counts. Doesn't it count.*" },
-          { s: 'solar', f: 'sad', t: "It counts." },
+          { s: 'solar', f: 'sad', t: "{_It counts._}" },
           { n: "She didn't know if it was true. She said it again anyway, because the first time it hadn't sounded like enough." },
-          { s: 'solar', f: 'serious', t: "It counts, Hanne." }
+          { s: 'solar', f: 'serious', t: "{!It counts!}, Hanne." }
         ] },
         { t: "I'd say wait now. If you were on a platform.", notes: 3, then: [
           { n: "*Would you.*" },
           { n: "*Would you really. Even if you had somewhere to be.*" },
-          { s: 'solar', f: 'serious', t: "Even then." },
+          { s: 'solar', f: 'serious', t: "{.Even then..}" },
           { n: "The paper lay on the step for a long time. Then a hand came round the corner of the landing and took it back, and Solar heard it being folded, small, smaller, and put somewhere inside the coat." }
         ] },
         { t: "(Move up one step. Not round. Just closer.)", notes: 2, then: [
           { n: "She moved up one step. Her back was against the corner of the wall now, a hand's width from the blue coat. She could hear her breathing. It was too quick, and then, slowly, it wasn't." }
         ] }
       ] },
-      { n: "The viola came out of its case on the landing; she heard the latches and the soft knock of the instrument against the velvet. Then a few notes, tried and abandoned. Then a tune." },
+      { n: "The viola came out of its case on the landing; she heard the latches and the soft knock of the instrument against the velvet. Then a few notes, tried and abandoned. Then a tune.", sfx: 'latch' },
       { n: "Three up. Two down. A long one." },
       { n: "Solar's hands went cold on her knees." },
       { n: "She knew it. She didn't know from where, and then she did, all at once, the way you remember a dream at lunchtime: the bottom of the Well, the first night, the stone under her back and the dark and a woman's voice coming up through the rock, humming." },
@@ -497,7 +497,7 @@
       { n: "The tune broke off. The pencil." },
       { ifEvent: 'eqx-glove', then: [
         { n: "*My mother.*" },
-        { n: "That was all. The pencil had gone through the paper on the full stop, and stayed there." }
+        { n: "That was all. The pencil had gone through the paper on the full stop, and stayed there.", sfx: 'scratch' }
       ], else: [
         { n: "*My mother. Everyone's mother, I think. Somebody hums it to me again now, in the evenings. I'd forgotten the end. She knew the end.*" },
         { n: "The paper had a mark on it. Low in the corner, where a thumb had held it. White. A fine pale dust worked into the grain of the paper in the shape of a fingertip." },
@@ -521,7 +521,7 @@
           { n: "She hummed it. Three up, two down. She couldn't hold the long one; her voice went. Behind her the viola picked it up exactly where she'd dropped it and held it for her, and held it, and let it go." }
         ] }
       ] },
-      { n: "When the lamp went off at nine she was still sitting on the step below the landing, and the landing was empty, and the case was gone, and on the step by her hand there was a second can of barley tea, unopened, cold, that she hadn't bought." }
+      { n: "When the lamp went off at nine she was still sitting on the step below the landing, and the landing was empty, and the case was gone, and on the step by her hand there was a second can of barley tea, unopened, cold, that she hadn't bought.", sfx: 'switch' }
     ] },
 
     { after: '8/17', title: '4: in the light', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
@@ -540,7 +540,7 @@
       { choose: [
         { t: "Who says you're not supposed to?", notes: 2, then: [
           { ifEvent: 'eqx-glove', then: [
-            { n: "The pencil stopped against the paper so hard Solar heard the lead snap. A long time. Then, in the big uneven letters: *Don't. Please. Don't ask me who. It listens when I start the name.*" }
+            { n: "The pencil stopped against the paper so hard Solar heard the lead snap. A long time. Then, in the big uneven letters: *Don't. Please. Don't ask me who. It listens when I start the name.*", sfx: 'tap' }
           ], else: [
             { n: "*Nobody says. I was asked, very nicely. It's only sensible. I play so late.*" },
             { n: "*Everyone here is so kind about asking.*" }
@@ -556,10 +556,10 @@
         ] },
         { t: "(Tell her what you did, after.)", notes: 3, then: [
           { ifFlag: 'eqx-hanne-told', then: [
-            { s: 'solar', f: 'sad', t: "I told them your name. Mitsuru. Akihiko. I said I knew you, last year, and you went home. I'm sorry. It's on a whiteboard now." },
-            { n: "The pencil, slowly." },
+            { s: 'solar', f: 'sad', t: "I told them your name. Mitsuru. Akihiko. I said I knew you, last year, and you went home. I'm sorry. {.It's on a whiteboard now..}" },
+            { n: "The pencil, slowly.", sfx: 'scratch' },
             { n: "*Good,* it said. *Somebody should write it down somewhere. Is it spelled right.*" },
-            { s: 'solar', f: 'neutral', t: "...She asked me how. Mitsuru. She wrote it very carefully." },
+            { s: 'solar', f: 'neutral', t: "...She asked me how.{|} Mitsuru. She wrote it very carefully." },
             { n: "Behind her, very faintly, a sound she'd only heard once before through a crack in a breath. It might have been a laugh." }
           ], else: [
             { s: 'solar', f: 'neutral', t: "Akihiko asked me your name. On the path, after. I didn't tell him. I didn't tell anybody." },
@@ -571,7 +571,7 @@
       ] },
       { n: "She asked it then. She'd been carrying it since June, since a stopwatch on the island end of a bridge and a strip of white tape stuck inside a jacket." },
       { s: 'solar', f: 'serious', t: "When you play on the bridge, the hour gets longer. Akihiko times it. Every night it's longer. Do you know that?" },
-      { n: "The paper came back fast." },
+      { n: "The paper came back fast.", sfx: 'page' },
       { ifEvent: 'eqx-glove', then: [
         { n: "*Yes. I knew. I knew all of it. I thought it was for a table. A long one. So nobody would be left on the platform.*" },
         { n: "*I play it steady now. Or I try. It's not getting longer any more, is it. Tell him to look. Tell him.*" }
@@ -584,7 +584,7 @@
           { n: "Silence behind her. Not even breathing. Then the bow, very softly, a long note that didn't go up or down. Solar didn't know what it meant. She thought, later, that it might have been the sound of somebody trying, for the first time, to hear their own playing from the outside." }
         ] },
         { t: "I want everybody to get to choose. Whether they stay.", notes: 3, then: [
-          { n: "The pencil started. Scratched out. Started. Scratched out." },
+          { n: "The pencil started. Scratched out. Started. Scratched out.", sfx: 'scratch' },
           { n: "What came over her shoulder in the end was a sheet with three lines on it, every one crossed through so hard the paper had torn, and under them, untouched, one small word: *Oh.*" }
         ] },
         { t: "(Say nothing. Let her keep playing.)", notes: 1, then: [
@@ -592,7 +592,7 @@
         ] }
       ] },
       { flag: 'eqx-hanne-confessed' },
-      { n: "When the lamp went off she was alone with a sheet of music on the step. No words this time." },
+      { n: "When the lamp went off she was alone with a sheet of music on the step. No words this time.", sfx: 'switch' },
       { n: "The same four bars as the first night, copied out again, very neat; and the little arc over the last note, hold it as long as you like, had been rubbed out and drawn in again so many times that the paper had gone thin there, and gray, and soft." }
     ] },
 
@@ -609,7 +609,7 @@
       { s: 'haechan', f: 'neutral', t: "Nobody walks alone after dark. So I walked. Separately. Twenty meters behind. It still counts." },
       { s: 'solar', f: 'serious', t: "You can't come up." },
       { s: 'haechan', f: 'neutral', t: "I know. I'm not asking who's up there. I'm buying a drink I don't want, and if Mitsuru asks, you were with me the whole time and I was very boring." },
-      { n: "He fed the machine a coin and didn't look up the steps once. He was there most nights after that, or somebody was, at the bottom, facing the other way." },
+      { n: "He fed the machine a coin and didn't look up the steps once. He was there most nights after that, or somebody was, at the bottom, facing the other way.", sfx: 'coins' },
       { n: "She bought two cans at the machine, out of habit, and came up with her eyes on her shoes, past the music, and turned, and sat, and set the second can back over her shoulder onto the top step." },
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "The note went up. And the paper came, and it was already long; she'd been writing it before Solar came. Solar could tell, because the pencil was blunt at the end and sharp at the beginning." },
@@ -621,7 +621,7 @@
         { n: "*On the twenty-third the night and the day are the same length. Every door is open as wide as it goes. Every single one. After that, nobody will ever have to go home to an empty flat again. Not me. Not you either.*" },
         { n: "*You'll never have to choose again. You can be all of them. Here. With everyone.*" },
         { n: "*I wanted you to know it's nearly ready. I wanted you to know it was for you first.*" },
-        { n: "*For you first.* She stopped there, with the paper held up to the lamp and the can sweating a ring into her skirt. It was the kindest thing anybody had offered her all year, and the back of her neck had gone cold reading it." }
+        { n: "*For you first.* She stopped there, with the paper held up to the lamp and the can sweating a ring into her skirt. It was the kindest thing anybody had offered her all year, and the back of her neck had gone cold reading it.", sfx: 'page' }
       ] },
       { choose: [
         { t: "I'd like to choose. Even if it's hard.", notes: 3, then: [
@@ -635,7 +635,7 @@
             { n: "*Then they should be let. I know that now. I'll hold the door. I'll hold it however long it takes.*" },
             { n: "Solar folded it once and kept it in her fist. It was the first of Hanne's papers she'd wanted to keep for what it said." }
           ], else: [
-            { n: "*Nobody wants to go home to an empty house.*" },
+            { n: "{!*Nobody wants to go home to an empty house.*!}" },
             { n: "Then, underneath, after a long time, smaller: *Do they.*" },
             { n: "Solar didn't answer. She didn't think the question was for her." }
           ] }
@@ -644,7 +644,7 @@
           { n: "She put her hand back over her own shoulder, open, palm up, as if to a dog she didn't know. And waited. And kept her eyes on the street." }
         ] }
       ] },
-      { n: "A hand on her shoulder." },
+      { n: "A hand on her shoulder.", sfx: 'cloth' },
       { n: "It was the first time. Months of the step, and the paper, and the tea, and it had never once happened; and now there it was, from behind, settling on her shoulder with no weight in it at all, the way a leaf settles." },
       { ifEvent: 'eqx-glove', then: [
         { n: "Not a hand. The edge of something metal. A splint, the cold flat strip of it lying against the side of her neck, and above it, just touching her collar, a thumb and one finger. That was all that came out of it. Two. The rest were bound in." },
@@ -670,9 +670,9 @@
         ] }
       ] },
       { ifEvent: 'eqx-glove', then: [
-        { n: "They stayed like that. A train came in and went out underneath them, and the steps hummed with it, and nothing on her shoulder moved." }
+        { n: "They stayed like that. A train came in and went out underneath them, and the steps hummed with it, and nothing on her shoulder moved.", sfx: 'rattle' }
       ], else: [
-        { n: "They stayed like that. The moths went round the lamp. A train came in and went out underneath them, and the steps hummed with it, and the hands didn't move." }
+        { n: "They stayed like that. The moths went round the lamp. A train came in and went out underneath them, and the steps hummed with it, and the hands didn't move.", sfx: 'rattle' }
       ] },
       { cg: null },
       { ifEvent: 'eqx-glove', then: [
@@ -682,8 +682,8 @@
       ] },
       { n: "*Will you*" },
       { n: "That was all. Two words and a gap. The pencil had stopped on the *u* and stayed there, a little gray dot where the lead had rested." },
-      { n: "Then the paper was gone, crumpled, small, she heard it, and put away somewhere inside the blue coat, and the cold on her shoulder was gone, and the step behind her was empty. Not footsteps. Just empty." },
-      { s: 'solar', f: 'sad', t: "...Will I what?" },
+      { n: "Then the paper was gone, crumpled, small, she heard it, and put away somewhere inside the blue coat, and the cold on her shoulder was gone, and the step behind her was empty. Not footsteps. Just empty.", sfx: 'glitch' },
+      { s: 'solar', f: 'sad', t: "...{_Will I what?_}" },
       { n: "The lamp buzzed. Nothing went up instead of down." },
       { n: "She'd been going to ask. Solar sat on the step under the lamp and knew it: a door had been tried, and let go of. Hanne had been going to ask her something, and had stopped, and taken the asking away with her where Solar couldn't answer it." },
       { ifEvent: 'eqx-glove', then: [], else: [
@@ -697,7 +697,7 @@
       { n: "It rained most of that week, and on the evening it stopped she went to the steps without deciding to, and Hanne was under the overhang at the side, where she'd been the day of the café." }, // Dec 13 2026 (review) (rank 6 can play weeks after Monday 9/27)
       { n: "Against the wall, out of the wet. The case standing beside her. Her knees up. Both hands in her lap, held together, like something she'd been asked to carry and wasn't sure she was allowed to put down." },
       { n: "Solar came up the steps and stopped on the second from the top, and her body began, out of habit, to turn round." },
-      { s: 'hanne', f: 'neutral', t: "Don't." },
+      { s: 'hanne', f: 'neutral', t: "{~Don't.~}" },
       { n: "Out loud. Hoarse, and low, and very tired." },
       { s: 'hanne', f: 'neutral', t: "Don't. There's no point now. You've seen my face. In the café. Sit in front of me." },
       { n: "So she sat on the top step, facing her. Under the lamp. For the first time." },
@@ -711,7 +711,7 @@
       { choose: [
         { t: "(Redo the tape. Properly.)", notes: 3, then: [
           { n: "She had a roll of white tape in her bag. She'd started carrying one in the summer, after Akihiko had looked at her knuckles one night on the roof and sighed and given her his. She'd never used it on herself." },
-          { n: "She used it now. Slowly. Peeling off the old strapping a strip at a time while Hanne breathed through her nose and didn't make a sound; the coffee stirrers dropping onto the wet step one, two, three." },
+          { n: "She used it now. Slowly. Peeling off the old strapping a strip at a time while Hanne breathed through her nose and didn't make a sound; the coffee stirrers dropping onto the wet step one, two, three.", sfx: 'tap' },
           { n: "Then each finger, straight as it would go, which wasn't very, taped to the one beside it the way Akihiko had taught her, firm, not tight, so the blood still came." },
           { s: 'hanne', f: 'neutral', t: "You've done this before." },
           { s: 'solar', f: 'neutral', t: "Not like this." },
@@ -731,8 +731,8 @@
         ] }
       ] },
       { ifFlag: 'eqx-hanne-promised', then: [
-        { s: 'hanne', f: 'neutral', t: "You kept it. Your promise." },
-        { s: 'hanne', f: 'neutral', t: "Nobody came looking. I sat here every night watching for the red hair and the board, and nobody came." }, // Dec 13 2026 (review) (rank 6 can play weeks after the café)
+        { s: 'hanne', f: 'neutral', t: "{.You kept it..} Your promise." },
+        { s: 'hanne', f: 'neutral', t: "Nobody came looking. I sat here every night watching for the red hair and the board, {_and nobody came._}" }, // Dec 13 2026 (review) (rank 6 can play weeks after the café)
         { s: 'solar', f: 'neutral', t: "I told Mitsuru I didn't know where you were. She knew I was lying. She let me." },
         { s: 'hanne', f: 'neutral', t: "That's kind of her." },
         { n: "Hanne thought about it." },
@@ -779,7 +779,7 @@
           { s: 'hanne', f: 'neutral', t: "That's the hardest one. Everyone always wants to go somewhere." }
         ] }
       ] },
-      { n: "When the last train's tones came down the stairwell Hanne put the viola away, and stood up with the case, and stopped on the step." },
+      { n: "When the last train's tones came down the stairwell Hanne put the viola away, and stood up with the case, and stopped on the step.", sfx: 'chime' },
       { s: 'hanne', f: 'neutral', t: "You turned round. Just now, when you came. Before I said." },
       { s: 'hanne', f: 'neutral', t: "You'd have done it. You still wouldn't have looked." },
       { s: 'solar', f: 'neutral', t: "I thought you'd want someone to." },
@@ -789,13 +789,13 @@
 
     { after: '10/25', title: '7: twice', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
       { bg: 'eqx-station-steps-night' },
-      { n: "Autumn now. Really autumn. The vending machine had changed over to hot drinks, red buttons instead of blue, and Solar bought two cans of milk tea that burned her palms through her sleeves, and Hanne held hers between her two good fingers and her two good thumbs and her face against the steam." },
+      { n: "Autumn now. Really autumn. The vending machine had changed over to hot drinks, red buttons instead of blue, and Solar bought two cans of milk tea that burned her palms through her sleeves, and Hanne held hers between her two good fingers and her two good thumbs and her face against the steam.", sfx: 'can' },
       { ifFlag: 'dead.shinjiro', then: [
-        { s: 'hanne', f: 'neutral', t: "Someone fell at the full moon. Off the rope." }, // Dec 13 2026 (review) (rank 7 can play weeks after Saturday 10/23)
+        { s: 'hanne', f: 'neutral', t: "{!Someone fell at the full moon.!} Off the rope." }, // Dec 13 2026 (review) (rank 7 can play weeks after Saturday 10/23)
         { n: "She said it quietly, before anything else." },
         { s: 'hanne', f: 'neutral', t: "I felt it go. Like a string you've been tuning going slack under your thumb, all at once." },
-        { s: 'hanne', f: 'neutral', t: "I'm sorry. I don't know who. I only know that one of them was holding on to you, and now he isn't." },
-        { n: "Solar didn't say who. She found she couldn't. Hanne didn't ask. She put her can down on the step, and moved, awkwardly, the case knocking, until her shoulder was against Solar's." },
+        { s: 'hanne', f: 'neutral', t: "I'm sorry. I don't know who. I only know that one of them was holding on to you, {_and now he isn't._}" },
+        { n: "Solar didn't say who. She found she couldn't. Hanne didn't ask. She put her can down on the step, and moved, awkwardly, the case knocking, until her shoulder was against Solar's.", sfx: 'set-down' },
         { n: "They sat like that, the two of them, and watched the steam go up off the tea, and neither of them drank it." }
       ], else: [
         { s: 'hanne', f: 'neutral', t: "At the full moon the rope went tight. All at once. Like a string coming up to pitch." }, // Dec 13 2026 (review) (rank 7 can play weeks after Saturday 10/23)
@@ -826,7 +826,7 @@
         ] },
         { t: "Who were you waiting for? On the step.", notes: 3, then: [
           { n: "Hanne thought about it for a long time. Long enough that the tea stopped steaming." },
-          { s: 'hanne', f: 'neutral', t: "Somebody to say wait." },
+          { s: 'hanne', f: 'neutral', t: "{.Somebody to say wait..}" },
           { s: 'hanne', f: 'neutral', t: "I didn't know that till now. I thought I was waiting for the train." }
         ] },
         { t: "(Take her good hand. Don't say anything.)", notes: 2, then: [
@@ -834,7 +834,7 @@
           { n: "They sat with their hands on the step between them like two people on a bench in a park in a picture, the kind of picture where you can't tell what they're thinking." }
         ] }
       ] },
-      { n: "A train came in under them. People came up out of the stairwell, a lot of them, the evening crowd, coats and bags and umbrellas, and parted round the two of them on the top step the way water parts round a stone. Not one looked down. Not one." },
+      { n: "A train came in under them. People came up out of the stairwell, a lot of them, the evening crowd, coats and bags and umbrellas, and parted round the two of them on the top step the way water parts round a stone. Not one looked down. Not one.", sfx: 'rattle' },
       { s: 'hanne', f: 'neutral', t: "Forty thousand and two." },
       { n: "She watched them go, and laughed, and then stopped laughing." },
       { s: 'hanne', f: 'neutral', t: "Say it. Would you. Like you do." },
@@ -862,7 +862,7 @@
     { after: '11/28', title: '8: tied at the wrist', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
       { bg: 'eqx-station-steps-night' },
       { n: "It was cold enough now that the lamp over the top step had a ring round it, and Hanne was sitting in the ring, against the wall, with the case open and the viola in her lap and her right hand held up close to her face, working at something with her teeth." },
-      { n: "A strip of blue cloth. The coat's lining, Solar saw: she'd cut a long strip out of the inside of the hem. She was trying to tie the bow to her wrist with it." },
+      { n: "A strip of blue cloth. The coat's lining, Solar saw: she'd cut a long strip out of the inside of the hem. She was trying to tie the bow to her wrist with it.", sfx: 'cloth' },
       { n: "The frog of the bow against the heel of her hand, the cloth round both, and the knot that wouldn't come, because you can't tie a knot with a thumb and one finger and your teeth. She'd been at it a while. The cloth was wet at one end." },
       { n: "She looked up. She didn't stop." },
       { s: 'hanne', f: 'neutral', t: "I keep dropping it." },
@@ -872,7 +872,7 @@
       { ifFlag: 'dead.aigis', then: [
         { n: "She took the cloth out of her mouth." },
         { s: 'hanne', f: 'neutral', t: "I held the tree. I couldn't hold the water too. I tried." },
-        { s: 'hanne', f: 'neutral', t: "I heard her go. I'm sorry. I'm so sorry. I only had one note." },
+        { s: 'hanne', f: 'neutral', t: "I heard her go. I'm sorry. I'm so sorry. {.I only had one note..}" },
         { n: "Solar sat down beside her. She didn't say it wasn't her fault. Everyone had been saying that to everyone since the tree, and it didn't help anybody, and Hanne would have known it for what it was." } // Dec 13 2026 (review) (rank 8 can play in December)
       ], else: [
         { s: 'hanne', f: 'neutral', t: "You came back up. All of you. I counted you through the water. I held the note till I'd counted everyone." },
@@ -889,7 +889,7 @@
           { flag: 'eqx-hanne-tied' }
         ] },
         { t: "(Hold the bow still while she does it herself.)", notes: 2, then: [
-          { n: "She held the bow. Just held it, still, where Hanne wanted it, while Hanne wound the cloth with her two fingers and pulled the knot with her teeth, and it took four tries, and on the fourth it held." },
+          { n: "She held the bow. Just held it, still, where Hanne wanted it, while Hanne wound the cloth with her two fingers and pulled the knot with her teeth, and it took four tries, and on the fourth it held.", sfx: 'cloth' },
           { s: 'hanne', f: 'neutral', t: "I did it." },
           { n: "She sounded as if somebody else had told her so." },
           { s: 'hanne', f: 'neutral', t: "You held it and I did it." },
@@ -908,9 +908,9 @@
           { s: 'solar', f: 'sad', t: "That's what it came through." },
           { n: "Hanne listened without stopping the note. When it ran out of bow she drew another." },
           { s: 'hanne', f: 'neutral', t: "I know." },
-          { s: 'hanne', f: 'neutral', t: "I've always known it was my door. I could feel it at my back, every night, open, like a window open behind you in a cold room. I just didn't know whose hand was on the other side." },
+          { s: 'hanne', f: 'neutral', t: "I've always known it was my door. I could feel it at my back, every night, open, like a window open behind you in a cold room. I just didn't know {!whose hand!} was on the other side." },
           { s: 'hanne', f: 'neutral', t: "She held it for me. Nobody's ever held anything for me. And look what it let in." },
-          { s: 'solar', f: 'serious', t: "It let you go home. It let you go home, Hanne. That was what she was holding it for." },
+          { s: 'solar', f: 'serious', t: "It let you go home. {_It let you go home, Hanne._} That was what she was holding it for." },
           { n: "Hanne's bow stopped. She looked at Solar under the ringed lamp for a long time, with her breath smoking." },
           { s: 'hanne', f: 'neutral', t: "Then I'll hold it now. From this side. She can let go of her end. I'll hold mine." },
           { flag: 'eqx-hanne-door-told' }
@@ -939,7 +939,7 @@
         { s: 'hanne', f: 'neutral', t: "I sat on a train for nine days. Up and down the line. I didn't get off." },
         { s: 'hanne', f: 'neutral', t: "I thought if I got off I'd have to go somewhere, and everywhere I could go is somewhere I let it into." }
       ] },
-      { n: "Solar sat down on the step beside her. Not below. Beside. She'd stopped sitting below in the autumn." }, // Dec 13 2026 (review) (rank 6 can play in late September)
+      { n: "Solar sat down on the step beside her. Not below. Beside. She'd stopped sitting below in the autumn.", sfx: 'soft' }, // Dec 13 2026 (review) (rank 6 can play in late September)
       { choose: [
         { t: "It wasn't you who came through the door.", notes: 3, then: [
           { s: 'hanne', f: 'neutral', t: "No. I only opened it." },
@@ -964,18 +964,18 @@
       { s: 'hanne', f: 'neutral', t: "I went home with the card and sat in the chair by the window, every night, for weeks. I stopped practicing." }, // Dec 13 2026 (Kat's answers) (American spelling)
       { s: 'hanne', f: 'neutral', t: "I'd never stopped practicing in my life. Not for a day, not since I was six. I just sat." },
       { s: 'hanne', f: 'neutral', t: "And one night there was a knock. Twice. Late." },
-      { s: 'hanne', f: 'neutral', t: "Nobody had knocked on my door in two years. There was nobody to knock." },
-      { n: "A train went through under them without stopping. She waited for it." },
-      { s: 'hanne', f: 'neutral', t: "And through the door, a voice said, *open the door, it's only me.*" },
+      { s: 'hanne', f: 'neutral', t: "Nobody had knocked on my door in two years. {.There was nobody to knock..}" },
+      { n: "A train went through under them without stopping. She waited for it.", sfx: 'rattle' },
+      { s: 'hanne', f: 'neutral', t: "And through the door, a voice said, {%*open the door, it's only me.*%}" },
       { s: 'hanne', f: 'neutral', t: "It was my mother's voice. I hadn't heard it since I was five. I'd forgotten it completely; I'd have told you I didn't remember it at all." },
       { s: 'hanne', f: 'neutral', t: "And I heard it through the door, and I knew it like my own hand." },
       { s: 'hanne', f: 'neutral', t: "I knew she was dead. I want you to understand that. I wasn't confused." },
-      { s: 'hanne', f: 'neutral', t: "I knew she was dead and I knew it couldn't be her, and I got up out of the chair anyway and went to the door. Because it was the first time in my whole life anyone had come to my door asking to be let in." },
+      { s: 'hanne', f: 'neutral', t: "{~I knew she was dead~} and I knew it couldn't be her, and I got up out of the chair anyway and went to the door. Because it was the first time in my whole life anyone had come to my door asking to be let in." },
       { s: 'hanne', f: 'neutral', t: "I didn't even ask to see her hand. In the story, the children ask. I didn't ask. I just opened it." },
       { flag: 'eqx-hanne-knock-heard' },
       { n: "She stopped. The lamp buzzed. Down at the bottom of the steps the vending machine clicked over, as they do in the cold, for no reason." },
       { s: 'hanne', f: 'neutral', t: "So. Now you know." },
-      { s: 'hanne', f: 'neutral', t: "Everything that's happened this year came in because I was lonely enough to open a door to a dead woman. Decide." },
+      { s: 'hanne', f: 'neutral', t: "Everything that's happened this year came in because I was lonely enough to open a door to a dead woman. {!Decide.!}" },
       { choose: [
         { t: "Anybody would have opened it.", notes: 2, then: [
           { s: 'hanne', f: 'neutral', t: "No. Not anybody. Somebody who'd been held wouldn't have. They'd have known what it sounds like, really. They'd have known the difference." },
@@ -996,7 +996,7 @@
           { n: "When she lowered the bow her face was wet and she didn't wipe it." }
         ] }
       ] },
-      { n: "They sat until the last train. When it came, Hanne stood, and stopped; and then, instead of going down into the street, she reached into the coat and took out a folded paper, very small, worn soft at the folds, and put it into Solar's hand." },
+      { n: "They sat until the last train. When it came, Hanne stood, and stopped; and then, instead of going down into the street, she reached into the coat and took out a folded paper, very small, worn soft at the folds, and put it into Solar's hand.", sfx: 'chime' },
       { n: "Solar knew it before she unfolded it. The music paper. *Will you* and a gap, and the little gray dot where the pencil had stopped on the *u*." }, // Dec 13 2026 (review) (rank 5 can play in October on a late find)
       { s: 'hanne', f: 'neutral', t: "I kept it. I never finished it. I never will." },
       { s: 'hanne', f: 'neutral', t: "I wanted you to have the part where I didn't." }
@@ -1012,7 +1012,7 @@
         { n: "Solar went to the steps the first evening she could, because she'd been going to the steps since the summer, and because she wanted to tell somebody who'd understand what it was to hold a strand and feel it go soft, and not let go." }
       ] },
       { n: "Hanne wasn't alone." },
-      { n: "Solar stopped at the bottom of the steps with the two cans of milk tea in her hands and stood there in the cold and stared." },
+      { n: "Solar stopped at the bottom of the steps with the two cans of milk tea in her hands and stood there in the cold and stared.", sfx: 'can' },
       { n: "Akihiko was on the third step down, in his running jacket, with his stopwatch round his neck on its cord, sitting with his elbows on his knees the way he sat on the pier. Mitsuru was two steps above him, in her good coat, very upright, with her gloves in her lap." },
       { n: "Elizabeth stood by the rail with her hands folded, in her black coat, buttoned to the throat the same as Hanne's. Hanni was sitting right up beside Hanne on the top step with a blanket round both of their shoulders, the dorm's, the green one from the lounge couch, talking." },
       { n: "Haechan was at the very bottom, on the last step, with his hood up, and he looked up at Solar as she came and lifted one hand off his knee." },
@@ -1031,7 +1031,7 @@
       { s: 'elizabeth', f: 'sad', t: "I wanted to see who'd been holding the other end. I hadn't ever looked at her properly. Not until this winter. I only ever held her door. One should look at the people whose doors one holds." },
       { s: 'hanni', f: 'happy', t: "And I came because Akihiko-senpai said *there's someone on the station steps who's been cold since the summer* at breakfast, and then looked at his eggs like he hadn't said it." },
       { s: 'hanni', f: 'happy', t: "I'm not an idiot. I brought the blanket. I'm not taking it back." },
-      { n: "Haechan, at the bottom, hadn't offered one. He moved up a step to make room, and Solar sat down beside him, and he put his shoulder against hers and left it there." },
+      { n: "Haechan, at the bottom, hadn't offered one. He moved up a step to make room, and Solar sat down beside him, and he put his shoulder against hers and left it there.", sfx: 'soft' },
       { s: 'solar', f: 'neutral', t: "And you?" },
       { s: 'haechan', f: 'neutral', t: "Hanni left the dorm with a blanket and a face. I followed the blanket." },
       { s: 'solar', f: 'smirk', t: "That's your whole reason." },
@@ -1040,7 +1040,7 @@
       { choose: [
         { t: "(Go up and give her the tea.)", notes: 3, then: [
           { n: "She went up the steps between them, past Akihiko's knees and Mitsuru's gloves, and put the can into Hanne's hand, and Hanne closed her two fingers round it and held it against her chest under the blanket." },
-          { s: 'hanne', f: 'neutral', t: "There are so many people on my step. I don't know what to do." },
+          { s: 'hanne', f: 'neutral', t: "There are so many people on my step. {.I don't know what to do..}" },
           { s: 'solar', f: 'happy', t: "You don't have to do anything. That's the whole thing." }
         ] },
         { t: "(Stay where you are. Let it be theirs.)", notes: 3, then: [
@@ -1052,7 +1052,7 @@
           { s: 'hanne', f: 'neutral', t: "Six. Forty thousand and two, and then six." },
           { s: 'hanne', f: 'neutral', t: "That's not many." },
           { n: "Her voice went." },
-          { s: 'hanne', f: 'neutral', t: "That's not many at all. Why does it feel like so many." }
+          { s: 'hanne', f: 'neutral', t: "That's not many at all. {_Why does it feel like so many._}" }
         ] }
       ] },
       { n: "Nobody made a speech. Nobody said anything about the year or the rope or the field." }, // Dec 13 2026 (review) (the rope was Friday; rank 10 can play later)
@@ -1083,7 +1083,7 @@
       { n: "Six people on the station steps in the cold listened to it, and the evening crowd came up out of the stairwell and parted round them, as it always had; and then, one by one, some of them didn't." }, // Dec 13 2026 (review) (Elizabeth stands at the rail)
       { n: "A woman with shopping stopped at the bottom and stood for the length of the note. A boy in a Gekkoukan blazer. The man from the konbini by the ramp, in his apron, with his arms folded. Nobody had asked them either." },
       { n: "When the note ended Hanne lowered the bow on its blue strip and looked at all of them; at the step full of people, and the people at the bottom of it, and the lamp, and the street." },
-      { s: 'hanne', f: 'neutral', t: "So this is what it's like." },
+      { s: 'hanne', f: 'neutral', t: "{.So this is what it's like..}" },
       { n: "She didn't say what. Hanni's arm was round her under the blanket, and Mitsuru had put one gloved hand flat on the step beside her shoe, and Akihiko's shoulder was against her knee." },
       { n: "Elizabeth at the rail had taken off one glove, finger by finger, and laid her bare hand very lightly on the top of Hanne's head, the way you'd bless someone, or check them for a fever." },
       { n: "Every one of them was holding on to some part of her. Nobody had planned it. Nobody had asked." },
@@ -1109,7 +1109,7 @@
         { t: "(Stay till the last train.)", then: [{ n: "She stayed till the last train. When the tones came down the stairwell, Hanne stopped, and they listened to the train come and go together, and neither of them got on it." }] },
         { t: "Hanne.", then: [
           { n: "The note went up, a little, at the end. It still did that." },
-          { s: 'hanne', f: 'neutral', t: "I'm never going to stop it doing that. You should know." }
+          { s: 'hanne', f: 'neutral', t: "I'm never going to stop it doing that. {.You should know..}" }
         ] }
       ] }
     ] },
@@ -1118,7 +1118,7 @@
       { n: "Somebody had been to the steps before her. There was a can of hot milk tea on the top step, unopened, and another one beside Hanne, half drunk, and a third by the rail." },
       { s: 'solar', f: 'surprised', t: "Who's been here?" },
       { s: 'hanne', f: 'neutral', t: "I don't know. It happens most evenings now. People I don't know. Nobody says anything. They leave a can and go on." },
-      { s: 'hanne', f: 'neutral', t: "I've started counting again. Not the people who go past. The cans." },
+      { s: 'hanne', f: 'neutral', t: "I've started counting again. Not the people who go past.{|} The cans." },
       { choose: [
         { t: "How many?", then: [
           { s: 'hanne', f: 'neutral', t: "Enough. Enough to stop counting." },
@@ -1138,10 +1138,10 @@
       { s: 'hanne', f: 'neutral', t: "I thought, at least it's a card. At least somebody had to sit down and write a card." },
       { choose: [
         { t: "(Take the pencil. Fix the last letter.)", then: [
-          { n: "She took the three inches of pencil and turned the *a* into an *e*. It took one stroke. Hanne watched her do it like somebody watching a splinter come out of her own hand." },
+          { n: "She took the three inches of pencil and turned the *a* into an *e*. It took one stroke. Hanne watched her do it like somebody watching a splinter come out of her own hand.", sfx: 'scratch' },
           { s: 'hanne', f: 'neutral', t: "Oh." },
-          { s: 'hanne', f: 'neutral', t: "It was that small. All this time it was only that small." },
-          { n: "She held the card up to the lamp. Then she stood it on the top step, facing the street, where a place card goes." }
+          { s: 'hanne', f: 'neutral', t: "{_It was that small._} All this time it was only that small." },
+          { n: "She held the card up to the lamp. Then she stood it on the top step, facing the street, where a place card goes.", sfx: 'set-down' }
         ] },
         { t: "(Leave it. Write a new one.)", then: [
           { n: "Solar tore a page out of her notebook and folded it so it would stand, and wrote the name on it, properly, and under it, because a place card ought to say where: *top step.*" },
@@ -1162,7 +1162,7 @@
       { choose: [
         { t: "(Hold it anyway. As long as the bow lasts.)", then: [
           { n: "She held it. It shook and she held it, and somewhere past the middle of the bow the scrape went out of it and there was only the note, low, level, not going anywhere." },
-          { s: 'hanne', f: 'neutral', t: "There." },
+          { s: 'hanne', f: 'neutral', t: "{.There..}" },
           { n: "Very quietly, against the back of her head." },
           { s: 'hanne', f: 'neutral', t: "That's a door, held still. You're holding one. Can you feel how much it wants to swing?" }
         ] },
@@ -1192,8 +1192,8 @@
           { s: 'hanne', f: 'neutral', t: "If it had fallen apart without me I'd have had to believe I'd mattered there, and I never did. I mattered on a step. I'd rather know which." }
         ] },
         { t: "(Don't ask. Move up beside her.)", then: [
-          { n: "Solar moved up onto the top step. Hanne made room, and shared the blanket without being asked, which was new, and went on." },
-          { s: 'hanne', f: 'neutral', t: "I came back on the nine-forty. I got off here. I knew which stop was mine. I didn't have to think about it." }
+          { n: "Solar moved up onto the top step. Hanne made room, and shared the blanket without being asked, which was new, and went on.", sfx: 'cloth' },
+          { s: 'hanne', f: 'neutral', t: "I came back on the nine-forty. I got off here. {.I knew which stop was mine..} I didn't have to think about it." }
         ] }
       ] },
       { n: "She played the late entry afterward. One note, a beat behind where it should have come. Then she played it on time, and looked at the bow as if it had done that on its own." }
@@ -1215,7 +1215,7 @@
           { n: "Her mother laughed and came up and got her, right up, to the top step." },
           { s: 'steps-mother', t: "Thank you." },
           { n: "She said it to Hanne's face, and took the child down by the hand. Hanne watched them all the way to the corner." },
-          { s: 'hanne', f: 'neutral', t: "She said thank you. To me." },
+          { s: 'hanne', f: 'neutral', t: "She said thank you.{|} To me." },
           { s: 'hanne', f: 'neutral', t: "She had to come up five steps to get her, and she came up all five." }
         ] },
         { t: "(Say nothing. Let Hanne do it.)", then: [
@@ -1245,7 +1245,7 @@
   const moment = (id, after, until, slot, place, bg, music, scene, more) => DL.push({ id, slot, after, until, flags: ['eqx-hanne-found'],
     label: 'The step', place, time: slot === 'early' ? 'Morning' : slot === 'late' ? 'Late' : 'Evening', bg, music, scene, ...more });
   moment('eqx-hanne-m-drawer', '7/12', '8/10', 'late', 'Iwatodai Dorm · Her Room', 'solar-dormroom-night', 'night', [
-    { n: "She took the sheet out from inside the cover of her math book and looked at it under the desk lamp. Four bars in pencil. Five lines, a scatter of dots with tails, an arc over the last one. It might as well have been a map of somewhere with no names on it." },
+    { n: "She took the sheet out from inside the cover of her math book and looked at it under the desk lamp. Four bars in pencil. Five lines, a scatter of dots with tails, an arc over the last one. It might as well have been a map of somewhere with no names on it.", sfx: 'book-open' },
     { n: "She couldn't read it. But she'd heard it, or something that went the same way, from one step behind her, and she found that if she put her finger on the first dot and didn't think, her mouth knew roughly where to go. Up. Up a little more. A turn. Then the last one, under the arc." },
     { n: "Hold it as long as you like. She held it until her breath ran out, very quietly, so nobody in the hall would hear, and then sat with the paper flat under her hand, oddly out of breath, as if she'd carried something up a flight of stairs for somebody." }
   ], { flags: ['eqx-hanne-found', 'eqx-hanne-bars'] });
@@ -1263,7 +1263,7 @@
     { n: "She left it too. It was the only proof she'd ever seen, by daylight, that the evenings happened." }
   ], { flags: ['eqx-hanne-found', 'eqx-hanne-tea'], schoolOnly: true });
   moment('eqx-hanne-m-riceball', '10/1', '10/20', 'evening', 'Iwatodai Dorm · Kitchen', 'iwatodaidorm-kitchen-night', 'tender', [
-    { n: "She made two. Salmon, because there was salmon. She pressed them the way she'd been shown, wet hands, three turns, and wrapped the second one in film and then in a clean cloth, and put it in her coat pocket where it would stay warm against her side." },
+    { n: "She made two. Salmon, because there was salmon. She pressed them the way she'd been shown, wet hands, three turns, and wrapped the second one in film and then in a clean cloth, and put it in her coat pocket where it would stay warm against her side.", sfx: 'cloth' },
     { s: 'shinjiro', f: 'neutral', t: "Salt goes on your hands. Not in the rice." },
     { n: "He said it from the stove without turning round, and slid the dish of salt down the counter with two fingers, and went back to his pot." },
     { n: "He didn't ask who the second one was for. Nobody in the kitchen did. In a house this full, an extra of anything explained itself." },
@@ -1279,7 +1279,7 @@
   moment('eqx-hanne-m-empty', '12/26', '1/7', 'evening', 'Iwatodai Station · Steps', 'eqx-station-steps-winter', 'night', [
     { n: "The step was empty again. It had been empty for a week. The lamp buzzed over a crust of old snow and nothing, and the vending machine at the bottom glowed for nobody, and Solar stood on the second step from the top with a hot can going cold in each hand." },
     { n: "Across the road a runner went past in a gray jacket, not fast, and didn't look over, in the careful way of somebody who had been asked a long time ago not to look over. He slowed at the corner. He was still at the corner when she turned round." },
-    { n: "She put one can on the top step, at the side, against the wall, where the dry patch would have been if there'd been anyone to keep it dry." },
+    { n: "She put one can on the top step, at the side, against the wall, where the dry patch would have been if there'd been anyone to keep it dry.", sfx: 'set-down' },
     { s: 'solar', f: 'sad', t: "Hanne." },
     { n: "She said it to the street. Nothing went up instead of down." },
     { n: "In the morning the can was gone. That could have been anyone. She decided who it had been, and went on deciding it every evening until the step had someone on it again." }
