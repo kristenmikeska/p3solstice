@@ -94,8 +94,9 @@
      slot), on an Open slot or the party row to add, or on the Bench to bench. FemcMenu.partyPlace applies menu.js's own
      rules and re-renders; a plain click still toggles as before. Solar's card never lifts. ── */
   let drag = null;
-  function dropTarget(x, y) {
-    const el = document.elementFromPoint(x, y), grid = drag && drag.grid;
+  function dropTarget(x, y, d) {
+    d = d || drag;
+    const el = document.elementFromPoint(x, y), grid = d && d.grid;
     if (!el || !grid || !grid.contains(el)) return null;
     const row = grid.querySelector('.eqx-pa-row'), card = el.closest('.eqx-pa-card, .eqx-pa-open');
     if (card && row && row.contains(card)) {
@@ -123,7 +124,7 @@
     const eat = e => { e.stopPropagation(); e.preventDefault(); };
     document.addEventListener('click', eat, true); setTimeout(() => document.removeEventListener('click', eat, true), 0);
     if (cancel) return;
-    const t = dropTarget(ev.clientX, ev.clientY), M = W.FemcMenu;
+    const t = dropTarget(ev.clientX, ev.clientY, d), M = W.FemcMenu;
     if (!t || !M || !M.partyPlace) return;
     const inNow = d.wrap.closest('.eqx-pa-row');
     if (t.to < 0 && !inNow) return;                                  // bench to bench: nothing to do
@@ -171,9 +172,10 @@
      filled slot to take it out. FemcMenu.skillDrop applies the engine's own equip rules. The ghost is a small name tag on
      document.body (fixed, styled inline, so it doesn't need the menu's scoped CSS). ── */
   let sd = null;
-  function sdTarget(x, y) {
+  function sdTarget(x, y, d) {
+    d = d || sd;
     const el = document.elementFromPoint(x, y);
-    if (!el || !sd || !sd.lib.contains(el)) return null;
+    if (!el || !d || !d.lib.contains(el)) return null;
     const slot = el.closest('.g-lib-slot[data-slot]');
     if (slot) return { el: slot, to: +slot.dataset.slot };
     const all = el.closest('.g-lib-all');
@@ -195,7 +197,7 @@
     const eat = e => { e.stopPropagation(); e.preventDefault(); };
     document.addEventListener('click', eat, true); setTimeout(() => document.removeEventListener('click', eat, true), 0);
     if (cancel) return;
-    const t = sdTarget(ev.clientX, ev.clientY), M = W.FemcMenu;
+    const t = sdTarget(ev.clientX, ev.clientY, d), M = W.FemcMenu;
     if (!t || !M || !M.skillDrop) return;
     if (t.to < 0 && d.src.lib) return;                                   // list to list: nothing to do
     M.skillDrop(d.src, t.to);

@@ -214,3 +214,13 @@ html.eqx-sd-dragging, html.eqx-sd-dragging * { cursor: grabbing !important; }
 .g-lib .eqx-sd-lifted { opacity: .4; }
 .g-lib .g-lib-slot.eqx-sd-over { outline: 3px solid #f6efe9; outline-offset: 2px; }
 .g-lib .g-lib-all.eqx-sd-over { box-shadow: inset 0 0 0 3px #ff5a5f; }
+/* Dec 31 2026: Solar's build presets + Clear (menu.js libPresetBar), Equinox palette. */
+.g-lib .g-lib-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.g-lib .g-lib-pre { display: inline-flex; border: 1px solid #4a0a12; background: #0a0304; transform: skewX(-8deg); }
+.g-lib .g-lib-pre > button { transform: skewX(8deg); border: 0; background: none; color: #f6efe9; font: italic 800 12px/1 "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; cursor: pointer; }
+.g-lib .g-lib-pre > button small { color: #ff5a5f; font-size: 11px; }
+.g-lib .g-lib-pre > .g-lib-pre-save { color: #9a7f7c; border-left: 1px solid #4a0a12; font-size: 10px; }
+.g-lib .g-lib-pre > button:is(:hover, :focus-visible):not(:disabled) { background: #f6efe9; color: #0a0304; outline: none; }
+.g-lib .g-lib-pre > button:disabled { color: #4a3a39; cursor: default; }
+.g-lib .g-lib-pre.on { border-color: #d7102c; box-shadow: 3px 3px 0 #8f0b1f; }
+.g-lib .g-lib-clear { margin-left: auto; }

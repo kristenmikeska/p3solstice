@@ -299,9 +299,42 @@ window.FemcMenu = (() => {
       : `<button type="button" class="g-btn pink" data-lib-equip>Swap in…</button>`;
     const hint = sel.pick ? `<p class="g-sk-why">Pick a slot for ${esc(D().skills[sel.pick].name)}.</p>` : sel.libSlot != null ? `<p class="g-sk-why">Slot ${sel.libSlot + 1} picked: choose a skill for it.</p>` : '';
     return `<div class="g-lib">
-      <section class="g-lib-slots"><h3>In her slots <small>${k.slots.length} / ${N}</small></h3><ol>${slots}${sig}</ol><p class="g-note">Swap freely outside a fight. In battle she uses these eight.</p></section>
+      <section class="g-lib-slots"><h3>In her slots <small>${k.slots.length} / ${N}</small></h3>${libPresetBar(k)}<ol>${slots}${sig}</ol><p class="g-note">Swap freely outside a fight. In battle she uses these eight.</p></section>
       <section class="g-lib-all"><h3>Every skill she knows <small>${k.library.length}</small></h3><div class="g-lib-f" role="tablist">${LIB_F.map(([id, nm]) => `<button type="button" class="g-chip${f === id ? ' on' : ''}" data-libf="${id}">${nm}</button>`).join('')}</div><ul>${rows}</ul></section>
       <aside class="g-sk-detail g-lib-detail">${s ? `<p class="g-kicker">${esc(LIB_F.find(x => x[0] === libKind(sel.lib))[1])}${costTxt(s) ? ' · ' + esc(costTxt(s)) : ''}</p><h3 class="g-sk-name">${skIcon(sel.lib)} ${esc(s.name)}</h3><p>${esc(s.desc || '')}</p>${hint}${action}` : '<p class="g-note">She doesn’t know any skills yet.</p>'}</aside></div>`;
+  }
+  // Dec 31 2026 (Equinox, Kat: "a reset button / clear button for the skill slots, perhaps a preset option ... multiple solar
+  // builds"): Clear empties her eight slots; four presets (S.skillPresets, in the playthrough save) each remember a slot
+  // list: Save stores the slots as they are now, the preset's name loads it (skills she no longer knows are skipped).
+  // Equinox only (FEMC_GAME_CONFIG.id); Solstice's list is unchanged.
+  const PRESETS = 4, presetsOn = () => (window.FEMC_GAME_CONFIG || {}).id === 'equinox';
+  const presets = () => { const a = Array.isArray(S().skillPresets) ? S().skillPresets : (S().skillPresets = []); while (a.length < PRESETS) a.push(null); return a; };
+  function libPresetBar(k) {
+    if (!presetsOn()) return '';
+    const P = presets(), same = p => p && p.slots.length === k.slots.length && p.slots.every((x, i) => x === k.slots[i]);
+    return `<div class="g-lib-presets" role="group" aria-label="Builds">${P.slice(0, PRESETS).map((p, i) => `<span class="g-lib-pre${p ? '' : ' none'}${same(p) ? ' on' : ''}">`
+      + `<button type="button" class="g-lib-pre-load" data-preset-load="${i}"${p ? '' : ' disabled'} title="${p ? esc(p.slots.map(x => (D().skills[x] || {}).name || x).join(', ')) : 'Empty: press Save to keep the slots you have now'}">Build ${i + 1}${p ? ` <small>${p.slots.length}</small>` : ''}</button>`
+      + `<button type="button" class="g-lib-pre-save" data-preset-save="${i}" title="Save the slots you have now as Build ${i + 1}">Save</button></span>`).join('')}`
+      + `<button type="button" class="g-btn small g-lib-clear" data-lib-clear${k.slots.length ? '' : ' disabled'}>Clear slots</button></div>`;
+  }
+  function libClear() {
+    const b = bsave(), k = kitOf('solar');
+    k.slots.slice().forEach(id => E().unequipSkill(b, id));
+    sel.libSlot = null; sel.pick = null; G.sfx('femc-hover'); G.saveQuiet(); G.toast('note', 'Her slots are empty.');
+  }
+  function libPresetSave(i) {
+    const k = kitOf('solar'), P = presets();
+    if (!k.slots.length) { G.toast('note', 'Her slots are empty: nothing to save.'); G.sfx('femc-hover'); return; }
+    P[i] = { slots: k.slots.slice() }; G.sfx('femc-click'); G.saveQuiet(); G.toast('note', `Saved as Build ${i + 1}.`);
+  }
+  function libPresetLoad(i) {
+    const p = presets()[i]; if (!p) return;
+    const b = bsave(), k = kitOf('solar');
+    k.slots.slice().forEach(id => E().unequipSkill(b, id));
+    let put = 0, miss = 0;
+    p.slots.forEach(id => { if (E().equipSkill(b, id, null).ok) put++; else miss++; });
+    sel.libSlot = null; sel.pick = null; G.sfx('femc-click'); G.saveQuiet();
+    G.toast('note', `Build ${i + 1} loaded${miss ? ` (${miss} skill${miss === 1 ? '' : 's'} she doesn’t know any more left out)` : ''}.`);
   }
   function libEquip(id, i) {
     const b = bsave(), r = E().equipSkill(b, id, i);
@@ -387,6 +420,9 @@ window.FemcMenu = (() => {
       else { sel.pick = id; G.sfx('femc-hover'); again('[data-slot="0"]'); return; }
       again(`[data-lib="${id}"]`);
     }
+    el.querySelector('[data-lib-clear]')?.addEventListener('click', () => { libClear(); again('[data-lib-clear]'); });
+    el.querySelectorAll('[data-preset-save]').forEach(bt => bt.addEventListener('click', () => { libPresetSave(+bt.dataset.presetSave); again(`[data-preset-save="${bt.dataset.presetSave}"]`); }));
+    el.querySelectorAll('[data-preset-load]').forEach(bt => bt.addEventListener('click', () => { libPresetLoad(+bt.dataset.presetLoad); again(`[data-preset-load="${bt.dataset.presetLoad}"]`); }));
     el.querySelector('[data-lib-equip]')?.addEventListener('click', equipPressed);
     el.querySelector('[data-lib-remove]')?.addEventListener('click', () => {
       const id = sel.lib; E().unequipSkill(bsave(), id); sel.libSlot = null; G.sfx('femc-hover'); G.saveQuiet();
