@@ -437,9 +437,9 @@
       let L = skipped ? [{ t: 'Solar reads her slips, laughs, and runs them all with Hanni, who fits none of them and all of them.' /* NEW */ }] : sayL.slice();
       L.push({ stand: null, t: `${ok} of ${deck.length} slips. 3-F gets the points either way, because the judge likes Hanni.` });
       if (T.eer && !skipped) L = L.concat([() => F.classList.add('eer'), cgIf(T, 'nobody'),
-        { t: 'The last slip was in red pencil. Solar ran to the line holding a hand that wasn’t there, and it felt like a hand. Cold, and very small.', red: true },
+        { sfx: 'glitch', t: 'The last slip was in red pencil. Solar ran to the line holding a hand that wasn’t there, and it felt like a hand. Cold, and very small.', red: true },
         () => T.cg(null),
-        { t: 'The judge stamped it OK without looking up. When Fuuka checks the slips afterwards for the scoreboard, there are only three.' }, () => F.classList.remove('eer')]);
+        { sfx: 'tap', t: 'The judge stamped it OK without looking up. When Fuuka checks the slips afterwards for the scoreboard, there are only three.' }, () => F.classList.remove('eer')]);
       T.scene(F, L, () => { hud.remove(); if (B.isConnected) B.remove(); done({ won: ok >= 2, grade: skipped ? 'C' : ok >= deck.length ? 'A' : ok >= 2 ? 'B' : 'C', ok }); });
     }
     slip();
@@ -448,7 +448,7 @@
   /* ══ evening · the closing and the walk home ══ */
   const HOME = {
     haechan: [{ who: 'haechan', m: 'neutral', t: 'My legs are gone. I’m going to need you to carry me.' }, { who: 'solar', m: 'happy', t: 'No.' }, { who: 'haechan', m: 'smirk', t: 'Worth a try.' },
-      { t: 'He carries her bag instead, and his headband, and hers, and walks very slowly on purpose so the walk lasts.' }],
+      { sfx: 'bag', t: 'He carries her bag instead, and his headband, and hers, and walks very slowly on purpose so the walk lasts.' }],
     jungwon: [{ who: 'jungwon', m: 'flustered', t: 'For the record, 3-C was robbed. For the record, I’m glad it was you.' }, { t: 'He walks her to the corner and then past it and then all the way.' }],
     minji: [{ who: 'minji', m: 'happy', t: 'You ran the last leg like you meant it.' /* NEW (was "the third leg": Solar anchors) */ }, { t: 'From Minji, that’s a medal. Solar wears it all the way home.' }],
     jihoon: [{ who: 'jihoon', m: 'neutral', t: 'I’m not supposed to walk home with the enemy.' }, { t: 'He does anyway, and buys them both ice lollies with the change from his class’s snack fund, which is technically theft.' }],
@@ -471,18 +471,18 @@
     const L = [{ k: '10/11 · 4:30 p.m.<small>The closing</small>',
       t: first ? 'Final scores: 3-F first, and the class tent chants it until the teachers make them stop.'
         : `Final scores: 3-F ${ORD[Math.min(3, place - 1 + (slips >= 2 ? 0 : 1))]}, and ${T.came('junpei') ? 'Junpei demands' : 'the whole tent demands'} a recount.` }];
-    if (first) L.push(prop(RLY, 5, '50%', 30), { t: 'The trophy is tiny and dented and goes straight on 3-F’s tent pole. Somebody ties a headband round its neck.' /* NEW */ });
+    if (first) L.push(prop(RLY, 5, '50%', 30), { sfx: 'metal', t: 'The trophy is tiny and dented and goes straight on 3-F’s tent pole. Somebody ties a headband round its neck.' /* NEW */ });
     // the class photo (CG11 not made: the banner and a flash stand in; cgIf shows the CG once it's cut)
-    L.push(prop(GR, 3, '50%', 34), { t: 'Everyone crowds in front of the tent for the class photo, under the banner with the red sun and the black bird.' /* NEW */ },
+    L.push(prop(GR, 3, '50%', 34), { sfx: 'click', t: 'Everyone crowds in front of the tent for the class photo, under the banner with the red sun and the black bird.' /* NEW */ },
       () => T.fx(F, 'flash'), cgIf(T, 'class'), { t: T.came('haechan') && T.came('junpei') ? 'Half of 3-F blinks. Haechan is doing something with his hand behind Junpei’s head. Fuuka says it’s the best one yet.' /* NEW */ : 'Half of 3-F blinks. Somebody’s doing bunny ears. It’s the best one yet.' /* NEW */ },
       () => { T.cg(null); if (dress) dress.remove(); dress = null; });
     if (T.eer) L.push(
-      { bg: BG('dusk'), k: '10/11 · dusk', t: 'At the gate Solar realizes she left her headband in the tent. She goes back alone. The field is empty and red.' }, // Dec 13 2026 (Kat's answers) (American spelling)
+      { sfx: 'steps-grass', bg: BG('dusk'), k: '10/11 · dusk', t: 'At the gate Solar realizes she left her headband in the tent. She goes back alone. The field is empty and red.' }, // Dec 13 2026 (Kat's answers) (American spelling)
       () => F.classList.add('eer'),
-      { bg: BG('lane7'), t: 'The PA crackles on. A girl’s voice, cheerful, a little slow: “Final call for the relay. Runner for 3-F to lane seven, please. Lane seven.”', red: true },
+      { sfx: 'glitch', bg: BG('lane7'), t: 'The PA crackles on. A girl’s voice, cheerful, a little slow: “Final call for the relay. Runner for 3-F to lane seven, please. Lane seven.”', red: true },
       prop(RLY, 0, '58%', 26),
       { t: '(Solar looks at the track.) Six lanes. The lines are freshly chalked. In the seventh, the one that isn’t there, on the grass beside the outside lane, a red baton is lying on the ground. Waiting to be picked up.' },
-      { t: 'She doesn’t pick it up. She walks back to the gate without running, which is the hardest thing she’s done all day.' /* NEW */ },
+      { sfx: 'steps-grass', t: 'She doesn’t pick it up. She walks back to the gate without running, which is the hardest thing she’s done all day.' /* NEW */ },
       () => { F.classList.remove('eer'); if (dress) dress.remove(); dress = null; });
     const list = Object.keys(HOME).filter(T.came);
     const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.home = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },

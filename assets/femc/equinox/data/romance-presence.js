@@ -29,12 +29,12 @@
   /* ── Akihiko ── */
   add('eqx-rp-akihiko-dec', 'akihiko', { slot: 'early', after: '12/7', until: '12/12', schoolOnly: true, place: 'Port Island · Pier', time: 'Early Morning', bg: 'port-island-pier', music: 'tender',
     cast: { solar: 'Solar', akihiko: 'Akihiko' }, scene: [
-    N("Half past six, the bay the color of pewter, and the boards of the pier white with a frost nobody had walked on yet but him. She stood at the gate with his stopwatch in her glove and watched him come in out of the dark at the far end, small, then not small, his breath going out behind him like a scarf."),
+    { n: "Half past six, the bay the color of pewter, and the boards of the pier white with a frost nobody had walked on yet but him. She stood at the gate with his stopwatch in her glove and watched him come in out of the dark at the far end, small, then not small, his breath going out behind him like a scarf.", sfx: 'run-wood' },
     N("He ran past the white saucers on the bollards without turning his head. That was how she knew he'd counted them."),
-    A('neutral', "Time."),
+    A('neutral', "{~Time.~}"),
     S('neutral', "Fifty-five."),
     A('competitive', "Fifty-five. It's the frost. I'm not making excuses. It's the frost."),
-    N("He bent over with his hands on his knees and steam came off his back. Then he straightened, and looked at her standing there in her coat with her nose red, holding his stopwatch in both hands as if it were a bird."),
+    { n: "He bent over with his hands on his knees and steam came off his back. Then he straightened, and looked at her standing there in her coat with her nose red, holding his stopwatch in both hands as if it were a bird.", sfx: 'click' },
     A('earnest', "You don't have to come down for these. It's dark. It's six in the morning. I'd know the time anyway."),
     { choose: [
       { t: "I like watching you come back.", then: [
@@ -48,19 +48,19 @@
     ] },
     N("He pulled her gloves off, one and then the other, and put her hands between his: taped, hot, rough at the knuckles. He held them the way he'd been taught to hold nothing in his life, loosely, with room in it."),
     A('earnest', "One more. Out and back. Then I'm walking you to school and I'm not letting go of this one on the monorail. People can look."),
-    N("He kissed her first, though. Salt and cold and a mouth still short of breath, his forehead wet against hers, her back against the gatepost and his open hand flat on the wood beside her head. Then he ran the three hundred and twelve again, and at the turn, out at the end where it was still dark, she saw him touch the last board with his foot twice. One for the pier. One, she found out later, for the road.")
+    { n: "He kissed her first, though. Salt and cold and a mouth still short of breath, his forehead wet against hers, her back against the gatepost and his open hand flat on the wood beside her head. Then he ran the three hundred and twelve again, and at the turn, out at the end where it was still dark, she saw him touch the last board with his foot twice. One for the pier. One, she found out later, for the road.", sfx: 'creak' }
   ] });
 
   add('eqx-rp-akihiko-jan', 'akihiko', { slot: 'late', after: '1/23', until: '1/31', place: "Iwatodai Dorm · Hallway", time: 'Late Night', bg: 'iwatodaidorm-hallway', music: 'night',
     cast: { solar: 'Solar', akihiko: 'Akihiko' }, scene: [
-    N("There was a sound outside her door at one in the morning. Regular. Soft. Something breathing out through its teeth, and a board taking weight, and letting it go."),
-    N("She listened to it for a full minute with the blanket up to her chin and her heart going. That January, a sound in the hall was a thing you listened to first. Then she heard it say, very quietly, *two ninety-eight*, and got up."),
-    N("Akihiko was on the hall floor in front of her door in a T-shirt and track pants, doing push-ups."),
-    A('surprised', "...Three hundred. I was going to stop at three hundred and twelve. I wasn't going to knock."),
+    { n: "There was a sound outside her door at one in the morning. Regular. Soft. Something breathing out through its teeth, and a board taking weight, and letting it go.", sfx: 'creak' },
+    N("She listened to it for a full minute with the blanket up to her chin and her heart going. That January, a sound in the hall was a thing you listened to first. Then she heard it say, very quietly, {.*two ni.}nety-eight*, and got up."),
+    { n: "Akihiko was on the hall floor in front of her door in a T-shirt and track pants, doing push-ups.", sfx: 'thud' },
+    A('surprised', "...Three hundred. I was going to stop at three hundred and twelve. {.I wasn't going to knock..}"),
     S('neutral', "Why are you doing them here?"),
     A('earnest', "Because I can't sleep, and I can't run, because it's one in the morning and there's the rule. And if I do them in my room I'm two doors away from yours. Out here I'm none."),
     N("He sat back on his heels. His hands were bare. No tape. The knuckles were split across two of them, new, and he saw her see it."),
-    A('serious', "The bag. Downstairs. After the field. I'm not proud of it."),
+    A('serious', "The bag. Downstairs. After the field. {_I'm not proud of it._}"),
     { choose: [
       { t: "(Take his hands. Bring him in.)", then: [
         N("She took him by both wrists and walked backward into her room, and he came on his knees for the first step and then got up, like a man being led out of water."),
@@ -73,22 +73,22 @@
       ] }
     ] },
     { place: "Iwatodai Dorm · Solar's Room", time: 'Late Night', bg: 'eqx-solar-dormroom-night', music: 'romance', soft: true },
-    N("She cleaned the knuckles with the kit from her desk drawer. He sat on the edge of her bed and let her, and hissed once, and apologized for hissing. When she'd finished she kissed each one, which wasn't in any first-aid manual he'd read, and he'd read several."),
+    { n: "She cleaned the knuckles with the kit from her desk drawer. He sat on the edge of her bed and let her, and hissed once, and apologized for hissing. When she'd finished she kissed each one, which wasn't in any first-aid manual he'd read, and he'd read several.", sfx: 'bag' },
     A('blushing', "That's not regulation."),
     S('happy', "File a complaint."),
     N("He didn't. He pulled her down across his lap instead and kissed her the way he ran, all the way out, nothing kept back for the return: his mouth at her throat, his cut hands careful and then not careful under the hem of her pajama shirt, the heat of his skin through thin cotton, her name said low against her collarbone like a count he didn't want to lose. The bed creaked. They both froze, listening to the house. Nothing. He laughed without sound, his whole chest shaking under her hands."),
-    N("He slept there, on his side, with one arm over her and that hand lying open on the sheet. She woke once, toward four, and looked at it. Open. The whole time. She checked.")
+    N("He slept there, on his side, with one arm over her and that hand lying open on the sheet. She woke once, toward four, and looked at it. {_Open. The whole time._} She checked.")
   ] });
 
   add('eqx-rp-akihiko-feb', 'akihiko', { slot: 'after', after: '2/21', until: '2/26', schoolOnly: true, noFlags: ['dead.junpei'], place: 'Gekkoukan High · Rooftop', time: 'After School', bg: 'rooftop-day-winter', music: 'tender',
     cast: { solar: 'Solar', akihiko: 'Akihiko' }, scene: [
-    N("He'd graduated a year ago and the front office still let him in on the strength of the old club jacket. He'd come for her at the last bell and brought the pads up to the roof in his gym bag: two flat leather mitts, cracked across the palms, older than either of them."),
+    { n: "He'd graduated a year ago and the front office still let him in on the strength of the old club jacket. He'd come for her at the last bell and brought the pads up to the roof in his gym bag: two flat leather mitts, cracked across the palms, older than either of them.", sfx: 'bag-drop' },
     A('neutral', "Hands up. No. Up. You're guarding your chin, not waving at a train."),
     N("The snow had gone from the roof except in the corners. The sky was the high clean blue of a day that had decided to be kind for no reason. He stood in front of her in his shirtsleeves with the mitts on and his weight on the balls of his feet, and for the first time in weeks he looked like nothing but what he was: a boy who was very good at one thing, showing it to a girl."),
     A('competitive', "Jab. Jab. Don't push it, snap it. Again. Good. Again. Now the right."),
-    N("She threw the right. It went into the mitt with a flat hard smack that surprised them both."),
-    A('surprised', "...Do that again."),
-    N("She did it again."),
+    { n: "She threw the right. It went into the mitt with a flat hard smack that surprised them both.", sfx: 'punch' },
+    A('surprised', "{~...Do that again.~}"),
+    { n: "She did it again.", sfx: 'punch' },
     A('happy', "Who taught you to turn your hip? Nobody taught you. I didn't teach you. That's just in there."),
     { choose: [
       { t: "I've been watching somebody.", then: [
@@ -102,7 +102,7 @@
         bond('akihiko')
       ] }
     ] },
-    N("He caught her last punch in the mitt and didn't give it back. He closed his hand round her fist, leather creaking, and walked her backward by it until the wire of the fence was cold between her shoulder blades."),
+    { n: "He caught her last punch in the mitt and didn't give it back. He closed his hand round her fist, leather creaking, and walked her backward by it until the wire of the fence was cold between her shoulder blades.", sfx: 'rattle' },
     A('earnest', "That's a clinch. The referee's supposed to break it."),
     S('neutral', "There's no referee."),
     A('earnest', "No."),
@@ -112,7 +112,7 @@
 
   add('eqx-rp-akihiko-mar', 'akihiko', { slot: 'early', after: '3/1', until: '3/3', schoolOnly: true, place: 'Iwatodai Dorm · Front', time: 'Early Morning', bg: 'iwatodaidorm-front-winter', music: 'tender',
     cast: { solar: 'Solar', akihiko: 'Akihiko' }, scene: [
-    N("He was waiting on the dorm step when she came out, with his bag over his shoulder and no stopwatch. She looked for it. The cord wasn't round his neck."),
+    { n: "He was waiting on the dorm step when she came out, with his bag over his shoulder and no stopwatch. She looked for it. The cord wasn't round his neck.", sfx: 'door-close' },
     A('neutral', "I didn't time it this morning. I just ran it."),
     S('surprised', "You always time it."),
     A('earnest', "I know. I got to the gate and I didn't want a number. I wanted to have been out there. That's all. I didn't know you could run for that."),
@@ -120,7 +120,7 @@
     { choose: [
       { t: "(Take his hand. See what it does.)", then: [
         N("She took it. It opened. It opened before she'd closed her own, and his fingers went through hers and stayed, and he looked down at the two hands as if one of them had finally learned a trick he'd been teaching it all winter."),
-        A('happy', "There. Did you see that? I didn't tell it to."),
+        A('happy', "There. Did you see that? {_I didn't tell it to._}"),
         bond('akihiko')
       ] },
       { t: "What do you want this week?", then: [
@@ -134,10 +134,10 @@
   /* ── Jihoon ── */
   add('eqx-rp-jihoon-dec', 'jihoon', { slot: 'after', after: '12/7', until: '12/12', schoolOnly: true, place: 'Paulownia Mall · Game Panic', time: 'After School', bg: 'gamepanic-inside', music: 'city',
     cast: { solar: 'Solar', jihoon: 'Jihoon' }, scene: [
-    N("Game Panic in December smelled of wet coats and the heater burning dust. He'd got the two-player cabinet at the back, the one with the cracked second stick, and was holding it against a line of middle-schoolers by sheer force of personality."),
+    { n: "Game Panic in December smelled of wet coats and the heater burning dust. He'd got the two-player cabinet at the back, the one with the cracked second stick, and was holding it against a line of middle-schoolers by sheer force of personality.", sfx: 'beep' },
     JH('happy', "There she is. Sit. No, you're player one. I've decided. I'm being generous, write it down, it won't happen twice."),
     N("The bench was made for children. Their legs touched from hip to knee. He didn't move his. He pushed his sleeves up to play, and there was the number on the inside of his wrist, in blue biro, with a small tick beside it in somebody else's hand."),
-    N("He let her win the first round. She knew, because he was terrible at letting people win: he sighed like a man donating a kidney."),
+    { n: "He let her win the first round. She knew, because he was terrible at letting people win: he sighed like a man donating a kidney.", sfx: 'coins' },
     { choose: [
       { t: "Play properly.", then: [
         JH('happy', "Oh, you want properly. Okay. Remember you asked. I want that on the record when you're crying."),
@@ -145,21 +145,21 @@
         bond('jihoon')
       ] },
       { t: "(Put your hand over his on the stick.)", then: [
-        N("His character walked off a cliff."),
-        JH('flustered', "...That's cheating. That's so much cheating. Do it again."),
+        { n: "His character walked off a cliff.", sfx: 'error' },
+        JH('flustered', "...That's cheating. {~That's so much cheating.~} Do it again."),
         bond('jihoon')
       ] }
     ] },
     N("When the credits ran out he didn't put another coin in. He turned round on the little bench with his back to the screen, so that the light of it went blue and red over the side of his face, and looked at her as though the arcade weren't there."),
     JH('neutral', "I used to come to places like this to not be anywhere. You know? Loud enough you can't think. Now I come and I'm just. Here. With my leg against a girl's leg. Thinking the whole time."),
     JH('flustered', "It's awful. Ten out of ten. Don't tell anyone."),
-    N("He kissed her behind the cabinet, in the gap by the fire door where the change machine hummed, with one hand braced on the wall over her head and the other in the back pocket of her skirt like he'd paid rent on it. He tasted of melon soda. He kissed like he talked, a lot and all at once, and then, when she bit his lip, like he'd run out of things to say. Somebody's high score played its little tune over and over. Neither of them had earned it.")
+    { n: "He kissed her behind the cabinet, in the gap by the fire door where the change machine hummed, with one hand braced on the wall over her head and the other in the back pocket of her skirt like he'd paid rent on it. He tasted of melon soda. He kissed like he talked, a lot and all at once, and then, when she bit his lip, like he'd run out of things to say. Somebody's high score played its little tune over and over. Neither of them had earned it.", sfx: 'coins' }
   ] });
 
   add('eqx-rp-jihoon-jan', 'jihoon', { slot: 'late', after: '1/11', until: '1/18', place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'night',
     cast: { solar: 'Solar', jihoon: 'Jihoon' }, scene: [
     N("He still slept at the dorm. Every night since the twenty-second, on the lounge couch, under a blanket Mrs. Kim put out at ten and took in at seven without either of them ever mentioning it. The couch had his shape in it by now."),
-    N("She came down at midnight for no reason she could have given a committee. He was awake. He was lying on his back with one arm behind his head and a pen in his teeth, looking at the inside of his own wrist."),
+    { n: "She came down at midnight for no reason she could have given a committee. He was awake. He was lying on his back with one arm behind his head and a pen in his teeth, looking at the inside of his own wrist.", sfx: 'click' },
     JH('neutral', "Hey. I'm doing tomorrow's early. Is that bad luck? It feels like bad luck. Like putting the candles in before the cake's out."),
     S('neutral', "So wait till morning."),
     JH('neutral', "Yeah. Your mom ticks it at breakfast anyway. If I've already written it she looks at me like I forged a check."),
@@ -167,7 +167,7 @@
     { choose: [
       { t: "(Take the pen. Write it for him. On your own wrist.)", then: [
         N("She wrote it small, on the inside of her left wrist, where his was. Tomorrow's number. He watched her do it and didn't make a joke, and the not-joking went on so long that she looked up."),
-        JH('sad', "...Nobody's ever carried one for me. Not even for a day."),
+        JH('sad', "{....Nobody's ever carried one for me..} Not even for a day."),
         bond('jihoon')
       ] },
       { t: "You're allowed to be proud of it.", then: [
@@ -175,17 +175,17 @@
         bond('jihoon')
       ] }
     ] },
-    N("The lamp was off. The radiator ticked. His hand went up the back of her pajama shirt and lay flat on her spine, warm, not asking for anything yet, just counting the knobs of it with his thumb, one, two; and then she moved, and it asked."),
+    { n: "The lamp was off. The radiator ticked. His hand went up the back of her pajama shirt and lay flat on her spine, warm, not asking for anything yet, just counting the knobs of it with his thumb, one, two; and then she moved, and it asked.", sfx: 'tick' },
     N("He kissed her slowly, for once. As if he'd been told there'd be no test. His mouth, his jaw rough against her cheek, his breath catching when her knee slid between his; the blanket going off the back of the couch and neither of them going after it. *Quiet,* he said against her ear, laughing, *quiet, your mother's a floor up and she likes me,* and then she did something with her teeth at his collarbone and he was the one who had to be told."),
     N("Mrs. Kim took the blanket in at seven. It was folded. He'd folded it himself, square, which he had never once done, and she looked at it, and at him, and at the tick she was about to make, and made it a little bigger than usual.")
   ] });
 
   add('eqx-rp-jihoon-feb', 'jihoon', { slot: 'evening', after: '2/9', until: '2/16', noFlags: ['eqx-kept-jihoon'], place: 'Iwatodai Dorm · Kitchen', time: 'Evening', bg: 'iwatodaidorm-kitchen-night', music: 'dorm',
     cast: { solar: 'Solar', jihoon: 'Jihoon' }, scene: [
-    N("He'd been put on dishes. By whom, nobody would say, but the apron had been hung on his hook, and he had a hook now."),
+    { n: "He'd been put on dishes. By whom, nobody would say, but the apron had been hung on his hook, and he had a hook now.", sfx: 'cloth' },
     JH('neutral', "Dry. Don't stack. If you stack them wet your mom can hear it. From upstairs. Through a floor. I've tested this."),
-    N("She dried. He washed, sleeves up, foam to the elbow, talking the whole time: about Jaehyuk's new haircut, a dog he'd seen, a theory about the vending machine on the second floor. It was only when he stopped that she noticed how long he'd gone on; and that he'd washed the same bowl three times."),
-    JH('serious', "...You ever notice it's the quiet ones. Nights. That get me. Not the bad ones. The bad ones you've got something to do. It's a Tuesday with nothing in it and the dishes done."),
+    { n: "She dried. He washed, sleeves up, foam to the elbow, talking the whole time: about Jaehyuk's new haircut, a dog he'd seen, a theory about the vending machine on the second floor. It was only when he stopped that she noticed how long he'd gone on; and that he'd washed the same bowl three times.", sfx: 'plate' },
+    JH('serious', "...You ever notice it's the quiet ones. Nights. That get me. Not the bad ones. The bad ones you've got something to do. {_It's a Tuesday with nothing in it and the dishes done._}"),
     { choose: [
       { t: "So we don't finish the dishes.", then: [
         JH('happy', "That's the smartest thing anybody's said in this kitchen. I'm including your mother. Don't tell her."),
@@ -197,14 +197,14 @@
       ] }
     ] },
     N("He turned her round by the apron strings. His hands were hot from the water and smelled of dish soap, and they left wet prints on her blouse, at the waist, then higher. She put a handful of foam on his nose. He let it sit there with great dignity for about one second."),
-    N("Then he lifted her onto the draining board, among the bowls, and kissed her until the tap, which nobody had turned off, ran the sink over; his mouth open on her throat, her ankles hooked behind his knees, his thumbs pressing slow circles into the inside of her thighs through her tights and going no higher, and no lower, until she said his name in a way that wasn't a complaint."),
+    { n: "Then he lifted her onto the draining board, among the bowls, and kissed her until the tap, which nobody had turned off, ran the sink over; his mouth open on her throat, her ankles hooked behind his knees, his thumbs pressing slow circles into the inside of her thighs through her tights and going no higher, and no lower, until she said his name in a way that wasn't a complaint.", sfx: 'drip' },
     JH('flustered', "Okay. Okay. Floor's wet. Sink's a lake. I'm going to mop, and then I'm going to walk you up the stairs like a gentleman, and what happens at the top's on you."),
-    N("He mopped. It was the fastest anyone had ever mopped that kitchen.")
+    { n: "He mopped. It was the fastest anyone had ever mopped that kitchen.", sfx: 'soft' }
   ] });
 
   add('eqx-rp-jihoon-mar', 'jihoon', { slot: 'early', after: '3/1', until: '3/3', schoolOnly: true, place: 'Iwatodai Dorm · Front', time: 'Early Morning', bg: 'iwatodaidorm-front-winter', music: 'tender',
     cast: { solar: 'Solar', jihoon: 'Jihoon' }, scene: [
-    N("He walked her to school that week. All the way, from her door and not from the guesthouse corner, which meant getting up twenty minutes earlier than he'd ever got up for anything; he said he was building a reputation."),
+    { n: "He walked her to school that week. All the way, from her door and not from the guesthouse corner, which meant getting up twenty minutes earlier than he'd ever got up for anything; he said he was building a reputation.", sfx: 'steps-concrete' },
     JH('happy', "Morning. You've got toothpaste. There. No, other— I'll get it."),
     N("He got it with his thumb, at the corner of her mouth, and then left the thumb where it was."),
     N("The street was wet and bright. Somebody's plum tree had come out. He had his blazer open and his tie in his pocket and the day's number fresh on his wrist, ticked, and he looked, in the first sun of March, like a boy to whom nothing bad had ever happened. He wasn't. That was what made it worth looking at."),
@@ -216,23 +216,23 @@
       ] },
       { t: "(Fix his tie for him. Put it on him. Properly.)", then: [
         N("She took it out of his pocket and put it round his neck and tied it, right there on the pavement. He stood very still with his chin up, like someone being measured."),
-        JH('flustered', "This is the most married I've ever felt and I've been to four weddings."),
+        JH('flustered', "This is the {~most married~} I've ever felt and I've been to four weddings."),
         bond('jihoon')
       ] }
     ] },
-    N("Before the station he pulled her into the doorway of the shuttered rice shop and kissed her good morning as though it were the last item on a list he'd been getting through for years: thoroughly, with both hands, her bag sliding off her shoulder and his knee nudging hers apart, until a bicycle bell went by and he broke off, laughing, with his forehead on hers."),
+    { n: "Before the station he pulled her into the doorway of the shuttered rice shop and kissed her good morning as though it were the last item on a list he'd been getting through for years: thoroughly, with both hands, her bag sliding off her shoulder and his knee nudging hers apart, until a bicycle bell went by and he broke off, laughing, with his forehead on hers.", sfx: 'rattle' },
     JH('happy', "Come on. School. We're gonna learn something. And I'll be at your shoe locker at four with something that isn't sweet. I've checked. It's a rice cracker. It's the saddest snack on earth and I'm bringing you two.")
   ] });
 
   /* ── Minji ── */
   add('eqx-rp-minji-dec', 'minji', { slot: 'after', after: '12/7', until: '12/12', schoolOnly: true, place: 'Gekkoukan High · Rooftop', time: 'After School', bg: 'rooftop-day-winter', music: 'tender',
     cast: { solar: 'Solar', minji: 'Minji' }, scene: [
-    N("Minji was on the roof with the camera on its little tripod, pointed at nothing. At the bay. At the cold flat light coming off it."),
+    { n: "Minji was on the roof with the camera on its little tripod, pointed at nothing. At the bay. At the cold flat light coming off it.", sfx: 'click' },
     MJ('neutral', "I'm getting the light. It only does this for about ten days. It goes sort of pewter. Stand in it. No. Don't pose. You pose like a passport."),
     N("So Solar stood in it, by the fence, with her hands in her coat pockets and the wind taking her hair across her mouth, and Minji looked at her through the viewfinder for a long time without pressing anything."),
     S('neutral', "Is it recording?"),
-    MJ('flustered', "...No. I forgot. I was just looking."),
-    N("She put the lens cap on. That was a rule she had, a new one, since November: the cap on meant *this one's mine*. Not for the reel. Not for the year. She came round the tripod with her hands bare and red from the cold."),
+    MJ('flustered', "...No. I forgot. {.I was just looking..}"),
+    { n: "She put the lens cap on. That was a rule she had, a new one, since November: the cap on meant *this one's mine*. Not for the reel. Not for the year. She came round the tripod with her hands bare and red from the cold.", sfx: 'click' },
     { choose: [
       { t: "What did you see?", then: [
         MJ('neutral', "You. Just you. Nobody at the edges. I checked the edges. I always check now. It was only you, all the way to the corners."),
@@ -240,61 +240,61 @@
       ] },
       { t: "(Open your coat. Let her in.)", then: [
         N("She opened it, and Minji stepped inside it as if it were a room, and Solar shut it round both of them and held it closed behind her back."),
-        MJ('happy', "Oh. Oh, that's— okay. I live here now."),
+        MJ('happy', "Oh. Oh, that's— okay. {~I live here now.~}"),
         bond('minji')
       ] }
     ] },
     N("Her hands went inside Solar's coat, round her waist, under the blazer, cold enough to make her gasp. Minji laughed at the gasp, low, pleased with herself, and kissed the laugh into the corner of her mouth, and then her mouth properly, and then there was the fence at Solar's back and Minji's knee between hers and the wind going over the top of them both like something that had lost interest."),
     N("She kissed the way she framed: patiently, finding the edge of a thing and then holding there. Her thumb at the hollow under Solar's ribs. Her teeth, once, lightly, at the lobe of her ear. *Hold still,* she said, *I'm getting this,* and she wasn't holding a camera."),
-    N("The tripod stood by itself in the pewter light with its cap on, recording nothing, for eleven minutes.")
+    N("The tripod stood by itself in the pewter light with its cap on, {_recording nothing, for eleven minutes_}.")
   ] });
 
   add('eqx-rp-minji-jan', 'minji', { slot: 'evening', after: '1/11', until: '1/18', place: 'Kirijo Guesthouse · Minji’s Room', time: 'Evening', bg: 'eqx-guesthouse-minji-room', music: 'night',
     cast: { solar: 'Solar', minji: 'Minji' }, scene: [
-    N("Minji had come up the hill to fetch her, because of the rule about not walking alone, and had walked her back down it to the guesthouse with her arm through hers and the camera bag banging between them. Her room was still a cutting room. Two laptops. The wall of stills. The roll of white tape."),
+    { n: "Minji had come up the hill to fetch her, because of the rule about not walking alone, and had walked her back down it to the guesthouse with her arm through hers and the camera bag banging between them. Her room was still a cutting room. Two laptops. The wall of stills. The roll of white tape.", sfx: 'bag' },
     MJ('neutral', "Sit on the bed. Don't touch September. I'm doing color. It's boring. You're here to be warm at me."),
-    N("So she sat on the bed, and was warm at her. Minji worked with her tongue between her teeth and one foot tucked under her on the chair, and every so often, without turning round, reached a hand back, and Solar put something in it: a card, the tea, once, her own fingers, which got held for most of a reel."),
+    { n: "So she sat on the bed, and was warm at her. Minji worked with her tongue between her teeth and one foot tucked under her on the chair, and every so often, without turning round, reached a hand back, and Solar put something in it: a card, the tea, once, her own fingers, which got held for most of a reel.", sfx: 'tap' },
     N("On the wall above the pillow there was one still that wasn't pinned with the others. It was taped, at the corners, at eye height for someone lying down. Solar, asleep on a train, with her mouth a little open and the window gray behind her."),
     S('flustered', "When was that?"),
     MJ('flustered', "October. Don't. It's not going in the reel. It's not going in anything. I just wake up better if it's there."),
     { choose: [
       { t: "(Lie down. Look at it from where she looks at it.)", then: [
-        N("She lay back on the pillow and looked up. From here it was the first thing in the room. Behind her the chair creaked, and stopped."),
-        MJ('neutral', "...Yeah. Like that. That's the angle."),
+        { n: "She lay back on the pillow and looked up. From here it was the first thing in the room. Behind her the chair creaked, and stopped.", sfx: 'creak' },
+        MJ('neutral', "...Yeah. Like that. {.That's the angle..}"),
         bond('minji')
       ] },
       { t: "Save your work.", then: [
         MJ('surprised', "Why?"),
         S('happy', "Because you're about to stop."),
-        N("She saved her work. She saved it twice. Her ears were scarlet."),
+        { n: "She saved her work. She saved it twice. Her ears were scarlet.", sfx: 'click' },
         bond('minji')
       ] }
     ] },
-    N("The laptop lid came down. The room went to the one lamp and the blue standby light of the second machine, and Minji came across the narrow floor on her knees and up onto the bed, over her, with her hair falling forward round both their faces like a hood."),
+    { n: "The laptop lid came down. The room went to the one lamp and the blue standby light of the second machine, and Minji came across the narrow floor on her knees and up onto the bed, over her, with her hair falling forward round both their faces like a hood.", sfx: 'click' },
     N("She undid the buttons of Solar's cardigan as if she were opening a camera back in the dark, by touch, carefully, afraid of light getting in. Her mouth followed her fingers. She said *is this okay* at the second button and *tell me* at the fourth, and after that she didn't say anything, and neither of them could have. The white tape rolled off the desk and across the floor and under the bed. The heater ticked. In the corridor somebody went by, whistling, and Minji put her hand over Solar's mouth and grinned down at her, wickedly, and didn't stop."),
     N("They walked back up the hill at ten, two of them, in company, as per the rule, Minji with her collar buttoned wrong and the camera not even out of its bag. *Best footage of the year,* she said at the dorm gate. *Nobody gets to see it. I'm the whole audience. I'm giving it five stars.*")
   ] });
 
   add('eqx-rp-minji-feb', 'minji', { slot: 'after', after: '2/9', until: '2/16', schoolOnly: true, noFlags: ['eqx-kept-minji'], place: 'Gekkoukan High · Stairwell', time: 'After School', bg: 'gekkoukan-stairwell', music: 'school',
     cast: { solar: 'Solar', minji: 'Minji' }, scene: [
-    N("The back stairwell after the last bell, between the third floor and the roof door, where the radiators didn't reach and nobody came. Minji was sitting on the top step with the camera in her lap, flicking through the little screen on its back."),
+    { n: "The back stairwell after the last bell, between the third floor and the roof door, where the radiators didn't reach and nobody came. Minji was sitting on the top step with the camera in her lap, flicking through the little screen on its back.", sfx: 'steps-concrete' },
     MJ('neutral', "Come here. Look at this. No, sit, you have to see it at the angle."),
     N("It was a frame from that morning. The shoe lockers. Forty students in the gray light, coats, breath, somebody yawning; and in the middle of them, in focus, the only thing in focus, Solar, turning to look for somebody over her shoulder."),
     MJ('neutral', "You were looking for me. I was six feet away with a camera on my face. You looked right past it."),
-    MJ('sad', "That's the one I'd keep. If I could only have one. Not the pretty ones. That. You, looking around a room for me like I was something you'd put down."),
+    MJ('sad', "That's the one I'd keep. If I could only have one. Not the pretty ones. That. You, looking around a room for me {_like I was something you'd put down_}."),
     { choose: [
       { t: "I always look.", then: [
         MJ('flustered', "I know. I've got it on tape. I've got it forty times. I counted on Sunday, I'm not well."),
         bond('minji')
       ] },
       { t: "(Take the camera. Turn it round on her.)", then: [
-        N("She turned it and found her in the little screen: hat, red nose, the eyes going wide."),
+        { n: "She turned it and found her in the little screen: hat, red nose, the eyes going wide.", sfx: 'beep' },
         MJ('surprised', "No. No no. I'm the one who— I look weird on this side."),
         S('happy', "You look like somebody I'd look for."),
         bond('minji')
       ] }
     ] },
-    N("The lens cap went on. Minji set the camera down on the step above them, very carefully, the way she did everything with it; and then, having been careful, she pushed Solar back against the cold painted wall of the stairwell and was not careful at all."),
+    { n: "The lens cap went on. Minji set the camera down on the step above them, very carefully, the way she did everything with it; and then, having been careful, she pushed Solar back against the cold painted wall of the stairwell and was not careful at all.", sfx: 'set-down' },
     N("It was a hungry, laughing, clumsy kiss, teeth knocking, both of them still in their coats. Minji's hat came off. Her hands got inside two layers and found skin, and she made a small helpless sound when Solar's did the same; and then it slowed, and deepened, her mouth dragging down the line of Solar's jaw to the place under her ear that made her knees go, and staying there, knowing exactly what she was doing, while four floors down a door banged and the whole stairwell rang with it and neither of them so much as turned her head.")
   ] });
 
@@ -302,18 +302,18 @@
     cast: { solar: 'Solar', minji: 'Minji' }, scene: [
     N("Minji was at the dorm gate at seven with the camera up, walking backward down the hill in front of her."),
     MJ('happy', "Don't look at me. Look at the street. Look at the plum tree. It's the last week of walking shots, I need you to just be a person going to school."),
-    N("She was a person going to school. For about a hundred meters. Then Minji walked backward into a lamppost, and they both had to stop for a while."),
+    { n: "She was a person going to school. For about a hundred meters. Then Minji walked backward into a lamppost, and they both had to stop for a while.", sfx: 'clang' },
     MJ('neutral', "...I've got the whole year. Did you know? Every month. I've got you in April not knowing where the bathrooms were. I don't know what I'm cutting it for anymore. I thought it was for people. I think it was just so I'd have looked."),
     { choose: [
       { t: "(Hold out your hand for the camera.)", then: [
-        N("Minji looked at the hand. Then she lifted the strap over her own head, slowly, and put the camera into it. Nobody else had ever been allowed."),
+        { n: "Minji looked at the hand. Then she lifted the strap over her own head, slowly, and put the camera into it. Nobody else had ever been allowed.", sfx: 'bag' },
         MJ('flustered', "Both hands. It's heavier than it looks. Okay. Okay, you're— what are you doing."),
         S('happy', "Getting one with you in it."),
         bond('minji')
       ] },
       { t: "Put it away. Walk next to me.", then: [
         MJ('neutral', "...Yeah."),
-        N("She put it in the bag. She zipped the bag. She walked next to her, on the outside, with her little finger hooked through Solar's, the whole way down the hill, seeing it, for once, with nothing in front of her face."),
+        { n: "She put it in the bag. She zipped the bag. She walked next to her, on the outside, with her little finger hooked through Solar's, the whole way down the hill, seeing it, for once, with nothing in front of her face.", sfx: 'bag' },
         bond('minji')
       ] }
     ] },
@@ -324,55 +324,55 @@
   /* ── Shinjiro (only when he lived) ── */
   add('eqx-rp-shinjiro-dec', 'shinjiro', { ...SHINJI, slot: 'evening', after: '12/7', until: '12/12', place: 'Iwatodai Dorm · Kitchen', time: 'Evening', bg: 'iwatodaidorm-kitchen-night', music: 'dorm',
     cast: { solar: 'Solar', shinjiro: 'Shinjiro' }, scene: [
-    N("The persimmons hung in the kitchen window on their strings, darkening. Under them he stood at the stove in his shirtsleeves with a cloth over his shoulder, and the whole room smelled of ginger and something browning that he wouldn't name until it was done."),
+    { n: "The persimmons hung in the kitchen window on their strings, darkening. Under them he stood at the stove in his shirtsleeves with a cloth over his shoulder, and the whole room smelled of ginger and something browning that he wouldn't name until it was done.", sfx: 'pot' },
     SJ('neutral', "Out. It's not ready."),
     S('neutral', "I didn't say anything."),
-    SJ('neutral', "You were gonna lift a lid. I can hear you thinking about lids."),
-    N("She didn't lift a lid. She took the second apron off the back of the door instead, the one that had turned up there in November without comment, and put it on. He looked at her in it for a moment longer than the apron warranted."),
+    SJ('neutral', "You were gonna lift a lid. {.I can hear you thinking about lids..}"),
+    { n: "She didn't lift a lid. She took the second apron off the back of the door instead, the one that had turned up there in November without comment, and put it on. He looked at her in it for a moment longer than the apron warranted.", sfx: 'cloth' },
     SJ('neutral', "...Fine. Scallions. Thin. Thinner than that. You're not chopping firewood."),
     { choose: [
       { t: "Show me.", then: [
-        N("He came round behind her. His left hand over her left, curling her fingers under, out of the way of the blade; his right, the bad one, over her right on the handle, slow, not quite closing. She felt the tremor in it go through the knife and into the board. He let her feel it. He didn't pretend it wasn't there."),
+        { n: "He came round behind her. His left hand over her left, curling her fingers under, out of the way of the blade; his right, the bad one, over her right on the handle, slow, not quite closing. She felt the tremor in it go through the knife and into the board. He let her feel it. He didn't pretend it wasn't there.", sfx: 'chop' },
         SJ('neutral', "Like that. Let the knife do it. You're just telling it where."),
         bond('shinjiro')
       ] },
       { t: "(Steal a piece of whatever's browning.)", then: [
-        N("She got it out of the pan with her fingers and into her mouth before he could turn round, and burned her tongue, and it was worth it."),
+        { n: "She got it out of the pan with her fingers and into her mouth before he could turn round, and burned her tongue, and it was worth it.", sfx: 'pot' },
         SJ('happy', "Hah. Serves you right. ...Good?"),
         S('happy', "Good."),
         SJ('neutral', "Yeah. I know it's good. Wanted to hear it anyway."),
         bond('shinjiro')
       ] }
     ] },
-    N("He turned the gas down to nothing. That was how she knew. He never left a pan."),
+    { n: "He turned the gas down to nothing. That was how she knew. He never left a pan.", sfx: 'switch' },
     N("He backed her against the cold door of the fridge with one hand flat beside her head and looked at her, a long time, the way he'd looked at the first snow he'd been promised; and then he bent and kissed her, unhurried, thorough, tasting of ginger, his coat-less shoulders blocking out the whole kitchen. His bad hand came up and lay against the side of her neck, not gripping, the thumb moving under her jaw. She put both of hers up under the back of his shirt, where he was warm as a stove, and he breathed out hard through his nose and pressed in closer, all the long weight of him, until the magnets rattled."),
-    SJ('neutral', "...Eat first. Then that. I'm not having you faint on me. I've got a reputation.")
+    SJ('neutral', "...Eat first. Then that. {_I'm not having you faint on me._} I've got a reputation.")
   ] });
 
   add('eqx-rp-shinjiro-jan', 'shinjiro', { ...SHINJI, slot: 'late', after: '1/11', until: '1/18', place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', music: 'night',
     cast: { solar: 'Solar', shinjiro: 'Shinjiro' }, scene: [
-    N("She banged on the door. She'd been told to. It opened before her hand came down the second time, the way it always did now, as if he slept standing up behind it."),
+    { n: "She banged on the door. She'd been told to. It opened before her hand came down the second time, the way it always did now, as if he slept standing up behind it.", sfx: 'knock' },
     SJ('neutral', "...It's two. What is it. Is it something."),
     S('neutral', "It's nothing. I couldn't sleep."),
     SJ('neutral', "That's something."),
-    N("He stood back. His room was nearly bare: the bed, the chair, the long coat on its hook with the mend down the front. One lamp. He'd been reading; a cookbook was face down on the blanket with a pencil in it."),
+    { n: "He stood back. His room was nearly bare: the bed, the chair, the long coat on its hook with the mend down the front. One lamp. He'd been reading; a cookbook was face down on the blanket with a pencil in it.", sfx: 'book-close' },
     N("She sat on the bed. He sat on the chair. They both looked at that arrangement for about four seconds."),
-    SJ('neutral', "...This is stupid."),
-    N("He got up and took the coat off the hook and put it round her, the whole enormous weight of it, and then sat down beside her on the bed with his back against the wall and pulled her in between his knees, against his chest, coat and all."),
+    SJ('neutral', "{....This is stupid..}"),
+    { n: "He got up and took the coat off the hook and put it round her, the whole enormous weight of it, and then sat down beside her on the bed with his back against the wall and pulled her in between his knees, against his chest, coat and all.", sfx: 'cloth' },
     { choose: [
       { t: "Read to me.", then: [
         SJ('surprised', "It's a cookbook."),
         S('happy', "Read to me."),
-        SJ('neutral', "...*Simmered daikon. Serves four.* You're not serious. *Cut the daikon into rounds three centimeters thick, and bevel the edges, so they don't break.* Huh. So they don't break."),
+        SJ('neutral', "...*Simmered daikon. Serves four.* You're not serious. *Cut the daikon into rounds three centimeters thick, and bevel the edges, so they don't break.* Huh. {_So they don't break._}"),
         bond('shinjiro')
       ] },
       { t: "(Take his right hand. Open it. Hold it.)", then: [
         N("She uncurled it finger by finger and laid her own palm flat in it. It shook, a little, and then, held, shook less."),
-        SJ('neutral', "...It's better at night. Don't know why. Maybe it's just better when somebody's got it."),
+        SJ('neutral', "...It's better at night. Don't know why. {.Maybe it's just better when somebody's got it..}"),
         bond('shinjiro')
       ] }
     ] },
-    N("The lamp buzzed. His chin was on the top of her head. After a while his mouth was at her temple, and then at the corner of her eye, and then she turned inside the coat, onto her knees between his, and it wasn't about sleeping anymore."),
+    { n: "The lamp buzzed. His chin was on the top of her head. After a while his mouth was at her temple, and then at the corner of her eye, and then she turned inside the coat, onto her knees between his, and it wasn't about sleeping anymore.", sfx: 'switch' },
     N("He kissed like a man who'd planned not to be here for it: slow, almost disbelieving, his breath unsteady, his good hand spanning her back under the coat and the other, the bad one, careful at her hip, learning what it could still hold. She pushed the shirt off his shoulders. There were the scars; she'd seen them. She put her mouth on the worst one and felt his head go back against the wall with a thud. *Hey,* he said, roughly, *hey,* and then her name, and then he turned them both and laid her down on the narrow bed in his coat as carefully as you'd set down a full bowl."),
     N("Much later, the lamp out. Her cold feet on his shins. His voice in the dark, mostly asleep."),
     SJ('neutral', "...Bang on the door any time. I mean it. I'm up anyway. I'm up a lot less when you do.")
@@ -380,30 +380,30 @@
 
   add('eqx-rp-shinjiro-feb', 'shinjiro', { ...SHINJI, slot: 'evening', after: '2/20', until: '2/26', place: 'Iwatodai Dorm · Kitchen', time: 'Evening', bg: 'iwatodaidorm-kitchen-night', music: 'dorm',
     cast: { solar: 'Solar', shinjiro: 'Shinjiro' }, scene: [
-    N("Nobody in the house was hungry that week. He cooked anyway. He cooked more. There was rice, and a pot of plain broth going day and night at the back of the stove, and every time somebody drifted through the kitchen with a gray face he put a bowl in their hands and stood there until it was empty."),
+    { n: "Nobody in the house was hungry that week. He cooked anyway. He cooked more. There was rice, and a pot of plain broth going day and night at the back of the stove, and every time somebody drifted through the kitchen with a gray face he put a bowl in their hands and stood there until it was empty.", sfx: 'pot' },
     SJ('neutral', "Sit. Eat. I don't care if you want it. Your body wants it. You're not the one I'm asking."),
     N("She ate. He stood against the counter with his arms folded and watched every spoonful go in, and when the bowl was clean he took it and washed it himself, at once, as though it might otherwise be used as evidence."),
-    N("His right hand was bad tonight. She could see it in how he held the bowl: against his chest, with the forearm, not the fingers."),
+    { n: "His right hand was bad tonight. She could see it in how he held the bowl: against his chest, with the forearm, not the fingers.", sfx: 'set-down' },
     { choose: [
       { t: "Who feeds you?", then: [
         SJ('neutral', "..."),
-        SJ('neutral', "Nobody's asked me that. Ever. In my life."),
+        SJ('neutral', "{_Nobody's asked me that. Ever._} In my life."),
         N("She got up and filled a bowl and put it in his hands and stood there, with her arms folded, exactly the way he did. He looked at her for a long moment. Then he ate it, standing, every spoonful, and she watched every one go in."),
         bond('shinjiro')
       ] },
       { t: "(Take the dish towel. Dry his hands for him.)", then: [
-        N("She dried the good one, and then the bad one, slowly, finger by finger, and when she'd finished she didn't give it back."),
+        { n: "She dried the good one, and then the bad one, slowly, finger by finger, and when she'd finished she didn't give it back.", sfx: 'cloth' },
         bond('shinjiro')
       ] }
     ] },
-    N("The house was quiet over their heads. He reached past her and turned the kitchen light off, so there was only the blue ring of the gas under the pot, and in that light he lifted her onto the counter by the stove where it was warm."),
+    { n: "The house was quiet over their heads. He reached past her and turned the kitchen light off, so there was only the blue ring of the gas under the pot, and in that light he lifted her onto the counter by the stove where it was warm.", sfx: 'switch' },
     N("He kissed her as though it were the one thing that week he was sure of. Deep and slow, standing between her knees, his good hand in her hair and his bad one flat on her thigh under her skirt, heavy, hot, trembling a little and not moving away. She unbuttoned his shirt to the waist. He let his forehead drop onto her shoulder and stayed there, breathing against her skin, while her hands went over his ribs, his back, the knots of his spine, and the broth ticked on its low flame beside them like a clock that wasn't counting anything."),
-    SJ('neutral', "...By summer I'm gonna do that with the right one. Lift you. Both hands. I'm saying it out loud so I have to.")
+    SJ('neutral', "...By summer I'm gonna do that with the right one. Lift you. Both hands. {_I'm saying it out loud so I have to._}")
   ] });
 
   add('eqx-rp-shinjiro-mar', 'shinjiro', { ...SHINJI, slot: 'early', after: '3/1', until: '3/3', schoolOnly: true, place: 'Iwatodai Dorm · Kitchen', time: 'Early Morning', bg: 'iwatodaidorm-kitchen-night', music: 'tender',
     cast: { solar: 'Solar', shinjiro: 'Shinjiro' }, scene: [
-    N("There was a lunch box on the kitchen table at half past six, wrapped in a blue cloth, with the knot tied badly. With the right hand, then. On purpose."),
+    { n: "There was a lunch box on the kitchen table at half past six, wrapped in a blue cloth, with the knot tied badly. With the right hand, then. On purpose.", sfx: 'set-down' },
     N("He was at the sink with his back to her, pretending to wash a pan that was already clean."),
     SJ('neutral', "It's yours. Don't open it now. It's lunch. That's how lunch works."),
     S('happy', "What's in it?"),
@@ -411,16 +411,16 @@
     { choose: [
       { t: "(Open it now.)", then: [
         N("The rice had been pressed, by a hand that shook, into something that was very nearly a rabbit."),
-        SJ('flustered', "It's a rabbit. It was gonna be a rabbit. It's a— shut up. Eat it at lunch. Eat the ears first so nobody sees."),
+        SJ('flustered', "{~It's a rabbit.~} It was gonna be a rabbit. It's a— shut up. Eat it at lunch. Eat the ears first so nobody sees."),
         bond('shinjiro')
       ] },
       { t: "(Don't open it. Hold it against your chest.)", then: [
-        N("It was still warm through the cloth. She held it in both arms like something that might be taken off her."),
+        { n: "It was still warm through the cloth. She held it in both arms like something that might be taken off her.", sfx: 'cloth' },
         SJ('neutral', "...Yeah. Like that. That's the right way to carry it."),
         bond('shinjiro')
       ] }
     ] },
-    N("He dried his hands and came across the kitchen and did up the top button of her coat, which took him a while, with that hand, and she stood and let it take a while. Then he held her face in both palms, the steady one and the other, and kissed her good morning in the gray light with the tap dripping: once, lightly; and then, as if he'd thought better of lightly, properly, bending her back over the table edge with his mouth hot and slow and the lunch box caught between them, until the kettle he'd forgotten started to scream."),
+    { n: "He dried his hands and came across the kitchen and did up the top button of her coat, which took him a while, with that hand, and she stood and let it take a while. Then he held her face in both palms, the steady one and the other, and kissed her good morning in the gray light with the tap dripping: once, lightly; and then, as if he'd thought better of lightly, properly, bending her back over the table edge with his mouth hot and slow and the lunch box caught between them, until the kettle he'd forgotten started to scream.", sfx: 'buckle' },
     SJ('happy', "Go on. You'll be late. Bring the box back. I'm filling it again tomorrow. And the day after. I'm not counting past that. I'm just filling the box.")
   ] });
 

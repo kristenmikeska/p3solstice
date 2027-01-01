@@ -232,12 +232,12 @@
       { stand: null, t: 'Over the next ten minutes several different people find a reason to tell Solar where the vending machines are.' },
       { who: 'fuuka', m: 'neutral', t: 'The teacher on our floor tonight is the one who falls asleep. I asked around. For no reason.' },
       { who: 'jungwon', m: 'serious', t: 'In November the red hour ends at about twenty past one. I’ve… had reason to work it out. After that, a hall is only a hall.' },
-      { stand: null, t: 'At ten the lights go out, and this time nobody throws anything. Everybody is saving it.' }
+      { sfx: 'switch', stand: null, t: 'At ten the lights go out, and this time nobody throws anything. Everybody is saving it.' }
     ], () => done());
   }
   function lights2(T, done) {
     say(T, 'eqx-trip-school-room-night', 'brightness(.4)', [
-      { k: 'Night two · Midnight<small>The girls’ room</small>', fx: 'redflash', red: true, t: 'At midnight the paper in the window goes red, the way it does everywhere, even here. The whole room lies on its back and looks at it.' },
+      { sfx: 'glitch', k: 'Night two · Midnight<small>The girls’ room</small>', fx: 'redflash', red: true, t: 'At midnight the paper in the window goes red, the way it does everywhere, even here. The whole room lies on its back and looks at it.' },
       { red: true, t: 'It’s different in a strange building. At home you know which sounds are the house. Here the corridor has opinions the whole length of it, and none of them are footsteps, and you listen to every one.' },
       { who: 'hanni', m: 'neutral', t: 'Hold my hand. Not because I’m scared. Because you might be.' },
       { need: 'hanni', keep: true, t: '(Solar holds it.)' },
@@ -436,7 +436,7 @@
     let L = [{ t: caught ? `Caught ${caught} time${caught > 1 ? 's' : ''}, and still made it. The vending machines hum at the end of the hall like they were waiting.` : 'Not seen once. The vending machines hum at the end of the hall like they were waiting.' }];
     if (T.eer) L = L.concat([() => F.classList.add('eer'),
       { bg: 'eqx-trip-school-corridor-red', t: '(Solar looks into the room at the end, where the light came from.) The teacher is asleep in a chair, flashlight in her lap, switched off. By the sound of it she has been asleep for an hour.' },
-      { t: 'Down the hall behind Solar, a light clicks off.', red: true }]);
+      { sfx: 'switch', t: 'Down the hall behind Solar, a light clicks off.', red: true }]);
     T.scene(F, L, () => { if (hud) hud.remove(); F.querySelectorAll('.cor2, .cor').forEach(n => n.remove()); done({ won: caught < 3, grade: caught ? 'B' : 'A', caught }); });
   }
   // side-on on Kat's corridor: the wall (x1) and the floor strip tile; Solar's sneak sheet (0-3 the creep, 4 pressed flat, 5 caught)
@@ -592,7 +592,7 @@
     haechan: [{ who: 'haechan', m: 'smirk', t: 'You took the long way. I heard you get caught. Twice, maybe.' },
       { who: 'solar', m: 'flustered', t: 'You were listening?' },
       { who: 'haechan', m: 'neutral', t: 'I was waiting. Different thing.' },
-      { t: 'He buys two hot cans of corn soup without asking which she wants. It’s the one she wants. They drink them sitting on the floor with their backs against the humming machine.' },
+      { sfx: 'can', t: 'He buys two hot cans of corn soup without asking which she wants. It’s the one she wants. They drink them sitting on the floor with their backs against the humming machine.' },
       { stand: null }, 'cg',
       { who: 'haechan', m: 'happy', t: 'Third school trip of my life. First one I liked.' }],
     jungwon: [{ who: 'jungwon', m: 'serious', t: 'Room 303. I’m supposed to write your name down.' },
@@ -600,23 +600,23 @@
       { who: 'jungwon', m: 'flustered', t: '…I don’t have a pen.' }, 'cg',
       { t: 'He has a pen. It’s in his shirt pocket. He buys them two milk teas with the council’s change and walks her back the long way, past every door, very slowly.' }],
     hanni: [{ who: 'hanni', m: 'happy', t: 'You made it! I came through the window. Don’t ask which window.' }, 'cg',
-      { t: 'They buy one of everything the machine sells for under a hundred yen and line the cans up on the floor in order of how much they’d trust them.' }],
+      { sfx: 'can', t: 'They buy one of everything the machine sells for under a hundred yen and line the cans up on the floor in order of how much they’d trust them.' }],
     minji: [{ who: 'minji', m: 'neutral', t: 'You were loud.' }, { who: 'solar', m: 'happy', t: 'I was not.' }, 'cg', { who: 'minji', m: 'happy', t: 'You were so loud. Peach or grape?' }],
     jihoon: [{ who: 'jihoon', m: 'surprised', t: 'Oh. Hi. I’m not here.' }, { who: 'solar', m: 'happy', t: 'Me neither.' }, 'cg',
       { t: 'They split the last packet of chocolate from the machine and agree, out loud, that this never happened.' }],
     yunjin: [{ who: 'yunjin', m: 'happy', t: 'Shh. SHH. I came the back way. There’s a back way. Grape?' }, { who: 'solar', m: 'happy', t: 'You hate grape.' },
-      { who: 'yunjin', m: 'happy', t: 'I hate grape in the daytime.' }, 'cg', { t: '(Solar takes the grape can and clinks it against hers.) She hums the same four bars over and over until I’m humming them too.' }],
+      { who: 'yunjin', m: 'happy', t: 'I hate grape in the daytime.' }, 'cg', { sfx: 'clink', t: '(Solar takes the grape can and clinks it against hers.) She hums the same four bars over and over until I’m humming them too.' }],
     // NEW (art batch 245, Dec 13): the 3-F S.E.E.S. members (Kat's trip group) on their school night sheets; offered at 1 a.m.
     // only when Solar spent a planner slot with them (as every planner pick with lines here). No CG: theirs isn't drawn.
     yukari: [{ who: 'yukari', m: 'happy', t: 'Took you long enough. I’ve been pretending to read the drinks for ten minutes.' } /* NEW */,
       { t: 'She already bought two milk teas. They sit on the floor with their backs to the machine and talk about nothing, very quietly, until Yukari gets the giggles and has to hide in her sleeve.' } /* NEW */],
     junpei: [{ who: 'junpei', m: 'happy', t: 'Psst. The teacher’s asleep in a chair down the hall. I checked. Twice. Okay, once.' } /* NEW */,
-      { t: 'He buys two corn soups, burns his tongue on the first sip and swears it was worth it. They whisper the whole trip back over, start to finish, and he gets every part wrong on purpose.' } /* NEW */],
+      { sfx: 'can', t: 'He buys two corn soups, burns his tongue on the first sip and swears it was worth it. They whisper the whole trip back over, start to finish, and he gets every part wrong on purpose.' } /* NEW */],
     fuuka: [{ who: 'fuuka', m: 'flustered', t: 'I’ve never broken a rule on a school trip before. Is this… what it feels like?' } /* NEW */,
       { t: 'Solar buys her a cocoa for her nerves. Fuuka holds it in both hands and reports the walk down the hall like a mission, every door, every creak.' } /* NEW */],
     aigis: [{ who: 'aigis', m: 'neutral', t: 'I heard your footsteps. You were very quiet. Quieter than the teacher.' } /* NEW */,
-      { t: 'She has no use for the machine, but she presses each button once anyway to learn its sound, and lets Solar choose a can for her to hold.' } /* NEW */],
-    _: [{ t: 'Whoever was coming didn’t make it past the teacher. Solar buys one can of hot cocoa and drinks it alone by the window, watching Kyoto sleep.' }]
+      { sfx: 'beep', t: 'She has no use for the machine, but she presses each button once anyway to learn its sound, and lets Solar choose a can for her to hold.' } /* NEW */],
+    _: [{ sfx: 'can', t: 'Whoever was coming didn’t make it past the teacher. Solar buys one can of hot cocoa and drinks it alone by the window, watching Kyoto sleep.' }]
   };
   // NEW (Dec 28): when she's with them, one closer line before the walk back (the CG still up)
   const CLOSE1 = {
@@ -668,7 +668,7 @@
     pick.push({ t: '(No one. Just the cocoa.)', fn: () => { s.picks.oneam = ''; }, go: [() => arrive(T, null)].concat(NIGHT._) });
     const L = [{ k: 'Night two · 1:41 a.m.', t: 'The vending machines. Someone said they’d meet her here.', pick }]; // Dec 13 2026 (review) (after the red hour)
     if (T.eer) L.push(() => { F.classList.add('eer'); if (T.cg('eqx-trip-school-can', 'eqx-trip-school-vending-red') !== 'cg') warmCan(T); },
-      { t: '(Solar reaches into the tray.) There’s already a can in it. Her usual. Warm, as if it dropped a second ago, though the machine’s light says SOLD OUT.', red: true }, T.cgLine(null));
+      { sfx: 'glitch', t: '(Solar reaches into the tray.) There’s already a can in it. Her usual. Warm, as if it dropped a second ago, though the machine’s light says SOLD OUT.', red: true }, T.cgLine(null));
     L.push(unvend, { stand: null }, { t: 'Back in the room, the futons are all full of sleeping girls. Tomorrow is the bus home.' });
     T.scene(F, L, () => done());
   }
@@ -688,7 +688,7 @@
       { who: 'haechan', m: 'smirk', t: 'Window seat’s yours. I’m going to sleep on your shoulder until Nagoya, and you’re going to let me. I was charming for three whole days. I’ve earned it.' },
       { stand: null }]).concat([
       souvenirs,
-      { bg: 'eqx-trip-school-train', filter: 'brightness(.6)', k: 'Day 3<small>The train home</small>', t: '(Solar lines up everything she bought on the tray table.) Cinnamon sweets for the dorm. A charm for me. The fox for Haechan, the sword for Junpei, who isn’t allowed it. I spent all of it. Worth it.' },
+      { sfx: 'set-down', bg: 'eqx-trip-school-train', filter: 'brightness(.6)', k: 'Day 3<small>The train home</small>', t: '(Solar lines up everything she bought on the tray table.) Cinnamon sweets for the dorm. A charm for me. The fox for Haechan, the sword for Junpei, who isn’t allowed it. I spent all of it. Worth it.' },
       () => F.querySelectorAll('.souv').forEach(n => n.remove()),
       { t: 'Past the window Kyoto lets go a roof at a time. (Solar puts her forehead on the glass.) For three days I was a third-year on a school trip, and nothing else. I’d like it written down somewhere that I got that.' } // NEW (Dec 28)
     ]), () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Home by the afternoon. Half the class is asleep before the train leaves the station.' /* NEW (Dec 2) */ }, () => done(), 3200));

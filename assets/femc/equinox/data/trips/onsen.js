@@ -263,19 +263,19 @@
       { who: 'hyein', m: 'neutral', t: 'Everybody’s breath is going the same way. Look. Downhill. Like it’s being poured.' },
       { who: 'akihiko', m: 'serious', t: 'Stay together on the steps. It’s ice under the snow.' },
       { who: 'jungwon', m: 'neutral', t: 'I looked at the riverbank from the bridge this morning. There was nothing there. They’ve built all of it since noon.' },
-      { stand: null, t: 'Then the trees open, and the whole riverbank is lit from underneath.' }
+      { sfx: 'steps-snow', stand: null, t: 'Then the trees open, and the whole riverbank is lit from underneath.' }
     ], () => done());
   }
   const TRYST = { // day two, late: the corridor (the one she's with; it stops at the door)
     haechan: [{ who: 'haechan', m: 'smirk', t: 'Coffee milk, at this hour. You’re an animal. Give me half.' },
       { t: 'He drinks from the same side of the can she did, on purpose, watching her over it. The corridor is very long and very empty, and the machine’s light makes a small room out of the dark.' },
-      { t: 'He kisses her against the warm glass of it, unhurried, one hand in the folds of the borrowed yukata at her waist. When the can rolls off the bench neither of them goes after it.' },
+      { sfx: 'can', t: 'He kisses her against the warm glass of it, unhurried, one hand in the folds of the borrowed yukata at her waist. When the can rolls off the bench neither of them goes after it.' },
       { who: 'haechan', m: 'neutral', t: '…The wall’s thin. I’ll knock twice. Go to bed, before I do something that gets us thrown off a mountain.' }],
     jungwon: [{ who: 'jungwon', m: 'flustered', t: 'I wasn’t following you. I was also thirsty. At the same time. Toward the same machine.' },
       { t: 'He buys a tea he doesn’t open. They sit on the bench with a careful inch between them until she closes it, and then his arm comes around her as if it had been waiting for permission in writing.' },
       { t: 'He kisses her slowly and seriously, and stops, and says “Sorry,” and she says “Don’t be.” He isn’t, a second time, for longer.' }],
     minji: [{ who: 'minji', m: 'neutral', t: 'Couldn’t sleep either.' },
-      { t: 'She doesn’t buy anything. She takes the can out of Solar’s hand, sets it on the bench, and steps in close in the vending-machine light, sash to sash.' },
+      { sfx: 'set-down', t: 'She doesn’t buy anything. She takes the can out of Solar’s hand, sets it on the bench, and steps in close in the vending-machine light, sash to sash.' },
       { sfx: 'creak', t: 'It’s a quiet kiss and then it isn’t a quiet one. Minji’s hand is cold at the back of her neck and warm everywhere else. Somewhere a floorboard settles and they both freeze, laughing without a sound, foreheads together.' }],
     jihoon: [{ who: 'jihoon', m: 'smirk', t: 'Come here often? I do. This is my third coffee milk. I have a problem, and it’s you not being in the pine room.' },
       { t: 'He has the borrowed yukata tied wrong and his hair is still damp from the bath, gone dark gold. She fixes the collar. He lets her, very still, looking at her mouth the whole time.' },
@@ -298,7 +298,7 @@
           pick: [{ t: '(Pack a bag and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }
       ], () => {
         if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
-        T.scene(F, [{ bg: 'eqx-trip-onsen-inn-day', k: 'Day 1 · Noon<small>The inn</small>', t: '(Solar steps off the bus into snow up to her shins and looks up at the inn.) It’s older than the photos. Icicles on every eave. I love it already.' }], () => done());
+        T.scene(F, [{ sfx: 'steps-snow', bg: 'eqx-trip-onsen-inn-day', k: 'Day 1 · Noon<small>The inn</small>', t: '(Solar steps off the bus into snow up to her shins and looks up at the inn.) It’s older than the photos. Icicles on every eave. I love it already.' }], () => done());
       });
     }, 2400);
   }
@@ -465,7 +465,7 @@
         const h = T.only(['haechan'], ['akihiko', 'mitsuru', 'yukari'])[0] || 'yukari';
         L = [
           { t: 'Footprints. Bare, small, wet through, steaming in the cold, up the corridor from the outdoor bath. The bath closes at eleven.', red: true },
-          { t: 'They stop at the rack. In front of hers. Then her cubby turns over by itself, slowly, the way a hand would turn it.' },
+          { sfx: 'creak', t: 'They stop at the rack. In front of hers. Then her cubby turns over by itself, slowly, the way a hand would turn it.' },
           T.cgLine('eqx-trip-onsen-soaked'),
           { t: '(Solar reaches in.) Her slippers are soaked. They’re warm. Somebody wore them out to the bath and back, just now.', red: true },
           T.cgLine(null),
@@ -483,7 +483,7 @@
       { who: 'haechan', m: 'smirk', t: 'I know. I’m very smart.' }, 'cg', { stand: null, t: 'The candle makes the snow walls glow red-gold. Their breath goes up together. He puts her hands inside his coat to warm them and doesn’t say anything about it.' }],
     jungwon: [{ who: 'jungwon', m: 'happy', t: 'Do you think whoever made these sat in them? After?' }, 'cg',
       { stand: null, t: 'They sit until the candle is half gone, talking about who made it, and who sat in it, and whether in a hundred years someone will sit where they’re sitting.' }],
-    minji: [{ who: 'minji', m: 'neutral', t: 'Don’t talk. Just for a minute.' }, 'cg', { stand: null, t: 'They don’t talk. Snow falls off the river trees in soft heaps. It’s the best minute of the trip.' }],
+    minji: [{ who: 'minji', m: 'neutral', t: 'Don’t talk. Just for a minute.' }, 'cg', { sfx: 'soft', stand: null, t: 'They don’t talk. Snow falls off the river trees in soft heaps. It’s the best minute of the trip.' }],
     hanni: [{ who: 'hanni', m: 'happy', t: 'We’re in a snow house! Solar, we LIVE here now. This is our house. I’m putting up a picture.' }, 'cg', { stand: null, t: 'She draws a picture on the wall with her finger. It’s both of them. It’s very bad. Solar loves it.' }],
     akihiko: [{ who: 'akihiko', m: 'neutral', t: 'It’s warmer in here than outside. Physics. Insulation.' }, 'cg', { stand: null, t: 'He explains insulation for a while, and she lets him, because his voice is warm too.' }],
     // NEW (Dec 4): Jihoon's snow hut, for Kat's CG hut-jihoon (56C-CG4)

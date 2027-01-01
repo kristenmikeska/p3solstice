@@ -89,7 +89,7 @@
     { n: "In Seoul he'd sat at a table like this one for two years, at Hanlim, with a gavel he never used and a ballot box everybody remembered. Solar could tell by the way he sat. He sat like the table was his and he was being very polite about it." },
     { s: 'jungwon', f: 'neutral', t: "Sorry. Item six. The courtyard. The sign's been there since the eighth. Nobody's put in a request for it, so nobody knows whose budget it's on. Facilities says it's ours. We say it's facilities'." },
     { n: "The treasurer stopped hitting the calculator. The president looked at the agenda, and then out of the window, which faced the other way, at the hill, and then back at the agenda." },
-    { n: "Nobody at the table said the word well. Solar watched them not say it. It went round the table like a dish nobody wanted, each of them looking at it and passing it on, a second-year girl, the boy who ran the noticeboards, the vice president, who cleared his throat and said that the sign was a safety matter and safety matters went to the faculty, and the president said yes, that was right, the faculty, and wrote *faculty* in the margin and underlined it twice, and moved on to item seven, which was the vending machine." },
+    { n: "Nobody at the table said the word {!well!}. Solar watched them not say it. It went round the table like a dish nobody wanted, each of them looking at it and passing it on, a second-year girl, the boy who ran the noticeboards, the vice president, who cleared his throat and said that the sign was a safety matter and safety matters went to the faculty, and the president said yes, that was right, the faculty, and wrote *faculty* in the margin and underlined it twice, and moved on to item seven, which was the vending machine." },
     { n: "Jungwon wrote something in his binder. Small, neat. Then he looked up, the way he did, as if he'd felt her in the doorway the whole time and had been waiting for the item to finish before he was allowed to notice." },
     { s: 'jungwon', f: 'neutral', t: "Excuse me. One minute. A form from 3-F." },
     { n: "He got up and came to the door, and took the form, and read it standing there, the whole thing, every color, while behind him the meeting argued about the price of milk tea." }, // Dec 13 2026 (Kat's answers) (American spelling)
@@ -100,11 +100,11 @@
       { t: "You moved on from the sign fast.", then: [
         { n: "He didn't look back at the table. He looked at the form." },
         { s: 'jungwon', f: 'serious', t: "I didn't. They did. I asked three times. Every time I ask, somebody writes *faculty* and we go on to milk tea. I've started counting how long it takes. The first time it was a minute. Today it was nine seconds." },
-        { s: 'jungwon', f: 'neutral', t: "...At home, if a thing was on the agenda, it was on the agenda. Here it's on the agenda and then it isn't, and nobody remembers taking it off." }
+        { s: 'jungwon', f: 'neutral', t: "...At home, if a thing was on the agenda, it was on the agenda. Here it's on the agenda and then it isn't, and {_nobody remembers taking it off_}." }
       ] },
       { t: "You look happy. In there.", flag: 'eqx-sd-budget-happy', then: [
         { s: 'jungwon', f: 'flustered', t: "I'm not happy. I'm on item seven of eleven. Nobody is happy on item seven." },
-        { n: "But he'd gone a little pink at the top of his ears, and he folded the form in half along a line Hanni hadn't drawn, and put it in the front of the black binder with the tabs, where the important things went, and Solar understood that he was happy, here, in the gold window with a calculator going, in the one kind of room in any world where he always knew what he was for." }
+        { n: "But he'd gone a little pink at the top of his ears, and he folded the form in half along a line Hanni hadn't drawn, and put it in the front of the black binder with the tabs, where the important things went, and Solar understood that he was happy, here, in the gold window with a calculator going, in the one kind of room in any world where he always knew what he was for.", sfx: 'page' }
       ] },
       { t: "(Wave the form at the president. Leave him to it.)", then: [
         { n: "She waved. The president, startled, waved back, the small reflexive wave of someone who'd been taught to be polite to whoever was at the door. Jungwon's mouth did something it was trying not to." },
@@ -112,7 +112,7 @@
       ] }
     ] },
     { n: "He went back in. She heard the treasurer say *where were we*, and Jungwon say *milk tea, forty yen*, without looking at the agenda, and the meeting take him back like water closing over a stone." },
-    { n: "On her way down she passed the window on the second-floor landing, the one that looked onto the courtyard. The folding sign was there, yellow, by the ring of stone. Somebody had moved it six inches since the morning. Nobody had put in a request." }
+    { n: "On her way down she passed the window on the second-floor landing, the one that looked onto the courtyard. The folding sign was there, yellow, by the ring of stone. Somebody had moved it six inches since the morning.{|} Nobody had put in a request." }
   ] },
 
   // ── 4/22 · the hem ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -126,7 +126,7 @@
     { s: 'hyein', f: 'happy', t: "Unnie. Lock the door. No. Don't lock the door, it's a crime to lock it, Hanni said. Stand in front of it." },
     { s: 'solar', f: 'neutral', t: "What are you doing." },
     { s: 'hyein', f: 'neutral', t: "Two centimeters. That's all. It's not even a scandal. Two centimeters off the hem and take in the waist where it's bunching, because they gave me a size that was for a girl who's a whole other girl, and I'm not walking up that hill every day in a skirt that's having a different day from me." }, // Dec 13 2026 (Kat's answers) (American spelling)
-    { n: "She said it round the needle, very fast, and pulled the thread through with a little snap of her wrist, and the stitches went in small and even and tight, the way she'd once told Solar, in a different country, in a different winter, she'd taught herself at two in the morning in a dorm room in Syracuse with a video on mute and a borrowed needle, because there'd been nobody to ask." },
+    { n: "She said it round the needle, very fast, and pulled the thread through with a little snap of her wrist, and the stitches went in small and even and tight, the way she'd once told Solar, in a different country, in a different winter, she'd taught herself at two in the morning in a dorm room in Syracuse with a video on mute and a borrowed needle, because there'd been nobody to ask.", sfx: 'cloth' },
     { n: "The Gekkoukan skirt in her hands was the same as everyone's. Navy, pleated, a little too stiff, regulation length. When she put it back on, four minutes later, it would be very slightly not the same, the way a sentence is not the same when you move one word, and nobody would be able to say what had happened to it, only that on Hyein it looked like something she'd chosen." },
     { s: 'hyein', f: 'neutral', t: "The blazer's next. The shoulders. I'm doing Hanni's blazer on Saturday. She doesn't know yet." },
     { n: "The door behind Solar opened into her back. Hanni came in sideways with a lunch box in each hand and her hair still tied back too tight, and stopped, and looked at Hyein on the counter in her gym shorts, and at the two third-years by the dryer, and at Solar.", sfx: 'door-open' },
@@ -149,11 +149,11 @@
         { s: 'hanni', f: 'neutral', t: "She'll look at it for a long time and then she'll ask Hyein to do hers." }
       ] },
       { t: "(Hold the pin tin for her.)", then: [
-        { n: "She held the tin. Hyein took pins out of it without looking, one, two, three, and once, without looking either, took Solar's wrist and turned it so the light from the window fell on the tin properly, and kept sewing, and for a minute the bathroom was very quiet except for the thread going through the cloth, and the spring coming in at the broken window, and the two girls by the dryer whispering *she's so fast*." }
+        { n: "She held the tin. Hyein took pins out of it without looking, one, two, three, and once, without looking either, took Solar's wrist and turned it so the light from the window fell on the tin properly, and kept sewing, and for a minute the bathroom was very quiet except for the thread going through the cloth, and the spring coming in at the broken window, and the two girls by the dryer whispering *she's so fast*.", sfx: 'rattle' }
       ] }
     ] },
-    { n: "Hyein bit the thread off. She held the skirt up to the long mirror, and in the mirror there were six girls in navy, and the frosted window, and the open door, and behind them all in the glass the corridor outside with its row of windows down to the courtyard, and for a second, at the far end of the reflection, where the corridor bent, somebody standing at the window looking down, a woman's shape, in an apron." },
-    { n: "Solar turned round. The corridor was empty. A cleaning cart stood by the window at the bend, with a gray apron folded over the handle." },
+    { n: "Hyein bit the thread off. She held the skirt up to the long mirror, and in the mirror there were six girls in navy, and the frosted window, and the open door, and behind them all in the glass the corridor outside with its row of windows down to the courtyard, and for a second, at the far end of the reflection, where the corridor bent, somebody standing at the window looking down, {_a woman's shape, in an apron_}." },
+    { n: "Solar turned round.{|} The corridor was empty. A cleaning cart stood by the window at the bend, with a gray apron folded over the handle." },
     { n: "When she turned back Hyein was stepping into the skirt, and laughing at something Hanni had said, and the mirror was just a mirror with six girls in it." }
   ] },
 
@@ -164,7 +164,7 @@
     { bg: 'gekkoukan-classroom-day', music: 'tender' },
     { n: "Minji had stopped carrying the camera in her bag after the knocking. She carried it in her hand now, everywhere, the strap round her wrist twice, like something she might need to swing." },
     { n: "She hadn't filmed anything for two weeks. That was the part 3-F didn't know to notice. She held it, and turned it on, and pointed it, and didn't press the button, and turned it off again. Solar had seen her do it on the hill and in the shoe lockers and once at the dorm, through the lounge window, at the guesthouse across the river, where the night manager's window had been dark since the twenty-ninth." },
-    { n: "On Wednesday at lunch she pressed the button." },
+    { n: "On Wednesday at lunch she pressed the button.", sfx: 'click' },
     { n: "She was standing on her chair in the middle of the room, the one where everyone could see her, which she'd hated since the first day and had decided, apparently, to make use of. Nobody told her to get down. The teachers had stopped telling the exchange students anything by the end of April; they gave them the same small careful nod in the corridor they gave the vice principal, and went round." },
     { s: 'minji', f: 'neutral', t: "Don't look at me. Don't. Junpei. Junpei, you're looking at me. Eat your bread like I'm not here." },
     { s: 'junpei', f: 'surprised', t: "How do I eat my bread like you're not here, you're on a *chair*, you're like a lighthouse—" },
@@ -174,7 +174,7 @@
     { s: 'solar', f: 'neutral', t: "You're filming nothing." },
     { s: 'minji', f: 'neutral', t: "I'm filming b-roll. It's what you shoot so you've got something to cut to. When the thing you were filming is— when you need to cut away." },
     { n: "She didn't stop. She brought the lens round to the door, and held it, a long time, on the door, the ordinary sliding door of 3-F with its little window and the corridor beyond." },
-    { s: 'minji', f: 'neutral', t: "I've got twenty-two minutes of the guesthouse hall. From that morning. I haven't watched it. I'm not going to. But I can't delete it either, because I keep thinking somebody's going to need it, and I'll be the only one who has it." },
+    { s: 'minji', f: 'neutral', t: "I've got {_twenty-two minutes of the guesthouse hall_}. From that morning. I haven't watched it. I'm not going to. But I can't delete it either, because I keep thinking somebody's going to need it, and I'll be the only one who has it." },
     { s: 'minji', f: 'neutral', t: "So I need something else on the card. Something to put on either side of it. So when I scroll past it there's 3-F before and 3-F after." },
     { s: 'fuuka', f: 'sad', t: "...You can film me eating. If it helps. I'm very boring when I eat." },
     { s: 'minji', f: 'happy', t: "Fuuka. Fuuka, that's the nicest thing anyone's said to me in this country." },
@@ -187,14 +187,14 @@
         { s: 'minji', f: 'happy', t: "Perfect. That's going right after the hall. Toast. Akihiko burned it. I'm going to watch that one fifty times." }
       ] },
       { t: "(Hold the chair steady for her.)", then: [
-        { n: "When she climbed back up, Solar put her hand on the back of the chair and held it. Minji felt it go still under her. She didn't look down. She said *thanks* to the viewfinder, and filmed the clock for a full minute, the second hand going round, while Solar held the chair and the room ate lunch around them." }
+        { n: "When she climbed back up, Solar put her hand on the back of the chair and held it. Minji felt it go still under her. She didn't look down. She said *thanks* to the viewfinder, and filmed the clock for a full minute, the second hand going round, while Solar held the chair and the room ate lunch around them.", sfx: 'tick' }
       ] },
       { t: "What happens if you watch it?", then: [
-        { s: 'minji', f: 'serious', t: "Then I've watched it." },
+        { s: 'minji', f: 'serious', t: "{.Then I've watched it..}" },
         { n: "That was all. She turned the camera back to the window and kept filming, and the line of her jaw didn't move, and after a while Fuuka offered her a sausage without looking up, and she took it, without lowering the camera, and ate it." }
       ] }
     ] },
-    { n: "When the bell went she stopped, and checked the counter, and said *thirty-one minutes*, satisfied, like someone who'd counted out enough money to last the week. On the way back to her desk she paused at the window and, without lifting the camera, looked down into the courtyard for a while, at the yellow sign and the ring of stone, and then put the lens cap on, very firmly, the way you'd close a door." }
+    { n: "When the bell went she stopped, and checked the counter, and said *thirty-one minutes*, satisfied, like someone who'd counted out enough money to last the week. On the way back to her desk she paused at the window and, without lifting the camera, looked down into the courtyard for a while, at the yellow sign and the ring of stone, and then put the lens cap on, very firmly, the way you'd close a door.", sfx: 'bell' }
   ] },
 
   // ── 5/14 · the hall pass ────────────────────────────────────────────────────────────────────────────────────────────
@@ -218,7 +218,7 @@
     { s: 'jungwon', f: 'serious', t: "She has a pass. She has a green card. With a stamp. She's an example." },
     { s: 'jihoon', f: 'neutral', t: "She's always an example. That's her whole problem." },
     { n: "For a second they were exactly what they'd been at home, the boy with the armband and the boy without the tie, a meter of linoleum between them that had been there for years and that both of them kept very carefully, the way you keep a fence you built together. Then the door of the classroom beside them slid open and a teacher Solar didn't know put his head out, an older man with chalk on his sleeve, and looked at the three of them in the corridor, the two exchange students in their blazers with their small gold pins and the girl with the green card." }, // Dec 13 2026 (Kat's answers) (American spelling)
-    { n: "His eyes went to the pins. Stopped there. Something in his face was briefly, faintly confused, the look of a man who's walked into a room and can't remember what for." },
+    { n: "His eyes went to the pins.{|} Stopped there. Something in his face was briefly, faintly confused, the look of a man who's walked into a room and can't remember what for." },
     { n: "Then it went away, and he nodded to them, the small careful nod, and went back in, and slid the door shut, and his lesson went on behind it as if nobody had been in the corridor at all.", sfx: 'door-close' },
     { s: 'jihoon', f: 'neutral', t: "...See, that. That's why I don't need a pass. They don't *ask*. I've been out here every second period for two weeks. Nobody's asked me anything. I could set a fire." },
     { s: 'jungwon', f: 'serious', t: "Don't." },
@@ -226,7 +226,7 @@
     { choose: [
       { t: "He's right. Nobody asks.", then: [
         { n: "Jungwon looked at her. Then at the shut classroom door, the teacher's voice going on behind it." },
-        { s: 'jungwon', f: 'serious', t: "I know he's right. That's why I'm asking. If nobody here asks, then somebody has to, or we just— walk around. Wherever we want. And nobody notices when one of us isn't where we're supposed to be." },
+        { s: 'jungwon', f: 'serious', t: "I know he's right. That's why I'm asking. If nobody here asks, then somebody has to, or we just— walk around. Wherever we want. And {_nobody notices_} when one of us isn't where we're supposed to be." },
         { n: "Jihoon stopped smiling. Not all at once. He looked down at his phone, and turned it off, and put it in his pocket." }
       ] },
       { t: "(Hand Jihoon your pass.)", flag: 'eqx-sd-pass-given', then: [
@@ -237,7 +237,7 @@
         { n: "Jungwon took the card out of his fingers and gave it back to Solar, and didn't look at the space on it after her name, very carefully, and said *go to the nurse*, and then, to Jihoon, *you, back to class*, and walked him there, a step behind, all the way to the door." }
       ] },
       { t: "(Keep walking. Let them have it.)", then: [
-        { n: "She walked on past them. Behind her she heard Jihoon say *she's abandoning me* and Jungwon say *she has a pass*, and then, lower, in Korean, something she didn't catch, and Jihoon laugh, once, surprised out of him, the real one, and then the stairwell door swung shut behind her and took the rest." }
+        { n: "She walked on past them. Behind her she heard Jihoon say *she's abandoning me* and Jungwon say *she has a pass*, and then, lower, in Korean, something she didn't catch, and Jihoon laugh, once, surprised out of him, the real one, and then the stairwell door swung shut behind her and took the rest.", sfx: 'door-close' }
       ] }
     ] },
     { n: "In the nurse's office she lay down on the narrow bed behind the curtain and the nurse put a cold pack on her forehead and didn't ask her anything either. Through the window she could hear a PE class on the field, a whistle, someone shouting a name. She lay there and listened to the whistle and counted the people she knew in this building, and how many of them anyone would notice if they weren't in their seat, and stopped counting, and slept." }
@@ -265,7 +265,7 @@
     { s: 'cherry', f: 'neutral', t: "They keep asking me where I'm from. Not the teachers. The girls. They ask where I'm from, and I say Seoul, and then they ask which school, and I say Hanlim, and they nod like they know it. And they don't know it. Nobody here's ever heard of it. And then they don't ask anything else." },
     { s: 'cherry', f: 'neutral', t: "Like *Hanlim* is a whole answer. Like I'm a whole answer." },
     { n: "The pencil stopped. Started again." },
-    { s: 'cherry', f: 'neutral', t: "I asked one of them which middle school she went to. Yesterday. To be polite. She opened her mouth and nothing came out. Then she laughed and said, *here, I guess*. Like she'd forgotten. Like it was a silly question." },
+    { s: 'cherry', f: 'neutral', t: "I asked one of them which middle school she went to. Yesterday. To be polite. She opened her mouth and nothing came out. Then she laughed and said, {%*here, I guess*%}. Like she'd forgotten. Like it was a silly question." },
     { choose: [
       { t: "Maybe she just didn't want to say.", then: [
         { s: 'cherry', f: 'neutral', t: "Maybe. Open." },
@@ -274,15 +274,15 @@
       { t: "Which middle school did you go to?", flag: 'eqx-sd-liner-asked', then: [
         { s: 'cherry', f: 'neutral', t: "Wonmyeong. In Gangseo. There was a stray cat in the bike shed called Director. I fed him for three years. He bit me twice." },
         { n: "She said it all at once, fast, the way you'd say a phone number to prove you knew it, and then she breathed out through her nose and it was very nearly a laugh." },
-        { s: 'cherry', f: 'happy', t: "...Okay. I still know. Good. Open." }
+        { s: 'cherry', f: 'happy', t: "...Okay. {.I still know..} Good. Open." }
       ] },
       { t: "(Hold still. Let her finish.)", then: [
         { n: "She held still. Cherry finished the left side, and checked it against the right, and fixed the right too, though it hadn't needed it, and Solar understood that it wasn't about the liner, that Cherry's hands needed to be doing something exact for one more minute, and she let them." }
       ] }
     ] },
-    { n: "When Solar looked, the wings matched. They matched better than they had in any of her lives. Cherry was already wiping the pencil on a tissue, and putting it away in a case with a cartoon bear on it, and saying *next* to the wall." },
+    { n: "When Solar looked, the wings matched. They matched better than they had in any of her lives. Cherry was already wiping the pencil on a tissue, and putting it away in a case with a cartoon bear on it, and saying *next* to the wall.", sfx: 'click' },
     { s: 'cherry', f: 'neutral', t: "Tell Jihoon he owes me for the boxes. He'll pretend he didn't hear you. Say it twice." },
-    { n: "Out in the corridor the rain ran down the long windows in sheets, and the courtyard below was a blur of gray and green and, in the middle of it, the yellow of the sign, which was the only color in the whole school that the rain didn't seem to touch." } // Dec 13 2026 (Kat's answers) (American spelling)
+    { n: "Out in the corridor the rain ran down the long windows in sheets, and the courtyard below was a blur of gray and green and, in the middle of it, the yellow of the sign, which was the only color in the whole school that the rain didn't seem to touch.", sfx: 'drip' } // Dec 13 2026 (Kat's answers) (American spelling)
   ] },
 
   // ── 7/1 · the counts ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -292,7 +292,7 @@
     { bg: 'gekkoukan-empty-classroom-dance', music: 'tender' },
     // BG: gekkoukan-empty-classroom-dance — an unused classroom on Gekkoukan's fourth floor after school, the desks stacked against the back wall, the floor swept bare, a phone propped on the teacher's desk playing music, five pairs of indoor shoes in a row by the door, the window full of late-afternoon summer.
     { n: "There was a classroom on the fourth floor that hadn't had a class in it since the year the first-years shrank, and by the Thursday of their first week the five of them had found it, swept it, stacked its desks against the back wall in a neat cliff, and put a sign on the door in Chaewon's handwriting that said *IN USE* in three languages, none of which was quite the school's." },
-    { n: "Solar heard them before she got there. A count, coming down the empty stairwell over the noise of the brass band two floors below. *Go, six, seven, eight.* Then the thud of five people landing on a floor at the same time, which isn't a sound you hear anywhere else, and then Chaewon, sharp, *again, Sakura's late*, and Sakura, *I'm not late, I'm early, the song is late*." },
+    { n: "Solar heard them before she got there. A count, coming down the empty stairwell over the noise of the brass band two floors below. *Go, six, seven, eight.* Then the thud of five people landing on a floor at the same time, which isn't a sound you hear anywhere else, and then Chaewon, sharp, *again, Sakura's late*, and Sakura, *I'm not late, I'm early, the song is late*.", sfx: 'thud' },
     { n: "She stood in the door. Nobody stopped." },
     { n: "They'd hung their school bags over the stacked desks in a row, five navy bags with five small gold pins moved onto the straps for the summer, catching the window, and they were in their white summer shirts with the sleeves rolled and their skirts and their gym socks, no shoes, on the swept floor, and the music came out of a phone on the teacher's desk, tinny and too loud, a song Solar knew in one life and didn't know in another, and they were moving to it like a single animal that had been taken apart and put back together and was checking every joint." },
     { n: "Chaewon at the front, counting, her eyes on the window, which was black enough with the sun behind it to be a mirror. Kazuha with her back like a ballerina's even when she was supposed to be slouching. Sakura talking under the music, to herself, the steps, as if she were commentating her own feet. Yunjin at the back corner, half a beat lazy on purpose, the way you'd only be if you knew exactly where the beat was. And Eunchae, the youngest, a second-year, who'd come up two flights from her own floor in her socks and kept glancing at the others to check she was where they were, and always was." },
@@ -309,12 +309,12 @@
     { s: 'chaewon', f: 'neutral', t: "The festival. In October. Jungwon put us on the list. He found a slot before he'd even asked us. He came up here with a form." },
     { s: 'yunjin', f: 'neutral', t: "That's the answer for the form." },
     { s: 'kazuha', f: 'neutral', t: "In one of mine we did this for money. In one we did it for nobody, in a studio at night, for fun. In one we did it in a gym like this one, for a school, so the other girls would talk to us at lunch." },
-    { s: 'kazuha', f: 'neutral', t: "Here we do it so we're all in the same room at four o'clock. Every day. That's what it's for." },
+    { s: 'kazuha', f: 'neutral', t: "Here we do it so we're all in the same room at four o'clock.{|} Every day. That's what it's for." },
     { n: "Nobody added anything. Sakura sat up on the floor and pulled her knees in. Chaewon looked at the window, at the five of them in the dark glass and Solar on the desk behind them, six, and Solar watched her lips move, very slightly." },
     { choose: [
       { t: "Can I watch the next one?", flag: 'eqx-sd-five-six-watched', then: [
         { s: 'chaewon', f: 'happy', t: "You can count. Stand by the door. If anyone comes in, count them." },
-        { n: "They ran it again. Solar stood by the door and counted nobody coming in, and watched them in the window-mirror, five girls and a sixth by the door, and the brass band two floors down playing something about summer, and on the last count of the last chorus, when they all landed, the floor shook under her feet like a heartbeat." }
+        { n: "They ran it again. Solar stood by the door and counted nobody coming in, and watched them in the window-mirror, five girls and a sixth by the door, and the brass band two floors down playing something about summer, and on the last count of the last chorus, when they all landed, the floor shook under her feet like a heartbeat.", sfx: 'thud' }
       ] },
       { t: "You don't have to count me.", then: [
         { s: 'chaewon', f: 'neutral', t: "I know I don't." },
@@ -327,7 +327,7 @@
         { n: "She wrote it on the back of her hand, because there was no paper either, and held it up, and Sakura cheered from the floor like somebody had scored." }
       ] }
     ] },
-    { n: "When Solar left, the band had gone quiet and the stairwell was full of the long gold light of a summer afternoon. Behind her, through the shut door, she heard the count start again, *five, six, seven, eight*, and then, under it, almost too low to hear, Chaewon's other count, the one that wasn't for the song. *One, two, three, four, five.*" }
+    { n: "When Solar left, the band had gone quiet and the stairwell was full of the long gold light of a summer afternoon. Behind her, through the shut door, she heard the count start again, *five, six, seven, eight*, and then, under it, almost too low to hear, Chaewon's other count, the one that wasn't for the song. {.*One, two, three, four, five.*.}" }
   ] },
 
   // ── 7/8 · the music room ────────────────────────────────────────────────────────────────────────────────────────────
@@ -355,15 +355,15 @@
         { s: 'mark', f: 'neutral', t: "Ask me for something else. Anything else. I'll do the Disney one a fifth time. I'll do it with feeling." }
       ] },
       { t: "(Write a request. Slide it under the door.)", flag: 'eqx-sd-music-request', then: [
-        { n: "She went back out to the corridor, and took a page out of her notebook, and wrote on it, and the first-years watched her with tremendous interest, and she slid it under the door like the rest of them." },
+        { n: "She went back out to the corridor, and took a page out of her notebook, and wrote on it, and the first-years watched her with tremendous interest, and she slid it under the door like the rest of them.", sfx: 'page' },
         { n: "Inside, the music stopped. Then, after a moment, she heard him laugh, a short surprised one, the kind he didn't put on, and then the first chords of the song she'd written on the paper, which was the song from the lounge in Syracuse, the one with the sticking key, and he played it properly, all the way through, and from the floor of the corridor it sounded exactly like two in the morning." }
       ] },
       { t: "(Sit with the first-years. Just listen.)", then: [
         { n: "She went back out and sat on the floor of the corridor at the end of the line, with her back against the warm wall. The first-year beside her shuffled over to make room without looking at her. Through the open door came everything, one song after another, and the light moved down the corridor floor, and nobody talked." }
       ] }
     ] },
-    { n: "At half past five the caretaker came along the corridor with his keys, and the first-years got up all at once and went, without a word, the way pigeons go. Mark played one more thing, quietly, for nobody, and then put the lid down over the keys and laid the pile of paper on top of it, square, as if he were leaving it for somebody." },
-    { n: "On the very top of the pile, Solar saw as she passed, was a scrap she hadn't seen slid under the door. Small. Folded once. Five words, in a careful, old-fashioned hand she didn't know. *Something you'd play for home.*" },
+    { n: "At half past five the caretaker came along the corridor with his keys, and the first-years got up all at once and went, without a word, the way pigeons go. Mark played one more thing, quietly, for nobody, and then put the lid down over the keys and laid the pile of paper on top of it, square, as if he were leaving it for somebody.", sfx: 'rattle' },
+    { n: "On the very top of the pile, Solar saw as she passed, was a scrap she hadn't seen slid under the door. Small. Folded once. Five words, in a careful, old-fashioned hand she didn't know. {_*Something you'd play for home.*_}" },
     { n: "He hadn't played it. He hadn't, she thought, noticed it was there." }
   ] },
 
@@ -390,7 +390,7 @@
       { t: "Maybe that's a good thing.", then: [
         { s: 'danielle', f: 'neutral', t: "Oh, it's a great thing. It's a beautiful, wholesome thing. I've never been less dangerous in my life. My mother would cry." },
         { n: "She drank her milk tea. Then she put it down on the step beside her very precisely." },
-        { s: 'danielle', f: 'serious', t: "It means I'm not really in here, though. Doesn't it. Not the way they are. I'm in the building. I'm not in the *story*." }
+        { s: 'danielle', f: 'serious', t: "It means I'm not really in here, though. Doesn't it. Not the way they are. I'm in the building. {_I'm not in the *story*._}" }
       ] },
       { t: "Start one about me.", flag: 'eqx-sd-column-rumour', then: [
         { n: "Danielle looked at her for a long time over the top of the notebook, the look she gave things she was pricing." },
@@ -399,12 +399,12 @@
         { n: "She wrote it in the notebook, under the crossed-out cat, and didn't cross it out yet, and the pen stopped for a second on the gap where the surname would have been." }
       ] },
       { t: "(Take the camera. Take her picture.)", then: [
-        { n: "She picked the disposable up off the step and wound it and pointed it at Danielle, on the landing, with the frosted light on her and the silver letters on her knee, and Danielle put her hand up, too late, the way she always did, and laughed, and the shutter went." },
+        { n: "She picked the disposable up off the step and wound it and pointed it at Danielle, on the landing, with the frosted light on her and the silver letters on her knee, and Danielle put her hand up, too late, the way she always did, and laughed, and the shutter went.", sfx: 'click' },
         { s: 'danielle', f: 'neutral', t: "That's my camera. You can't take *my* picture with *my* camera. That's a violation of— okay. Fine. That one stays. That one's real." }
       ] }
     ] },
-    { n: "The bell went, far below. Danielle closed the notebook and stood and dusted the back of her skirt, and on the way down she stopped at the second-floor window, the one over the courtyard, and took a photograph of the yellow sign without lifting the camera to her eye, the way you take a photograph of something you don't want to look at." },
-    { s: 'danielle', f: 'neutral', t: "That one, though. Everyone knows about that one. Nobody talks about it. That's the only thing in this whole school that's never once been a rumor." } // Dec 13 2026 (Kat's answers) (American spelling)
+    { n: "The bell went, far below. Danielle closed the notebook and stood and dusted the back of her skirt, and on the way down she stopped at the second-floor window, the one over the courtyard, and took a photograph of the yellow sign without lifting the camera to her eye, the way you take a photograph of something you don't want to look at.", sfx: 'bell' },
+    { s: 'danielle', f: 'neutral', t: "That one, though. Everyone knows about that one. Nobody talks about it. That's the only thing in this whole school that's {!never once been a rumor!}." } // Dec 13 2026 (Kat's answers) (American spelling)
   ] },
 
   // ── 7/20 · the closing ceremony, morning ───────────────────────────────────────────────────────────────────────────
@@ -422,8 +422,8 @@
     { s: 'sunghoon', f: 'neutral', t: "I understand one word in four. It's fine. I'm treating it as a mood. It's a serious mood. Summer. Safety. Something about bicycles." },
     { n: "Up on the stage the principal had taken over. He was a small man with a voice that was much bigger than he was, and he was talking about the summer holidays, the long weeks, the importance of routine." },
     { n: "Solar listened to him the way she listened to everything now. In the second half of the speech, he said that the summer was long, and that young people should take care near water, and near the roads, and should not go out after dark, and that the best thing a young person could do, in the summer, was to stay close to home." },
-    { n: "Stay close. He said it twice. Each time the whole gym nodded, very slightly, three hundred heads, the way you'd nod in a church." },
-    { n: "Something touched her shoulder from behind. She turned round. Niki was crouched in the aisle between the 3-F row and the wall, in his white second-year shirt with his pin crooked and his tie in his pocket, having walked the whole length of the gym along the wall, behind every line, bent double, past at least four teachers." },
+    { n: "{_Stay close._} He said it twice. Each time the whole gym nodded, very slightly, three hundred heads, the way you'd nod in a church." },
+    { n: "Something touched her shoulder from behind. She turned round. Niki was crouched in the aisle between the 3-F row and the wall, in his white second-year shirt with his pin crooked and his tie in his pocket, having walked the whole length of the gym along the wall, behind every line, bent double, past at least four teachers.", sfx: 'tap' },
     { s: 'niki', f: 'neutral', t: "Noona. Hi. Is this the third years. Where are they. Oh. There. Hi. Hyung. *Hyung.*" },
     { s: 'sunghoon', f: 'surprised', t: "What are you— go back. Go back to your line. You're going to get us deported." },
     { s: 'niki', f: 'neutral', t: "Nobody's going to deport anyone. Nobody looked. I walked past the PE teacher. He looked right at me and then he looked at the ceiling. There's a cicada up there. He's really worried about it." },
@@ -442,7 +442,7 @@
       { t: "Which of you would get us deported?", then: [
         { s: 'sunghoon', f: 'neutral', t: "Him. Obviously. In both. He's been a flight risk in both." },
         { s: 'jay', f: 'neutral', t: "We've all been a flight risk in both." },
-        { n: "He said it lightly. Neither of the other two laughed. The cicada screamed in the rafters, and the principal on the stage said *home*, and Solar thought of a harbor at low tide and a gate in Seoul and a ferry, three boys on a ferry, all at once." } // Dec 13 2026 (Kat's answers) (American spelling)
+        { n: "He said it lightly. Neither of the other two laughed. The cicada screamed in the rafters, and the principal on the stage said {!*home*!}, and Solar thought of a harbor at low tide and a gate in Seoul and a ferry, three boys on a ferry, all at once." } // Dec 13 2026 (Kat's answers) (American spelling)
       ] }
     ] },
     { n: "At the end the whole school stood and bowed, and the fans kept turning, and the cicada went on, and Sunghoon looked round the gym as they filed out, at the high windows full of white sky, at the three hundred navy-and-white backs going out into summer." },
@@ -459,7 +459,7 @@
     // BG: gekkoukan-fire-stairs — the outside fire stairs on the back of Gekkoukan's main building, gray-painted steel steps zigzagging down the wall in September sun, a view over the bike sheds and the playing field to the bay.
     { n: "Junkyu, Jaehyuk, Asahi and Hyunsuk had been at Gekkoukan for two days, and on the second day at lunch they took the fire stairs." }, // Dec 16 2026 (Kat): play notes (9/2 rewritten: they never called themselves the hate club; that's only what the chat gets renamed)
     { n: "Nobody had told them about the fire stairs. That was the remarkable part. Nobody in their class had said *the fire stairs at the back of the main building are where you go to eat if you don't want to be found*; they'd simply walked out of their classroom at the bell in a line, four boys, and followed some instinct older than any school, down the corridor and round a corner and through a door marked *emergency use only* that wasn't locked, onto the gray steel landing on the outside of the building, two floors up, with the playing field below them and the bay beyond it and the September sun coming down like a hand." },
-    { n: "Solar came out of the same door five minutes later because Junkyu had texted her *FIRE STAIRS. URGENT. BRING A PEN*, with nine exclamation marks." },
+    { n: "Solar came out of the same door five minutes later because Junkyu had texted her *FIRE STAIRS. URGENT. BRING A PEN*, with nine exclamation marks.", sfx: 'door-open' },
     { s: 'junkyu', f: 'happy', t: "She came. She came! I said she'd come. Asahi said she'd come too but I said it first. Sit. Sit on that step. That's the treasurer's step." },
     { s: 'asahi', f: 'neutral', t: "There's no treasurer." },
     { s: 'junkyu', f: 'neutral', t: "There's going to be a treasurer. It's going to be her. We need five members and an adviser." },
@@ -480,7 +480,7 @@
     { choose: [
       { t: "(Take the pen. Write your name in the fifth box.)", flag: 'eqx-sd-club-member', then: [
         { n: "She took the pen. She wrote her name in the fifth box, the first name, and left the rest, because there wasn't any rest, and the four of them watched her do it with the gravity of witnesses at a contract." },
-        { s: 'junkyu', f: 'happy', t: "TREASURER." },
+        { s: 'junkyu', f: 'happy', t: "{^TREASURER.^}" },
         { s: 'hyunsuk', f: 'neutral', t: "...Thanks. Really. You don't have to come to anything. We don't do anything. We just sit on the stairs." },
         { s: 'solar', f: 'neutral', t: "I can sit on stairs." }
       ] },
@@ -496,8 +496,8 @@
         { n: "He said it to the sky. Nobody argued. A plane went over the bay, very high, silver, going somewhere." }
       ] }
     ] },
-    { n: "The adviser's box was empty. They got it signed at the end of lunch by a teacher Solar didn't know, a tired man in the second-floor staffroom who took the form, and read the word *club* with nothing in front of it, and looked up at the four of them in the door, and their pins, and his face went briefly vague, and he stamped it, and handed it back, and said *very good*, and went back to his crossword." },
-    { n: "On the way out Junkyu held it up to the light like a certificate. *Club*, it said. A real one, with a stamp. The first thing in this town with their names on it." }
+    { n: "The adviser's box was empty. They got it signed at the end of lunch by a teacher Solar didn't know, a tired man in the second-floor staffroom who took the form, and read the word *club* with nothing in front of it, and looked up at the four of them in the door, and their pins, and his face went briefly vague, and he stamped it, and handed it back, and said *very good*, and went back to his crossword.", sfx: 'thud' },
+    { n: "On the way out Junkyu held it up to the light like a certificate. *Club*, it said. A real one, with a stamp.{|} The first thing in this town with their names on it." }
   ] },
 
   // ── 9/7 · the corner ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -508,7 +508,7 @@
     { n: "By the first week of September the corner of the library by the back windows had stopped belonging to Gekkoukan." },
     { n: "Nobody had decided it. It had happened the way water finds a low place. At the end of July Jihoon had started doing his summer reading there because the library had air-conditioning and the guesthouse didn't, and Cherry had come to drag him out and stayed, and when term came back the two of them were simply there at lunch, at the long table in the corner, under the window, with their shoes off under it, and then Sunoo, because Sunoo went wherever people he liked were sitting, and then Jay and Sunghoon, because Sunoo had texted them, and then on Tuesday a second-year with his tie in his pocket who wasn't supposed to be on the third-year floor at all." },
     { n: "The table had books on it, technically. Nobody was reading them. There was a thermos of barley tea that Jay had made, and a bag of the sweet bread from the bakery on the shopping street, and Cherry's eyeliner case, and Sunoo's phone propped against a dictionary playing something soft, and Jihoon was lying with his head on his folded arms on a world atlas, very still, with his eyes open." },
-    { n: "The librarian, a small woman with a cardigan and a lanyard, came past once with a trolley, and looked at the corner, at seven students talking in Korean round a thermos in her library, and the flat little shadow of something went over her face, and she pushed the trolley on." },
+    { n: "The librarian, a small woman with a cardigan and a lanyard, came past once with a trolley, and looked at the corner, at seven students talking in Korean round a thermos in her library, and the flat little shadow of something went over her face, and she pushed the trolley on.", sfx: 'rattle' },
     { s: 'sunoo', f: 'happy', t: "Solar! Come sit, come sit, we have bread. Jay made tea. It's so good. It's like my grandmother's but he won't tell me what he put in it." },
     { s: 'jay', f: 'neutral', t: "I put barley in it. It's barley tea. That's the recipe." },
     { s: 'sunoo', f: 'neutral', t: "Something *else*, though." },
@@ -525,7 +525,7 @@
     { s: 'jungwon', f: 'neutral', t: "Niki. You're on the wrong floor. Your homeroom teacher's been looking for you since twelve fifteen." },
     { s: 'niki', f: 'neutral', t: "Has she? Has she really, hyung?" },
     { n: "Jungwon opened his mouth. Shut it. Looked at the index-card tower." },
-    { s: 'jungwon', f: 'neutral', t: "...No. Nobody's looking for you. I made it up. I thought one of us should be looked for." },
+    { s: 'jungwon', f: 'neutral', t: "...No. Nobody's looking for you. I made it up.{|} I thought one of us should be looked for." },
     { n: "He pulled out the last chair, the one nobody was using, and sat down on it, and opened the binder, and didn't do anything with it, and Jay poured him a cup of the tea without asking, and he drank it.", sfx: 'book-open' },
     { choose: [
       { t: "It's like Hanlim. This table.", flag: 'eqx-sd-corner-hanlim', then: [
@@ -539,10 +539,10 @@
       ] },
       { t: "(Look out of the window anyway.)", then: [
         { n: "She turned round and looked. Down below, the courtyard was empty in the sun. The lid was on. The sign was there. Somebody had swept the paving round it in a perfect circle, very neatly, the way you'd sweep a doorstep, and there was a fine white dust at the edge of the circle where the broom had stopped." },
-        { n: "When she turned back, Jungwon was looking at her, and then he looked at his tea, and said, *don't*, very quietly, in Korean, the way you'd say it to someone leaning over a railing." }
+        { n: "When she turned back, Jungwon was looking at her, and then he looked at his tea, and said, {.*don't*.}, very quietly, in Korean, the way you'd say it to someone leaning over a railing." }
       ] }
     ] },
-    { n: "The bell went. Nobody moved for a whole minute after it, which was a thing only that table did. Then they all got up at once, and put their shoes on under it, and the thermos went into Jay's bag, and the tower of index cards stayed, perfect, on the end of the table, and in the afternoon the librarian left it there, and the next morning it was still there, and nobody, all week, knocked it down." }
+    { n: "The bell went. Nobody moved for a whole minute after it, which was a thing only that table did. Then they all got up at once, and put their shoes on under it, and the thermos went into Jay's bag, and the tower of index cards stayed, perfect, on the end of the table, and in the afternoon the librarian left it there, and the next morning it was still there, and nobody, all week, knocked it down.", sfx: 'bell' }
   ] },
 
   // ── 9/16 · the second-year floor ────────────────────────────────────────────────────────────────────────────────────
@@ -556,7 +556,7 @@
     { s: 'eunchae', f: 'happy', t: "Unnie! Shh. Shh. Don't move. He doesn't know I'm filming the good part. He thinks I'm filming the warm-up." },
     { s: 'niki', f: 'neutral', t: "I can hear you. Both of you. I've got one earbud out. I always have one earbud out." },
     { s: 'eunchae', f: 'neutral', t: "...He always has one earbud out." },
-    { n: "Solar put the PE bag on the nearest desk. Eunchae said *thank you, thank you, you're a saint, I was going to die in PE*, without lowering the phone. Niki finished whatever he'd been doing and stopped, and pulled the other earbud out, and pushed his hair off his forehead, and looked about twelve." },
+    { n: "Solar put the PE bag on the nearest desk. Eunchae said *thank you, thank you, you're a saint, I was going to die in PE*, without lowering the phone. Niki finished whatever he'd been doing and stopped, and pulled the other earbud out, and pushed his hair off his forehead, and looked about twelve.", sfx: 'bag' },
     { n: "They were the only two. That was the thing about the second-year floor. Up on the third, the exchange students were everywhere; you couldn't walk down the corridor without passing a gold pin. Down here there were two, in the same class, by what Mitsuru's folder called *administrative convenience*, and they'd found each other on the first morning the way two people who speak the same language find each other in an airport." },
     { s: 'eunchae', f: 'neutral', t: "I'm doing a thing. Like at home. *Gekkoukan Unfiltered.* It's not real. I'm not posting it. Who would I post it to? I just ask people questions after school and film the answers." },
     { s: 'eunchae', f: 'neutral', t: "At home I started a board because nobody talked to me at lunch. If you've got a camera you've got a reason to be somewhere. You can walk up to anyone. *Hi, I'm doing a thing.*" },
@@ -566,13 +566,13 @@
     { n: "Then the wishes. Eunchae scrolled faster. She wasn't watching the screen. She was watching Solar watch it." },
     { n: "*Nothing, really.* A girl with a ponytail, shrugging. *I'm fine.* A boy, after a long pause: *I don't know. For it to be like this.* Another: *To not have to go anywhere.* The vet girl: *Nothing. Isn't that weird? I always used to want things.*" },
     { s: 'eunchae', f: 'neutral', t: "Twenty-six of thirty-one. Something like that. I counted. Last year, at Hanlim, I did the same question for the board, and everybody wanted *stuff*. A dog. To go to Tokyo. For a boy in 3-C to notice them. Here they don't want anything." },
-    { s: 'eunchae', f: 'serious', t: "It's very peaceful. I keep saying that to myself. It's so peaceful here." },
+    { s: 'eunchae', f: 'serious', t: "It's very peaceful. I keep saying that to myself. {_It's so peaceful here._}" },
     { n: "Niki had sat down on the floor with his back to the board. He was looking at his own socks." },
-    { s: 'niki', f: 'neutral', t: "She asked me too. I said I wanted my phone to work. To get one message. From home. Any message. A wrong number." },
+    { s: 'niki', f: 'neutral', t: "She asked me too. I said I wanted my phone to work. To get one message. From home. Any message. {.A wrong number..}" },
     { s: 'niki', f: 'neutral', t: "She said that was the best answer. Because it was a *thing*." },
     { choose: [
       { t: "Ask me.", flag: 'eqx-sd-second-asked', then: [
-        { n: "Eunchae lifted the phone. The little red light came on. Behind it her face was very young and very serious, the face of a girl who'd learned that a question could be a way of holding on to somebody." },
+        { n: "Eunchae lifted the phone. The little red light came on. Behind it her face was very young and very serious, the face of a girl who'd learned that a question could be a way of holding on to somebody.", sfx: 'beep' },
         { s: 'eunchae', f: 'neutral', t: "Solar-unnie. If you got a wish. One." },
         { n: "Solar thought about it for longer than any of the thirty-one second-years had. Out of the window the sun was going down behind the hill, and somewhere on the floor below the brass band was tuning, and the room smelled of chalk." },
         { s: 'solar', f: 'neutral', t: "For everyone to get home who wants to." },
@@ -598,7 +598,7 @@
     { n: "Not officially. He'd discovered within three days of September that the bakery on the shopping street did melon bread at a hundred and twenty yen and that the school's own shop ran out of it by twelve twenty, and by the end of the week he was getting off the monorail a stop early every morning and walking up the hill with a carrier bag of it and selling it at lunch, from the window end of the third-floor corridor, at a hundred and eighty, with a patter in four languages and a little hand-lettered sign Chenle had made him that said *NA JAEMIN'S OFFICE HOURS*. He'd sold out every day for three weeks. Two teachers had bought from him. Neither had asked." },
     { n: "On Tuesday he was at the window end of the corridor at lunch with the carrier bag and the sign, and the sign was face down on the sill, and he was giving it away." },
     { n: "Not selling. Holding out the melon bread to whoever came past, first-years, a girl from 3-D, the vice principal, without a word, without the patter, and they took it, confused, and said thank you, and he nodded, and held out the next one. Chenle was sitting on the radiator beside him in his short-sleeved summer shirt with a gray hoodie zipped over it, which was against every rule in the handbook, with his glasses pushed up and his phone in his lap, not looking at it." },
-    { n: "It was five days since the bridge. Nobody in the corridor knew there had been a bridge. Three men in good coats had been taken apart on it, slowly, in front of everyone Solar loved, by something that hummed, and three women had stopped on it, each for a voice, and been gone, and their shoes left in a row facing home. The household had walked back over the bay in the red without speaking. Jaemin had carried somebody's handbag the whole way and not noticed until the dorm door." },
+    { n: "It was five days since the bridge. Nobody in the corridor knew there had been a bridge. Three men in good coats had been taken apart on it, slowly, in front of everyone Solar loved, by {!something that hummed!}, and three women had stopped on it, each for a voice, and been gone, and their shoes left in a row facing home. The household had walked back over the bay in the red without speaking. Jaemin had carried somebody's handbag the whole way and not noticed until the dorm door." },
     { s: 'jaemin', f: 'neutral', t: "My lady. Here." },
     { n: "He held out a melon bread. It was the last one in the bag. He didn't smile. He didn't say anything about the price, or the quality of the crust, or that she was his favorite customer, or that for her it was a hundred and fifty because she had a face he trusted. He just held it out." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'solar', f: 'neutral', t: "You're not charging." },
@@ -609,10 +609,10 @@
     { s: 'jaemin', f: 'neutral', t: "I just can't do the voice right now. The shop voice. I tried yesterday. I said *a hundred and eighty, best in the building*, to a first-year, and it sounded like somebody else was saying it. Somebody standing on a bridge." },
     { n: "He said it plainly. No pitch. Solar had known him in one life almost entirely through the pitch, the Social Chair who could sell anything to anyone, himself included, and it was strange how much plainer his face was without it, how much younger, how much it looked like Haechan's at three in the morning." },
     { s: 'chenle', f: 'neutral', t: "I keep listening. That's mine. I sit here and I listen to the whole floor. Every classroom. I can hear all of them if I try. Which teacher's in which room. Who's asleep." },
-    { s: 'chenle', f: 'sad', t: "...I keep listening for three more people. Even here. I know they're not here. They wouldn't be at a *school*. I can't stop." },
+    { s: 'chenle', f: 'sad', t: "...I keep listening for {_three more people_}. Even here. I know they're not here. They wouldn't be at a *school*. I can't stop." },
     { choose: [
       { t: "(Split the bread three ways.)", flag: 'eqx-sd-bread-split', then: [
-        { n: "She tore the melon bread into three, unevenly, the way you can't help tearing melon bread, and gave Jaemin the biggest piece and Chenle the one with the most crust, and they stood at the window and ate it, the three of them, without saying anything, and the sugar came off on their fingers." },
+        { n: "She tore the melon bread into three, unevenly, the way you can't help tearing melon bread, and gave Jaemin the biggest piece and Chenle the one with the most crust, and they stood at the window and ate it, the three of them, without saying anything, and the sugar came off on their fingers.", sfx: 'bag' },
         { s: 'jaemin', f: 'neutral', t: "...That's a terrible business model." },
         { s: 'solar', f: 'neutral', t: "I'm not in business." },
         { s: 'jaemin', f: 'neutral', t: "No. Nobody is, today." }
@@ -627,7 +627,7 @@
         { n: "She picked up the sign from the sill and turned it face up. *NA JAEMIN'S OFFICE HOURS.* Chenle's lettering, a little crooked. She stood it back against the window." },
         { s: 'jaemin', f: 'neutral', t: "...We're closed." },
         { s: 'solar', f: 'neutral', t: "You're open. You're just not charging." },
-        { n: "He looked at the sign for a long moment. Then he left it up. When the bell went it was still standing there, and the carrier bag was empty, and three first-years were walking back to their classroom eating melon bread they hadn't paid for, looking over their shoulders at him like he was a saint or a madman." }
+        { n: "He looked at the sign for a long moment. Then he left it up. When the bell went it was still standing there, and the carrier bag was empty, and three first-years were walking back to their classroom eating melon bread they hadn't paid for, looking over their shoulders at him like he was a saint or a madman.", sfx: 'bell' }
       ] }
     ] },
     { n: "On her way back to 3-F she passed the corridor window over the courtyard. Somebody had left a melon bread on the lid of the well. Still in its paper. Neatly. As if it had been put there, not dropped. Nobody in the corridor seemed to have seen it go down, and nobody went to get it." }
@@ -640,7 +640,7 @@
     { bg: 'gekkoukanhigh-autumn', music: 'tender' },
     { n: "The first of October was the change of clothes. The whole of Japan, it seemed, took off its summer on the same morning, the way a tree drops its leaves all at once in one cold night, and every school in the country went back into blazers, and Gekkoukan's hill was navy again from top to bottom, and smelled of wool that had been in a cupboard since June." },
     { n: "Hyein had been up since half past four." },
-    { n: "Solar knew because she'd come down for water and found her in the dorm laundry room with the iron going and nine blazers on hangers on the drying rail, and Hyein in her pajamas and a cardigan pressing the last of them, a big one, the shoulders, with a damp tea towel, very carefully, the way you'd press something for a funeral. She hadn't been sleeping. Nobody had, not since the bridge, but Hyein had stopped pretending to on Monday and started doing other people's laundry at four in the morning instead, because her hands, she said, needed somewhere to be that wasn't her phone." },
+    { n: "Solar knew because she'd come down for water and found her in the dorm laundry room with the iron going and nine blazers on hangers on the drying rail, and Hyein in her pajamas and a cardigan pressing the last of them, a big one, the shoulders, with a damp tea towel, very carefully, the way you'd press something for a funeral. She hadn't been sleeping. Nobody had, not since the bridge, but Hyein had stopped pretending to on Monday and started doing other people's laundry at four in the morning instead, because her hands, she said, needed somewhere to be that wasn't her phone.", sfx: 'cloth' },
     { n: "So that was how they came up the hill on the first of October: pressed." },
     { n: "Every blazer she'd touched looked like it had been made for the person inside it. That was the thing. Nobody else on the hill would have known what they were looking at, but Solar could see it the way you see your own handwriting on someone else's envelope. Hanni's buttoned to the throat, the shoulders taken in so it sat on her like armor instead of a tent. Minji's let out at the arms, for the camera, so she could lift it without the seam pulling. Yunjin's with the sleeves already pushed to the elbow, because Yunjin had refused to let Hyein near her sleeves, and Hyein had pressed a crease into them at exactly the place Yunjin would push them to anyway, and Yunjin had looked at it for a long time at breakfast and then said *okay, that's fine, that's actually fine*." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "And everyone wearing it their own way, which was the other thing about the first of October." },
@@ -659,9 +659,9 @@
     { n: "Solar had seen. It was the one she had on. Hyein had done something to the cuffs. Turned them, or taken them up, so that they sat exactly at the bone of her wrist. They'd been a centimeter too long since April. Solar had never mentioned it. Hyein had noticed anyway, some time in the summer, and remembered, and waited, and this morning she'd fixed it, at four, in the laundry room, with three of the people Solar had come from gone off a bridge eight days before and nobody at all to ask." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { choose: [
       { t: "(Catch Hyein up. Say thank you.)", flag: 'eqx-sd-koromogae-thanked', then: [
-        { n: "She caught her up in the shoe lockers. Hyein was changing into her indoor shoes with her back to the room. Solar put a hand on her shoulder, and Hyein went still under it." },
+        { n: "She caught her up in the shoe lockers. Hyein was changing into her indoor shoes with her back to the room. Solar put a hand on her shoulder, and Hyein went still under it.", sfx: 'latch' },
         { s: 'solar', f: 'neutral', t: "The cuffs. Thank you." },
-        { s: 'hyein', f: 'neutral', t: "...They were too long. They were too long since *April*, unnie. It was making me crazy." },
+        { s: 'hyein', f: 'neutral', t: "...They were too long. {~They were too long since *April*, unnie.~} It was making me crazy." },
         { n: "She didn't turn round. Her shoulder under Solar's hand was shaking, very slightly, the way a wire shakes in wind. Then she pulled her shoe on and stood up and said *I'm fine, I'm fine, we're going to be late*, and smiled, and went." }
       ] },
       { t: "(Fix Jihoon's tie.)", then: [
@@ -674,7 +674,7 @@
         { n: "She went in. She didn't look back at the hill, where the cherry trees were starting to turn and the whole school was coming up in navy, because if she looked back she knew what she'd be looking for, and it wasn't on the hill, it was on a bridge, in a row, facing home." }
       ] }
     ] },
-    { n: "In homeroom the teacher with the glasses on the cord looked round at 3-F in its blazers, and at the exchange students, and at their perfect cuffs and straightened shoulders, and for a moment he seemed about to say something, a compliment perhaps, the kind a teacher pays a class on the first cold morning. Then he looked at the register, and said *and, ah*, at the gap, as always, and went on." }
+    { n: "In homeroom the teacher with the glasses on the cord looked round at 3-F in its blazers, and at the exchange students, and at their perfect cuffs and straightened shoulders, and for a moment he seemed about to say something, a compliment perhaps, the kind a teacher pays a class on the first cold morning. Then he looked at the register, and said {_*and, ah*_}, at the gap, as always, and went on." }
   ] },
 
   // ── 10/21 · the composition ─────────────────────────────────────────────────────────────────────────────────────────
@@ -692,9 +692,9 @@
     { n: "Sakura looked at her. Then at Kazuha, going down and up at the rail, who didn't look round." },
     { s: 'sakura', f: 'neutral', t: "The one where I grew up. That one's easy. Kagoshima. The volcano. The ash on the cars in the morning. Everybody wrote that kind of thing. Then the one where I learned to talk for a living, because that's a hometown too, isn't it? The place where your voice comes from." },
     { s: 'sakura', f: 'neutral', t: "Then the one where I was a different girl. The one with the studio in Songdo. The one with the school uniform. Those are all mine. I don't get to pick. I didn't know which one the examiner wanted, so I gave him the set." },
-    { n: "She said it brightly, in the voice of somebody calling a play. But she was holding the question paper so hard the edge of it had creased, and when she stopped talking she looked out of the window, at the hill and the town and the bay going copper in the sun, and didn't say anything for a while, which was the longest Solar had ever heard Sakura not say anything." },
+    { n: "She said it brightly, in the voice of somebody calling a play. But she was holding the question paper so hard the edge of it had creased, and when she stopped talking she looked out of the window, at the hill and the town and the bay going copper in the sun, and didn't say anything for a while, which was the longest Solar had ever heard Sakura not say anything.", sfx: 'page' },
     { s: 'kazuha', f: 'neutral', t: "I wrote one. Osaka. My grandmother's street. The little shrine at the end of it, with the cat that sleeps on the offering box. That's the one I always write. Even when I'm someone else, it's still my grandmother's street." },
-    { s: 'kazuha', f: 'neutral', t: "...Then I sat there for twenty minutes. Because I didn't know if it was true anymore. If the street's still there. If she is. Time goes, at home, doesn't it. Without us." },
+    { s: 'kazuha', f: 'neutral', t: "...Then I sat there for twenty minutes. Because I didn't know if it was true anymore. If the street's still there. {.If she is..} Time goes, at home, doesn't it. Without us." },
     { n: "Down. Up. Her hand on the rail. Her knuckles had gone white." },
     { s: 'kazuha', f: 'neutral', t: "I wrote it anyway. In the present tense. *There is a cat.* So that if anyone checks, it's on paper." },
     { choose: [
@@ -715,7 +715,7 @@
       ] }
     ] },
     { n: "They walked out together, the three of them, through the emptying corridor. At the stairs Kazuha stopped and looked back into the classroom, at the window rail, and touched her own fingers, as if counting them, and went on." },
-    { n: "On Monday the papers came back. Sakura's had full marks. A neat red circle round each of the three hometowns. Nothing in the margin. She showed it to Solar at lunch without a word, and then she put it in the bin." }
+    { n: "On Monday the papers came back. Sakura's had full marks. A neat red circle round each of the three hometowns. Nothing in the margin. She showed it to Solar at lunch without a word, and then{|} she put it in the bin.", sfx: 'soft' }
   ] },
 
   // ── 10/26 · the walk-through ────────────────────────────────────────────────────────────────────────────────────────
@@ -727,13 +727,13 @@
     { n: "Every classroom on the third floor had become something else. 3-A was a haunted house with black bin bags taped over the windows and a first-year somebody's little brother had been bribed to lie in a box. 3-C was a café with paper flowers on every desk. 3-D had built, out of cardboard and an enormous amount of tape, what was either a castle or a very ambitious shoe locker. 3-F was going to do okonomiyaki on two borrowed griddles in the courtyard, and Hanni had a fire extinguisher form, and Haechan had already burned his thumb on Saturday practicing at the dorm, and was not talking about it." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { n: "And down the middle of all of it, at four o'clock, with a clipboard and the armband and a measuring tape clipped to his belt like a holster, came Jungwon." },
     { n: "Solar fell in beside him at 3-B because Hanni had sent her to find out whether the griddles needed a second extinguisher or just a bucket, and she'd found him there, and he'd said *walk with me, I'll tell you at the end*, and she'd been walking with him for twenty minutes." },
-    { n: "He went into every room. He measured the space between the haunted house's black curtains and the door. He made 3-C move their paper flowers away from the light fittings. He crawled under the cardboard castle on his back with a torch in his teeth to check something about its supports and came out with tape in his hair and said *it's fine, it's beautiful, it'll hold*, and 3-D cheered him like he'd scored." },
+    { n: "He went into every room. He measured the space between the haunted house's black curtains and the door. He made 3-C move their paper flowers away from the light fittings. He crawled under the cardboard castle on his back with a torch in his teeth to check something about its supports and came out with tape in his hair and said *it's fine, it's beautiful, it'll hold*, and 3-D cheered him like he'd scored.", sfx: 'click' },
     { n: "He was good at it. He'd always been good at it. At Hanlim she'd watched him do exactly this every autumn, the clipboard and the tape and the patience, and the school had loved him for it in the exhausted, irritated way schools love the one person who makes everything actually happen. He walked faster here. That was the only difference she could see. As if he were trying to get somewhere before something else did." },
     { s: 'jungwon', f: 'neutral', t: "Bucket and an extinguisher. Both. Hanni's form says one. Hanni's being optimistic. Haechan has already burned himself once." },
     { s: 'solar', f: 'neutral', t: "How do you know that?" },
     { s: 'jungwon', f: 'neutral', t: "He told me. He said *don't tell her*. I'm telling you because he said it in the tone that means tell her." },
     { n: "They stopped at the window at the end of the corridor, the one over the courtyard. Down below, the first stalls were going up round the edge of the paving, poles and tarpaulins, in a careful ring, every one of them a good three meters back from the yellow sign and the lid. Nobody had told the classes where to put them. Jungwon's clipboard had a map of the courtyard on it, the stalls drawn in, and in the middle, where the well was, a small empty circle he'd drawn with a compass." }, // Dec 13 2026 (Kat's answers) (American spelling)
-    { s: 'jungwon', f: 'neutral', t: "I didn't put anything there. I didn't have to. Every class asked for a spot round the edge. Nobody asked for the middle. The middle's the best spot. At home you'd fight for the middle." },
+    { s: 'jungwon', f: 'neutral', t: "I didn't put anything there. I didn't have to. Every class asked for a spot round the edge. {_Nobody asked for the middle._} The middle's the best spot. At home you'd fight for the middle." },
     { n: "He looked at the circle on his clipboard for a moment. Then he looked at his watch." },
     { ifFlag: 'dead.shinjiro', then: [
       { n: "He hadn't slept since Saturday. Nobody had. Saturday was the steps, and what had happened on the steps, and the long climb back up with one fewer than had gone down. On Sunday morning, Solar knew, Jungwon had ironed Akihiko's good shirt at six, for the Group's chapel, without asking anyone if he should. He'd known where it was." }
@@ -760,7 +760,7 @@
       ] }
     ] },
     { n: "At the bottom of the stairs he took the clipboard back and tucked it under his arm, and looked at his watch again, and said he had to go, the boxes, and then didn't go, and stood for a second in the doorway of the shoe lockers with his armband on, a small precise boy in a perfectly pressed blazer, looking out at the hill as if it were further than it was." },
-    { s: 'jungwon', f: 'neutral', t: "Three days. Then it's November." },
+    { s: 'jungwon', f: 'neutral', t: "Three days.{|} Then it's November." },
     { n: "He went. Solar watched him all the way down the hill until the trees took him, walking fast, a step ahead of something." }
   ] },
 
@@ -782,15 +782,15 @@
     { n: "*And you? Which class?*" },
     { n: "Somebody stepped in front of the teacher. A woman in a long gray coat, at seven fifty in the morning, with a small white box in her hand." },
     { s: 'mitsuru', f: 'neutral', t: "Good morning, sensei. He's one of mine. My apologies. He lost it last night. I have a spare." },
-    { n: "She opened the box. There were six more in it, in a row on a bed of cotton wool, tiny and gold. She took one out and held it out to Sunghoon, and he took it with fingers that had gone stiff and clumsy, and put it on, crooked, and Mitsuru reached up without a word and straightened it." },
+    { n: "She opened the box. There were six more in it, in a row on a bed of cotton wool, tiny and gold. She took one out and held it out to Sunghoon, and he took it with fingers that had gone stiff and clumsy, and put it on, crooked, and Mitsuru reached up without a word and straightened it.", sfx: 'click' },
     { n: "The PE teacher looked at the pin. The cloud came over his face, and this time it stayed. He nodded. He said *good morning*, pleasantly, to all four of them, as if he'd only just noticed they were there, and turned to the next student, and the stream went on through the gate." },
-    { s: 'sunghoon', f: 'neutral', t: "...He knew me. For a second. He looked right at me. He didn't know who I was, and he *wanted to know*." },
+    { s: 'sunghoon', f: 'neutral', t: "...He knew me. For a second. He looked right at me. He didn't know who I was, and {_he *wanted to know*_}." },
     { s: 'sunghoon', f: 'neutral', t: "That's the first time anybody in this building's wanted to know anything about me since July." },
     { n: "He was looking at the gate, not at any of them. His breath went up in a cloud and hung there." },
     { s: 'mitsuru', f: 'serious', t: "The Group's letter asks the staff not to inquire. It's a standard letter. We send it to every partner school." },
     { s: 'jay', f: 'neutral', t: "Does it usually work like that? Every partner school? On every teacher? For seven months?" },
     { n: "Mitsuru didn't answer straight away. She closed the white box. She looked down at it in her gloved hands, the little gold crest on the lid, the Group's crest, her father's and his father's, and Solar watched something go across her face that she hadn't seen there since a different winter, the look of a girl who has signed something because it was already signed." },
-    { s: 'mitsuru', f: 'neutral', t: "...It's a very good letter." },
+    { s: 'mitsuru', f: 'neutral', t: "...{.It's a very good letter..}" },
     { choose: [
       { t: "Take it off. See who asks.", flag: 'eqx-sd-pin-off', then: [
         { n: "Sunghoon looked at her. His hand went to the pin. For a second Solar thought he'd do it, unpin it, walk back out through the gate and in again and let the PE teacher ask him his name, just to be asked." },
@@ -824,11 +824,11 @@
     { n: "She didn't look up from the notebook when she said it. She was writing in the margin. Solar could read it upside down. Not the things. The names. *Ayane. Kondo. Mizuki. Saeki.* Everyone who'd come to her desk since Monday. Twenty-three names. Nearly the whole class." },
     { s: 'hanni', f: 'neutral', t: "When we go home, I want to remember who did. That's all." },
     { n: "She said *when*, Solar noticed. Not *if*. She'd said it the same way at the dorm table on Sunday, and on the stairs at midnight in the red, where she'd stood in front of her sister on a floor made of water and something old and enormous had answered when she'd called it. She'd come back from the Tree saying *when* like a stake driven into the ground." },
-    { n: "Across the room Hyein looked at the pile on her desk, the sweets and the hand warmer and the notes and the thermos, and then at Hanni, with an expression that was all the bits she wasn't allowed to do. Then she coughed, and unwrapped a honey sweet, and put it in her mouth, and turned to the window." },
+    { n: "Across the room Hyein looked at the pile on her desk, the sweets and the hand warmer and the notes and the thermos, and then at Hanni, with an expression that was all the bits she wasn't allowed to do. Then she coughed, and unwrapped a honey sweet, and put it in her mouth, and turned to the window.", sfx: 'bag' },
     { ifFlag: 'dead.aigis', then: [
-      { n: "The desk beside hers was the one with the bottle on it. Somebody had changed the flowers on Monday. White chrysanthemums again, three, fresh, the stems cut on the slant. Nobody had said who. The girl who'd done it the first time had been absent on Monday." },
+      { n: "The desk beside hers was the one with the bottle on it. Somebody had changed the flowers on Monday. {!White chrysanthemums!} again, three, fresh, the stems cut on the slant. Nobody had said who. The girl who'd done it the first time had been absent on Monday." },
       { s: 'hanni', f: 'sad', t: "...They keep asking me where she went. The girls. They ask me because I know everything. I said she transferred. I said it to nine people." },
-      { s: 'hanni', f: 'sad', t: "Nine people believed me. I wanted one of them not to." },
+      { s: 'hanni', f: 'sad', t: "Nine people believed me.{|} I wanted one of them not to." },
       { n: "She wrote something else in the notebook, at the bottom, under the twenty-three names, and turned the page before Solar could read it." }
     ], else: [
       { n: "Aigis was standing beside Hyein's chair. Not by the door. She'd stood there every lunchtime since the Tree, upright, attending, in the cream sweater with the cuffs turned twice, and every lunchtime 3-F looked at her there and then looked away, the way you'd look away from someone holding a door." },
@@ -843,9 +843,9 @@
       ] },
       { t: "Who's bringing things to you?", then: [
         { n: "Hanni's pen stopped. She looked at the page for a long moment, at the twenty-three names, at the space under them." },
-        { s: 'hanni', f: 'neutral', t: "I'm fine. I'm— I'm not the one who's coughing." },
+        { s: 'hanni', f: 'neutral', t: "{~I'm fine. I'm—~} I'm not the one who's coughing." },
         { s: 'solar', f: 'neutral', t: "You're the one who's been awake since Monday." },
-        { n: "Hanni didn't answer. She closed the notebook. Then she reached over and took one of the honey sweets off the top of her own lunch box, where somebody, Solar hadn't seen who, had left one, and unwrapped it, and ate it, which was, Solar understood, the most Hanni was going to admit to, today." }
+        { n: "Hanni didn't answer. She closed the notebook. Then she reached over and took one of the honey sweets off the top of her own lunch box, where somebody, Solar hadn't seen who, had left one, and unwrapped it, and ate it, which was, Solar understood, the most Hanni was going to admit to, today.", sfx: 'book-close' }
       ] },
       { t: "(Take the thermos over yourself.)", then: [
         { n: "She took the ginger thermos off Hanni's desk before Hanni could, and carried it across, and put it in Hyein's hands, and Hyein looked up at her with wet eyes and opened her mouth to make a joke, and Solar said *don't*, and Hyein didn't, and drank, and coughed, and drank again." }
@@ -860,12 +860,12 @@
     scene: [
     { bg: 'school-hallway', music: 'night' },
     { n: "In July there had been eleven first-years on the corridor floor outside the music room. By December there were none." },
-    { n: "Solar noticed it on Monday on her way to the faculty office. The arts wing was cold, the radiators ticking, the long windows gray with the early dark, and from the end of it, through the music room's open door, came the piano, and the corridor in front of the door was bare. No line of backs against the wall. No scraps of paper sliding under the door. Just the music coming out into the empty hall and going on down it, with nobody there to stop it." },
+    { n: "Solar noticed it on Monday on her way to the faculty office. The arts wing was cold, the radiators ticking, the long windows gray with the early dark, and from the end of it, through the music room's open door, came the piano, and the corridor in front of the door was bare. No line of backs against the wall. No scraps of paper sliding under the door. Just the music coming out into the empty hall and going on down it, with nobody there to stop it.", sfx: 'tick' },
     { n: "Then she saw that the corridor wasn't empty. There was somebody standing in the alcove by the fire door, ten meters short of the music room, in the dark, in a long coat over her blazer, with her back against the wall and her arms folded, listening." }, // Dec 13 2026 (Kat's answers) (American spelling)
     { s: 'danielle', f: 'neutral', t: "Don't. Don't say anything. Stand here. You're blocking the light." },
     { n: "Solar stood there. Danielle moved over to give her half the alcove without looking at her. It was cold enough to see their breath. From the music room came something slow, in a minor key, that Solar half knew and couldn't name; he played it like he was thinking about something else, and it was more beautiful that way." },
     { s: 'solar', f: 'neutral', t: "Where did the first-years go?" },
-    { s: 'danielle', f: 'neutral', t: "They stopped coming. End of October. One day there were six, the next day two, then none. I asked one of them. I said, *don't you like the piano anymore?* She said, *oh, I like it*. Like she meant it. And then she didn't come." },
+    { s: 'danielle', f: 'neutral', t: "They stopped coming. End of October. One day there were six, the next day two, then none. I asked one of them. I said, *don't you like the piano anymore?* She said, {%*oh, I like it*%}. Like she meant it. And then she didn't come." },
     { s: 'danielle', f: 'neutral', t: "They stopped sliding paper under the door too. He didn't say anything. He just started playing without requests. He's been playing for nobody for a month." },
     { s: 'danielle', f: 'neutral', t: "Except me. Out here. Where he can't see. Don't tell him." },
     { n: "The song ended. There was a pause. Then four notes, very quietly, the four from the station, and then nothing. The gap where the fifth should go. He sat in it for a long time. Solar could feel him sitting in it from here." },
@@ -889,10 +889,10 @@
         { n: "She stood with her. They listened. He played for half an hour, one thing after another, and they stood in the cold alcove with their arms folded and their breath going up, and never once did either of them look at the other, and it was, Solar thought, the closest she and Danielle had ever been." }
       ] }
     ] },
-    { n: "At five the caretaker came along the corridor with his keys. Danielle was gone before he reached the alcove, through the fire door, without a sound, the way she'd always been able to leave a room. The music stopped. Mark came out of the music room with his bag and saw Solar standing there alone in the dark." },
+    { n: "At five the caretaker came along the corridor with his keys. Danielle was gone before he reached the alcove, through the fire door, without a sound, the way she'd always been able to leave a room. The music stopped. Mark came out of the music room with his bag and saw Solar standing there alone in the dark.", sfx: 'rattle' },
     { s: 'mark', f: 'neutral', t: "Sol. Hey. Were you— have you been out here? It's freezing. You should've come in. I'd have played you something." },
     { n: "He looked down the empty corridor, at the bare floor where the first-years had sat. He rubbed the back of his neck." },
-    { s: 'mark', f: 'neutral', t: "...Somebody was listening. Today. I could tell. You can always tell, right? When somebody's listening." }
+    { s: 'mark', f: 'neutral', t: "...{.Somebody was listening..} Today. I could tell. You can always tell, right? When somebody's listening." }
   ] },
 
   // ── 12/20 · the roof, the cold ──────────────────────────────────────────────────────────────────────────────────────
@@ -907,8 +907,8 @@
     { n: "Up here nobody mentioned Tuesday." },
     { n: "They opened their lunch boxes. Mrs. Oka's lunches had kept coming. Every morning since the girls moved out there'd been a cloth bundle on the guesthouse step at six, five boxes knotted together, one more than there were girls at the guesthouse, and nobody ever saw who left it, and every morning they took it in, because the other choice was leaving it on the step. They were beautiful. They always were. Rice with a pickled plum in the middle, like a lunch in a picture book. Rolled omelette. A little fish. Spinach with sesame. And at the top, in each, the small paper parcel folded like a gift, and inside it, Solar knew without looking, a rice cake. Round. White. Soft. Dusted with flour." },
     { n: "Sakura ate hers first, the way she always did, in two bites, talking. Eunchae ate half and saved half for later and put it back in its paper, which she always did too. Chaewon ate hers looking at the others, counting them as she chewed." },
-    { n: "Kazuha unwrapped hers, and looked at it on its paper in her lap for a while, and then got up, and walked to the fence, and set it down on the narrow concrete ledge at the bottom of the chain-link, by itself, facing out over the bay, and came back, and sat down." },
-    { s: 'kazuha', f: 'neutral', t: "For the friend. The one who follows. In Japan we leave a little rice. My grandmother always did." },
+    { n: "Kazuha unwrapped hers, and looked at it on its paper in her lap for a while, and then got up, and walked to the fence, and set it down on the narrow concrete ledge at the bottom of the chain-link, by itself, facing out over the bay, and came back, and sat down.", sfx: 'set-down' },
+    { s: 'kazuha', f: 'neutral', t: "For the friend. {_The one who follows._} In Japan we leave a little rice. My grandmother always did." },
     { n: "Nobody laughed. Sakura stopped talking." },
     { n: "Yunjin hadn't opened her paper at all. She was holding it in her gloved hand, turning it over, the way you'd turn over a stone you'd picked up on a beach and weren't sure about. She saw Solar see her. She put it in her coat pocket." },
     { s: 'yunjin', f: 'neutral', t: "Later. I'm not hungry." },
@@ -924,7 +924,7 @@
     { s: 'chaewon', f: 'neutral', t: "You too. You're in the count. I told you in July." },
     { choose: [
       { t: "Awake and asleep. Every day.", flag: 'eqx-sd-count-in', then: [
-        { n: "Chaewon nodded, once, the way you'd nod at a signature, and took out her phone and typed something, and Solar's own phone buzzed in her pocket. A new contact. Chaewon had saved herself in it, at some point, without asking. *Chaewon (count)*." },
+        { n: "Chaewon nodded, once, the way you'd nod at a signature, and took out her phone and typed something, and Solar's own phone buzzed in her pocket. A new contact. Chaewon had saved herself in it, at some point, without asking. *Chaewon (count)*.", sfx: 'beep' },
         { s: 'chaewon', f: 'neutral', t: "Test text. Say awake." },
         { s: 'solar', f: 'neutral', t: "I'm sitting next to you." },
         { s: 'chaewon', f: 'neutral', t: "Say it anyway." }
@@ -938,8 +938,8 @@
         { n: "She shifted along the mat until her shoulder was against Yunjin's, and Yunjin, without looking, unwound one end of her scarf and put it round Solar's neck too, so that they were tied together by it, badly, like two kids in a three-legged race, and they sat like that in the cold until the bell went, and Yunjin's hand stayed in her coat pocket, round the paper parcel, the whole time." }
       ] }
     ] },
-    { n: "When the bell went they got up, five and one, and folded the mats, and went in. At the stairwell door Chaewon stopped and counted them through. *One, two, three, four, five.* Then, after a beat, looking at the empty roof behind them, the ledge, the bay, the bridge in the white light: *six*." },
-    { n: "Nobody was behind them. Solar was already through the door. Chaewon frowned, and counted again, and got five, and shook her head, and laughed at herself, a short, unhappy laugh, and came in, and pulled the door shut, hard." }
+    { n: "When the bell went they got up, five and one, and folded the mats, and went in. At the stairwell door Chaewon stopped and counted them through. *One, two, three, four, five.* Then, after a beat, looking at the empty roof behind them, the ledge, the bay, the bridge in the white light: {!*six*!}." },
+    { n: "Nobody was behind them. Solar was already through the door. Chaewon frowned, and counted again, and got five, and shook her head, and laughed at herself, a short, unhappy laugh, and came in, and pulled the door shut, hard.", sfx: 'slam' }
   ] },
 
   // ── 1/11 · the centre test ──────────────────────────────────────────────────────────────────────────────────────────
@@ -955,10 +955,10 @@
     { n: "He said it in English. Then in slow careful Japanese. The boy with the shaved head listened to the recording again with his eyes shut and his whole face screwed up, and then opened his eyes and circled B, and Jaehyun said *yes*, and the boy looked at him like he'd been handed a winning lottery ticket." },
     { n: "She stood in the door. Jaehyun saw her. He held up a finger, *one minute*, without taking his eyes off the paper." },
     { n: "He'd been tutoring the boy since Thursday, it turned out. Since the boy, whose name was Hirano and who had a place at a university in Osaka riding on his English score, had come up to him in the shoe lockers and asked, in very bad English, very red in the face, whether it was true that he was from America. Jaehyun had said *yes*, which was true in one way and not in any of the others, and had been sitting beside him every lunch since, with one earbud each, doing the listening section." },
-    { n: "Hirano went to wash his face before fifth period. Jaehyun leaned back in the borrowed chair and stretched, and his back cracked, and he looked older than he was, the way he'd looked older than he was in the hospital corridor in November, sitting by his father on a bench for nine days." },
+    { n: "Hirano went to wash his face before fifth period. Jaehyun leaned back in the borrowed chair and stretched, and his back cracked, and he looked older than he was, the way he'd looked older than he was in the hospital corridor in November, sitting by his father on a bench for nine days.", sfx: 'crack' },
     { s: 'jaehyun', f: 'neutral', t: "He's going to pass. He's going to get a sixty. Maybe a sixty-five. Last week he was getting forties." },
     { s: 'solar', f: 'neutral', t: "You like it." },
-    { s: 'jaehyun', f: 'neutral', t: "...I like that it's got a number. Saturday he'll get a number, and in March he'll go to Osaka, and it'll be because of the number. Something's going to happen to somebody in this building on a date. A good thing. That I helped with." },
+    { s: 'jaehyun', f: 'neutral', t: "...I like that it's got a number. Saturday he'll get a number, and in March he'll go to Osaka, and it'll be because of the number. Something's going to happen to somebody in this building on a date.{|} A good thing. That I helped with." },
     { n: "He looked at the practice paper. The numbers in the margin, the circles. The way their father had looked at a balance sheet in a study on the Upper East Side, which was a room in a life that sat on his shoulders like a coat he'd outgrown and couldn't take off. Dad had planned it all out, once: the school, the course, the internship, the year. A number on every line." },
     { s: 'jaehyun', f: 'neutral', t: "Dad asked me last night what I'd put. If I were taking it. Which course." },
     { s: 'jaehyun', f: 'neutral', t: "He's never asked me that. He's always told me. He sat on the end of my bed at the guesthouse with his tie off and asked me like he didn't know the answer. I said I didn't know either. He said, *that's all right*." },
@@ -970,7 +970,7 @@
         { s: 'jaehyun', f: 'serious', t: "Don't tell him. I want to tell him myself. I want to see his face do the thing it did last night again." }
       ] },
       { t: "(Put the earbud in. Do number ten with him.)", then: [
-        { n: "She took the earbud and put it in. He rewound the tape. They listened to number ten together, a woman asking for directions to a station, and he circled the answer with his pencil without looking, and she circled the same one on the edge of the desk with her finger, and he laughed, the short real one, which she hadn't heard from him since the autumn." }
+        { n: "She took the earbud and put it in. He rewound the tape. They listened to number ten together, a woman asking for directions to a station, and he circled the answer with his pencil without looking, and she circled the same one on the edge of the desk with her finger, and he laughed, the short real one, which she hadn't heard from him since the autumn.", sfx: 'click' }
       ] },
       { t: "Hirano's lucky.", then: [
         { s: 'jaehyun', f: 'neutral', t: "Hirano's *good*. He just didn't know it. Somebody needed to sit next to him and say *B* at the right time." },
@@ -979,7 +979,7 @@
     ] },
     { n: "He took the umbrella. At the door he stopped and looked down the long gray corridor, at the classrooms with their heads bent over papers, at the January light lying flat on the floor." },
     { s: 'jaehyun', f: 'neutral', t: "Nine days. Then the twentieth. Fuuka says it's a full moon. Everybody stops talking when she says that now." },
-    { s: 'jaehyun', f: 'neutral', t: "I'm going to tell Dad about the stopwatch before then. Just in case. You know. In case the date's not a good one." }
+    { s: 'jaehyun', f: 'neutral', t: "I'm going to tell Dad about the stopwatch before then. Just in case. You know. {.In case the date's not a good one..}" }
   ] },
 
   // ── 2/2 · the masks ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1007,17 +1007,17 @@
     ] }] },
     { s: 'jaehyuk', f: 'neutral', t: "Do the landlady. Make it her." },
     { n: "It went very quiet on the landing. Even the wind seemed to drop." },
-    { s: 'asahi', f: 'neutral', t: "...Don't." },
+    { s: 'asahi', f: 'neutral', t: "...{.Don't..}" },
     { s: 'jaehyuk', f: 'neutral', t: "Why not? Junpei's doing a tiger. That's the whole— that's what it's *for*. You laugh at it. You throw beans at it. *Out.*" },
     { s: 'hyunsuk', f: 'neutral', t: "Because I ate her rice cakes. All summer. I said thank you every time." },
     { n: "He said it to the field. The scissors were still in his taped hand." },
-    { s: 'hyunsuk', f: 'neutral', t: "We all did. If I make a mask of her face I'm going to see it every time I shut my eyes. I already see it." },
+    { s: 'hyunsuk', f: 'neutral', t: "We all did. If I make a mask of her face I'm going to see it every time I shut my eyes. {_I already see it._}" },
     { choose: [
       { t: "Make it a joke. Like the club. Then it can't get you.", flag: 'eqx-sd-oni-joke', then: [
-        { n: "Hyunsuk looked at her for a long time. Then he looked at the cardboard. Then he cut it, fast, in a few big strokes, a lopsided circle with two eyeholes and a mouth, and painted it yellow with the lumpy paint, and drew on it, in black marker, in his careful practiced Japanese, one word." }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { n: "Hyunsuk looked at her for a long time. Then he looked at the cardboard. Then he cut it, fast, in a few big strokes, a lopsided circle with two eyeholes and a mouth, and painted it yellow with the lumpy paint, and drew on it, in black marker, in his careful practiced Japanese, one word.", sfx: 'slice' }, // Dec 13 2026 (Kat's answers) (American spelling)
         { n: "*CLUB.*" },
         { s: 'junkyu', f: 'surprised', t: "...You're throwing beans at *us*?" },
-        { s: 'hyunsuk', f: 'neutral', t: "I'm throwing beans at the old us. The ones with the first word. Demons out." },
+        { s: 'hyunsuk', f: 'neutral', t: "I'm throwing beans at the old us. The ones with the first word. {^Demons out.^}" },
         { n: "Asahi laughed first. Then Jaehyuk. Then Junkyu, too loudly, and then all four of them, on the frozen fire stairs, at a yellow mask that said *club*, and it was a real laugh, the first one Solar had heard out of any of them since the field." }
       ] },
       { t: "(Cut a mask yourself.)", then: [
@@ -1029,7 +1029,7 @@
       { t: "Don't make one. Just throw the beans.", then: [
         { s: 'hyunsuk', f: 'neutral', t: "At nothing?" },
         { s: 'solar', f: 'neutral', t: "At the door. Out. That's the bit that matters." },
-        { n: "He thought about it. Then he put the cardboard down on the step, uncut, and the scissors on top of it, and put his taped hands in his coat pockets, and looked at the field, and his shoulders came down for the first time since she'd come out of the door." }
+        { n: "He thought about it. Then he put the cardboard down on the step, uncut, and the scissors on top of it, and put his taped hands in his coat pockets, and looked at the field, and his shoulders came down for the first time since she'd come out of the door.", sfx: 'set-down' }
       ] }
     ] },
     { ifFlag: 'eqx-sd-club-member', then: [
@@ -1044,7 +1044,7 @@
     cast: { solar: 'Solar', minji: 'Minji', fuuka: 'Fuuka', junpei: 'Junpei', hanni: 'Hanni', hyein: 'Hyein' },
     scene: [
     { bg: 'gekkoukan-classroom-day', music: 'tender' },
-    { n: "Seven school days left. Minji got up on her chair again." },
+    { n: "Seven school days left. Minji got up on her chair again.", sfx: 'creak' },
     { ifFlag: 'eqx-kept-minji', then: [
       { n: "It took her longer than it had in May. Her hands still weren't right. The ward had straightened her fingers in four days in January, one joint at a time, while she lay there not making a sound, and the roots had left a stiffness in them that the doctors said would go and that hadn't gone, so that she held the camera now with both hands and a strap round each wrist, like something heavier than it was." }
     ] },
@@ -1070,7 +1070,7 @@
       { n: "Hyein, at her desk by the door, with a needle and thread, taking up the hem of somebody's graduation skirt in her lap, very fast, the way she did everything with her hands. When the camera found her she pulled a face at it, and went on sewing." }
     ] },
     { n: "Hanni, writing. Always writing. A notebook with a name on every page." },
-    { s: 'minji', f: 'neutral', t: "I watched it. The hall. From April." },
+    { s: 'minji', f: 'neutral', t: "I watched it.{|} The hall. From April." },
     { n: "She said it from the chair, with the camera still up, in the middle of 3-F eating its lunch, very quietly, in Korean, so that only the exchange students would understand." },
     { s: 'minji', f: 'neutral', t: "Twenty-two minutes. Last night. All of it. And then the May one, straight after. Thirty-one minutes. Fuuka's sausages. The clock." }, // Dec 13 2026 (review) (the toast was one May choice; the next line covers it)
     { ifFlag: 'eqx-sd-reel-filmed', then: [
@@ -1090,11 +1090,11 @@
       ] },
       { t: "Turn it round. Film yourself.", then: [
         { n: "Minji went still. Then, slowly, she turned the camera round and held it out at arm's length, and her own face was in the little screen, standing on a chair in a classroom in a uniform with a pin on it, in a town she'd come to by holding on." },
-        { s: 'minji', f: 'neutral', t: "...Hi. It's me. Minji. It's February. I'm in 3-F. I'm okay." },
+        { s: 'minji', f: 'neutral', t: "...Hi. It's me. Minji. It's February. I'm in 3-F. {.I'm okay..}" },
         { n: "She held it on herself for a long moment more. Then she turned it back to the room, and didn't say anything else, and kept filming." }
       ] }
     ] },
-    { n: "When the bell went she stopped and checked the counter. *Thirty-four minutes.* Three more than May. She got down off the chair, carefully, and put the lens cap on, and on the way back to her desk she stopped at the window, and looked down into the courtyard, for a long time, at the ring of stone and the plank lid with frost on it and the yellow sign, and didn't put the camera up, and didn't look away either." }
+    { n: "When the bell went she stopped and checked the counter. *Thirty-four minutes.* Three more than May. She got down off the chair, carefully, and put the lens cap on, and on the way back to her desk she stopped at the window, and looked down into the courtyard, for a long time, at the ring of stone and the plank lid with frost on it and the yellow sign, and didn't put the camera up, and didn't look away either.", sfx: 'bell' }
   ] }
 
 );

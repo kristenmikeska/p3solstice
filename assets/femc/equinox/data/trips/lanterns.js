@@ -138,7 +138,7 @@
     setBg(T, 'eqx-iwatodaidorm-livingroom', 'brightness(.9)');
     T.say([
       { k: '8/16 · Early afternoon<small>The dorm lounge</small>', sfx: 'cloth', t: 'By two the lounge is all sashes. Somebody’s mother’s yukata, somebody’s rental, one still in its plastic. The fan turns its head from one of them to the next like it’s counting.' },
-      { who: 'yukari', m: 'neutral', t: 'Left over right. LEFT over right. The other way is for— just trust me. Not today, of all days.' },
+      { sfx: 'cloth', who: 'yukari', m: 'neutral', t: 'Left over right. LEFT over right. The other way is for— just trust me. Not today, of all days.' },
       { who: 'junpei', m: 'happy', t: 'How’s it look? Be honest. I feel like a rolled-up newspaper.' },
       { who: 'fuuka', m: 'happy', t: 'I can tie the bow, if you like. I practiced on a pillow.' },
       { who: 'mitsuru', m: 'neutral', t: 'The house in Kyoto sent these. I asked for four. They sent fourteen. They do not listen, but they do count.' },
@@ -168,7 +168,7 @@
       { t: 'He puts the camera away. He takes it out again once, for her, and that one he keeps.' }],
     hanni: [{ who: 'hanni', m: 'happy', t: 'I bought you a mask too. It’s a fox. You look like a fox. It’s a compliment.' }, { t: 'Solar wears it on the side of her head for the rest of the afternoon.' }],
     hyein: [{ who: 'hyein', m: 'happy', t: 'Tier list update. The grilled corn is S-tier. The squid is A. The candy apple betrayed me.' }, { t: 'She shows Solar the napkin. It is very thorough.' }],
-    yunjin: [{ who: 'yunjin', m: 'happy', t: 'There’s a man by the bridge playing old songs on a shamisen. I asked for one. He played it twice.' }, { t: 'She hums it for the rest of the afternoon, and Solar catches herself humming it too.' }]
+    yunjin: [{ sfx: 'pluck', who: 'yunjin', m: 'happy', t: 'There’s a man by the bridge playing old songs on a shamisen. I asked for one. He played it twice.' }, { t: 'She hums it for the rest of the afternoon, and Solar catches herself humming it too.' }]
   };
   // art batch 229: Kat's stall props (1 fox mask, 2 goldfish bag, 3 candied apple, 4 yo-yo, 5 red-moon fan, 6 takoyaki; the
   // goldfish stays with the 8/14 festival, so it isn't used). They're drawn far bigger than walk scale (a mask ~450 px), so
@@ -383,7 +383,7 @@
       const L = made
         ? [{ t: skipped ? 'Solar lets the current do the work. Her boat gets there anyway, sideways, somehow, to a small cheer.' /* NEW */
           : 'Her boat reaches the bridge still upright, turns slowly, once, and sails under it with all the others.' /* NEW (was the lantern going out to sea) */ }]
-        : [{ t: 'The third rock tips it. The boat goes soft and folds in on itself and rides the current anyway, a little white flag of a thing.' /* NEW */ }];
+        : [{ sfx: 'soft', t: 'The third rock tips it. The boat goes soft and folds in on itself and rides the current anyway, a little white flag of a thing.' /* NEW */ }];
       if (!made && comfort) L.push({ stand: { id: comfort, m: 'happy' }, who: comfort, m: 'happy', t: 'It still counts. If it sinks it still counts. That’s the rule. I made it up just now.' /* NEW (the demo's Hanni line, for a boat) */ }, { stand: null });
       T.scene(F, L, () => { hud.remove(); if (R.isConnected) R.remove(); done({ won: made && !skipped, grade: skipped ? 'C' : made ? (knocks ? 'B' : 'A') : 'C', knocks }); });
     }

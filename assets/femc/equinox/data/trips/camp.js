@@ -155,7 +155,7 @@
           hyein: [{ who: 'hyein', m: 'neutral', t: 'Hold still. Yours is the hardest. You have opinions in your hair.' },
             { t: 'She finishes it with a twist of grass for a ribbon, steps back, pleased, and takes exactly one photo that she refuses to show anyone.' }],
           junpei: [{ who: 'junpei', m: 'happy', t: 'Don’t ask. It’s a surprise. It’s going to be terrifying. Act surprised.' },
-            { t: 'He cuts two eyeholes in the bedsheet with the camp scissors and holds it up to check. The eyeholes are one above the other.' }],
+            { sfx: 'cloth', t: 'He cuts two eyeholes in the bedsheet with the camp scissors and holds it up to check. The eyeholes are one above the other.' }],
           yunjin: [{ who: 'yunjin', m: 'happy', t: 'Wifey, you lead. No— I lead. No. The pole leads.' },
             { t: 'Halfway through the song the radio loses the station and plays a few seconds of something else, far off: one string, held a long time. Then the ballad comes back and Yunjin dips the tent pole.' }],
           shinjiro: [{ who: 'shinjiro', m: 'neutral', t: 'You stir like you’re apologizing to it. Stir like you mean it.' },
@@ -401,7 +401,7 @@
       { need: 'jihoon', keep: true, t: 'Jihoon has carried a guitar the whole way up the mountain without mentioning it once.' },
       { who: 'jihoon', m: 'smirk', stand: null, t: 'I only know four chords. They’re the sad ones.' },
       { who: 'yunjin', m: 'happy', stand: null, t: 'Sad ones are my whole range. Give me a key.' },
-      { need: 'yunjin', keep: true, t: 'Yunjin sings. Halfway through she looks surprised at the words, the way you look at your own hand when it’s done something clever, and keeps going.' },
+      { sfx: 'pluck', need: 'yunjin', keep: true, t: 'Yunjin sings. Halfway through she looks surprised at the words, the way you look at your own hand when it’s done something clever, and keeps going.' },
       { who: 'haechan', m: 'smirk', stand: null, need: 'jihoon', t: 'He’s not bad. Don’t tell him. He’ll grow the hair out more.' },
       { who: 'jungwon', m: 'neutral', stand: null, t: 'I don’t sing. …I know every word. That isn’t the same thing.' },
       { who: 'minji', m: 'neutral', stand: null, t: 'Nobody move. The light’s perfect. …Somebody moved. It’s still good.' },
@@ -656,7 +656,7 @@
     minji: [{ who: 'minji', m: 'neutral', t: 'I filmed the fire for a while. Just the fire. I don’t know what I wanted from it.' },
       { t: 'She lies on her side facing Solar with the camera between them like a third, smaller person, and its red light is off for once.' }],
     yukari: [{ who: 'yukari', m: 'neutral', t: 'For the record, I was not scared on that path. I was startled. There’s a difference, and it’s important.' },
-      { t: 'She checks the zip twice before she lies down, and once more after, and doesn’t pretend she isn’t.' }],
+      { sfx: 'cloth', t: 'She checks the zip twice before she lies down, and once more after, and doesn’t pretend she isn’t.' }],
     fuuka: [{ who: 'fuuka', m: 'neutral', t: 'I can’t hear the city from here. I hadn’t noticed how much I listen for it.' },
       { t: 'She puts her earplugs in and then, after a moment, takes one out again and keeps it in her hand.' }] };
   function tents(T, done) {
@@ -679,7 +679,7 @@
   /* ── 4 · the dock (midnight) ── */
   const DOCK = {
     // NEW (Dec 28): Akihiko and Shinjiro can be the one who couldn't sleep, too
-    akihiko: [{ who: 'akihiko', m: 'neutral', t: 'I came out to do push-ups. Then I looked up. I’ve been looking up for twenty minutes.' }, 'cg', { t: 'He lies down on the boards the way he does everything, all at once, and the whole dock rocks.' }],
+    akihiko: [{ who: 'akihiko', m: 'neutral', t: 'I came out to do push-ups. Then I looked up. I’ve been looking up for twenty minutes.' }, 'cg', { sfx: 'thud', t: 'He lies down on the boards the way he does everything, all at once, and the whole dock rocks.' }],
     shinjiro: [{ who: 'shinjiro', m: 'neutral', t: 'Don’t make it a thing. I couldn’t sleep. Ground’s too soft.' }, 'cg', { t: 'He sits at the end of the dock with his coat still on, in August, and after a while he lets her lean.' }],
     haechan: [{ who: 'haechan', m: 'neutral', t: 'I used to know the names of these. I forget which sky I learned them under.' }, 'cg', { t: 'He names them anyway, wrong, with total confidence, and she corrects none of them.' }],
     jungwon: [{ who: 'jungwon', m: 'happy', t: 'There’s a shooting star every few minutes in August. I read it. We just have to wait.' }, 'cg', { t: 'They wait. It comes. He grabs her arm and points so hard he nearly falls in the lake.' }],

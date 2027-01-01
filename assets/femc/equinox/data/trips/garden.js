@@ -225,7 +225,7 @@
     T.setBg(F, BG('lawn'), 'brightness(.8)');
     const cfg = { title: PLAN.title, sub: PLAN.sub, each: d => { T.cg(null); T.walkIn(d); },
       slots: PLAN.slots.map(sl => Object.assign({}, sl, { places: sl.places.map(p => Object.assign({}, p, { who: p.who.filter(T.came), icon: T.icon(p.ic) })) })) };
-    T.scene(F, [{ bg: BG('lawn'), k: 'Late morning<small>The wisteria garden</small>', t: '(Solar takes a paper map from the ticket hut and doesn’t open it.) Tunnel, pond, tea house, lawn. Half of Iwatodai is here with a picnic sheet, and we’ve got until four.' }], () => {
+    T.scene(F, [{ sfx: 'page', bg: BG('lawn'), k: 'Late morning<small>The wisteria garden</small>', t: '(Solar takes a paper map from the ticket hut and doesn’t open it.) Tunnel, pond, tea house, lawn. Half of Iwatodai is here with a picnic sheet, and we’ve got until four.' }], () => {
       T.planner(F, cfg, () => { T.cg(null); const w = F.querySelector('.walkers'); if (w) w.remove(); done(); });
     });
   }
@@ -260,7 +260,7 @@
       pick.push({ t: '(Eat it herself.)', fn: () => { s.picks.ume = 'solar'; T.save(); }, go: [{ t: '(Solar eats it in two bites before anyone can file a claim.) Sour enough to cross my eyes. Mine.' }] });
       L.push({ t: 'One left in the box. The plum one. Four hands are already moving. (Solar gets there first.) Who gets it?', pick },
         T.cgLine(null),
-        { t: '(Solar lies back on the sheet with her shoes off.) The boxes are empty. The tea’s gone. Nobody can move, and nobody’s trying.' });
+        { sfx: 'soft', t: '(Solar lies back on the sheet with her shoes off.) The boxes are empty. The tea’s gone. Nobody can move, and nobody’s trying.' });
       T.scene(F, L, () => done());
     }, 1800);
   }
@@ -304,7 +304,7 @@
     if (!list.length) { s.picks.rower = null; return T.scene(F, [{ k: 'The pond<small>Boat number four</small>', t: '(Solar hands the attendant a ticket and takes the oars.) One rower, no passengers. The koi can come if they want.' }], go); }
     s.picks.rower = list[0];
     const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.rower = w; } }));
-    T.scene(F, [{ k: 'The pond<small>Boat number four</small>', t: 'The attendant holds the boat against the dock with one foot. It seats two: one to row, one to sit in the back and have opinions. (Solar takes the oars.) Who’s getting in?', pick }, { stand: null }], go);
+    T.scene(F, [{ sfx: 'creak', k: 'The pond<small>Boat number four</small>', t: 'The attendant holds the boat against the dock with one foot. It seats two: one to row, one to sit in the back and have opinions. (Solar takes the oars.) Who’s getting in?', pick }, { stand: null }], go);
   }
   function playRow(T, done) {
     const F = T.F, g = T.now(), s = T.st, partner = s.picks.rower || null, RMm = T.RM.matches, PH = T.PHONE.matches;
@@ -463,7 +463,7 @@
     const who = T.only(['hyein'], ['hanni', 'yukari', 'haechan'])[0];
     const L = [{ k: 'The tunnel<small>Three o’clock</small>', t: 'A wind comes down the tunnel and the whole roof lets go a little. White florets, turning, taking their time.' }];
     if (who) L.push({ who, m: 'happy', stand: { id: who, m: 'happy' }, t: { hyein: 'If you catch one before it lands, you get to keep the wish. I read it somewhere. I might have written it somewhere.', hanni: 'CATCH ONE. If you catch one before it lands, it’s lucky! Everybody knows that!', yukari: 'You’re supposed to catch one before it lands. For luck. Don’t ask me who decided.', haechan: 'Bet you can’t catch ten before they hit the ground. Bet you a cider.' }[who] });
-    L.push({ stand: null, t: '(Solar puts her bag down on a bench and holds up both hands.) I always wanted to press one in a book. Ten. I’ll take the best one.' });
+    L.push({ sfx: 'bag-drop', stand: null, t: '(Solar puts her bag down on a bench and holds up both hands.) I always wanted to press one in a book. Ten. I’ll take the best one.' });
     T.scene(F, L, () => T.card(F, { k: 'Under the trellis', t: 'Catch the <span>wisteria</span>', p: 'Move under the falling florets: ← → or A D, or drag. Ten in her hands before six touch the path.' }, () => playPetals(T, done), 3000));
   }
   function playPetals(T, done) {
@@ -551,7 +551,7 @@
         const seen = [s.picks.rower].concat(s.plan.map(p => p.who)).filter(Boolean);
         const list = seen.concat(MAINS, ['fuuka', 'yukari', 'aigis', 'junpei']).filter((w, i, a) => T.came(w) && GIFT[w] && a.indexOf(w) === i).slice(0, 6);
         const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.floret = w; T.bond(w, 1); T.save(); }, go: [{ stand: { id: w, m: 'happy' } }].concat(GIFT[w], [{ stand: null }]) }));
-        pick.push({ t: '(Keep it. Press it in a book.)', fn: () => { s.picks.floret = 'solar'; T.save(); }, go: [{ t: '(Solar opens her student handbook to the middle and shuts the floret inside.) An old wish, done. It’ll be flat by June.' }] });
+        pick.push({ t: '(Keep it. Press it in a book.)', fn: () => { s.picks.floret = 'solar'; T.save(); }, go: [{ sfx: 'book-close', t: '(Solar opens her student handbook to the middle and shuts the floret inside.) An old wish, done. It’ll be flat by June.' }] });
         L.push({ t: '(Solar opens her hands.) Ten. Nine good ones, and one that’s perfect: five petals, not a mark on it. Who gets the best one?', pick });
       } else {
         const w = T.only(['haechan'], ['hanni', 'yukari', 'hyein'])[0];
@@ -597,7 +597,7 @@
     T.card(F, { k: 'The lawn · before the gate', t: 'Ten <span>seconds</span>', p: 'One camera, one bench, a self-timer. Everybody in.' }, () => {
       const A = [];
       if (c('yukari')) A.push({ k: 'The lawn<small>Half past three</small>', who: 'yukari', m: 'happy', stand: { id: 'yukari', m: 'happy' }, t: mains.length ? 'Photo! Before anybody gets on a train. Guesthouse first, then the dorm, then everybody. Solar, you’re in all three.' : 'Photo! Before anybody gets on a train. Everybody in. Solar, you’re in the middle.' });
-      A.push({ stand: null, k: 'The lawn<small>Half past three</small>', t: '(Solar props her camera on the bench and finds the self-timer.) Ten seconds. The bench is a long way from the front row.' });
+      A.push({ sfx: 'beep', stand: null, k: 'The lawn<small>Half past three</small>', t: '(Solar props her camera on the bench and finds the self-timer.) Ten seconds. The bench is a long way from the front row.' });
       T.scene(F, A, () => selfTimer(T, out => {
         const L = [T.cgLine(BG('photo')),
           { t: out === 'early' ? '(Solar makes it back with time to spare, so somebody pulls her into the front row by the sleeve anyway.) The shutter gets all of it: the skid, the laugh, one braid still in the air.'
@@ -609,11 +609,11 @@
         if (T.eer) L.push(
           { t: '(Solar picks the camera up off the bench and thumbs back to the shot.)' },
           () => { F.classList.add('eer'); T.fx(F, 'redflash'); T.cg(BG('photo-red')); },
-          { t: 'Red. On the little screen the wisteria is red, every cluster, and nothing else in the picture has changed.', red: true },
+          { sfx: 'glitch', t: 'Red. On the little screen the wisteria is red, every cluster, and nothing else in the picture has changed.', red: true },
           { t: '(She counts heads.) There’s one more of us than there are of us. Back row, under the trellis. Tall. Standing very straight. The flowers hang right down over the face.' },
           { t: '(Solar looks up.) White flowers. The bench. Nobody is standing under the trellis. Nobody was.' },
           () => { F.classList.remove('eer'); T.cg(BG('photo')); },
-          { t: '(She presses the button again.) White. All of us, and nobody else. Everyone’s laughing. I put the camera in my bag and I do up both clasps.' });
+          { sfx: 'click', t: '(She presses the button again.) White. All of us, and nobody else. Everyone’s laughing. I put the camera in my bag and I do up both clasps.' });
         L.push(T.cgLine(null));
         if (c('yukari')) L.push({ who: 'yukari', m: 'happy', stand: { id: 'yukari', m: 'happy' }, t: c('junpei') ? 'Okay, one more! Somebody wake Junpei. …No, leave the cap on. It’s funnier.' : 'Okay, one more! Nobody move!' }, { stand: null });
         T.scene(F, L, () => done());
@@ -633,7 +633,7 @@
       jungwon: [{ who: 'jungwon', m: 'neutral', t: 'The exit is this way. Then left at the ticket hut. I checked twice, so—' },
         { t: '(Solar puts one hand on the edge of the map and tips it down.) He isn’t looking at the map. He hasn’t been for a while. There’s a floret on his shoulder, and I’m not going to tell him.' },
         { who: 'jungwon', m: 'flustered', t: '…I was looking at the route. The route is behind you. That’s all.' },
-        { t: 'He folds the map wrong for the first time all day. It goes in his pocket like that.' }]
+        { sfx: 'page', t: 'He folds the map wrong for the first time all day. It goes in his pocket like that.' }]
         .concat(dating ? [{ t: '(She takes the floret off his shoulder herself, slowly.) He forgets the route entirely.' }] : []),
       minji: [{ who: 'minji', m: 'neutral', t: 'Walk toward me. Slow. Don’t look at the camera.' },
         { t: '(Solar puts her hands behind her back and looks straight down the lens.) I’m looking at the camera. I’m going to keep looking at the camera.' },
@@ -696,9 +696,9 @@
       // the rare's second beat: the walk out, after the pick's own lines (w: who she walked with, or nobody)
       const out = w => !T.eer ? [] : [
         () => { F.classList.add('eer', 'redart'); T.setBg(F, BG('tunnel-red')); T.fx(F, 'redflash'); },
-        { t: '(Solar counts the posts on the way out. She doesn’t mean to.) Twenty-two. Twenty-three. Twenty-four.', red: true },
+        { sfx: 'steps-grass', t: '(Solar counts the posts on the way out. She doesn’t mean to.) Twenty-two. Twenty-three. Twenty-four.', red: true },
         { t: 'Twenty-five. Twenty-six. The gate is the same small square of light it was ten posts ago.', red: true },
-        { t: '(She stops counting at thirty-one.) There were twenty-four coming in. The flowers overhead aren’t white anymore, and I’m not going to look up to check.' },
+        { sfx: 'glitch', t: '(She stops counting at thirty-one.) There were twenty-four coming in. The flowers overhead aren’t white anymore, and I’m not going to look up to check.' },
         w ? { who: w, m: 'neutral', stand: { id: w, m: 'neutral' }, t: QUIET[w] || QUIET.yukari } : { t: 'Nobody else is on the path. It was shorter this morning. I’m sure it was shorter.' },
         () => { F.classList.remove('eer', 'redart'); T.setBg(F, BG('gate'), 'brightness(.8)'); },
         { stand: null, t: '(At the gate Solar looks back.) White. Twenty-four posts a side. I count them twice from here to be sure, and then I stop, because there’s a train.' }];

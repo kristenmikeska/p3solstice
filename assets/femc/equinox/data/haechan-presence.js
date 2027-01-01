@@ -226,7 +226,7 @@
       { choose: [
         { t: "(Hold out your hands, palms up, so he can count them properly.)", notes: 3, then: [
           { n: "He looked at them for a long moment. Then he put his own over them, not holding, just laid there, the weight of them, and counted out loud in two languages, very slowly." },
-          { s: 'haechan', f: 'neutral', t: "Hana. Two. Set. Four." },
+          { s: 'haechan', f: 'neutral', t: "{.Hana. Two. Set. Four..}" },
           { n: "All the way to ten. Then he took his hands back, and the place where they'd been went cool." },
           { s: 'haechan', f: 'happy', t: "Ten. Checks out. Same as yesterday." },
           { s: 'solar', f: 'smirk', t: "What was it the day before?" },
@@ -240,13 +240,13 @@
     ],
     // 2 · the dryer in the loop
     [LR,
-      { n: "The empty dryer was running, thumping softly on the turn, and he had the sampler from the command room on his knees with a cable going into his laptop and a cheap little microphone taped to the dryer door with silver tape." },
+      { n: "The empty dryer was running, thumping softly on the turn, and he had the sampler from the command room on his knees with a cable going into his laptop and a cheap little microphone taped to the dryer door with silver tape.", sfx: 'rattle' },
       { s: 'haechan', f: 'smirk', t: "Don't move. Don't breathe. Breathe a little. Not like that. Okay, like that's fine." },
       { n: "She stood very still in the doorway with the hall light behind her and listened to the room listen to itself: the dryer's thump, the fluorescent hum, the rain or the not-rain against the little back window, and under it, if she stopped breathing, the two of them." },
       { s: 'haechan', f: 'neutral', t: "Every room's got a sound when there's nobody in it. And a different one when there's somebody. I'm collecting the second kind." },
       { choose: [
         { t: "(Tap a rhythm on the dryer lid. Quietly.)", notes: 3, then: [
-          { n: "He went very still. Then he turned the gain up a fraction with one finger without looking at it and let her play, three bars, four. When she stopped he saved the file, and tilted the screen away before she could see what he'd called it." },
+          { n: "He went very still. Then he turned the gain up a fraction with one finger without looking at it and let her play, three bars, four. When she stopped he saved the file, and tilted the screen away before she could see what he'd called it.", sfx: 'click' },
           { s: 'solar', f: 'neutral', t: "What's it called?" },
           { s: 'haechan', f: 'smirk', t: "Untitled. They're all untitled. This one's untitled with a capital letter." }
         ] },
@@ -259,7 +259,7 @@
     ],
     // 3 · the can system
     [LR,
-      { n: "Two cans on the dryer lid, side by side, the way he always set them, labels facing out." },
+      { n: "Two cans on the dryer lid, side by side, the way he always set them, labels facing out.", sfx: 'can' },
       { ifAfter: '10/20', then: [
         { n: "Hot ones. The machine on the strip had switched to hot sometime in October without telling anyone, and he'd taken it personally, and then taken two." }
       ], else: [ { ifAfter: '6/1', then: [
@@ -283,7 +283,7 @@
     ],
     // 4 · the receipts
     [LR,
-      { n: "He had tonight's receipt flattened on his knee and was writing the date on it in pen, small, in the corner, the way he did every night, the konbini's faded ink underneath: *barley tea. gum.*" },
+      { n: "He had tonight's receipt flattened on his knee and was writing the date on it in pen, small, in the corner, the way he did every night, the konbini's faded ink underneath: *barley tea. gum.*", sfx: 'scratch' },
       { ifAfter: '12/1', then: [
         { n: "The pile had stopped fitting in the box sometime in the autumn. He'd got a second box. It said SHOES on the side. There were no shoes." }
       ] },
@@ -291,7 +291,7 @@
       { s: 'haechan', f: 'neutral', t: "...Some nights it has two barley teas. Those are the ones with feelings in them." },
       { choose: [
         { t: "(Read tonight's over his shoulder.)", notes: 3, then: [
-          { n: "*Barley tea ×2.* And the date. And under it, very small, in pen, where the receipt had a blank strip at the bottom: *her.* He folded it before she could be sure she'd read it right, and put it in his pocket, and didn't look at her for a while." },
+          { n: "*Barley tea ×2.* And the date. And under it, very small, in pen, where the receipt had a blank strip at the bottom: {.*her.*.} He folded it before she could be sure she'd read it right, and put it in his pocket, and didn't look at her for a while." },
           { s: 'haechan', f: 'flustered', t: "...That's a typo." },
           { s: 'solar', f: 'smirk', t: "In pen." },
           { s: 'haechan', f: 'flustered', t: "The worst kind. Can't be helped. It's in the record now." }
@@ -309,7 +309,7 @@
       { n: "He was teaching her rain. That was how he put it. Not the word for rain, she had that in three languages, but the words for kinds of it, the way he'd picked them up in two lives, on two sides of a sea." },
       { ifAfter: '6/1', then: [
         { ifBefore: '7/20', then: [
-          { n: "It was the rainy season, so there was a lot of material. The back window was running with it." }
+          { n: "It was the rainy season, so there was a lot of material. The back window was running with it.", sfx: 'drip' }
         ] }
       ] },
       { s: 'haechan', f: 'neutral', t: "*Bo-seul-bi.* That's the soft one. Barely there. You don't open an umbrella for it. You let it happen." },
@@ -321,7 +321,7 @@
           { n: "She said it again. On the third time he stopped correcting her and just listened, with his chin on his fist, like he was recording it somewhere she couldn't see." }
         ] },
         { t: "Teach me the one for when it won't stop.", notes: 2, then: [
-          { s: 'haechan', f: 'serious', t: "*Jang-ma.* That's a season. That's when it's decided to stay." },
+          { s: 'haechan', f: 'serious', t: "*Jang-ma.* That's a season. {_That's when it's decided to stay._}" },
           { n: "He heard himself say it. He looked at the window instead of her." },
           { s: 'haechan', f: 'neutral', t: "...Bad word. Pick a different one." },
           { s: 'solar', f: 'neutral', t: "The one for when the sun's still out." },
@@ -338,21 +338,21 @@
           { n: "He woke after twenty minutes all at once, the way he did, and found the cardigan, and found her, and looked at her a long time." },
           { ifRomance: 'haechan', then: [
             { n: "Then he reached out without sitting up and hooked two fingers in her sleeve and pulled, gently, and she let herself be pulled, down onto the warm metal beside him, the dryer turning under them both, his face in her hair, his voice wrecked with sleep." },
-            { s: 'haechan', f: 'neutral', t: "Don't let me sleep through you." },
+            { s: 'haechan', f: 'neutral', t: "{.Don't let me sleep through you..}" },
             { n: "She didn't." }
           ], else: [
             { s: 'haechan', f: 'flustered', t: "...How long have you been there. Don't answer that. Don't tell anyone. This is the night version of me. He doesn't exist.", cutin: 'flustered' } // Dec 12 2026 (Kat): cut-in
           ] }
         ] },
         { t: "(Take one earbud out and listen.)", notes: 2, then: [
-          { n: "It was the loop. The room's sound. And somewhere under it, quiet, very low in the mix where you'd only hear it if you'd been in the room, a breath held in a doorway and then let go. Hers." },
+          { n: "It was the loop. The room's sound. And somewhere under it, quiet, very low in the mix where you'd only hear it if you'd been in the room, a breath held in a doorway and then let go.{|} Hers." },
           { n: "He'd told her to breathe a little. Then he'd kept it." }
         ] }
       ] }
     ],
     // 7 · the rota
     [LR,
-      { n: "Hanni's rota had them on the midnight check together again. It had started as Tuesdays. It hadn't stayed Tuesdays. It meant walking the dorm's four doors at five to twelve and then sitting at the top of the stairs till the hour went, and he'd brought snacks for it like it was a stakeout." },
+      { n: "Hanni's rota had them on the midnight check together again. It had started as Tuesdays. It hadn't stayed Tuesdays. It meant walking the dorm's four doors at five to twelve and then sitting at the top of the stairs till the hour went, and he'd brought snacks for it like it was a stakeout.", sfx: 'steps-wood' },
       { ifFlag: 'eqx-kept-hanni', then: [
         { s: 'haechan', f: 'serious', t: "Front, back, side, roof. All shut. I'm putting a tick. Hanni's going to want to see ticks." }
       ], else: [
@@ -366,7 +366,7 @@
       { choose: [
         { t: "(Draw the frog a hat.)", notes: 3, then: [
           { n: "She drew the frog a hat. He drew it a friend." },
-          { n: "By the time the red came down and the stairwell went quiet as the inside of a shell, the frog had a hat, a friend, a car and a mortgage, and they were both laughing without any sound, foreheads nearly touching over the clipboard, in the stopped dark." }
+          { n: "By the time {!the red came down!} and the stairwell went quiet as the inside of a shell, the frog had a hat, a friend, a car and a mortgage, and they were both laughing without any sound, foreheads nearly touching over the clipboard, in the stopped dark." }
         ] },
         { t: "Thanks for always taking Tuesdays.", notes: 2, then: [
           { s: 'haechan', f: 'neutral', t: "I don't always take Tuesdays. I take your Tuesdays. Different shift." },
@@ -382,7 +382,7 @@
       { s: 'haechan', f: 'neutral', t: "...Kiriko's fine. Kiriko's great. Kiriko saved my life once a match. I'm not saying it louder than that." },
       { choose: [
         { t: "Say it louder.", notes: 3, then: [
-          { s: 'haechan', f: 'flustered', t: "Kiriko's great. *The person who plays her* is great. That's louder. That's as loud as it goes. The dryer's louder than that." },
+          { s: 'haechan', f: 'flustered', t: "Kiriko's great. {^*The person who plays her*^} is great. That's louder. That's as loud as it goes. The dryer's louder than that." },
           { s: 'solar', f: 'laughing', t: "The dryer's off." },
           { s: 'haechan', f: 'flustered', t: "Then it was the loudest thing in the room. Enjoy it. It's not coming back." }
         ] },
@@ -393,7 +393,7 @@
     ],
     // 9 · the back door
     [LR,
-      { n: "He'd propped the laundry room's back door open on a brick and was sitting on the step with his feet in the yard, in the dark, looking at nothing, and he moved over without looking up so there was exactly enough step for two." },
+      { n: "He'd propped the laundry room's back door open on a brick and was sitting on the step with his feet in the yard, in the dark, looking at nothing, and he moved over without looking up so there was exactly enough step for two.", sfx: 'creak' },
       { ifAfter: '11/15', then: [
         { ifBefore: '3/1', then: [{ n: "It was cold enough that their breath went up together in one cloud. Neither of them suggested going in." }] }
       ], else: [ { ifAfter: '10/1', then: [
@@ -410,7 +410,7 @@
           { s: 'haechan', f: 'neutral', t: "The porch would get over it. The step holds a grudge. It's a very Incheon step." }
         ] },
         { t: "(Lean your shoulder against his and say nothing.)", notes: 3, then: [
-          { n: "He let her. He didn't lean back, exactly; he just stopped holding himself up quite so carefully, and they sat there with their shoulders touching until the yard light timed out and left them in the dark, and neither of them reached to wave it on." }
+          { n: "He let her. He didn't lean back, exactly; he just stopped holding himself up quite so carefully, and they sat there with their shoulders touching until the yard light timed out and left them in the dark, and neither of them reached to wave it on.", sfx: 'click' }
         ] }
       ] }
     ],
@@ -424,7 +424,7 @@
       { choose: [
         { t: "Those are my— give me those.", notes: 2, then: [
           { ifRomance: 'haechan', then: [
-            { n: "He held them up out of reach, which was unfair, and she climbed him for them, which was worse, and somewhere in the middle of it the folding stopped being folding and the basket went over and nobody picked it up for a while." }
+            { n: "He held them up out of reach, which was unfair, and she climbed him for them, which was worse, and somewhere in the middle of it the folding stopped being folding and the basket went over and nobody picked it up for a while.", sfx: 'thud' }
           ], else: [
             { s: 'haechan', f: 'flustered', t: "I didn't look. I folded them with my eyes shut. That's a skill. I'm putting it on a résumé." }
           ] }
@@ -478,7 +478,7 @@
     ],
     // 13 · the night's question
     [LR,
-      { n: "He didn't have anything in his hands tonight. No can, no receipt, no sampler. Just his hands, open on his knees, and him looking at her across the narrow room with the dryer off for once and the silence very large." },
+      { n: "He didn't have anything in his hands tonight. No can, no receipt, no sampler. Just his hands, open on his knees, and him looking at her across the narrow room with the dryer off for once and {_the silence very large_}." },
       { s: 'haechan', f: 'neutral', t: "I'm not going to ask you anything. I want that on record. I'm just going to sit here and want things quietly. It's very restful. You should try it." },
       { ifFlag: 'eqx-from-runners-haechan', then: [
         { n: "In another world he'd asked her for a lot. In this one, she was learning, he'd decided not to ask her for anything at all, and it was somehow the loudest thing in the room." }
@@ -501,19 +501,19 @@
   hc.stretchHangouts = [...(hc.stretchHangouts || []),
     [LR,
       { ifBefore: '2/5', then: [
-        { n: "His hands were still taped at the knuckles, white tape gone gray at the edges, and he was practicing with a pick anyway, the same four bars, over and over, wincing a little on the stretch and not stopping." }
+        { n: "His hands were still taped at the knuckles, white tape gone gray at the edges, and he was practicing with a pick anyway, the same four bars, over and over, wincing a little on the stretch and not stopping.", sfx: 'pluck' }
       ], else: [
-        { n: "The tape was off his hands, and the new skin across his palms was pink and shiny, and he was practicing with a pick, the same four bars, over and over, wincing a little on the stretch and not stopping." }
+        { n: "The tape was off his hands, and the new skin across his palms was pink and shiny, and he was practicing with a pick, the same four bars, over and over, wincing a little on the stretch and not stopping.", sfx: 'pluck' }
       ] },
       { s: 'haechan', f: 'neutral', t: "They work. They're ugly. Ugly and working is my whole brand." },
       { choose: [
         { t: "(Take one of his hands and look at it properly.)", notes: 3, then: [
           { n: "He let her. She turned it over in the fluorescent light and looked at the tape and the healing and the calluses from two lives of holding things too hard, and he watched her do it." },
-          { s: 'haechan', f: 'neutral', t: "It's fine. It held. That's what it's for." },
+          { s: 'haechan', f: 'neutral', t: "It's fine. {.It held..} That's what it's for." },
           { n: "Very low. He didn't take the hand back until she gave it to him." }
         ] },
         { t: "Play me the four bars.", notes: 2, then: [
-          { n: "He played them. Badly, at first. Then less badly. By the tenth time they were the best four bars she'd ever heard in a laundry room." },
+          { n: "He played them. Badly, at first. Then less badly. By the tenth time they were the best four bars she'd ever heard in a laundry room.", sfx: 'pluck' },
           { s: 'solar', f: 'smirk', t: "Best four bars I've ever heard in a laundry room." },
           { s: 'haechan', f: 'smirk', t: "That's a very specific category." },
           { n: "He smiled anyway. He played them an eleventh time, for the category." }
@@ -532,7 +532,7 @@
       { n: "He'd fallen asleep sitting up on the floor against the dryer with a pen still in his hand and a receipt on his knee half-dated. The month, a slash, and then nothing." },
       { choose: [
         { t: "(Finish the date for him. Carefully. In your own hand.)", notes: 3, then: [
-          { n: "She took the pen out of his fingers and wrote the day after the slash, small, and put the pen back, and he didn't wake, and in the morning there was a receipt on her door with her handwriting on it and his underneath: *ok. this one's ours.*" }
+          { n: "She took the pen out of his fingers and wrote the day after the slash, small, and put the pen back, and he didn't wake, and in the morning there was a receipt on her door with her handwriting on it and his underneath: *ok. this one's ours.*", sfx: 'scratch' }
         ] },
         { t: "(Wake him. Gently. Send him to bed.)", notes: 2, then: [
           { s: 'haechan', f: 'flustered', t: "I was resting my eyes. Both sets. Fine. Going. Walk me to the stairs. That's not an ask, it's a, it's a suggestion." }
@@ -553,7 +553,7 @@
     { id: 'eqhp-up-roof', after: '5/6', until: '6/23', kind: 'dorm', place: 'Iwatodai Dorm · Roof', time: 'Late Night', music: 'night', bg: 'iwatodaidorm-roof-night',
       scene: door("The door to the roof stairs was propped open with a shoe. One shoe. His. She'd know it anywhere: it had been propped against doors in three cities.",
         [
-          { n: "He was lying on his back on the gravel with his hands behind his head and the town spread out red-dark below, waiting for the hour. He didn't sit up. He lifted one hand off the gravel and patted the space beside him twice." },
+          { n: "He was lying on his back on the gravel with his hands behind his head and the town spread out red-dark below, waiting for the hour. He didn't sit up. He lifted one hand off the gravel and patted the space beside him twice.", sfx: 'tap' },
           { s: 'haechan', f: 'neutral', t: "Checking you're not out here. You're out here. Okay. Lie down. It's better lying down. Everything's better lying down." },
           { ifFlag: 'eqx-from-runners-haechan', then: [
             { s: 'haechan', f: 'serious', t: "Last roof I was on with you, you went through my hands. I'm not holding your hand tonight. Not because I don't want to. So I can see both of them." }
@@ -562,7 +562,7 @@
           ] }] },
           { choose: [
             { t: "(Lie down next to him and watch the town go red.)", notes: 1, then: [
-              { n: "At midnight it went. Every light in Iwatodai stopped in place and turned the color of a held breath, and the river stood still, and he turned his head on the gravel and looked at her instead of at any of it, and said *still here*, and she said *still here*, and that was the whole conversation, and it was enough." } // Dec 13 2026 (Kat's answers) (American spelling)
+              { n: "At midnight it went. Every light in Iwatodai stopped in place and turned {!the color of a held breath!}, and the river stood still, and he turned his head on the gravel and looked at her instead of at any of it, and said *still here*, and she said *still here*, and that was the whole conversation, and it was enough." } // Dec 13 2026 (Kat's answers) (American spelling)
             ] },
             { t: "(Hold your hands up to the sky so he can see both of them.)", notes: 1, then: [
               { n: "She held them up, both, against the dark, fingers spread. He looked at them a long time. *Two*, he said. *Solid. Okay.* And then he closed his eyes, for the first time all night, and actually rested." }
@@ -573,18 +573,18 @@
       scene: door("There was somebody sitting on the stairs between the second floor and the third, in the dark, with their phone screen lighting their face from underneath. She knew the shape of him from the top of the flight.",
         [
           { n: "He was reading the Lee house group chat. Not writing in it. Reading it, scrolling up, all the way back to September, to the messages that had stopped." }, // Dec 13 2026 (review) (Miseon's texts stopped when she was taken on 9/23)
-          { s: 'haechan', f: 'sad', t: "Eomma's last one's from before. *Did you eat.* I used to think that was the least she could say. It was the most." },
+          { s: 'haechan', f: 'sad', t: "Eomma's last one's from before. {.*Did you eat.*.} I used to think that was the least she could say. It was the most." },
           { s: 'haechan', f: 'neutral', t: "...I'm fine. I'm reading. You can sit. You don't have to." },
           { choose: [
             { t: "(Sit one step below him and lean back against his knees.)", notes: 1, then: [
-              { n: "She sat. He put the phone face down on the step and rested his chin on the top of her head, very lightly, as he might have on a wall, and at nine minutes to midnight he typed one word into the chat with his thumb over her shoulder and sent it to nobody who could read it. *Ate.*" }
+              { n: "She sat. He put the phone face down on the step and rested his chin on the top of her head, very lightly, as he might have on a wall, and at nine minutes to midnight he typed one word into the chat with his thumb over her shoulder and sent it to nobody who could read it. {.*Ate.*.}", sfx: 'set-down' }
             ] },
             { t: "Did you eat?", notes: 1, then: [
               { s: 'haechan', f: 'sad', t: "...No. Thanks for asking. That's twice tonight somebody's asked. You and the phone." },
               { n: "They went down to the kitchen together and she made him rice with an egg on it, badly." },
               { s: 'haechan', f: 'neutral', t: "That egg's been through something." },
               { s: 'solar', f: 'neutral', t: "Eat it." },
-              { n: "He ate all of it, slowly, standing up, and washed the bowl after, and stood it upside down on the rack to dry." }
+              { n: "He ate all of it, slowly, standing up, and washed the bowl after, and stood it upside down on the rack to dry.", sfx: 'plate' }
             ] }
           ] }
         ], "She went back to her room and lay awake with her door open an inch so the light from his phone, on the stairs, came in across the floor, faint, until it went out.") },
@@ -598,9 +598,9 @@
               { n: "She held it. He held his. Neither of them drank. The dryer wasn't on, so the room's sound was just the fluorescent hum and the two of them, which, he'd told her once, was the second kind of sound, and the one he'd been collecting all year." }
             ] },
             { t: "I'm going to miss this room.", notes: 1, then: [
-              { s: 'haechan', f: 'serious', t: "...Yeah. Me too. It's just a room. It's got a dryer in it. I'm going to miss it like a person." },
+              { s: 'haechan', f: 'serious', t: "...Yeah. Me too. It's just a room. It's got a dryer in it. {_I'm going to miss it like a person._}" },
               { ifRomance: 'haechan', then: [
-                { n: "He reached over and took her can out of her hands and put it down, and pulled her in by the front of her coat, and kissed her in the cold room for a long time, unhurried, like he was recording it." }
+                { n: "He reached over and took her can out of her hands and put it down, and pulled her in by the front of her coat, and kissed her in the cold room for a long time, unhurried, like he was recording it.", sfx: 'set-down' }
               ] }
             ] }
           ] }

@@ -205,7 +205,7 @@
       { who: 'junpei', m: 'happy', t: 'New year, new Junpei. I’m going to study. …Who’s laughing? Is it all of you?' },
       { who: 'yukari', m: 'happy', need: 'junpei', t: 'It’s all of us.' },
       { who: 'akihiko', m: 'happy', t: 'First workout of the year’s done. On the steps. While you were all hugging.' },
-      { who: 'shinjiro', m: 'neutral', t: 'Amazake. Take it. It’s rice, it won’t kill you. …Happy new year. Whatever.' },
+      { sfx: 'clink', who: 'shinjiro', m: 'neutral', t: 'Amazake. Take it. It’s rice, it won’t kill you. …Happy new year. Whatever.' },
       { who: 'mitsuru', m: 'happy', t: 'I have attended a great many formal New Year receptions. I find I prefer a barrel fire.' },
       { who: 'ken', m: 'happy', t: 'I stayed awake! All the way to the end! …May I sit down now?' },
       { who: 'koromaru', m: 'happy', t: '(Somebody’s grandmother has tied a red and white cord around Koromaru’s neck. He wears it with terrible dignity.)' },
@@ -218,7 +218,7 @@
       { who: 'jungwon', m: 'neutral', need: 'haechan', t: 'You’re last.' },
       { who: 'haechan', m: 'smirk', need: 'jungwon', t: 'Good. Big finish.' },
       { who: 'haechan', m: 'happy', not: 'jungwon', t: 'Happy new year, Sol. That’s two I’ve said it to you in person. I’m keeping count. I intend to run it up.' },
-      { stand: null, t: 'By the bell house there’s a stand with a red box on it and a queue of people shaking it. First fortunes of the year.' }
+      { sfx: 'rattle', stand: null, t: 'By the bell house there’s a stand with a red box on it and a queue of people shaking it. First fortunes of the year.' }
     ], () => done());
   }
   const WARM = { // the bottom step, the one she's with (the one who queued first; trips.js `love`): a lean at most
@@ -245,12 +245,12 @@
       { who: 'yunjin', m: 'happy', t: 'Write one song I’m not embarrassed by in March. That’s all. It’s harder than it sounds.' },
       { who: 'mitsuru', m: 'neutral', t: 'To wait in more lines.' },
       { stand: null, t: 'Then they all look at Solar.', pick: [
-        Object.assign({ t: 'To be here for the next one.' }, res('here', [{ t: 'It comes out more plainly than she meant. For a second nobody says anything, and the last stall’s shutter comes down like a full stop.' },
+        Object.assign({ t: 'To be here for the next one.' }, res('here', [{ sfx: 'clang', t: 'It comes out more plainly than she meant. For a second nobody says anything, and the last stall’s shutter comes down like a full stop.' },
           { who: 'haechan', m: 'neutral', t: 'You will be. I’ve decided. It’s handled.' }, { who: 'hanni', m: 'happy', not: 'haechan', t: 'You WILL be. I’ll drag you up these steps myself.' }])),
         Object.assign({ t: 'To say more things out loud.' }, res('aloud', [{ who: 'yukari', m: 'happy', t: 'Okay. Start now. Say one.' }, { t: '(Solar says she’s glad they’re all here.) It’s harder to say than it ought to be. Somebody bumps her shoulder, and that’s the whole reply, and it’s plenty.' }])),
         Object.assign({ t: '(Keep it to herself.)' }, res('', [{ who: 'junpei', m: 'neutral', t: '(Still asleep.) …boo…' }, { stand: null, t: 'If you say it, it doesn’t come true. Everyone knows that. (Solar holds on to it like a coin in a fist.)' }]))] },
       lv && WARM[lv] ? { stand: null, t: WARM[lv] } : null,
-      { stand: null, t: 'At half past five the sky over the harbor turns from black to something that isn’t, quite. Somebody says, “The bridge,” and everybody’s knees crack at once.' }
+      { sfx: 'crack', stand: null, t: 'At half past five the sky over the harbor turns from black to something that isn’t, quite. Somebody says, “The bridge,” and everybody’s knees crack at once.' }
     ], () => done());
   }
   function walk6(T, done) {
@@ -259,7 +259,7 @@
       { k: '1/1 · 6:10 a.m.<small>The road to the bridge</small>', sfx: 'steps-concrete', t: 'The town is shut. Every door has its pine and its twist of straw rope, put up yesterday by people now asleep behind it. Their footsteps are the only ones on the whole street.' },
       { who: 'hanni', m: 'neutral', t: 'I can’t feel my face, and I’m so happy. Is that a thing? Can you be both?' },
       { who: 'akihiko', m: 'happy', t: 'I’ll meet you there. I’m going to run it. I want to see if I can beat the sun.' },
-      { who: 'koromaru', m: 'happy', t: '(Koromaru trots ahead to the corner, looks back to count them, and trots on.)' },
+      { sfx: 'steps-snow', who: 'koromaru', m: 'happy', t: '(Koromaru trots ahead to the corner, looks back to count them, and trots on.)' },
       { who: 'jihoon', m: 'neutral', t: 'I’ve never been awake for this bit. The gray bit. It’s like the day hasn’t been given out yet.' },
       { who: 'haechan', m: 'neutral', t: 'First morning of the year, and you look like you fought the last one and won. It suits you.' },
       { stand: null, t: 'Then the road opens, and there’s the sea, flat and dark, and the bridge already lined rail to rail with people facing the same way, waiting.' }
@@ -416,7 +416,7 @@
           : 'Five strikes, a couple of them thin. The bell doesn’t judge. The bell has heard worse, from monks.' /* NEW */ }, () => T.cg(null));
       // the red hour (customs.js canon: it stops the bell at the hundred and seventh)
       L.push(() => { F.classList.add('eer', 'redart'); setBg(T, BG('belltower-red')); if (me) me.show(4); },
-        { k: '12:00 a.m.', t: 'Her fifth stroke is the hundred and seventh, and its hum doesn’t end. The clock over the temple office stops. The sky goes the color it goes, and the queue down the hill is a line of coffins in the snow.' /* NEW */, red: true }, // Dec 13 2026 (Kat's answers) (American spelling)
+        { sfx: 'glitch', k: '12:00 a.m.', t: 'Her fifth stroke is the hundred and seventh, and its hum doesn’t end. The clock over the temple office stops. The sky goes the color it goes, and the queue down the hill is a line of coffins in the snow.' /* NEW */, red: true }, // Dec 13 2026 (Kat's answers) (American spelling)
         m === 'haechan' ? { stand: { id: 'haechan', m: 'smirk' }, who: 'haechan', m: 'smirk', t: 'Of course. The one year I queue for something.' /* NEW */ }
           : m === 'jungwon' ? { stand: { id: 'jungwon', m: 'neutral' }, who: 'jungwon', m: 'neutral', t: 'One more. It owes us one more. We’ll wait.' /* NEW */ }
             : m ? { t: `${mN} is still beside her, breathing on ${his(m)} hands, watching the bell like it owes them something.` /* NEW */ }
@@ -424,7 +424,7 @@
         { stand: null, t: 'They wait the hour out on the steps. Nobody but the house is awake to.' /* NEW */ }, // Dec 13 2026 (Kat's answers) (the household is awake in the red)
         () => { F.classList.remove('eer', 'redart'); setBg(T, BG('belltower'), 'brightness(.55)'); },
         () => { logPose(2); T.later(700, () => strike('deep')); T.fx(F, 'flash'); },
-        { k: '1/1 · 1:22 a.m.', t: 'The hour lets the world go, and the monk, who doesn’t know he stopped, swings the hundred and eighth. All down the hill a crowd that never noticed the gap counts zero, and the whole temple yard says it at once: Happy New Year.' /* NEW (the demo's line, after the red hour) */ }); // Dec 13 2026 (Kat's answers) (the December hour runs ~80 minutes)
+        { sfx: 'bell', k: '1/1 · 1:22 a.m.', t: 'The hour lets the world go, and the monk, who doesn’t know he stopped, swings the hundred and eighth. All down the hill a crowd that never noticed the gap counts zero, and the whole temple yard says it at once: Happy New Year.' /* NEW (the demo's line, after the red hour) */ }); // Dec 13 2026 (Kat's answers) (the December hour runs ~80 minutes)
       const HNY = { haechan: `Five for five. ${clean >= 4 ? 'Show-off.' : 'Mine would’ve been louder.'} Happy new year.`, jungwon: 'A hundred and eight. I counted every one. Happy new year, Solar.',
         aigis: 'The one for loneliness was yours. I listened. It was very loud. Happy new year.', mitsuru: 'Happy new year. I’m glad I waited in line.', hanni: 'HAPPY NEW YEAR! I’m so cold! I love you! I’m so cold!',
         minji: 'Happy new year. ...I filmed your last one. Don’t ask to see it yet.' /* NEW */, jihoon: 'Happy new year. That’s a hundred and eight things you don’t want any more. Feels lighter, right?' /* NEW */ };
@@ -438,14 +438,14 @@
   function the109(T, B, strike109, logPose, BP) {
     const F = T.F;
     return [
-      { t: 'The crowd starts down the steps, laughing, stamping the cold out of their feet. Solar looks back at the bell tower once.' },
+      { sfx: 'steps-snow', t: 'The crowd starts down the steps, laughing, stamping the cold out of their feet. Solar looks back at the bell tower once.' },
       () => {
         F.classList.add('eer', 'redart'); setBg(T, BG('belltower-red'));
         // the striped rope (bell prop 4) hanging from the log's back end, still
         if (BP && B && B.isConnected && !B.querySelector('.rope')) { const G0 = geo(T), c = BP.e.c[4]; T.cellEl(B, BP, 4, G0.rope, `calc(100% - ${G0.y0.toFixed(2)}cqh)`, { h: G0.sh, s: 0.95, ax: c[2] + c[0] / 2, ay: c[3], cls: 'rope' }); }
         logPose(2); T.later(T.RM.matches ? 150 : 1700, () => { strike109(); T.fx(F, 'redflash'); });
       },
-      { t: 'The log draws back on its own. Nobody is on the rope. The rope isn’t moving.', red: true },
+      { sfx: ['creak', 'bell'], t: 'The log draws back on its own. Nobody is on the rope. The rope isn’t moving.', red: true },
       cgIf(T, '109'),
       { t: 'One hundred and nine.', red: true },
       { t: 'Nobody else turns round. The crowd is still cheering the hundred and eighth. The monk at the gate is sweeping snow and doesn’t look up.' /* NEW (split from the demo's) */ },
@@ -536,7 +536,7 @@
       // the reaction: whoever kept her the last hours (the demo's: plan[0]), else whoever she's with tonight
       const p0 = (s.plan || [])[0], w = (p0 && p0.who && T.came(p0.who)) ? p0.who : m || T.only(['hanni'], ['yukari', 'junpei', 'hyein'])[0] || null;
       const L = [];
-      if (f.k === 'great') L.push({ t: 'A great blessing, on the first night of the year. She buys an arrow charm at the stall to go with it, because you don’t waste luck like that.' /* NEW */ });
+      if (f.k === 'great') L.push({ sfx: 'coins', t: 'A great blessing, on the first night of the year. She buys an arrow charm at the stall to go with it, because you don’t waste luck like that.' /* NEW */ });
       if (w) {
         const SAY = { /* NEW (the demo had one bad / one good line, Hanni's) */
           haechan: f.bad ? 'Tie it up. Tighter. Okay, now it’s the temple’s problem. Mine says “great blessing,” by the way. I’ll share.' : 'Mine says “stay where the lights are.” I’m reading that as “stay near you.” I’m a very literal person.',
@@ -600,7 +600,7 @@
       const lines = [{ k: '1/1 · 6:51 a.m.<small>Moonlight Bridge</small>', t: pick.length ? 'The sea goes from black to gray to red. Who is she standing next to?' : 'The sea goes from black to gray to red, and Solar watches it come up on her own, her chin in her scarf, the year brand new.' /* NEW (alone) */, pick: pick.length ? pick : undefined }]; // Dec 13 2026 (Kat's answers) (American spelling)
       // the first photo of the year (CG5 dawn-friends, when it's cut; a flash meanwhile) (NEW)
       if (['yukari', 'hanni', 'hyein', 'akihiko', 'yunjin'].some(T.came))
-        lines.push(() => T.fx(F, 'flash'), { t: T.came('yukari') ? 'Yukari makes everyone squeeze in for the first photo of the year, the sun right behind them. Half of them blink.' : 'Somebody holds a phone up for the first photo of the year, the sun right behind them. Half of them blink.' }, () => { if (s.picks.dawn !== 'yukari' && !(DAWN_CG[s.picks.dawn] === 'dawn-friends')) cgIf(T, 'dawn-friends')(); }, { t: 'It’s the first thing in the album for January.' }, () => T.cg(null));
+        lines.push(() => T.fx(F, 'flash'), { sfx: 'click', t: T.came('yukari') ? 'Yukari makes everyone squeeze in for the first photo of the year, the sun right behind them. Half of them blink.' : 'Somebody holds a phone up for the first photo of the year, the sun right behind them. Half of them blink.' }, () => { if (s.picks.dawn !== 'yukari' && !(DAWN_CG[s.picks.dawn] === 'dawn-friends')) cgIf(T, 'dawn-friends')(); }, { t: 'It’s the first thing in the album for January.' }, () => T.cg(null));
       if (T.eer) lines.push({ t: 'On the way home they pass the temple. The bell house is roped off. On the log, at the height of a hand, the snow has been wiped away in one long stripe.' /* NEW */ });
       lines.push({ t: 'They walk home in the new light, tired to the bone, through a town that hasn’t woken up yet. It feels like theirs.' });
       // NEW (Dec 28): the dorm's front hall, before the card

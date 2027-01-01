@@ -523,9 +523,9 @@
   const ROW = ['junpei', 'yukari', 'akihiko', 'fuuka', 'hanni'];
   function milkL(P, how) {
     const t = milk(P, how);
-    if (P.kind === 'A' && /in a row/.test(t) && ROW.filter(id => P.near.includes(id) || P.far.includes(id)).length >= 3) return [{ cg: 'eqx-sento-milk-row' }, N(t), { cg: null }];
-    if (P.kind === 'B' && P.who === 'haechan' && how !== 'quick') return [{ cg: 'eqx-sento-two-bottles' }, N(t), { cg: null }];
-    return [N(t)];
+    if (P.kind === 'A' && /in a row/.test(t) && ROW.filter(id => P.near.includes(id) || P.far.includes(id)).length >= 3) return [{ cg: 'eqx-sento-milk-row' }, { n: t, sfx: 'clink' }, { cg: null }];
+    if (P.kind === 'B' && P.who === 'haechan' && how !== 'quick') return [{ cg: 'eqx-sento-two-bottles' }, { n: t, sfx: 'clink' }, { cg: null }];
+    return [{ n: t, sfx: 'clink' }];
   }
   function after(P) {
     const A = P.kind === 'A';
@@ -533,19 +533,19 @@
     const quickL = milkL(P, 'quick');
     const overL = [N('She got out a minute later than she should have, and the floor of the changing room did one slow polite tilt and then thought better of it.'), ...milkL(P, 'zone')];
     const h = tag(P.helper), farOne = P.far.find(id => id !== P.helper) || P.far[0];
-    const dizzyA = [N(`She came round on the changing-room bench with ${h} fanning her with a towel and a cold bottle of coffee milk pressed to her forehead${farOne && P.kind === 'A' ? `, and from somewhere beyond the curtain ${tag(farOne)}’s voice asking whether she was dead, and if not, whether she was going to finish that` : ''}.`),
+    const dizzyA = [{ n: `She came round on the changing-room bench with ${h} fanning her with a towel and a cold bottle of coffee milk pressed to her forehead${farOne && P.kind === 'A' ? `, and from somewhere beyond the curtain ${tag(farOne)}’s voice asking whether she was dead, and if not, whether she was going to finish that` : ''}.`, sfx: 'cloth' },
       N('She finished it. Lying down. Hand on hip anyway, on principle, which made somebody laugh so hard they had to sit on the floor.')];
     const dizzyB = P.who === 'minji'
-      ? [N('Minji got her out by the elbow and sat her on the bench and held a cold bottle of coffee milk to the back of her neck and said nothing at all for a full minute, which for Minji was a speech.'), N('Then: "I’m not filming this. I want you to know I’m being so strong right now."')]
+      ? [N('Minji got her out by the elbow and sat her on the bench and held a cold bottle of coffee milk to the back of her neck and said nothing at all for a full minute, which for Minji was a speech.'), N('Then: "I’m not filming this. I want you to know {_I’m being so strong right now._}"')]
       : [...(P.who === 'haechan' ? [{ cg: 'eqx-sento-two-bottles' }] : []), N(`He couldn’t come round. He knew he couldn’t. So when she got herself out to the step, slow, the Strip swimming, ${tag(P.who)} was already there under the awning with two bottles of coffee milk, his hair still dripping, the cold one held out before she reached him.`),
-        N('"Forty-four degrees," he said. "I did tell you." She drank it sitting down. He let her do the cap.'), ...(P.who === 'haechan' ? [{ cg: null }] : [])];
-    const redA = [N(`When she opened her eyes the changing room was the ordinary yellow it always was, and ${h} was fanning her with a towel and saying she’d only been out a second, a second, that was all.`),
-      N('Nobody had said anything about staying. Nobody had said anything at all. There was a white dust on the rim of the wooden bucket by her feet, fine as rice flour, and when she looked again it was soap.'),
+        { n: '"Forty-four degrees," he said. "I did tell you." She drank it sitting down. He let her do the cap.', sfx: 'click' }, ...(P.who === 'haechan' ? [{ cg: null }] : [])];
+    const redA = [N(`When she opened her eyes the changing room was the ordinary yellow it always was, and ${h} was fanning her with a towel and saying she’d only been out {_a second, a second_}, that was all.`),
+      N('Nobody had said anything about staying. Nobody had said anything at all. There was {!a white dust!} on the rim of the wooden bucket by her feet, fine as rice flour, and when she looked again it was soap.'),
       N('She drank the coffee milk they gave her. Hand on hip. It tasted the way it always did, and she was more grateful for that than she could have said.')];
     const redB = P.who === 'minji'
-      ? [N('Minji had her by both wrists on the bench outside, and was very pale under the pink, and was not, for once, holding anything that recorded.'), N('"It came from behind you," she said. "Not the wall. Behind you. On our side." Then she bought two coffee milks and they drank them standing, hands on hips, close, with their backs to the door.')]
+      ? [N('Minji had her by both wrists on the bench outside, and was very pale under the pink, and was not, for once, holding anything that recorded.'), N('"It came from behind you," she said. "Not the wall. Behind you. {!On our side.!}" Then she bought two coffee milks and they drank them standing, hands on hips, close, with their backs to the door.')]
       : [N(`${tag(P.who)} was waiting under the awning with two bottles of coffee milk and no joke on his face at all, and when she came out he didn’t say anything, only looked at her, all of her, quickly, the way you count something you were afraid you’d dropped.`),
-        N('"That wasn’t me," he said again, out there, in the ordinary streetlight. He walked on the street side of her the whole way home and didn’t let go of her sleeve, and she let him.')];
+        N('{."That wasn’t me,".} he said again, out there, in the ordinary streetlight. He walked on the street side of her the whole way home and didn’t let go of her sleeve, and she let him.')];
     const lines = [{ ifFlag: 'bw.dizzy', then: [{ ifFlag: 'bw.red', then: P.kind === 'B' ? redB : redA, else: P.kind === 'B' ? (P.who === 'minji' ? [BENCH, ...dizzyB] : dizzyB) : dizzyA }],
       else: [{ ifFlag: 'bw.quick', then: quickL, else: [{ ifFlag: 'bw.over', then: overL, else: zone }] }] }];
     return A ? [BENCH, ...lines] : lines;

@@ -59,7 +59,7 @@
 
   moment('eqx-ans-how-sleep', { slot: 'early', after: '4/12', until: '4/26', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Dining Room', bg: 'iwatodaidorm-diningroom' }, [
-    N("Breakfast for the whole dorm was a sport, and Solar came down late enough to have lost it. The good bread was gone. The rice cooker was scraped to its last gray crust, and somebody had left the milk out, and the whole room smelled of burnt toast and the red bean paste Junpei swore was a vegetable."), // Dec 13 2026 (review) (twelve live at the dorm in April) · Dec 13 2026 (Kat's answers) (American spelling)
+    { n: "Breakfast for the whole dorm was a sport, and Solar came down late enough to have lost it. The good bread was gone. The rice cooker was scraped to its last gray crust, and somebody had left the milk out, and the whole room smelled of burnt toast and the red bean paste Junpei swore was a vegetable.", sfx: 'pot' }, // Dec 13 2026 (review) (twelve live at the dorm in April) · Dec 13 2026 (Kat's answers) (American spelling)
     N("Yukari was the only one still at the table, both hands round a mug, with the look of someone who'd been waiting for a particular person to come down and was going to pretend she hadn't.")
   ], 'yukari', 'neutral', "Morning. You look like you slept in a shoe. How'd you sleep?", [
     A("Fine. Like a rock.", L('yukari', 'serious', "Rocks don't kick the wall at three in the morning. Sit. I'll do you toast.")),
@@ -73,7 +73,7 @@
   moment('eqx-ans-street-signs', { slot: 'after', after: '4/14', until: '4/30', schoolOnly: true, time: 'After School',
     place: 'Iwatodai · Dorm Street', bg: 'eqx-iwatodai-dorm-street-dusk', music: 'tender' }, [
     N("He walked her home without saying he was walking her home, which was the way Haechan did most things this year: a step behind her on the narrow part of the pavement, a step ahead at the crossings, hands in his blazer pockets like the blazer was a coat he'd borrowed from someone younger."),
-    N("At the corner by the dry cleaner she stopped and read the street sign. Then the next one. He watched her do it for three blocks before he said anything.")
+    N("At the corner by the dry cleaner she stopped and read the street sign. Then the next one. {_He watched her do it for three blocks_} before he said anything.")
   ], 'haechan', 'neutral', "You keep reading the street signs. You know where we are.", [
     A("I know. Habit.", L('haechan', 'serious', "Yeah. I've got that one too. I check the doors.")),
     A("Making sure they haven't changed.", L('haechan', 'sad', "...They won't. I'll tell you if they do. I'm watching them too.")),
@@ -85,7 +85,7 @@
 
   moment('eqx-ans-which-home', { slot: 'evening', after: '4/18', until: '5/2', time: 'Evening',
     place: 'Iwatodai Dorm · Roof', bg: 'eqx-iwatodaidorm-roof-evening', music: 'tender' }, [
-    N("The roof at evening had the last warm of the day stored in its concrete, and Akihiko was sitting on the edge of a planter re-taping his knuckles with the tape he always had, tearing it with his teeth. She'd come up to be alone. He'd come up for the same reason and neither of them minded."),
+    { n: "The roof at evening had the last warm of the day stored in its concrete, and Akihiko was sitting on the edge of a planter re-taping his knuckles with the tape he always had, tearing it with his teeth. She'd come up to be alone. He'd come up for the same reason and neither of them minded.", sfx: 'scratch' },
     N("She said something about getting home before dark, the dorm, she meant, and he looked up from the tape.")
   ], 'akihiko', 'neutral', "You said home. Which one?", [
     A("Here. The dorm.", L('akihiko', 'happy', "Good answer. Shinji'll be pleased when I tell him. He'll pretend he isn't.")), // Dec 13 2026 (review) (Shinjiro is in hospital till late May)
@@ -102,7 +102,7 @@
   moment('eqx-ans-curfew', { slot: 'late', after: '4/20', until: '5/6', time: 'Late',
     place: 'Iwatodai Dorm · Lounge', bg: 'iwatodaidorm-livingroom', music: 'tender' }, [
     N("Half past eleven, and the lounge had emptied the way it did now, everyone drifting upstairs a little before midnight and pretending it was because they were tired. Junpei was the last one on the couch, his betting book open on his knee, writing in it with his tongue between his teeth."),
-    N("He didn't look up. He just turned the book round so she could see the new page. WHO WOULD'VE BEEN GROUNDED FIRST, it said, and under it every name in the house, and no odds yet.")
+    { n: "He didn't look up. He just turned the book round so she could see the new page. WHO WOULD'VE BEEN GROUNDED FIRST, it said, and under it every name in the house, and no odds yet.", sfx: 'page' }
   ], 'junpei', 'happy', "Research question. Back home, did you have a curfew? I need data.", [
     A("Ten o'clock, and I broke it constantly.", L('junpei', 'happy', "Knew it. Knew it. Putting you at two to one.")),
     A("No. Nobody was really checking.", L('junpei', 'serious', "...Oh. Okay. I'll, uh. I'll put you down as house rules. Ours. We check.")),
@@ -117,7 +117,7 @@
   moment('eqx-ans-are-you-okay', { slot: 'early', after: '5/6', until: '5/20', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Hallway', bg: 'iwatodaidorm-hallway', music: 'tender' }, [
     N("Golden Week had gone by like weather, the beach and the rain and the cards, and the house had come back from it louder, and Solar had come back from it quieter, and the only person who'd said anything about it was Yukari, who caught her in the upstairs hall with her shoes in her hand."),
-    N("She didn't ask in front of anyone. She waited until the bathroom door shut behind the last of the others, and then she leaned on the wall beside Solar's door like she'd just happened to stop there.") // Dec 13 2026 (review) (no first-years live at the dorm)
+    { n: "She didn't ask in front of anyone. She waited until the bathroom door shut behind the last of the others, and then she leaned on the wall beside Solar's door like she'd just happened to stop there.", sfx: 'door-close' } // Dec 13 2026 (review) (no first-years live at the dorm)
   ], 'yukari', 'serious', "Hey. Are you okay? Like, actually. Not the answer you give Junpei.", [
     A("I'm fine. Really.", [{ flag: 'eqx-ans-yukari-fine' }, L('yukari', 'sad', "...Okay. I'll stop asking. For today.")]),
     A("No. Not really.", [{ flag: 'eqx-ans-yukari-truth' }, L('yukari', 'sad', "Okay. Thanks for not lying. That's all I wanted. ...You don't have to say why.")]),
@@ -130,7 +130,7 @@
   moment('eqx-ans-hanni-miss', { slot: 'after', after: '5/6', until: '5/22', schoolOnly: true, time: 'After School',
     place: 'Iwatodai Dorm · Lounge', bg: 'iwatodaidorm-livingroom' }, [
     N("Hanni had commandeered the lounge's one good table for what she called a study session, which was her homework on one side and a bag of the konbini's worst gummy sharks on the other and no studying at all. She pushed the bag across without being asked."),
-    N("The house was out. Even the fridge seemed to be holding its breath. She bit the head off a shark and looked at Solar over it.")
+    { n: "The house was out. {.Even the fridge seemed to be holding its breath..} She bit the head off a shark and looked at Solar over it.", sfx: 'bag' }
   ], 'hanni', 'neutral', "Okay, nobody's home. Real question. Do you miss it?", [
     A("Every day. You?", L('hanni', 'sad', "Every day. Okay. Good. I mean, not good. But good that it's both of us.")),
     A("I try not to think about it.", L('hanni', 'serious', "Yeah. That works until about ten at night. Then it really doesn't.")),
@@ -142,7 +142,7 @@
 
   moment('eqx-ans-ken-dogs', { slot: 'evening', after: '5/8', until: '5/26', time: 'Evening',
     place: 'Iwatodai · Dorm Street', bg: 'eqx-iwatodai-dorm-street-dusk', music: 'tender' }, [
-    N("Ken walked Koromaru at seven every night, the long loop by the shrine and back, and since Golden Week he'd asked Solar to come, without making it sound like asking. Koromaru trotted ahead with his ears up, stopping at every lamp post to read the news."),
+    { n: "Ken walked Koromaru at seven every night, the long loop by the shrine and back, and since Golden Week he'd asked Solar to come, without making it sound like asking. Koromaru trotted ahead with his ears up, stopping at every lamp post to read the news.", sfx: 'steps-concrete' },
     N("At the corner Koromaru sat down, all at once, and looked back at her, and wagged once, which was his whole opinion on the matter.")
   ], 'ken', 'neutral', "Did they have dogs where you lived? Before?", [
     A("Lots. None as smart as him.", [L('ken', 'happy', "Obviously. He knows that. Don't say it too loud, he'll get a big head."), L('koromaru', 'happy', "Wuf.")]),
@@ -155,8 +155,8 @@
 
   moment('eqx-ans-minji-camera', { slot: 'lunch', after: '5/10', until: '5/27', schoolOnly: true, time: 'Lunch',
     place: 'Gekkoukan High · Rooftop', bg: 'rooftop-day' }, [
-    N("Minji filmed lunch the way other people ate it, steadily, without thinking about it. The little camera came up out of her pocket at the top of the stairs and stayed up, panning the benches, the fence, the bay, and then Solar, who had rice in her mouth."),
-    N("She didn't put it down. She never put it down for that. She just waited, red light on, until Solar swallowed.")
+    { n: "Minji filmed lunch the way other people ate it, steadily, without thinking about it. The little camera came up out of her pocket at the top of the stairs and stayed up, panning the benches, the fence, the bay, and then Solar, who had rice in her mouth.", sfx: 'beep' },
+    N("She didn't put it down. She never put it down for that. She just waited, {!red light on!}, until Solar swallowed.")
   ], 'minji', 'neutral', "For the record. Where are you right now?", [
     A("The roof. Eating. Badly.", L('minji', 'happy', "Badly. Great. That's the title.")),
     A("Turn it off, Minji.", [N("She did, which was rarer than anyone knew. She put the camera face down on her knee and kept her hand on it."), L('minji', 'serious', "Okay. Off. ...I just want proof we were here. In case.")]),
@@ -169,7 +169,7 @@
   moment('eqx-ans-that-song', { slot: 'late', after: '5/12', until: '5/27', time: 'Late',
     place: 'Iwatodai Dorm · Laundry Room', bg: 'eqx-iwatodaidorm-laundryroom-night', music: 'tender' }, [
     N("The laundry room at eleven was the warmest place in the dorm and the only one with a lock on the inside, which was why Haechan was always in it. The machines thumped round. He was sitting on the folding table with his back against the wall and his eyes shut."),
-    N("She was folding his shirts, because he never did, and humming, and didn't know she was humming until his eyes opened.")
+    { n: "She was folding his shirts, because he never did, and humming, and didn't know she was humming until his eyes opened.", sfx: 'cloth' }
   ], 'haechan', 'neutral', "You were humming again. That song. Where's it from?", [
     A("Just something stuck in my head.", L('haechan', 'happy', "It's stuck in mine now too. Thanks a lot.")),
     A("No idea. It was just there when I woke up.", L('haechan', 'serious', "Songs don't just show up. ...Okay, sometimes they do. Here they do.")),
@@ -185,7 +185,7 @@
   moment('eqx-ans-written-home', { slot: 'early', after: '6/1', until: '6/12', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Front Hall', bg: 'iwatodaidorm-hallway', music: 'school' }, [
     N("Mitsuru was in the front hall in her university blazer at seven, with her phone in one hand and a folder in the other, doing three things at once and all of them perfectly, and she stopped doing two of them when Solar came down the stairs in the new summer blouse."),
-    N("The phone in her hand had a thread open. Solar could see the shape of it from the stairs: messages going out, a read receipt under each, nothing coming back.")
+    { n: "The phone in her hand had a thread open. Solar could see the shape of it from the stairs: messages going out, a read receipt under each, nothing coming back.", sfx: 'beep' }
   ], 'mitsuru', 'neutral', "A question I've been meaning to ask. Have you written home? Any of them?", [
     A("Every night. They read it. That's all.", L('mitsuru', 'sad', "That's what everyone tells me. Read, and nothing. ...Keep writing. I'll keep logging them.")),
     A("No. I can't make myself.", L('mitsuru', 'serious', "That's allowed. I won't put it in the folder.")),
@@ -199,7 +199,7 @@
   moment('eqx-ans-did-you-eat', { slot: 'after', after: '6/2', until: '6/18', schoolOnly: true, time: 'After School',
     place: 'Kirijo Guesthouse · Kitchen', bg: 'eqx-guesthouse-kitchen-night' }, [
     N("Jungwon cooked the way he did homework, neatly, in order, every pan washed before the next one came out, and the guesthouse kitchen smelled of sesame oil and the cheap Japanese soy sauce he'd stopped complaining about in April. Nobody else was down yet."),
-    N("He didn't turn round when she came in. He just took a second bowl down from the shelf, the way you would for someone you'd been setting a place for in two different lives.")
+    { n: "He didn't turn round when she came in. He just took a second bowl down from the shelf, the way you would for someone you'd been setting a place for in two different lives.", sfx: 'plate' }
   ], 'jungwon', 'neutral', "Did you eat?", [
     A("Not yet.", L('jungwon', 'serious', "I knew. Sit. It's nearly done.")),
     A("I had something at school.", L('jungwon', 'happy', "A melon bread isn't something. Sit.")),
@@ -212,7 +212,7 @@
 
   moment('eqx-ans-which-way-sea', { slot: 'evening', after: '6/8', until: '6/24', time: 'Evening',
     place: 'Iwatodai · Riverside', bg: 'eqx-iwatodai-riverside-night', music: 'tender' }, [
-    N("The rainy season had stopped for one evening, as if to breathe, and Yunjin had dragged her out to the river before it could change its mind. The water was high and brown and fast, and the air smelled of wet stone and the grass on the embankment and, faintly, under it, salt."),
+    { n: "The rainy season had stopped for one evening, as if to breathe, and Yunjin had dragged her out to the river before it could change its mind. The water was high and brown and fast, and the air smelled of wet stone and the grass on the embankment and, faintly, under it, salt.", sfx: 'steps-grass' },
     N("Yunjin stood on the bottom step with her hands in her jacket and her chin up, the way she stood on any edge, and didn't look at Solar when she asked.")
   ], 'yunjin', 'neutral', "Which way's the sea from here? I keep losing it.", [
     A("That way. Downstream.", L('yunjin', 'serious', "Downstream. Right. Obviously. ...I knew that.")),
@@ -225,9 +225,9 @@
 
   moment('eqx-ans-u-up', { slot: 'late', after: '6/14', until: '6/30', time: 'Late',
     place: "Iwatodai Dorm · Solar's Room", bg: 'eqx-solar-dormroom-night', music: 'tender' }, [
-    N("The red hour came and went at midnight the way it always did now, the room going the color of the inside of a mouth and then back, and she lay with her eyes open through all of it and counted, and at ten past one the flip phone buzzed against the pillow."), // Dec 13 2026 (review) (the June red hour runs to about 1:05)
+    { n: "The red hour came and went at midnight the way it always did now, the room going {!the color of the inside of a mouth!} and then back, and she lay with her eyes open through all of it and counted, and at ten past one the flip phone buzzed against the pillow.", sfx: 'glitch' }, // Dec 13 2026 (review) (the June red hour runs to about 1:05)
     { phone: [{ from: 'haechan', t: 'u up' }], contact: 'haechan' },
-    N("Two letters. Under them, the little dots of him typing more, and then not, and then typing again. One floor down, through the boards, she could hear a dryer thumping.")
+    { n: "Two letters. Under them, the little dots of him typing more, and then not, and then typing again. One floor down, through the boards, she could hear a dryer thumping.", sfx: 'beep' }
   ], null, null, null, [
     A("(Write back: yeah.)", [{ flag: 'eqx-ans-hc-up' }, { phone: [{ from: 'solar', t: 'yeah' }, { from: 'haechan', t: 'ok' }, { from: 'haechan', t: 'just checking the hour let you go' }, { from: 'haechan', t: 'go to sleep' }], contact: 'haechan' }]),
     A("(Leave it. Pretend to be asleep.)", [{ flag: 'eqx-ans-hc-asleep' }, N("She turned the phone face down. After a while the dryer stopped, and the stairs creaked, and somebody stood outside her door for the length of a breath and went away again.")]),
@@ -241,7 +241,7 @@
 
   moment('eqx-ans-hyein-makeup', { slot: 'early', after: '7/1', until: '7/14', schoolOnly: true, time: 'Early Morning',
     place: 'Iwatodai Dorm · Bathroom', bg: 'iwatodaidorm-hallway', music: 'school' }, [
-    N("Hyein took the bathroom mirror every morning at six-forty, for exactly twelve minutes, and did her whole face for a school day with the care of somebody doing it for a camera. Liner. Lashes. A tint on the lips that nobody at Gekkoukan was technically allowed to wear."),
+    { n: "Hyein took the bathroom mirror every morning at six-forty, for exactly twelve minutes, and did her whole face for a school day with the care of somebody doing it for a camera. Liner. Lashes. A tint on the lips that nobody at Gekkoukan was technically allowed to wear.", sfx: 'click' },
     N("Solar came in to brush her teeth and Hyein met her eyes in the mirror and held the lip tint up like a question.")
   ], 'hyein', 'neutral', "Is it weird I still do all this? For people who aren't even here?", [
     A("No. It's yours. Do it.", L('hyein', 'happy', "It is mine. Okay. Good. I needed one person to say it.")),
@@ -255,7 +255,7 @@
 
   moment('eqx-ans-fifth-note', { slot: 'after', after: '7/2', until: '7/16', schoolOnly: true, time: 'After School',
     place: 'Iwatodai Station', bg: 'eqx-iwatodai-station', music: 'tender' }, [
-    N("There was a piano in the station concourse that anyone could play, an upright with a cigarette burn on the lid, and since he'd come through Mark played it at five every evening for the commuters who didn't stop. Four notes, again and again. Then something else."),
+    { n: "There was a piano in the station concourse that anyone could play, an upright with a cigarette burn on the lid, and since he'd come through Mark played it at five every evening for the commuters who didn't stop. Four notes, again and again. Then something else.", sfx: 'pluck' },
     N("She'd finished it, the first time, without thinking: the fifth note, the one he always left out. He'd stopped playing. Today he waited until she walked past to start.")
   ], 'mark', 'neutral', "You know the fifth note. Every time. How?", [
     A("I don't know. It's just the next one.", L('mark', 'serious', "It's not just the next one. There are four next ones. You always pick that one.")),
@@ -268,7 +268,7 @@
 
   moment('eqx-ans-whats-missing', { slot: 'evening', after: '7/5', until: '7/20', time: 'Evening',
     place: 'Iwatodai Dorm · Kitchen', bg: 'iwatodaidorm-kitchen' }, [
-    N("Shinjiro was making curry for fourteen, which meant the dorm's two biggest pots and a cutting board the size of a door, and he didn't ask her to help, he just moved over and put an onion and a knife in front of her and went on stirring."),
+    { n: "Shinjiro was making curry for fourteen, which meant the dorm's two biggest pots and a cutting board the size of a door, and he didn't ask her to help, he just moved over and put an onion and a knife in front of her and went on stirring.", sfx: 'chop' },
     N("He held the spoon out after a while, over his cupped hand so nothing dripped, and watched her face while she tasted it, the way he watched a fight.")
   ], 'shinjiro', 'neutral', "What's it missing. Don't say nothing.", [
     A("Salt.", L('shinjiro', 'neutral', "Yeah. I knew that. I wanted to see if you'd say it.")),
@@ -283,7 +283,7 @@
   moment('eqx-ans-going-back', { slot: 'lunch', after: '7/9', until: '7/20', schoolOnly: true, time: 'Lunch',
     place: 'Gekkoukan High · Rooftop', bg: 'rooftop-day' }, [
     N("Jihoon didn't eat lunch, he sat near it. He'd found the one corner of the roof the wind didn't reach and claimed it in April, and he sat in it now with his knees up and a can of something sweet that he wasn't drinking, his blazer off, his sleeves pushed up past where the teachers liked them."),
-    N("He watched the bay for a long time before he said anything, and when he did he said it to the bay.")
+    N("He watched the bay for a long time before he said anything, and when he did {_he said it to the bay_}.")
   ], 'jihoon', 'neutral', "You ever think about going back for good? Like, really think about it?", [
     A("Every day.", L('jihoon', 'serious', "Yeah. Me too. I just wanted somebody else to say it first.")),
     A("I try not to.", L('jihoon', 'neutral', "Smart. I'm not smart.")),
@@ -296,7 +296,7 @@
 
   moment('eqx-ans-claw', { slot: 'after', after: '7/23', until: '8/8', offOnly: true, time: 'Afternoon',
     place: 'Port Island · Game Panic', bg: 'eqx-gamepanic-inside' }, [
-    N("Cherry had spent nine hundred yen on one claw machine and would have spent a thousand more if Solar hadn't stood between her and the change machine. The prize was a pink rabbit with one ear inside out. The claw kept closing on its head and letting go, closing and letting go, like it was being polite."),
+    { n: "Cherry had spent nine hundred yen on one claw machine and would have spent a thousand more if Solar hadn't stood between her and the change machine. The prize was a pink rabbit with one ear inside out. The claw kept closing on its head and letting go, closing and letting go, like it was being polite.", sfx: 'coins' },
     N("She leaned on the glass with both palms and glared at the rabbit and then, sideways, at Solar.")
   ], 'cherry', 'neutral', "Bet you were way worse at these back home. Go on. Admit it.", [
     A("Terrible. Never won once.", L('cherry', 'happy', "Ha. Good. I needed that.")),
@@ -313,7 +313,7 @@
   moment('eqx-ans-where-look', { slot: 'early', after: '8/1', until: '8/8', offOnly: true, time: 'Morning',
     place: 'Iwatodai Dorm · Lounge', bg: 'iwatodaidorm-livingroom', music: 'tender' }, [
     N("Fuuka had the dorm's old laptop open on her knees at eight in the morning, the summer heat already in the lounge, and she was listening to something on it with one earbud, very still, her head on one side the way she listened in the Well."),
-    N("She took the earbud out when Solar sat down. Her eyes were red at the rims. She didn't explain, and she didn't wipe them.")
+    { n: "She took the earbud out when Solar sat down. Her eyes were red at the rims. She didn't explain, and she didn't wipe them.", sfx: 'click' }
   ], 'fuuka', 'neutral', "If I could find one place for you, anywhere, where would you want me to look?", [
     A("Right here. I'm right here.", L('fuuka', 'sad', "I know. I can see you. I just can't... reach you, at midnight. It's like you're one room over.")),
     A("You don't have to look for me, Fuuka.", L('fuuka', 'happy', "I do, though. It's the only thing I'm good at.")),
@@ -327,7 +327,7 @@
   moment('eqx-ans-correct-sky', { slot: 'evening', after: '8/13', until: '8/24', time: 'Evening',
     place: 'Iwatodai Dorm · Roof', bg: 'eqx-iwatodaidorm-roof-evening', music: 'tender' }, [
     N("Back from the trip, and the roof smelled of hot tar and the planters' wet soil, and Aigis was standing at the railing with her head tilted up the way she stood when she was recording, perfectly still, the evening going orange and then pink across her face and her face not changing."),
-    N("She turned her head, only her head, when Solar came up the stairs.")
+    N("She turned her head, {_only her head_}, when Solar came up the stairs.")
   ], 'aigis', 'neutral', "Solar-san. You have seen several skies. Which of them is the most correct?", [
     A("This one. It's the one I'm under.", L('aigis', 'happy', "That is an efficient answer. I will record it as correct.")),
     A("None of them, Aigis. That's not how skies work.", L('aigis', 'serious', "I suspected this. I will keep looking anyway.")),
@@ -340,7 +340,7 @@
 
   moment('eqx-ans-cant-sleep', { slot: 'late', after: '8/15', until: '8/24', time: 'Late',
     place: 'Iwatodai · Konbini', bg: 'port-island-konbini-night', music: 'tender' }, [
-    N("Half past one, the red gone over and the town back, and the konbini by the station lit up white and humming like nothing had happened, which for the konbini nothing had. Jaehyun was in the drinks aisle in a T-shirt and his father's old sandals, holding two cans and putting neither back."), // Dec 13 2026 (review) (mid-August the red runs past one)
+    { n: "Half past one, the red gone over and the town back, and the konbini by the station lit up white and humming like nothing had happened, which for the konbini nothing had. Jaehyun was in the drinks aisle in a T-shirt and his father's old sandals, holding two cans and putting neither back.", sfx: 'beep' }, // Dec 13 2026 (review) (mid-August the red runs past one)
     N("He saw her come in and didn't look surprised. Nobody in Iwatodai looked surprised at half past one anymore.") // Dec 13 2026 (review) (as above)
   ], 'jaehyun', 'neutral', "What do you get? When you can't sleep?", [
     A("Whatever's on sale.", L('jaehyun', 'happy', "Practical. Okay. These are on sale. Both.")),
@@ -354,7 +354,7 @@
 
   moment('eqx-ans-breakfast-eomma', { slot: 'early', after: '8/27', until: '9/12', time: 'Morning',
     place: 'Oka Boarding House · Kitchen', bg: 'eqx-oka-dining-room-dawn', music: 'tender' }, [
-    N("Solar had walked over to the boarding house at seven to help, which was a lie, and found her mother from the house by the harbor already in Mrs. Oka's kitchen in somebody else's apron, the rice on, the fish salted, everything ready as if she'd been told the time Solar would come."),
+    { n: "Solar had walked over to the boarding house at seven to help, which was a lie, and found her mother from the house by the harbor already in Mrs. Oka's kitchen in somebody else's apron, the rice on, the fish salted, everything ready as if she'd been told the time Solar would come.", sfx: 'pot' },
     N("Mrs. Oka was out at the market. The kitchen was theirs for twenty minutes. Her mother didn't turn from the stove.")
   ], 'miyeon-strangers', 'neutral', "What do you want for breakfast? And don't say you're not hungry.", [
     A("Whatever you're making.", L('miyeon-strangers', 'happy', "I'm making what you want. So tell me what you want.")),
@@ -371,7 +371,7 @@
   moment('eqx-ans-skip-class', { slot: 'lunch', after: '9/1', until: '9/17', schoolOnly: true, time: 'Lunch',
     place: 'Gekkoukan High · Classroom 3-F', bg: 'eqx-gekkoukan-classroom-day', music: 'school' }, [
     N("The second term, and 3-F had the smell of a classroom after a summer, chalk and floor wax and somebody's suntan lotion still, and Haechan had turned his chair round backwards to eat at her desk, which he did every day and which the class had stopped looking at in May."),
-    N("He had the timetable out. He'd circled things on it in pen.")
+    { n: "He had the timetable out. He'd circled things on it in pen.", sfx: 'page' }
   ], 'haechan', 'neutral', "If you could skip one class here forever, no consequences, which one?", [
     A("Math. Obviously.", L('haechan', 'happy', "Coward's answer. Right answer.")), // Dec 13 2026 (Kat's answers) (American spelling)
     A("None. I like being in class with you.", L('haechan', 'flustered', "...Don't say that at a normal volume in 3-F.")),
@@ -385,7 +385,7 @@
   moment('eqx-ans-solji-sugar', { slot: 'evening', after: '8/28', until: '9/21', time: 'Evening',
     place: 'Oka Boarding House · Dining Room', bg: 'eqx-oka-dining-room', music: 'tender' }, [
     N("After supper the boarding house's dining room emptied out in stages, fathers first, to the porch and their cigarettes, then the girls, then the dishes, and her mother from Syracuse was always the last at the table, with two cups of coffee she'd made in Mrs. Oka's kettle and one of them pushed across to Solar's place before she sat down."),
-    N("Her mother held the sugar bowl over the cup and waited, the spoon in it, like a test she'd already marked.")
+    { n: "Her mother held the sugar bowl over the cup and waited, the spoon in it, {_like a test she'd already marked_}.", sfx: 'clink' }
   ], 'solji-runners', 'neutral', "Do you still take it with far too much sugar?", [
     A("Two. Like always.", L('solji-runners', 'happy', "Two. Good. I'd hate to have to learn you all over again.")),
     A("None, actually. I stopped.", L('solji-runners', 'surprised', "You stopped. ...When? Where was I?")),
@@ -398,7 +398,7 @@
   moment('eqx-ans-kazuha-stand', { slot: 'after', after: '9/6', until: '9/22', time: 'After School',
     place: 'Oka Boarding House · Back Yard', bg: 'eqx-oka-back-yard' }, [
     N("Kazuha did her barre on the boarding house's back fence because there was nowhere else, one hand on the top rail, the persimmons heavy and green over her head, and she did it every evening in the same order whether anyone watched or not. Solar had stopped by to bring the girls their rehearsal schedule and had stood there too long."),
-    N("Kazuha didn't stop. Pliés. Then, without looking round, she reached out and put two fingers flat between Solar's shoulder blades.")
+    { n: "Kazuha didn't stop. Pliés. Then, without looking round, she reached out and put two fingers flat between Solar's shoulder blades.", sfx: 'tap' }
   ], 'kazuha', 'neutral', "You stand like someone taught you once and you're still trying to forget. Where?", [
     A("Nowhere. I just slouch.", L('kazuha', 'happy', "No. Slouching is honest. This is a lie with good posture.")),
     A("I don't know. I'm always waiting for something to come up behind me.", L('kazuha', 'serious', "Ah. Yes. That's a different school. I go to it too, now.")),
@@ -412,8 +412,8 @@
 
   moment('eqx-ans-do-your-hair', { slot: 'early', after: '10/1', until: '10/16', schoolOnly: true, time: 'Early Morning',
     place: "Iwatodai Dorm · Solar's Room", bg: 'eqx-solar-dormroom-day', music: 'tender' }, [
-    N("The winter uniform, the blazer back on, the first cold in the mornings, and Solar had stood in front of the mirror with the brush in her hand for long enough that Yukari, passing her open door, came in without knocking and took the brush off her."),
-    N("Nobody in the house said the word mother this month. They said the boarding house. They said them. They said since the bridge. Yukari stood behind her, and met her eyes in the glass, and didn't start yet.")
+    { n: "The winter uniform, the blazer back on, the first cold in the mornings, and Solar had stood in front of the mirror with the brush in her hand for long enough that Yukari, passing her open door, came in without knocking and took the brush off her.", sfx: 'cloth' },
+    N("{.Nobody in the house said the word mother this month..} They said the boarding house. They said them. They said since the bridge. Yukari stood behind her, and met her eyes in the glass, and didn't start yet.")
   ], 'yukari', 'neutral', "Let me. Who used to do your hair, before? You don't have to say.", [
     A("Nobody. I did it myself.", L('yukari', 'sad', "Then I'll do it. Hold still. You've got a knot like a fist back here.")),
     A("(Don't answer. Just hold still.)", N("Yukari did it in silence, slowly, the whole length, the way you'd do it for somebody who'd been sick, and put it up, and pinned it, and left her hand on Solar's shoulder for a second before she went.")),
@@ -426,7 +426,7 @@
 
   moment('eqx-ans-seventh-stair', { slot: 'evening', after: '9/28', until: '10/20', time: 'Evening',
     place: 'Oka Boarding House · Stairs', bg: 'eqx-oka-dining-room', music: 'tender' }, [
-    N("Her father from the house by the harbor sat on the boarding house's stairs at night now, on the seventh one up, with his elbows on his knees and his hands hanging, and said nothing, very loudly. Nobody had asked him to come in. Nobody had asked him to stop."),
+    { n: "Her father from the house by the harbor sat on the boarding house's stairs at night now, on the seventh one up, with his elbows on his knees and his hands hanging, and said nothing, very loudly. Nobody had asked him to come in. Nobody had asked him to stop.", sfx: 'creak' },
     N("She came in with the girls' rehearsal clothes from the dryer and he moved over, without looking, a hand's width, on a stair that was only just wide enough for one.")
   ], 'taesang-strangers', 'neutral', "Sit. ...Do you remember the stair? At home?", [
     A("I remember.", L('taesang-strangers', 'neutral', "Good. Then you know what it's for.")),
@@ -439,8 +439,8 @@
 
   moment('eqx-ans-shinji-up', { slot: 'late', after: '10/8', until: '10/22', time: 'Late',
     place: 'Iwatodai Dorm · Kitchen', bg: 'iwatodaidorm-kitchen', music: 'tender', noFlags: ['dead.shinjiro'] }, [
-    N("One in the morning, and the kitchen light on, and Shinjiro at the counter in the dark half of the room with a glass of water he wasn't drinking. He didn't sleep in the red. Everybody knew that. He sat it out with the lights on and his back to a wall."),
-    N("He looked at her in the doorway the way he looked at doors now, all of them, before he let his shoulders down.")
+    { n: "One in the morning, and the kitchen light on, and Shinjiro at the counter in the dark half of the room with a glass of water he wasn't drinking. He didn't sleep in the red. Everybody knew that. He sat it out with the lights on and his back to a wall.", sfx: 'glass' },
+    N("He looked at her in the doorway {_the way he looked at doors now_}, all of them, before he let his shoulders down.")
   ], 'shinjiro', 'neutral', "Why are you up.", [
     A("Same reason as you.", L('shinjiro', 'serious', "Yeah. Sit down where I can see you.")),
     A("Water.", L('shinjiro', 'neutral', "Glasses are on the left. Take mine, I'm not drinking it.")),
@@ -454,7 +454,7 @@
   moment('eqx-ans-uchi', { slot: 'after', after: '10/25', until: '11/12', schoolOnly: true, time: 'After School',
     place: 'Kirijo Guesthouse · Lobby', bg: 'eqx-kirijo-guesthouse-lobby' }, [
     N("Jungwon had taken over a corner of the guesthouse lobby with timetables, three of them, train and bus and the Group's own minibus, and was teaching her father from Seoul to read them in Japanese, one station at a time, with a patience that looked from outside like nothing and was everything he had. Her father had gone back for his glasses. He'd been gone a while."), // Dec 13 2026 (review) (he doesn't live at the guesthouse)
-    N("Jungwon tapped the page with his pencil, two words circled, and kept his voice down.")
+    { n: "Jungwon tapped the page with his pencil, two words circled, and kept his voice down.", sfx: 'tap' }
   ], 'jungwon', 'neutral', "He asked me which word means home. There are two. Which one would you teach him?", [
     A("The one people say. Uchi.", L('jungwon', 'serious', "That's what I said. The one that's people, not the building.")),
     A("Neither. Teach him the station.", L('jungwon', 'sad', "Practical. ...He'd like that. He doesn't want the word right now.")),
@@ -466,7 +466,7 @@
 
   moment('eqx-ans-aki-sleep', { slot: 'evening', after: '10/25', until: '11/14', time: 'Evening',
     place: 'Iwatodai Dorm · Roof', bg: 'iwatodaidorm-roof-night', music: 'tender' }, [
-    N("Akihiko was on the roof again with the tape, but he wasn't taping anything, he was just holding the roll, turning it over in his hands, around and around, his knuckles raw already from something he hadn't told anyone about."),
+    { n: "Akihiko was on the roof again with the tape, but he wasn't taping anything, he was just holding the roll, turning it over in his hands, around and around, his knuckles raw already from something he hadn't told anyone about.", sfx: 'scratch' },
     N("He looked at her for a long moment when she sat down beside him, the way he looked at people this autumn, counting them, and only spoke when he was sure.")
   ], 'akihiko', 'neutral', "When did you last sleep through? Whole night. Be honest.", [
     A("March. A different March.", L('akihiko', 'sad', "Yeah. Same. Shake on it. We'll both try tonight.")),
@@ -483,7 +483,7 @@
   moment('eqx-ans-evenings', { slot: 'lunch', after: '11/1', until: '11/19', schoolOnly: true, time: 'Lunch',
     place: 'Gekkoukan High · Classroom 3-F', bg: 'eqx-gekkoukan-classroom-day', music: 'school' }, [
     N("Mitsuru's new rule came in on a laminated card on the dorm fridge: nobody out after dark, nobody alone, nobody anywhere that wasn't a building with a Group guard on its door. Hanni had read it out loud at breakfast in a voice like a judge, and had been sulking about it for three days."),
-    N("She dropped into the empty desk beside Solar's at lunch with her bento unopened.")
+    { n: "She dropped into the empty desk beside Solar's at lunch with her bento unopened.", sfx: 'set-down' }
   ], 'hanni', 'neutral', "So what do we DO with all these evenings now? I'm going to die of evenings.", [
     A("Homework, apparently.", L('hanni', 'serious', "Don't. Don't say homework to me like it's a hobby.")),
     A("Whatever keeps us all in one room.", L('hanni', 'sad', "...Yeah. Okay. When you put it like that.")),
@@ -496,7 +496,7 @@
 
   moment('eqx-ans-where-right-now', { slot: 'early', after: '11/24', until: '12/10', time: 'Early Morning',
     place: 'Iwatodai Dorm · Kitchen', bg: 'iwatodaidorm-kitchen', music: 'tender' }, [
-    N("The first really cold morning. The kitchen window had fogged at the corners overnight and the kettle was taking forever, and Haechan was standing in front of it in a hoodie with his hands round an empty mug, waiting, like he could make it boil faster by glaring."),
+    { n: "The first really cold morning. The kitchen window had fogged at the corners overnight and the kettle was taking forever, and Haechan was standing in front of it in a hoodie with his hands round an empty mug, waiting, like he could make it boil faster by glaring.", sfx: 'pot' },
     N("She came in and stood next to him and they both glared at the kettle, and it didn't help, and after a while he said it to the steam.")
   ], 'haechan', 'neutral', "If you could pick, right now. Anywhere. Where would you be?", [
     A("Here. Waiting for this kettle.", L('haechan', 'happy', "Wrong. Romantic, but wrong. The kettle hates us.")),
@@ -510,7 +510,7 @@
 
   moment('eqx-ans-oka-holidays', { slot: 'after', after: '12/2', until: '12/18', time: 'After School',
     place: 'Oka Boarding House · Gate', bg: 'eqx-oka-gate-winter-dusk', music: 'badfeeling' }, [
-    N("Mrs. Oka was sweeping the boarding house's front step when Solar came by with the girls' laundry, the same slow strokes she always used, left and right, and her gloves were on, the white cotton ones, and there was a dusting of something pale on the stone she was sweeping into the gutter."),
+    { n: "Mrs. Oka was sweeping the boarding house's front step when Solar came by with the girls' laundry, the same slow strokes she always used, left and right, and her gloves were on, the white cotton ones, and there was a dusting of something pale on the stone she was sweeping into the gutter.", sfx: 'scratch' },
     N("She looked up and smiled, enormously, the way she did, the way you'd smile at a child who'd come home.")
   ], 'mrsoka', 'happy', "There you are, dear. Will you be going home for the holidays? Or staying here with us?", [
     A("I haven't decided.", L('mrsoka', 'happy', "Of course. There's time. There's always time.")),
@@ -524,7 +524,7 @@
 
   moment('eqx-ans-what-dream', { slot: 'late', after: '12/23', until: '1/6', time: 'Late',
     place: 'Iwatodai Dorm · Lounge', bg: 'iwatodaidorm-livingroom', music: 'tender' }, [
-    N("The winter break, and nobody going anywhere, and the lounge at one in the morning with the heater ticking and Mitsuru in the armchair by the window with a blanket over her knees and the folder closed on top of it, which meant she was off duty, which meant she was worried."),
+    { n: "The winter break, and nobody going anywhere, and the lounge at one in the morning with the heater ticking and Mitsuru in the armchair by the window with a blanket over her knees and the folder closed on top of it, which meant she was off duty, which meant she was worried.", sfx: 'tick' },
     N("She didn't tell Solar to go to bed. She moved her feet off the other cushion.")
   ], 'mitsuru', 'neutral', "You should sleep. ...What do you dream about? When you do?", [
     A("The Well. Mostly the Well.", L('mitsuru', 'serious', "Yes. Everyone does. I've stopped writing it down. It's every page.")),
@@ -541,7 +541,7 @@
   moment('eqx-ans-which-first', { slot: 'evening', after: '1/8', until: '1/19', time: 'Evening',
     place: 'Kirijo Guesthouse · Roof', bg: 'eqx-guesthouse-roof-winter', music: 'tender' }, [
     N("The guesthouse roof in January was nobody's idea of a good place, which was why Jihoon was on it, in his coat and no scarf, his breath going up white into the dark and the town lit below him and, past it, the bay, black, with the lights of the bridge laid across it."),
-    N("He didn't move over. There wasn't anywhere to move. She stood beside him at the rail and the cold came straight through her gloves.")
+    { n: "He didn't move over. There wasn't anywhere to move. She stood beside him at the rail and the cold came straight through her gloves.", sfx: 'soft' }
   ], 'jihoon', 'neutral', "When this is done. If we go back. Which one do you go to first?", [
     A("I don't know yet.", L('jihoon', 'serious', "Yeah. Good. Don't know for as long as you can.")),
     A("Whichever one needs me most.", L('jihoon', 'sad', "Ha. That's the worst way to pick. ...That's how I'd pick.")),
@@ -555,7 +555,7 @@
   moment('eqx-ans-tell-me-before', { slot: 'evening', after: '1/22', until: '2/12', time: 'Evening',
     place: 'Iwatodai Dorm · Roof', bg: 'eqx-iwatodaidorm-roof-night-snow', music: 'tender' }, [
     N("After the field, the roof was the only place the house went to be quiet. Everyone had their own hour on it. Haechan's was nine, and Solar's had become nine too, and they sat on the bench with a blanket over both their knees and his hand inside her coat pocket with hers, and didn't talk about the rows."),
-    N("He'd stopped looking at the stairs every thirty seconds. Every minute, now. She counted.")
+    N("He'd stopped looking at the stairs every thirty seconds. Every minute, now. {.She counted..}")
   ], 'haechan', 'neutral', "Tell me something from before. Anything. Something stupid.", [
     A("Junpei ate a whole lemon on a bet in April.", L('haechan', 'happy', "I was there. I lost money on that. ...Okay. More. Something else.")),
     A("I can't think of anything. My head's empty.", L('haechan', 'sad', "Then I'll do it. ...Later. Give me a minute.")),
@@ -569,7 +569,7 @@
   moment('eqx-ans-beans', { slot: 'after', after: '1/27', until: '2/12', time: 'After School',
     place: 'Iwatodai Dorm · Front Hall', bg: 'iwatodaidorm-hallway' }, [
     N("Setsubun was coming, and Ken had bought the beans himself, a big bag of roasted soybeans with a paper oni mask stapled to the top, and he was dividing them into paper cups on the hall floor, one for everyone in the house, with Koromaru supervising from very close by, nose an inch from every cup."), // Dec 13 2026 (review) (no fixed head count after 1/20)
-    N("He counted under his breath. He counted the cups twice. Then he looked up at her with the mask pushed up on his forehead.")
+    { n: "He counted under his breath. He counted the cups twice. Then he looked up at her with the mask pushed up on his forehead.", sfx: 'rattle' }
   ], 'ken', 'neutral', "Do they throw beans where you're from? Or is it just here?", [
     A("Just here, I think. Teach me.", L('ken', 'happy', "Okay. Oni out, luck in. You throw them at the door. Hard. Not at Koromaru.")),
     A("Not beans. Something else.", L('ken', 'serious', "Something else is fine. Throw that too. Throw everything.")),
@@ -584,7 +584,7 @@
   moment('eqx-ans-first-meal', { slot: 'early', after: '2/19', until: '3/2', time: 'Morning',
     place: 'Iwatodai · Naganaki Shrine', bg: 'eqx-naganaki-flat-stones-plum', music: 'tender', noFlags: ['eqx-kept-yunjin'] }, [
     N("The plum blossom had come out at the shrine overnight, white and early and smelling of nothing much until you stood under it, and then of something like honey and cold. Yunjin was sitting on the flat stones with her knees up, the petals in her hair, and she'd saved Solar the stone beside her."),
-    N("The last weeks. Nobody said it. Everyone counted it.")
+    N("{.The last weeks. Nobody said it. Everyone counted it..}")
   ], 'yunjin', 'neutral', "When we go back. What's the first thing you'll eat? Say it fast. Don't think.", [
     A("Rice. Just plain rice.", L('yunjin', 'happy', "Boring. Perfect. Same.")),
     A("I can't. If I say it, I'll want it.", L('yunjin', 'sad', "Yeah. Okay. Don't say it. I'll say mine in my head.")),
@@ -597,7 +597,7 @@
 
   moment('eqx-ans-which-pack', { slot: 'evening', after: '2/24', until: '3/3', time: 'Evening',
     place: "Iwatodai Dorm · Solar's Room", bg: 'eqx-solar-dormroom-night', music: 'tender' }, [
-    N("Somebody in the house had started packing, which meant everybody had, the way a yawn goes round a room. There were boxes in the hall. There were boxes in the laundry room. Haechan had brought one up to her door and put it down and sat on it, which was not what a box was for."),
+    { n: "Somebody in the house had started packing, which meant everybody had, the way a yawn goes round a room. There were boxes in the hall. There were boxes in the laundry room. Haechan had brought one up to her door and put it down and sat on it, which was not what a box was for.", sfx: 'bag' },
     N("The box was empty. He looked at the room, at all of it, her things on every surface, the things from three lives that had come through in her pockets.")
   ], 'haechan', 'neutral', "So. Which one do you pack for?", [
     A("I don't know yet.", L('haechan', 'serious', "Okay. Then I'll sit on this box until you do.")),

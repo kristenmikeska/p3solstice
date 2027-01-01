@@ -234,7 +234,7 @@
           pick: [{ t: '(Find her gloves and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }
       ], () => {
         if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
-        T.scene(F, [() => arrive(T), { bg: 'eqx-trip-snow-lodge-day', k: 'Day 1 · Morning<small>The lodge</small>', t: '(Solar climbs down off the bus into air so cold it squeaks.) Snow on the roof, snow on the skis, snow on Junpei already. Okay. Okay. I can do this.' /* NEW */ }], () => done());
+        T.scene(F, [() => arrive(T), { sfx: 'steps-snow', bg: 'eqx-trip-snow-lodge-day', k: 'Day 1 · Morning<small>The lodge</small>', t: '(Solar climbs down off the bus into air so cold it squeaks.) Snow on the roof, snow on the skis, snow on Junpei already. Okay. Okay. I can do this.' /* NEW */ }], () => done());
       });
     }, 2400);
   }
@@ -373,8 +373,8 @@
   /* ── 3 · the lodge at night ── */
   const FIRE = {
     haechan: [{ who: 'haechan', m: 'neutral', t: 'Everyone’s asleep. You’re still up.' }, { who: 'solar', m: 'happy', t: 'So are you.' },
-      { who: 'haechan', m: 'smirk', t: 'I’m always up. I’m nocturnal. It’s a whole thing.' }, 'cg', { stand: null, t: 'He puts another log on and sits back down closer than before, and they watch it catch.' }],
-    jungwon: [{ who: 'jungwon', m: 'happy', t: 'I’ve never been on a trip where nobody was keeping score.' }, 'cg', { stand: null, t: 'He says it like a confession. The fire pops. He laughs at himself, quietly, so as not to wake anyone.' }],
+      { who: 'haechan', m: 'smirk', t: 'I’m always up. I’m nocturnal. It’s a whole thing.' }, 'cg', { sfx: 'thud', stand: null, t: 'He puts another log on and sits back down closer than before, and they watch it catch.' }],
+    jungwon: [{ who: 'jungwon', m: 'happy', t: 'I’ve never been on a trip where nobody was keeping score.' }, 'cg', { sfx: 'crack', stand: null, t: 'He says it like a confession. The fire pops. He laughs at himself, quietly, so as not to wake anyone.' }],
     minji: [{ who: 'minji', m: 'neutral', t: 'There’s room on the arm. And under the blanket. I checked.' } /* NEW */, 'cg',
       { stand: null, t: 'She hands Solar the cocoa to hold while she gets comfortable, and doesn’t ask for it back. Neither of them goes to bed.' } /* NEW */],
     mitsuru: [{ who: 'mitsuru', m: 'neutral', t: 'My family brought me here once, when I was small. I couldn’t ski. I sat by this fire the whole weekend.' }, 'cg', { stand: null, t: 'She doesn’t say anything else, and Solar doesn’t ask. They sit by the same fire until it’s embers.' }],
@@ -402,7 +402,7 @@
     if (T.eer) {
       let drawn = false;
       L = L.concat([
-        { bg: 'eqx-trip-snow-lift-night', k: 'Day 2 · 2:13 a.m.', t: 'Solar wakes up. The window is blue-black. Out on the mountain, the chairlift is running.' },
+        { sfx: 'rattle', bg: 'eqx-trip-snow-lift-night', k: 'Day 2 · 2:13 a.m.', t: 'Solar wakes up. The window is blue-black. Out on the mountain, the chairlift is running.' },
         () => {
           F.classList.add('eer', 'redart');
           if (T.cg('eqx-trip-snow-liftnight') === 'cg') return;
@@ -411,7 +411,7 @@
           let k = 0;
           T.loop(dt => { if (!Lf.isConnected) return false; k += dt / 9; const x = 96 - k * 90, y = 6 + k * 26; c.style.left = `${x}%`; c.style.top = `${y}%`; em.style.opacity = k > 0.55 ? 0 : 1; if (k >= 1) k = 0; });
         },
-        { t: 'One chair coming down. Someone in it, sitting very straight, hands in their lap.', red: true },
+        { sfx: 'glitch', t: 'One chair coming down. Someone in it, sitting very straight, hands in their lap.', red: true },
         { t: 'The chair goes round the wheel at the bottom, where the lift hut is dark, and starts back up the mountain. Empty.' },
         () => { T.cg(null); if (drawn) F.querySelectorAll('.lift').forEach(n => n.remove()); },
         { t: 'In the morning the lift operator says it’s off at five. It’s always off at five. Somebody has left a pair of wet gloves on the lodge’s front step, very neatly, side by side.' },
@@ -548,7 +548,7 @@
       else if (m) L.push({ stand: { id: m, m: 'happy' }, who: m, m: 'happy', t: won ? 'Dorm wins. Somebody tell the guesthouse. Loudly.' /* NEW */ : 'Their fort had a roof. That’s cheating. I’m filing a complaint.' /* NEW */ });
       // Kat's siege CG has Solar and Hanni against Junpei and Akihiko, Koromaru refereeing: shown when they all came
       const cgOk = ['hanni', 'junpei', 'akihiko', 'koromaru'].every(T.came);
-      L.push({ stand: null }, cgOk ? T.cgLine('eqx-trip-snow-siege') : () => {}, { t: 'Everyone goes in red-faced and soaked to the knees, and the lodge makes cocoa for twenty.' /* NEW */ }, T.cgLine(null));
+      L.push({ stand: null }, cgOk ? T.cgLine('eqx-trip-snow-siege') : () => {}, { sfx: 'clink', t: 'Everyone goes in red-faced and soaked to the knees, and the lodge makes cocoa for twenty.' /* NEW */ }, T.cgLine(null));
       T.scene(F, L, () => { hud.remove(); S.remove(); done({ won: !!won, grade: won ? (taken <= 1 ? 'A' : 'B') : 'C', hits, taken }); });
     }
   }

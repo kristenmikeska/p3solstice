@@ -108,7 +108,7 @@
       wave: d => [N(`He waved back with two fingers, the full bored salute, and mouthed something at her that was definitely *you owe me dessert*, and then, to ${NAME[d]}, a thumbs up so sincere it was an insult.`)],
       hold: d => [N(`Haechan looked at their hands and then, slowly, at ${NAME[d]}, and smiled the smile he kept for referees.`),
         T('haechan', 'smirk', 'Good grip. Don’t stop now, you’ll lose your nerve.')],
-      letgo: other => [N(`He looked at his empty hand, then at her, then picked her hand back up like something she’d dropped and put it back where it had been.`),
+      letgo: other => [{ n: `He looked at his empty hand, then at her, then picked her hand back up like something she’d dropped and put it back where it had been.`, sfx: 'soft' },
         T('haechan', 'smirk', `${NAME[other]}, she does this. Don’t take it personally. I don’t.`)],
       toOther: other => (other === 'akihiko' ? T('haechan', 'smirk', 'Sanada. Pull up a chair. Close your mouth first.') : T('haechan', 'smirk', `${NAME[other]}! Sit. I’ll tell you how she takes her coffee. It’s a whole thing.`)),
       text: d => ({
@@ -120,20 +120,20 @@
       }[d] || ['saw the picture', 'cute. i’ve seen cuter. i was in it']),
       replies: () => [{ t: 'you’re impossible', then: [{ from: 'haechan', t: 'i’m consistent' }] },
         { t: '(Send him the picture back.)', silent: true, then: [{ from: 'haechan', t: 'framing it. above the dryer. next to mine, which is better' }] }],
-      talk: () => [N(`He didn’t stop folding. He had one of her shirts in his hands, which wasn’t his, and he folded it in three the way she did and not the way he did, and he let her get all the way to the end of it before he looked up.`),
-        T('haechan', 'neutral', 'Sol. I know.'),
+      talk: () => [{ n: `He didn’t stop folding. He had one of her shirts in his hands, which wasn’t his, and he folded it in three the way she did and not the way he did, and he let her get all the way to the end of it before he looked up.`, sfx: 'cloth' },
+        T('haechan', 'neutral', '{.Sol. I know..}'),
         N(`He said it the way he’d say the sky was out, and then, because she was still standing there with her face doing whatever it was doing, he put the shirt down.`),
         T('haechan', 'smirk', 'I’ve known in four cities. I’m not keeping score. I’d win, but I’m not keeping it.'),
-        T('haechan', 'neutral', 'You come home. That’s the bit I care about. You always come home.'),
+        T('haechan', 'neutral', 'You come home. That’s the bit I care about. {_You always come home._}'),
         N(`She’d had a speech. Somewhere around the second sentence it had stopped being necessary, and he’d let her finish it anyway, which was its own sentence.`)]
     },
     akihiko: {
-      walk: d => [N(`Akihiko had his hood up and one earbud in and a carton of milk in his hand, mid-run, and he stopped dead like he’d hit the end of a lap.`),
+      walk: d => [{ n: `Akihiko had his hood up and one earbud in and a carton of milk in his hand, mid-run, and he stopped dead like he’d hit the end of a lap.`, sfx: 'run-concrete' },
         d === 'haechan' ? T('akihiko', 'competitive', 'Haechan. Round two, then.') : T('akihiko', 'surprised', 'Huh. Didn’t know you liked this place.')],
       sit: (d, open) => (open ? [T('akihiko', 'competitive', 'Mind if I sit? Kidding. Mostly.'), N(`He sat. He shook ${NAME[d]}’s hand like it was the bell for round one and grinned the whole time, all teeth.`)]
         : [T('akihiko', 'serious', 'Mind if I sit. I’ll be good.'), N(`He shook ${NAME[d]}’s hand like it was the bell for round one, and sat, and drank his milk, and didn’t look at Solar once, which for Akihiko took training.`)]), // Dec 13 2026 (review) (he lives or trains with every date; not a stranger's greeting)
       wave: (d, open) => (open ? [T('akihiko', 'competitive', 'Rematch for your time this weekend. Fair’s fair.')]
-        : [N(`He lifted the carton an inch, which was a wave, and went back out into the evening at a pace that was not his warm-down pace.`)]),
+        : [{ n: `He lifted the carton an inch, which was a wave, and went back out into the evening at a pace that was not his warm-down pace.`, sfx: 'steps-concrete' }]),
       hold: (d, open) => (open ? [N(`Akihiko clocked their hands and grinned, the grin he wore at the start of a spar.`), T('akihiko', 'competitive', 'Noted. I train harder than him.')]
         : [N(`He nodded, once, like he’d been told the score. He hated losing. He hated more that nobody had told him there was a match.`)]),
       letgo: () => [N(`He let her hand go when she pulled, easy, the way he’d let go of a rope he didn’t need, and then he put both hands in his jacket pockets and looked at something a long way off.`)],
@@ -150,8 +150,8 @@
         N(`Then, because he was Akihiko and couldn’t help it, he rolled his shoulders like a man getting ready for a bell nobody else could hear.`)]
     },
     shinjiro: {
-      walk: () => [N(`Shinjiro had a paper bag of something for the dorm under his arm, his coat collar up, his change from it still in his hand, and he saw her, and saw who she was with, and the change went into his pocket very slowly.`),
-        T('shinjiro', 'serious', '…Tch.')],
+      walk: () => [{ n: `Shinjiro had a paper bag of something for the dorm under his arm, his coat collar up, his change from it still in his hand, and he saw her, and saw who she was with, and the change went into his pocket very slowly.`, sfx: 'bag' },
+        T('shinjiro', 'serious', '{.…Tch..}')],
       sit: (d, open) => (open ? [T('shinjiro', 'neutral', '…Get the large. It’s better.'), N(`He didn’t sit. He did tell ${NAME[d]} to make sure she ate something, which from him was a seat at the table.`)]
         : [T('shinjiro', 'serious', '…Hey. I’m not sitting. I’ve got stuff getting cold.')]),
       wave: (d, open) => (open ? [N(`He jerked his chin at her, which was a whole conversation, and at ${NAME[d]}’s plate, which was another: *eat that properly*.`)]
@@ -166,17 +166,17 @@
       opener: `Shinjiro fed her, the way he always did, and said almost nothing while he did it, which was not the way he always did it.`,
       thaw: ['made too much', 'it’s in the fridge. yours is the one with the lid'],
       thawReply: [{ t: 'thank you shinji', then: [{ from: 'shinjiro', t: 'it’s just food' }] }, { t: '(Go down and eat it.)', silent: true, then: [{ from: 'shinjiro', t: 'hot. i said hot' }] }],
-      talk: () => [N(`He didn’t stop stirring. The pot went round twice, three times, and the steam came up between them like something that would have to be got through.`),
-        T('shinjiro', 'serious', '…You think I don’t watch who you come home with? I watch the door. That’s the whole job.'),
+      talk: () => [{ n: `He didn’t stop stirring. The pot went round twice, three times, and the steam came up between them like something that would have to be got through.`, sfx: 'pot' },
+        T('shinjiro', 'serious', '…You think I don’t watch who you come home with? {_I watch the door._} That’s the whole job.'),
         T('shinjiro', 'neutral', 'Long as somebody’s feeding you.'),
-        N(`He tasted the spoon. He added salt it didn’t need. He handed her a bowl, and that was it, that was the conversation, and her chest unknotted by about a thread.`)]
+        { n: `He tasted the spoon. He added salt it didn’t need. He handed her a bowl, and that was it, that was the conversation, and her chest unknotted by about a thread.`, sfx: 'plate' }]
     },
     jungwon: {
       walk: () => [N(`Jungwon had a stack of council folders against his chest and was walking fast, the way he walked when he’d stayed too late, and he stopped so neatly that the girl behind him nearly walked into his back.`),
         T('jungwon', 'surprised', 'Oh. Hi.')],
       sit: (d, open) => (open ? [T('jungwon', 'happy', 'Hi. Have fun. Tell me about it later? With details. I’m making a list.')]
         : [T('jungwon', 'neutral', 'Hello. I’ll only stay a minute.'), N(`He sat down on the very edge of the seat like he’d been called to the principal’s office, folders on his knees, and asked ${NAME[d]} three polite questions in a row.`)]), // Dec 13 2026 (review) (he has known every date for years; not a stranger's greeting)
-      wave: (d, open) => (open ? [N(`He waved back with the folders, which was a mistake, and caught two of them, and laughed at himself, and went.`)]
+      wave: (d, open) => (open ? [{ n: `He waved back with the folders, which was a mistake, and caught two of them, and laughed at himself, and went.`, sfx: 'page' }]
         : [T('jungwon', 'neutral', 'No, it’s fine. I was just leaving. I was always just leaving.')]),
       hold: (d, open) => (open ? [T('jungwon', 'happy', 'That’s fine. I’m noting it. For the minutes.')]
         : [N(`He saw. He did the thing he did with a paper he’d already marked wrong in his head: folded it away, neat, to deal with later, and said goodnight to both of them by name.`)]),
@@ -188,9 +188,9 @@
       opener: `Jungwon was kind to her, which he always was, and careful, which he only was with people he didn’t know yet.`,
       thaw: ['The council printer jammed today and I thought of you, because you would have kicked it.', 'That’s a compliment. I’m saying it now so it doesn’t wait.'],
       thawReply: [{ t: 'i would have kicked it twice', then: [{ from: 'jungwon', t: 'I know. That’s why I thought of you.' }] }, { t: '(Send him a heart.)', silent: true, then: [{ from: 'jungwon', t: 'Received.' }] }],
-      talk: () => [N(`Jungwon took it the way he took everything she gave him, carefully, with both hands, and set it down on the table between them as if it might be marked later.`),
+      talk: () => [{ n: `Jungwon took it the way he took everything she gave him, carefully, with both hands, and set it down on the table between them as if it might be marked later.`, sfx: 'set-down' },
         T('jungwon', 'serious', 'Thank you for telling me. Before somebody else did.'),
-        T('jungwon', 'neutral', 'I’d rather know. I’d always rather know. It’s the not knowing that—'),
+        T('jungwon', 'neutral', 'I’d rather know. I’d always rather know. {~It’s the not knowing that—~}'),
         N(`He stopped. He straightened a folder that was already straight.`),
         T('jungwon', 'happy', 'It’s still chosen, though. You choosing. That part is still true.'),
         N(`It wasn’t a question, the way he said it, but he waited for her to answer it anyway.`)]
@@ -202,7 +202,7 @@
         : [T('jihoon', 'neutral', 'Charmed. Truly. Don’t mind me.')]),
       wave: (d, open) => (open ? [T('jihoon', 'happy', 'Next time invite me, coward.')]
         : [T('jihoon', 'neutral', 'Don’t mind me. I’m only memorizing this.')]), // Dec 13 2026 (Kat's answers) (American spelling)
-      hold: (d, open) => (open ? [N(`He looked at their hands and put one of his own over his heart like he’d been shot, beautifully, and staggered off.`)]
+      hold: (d, open) => (open ? [{ n: `He looked at their hands and put one of his own over his heart like he’d been shot, beautifully, and staggered off.`, sfx: 'thud' }]
         : [N(`He laughed it off. His jaw did something, though, and he found something on the far wall to look at very hard.`)]),
       letgo: () => [N(`He laughed it off. His jaw did something, though.`)],
       cold: ['nice photo', 'busy tomorrow'],
@@ -213,20 +213,20 @@
       thaw: ['lost to the crane game for forty minutes today', 'it had a pink bear. i’m telling you so you know i thought about you'],
       thawReply: [{ t: 'did you win the bear', then: [{ from: 'jihoon', t: 'no. i’m going back tomorrow. come watch me lose' }] }, { t: '(Send him a bear sticker.)', silent: true, then: [{ from: 'jihoon', t: 'ok. ok that worked' }] }],
       talk: () => [N(`He made it a joke for about four seconds. She watched him reach for it and get it and hold it up, and then watched it not be enough, and watched him put it down.`),
-        T('jihoon', 'serious', 'So I’m one of the ones.'),
+        T('jihoon', 'serious', '{_So I’m one of the ones._}'),
         T('jihoon', 'neutral', '…I can work with one of the ones. I’m very good at being looked at. I’ll be better at it than whoever else it is.'),
         N(`Then, quieter, the voice under the voice he did for rooms, the one he only used when the light was bad enough that nobody could see his face.`),
-        T('jihoon', 'flustered', 'Thanks for saying it to me. Out loud. Nobody ever says things to me out loud.')]
+        T('jihoon', 'flustered', 'Thanks for saying it to me. Out loud. {.Nobody ever says things to me out loud..}')]
     },
     minji: {
-      walk: () => [N(`Minji had her camera up before she’d seen them, filming the light on the glass the way she filmed everything, and then the frame had Solar in it, and Solar’s hand, and whose hand that was, and the camera came down.`),
+      walk: () => [{ n: `Minji had her camera up before she’d seen them, filming the light on the glass the way she filmed everything, and then the frame had Solar in it, and Solar’s hand, and whose hand that was, and the camera came down.`, sfx: 'beep' },
         T('minji', 'surprised', 'Solar! And— oh. Hi.')],
       sit: (d, open) => (open ? [T('minji', 'happy', 'Hi hi! Okay, I’ll go, I’ll go! One picture first. Both of you. Squeeze in.')]
         : [T('minji', 'neutral', 'Wow. Hi. No, I’ll— okay. Hi.'), N(`She sat. She held her camera in her lap with both hands like something that might go off.`)]),
       wave: (d, open) => (open ? [N(`Minji waved with the camera, then turned it on them and took the picture anyway, and gave a thumbs up that meant she’d send it, and went.`)]
         : [T('minji', 'neutral', 'No, yeah, totally, I’ll— yeah. Bye!')]),
       hold: (d, open) => (open ? [T('minji', 'happy', 'Oh, that’s a good one. Hold still. Don’t blink this time.')]
-        : [N(`“Oh.” Small. Then she was smiling again, too fast, and she lifted the camera and didn’t take anything.`)]),
+        : [N(`{.“Oh.” Small..} Then she was smiling again, too fast, and she lifted the camera and didn’t take anything.`)]),
       letgo: () => [N(`“Oh.” Small. Then she was smiling again, too fast.`)],
       cold: ['saw the picture', 'nice light'],
       warm: ['THE PHOTO', 'i’m saving it. you blinked. classic'],
@@ -235,9 +235,9 @@
       opener: `Minji filmed the whole afternoon and never once turned the camera on her, which Solar didn’t notice until the end, and then couldn’t stop noticing.`,
       thaw: ['i filmed the sea for an hour today and it was boring without you in it', 'that’s the nicest thing i’ve said all week. don’t make it weird'],
       thawReply: [{ t: 'too late. it’s weird', then: [{ from: 'minji', t: 'ok GOOD' }] }, { t: '(Send her a picture of the sea.)', silent: true, then: [{ from: 'minji', t: 'wrong. there’s no you in it. try again' }] }],
-      talk: () => [N(`Minji turned the camera off. Not down; off, the little red light going out, which in all the time Solar had known her she had never once seen her do on purpose.`), // Dec 13 2026 (review) (Solar has known Minji for years, in Syracuse)
+      talk: () => [{ n: `Minji turned the camera off. Not down; off, the little red light going out, which in all the time Solar had known her she had never once seen her do on purpose.`, sfx: 'click' }, // Dec 13 2026 (review) (Solar has known Minji for years, in Syracuse)
         T('minji', 'serious', 'Okay. So when I film you, I’m filming all of it.'),
-        T('minji', 'neutral', '…I’d rather have all of it. Even the bits I’m not in.'),
+        T('minji', 'neutral', '…I’d rather have all of it. {.Even the bits I’m not in..}'),
         N(`Then she turned it back on and pointed it at Solar’s face, very close, and said *say that again for the record*, and Solar laughed, which was what it was for.`)]
     }
   };
@@ -346,7 +346,7 @@
   function runIn(dateId, other, pl) {
     const o = L[other], open = isOpen(other), dn = NAME[dateId];
     const cg = pl && CAUGHT[other] === pl.key ? `eqx-seen-caught-${other}` : null;
-    const lines = [N(`The evening had gone the color it goes before the hour that isn’t on any clock, red at the edges of the glass, and ${dn} was halfway through a sentence ${pl ? pl.arrive : 'when someone stopped in the doorway'}.`), // Dec 13 2026 (Kat's answers) (American spelling)
+    const lines = [N(`The evening had gone the color it goes before the hour that isn’t on any clock, {!red at the edges of the glass!}, and ${dn} was halfway through a sentence ${pl ? pl.arrive : 'when someone stopped in the doorway'}.`), // Dec 13 2026 (Kat's answers) (American spelling)
       ...(cg ? [{ cg }] : []), ...o.walk(dateId)];
     if (dateId === 'haechan') lines.push(L.haechan.toOther(other));
     if (cg) lines.push({ cg: null });

@@ -349,7 +349,7 @@
       T.setBg(F, 'eqx-trip-beach-afternoon', 'brightness(.85)');
       T.scene(F, [
         { who: lead, m: 'happy', t: 'Okay! Blindfold on. Spin her— one, two, three— ', stand: { id: lead, m: 'happy' } },
-        { stand: null, t: '(Solar holds still while the red cloth goes over her eyes and somebody puts a stick in her hands.) Okay. Okay. The sand is spinning. Which way is the sea?' }], () => playWM(T, done));
+        { sfx: 'cloth', stand: null, t: '(Solar holds still while the red cloth goes over her eyes and somebody puts a stick in her hands.) Okay. Okay. The sand is spinning. Which way is the sea?' }], () => playWM(T, done));
     }, 1600);
   }
   function playWM(T, done) {
@@ -426,7 +426,7 @@
         T.later(900, () => { W.classList.add('gone'); T.cg('eqx-trip-beach-ankledeep-cg', 'eqx-trip-beach-ankledeep'); });
         const a = T.only(['haechan'], ['jungwon', 'yukari'])[0] || 'yukari', b = T.only(['hanni'], ['hyein', 'fuuka'])[0] || 'fuuka';
         T.scene(F, [
-          { t: '(The blindfold slips. Solar looks down.) Cold. I’m up to my ankles in the sea. The water keeps pulling the sand out from under my heels, gently, like a hand pulling a sleeve.', red: true },
+          { sfx: 'glitch', t: '(The blindfold slips. Solar looks down.) Cold. I’m up to my ankles in the sea. The water keeps pulling the sand out from under my heels, gently, like a hand pulling a sleeve.', red: true },
           { t: '(Far up the beach, small, the others are shouting her name.) The watermelon is still on its towel, right where they put it. I walked straight past it.' },
           T.cgLine(null),
           { who: a, m: 'serious', stand: { id: a, m: 'serious' }, t: 'Solar! Who were you listening to? Nobody said forward. Nobody was saying anything.' },
@@ -445,7 +445,7 @@
         liar && caller ? [{ who: caller, m: 'neutral', t: 'You said forward eleven times. She was facing the car park.' }] : [],
         [T.cgLine(null), () => { if (mel) { mel.el.classList.remove('split'); mel.set(4); } },
           () => { const j = crowd.junpei; if (j && j.use('melon')) j.show(4); }, // art batch 245 (Dec 13): Junpei's melon sheet, a slice held out
-          { t: '(Solar takes the first slice off the plate.) Winner eats first. That’s the rule. I just made it.' },
+          { sfx: 'plate', t: '(Solar takes the first slice off the plate.) Winner eats first. That’s the rule. I just made it.' },
           () => { if (mel) mel.set(5); }]) : [
         { who: T.came('haechan') ? 'haechan' : 'junpei', m: T.came('haechan') ? 'smirk' : 'happy', stand: { id: T.came('haechan') ? 'haechan' : 'junpei', m: 'happy' }, t: 'In your defense, the sand looked a lot like a watermelon.' }, // Dec 13 2026 (Kat's answers) (American spelling)
         () => { const y = crowd.yukari; if (y && y.use('melon')) y.show(0); }, // art batch 245 (Dec 13): Yukari's melon sheet, blindfold on, stick up
@@ -520,7 +520,7 @@
       if (T.eer) {
         const f = T.only(['fuuka'], ['yukari', 'mitsuru'])[0] || 'yukari';
         L = L.concat([() => { F.classList.add('eer'); T.setBg(F, 'eqx-trip-beach-prints'); prints(T); },
-          { t: '(Solar looks down the beach.) Footprints. Coming up out of the sea, to our towels. Bare feet, small, still wet.', red: true },
+          { sfx: 'glitch', t: '(Solar looks down the beach.) Footprints. Coming up out of the sea, to our towels. Bare feet, small, still wet.', red: true },
           { t: '(She watches them stop at her towel, and turn, and go back down into the water.) Nobody came up the beach. We were all here the whole time.' },
           { who: f, m: 'serious', stand: { id: f, m: 'serious' }, t: 'Let’s… go in now. It’s getting dark. Let’s all go in together.' }, { stand: null },
           () => { F.classList.remove('eer'); F.querySelectorAll('.prn, .feet').forEach(n => n.remove()); }]);
