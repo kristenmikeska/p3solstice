@@ -198,3 +198,13 @@
 @keyframes eqxPaGlow { 0%, 100% { box-shadow: 0 0 1.4cqh rgba(215, 16, 44, .35), inset 0 0 2cqh rgba(215, 16, 44, .2); } 50% { box-shadow: 0 0 3cqh rgba(215, 16, 44, .6), inset 0 0 3.5cqh rgba(215, 16, 44, .35); } }
 @keyframes eqxPaSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -1.6%; rotate: -.8deg; } }
 @media (prefers-reduced-motion: reduce) { .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm, .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh img { animation: none !important; } .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh { transition: opacity .3s; } }
+
+/* Dec 31 2026: drag and drop (party.js). The ghost rides inside the grid (absolute, moved by transform); the lifted card
+   dims in place; a drop target gets a bone outline. */
+.g-fm-ov.is-page .g-fm-body .eqx-pa :is(.eqx-pa-card, .eqx-pa-bc) > .g-pm:not(.lead) { touch-action: none; cursor: grab; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa.eqx-pa-dragging, .g-fm-ov.is-page .g-fm-body .eqx-pa.eqx-pa-dragging * { cursor: grabbing !important; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-ghost { position: absolute !important; left: 0 !important; top: 0 !important; margin: 0 !important; z-index: 50; pointer-events: none; opacity: .9; filter: drop-shadow(1.2cqh 1.2cqh 0 rgba(0, 0, 0, .6)); transition: none !important; animation: none !important; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-lifted { opacity: .35; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa :is(.eqx-pa-card, .eqx-pa-open).eqx-pa-over { outline: .45cqh solid var(--p-bone); outline-offset: .3cqh; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-row.eqx-pa-over, .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-bench.eqx-pa-over { box-shadow: inset 0 0 0 .4cqh var(--p-red2); }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-bench h4 small { display: block; margin-top: .6cqh; font: italic 700 max(10px, 1.3cqh)/1 var(--p-body); letter-spacing: .12em; text-transform: none; color: var(--p-ash); }

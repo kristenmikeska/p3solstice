@@ -138,6 +138,29 @@ window.FemcMenu = (() => {
       G.saveQuiet(); G.sfx('femc-hover'); render(`[data-tac="${id}"]`);
     }));
   }
+  // Dec 31 2026 (Equinox party.js drag and drop, Kat): put `id` at party position `to` (0-2, the slots after Solar), swapping
+  // with whoever is there (a bench member takes their place and they go to the bench), or bench them with to = -1. Same
+  // rules as a click: Solar and solo fights never move, a locked party says so, a required member can't be benched, and a
+  // full party needs a swap. Returns true when something changed.
+  function partyPlace(id, to) {
+    if (!o || tab !== 'party' || !id || id === 'solar' || opts.solo) return false;
+    if (opts.lockParty) { G.toast('note', 'Change the party at the entrance or an access point.'); G.sfx('femc-hover'); return false; }
+    const b = bsave(), p = b.party.slice(), at = p.indexOf(id), no = n => { G.toast('note', `${member(n).name} must take part in this fight.`); G.sfx('femc-hover'); return false; };
+    if (to < 0) { if (at < 0) return false; if (required(id)) return no(id); p.splice(at, 1); }
+    else {
+      to = Math.max(0, Math.min(2, to | 0));
+      const other = p[to];
+      if (at === to) return false;
+      if (at >= 0) { if (to >= p.length) { p.splice(at, 1); p.push(id); } else { p[at] = other; p[to] = id; } }
+      else if (to < p.length) { if (required(other)) return no(other); p[to] = id; }
+      else if (p.length >= 3) { G.toast('note', 'The party is full. Drop onto someone to swap.'); return false; }
+      else p.push(id);
+    }
+    b.party.splice(0, b.party.length, ...p);
+    if (!opts.inBattle || opts.kind === 'tartarus') S().tartarus.lastParty = ['solar', ...b.party];
+    G.saveQuiet(); G.sfx('femc-click'); render(`[data-pm="${id}"]`);
+    return true;
+  }
   function personasTab() {
     const b = bsave(), list = roster();
     const id = sel.persona && list.some(m => m.id === sel.persona) ? sel.persona : 'solar';
@@ -1620,7 +1643,7 @@ window.FemcMenu = (() => {
     G.sfx('femc-click');
     return true;
   }
-  return { open, close: () => o?.close(), isOpen: () => !!o, TABS, extras, albumCarry, peek, LINK_FIG, // LINK_FIG: the Wardrobe's fitting room (fitting.js)
+  return { open, close: () => o?.close(), isOpen: () => !!o, partyPlace, TABS, extras, albumCarry, peek, LINK_FIG, // LINK_FIG: the Wardrobe's fitting room (fitting.js)
     // For tests: what the album and the Theater would show now.
     albumData, albumList, theaterItems, replayRow: (k, back) => replay(theaterItems()[k], null, back), viewer };
 })();

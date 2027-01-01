@@ -73,7 +73,7 @@
     const splash = document.createElement('i'); splash.className = 'eqx-pa-splash'; splash.setAttribute('aria-hidden', 'true');
     const R = document.createElement('div'); R.className = 'eqx-pa-row'; R.setAttribute('role', 'group'); R.setAttribute('aria-label', 'In the party');
     const B = document.createElement('div'); B.className = 'eqx-pa-bench'; B.setAttribute('role', 'group'); B.setAttribute('aria-label', 'Bench');
-    B.innerHTML = '<h4>Bench</h4>';
+    B.innerHTML = '<h4>Bench <small>drag a card to swap</small></h4>';
     row.forEach((w, i) => {
       w.classList.add('eqx-pa-card');
       const pm = w.querySelector('.g-pm'), no = document.createElement('span');
@@ -88,6 +88,82 @@
     if (bench.length) grid.appendChild(B); else grid.classList.add('no-bench');
     if (keep && document.activeElement !== keep) try { keep.focus({ preventScroll: true }); } catch (e) {}
   }
+
+  /* ── Drag and drop (Dec 31 2026, Kat: "drag to put characters into your party or switch them"): press a card and move
+     past 8px to pick it up; a ghost follows the pointer; drop it on a party card to swap places (a bench member takes that
+     slot), on an Open slot or the party row to add, or on the Bench to bench. FemcMenu.partyPlace applies menu.js's own
+     rules and re-renders; a plain click still toggles as before. Solar's card never lifts. ── */
+  let drag = null;
+  function dropTarget(x, y) {
+    const el = document.elementFromPoint(x, y), grid = drag && drag.grid;
+    if (!el || !grid || !grid.contains(el)) return null;
+    const row = grid.querySelector('.eqx-pa-row'), card = el.closest('.eqx-pa-card, .eqx-pa-open');
+    if (card && row && row.contains(card)) {
+      const i = Array.from(row.children).indexOf(card);
+      return i <= 0 ? null : { el: card, to: i - 1 };            // i 0 is Solar
+    }
+    if (row && row.contains(el)) return { el: row, to: 3 };          // anywhere else in the row: add at the end
+    const bench = el.closest('.eqx-pa-bench');
+    return bench ? { el: bench, to: -1 } : null;
+  }
+  function mark(t) {
+    if (drag.over && drag.over !== (t && t.el)) drag.over.classList.remove('eqx-pa-over');
+    drag.over = t ? t.el : null; if (drag.over) drag.over.classList.add('eqx-pa-over');
+  }
+  function endDrag(ev, cancel) {
+    const d = drag; drag = null;
+    if (!d) return;
+    document.removeEventListener('pointermove', moveDrag, true);
+    document.removeEventListener('pointerup', upDrag, true);
+    document.removeEventListener('pointercancel', cancelDrag, true);
+    if (!d.live) return;
+    if (d.over) d.over.classList.remove('eqx-pa-over');
+    d.ghost.remove(); d.wrap.classList.remove('eqx-pa-lifted'); d.grid.classList.remove('eqx-pa-dragging');
+    // Swallow the click the browser sends after a drag, so the card doesn't also toggle.
+    const eat = e => { e.stopPropagation(); e.preventDefault(); };
+    document.addEventListener('click', eat, true); setTimeout(() => document.removeEventListener('click', eat, true), 0);
+    if (cancel) return;
+    const t = dropTarget(ev.clientX, ev.clientY), M = W.FemcMenu;
+    if (!t || !M || !M.partyPlace) return;
+    const inNow = d.wrap.closest('.eqx-pa-row');
+    if (t.to < 0 && !inNow) return;                                  // bench to bench: nothing to do
+    M.partyPlace(d.id, t.to);
+  }
+  function moveDrag(ev) {
+    if (!drag || ev.pointerId !== drag.pid) return;
+    const dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
+    if (!drag.live) {
+      if (dx * dx + dy * dy < 64) return;
+      drag.live = true;
+      const r = drag.wrap.getBoundingClientRect(), g = drag.wrap.cloneNode(true);
+      g.className += ' eqx-pa-ghost'; g.setAttribute('aria-hidden', 'true');
+      g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+      drag.ox = drag.x0 - r.left; drag.oy = drag.y0 - r.top;
+      drag.grid.appendChild(g); drag.ghost = g;   // inside the grid: party.css's rules and cq units need it
+      drag.wrap.classList.add('eqx-pa-lifted'); drag.grid.classList.add('eqx-pa-dragging');
+      try { const gm = G(); if (gm && gm.sfx) gm.sfx('femc-hover'); } catch (e) {}
+    }
+    ev.preventDefault();
+    const gr = drag.grid.getBoundingClientRect();
+    drag.ghost.style.transform = `translate(${ev.clientX - gr.left - drag.ox}px, ${ev.clientY - gr.top - drag.oy}px) rotate(-4deg) scale(.92)`;
+    mark(dropTarget(ev.clientX, ev.clientY));
+  }
+  function upDrag(ev) { if (drag && ev.pointerId === drag.pid) endDrag(ev, false); }
+  function cancelDrag(ev) { if (drag && ev.pointerId === drag.pid) endDrag(ev, true); }
+  function downDrag(ev) {
+    if (drag || ev.button > 0) return;
+    const pm = ev.target.closest && ev.target.closest('.eqx-pa .g-pm[data-pm]');
+    if (!pm || pm.dataset.pm === 'solar' || ev.target.closest('.g-pm-tac')) return;
+    const wrap = pm.closest('.g-pm-wrap'), grid = pm.closest('.eqx-pa');
+    if (!wrap || !grid) return;
+    drag = { id: pm.dataset.pm, wrap, grid, pid: ev.pointerId, x0: ev.clientX, y0: ev.clientY, live: false, over: null, ghost: null };
+    document.addEventListener('pointermove', moveDrag, true);
+    document.addEventListener('pointerup', upDrag, true);
+    document.addEventListener('pointercancel', cancelDrag, true);
+  }
+  document.addEventListener('pointerdown', downDrag, true);
+  document.addEventListener('keydown', e => { if (drag && drag.live && e.key === 'Escape') { e.stopPropagation(); endDrag(e, true); } }, true);
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.eqx-pa')) e.preventDefault(); }, true);
 
   /* ── Equipment ── */
   function equip(eq) {
