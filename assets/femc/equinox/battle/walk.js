@@ -207,7 +207,7 @@
     ArrowDown: 'down', ' ': 'jump', l: 'jump', L: 'jump', Enter: 'act', e: 'act', E: 'act', z: 'act', Z: 'act', Shift: 'run', r: 'run', R: 'run',
     c: 'sneak', C: 'sneak', '[': 'sneak', f: 'light', F: 'light', ']': 'light', q: 'come', Q: 'come', Tab: 'come',
     s: 'scan', S: 'scan', y: 'scan', Y: 'scan', i: 'items', I: 'items', Escape: 'items', Backspace: 'items', x: 'items', X: 'items',
-    m: 'strip', M: 'strip', v: 'hide', V: 'hide' };   // M: the floor strip (walk-strip.js, Nov 28); V: hide, held (Dec 13)
+    m: 'strip', M: 'strip', v: 'hide', V: 'hide', j: 'strike', J: 'strike' };   // M: the floor strip (walk-strip.js, Nov 28); V: hide, held (Dec 13)
   function keyDown(e) {
     let k = KEYS[e.key]; if (!k) return false;
     if (S && WD() && WD().key(k, e)) return true;   // Lights Out takes the keys while it's up
@@ -249,6 +249,29 @@
     if (k === 'scan') { clearKeys(); return api.act('scan'); }
     if (k === 'items') { clearKeys(); return api.act('items'); }
     if (k === 'strip') { if (W.FemcWalkStrip) { api.sfx('move'); W.FemcWalkStrip.toggle(); } return; }
+    if (k === 'strike') return strike();
+  }
+  /* Strike (Dec 31 2026, Kat: "an attack button to attack the wandering ones"; J). Solar swings at the nearest wandering
+     Shadow in reach in front of her (or right on top of her). If its room can be fought from here she knocks it back into
+     its room and the fight opens with "First strike!" and every Shadow hurt (battle.js reads window.__eqxStrike; the Shadow she hit starts knocked down and loses its first turn); a fight
+     the party far outlevels is skipped as usual (Skip easy fights). From the wrong side it only reels and backs off. */
+  function strike() {
+    const P = S.P; if (P.st !== 'walk' || S.phase === 'going') return;
+    let best = null, bd = 1e9;
+    Object.keys(S.wn).forEach(id => {
+      const w = S.wn[id]; if (!w || w.gone || w.st === 'caught' || w.st === 'struck' || w.a < 0.5) return;
+      const dx = w.x - P.x, d = Math.abs(dx);
+      if (d > SH * 0.95 || (d > SH * 0.25 && Math.sign(dx) !== P.f)) return;
+      if (d < bd) { bd = d; best = w; }
+    });
+    play(P, 'act', [1], 0.35);
+    if (!best) { api.sfx('move'); flash('Nothing in reach'); return; }
+    const hy = GY - wornH(best) * 1.05;
+    if (!live(best.n)) { shake(4, 0.2); api.sfx('down'); cue('!', best.x, hy, 'close', 4); best.st = 'wander'; best.cd = 4; best.bg = 1.4; flash('Its room won’t open from this side'); return; }
+    best.st = 'struck'; shake(8, 0.3); api.sfx('ko'); cue('!', best.x, hy, 'close', 4);
+    W.__eqxEnc = { kind: 'first', at: Date.now() };
+    W.__eqxStrike = { at: Date.now(), node: best.n.id };
+    const n = best.n; setTimeout(() => { if (S && S.phase !== 'going') use(n); }, 380);
   }
   function aimLight() { S.aim = S.aim === 0 ? 1 : S.aim === 1 ? -1 : 0; flash(S.aim > 0 ? 'Light up' : S.aim < 0 ? 'Light down' : 'Light level'); }
   function comeOn() { const P = S.P; if (P.st !== 'walk' || P.moving) return; play(P, 'signal', [4], 0.7); S.F.forEach(m => { m.hurry = 1.2; }); }
@@ -1909,7 +1932,7 @@
             ${a.ticket != null ? `<button type="button" class="bt-btn" data-wk="ticket"${a.ticket ? '' : ' disabled'}><span>Through Ticket</span><small>${a.ticket ? 'Straight to the stairs' : 'Used tonight'}</small></button>` : ''}
           </div>
           <div class="wk-party">${party}</div>
-          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · ↓ crouch · C sneak · F light · hold V by cover hide · Q come on · S scan · M floor map · I menu · H help</p></div>
+          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · J strike · ↓ crouch · C sneak · F light · hold V by cover hide · Q come on · S scan · M floor map · I menu · H help</p></div>
       </div>`;
   }
   let hudSig = '';

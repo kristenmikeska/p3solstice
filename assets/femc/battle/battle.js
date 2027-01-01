@@ -2281,6 +2281,18 @@
     if (PF && !(RL && RL.epi)) { try { if (PF.on(spec)) await PF.run({ B, BT, spec, diff: diff(), sfx, say, sleep, fimg, member, navi: NAVI, navFace, syncAll, setCtl: c => { ctl = c; }, mark }); } catch (e) { ctl = null; } }
     if (fx.openBuff) await play(B.openBuff(fx.openBuff));
     if (B.start) await play(B.start());
+    // Equinox (Dec 31 2026, Kat: "an attack button to attack the wandering ones"): a wandering Shadow struck in the Well
+    // (equinox/battle/walk.js, J: window.__eqxStrike) starts its fight hurt: every Shadow loses 15% of its max HP (never
+    // below 1). Never full moons, bosses, the Reaper, story fights or fights with rules. An easy fight was already skipped.
+    { const SK = window.__eqxStrike; window.__eqxStrike = null;
+      if (SK && Date.now() - SK.at < 30000 && run && !spec.op && !spec.boss && !spec.reaper && !spec.rules && !spec.solo) {
+        const fs = B.foes().filter(f => !f.dead && !f.boss && !f.reaper);
+        fs.forEach(f => { const dmg = Math.max(1, Math.round((f.maxHp || f.hp) * 0.15)); f.hp = Math.max(1, f.hp - dmg); try { popup(f.id, { n: dmg, label: 'STRUCK', lcls: 'weak' }); } catch (e) {} });
+        // the one she hit (the room's wandering Worn, else the first) starts knocked down: it spends its first turn getting up
+        const hit = fs.find(f => /worn/i.test(String(f.kind || '') + ' ' + String(f.name || ''))) || fs[0];
+        if (hit) hit.down = true;
+        if (fs.length) { try { shake(true); sfx('crit'); syncAll(); } catch (e) {} blogAdd('First strike: every Shadow starts the fight hurt', 'sys'); await sleep(650); }
+      } }
     if (CLOCK && CLOCK.mount) { try { CLOCK.mount(BT.root, B); } catch (e) {} tip('dial'); }
     nav(spec.nav, spec.navVars || {});
     // A boss on the field: someone in the party says so.
