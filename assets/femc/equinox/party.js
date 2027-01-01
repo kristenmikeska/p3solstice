@@ -100,9 +100,18 @@
     try { face = (g.portrait && g.portrait(id, 'neutral')) || ''; } catch (e) {}
     const fig = document.createElement('div');
     fig.className = 'eqx-pe-fig'; fig.setAttribute('aria-hidden', 'true');
-    fig.innerHTML = `<img src="${esc(base)}assets/femc/equinox/art/poses/${esc(id)}-pose-0.webp" alt=""><span class="nm">${esc(name)}</span>`;
+    // Dec 31 2026 (Kat: "still shows their old character models on the equipment menu"): the fighter's current battle
+    // art (revamp idle frame 0, with Act VI / Solar's worn look from EQX_LOOK_ALIAS, minus the Red Hour -red copy), then
+    // the old Nov 23 pose, then the portrait.
+    const al = String((W.EQX_LOOK_ALIAS || W.EQX_ART_ALIAS || {})[id] || id).replace(/-red$/, '');
+    const RVv = (W.EQX_REVAMP && W.EQX_REVAMP.v) || 20261231;
+    const tries = [`${base}assets/femc/equinox/battle/art/revamp/fighters/${al}/idle-0.webp?v=${RVv}`,
+      `${base}assets/femc/equinox/art/poses/${id}-pose-0.webp`];
+    if (face) tries.push(face);
+    fig.innerHTML = `<img src="${esc(tries[0])}" alt=""><span class="nm">${esc(name)}</span>`;
     const img = fig.querySelector('img');
-    img.addEventListener('error', () => { if (face && !img.dataset.face) { img.dataset.face = '1'; img.classList.add('face'); img.src = face; } else img.remove(); });
+    let at = 0;
+    img.addEventListener('error', () => { at++; if (at < tries.length) { if (tries[at] === face) img.classList.add('face'); img.src = tries[at]; } else img.remove(); });
     const splash = document.createElement('i'); splash.className = 'eqx-pa-splash'; splash.setAttribute('aria-hidden', 'true');
     eq.insertBefore(fig, eq.firstChild); eq.insertBefore(splash, fig);
   }
